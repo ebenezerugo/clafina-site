@@ -79,7 +79,14 @@ export default async function HelpArticlePage({ params }: Props) {
               {a.steps.map((s, i) => (
                 <li key={i} className="flex gap-4">
                   <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">{i + 1}</span>
-                  <p className="pt-1"><strong>{s.lead}</strong>{s.rest ? ` ${s.rest}` : ''}</p>
+                  <div className="pt-1">
+                    <p><strong>{s.lead}</strong>{s.rest ? ` ${s.rest}` : ''}</p>
+                    {s.see && <p className="mt-1 border-s-2 border-line ps-3 text-sm text-muted"><span className="sr-only">{c.manual.youSee}: </span>{s.see}</p>}
+                    {s.picture && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={`/help/pictures/${s.picture}.png`} alt="" className="mt-2 rounded-lg border border-line" loading="lazy" />
+                    )}
+                  </div>
                 </li>
               ))}
             </ol>
