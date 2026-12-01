@@ -4,7 +4,7 @@ import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { localeEnabled } from '@/config/switches';
 import { loadContent } from '@/content/load';
 import { HelpHome } from '@/content/help';
-import { helpArticles, helpCatalogue, helpGuide, helpModulePath } from '@/lib/help';
+import { helpArticles, helpCatalogue, helpGuide, helpModulePath, manualPages } from '@/lib/help';
 import { HELP_LOCALES, localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { HelpSearch } from '@/components/help/HelpSearch';
@@ -28,18 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { metadataBase: new URL(SITE_ORIGIN), title: c.meta.title, description: c.meta.description, alternates: { canonical: alt.canonical, languages: alt.languages }, robots: robotsFor(locale), openGraph: { title: c.meta.title, description: c.meta.description, url: alt.canonical, siteName: 'Clafina' } };
 }
 
-/** The module in the catalogue that holds an app address, for linking a question to its page. */
-function moduleOf(sections: ReturnType<typeof helpCatalogue>['sections'], path: string) {
-  for (const s of sections) for (const m of s.modules) for (const g of m.groups) for (const p of g.pages) if (path === p.href || path.startsWith(`${p.href}/`)) return { module: m.slug, anchor: p.anchor };
-  return null;
-}
-
 export default async function HelpPage({ params }: Props) {
   const locale = await localeOf(params);
   setRequestLocale(locale);
   const c = loadContent(locale, 'help', HelpHome);
   const cat = helpCatalogue(locale);
   const path = (p: string) => localePath(locale, p);
+  const whereOf = new Map(cat.sections.flatMap((s) => s.modules).flatMap((m) => m.groups.flatMap((g) => g.pages)).map((p) => [p.href, p.where]));
+  const questions = [...manualPages(locale).values()].flatMap((p) => (p.questions ?? []).map((q) => ({ ...q, module: p.module, where: whereOf.get(p.page) ?? '' })));
 
   return (
     <main>
@@ -98,16 +94,13 @@ export default async function HelpPage({ params }: Props) {
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
           <h2 id="questions-title" className="text-2xl font-extrabold tracking-tight sm:text-3xl">{c.questionsTitle}</h2>
           <ul className="mt-6 divide-y divide-line border-y border-line">
-            {cat.questions.map((q) => {
-              const at = moduleOf(cat.sections, q.path);
-              return (
-                <li key={q.key} id={`q-${q.key}`} className="scroll-mt-24 py-4">
-                  {at ? <a href={`${path(helpModulePath(at.module))}#${at.anchor}`} className="font-semibold hover:underline">{q.title}</a> : <span className="font-semibold">{q.title}</span>}
-                  <p className="mt-1 text-muted">{q.summary}</p>
-                  <p className="mt-1 text-sm text-muted">{q.where}</p>
-                </li>
-              );
-            })}
+            {questions.map((q) => (
+              <li key={`${q.module}-${q.key}`} className="scroll-mt-24 py-4">
+                <a href={`${path(helpModulePath(q.module))}#q-${q.key}`} className="font-semibold hover:underline">{q.question}</a>
+                <p className="mt-1 text-muted">{q.answer}</p>
+                <p className="mt-1 text-sm text-muted">{q.where}</p>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

@@ -5,7 +5,8 @@ import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { localeEnabled } from '@/config/switches';
 import { loadContent } from '@/content/load';
 import { HelpHome } from '@/content/help';
-import { helpArticlePath, helpArticles, helpGuide, helpModulePath, helpModules, helpUseCases, openPage } from '@/lib/help';
+import { helpArticlePath, helpArticles, helpGuide, helpManual, helpModulePath, helpModules, helpUseCases, openPage } from '@/lib/help';
+import { ManualPageView } from '@/components/help/ManualPageView';
 import { UseCaseStoryView } from '@/components/help/UseCaseStoryView';
 import { forSite, pageBase } from '@/content/use-cases';
 import { HELP_LOCALES, localePath } from '@/lib/paths';
@@ -25,7 +26,7 @@ async function resolve(params: Props['params']) {
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const m = helpModules(locale).find((x) => x.slug === module);
   if (!m) notFound();
-  return { locale, m, guide: helpGuide(locale, m.slug), cases: helpUseCases(locale, m.slug), c: loadContent(locale, 'help', HelpHome) };
+  return { locale, m, guide: helpGuide(locale, m.slug), cases: helpUseCases(locale, m.slug), manual: helpManual(locale, m.slug), c: loadContent(locale, 'help', HelpHome) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -37,8 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function HelpModulePage({ params }: Props) {
-  const { locale, m, guide, cases, c } = await resolve(params);
+  const { locale, m, guide, cases, manual, c } = await resolve(params);
   setRequestLocale(locale);
+  const entryOf = (href: string) => manual?.pages.find((x) => x.page === href);
   // A page's own stories: its catalogue page's, the patterns inside it (a tab) after.
   const storiesOf = (href: string) => (cases?.pages ?? []).filter((s) => pageBase(s.page) === href);
   const t = await getTranslations({ locale });
@@ -120,31 +122,14 @@ export default async function HelpModulePage({ params }: Props) {
                       </div>
                       <a href={openPage(p.href)} className="inline-flex min-h-11 shrink-0 items-center rounded-control border border-line px-4 text-sm font-semibold hover:bg-surface" aria-label={`${c.openInApp}: ${p.title}`}>{c.openInApp}</a>
                     </div>
-                    <p className="mt-3">{p.help?.purpose ?? p.description}</p>
+                    <p className="mt-3">{entryOf(p.href)?.purpose ?? p.description}</p>
                     {storiesOf(p.href).map((story) => (
                       <div key={story.page} className="mt-5">
                         <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.useCases.pageTitle}</p>
                         <div className="mt-2"><UseCaseStoryView story={forSite(story)} labels={c.useCases} heading="h5" /></div>
                       </div>
                     ))}
-                    {p.help?.tasks?.map((task) => (
-                      <div key={task.label} className="mt-5">
-                        <h5 className="font-semibold">{task.label}</h5>
-                        <ol className="mt-2 grid list-decimal gap-1.5 ps-6">{task.steps.map((s, k) => <li key={k}><strong>{s.lead}</strong>{s.rest ? ` ${s.rest}` : ''}</li>)}</ol>
-                      </div>
-                    ))}
-                    {p.help?.terms && p.help.terms.length > 0 && (
-                      <div className="mt-5">
-                        <h5 className="font-semibold">{c.words}</h5>
-                        <dl className="mt-2 grid gap-2">{p.help.terms.map((x) => <div key={x.word}><dt className="inline font-semibold">{x.word}: </dt><dd className="inline text-muted">{x.meaning}{x.example ? ` ${x.example}` : ''}</dd></div>)}</dl>
-                      </div>
-                    )}
-                    {p.help?.numbers && p.help.numbers.length > 0 && (
-                      <div className="mt-5">
-                        <h5 className="font-semibold">{c.numbers}</h5>
-                        <dl className="mt-2 grid gap-2">{p.help.numbers.map((x) => <div key={x.name}><dt className="inline font-semibold">{x.name}: </dt><dd className="inline text-muted">{x.how}</dd></div>)}</dl>
-                      </div>
-                    )}
+                    {entryOf(p.href) && <ManualPageView page={entryOf(p.href)!} labels={{ ...c.manual, words: c.words, numbers: c.numbers }} />}
                   </article>
                 ))}
               </div>

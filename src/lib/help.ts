@@ -5,6 +5,7 @@ import { isOn } from '@/config/switches';
 import { loadContent } from '@/content/load';
 import { HelpCatalogue, HelpModuleGuide, type HelpArticle, type HelpModuleEntry } from '@/content/help';
 import { UseCaseFile } from '@/content/use-cases';
+import { ManualErrors, ManualFile, type ManualPage } from '@/content/manual';
 import { appUrl, openInAppUrl } from '@/lib/links';
 import { visible } from '@/lib/visible';
 
@@ -47,4 +48,22 @@ export function guideFiles(root = 'content'): { locale: string; file: string }[]
 export function helpUseCases(locale: Locale, module: string): UseCaseFile | null {
   if (!existsSync(join('content', 'en', 'help', 'use-cases', `${module}.json`)) && !existsSync(join('content', locale, 'help', 'use-cases', `${module}.json`))) return null;
   return loadContent(locale, `help/use-cases/${module}`, UseCaseFile);
+}
+
+/** A module's user manual (`content/<locale>/help/manual/<module>.json`), English when the language has none. */
+export function helpManual(locale: Locale, module: string): ManualFile | null {
+  if (!existsSync(join('content', 'en', 'help', 'manual', `${module}.json`)) && !existsSync(join('content', locale, 'help', 'manual', `${module}.json`))) return null;
+  return loadContent(locale, `help/manual/${module}`, ManualFile);
+}
+
+/** Every page's manual entry, by its address. */
+export function manualPages(locale: Locale): Map<string, ManualPage & { module: string }> {
+  const out = new Map<string, ManualPage & { module: string }>();
+  for (const m of helpModules(locale)) for (const p of helpManual(locale, m.slug)?.pages ?? []) out.set(p.page, { ...p, module: m.slug });
+  return out;
+}
+
+/** The refusals the app can give, each with its fix. */
+export function manualErrors(locale: Locale) {
+  return existsSync(join('content', 'en', 'help', 'errors.json')) ? loadContent(locale, 'help/errors', ManualErrors).errors : [];
 }
