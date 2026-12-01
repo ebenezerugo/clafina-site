@@ -1,0 +1,1233 @@
+{
+  "kind": "help-use-cases",
+  "module": "assets",
+  "sources": [
+    "content/en/help/guides/assets.json (the articles for categories, places, register, import, assignment, transfers, maintenance, schedules, damage, warranties, put into service, depreciation, valuations, insurance, counts, returns, losses, disposals, construction, fleet)",
+    "commerce-web src/app/features/assets/presentation: bundles, budgets, replacement-plan, predictions, anomalies, telemetry-devices, utilisation, ask, documents, photo-checks, statuses, classes, reinstatements, floor-findings, assets-overview components"
+  ],
+  "story": {
+    "question": "Why use Assets?",
+    "title": "Know what you own, who has it, where it is, what state it is in and what it is worth",
+    "rule": "What a business owns should be written down once, with a name beside each item, or it is lost, left unmaintained or counted wrong in the books.",
+    "why": "Assets is one register of everything the business owns and keeps: vehicles, machines, computers, tools, furniture. Each asset has a holder (the person or place that has it), a place, a status, upkeep, and a book value (what it is worth in your accounts after depreciation, which spreads its cost over its useful life). The register follows it from the day it is put into service to the day it leaves.",
+    "steps": [
+      "You set up categories and classes, which hold the useful life and depreciation method a new asset starts from, and the places where assets are kept.",
+      "You register assets one at a time or from a file, and print a tag with a code anyone can scan.",
+      "You assign each asset to a person or place, move it when needed, and ask for maintenance when it needs upkeep.",
+      "Each month a depreciation run lowers each asset's value and posts one entry to the ledger. Counts check that assets are where the register says.",
+      "When an asset leaves, a disposal, a loss or a return records it and posts the gain or loss."
+    ],
+    "forYou": {
+      "any": "{name} can answer who has each asset, where it is, whether it is covered and what it is worth, across {places}.",
+      "retail": "Tills, scanners, shelving, delivery vans and shop fittings stay on one list with their holders, so a lost scanner is noticed.",
+      "wholesale": "Forklifts, trucks and racking get maintenance schedules by hours or kilometres, so upkeep is done before a breakdown.",
+      "restaurant": "Ovens, fridges and furniture are tracked by kitchen or branch. Warranties and service contracts are in one place.",
+      "hotel": "Furniture, appliances and vehicles are tracked by room, floor and building, and counted on a schedule.",
+      "construction": "Machines, vehicles and tools move between sites. Assign each to a project and ask to move it when it goes to another.",
+      "healthcare": "Equipment is tracked by room, with its service contract, warranty and upkeep jobs.",
+      "services": "Laptops, phones and tools are handed to staff and taken back when they leave.",
+      "manufacturing": "Machines, moulds and tools have upkeep schedules, meters and warranties. Spares used in repair come from stock at what they cost.",
+      "farming": "Tractors, pumps and trailers are tracked with fuel, meters and service dates.",
+      "education": "Computers, lab equipment and furniture are counted by room, with a keeper for each.",
+      "property": "Lifts, generators and plant in each building are tracked by place, with service contracts and insurance.",
+      "events": "Staging, sound and lighting move between venues, with check-out and check-in by person."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Register every vehicle and machine with a serial number and a printed tag so the register can be counted by scanning",
+        "example": "Logistics firm · Lagos"
+      },
+      {
+        "for": "services",
+        "text": "Hand a laptop and phone to a new hire in one step and take them back when they leave",
+        "example": "Consultancy · Nairobi"
+      },
+      {
+        "for": "construction",
+        "text": "Move a generator from one site to another and have the receiving site confirm it",
+        "example": "Contractor · Johannesburg"
+      },
+      {
+        "for": "hotel",
+        "text": "Count the furniture and appliances on each floor each quarter and settle the differences",
+        "example": "Hotel · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/assets/register",
+      "question": "Why keep an asset register?",
+      "title": "One list of everything you own, with who has it and what it is worth",
+      "rule": "If it is not written down with an identity, it cannot be found, maintained, insured or accounted for.",
+      "why": "The register holds each asset with its category, serial number, barcode or tag, manufacturer and model, place, owner type, cost, life and status. No identifier can be used by two assets. You register one at a time or import a file, and print a tag with a QR code that opens the asset's page. The tag carries nothing about money or people. An asset that is one unit of a product keeps its product and serial number.",
+      "steps": [
+        "Press Register asset and say which product it is, if it is in your catalogue, then its name and category. Life, method and residual value fill in from the class or the category.",
+        "Add how you know it: serial number, barcode, RFID or NFC tag, manufacturer and model.",
+        "Add where it is, how it is owned and what it cost, then press Register asset. It gets the next asset number.",
+        "Choose Show tag from its Actions and print it, or import many from a CSV or Excel file and check every row before anything is saved."
+      ],
+      "forYou": {
+        "any": "Assign, take back, move, report damage or ask for maintenance from an asset's Actions. Every assignment is kept in its history.",
+        "retail": "Register each till, scanner and van, and assign it to the branch that has it.",
+        "services": "Assign laptops to staff and see on one list who holds what.",
+        "construction": "Assign equipment to a project or a site, and see where each machine is."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Import 300 assets from a spreadsheet and fix the rows the check lists as wrong",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Print a tag for each laptop and scan it at the yearly count",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Assign an excavator to a project with the date it is expected back",
+          "example": "Contractor · Kigali"
+        },
+        {
+          "for": "retail",
+          "text": "Filter by product to see every till of one model",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/places",
+      "question": "Why add places?",
+      "title": "Build a tree of buildings, floors and rooms under each location",
+      "rule": "An asset is easier to find when you know which room or yard it is in, not just which city.",
+      "why": "A place sits under one of your locations. It can be a building, floor, room, warehouse, yard or site, and a place can sit inside another: a shelf inside a room. Moving a place takes everything beneath it with it. A place is retired once nothing stands there, never deleted.",
+      "steps": [
+        "Press New place and choose its location.",
+        "Give it a name and say what it is: building, floor, room, warehouse, yard or site.",
+        "Choose Add a place within to put a room inside a floor.",
+        "Use these places when you register, move and count assets."
+      ],
+      "forYou": {
+        "any": "A count can be planned for one place, so each team counts only their own room.",
+        "hotel": "Make a floor, then each room, so furniture and appliances are found by room.",
+        "education": "Make blocks, classrooms and labs, and count equipment by room.",
+        "construction": "Make each site and yard a place so machines are found by where they work."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Make a building with three floors and a store room on each",
+          "example": "Office · Lagos"
+        },
+        {
+          "for": "hotel",
+          "text": "Add every room as a place within its floor and register the appliances there",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Add a plant yard and two sites as places and move a crane between them",
+          "example": "Contractor · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/bundles",
+      "question": "What is a bundle?",
+      "title": "Hand out a set of assets together, in one step",
+      "rule": "People are given a laptop, a screen and a dock together, so they should be tracked and taken back together.",
+      "why": "A bundle is a set of assets handed out together, such as a workstation package. You make a bundle, add the assets that go together, and assign the whole bundle in one step with Assign the whole bundle.",
+      "steps": [
+        "Press New bundle and give it a name and a description.",
+        "Add the assets that go together.",
+        "Assign the whole bundle from the asset's Actions to a person or place.",
+        "Take it back as one when they are done."
+      ],
+      "forYou": {
+        "any": "One action hands over the set and records it against each asset.",
+        "services": "Make a new-starter bundle of laptop, phone and charger.",
+        "education": "Make a lab station bundle of a computer, screen and headset."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Assign a workstation bundle to a new employee in one step",
+          "example": "Consultancy · Johannesburg"
+        },
+        {
+          "for": "education",
+          "text": "Hand a teacher a laptop and projector as one bundle",
+          "example": "School · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Retire a bundle that is no longer used and keep its history",
+          "example": "Distributor · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/transfers",
+      "question": "How do transfers work?",
+      "title": "Ask to move an asset, have it approved, send it, and receive it at the other end",
+      "rule": "An asset in transit belongs to nobody unless the move is recorded at both ends.",
+      "why": "A transfer is a request to move an asset to another place. With an approval policy it waits for an approver. Once approved you send it, and someone at the destination receives it. The asset's place changes when it is received. A move can be cancelled before it leaves. If your settings move assets in one step, the asset moves as soon as it is approved.",
+      "steps": [
+        "Press Ask to move an asset and say where it goes and why.",
+        "Wait for approval where your policy asks for it.",
+        "Choose Send it, then Receive it at the other end. Only someone at the destination can receive it.",
+        "The asset's place changes when it is received."
+      ],
+      "forYou": {
+        "any": "You know where an asset is, including when it is on the road.",
+        "construction": "Use it when a machine goes from one site to the next.",
+        "retail": "Use it when equipment goes from one branch to another."
+      },
+      "scenarios": [
+        {
+          "for": "construction",
+          "text": "Send a compressor to a new site and have the foreman receive it",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Move a spare printer from the head office to a branch",
+          "example": "Retail chain · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancel a move before it leaves when the plan changes",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/fleet",
+      "question": "What is in Fleet?",
+      "title": "Keep each vehicle's papers, fuel and trips with the asset",
+      "rule": "A vehicle with an expired licence or roadworthiness paper is a risk to the driver and the business.",
+      "why": "A vehicle is an asset with a registration, fuel type, tank, load, seats, usual driver and the dates its roadworthiness and licence expire. You record fuel with litres, cost and odometer. Kilometres a litre are worked out between full tanks. You can connect a tracker so its trips and position show on the vehicle. Fleet shows papers that have expired or expire soon.",
+      "steps": [
+        "Press Add a vehicle, or Make it a vehicle on an asset's page.",
+        "Give its registration, fuel type, tank, load, seats, usual driver and expiry dates.",
+        "Press Record fuel on each fill, with litres, cost, odometer and whether you filled the tank.",
+        "Press Connect a tracker with its id at the provider and the meter it feeds."
+      ],
+      "forYou": {
+        "any": "You see papers that are due before they lapse and the fuel use of each vehicle.",
+        "wholesale": "Trucks can be put on a maintenance schedule by kilometres.",
+        "farming": "Tractors and pickups are tracked by fuel and hours.",
+        "construction": "Trucks and plant are tracked with fuel and papers, and assigned to projects."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Find the three trucks whose licences expire this month",
+          "example": "Distributor · Onitsha"
+        },
+        {
+          "for": "any",
+          "text": "Record fuel on each fill and see which vehicle uses the most per kilometre",
+          "example": "Courier · Nairobi"
+        },
+        {
+          "for": "farming",
+          "text": "Connect a tracker to a pickup and see its trips",
+          "example": "Farm · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/assets/telemetry",
+      "question": "What are trackers and sensors?",
+      "title": "Connect a device to an asset and feed its meter",
+      "rule": "Readings that arrive by themselves are more reliable than readings someone must remember to type.",
+      "why": "This lists the devices connected to assets: what each is on, which meter it feeds and what it last said. Your organisation's gateway signs in as a service account and posts what the devices say. A device that is no longer used is retired, never deleted. Its readings can bring a maintenance schedule due, and the nightly scan flags a tracker that has gone quiet.",
+      "steps": [
+        "Connect a tracker to a vehicle or a sensor to a machine, naming the meter it feeds.",
+        "The gateway posts what the device says.",
+        "Read when each device last spoke here. Filter by connected or retired.",
+        "Retire it when it is no longer used."
+      ],
+      "forYou": {
+        "any": "Meters stay up to date without data entry, so by-meter upkeep falls due on time.",
+        "wholesale": "A tracker on a truck feeds kilometres into its service schedule.",
+        "manufacturing": "A sensor on a machine can feed its running hours."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Feed a truck's kilometres from its tracker so its service falls due by distance",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Connect a hours sensor to a press and see its last reading",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Retire a tracker after the vehicle is sold",
+          "example": "Courier · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/work-orders",
+      "question": "How do maintenance jobs work?",
+      "title": "Raise a repair or upkeep job, see it through, and record what it cost",
+      "rule": "A repair with no record is paid for twice: once to do it and once to find out what was done.",
+      "why": "A maintenance job is a request to repair or look after an asset. You say what is needed, its priority and when it is needed by. You assign your own technician or an outside provider and schedule it. The asset shows as under maintenance while it is worked on. You add hours and parts: a part from stock is issued at what it cost. When you complete it, the asset's status goes back. Your organisation can ask for the work to be verified and closed.",
+      "steps": [
+        "Press Ask for maintenance, from this page or the asset's Actions, and say what is needed and its priority. An emergency is approved as it is raised.",
+        "Press Assign it and choose a technician or provider. Schedule it gives it a day.",
+        "Press Start the work, then Add hours and Add a part as the work goes.",
+        "Press Complete it with what was done and the asset's condition. Then Verify it and Close it where your organisation asks."
+      ],
+      "forYou": {
+        "any": "Account for the work decides whether finished work is an expense or added to the asset as an overhaul, with the months of life it adds.",
+        "wholesale": "Truck and forklift repairs are recorded with hours and parts, so you know what each costs to keep running.",
+        "healthcare": "Equipment servicing is recorded with the technician and the condition after.",
+        "manufacturing": "Replace a component swaps a part that is an asset of its own, keeping both histories."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Raise an emergency job for a failed generator and assign an outside provider",
+          "example": "Hotel · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Add hours and a part from stock to a truck repair and see its cost",
+          "example": "Distributor · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Record an overhaul that adds 12 months to a press's life",
+          "example": "Plastics factory · Mombasa"
+        },
+        {
+          "for": "healthcare",
+          "text": "Complete a servicing job and set the asset's condition after",
+          "example": "Clinic · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/maintenance/schedules",
+      "question": "Why set maintenance schedules?",
+      "title": "Raise upkeep by date or by use, before something breaks",
+      "rule": "Regular upkeep costs less than a breakdown.",
+      "why": "A schedule raises a maintenance job every so many days, or every so many running hours or kilometres on a meter. You say what is done, how many days ahead to raise the work, its priority and when it was last done. Jobs due by date are raised each morning. A reading that brings a meter schedule due raises its job. Completing the job moves the schedule on. You can pause, resume or end a schedule.",
+      "steps": [
+        "Open the asset and press New schedule on its maintenance tab.",
+        "Choose By date or By meter and say what is done.",
+        "Set how many days ahead to raise the work, its priority and when it was last done.",
+        "Record meter readings with Record a meter reading. Raise the work now raises a job ahead of its date."
+      ],
+      "forYou": {
+        "any": "For a meter schedule, the day it falls due is worked out from the last 30 days of readings.",
+        "wholesale": "Service trucks every 10,000 kilometres, not by the calendar.",
+        "manufacturing": "Service machines by running hours.",
+        "property": "Service lifts and generators by date."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Raise a service every 10,000 kilometres for each truck",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Raise a yearly service job for each lift 30 days ahead",
+          "example": "Property manager · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Service a press every 500 running hours and record readings daily",
+          "example": "Plastics factory · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/damage",
+      "question": "How does damage reporting work?",
+      "title": "Say what is wrong with an asset, and decide what is done",
+      "rule": "Damage nobody reports gets worse and is never claimed.",
+      "why": "Anyone who can see an asset can report damage and say how serious it is. High and critical damage can mark the asset and open a repair job, depending on your settings. Here you open a work order to repair it, mark it resolved, or dismiss it. Finishing the repair job resolves the report.",
+      "steps": [
+        "Choose Report damage from the asset's Actions and say what is wrong and how serious.",
+        "Press Report the damage.",
+        "Deal with it on Damage: open a work order, Mark resolved, or Dismiss it.",
+        "Finishing the repair job resolves the report."
+      ],
+      "forYou": {
+        "any": "Staff do not need maintenance access to say something is broken.",
+        "hotel": "Housekeeping can report damaged furniture and appliances room by room.",
+        "education": "Teachers can report broken equipment in a classroom."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Report a cracked headboard in a room and open a repair job",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Report a broken projector and see the repair job open by itself",
+          "example": "School · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Dismiss a report made in error with a note",
+          "example": "Office · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/warranties",
+      "question": "Why track warranties?",
+      "title": "See what is under warranty and what is about to end",
+      "rule": "A warranty is money you can claim, only if you know it exists and has not expired.",
+      "why": "A warranty records the provider, what it covers and the dates, for an asset. This page shows where each stands, and you can filter those ending within 30 or 90 days. Reminders for warranties ending come from your notification rules, thirty days before by default.",
+      "steps": [
+        "Choose Add a warranty from the asset's Actions. Give the provider, what it covers and the dates.",
+        "Press Add the warranty.",
+        "Open Warranties to see where each one stands.",
+        "Filter by ending within 30 or 90 days."
+      ],
+      "forYou": {
+        "any": "You find out a warranty is ending in time to claim a defect.",
+        "retail": "Check equipment in a branch before paying for a repair.",
+        "healthcare": "Track equipment warranties beside service contracts."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Filter for warranties ending in 30 days and claim any open defects first",
+          "example": "Clinic · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Check whether a broken freezer is still under warranty before paying for the repair",
+          "example": "Supermarket · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Add a two-year warranty to a laptop on the day it is received",
+          "example": "Agency · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/contracts",
+      "question": "How do service contracts work?",
+      "title": "Record who services what, and when the contract ends",
+      "rule": "A service contract is only worth what it covers, so you need to know which assets are on it.",
+      "why": "A service contract is an agreement with a provider to service assets. You press New contract, then open it and add the assets it covers. Reminders for contracts ending come from your notification rules.",
+      "steps": [
+        "Press New contract on Service contracts.",
+        "Open it and add the assets it covers.",
+        "Watch for contracts ending in time to renew.",
+        "Look at an asset's page to see what covers it."
+      ],
+      "forYou": {
+        "any": "You see at once whether an asset is under a contract before you raise a repair.",
+        "healthcare": "Equipment servicing contracts can cover many assets in a room.",
+        "property": "Lifts, generators and air conditioning are on contracts you can renew in time."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Add all the lifts in a building to one service contract",
+          "example": "Property manager · Lagos"
+        },
+        {
+          "for": "healthcare",
+          "text": "Check whether an X-ray machine is covered before ordering a repair",
+          "example": "Clinic · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Renew a contract ahead of its end date after the reminder",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/construction",
+      "question": "What is Under construction?",
+      "title": "Collect the cost of an asset you are building, then commission it",
+      "rule": "An asset you build has a cost spread across many bills and stock issues. You need all of it.",
+      "why": "An asset under construction gathers the stock, supplier bills and work that go into it. Stock issued to it is taken at what it cost. A posted supplier bill moves its amount from purchases into the asset. A component can be added where a part should have its own life. It is never depreciated before it is commissioned. Maintenance jobs on it and what a production order makes for it are collected into its cost.",
+      "steps": [
+        "Press Begin an asset and say what is being built, its category and where.",
+        "Press Issue stock to it for materials it uses.",
+        "Press Collect a supplier bill for a posted bill that belongs to it, and Add a component for each part with its own life.",
+        "Press Commission it with the day it goes into service."
+      ],
+      "forYou": {
+        "any": "The final cost includes everything that went in, so its depreciation is right from the first day.",
+        "construction": "Use it for a building, a yard or plant you build for yourself.",
+        "manufacturing": "Use it for a machine or line you build yourself, with production orders that make parts for it.",
+        "property": "Use it for a renovation or fit-out you capitalise."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Collect cement, bills and labour into a site office you are building for yourself, then commission it",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Build a packing line, collect the supplier bills and commission it on the day it starts",
+          "example": "Food processor · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Collect the cost of a fit-out and add its lift as a component with its own life",
+          "example": "Property owner · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/acquisition",
+      "question": "How do I put goods into service?",
+      "title": "Turn received goods or stock into assets at what they cost",
+      "rule": "What you buy to use must be in the books as an asset, not as stock or an expense.",
+      "why": "Put into service lists received goods still to put into service. For each line you say how many units, and a row appears for each: its serial number, tag, place, custodian and condition. Each unit becomes an asset with its share of the cost, and the cost moves into fixed assets in the books. You can put three of ten into service and leave seven in stock. An asset that costs less than your capitalisation threshold is expensed: tracked, never depreciated.",
+      "steps": [
+        "Open Put into service and read received goods still to put into service.",
+        "Choose Put into service on the receipt line, or Put stock into service for goods already on the shelf.",
+        "Say how many units, then fill each unit's serial number, tag, place, custodian and condition.",
+        "Press Put into service."
+      ],
+      "forYou": {
+        "any": "An asset's page can trace it back to its goods receipt, order, supplier and invoice.",
+        "retail": "Buy ten tills and put each into service with its branch.",
+        "services": "Buy laptops and put each into service with the person who gets it.",
+        "manufacturing": "Buy machines and put them into service by line."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Receive ten laptops and put each into service with a person's name and serial number",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Put three of ten received chairs into service and leave seven in stock",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Put new scanners into service at three branches in one pass",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/depreciation",
+      "question": "What does depreciation do?",
+      "title": "Work out what each asset lost in value this month and post one entry",
+      "rule": "Equipment wears out. Your books should show it losing value over its life.",
+      "why": "Depreciation spreads an asset's cost over its useful life. A run works out each asset's loss for a month: its value before, the amount and its value after, as a draft with one line per asset. Someone other than the person who made the run reviews it where your settings ask. Posting makes one balanced entry dated the month's last day and lowers each asset's value. Months are run in order.",
+      "steps": [
+        "Press Make a run, choose the month and press Make the run.",
+        "Wait while it is worked out. It becomes a draft with one line per asset.",
+        "Press Review it.",
+        "Press Post to the ledger."
+      ],
+      "forYou": {
+        "any": "If assets changed after the run was made, it is refused. Press Cancel the run and make it again. Your settings can make the run each month by itself.",
+        "manufacturing": "Machines follow the method and life of their class, so each line is worked out by the same rules.",
+        "services": "Laptops and phones lose value in the same run with the rest."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Make the run for the month, review it and post one entry",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancel a run after a new asset is registered and make it again",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Review a draft where one line is much larger than the others and find the asset that was revalued",
+          "example": "Plastics factory · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/valuations",
+      "question": "What is a valuation?",
+      "title": "Record that an asset is worth more or less than the books say",
+      "rule": "If an asset is worth less than your books say, or more, the books should say so, once someone approved it.",
+      "why": "A valuation records a new worth for an asset. The kind can be revaluation, impairment or adjustment, with the reason. With an approval policy it waits for an approver. Once approved the difference is posted. Depreciation from the next month is worked out from the new value.",
+      "steps": [
+        "Press Revalue or impair an asset, or use the asset's value tab.",
+        "Choose the kind, give its new worth and why. The reason can be formatted and mention a colleague.",
+        "Press Ask for the valuation.",
+        "It is approved by the approver, or at once where there is no policy, and posted."
+      ],
+      "forYou": {
+        "any": "The reason is kept with the valuation, so anyone can see why the figure moved.",
+        "property": "Record a revaluation of a building.",
+        "manufacturing": "Record an impairment on a machine that is no longer used."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Raise a building's value after an independent valuation and post the difference",
+          "example": "Property owner · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Impair a machine damaged in a fire and post the loss",
+          "example": "Factory · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Adjust a value found wrong after a count",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/insurance",
+      "question": "How does asset insurance work?",
+      "title": "Record a policy, put assets on it, and follow a claim to settled",
+      "rule": "An uninsured loss comes out of your own pocket. A claim made without records is slow.",
+      "why": "A policy records the insurer, policy number, cover, premium, dates and excess. You put each asset it covers on it. A claim begins with what happened and how much, and moves through submitted, in review, approved, settled and closed. You add the insurer's claim number by review and the payment at settlement. The money from a settled claim is recorded as a receipt in Finance. A reminder goes out thirty days before a policy expires.",
+      "steps": [
+        "Press Record a policy and give its details.",
+        "Open the policy and press Put an asset on this policy for each asset it covers.",
+        "Press Begin a claim when something happens, with what and how much.",
+        "Press Move it on as it goes."
+      ],
+      "forYou": {
+        "any": "A lost or stolen asset can note an insurance claim, so the paperwork is in one place.",
+        "wholesale": "Put vehicles and stock-handling equipment on a policy and claim for accident damage.",
+        "property": "Put lifts, generators and fittings on a building policy."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Put all trucks on a fleet policy and begin a claim after an accident",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Record a building policy with its excess and expiry date",
+          "example": "Property manager · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Move a claim to settled and record the payment",
+          "example": "Agency · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/budgets",
+      "question": "Why set capital budgets?",
+      "title": "Decide what may be spent on new assets each year, by category",
+      "rule": "If you do not set a limit on what you spend on equipment, you only find out after the money is gone.",
+      "why": "A capital budget is what may be spent on new assets in a year, by category. This page sets it beside what was acquired, what remains, the share used, what replacing assets reaching the end of their life would cost, and finance's own budget. Choose the year and press Set a budget.",
+      "steps": [
+        "Choose the year.",
+        "Press Set a budget and give an amount for a category.",
+        "Read the table: Budget, Acquired, Remaining, Used, To replace and Finance budget.",
+        "Revisit it as assets are put into service."
+      ],
+      "forYou": {
+        "any": "You see how much of the equipment budget is used, and what replacing the oldest assets would add.",
+        "wholesale": "Budget for trucks and handling equipment by year.",
+        "healthcare": "Budget for equipment by category."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set the IT equipment budget for next year and watch it fill as laptops are put into service",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Compare the vehicles budget with what replacing the oldest trucks would cost",
+          "example": "Distributor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Check what remains in the furniture budget before an office fit-out",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/replacement",
+      "question": "What is the replacement plan?",
+      "title": "See which assets make the strongest case for replacement, and what it would cost",
+      "rule": "Replacing an asset too late costs repairs and downtime. Replacing it too early wastes money.",
+      "why": "Each asset is scored out of 100 on its age against its useful life, what it has cost to maintain, time out of use, condition, warranty and book value. Those at or above your organisation's threshold are recommended. The page shows the reasons and the cost of replacing them, by year. You can show every asset assessed.",
+      "steps": [
+        "Open Replacement plan and read how many are recommended.",
+        "Read each asset's score and why.",
+        "Read what replacing them costs: already past its life, then year by year.",
+        "Tick Show every asset assessed to see the rest."
+      ],
+      "forYou": {
+        "any": "It is a guide with reasons, not a verdict. You decide.",
+        "wholesale": "Find the trucks that cost more to keep running than they are worth.",
+        "manufacturing": "Find machines that spend more time out of use than working."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Find the vans with high repair cost and plan their replacement over two years",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Read the reasons behind one asset's score before approving a purchase",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "See what replacing the oldest presses would cost year by year",
+          "example": "Plastics factory · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/verification",
+      "question": "How do counts work?",
+      "title": "Check assets are where the register says, by hand or by scanning",
+      "rule": "A register that nobody checks drifts from reality.",
+      "why": "A count is planned for a location, a place, a category or a class. The assets the register expects there are listed. You record what was found for each asset, or scan their tags. Found where it should be is verified, and found elsewhere is moved. You mark the rest missing, then deal with each difference: put the register right, report it missing, report damage, or accept it. The count closes only when nothing is pending.",
+      "steps": [
+        "Press Plan a count and choose what to count.",
+        "Press Start counting.",
+        "Record what was found, or scan the tags.",
+        "Press Mark the rest missing, deal with each difference and close the count."
+      ],
+      "forYou": {
+        "any": "Findings from the phone wait on Floor findings. Accept puts the register right; Set it aside leaves it as it is.",
+        "hotel": "Count each floor on its own.",
+        "education": "Count each classroom and lab.",
+        "retail": "Count each branch."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Count the furniture floor by floor on the first Monday of the quarter",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Scan every computer in a lab and mark the rest missing",
+          "example": "School · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Count each branch's equipment and report two scanners missing",
+          "example": "Retail chain · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Close a count after dealing with every difference",
+          "example": "Office · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/utilisation",
+      "question": "What does utilisation show?",
+      "title": "See how much each asset was used on a meter, and how much of the time it was out of use",
+      "rule": "An asset that sits idle costs money. One that is overused wears out early.",
+      "why": "Utilisation shows what each asset with a meter used over the last 30, 90 or 180 days, from its readings, and the share of the span it was available. The last reading and the time out of use are shown.",
+      "steps": [
+        "Choose the meter and the span.",
+        "Read each asset's use, last reading and time out of use.",
+        "Record readings from an asset's page if some are missing.",
+        "Use the findings to decide where to move, repair or retire."
+      ],
+      "forYou": {
+        "any": "Assets with no readings on that meter do not show, so record readings first.",
+        "wholesale": "Compare kilometres on each truck.",
+        "construction": "Compare machine hours across sites."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Compare kilometres driven by each truck over 90 days and rotate the busiest",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Find an excavator with few hours and move it where it is needed",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Find an asset out of use for half the span and decide whether to keep it",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/floor",
+      "question": "What are floor findings?",
+      "title": "Review what the phone sent from the floor",
+      "rule": "The register is never changed silently. People who count with the phone send findings, and someone accepts them.",
+      "why": "Floor findings are what the phone app sent: confirmations, readings and damage reports. A confirmation that differs from the register waits here to be accepted, which puts the register right, or set aside. Each shows the asset, what was sent, who sent it and who decided.",
+      "steps": [
+        "Open Floor findings and filter by status or kind.",
+        "Read what was sent against the register.",
+        "Choose Accept it to put the register right, or Set it aside.",
+        "See who decided."
+      ],
+      "forYou": {
+        "any": "The register is only changed when a person says so.",
+        "hotel": "Housekeeping counts rooms on the phone and you review differences.",
+        "construction": "Site staff confirm machines and report readings."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Accept a finding that a chair is in a different room and let the register move it",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Set aside a finding sent from the wrong site",
+          "example": "Contractor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Accept a meter reading sent from the phone",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/returns",
+      "question": "How do leavers' returns work?",
+      "title": "List everything a leaver holds and take each item back",
+      "rule": "When someone leaves, the business should not have to chase them for a laptop.",
+      "why": "A checklist opens by itself when a member of staff who holds assets is marked as leaving in Human resources. You can also open one by hand. Take each asset back as it comes. For one that does not come back, report it not returned, or choose Do not ask for it back, with a reason. Close the checklist once nothing is still to come back.",
+      "steps": [
+        "A checklist opens when staff are marked as leaving, or press Open a checklist.",
+        "Press Take it back on each asset as it returns.",
+        "Choose Not returned: report it, or Do not ask for it back, with a reason.",
+        "Press Close the checklist."
+      ],
+      "forYou": {
+        "any": "You know on the last day what was returned and what was not.",
+        "services": "Take back laptops, phones and access cards.",
+        "retail": "Take back till keys and handhelds."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Take back a laptop, a phone and a charger and close the checklist",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Report a laptop not returned and let it be written off",
+          "example": "Office · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Take back a handheld scanner from a leaving cashier",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/losses",
+      "question": "How do I report a lost asset?",
+      "title": "Mark an asset missing, record the investigation, and end it as found or written off",
+      "rule": "A loss needs a record: when, where, and what was done.",
+      "why": "A report says when it happened, where it was last seen and any police report number. You record the investigation as you learn more. You resolve it as found, or written off. A written-off loss can note an insurance claim. Withdraw it takes back a report made in error.",
+      "steps": [
+        "Press Report an asset lost or stolen and give the details.",
+        "Press Record the investigation as you learn more.",
+        "Press Resolve it and choose found or written off.",
+        "Press Resolve the report."
+      ],
+      "forYou": {
+        "any": "A written-off asset leaves the register with the loss on record.",
+        "wholesale": "Report a stolen forklift and note the claim."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Report a stolen laptop with a police report number",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Resolve a missing pallet jack as found in another warehouse",
+          "example": "Distributor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Withdraw a report made on the wrong asset",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/reinstatements",
+      "question": "What is a reinstatement?",
+      "title": "Bring a retired asset back into service, with approval",
+      "rule": "Bringing something back should be a decision, not an edit.",
+      "why": "A retired asset, or one awaiting disposal, comes back into use only by an approved reinstatement. You ask from the asset's value tab and it is approved. An asset that has been disposed of or written off does not come back. A reinstatement can be cancelled.",
+      "steps": [
+        "Open the asset's value tab and press Bring back into service.",
+        "Say why and what status it comes back as.",
+        "Wait for the approver.",
+        "See every request here."
+      ],
+      "forYou": {
+        "any": "The reason and decision stay on the asset.",
+        "manufacturing": "Bring a stored machine back for a busy season."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Bring a stored press back into service for a big order",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancel a reinstatement asked for the wrong asset",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "services",
+          "text": "Bring a spare laptop back after a repair",
+          "example": "Agency · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/disposals",
+      "question": "How do disposals work?",
+      "title": "Sell, scrap or give away an asset, with approval, and post the gain or loss",
+      "rule": "Selling an asset for less than its book value is a loss, and more is a gain. The books should show which.",
+      "why": "A disposal records how and why an asset leaves: sale, scrap, donation, return and so on, and what you expect it to fetch. The asset shows as awaiting disposal. An inspection can be recorded first where your settings ask. Once approved you carry it out with what it fetched, and the gain or loss is posted. A disposal can be cancelled before it is carried out.",
+      "steps": [
+        "Press Dispose of an asset, or Dispose of it on the asset's value tab.",
+        "Choose how and why, and say what you expect it to fetch.",
+        "Record the inspection if your settings ask.",
+        "Press Carry it out, with what it fetched."
+      ],
+      "forYou": {
+        "any": "An asset can also be put back to stock as Used, with a grade, to be sold again.",
+        "retail": "Sell old equipment and see the gain or loss.",
+        "wholesale": "Sell a retired truck and record what it fetched."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Sell a retired truck for less than its book value and post the loss",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Scrap a broken printer and record that it fetched nothing",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Put a used drill back into stock as Used, grade B",
+          "example": "Contractor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/ask",
+      "question": "How does Ask the register work?",
+      "title": "Ask a question in words and get an answer from your own register",
+      "rule": "Not everyone knows which report holds the answer.",
+      "why": "You type a question such as which warranties end in the next 60 days. Your organisation's AI provider only chooses which question the register answers. It never sees your assets. The answer is worked out as you, within what you may see. If no provider is set up, an administrator chooses one in Integrations.",
+      "steps": [
+        "Type a question.",
+        "Read the answer.",
+        "Open What the register found for the detail.",
+        "See which question the register answered."
+      ],
+      "forYou": {
+        "any": "You get an answer within your own permissions and locations.",
+        "healthcare": "Ask which equipment has no service contract."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ask which warranties end in the next 60 days",
+          "example": "Clinic · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Ask which assets are missing",
+          "example": "Office · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ask how much was budgeted for new assets and how much is spent",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/predictions",
+      "question": "What do predictions show?",
+      "title": "See which assets are likeliest to fail next, and when jobs fall due",
+      "rule": "Planning ahead for a failure is cheaper than reacting.",
+      "why": "Predictions look at what the register already holds. It ranks the assets likeliest to fail next with the reasons and when the next failure is expected, shows when meter-based jobs fall due at the pace the meters are moving, and shows what replacing ageing assets will cost year by year against the capital budgets. Each is a rule of thumb with its reasons: a date to plan for, never a promise.",
+      "steps": [
+        "Read Likeliest to fail next, with the reasons and expected date.",
+        "Tick Show low risk too to see the rest.",
+        "Read when meter-based jobs fall due.",
+        "Read the cost of replacing ageing assets by year."
+      ],
+      "forYou": {
+        "any": "A date to plan for, never a promise.",
+        "wholesale": "Plan truck servicing before the busy season.",
+        "manufacturing": "Plan machine downtime before a breakdown."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Service the trucks likeliest to fail before the busy season",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Plan downtime for a press that fails every 90 days or so",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "See when meter-based jobs will fall due next month",
+          "example": "Courier · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/anomalies",
+      "question": "What are anomalies?",
+      "title": "See what the nightly scan found worth a look",
+      "rule": "A problem that is noticed early is cheaper than one that is noticed late.",
+      "why": "A nightly scan finds things such as an asset moved too often, costs out of line, a count that disagreed, a meter that jumped, a tracker gone quiet or more fuel than a tank holds. A finding stays until someone dismisses it (the register is right) or resolves it (something was done). You can scan now.",
+      "steps": [
+        "Open Anomalies and filter by status or kind.",
+        "Read the finding, how serious it is and the detail.",
+        "Choose Record what was done, or Set it aside: the register is right.",
+        "Press Scan now to run the scan."
+      ],
+      "forYou": {
+        "any": "You see odd things you would not have looked for.",
+        "wholesale": "A fuel fill larger than a tank is flagged.",
+        "construction": "A machine moved many times is flagged."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Check a flagged fuel fill larger than the tank holds",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Look at a machine moved four times in a week",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Set aside a finding after checking the register is right",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/documents",
+      "question": "What are documents read?",
+      "title": "Have an invoice, warranty or insurance certificate read into fields",
+      "rule": "Typing details from paper is slow and prone to error.",
+      "why": "An invoice, a warranty or an insurance certificate is read into fields by your organisation's AI provider. What was read is only proposed until someone checks and accepts it, or rejects it. You paste a document's text and see what it says.",
+      "steps": [
+        "Paste a document's text.",
+        "Read what was read.",
+        "Choose Review and accept, or Reject it.",
+        "Filter by status or kind."
+      ],
+      "forYou": {
+        "any": "Nothing is saved until a person accepts it.",
+        "healthcare": "Read an equipment warranty certificate into fields.",
+        "property": "Read an insurance certificate into a policy."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Paste a warranty and accept what was read",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Read an insurance certificate and correct the end date before accepting",
+          "example": "Property manager · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Reject a document read from the wrong supplier",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/photo-checks",
+      "question": "What are photograph checks?",
+      "title": "Check a count photograph is usable and not a copy",
+      "rule": "A photograph taken at a count is only proof if it is clear and belongs to that asset.",
+      "why": "The page checks a picture is big enough, in focus, neither too dark nor washed out, and not a copy of one already sent for another asset. Nothing is changed on the asset. Photographs sent from the floor are checked as they are sent, and those that need a second look are listed.",
+      "steps": [
+        "Enter the asset number and choose the photograph.",
+        "Read the verdict.",
+        "If it matches a picture sent for another asset, you are told which.",
+        "Filter by verdict."
+      ],
+      "forYou": {
+        "any": "Reviewers look only at pictures that need a second look.",
+        "hotel": "Check room photographs taken at a count."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Check a photograph taken at a count and find it matches another asset",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Review pictures marked as needing a second look",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Confirm a clear picture is fine",
+          "example": "Office · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/assets/categories",
+      "question": "Why set categories?",
+      "title": "Group assets and give each group the life, method and accounts a new asset starts from",
+      "rule": "Every asset of a kind should be set up the same way, once.",
+      "why": "A category groups assets, such as IT equipment, and can sit within another. It gives the useful life, depreciation method and residual value (what is left at the end of its life), and the ledger accounts for cost, accumulated depreciation and depreciation expense. A category with no figure takes its parent's. You can require a serial number for every asset in it.",
+      "steps": [
+        "Add a category with a code. Place it within another if needed.",
+        "Give its useful life, method and residual value.",
+        "Choose its ledger accounts, or leave them to the organisation's posting accounts.",
+        "Tick Every asset needs a serial number if it should always carry one."
+      ],
+      "forYou": {
+        "any": "New assets fill in from their category, so nobody retypes them.",
+        "retail": "IT, fittings and vehicles are typical categories.",
+        "construction": "Plant, vehicles and tools are typical categories."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Make IT equipment with computers inside it and give computers a three-year life",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Make vehicles and plant with their ledger accounts",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Require serial numbers for electronics",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/classes",
+      "question": "What is an asset class?",
+      "title": "Set the rules of one kind of asset, such as laptops, once",
+      "rule": "A laptop's life and depreciation do not change from one laptop to the next.",
+      "why": "A class holds the rules of one kind of asset: useful life, method, residual value, the cost it is capitalised from (below this an item is an expense) and how often it is counted. A class's figures win over its category's.",
+      "steps": [
+        "Add a class with a name and a code.",
+        "Choose its category.",
+        "Give its life, method, residual value, the cost it is capitalised from, and how often it is counted.",
+        "Retire it when it is no longer used."
+      ],
+      "forYou": {
+        "any": "Assets of that class start with the right life and method.",
+        "services": "Make laptops, phones and monitors.",
+        "wholesale": "Make forklifts and delivery vans."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Make a Laptop class counted every 12 months",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Make a Forklift class with a longer life than a van",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Set the cost below which an item is an expense",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/statuses",
+      "question": "What are asset statuses?",
+      "title": "Add your own word for what is happening to an asset",
+      "rule": "Your people have their own words for an asset's state, and the register should use them without breaking its rules.",
+      "why": "There are built-in statuses, and you can add your own, such as On loan to a client. Each of your own behaves as one of the working built-in statuses, so the rules still hold: a disposed asset is never assigned, whatever you call it. Which built-in statuses people may choose is set in Settings, Assets.",
+      "steps": [
+        "Read the built-in statuses.",
+        "Add a status with a name.",
+        "Choose which built-in status it behaves as.",
+        "The register and its reports count it as that one."
+      ],
+      "forYou": {
+        "any": "Your own words, without losing the rules.",
+        "events": "Use On site or In storage."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add On loan to a client that behaves as assigned",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "events",
+          "text": "Add In storage that behaves as available",
+          "example": "Events company · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Add Awaiting parts that behaves as under maintenance",
+          "example": "Distributor · Accra"
+        }
+      ]
+    }
+  ]
+}
