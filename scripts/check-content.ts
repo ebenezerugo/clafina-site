@@ -139,11 +139,16 @@ export function checkUseCases(root: string): string[] {
       const named = shown.match(NAMED_SERVICES);
       if (named) problems.push(`${where} names "${named[0]}" outside a country rule's authority or scheme`);
       if (/\bCommerce\b/.test(shown)) problems.push(`${where} says "Commerce": the product is Clafina`);
-      const u = UseCaseFile.safeParse(data);
-      if (!u.success) { problems.push(...u.error.issues.map((i) => `${where} ${i.path.join('.')}: ${i.message}`)); continue; }
       const slug = f.replace(/\.json$/, '');
       const pages = modules.get(slug);
       if (!pages) { problems.push(`${where} is not a module in the catalogue`); continue; }
+      // Each page belongs to this module, said even when the file's shape is wrong elsewhere.
+      const raw = (data as { pages?: unknown }).pages;
+      (Array.isArray(raw) ? raw : []).forEach((page: { page?: unknown }, i) => {
+        if (typeof page?.page === 'string' && !pages.has(pageBase(page.page))) problems.push(`${where} pages.${i} ${page.page} is not a page of this module`);
+      });
+      const u = UseCaseFile.safeParse(data);
+      if (!u.success) { problems.push(...u.error.issues.map((i) => `${where} ${i.path.join('.')}: ${i.message}`)); continue; }
       if (u.data.module !== slug) problems.push(`${where} says module "${u.data.module}"`);
       const stories = [u.data.story, ...u.data.pages];
       stories.forEach((story, i) => {
@@ -156,7 +161,6 @@ export function checkUseCases(root: string): string[] {
         if (!story.scenarios.some((x) => x.for === 'any')) problems.push(`${where} ${at} has no scenario for any business`);
       });
       u.data.pages.forEach((page, i) => {
-        if (!pages.has(pageBase(page.page))) problems.push(`${where} pages.${i} ${page.page} is not a page of this module`);
         const before = owner.get(page.page);
         if (before) problems.push(`${where} pages.${i} ${page.page} already has a story in ${before}`);
         owner.set(page.page, where);
