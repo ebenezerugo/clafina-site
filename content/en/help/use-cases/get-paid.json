@@ -1,0 +1,307 @@
+{
+  "kind": "help-use-cases",
+  "module": "get-paid",
+  "sources": [
+    "content/en/help/guides/get-paid.json (identify money, tips on classify and return)",
+    "commerce-web src/app/features/receive/presentation/*.component.ts (receipts register, unidentified, virtual accounts, other receipts: descriptions)",
+    "commerce-web src/app/features/payments/presentation/payment-links.component.ts, payments-overview.component.ts"
+  ],
+  "story": {
+    "question": "Why use Get paid?",
+    "title": "Get paid makes sure every payment that arrives is tied to a customer and an invoice",
+    "rule": "Money you cannot match to a customer is a risk: you may chase someone who paid, or miss someone who has not.",
+    "why": "Money often arrives before anyone knows whose it is: a transfer with a short narration, a part payment, a payment for two invoices at once. Get paid records each payment, matches it to the invoices it settles and keeps the rest as credit on the customer's account, so you never chase someone who has already paid.",
+    "steps": [
+      "Money arrives by card, link, transfer or a customer's own account number.",
+      "Clafina records it as a receipt. If the payer is known, it settles their oldest invoices first.",
+      "If the payer is not known, the money waits in Money to identify until someone matches it.",
+      "Anything left over stays as credit on the customer's account."
+    ],
+    "forYou": {
+      "any": "{name} sees what has been paid, what is still owed and what arrived without a name, in {currency}.",
+      "retail": "Customers who pay by transfer after the fact are matched to their orders, not guessed at.",
+      "wholesale": "A trade customer pays one transfer for four invoices. Get paid splits it across them, oldest first.",
+      "restaurant": "Corporate accounts that pay monthly are matched to their invoice, and part payments are kept.",
+      "hotel": "Company deposits and balances arrive by transfer and are tied to the booking they belong to.",
+      "construction": "Clients pay stage invoices late and in parts. Each part is recorded against the right stage.",
+      "healthcare": "Insurers pay many claims in one transfer. Get paid splits it across the patients' invoices.",
+      "services": "Clients pay a retainer and extra hours in one transfer. Each part lands on its own invoice.",
+      "property": "Tenants pay by transfer with their own references. Money with none waits to be identified.",
+      "events": "Clients pay a deposit, then a balance. Both are tied to the same booking."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Send a customer a link for the exact amount they owe and let them pay from their phone.",
+        "example": "Any business · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Match a transfer with no name to the customer who sent it, using the amount and reference.",
+        "example": "Shop · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Split one large transfer across a customer's invoices, oldest first.",
+        "example": "Distributor · Onitsha"
+      },
+      {
+        "for": "property",
+        "text": "Give each tenant their own account number so rent finds the right lease.",
+        "example": "Landlord · Nairobi"
+      },
+      {
+        "for": "services",
+        "text": "Take a part payment now and keep the rest of the invoice open.",
+        "example": "Consultancy · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/receive/receipts",
+      "question": "Why check receipts?",
+      "title": "A receipt is the proof that a customer paid, and for which invoices",
+      "why": "A receipt records one payment in and what it settled. It shows if the money was applied to invoices, kept as credit, reconciled with the bank, refunded or disputed. That way you can answer a customer's 'I paid already' in seconds.",
+      "steps": [
+        "Money arrives and a receipt is made, from a card, a link, a transfer or by hand.",
+        "The receipt is applied to the customer's invoices, oldest first, unless you choose others.",
+        "Anything left over stays as credit on the customer's account.",
+        "Later the receipt is matched to the bank statement and may be refunded or disputed."
+      ],
+      "forYou": {
+        "any": "{name} can open any receipt and see who paid, how much, which invoices it cleared and whether the bank has it.",
+        "retail": "Settle a customer's account balance from one receipt when they pay at the counter for earlier orders.",
+        "wholesale": "See which invoices each payment cleared when a customer disputes their statement.",
+        "services": "Show a client the receipt for the retainer they say they paid."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Find the receipt a customer is asking about and send it again.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Refund a payment taken twice, keeping the receipt as the record.",
+          "example": "Shop · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Check which invoices a lump-sum payment settled before answering a statement query.",
+          "example": "Distributor · Aba"
+        },
+        {
+          "for": "services",
+          "text": "Hold an overpayment as credit and use it against next month's invoice.",
+          "example": "Agency · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/unidentified",
+      "question": "Why identify money?",
+      "title": "Money you cannot place yet is held safely until someone matches it",
+      "why": "Bank transfers often arrive with a short or missing narration. Until you know who sent the money, it cannot settle any invoice. Money to identify keeps each such payment in one list, shows who it may be from, surest first, with the reasons, and records who dealt with it.",
+      "steps": [
+        "Money arrives and cannot be matched to a customer, so it is listed here.",
+        "You open it and see the customers it may belong to, surest first, with the reasons.",
+        "You choose one, say which invoices it settles, and add any tax withheld, small write-off or bank charge.",
+        "Anything left over becomes credit on the customer's account. If it is not a customer's, you classify it or return it to the payer."
+      ],
+      "forYou": {
+        "any": "{name} never leaves unexplained money sitting in the bank. Each payment has an owner to follow up and a note of what was tried.",
+        "retail": "A customer pays a transfer for an order with only a first name as narration. Match it by amount and date.",
+        "wholesale": "Trade customers pay for several invoices in one transfer. Match it once and the oldest invoices clear.",
+        "property": "Tenants pay rent without a unit number. The suggestions point to the tenant who usually pays that sum.",
+        "healthcare": "An insurer pays a batch with only its own reference. Identify it and clear the claims it covers."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Match a transfer with no sender name to the customer whose invoice has the same amount.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Return money sent by mistake to the payer, with the reference of the transfer back.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Hand a hard-to-place payment to a colleague who knows the customer, with a note.",
+          "example": "Distributor · Kano"
+        },
+        {
+          "for": "property",
+          "text": "Record rent that arrived with no reference against the right tenant.",
+          "example": "Landlord · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/virtual-accounts",
+      "question": "Why give customers an account number?",
+      "title": "Give each customer an account number of their own so their payments find you",
+      "why": "A virtual account is a bank account number that belongs to one customer, held under your name. When the customer sends money to it, Clafina knows who paid without anyone reading a narration. The payment becomes their receipt and pays their invoices.",
+      "steps": [
+        "You open Give a customer an account and choose the customer.",
+        "The customer gets an account number of their own.",
+        "You share it on their invoices or tell them directly.",
+        "Money sent to it is recorded as their receipt and settles their invoices."
+      ],
+      "forYou": {
+        "any": "{name} stops matching transfers by hand. The account number says who paid.",
+        "wholesale": "Each trade customer pays to their own number, and their invoices clear without a phone call.",
+        "property": "Each tenant has an account number, so rent is matched to the right lease the same day.",
+        "education": "Each parent pays fees to an account number linked to their child, so fees are matched without a clerk.",
+        "services": "Retainer clients pay into their own number each month."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Print the customer's account number on every invoice so payments match themselves.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Give every tenant an account number and match rent without reading narrations.",
+          "example": "Landlord · Lekki"
+        },
+        {
+          "for": "education",
+          "text": "Give each parent an account number for term fees.",
+          "example": "School · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Give a large customer a number of their own and stop chasing proof of payment.",
+          "example": "Distributor · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/other",
+      "question": "When is money not a sale?",
+      "title": "Not all money in is a sale, and it should never be counted as one",
+      "why": "A loan, capital from an owner, a grant, a refund from a supplier and other income are real money, but they are not revenue from customers. If they went in as sales, your profit would look better than it is. Other receipts records each to its own account, so financing is never counted as revenue.",
+      "steps": [
+        "You press Record and say what the money was: loan, capital, grant, supplier refund or other income.",
+        "You choose the account it belongs to and where it landed.",
+        "You post it. It appears in the books under its own heading.",
+        "It is matched to the bank statement later, like any other receipt."
+      ],
+      "forYou": {
+        "any": "{name}'s profit stays honest. A loan raises your cash and your debt, not your sales.",
+        "farming": "Record a grant or input subsidy as a grant, not as income from produce sales.",
+        "education": "Record donations and grants apart from fees.",
+        "construction": "Record a supplier's refund on returned material against costs, not as a sale.",
+        "events": "Record sponsorship money apart from ticket sales."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record a bank loan that arrived, so it shows as a debt and not as revenue.",
+          "example": "Shop · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Record an owner putting more of their own money into the business.",
+          "example": "Founder · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Record a grant from a development programme under its own heading.",
+          "example": "Farm cooperative · Kaduna"
+        },
+        {
+          "for": "construction",
+          "text": "Record a supplier's refund for returned cement against the cost it came from.",
+          "example": "Contractor · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payment-links",
+      "question": "Why send a payment link?",
+      "title": "A payment link lets anyone pay you from their phone, with no account to log in to",
+      "why": "A payment link is a web address that opens a payment page for an amount you set. It works for someone who is not yet a customer, or who is far away. You choose a fixed amount, an amount the payer chooses, or a link tied to an invoice.",
+      "steps": [
+        "You make a link and choose the amount: fixed, chosen by the payer, or the balance of an invoice.",
+        "You send it by email, chat or text, or print it on an invoice.",
+        "The payer opens it and pays by card or transfer.",
+        "The payment is recorded with its fee and status, and settles the invoice it was made for."
+      ],
+      "forYou": {
+        "any": "{name} can ask for money in one message, without bank details being read out over the phone.",
+        "retail": "Take payment for a phone order before the rider leaves.",
+        "restaurant": "Collect a deposit for a table or catering booking.",
+        "services": "Send a link with the invoice so clients pay the same day.",
+        "events": "Share a link for ticket or deposit payments with guests.",
+        "education": "Send parents a link for fees or a trip."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Send a link for the exact amount of an invoice and watch it settle once paid.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Share a link where the payer chooses the amount, for donations or part payments.",
+          "example": "Church · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Collect a deposit for a wedding catering order.",
+          "example": "Caterer · Port Harcourt"
+        },
+        {
+          "for": "events",
+          "text": "Send a link to guests for a ticket and see who has paid.",
+          "example": "Event organiser · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payments",
+      "question": "Why watch Payments?",
+      "title": "Payments shows every card and transfer attempt, apart from the ones that worked",
+      "why": "Not every attempt succeeds: cards are declined, transfers expire, customers close the page. Payments counts received money apart from attempts, and received apart from refunded and settled. You see the fee each payment cost and its status, so your books match what your payment provider paid out.",
+      "steps": [
+        "A payer tries to pay by card or transfer, from a link or an invoice.",
+        "Each attempt is listed with its amount, fee and status.",
+        "A successful one becomes a receipt on the customer's invoice.",
+        "You can follow a refund, a dispute or what has settled to your account."
+      ],
+      "forYou": {
+        "any": "{name} can tell the difference between money received and a failed try, and see what each cost in fees.",
+        "retail": "Check why a customer says they paid but the order still shows unpaid.",
+        "restaurant": "See which online orders were paid and which attempts were abandoned.",
+        "services": "See card fees on client payments over the month."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Check a payment that a customer says went through but the invoice still shows unpaid.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Compare the fees paid this month with what you collected.",
+          "example": "Shop · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Refund a card payment for a returned order and see it settle.",
+          "example": "Electronics shop · Ikeja"
+        },
+        {
+          "for": "services",
+          "text": "Follow a disputed card payment until it is settled.",
+          "example": "Agency · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

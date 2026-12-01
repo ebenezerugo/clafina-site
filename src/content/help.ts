@@ -119,5 +119,23 @@ export const HelpHome = z.strictObject({
   numbers: z.string(),
   noResults: z.string(),
   stillStuck: z.strictObject({ title: z.string(), body: z.string() }),
+  /** The words around a feature's use case (src/content/use-cases.ts). */
+  useCases: z.strictObject({
+    title: z.string(),
+    pageTitle: z.string(),
+    kind: z.string(),
+    rule: z.string(),
+    why: z.string(),
+    steps: z.string(),
+    forYou: z.string(),
+    likeYours: z.string(),
+    law: z.string(),
+    status: z.strictObject({ live: z.string(), 'not-yet': z.string(), info: z.string() }),
+    industries: z.strictObject({
+      any: z.string(), retail: z.string(), wholesale: z.string(), restaurant: z.string(), hotel: z.string(),
+      construction: z.string(), healthcare: z.string(), services: z.string(), manufacturing: z.string(),
+      farming: z.string(), education: z.string(), property: z.string(), events: z.string(),
+    }),
+  }),
 });
 export type HelpHome = z.infer<typeof HelpHome>;

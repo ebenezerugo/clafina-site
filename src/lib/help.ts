@@ -4,6 +4,7 @@ import type { Locale } from '@/config/locales';
 import { isOn } from '@/config/switches';
 import { loadContent } from '@/content/load';
 import { HelpCatalogue, HelpModuleGuide, type HelpArticle, type HelpModuleEntry } from '@/content/help';
+import { UseCaseFile } from '@/content/use-cases';
 import { appUrl, openInAppUrl } from '@/lib/links';
 import { visible } from '@/lib/visible';
 
@@ -40,4 +41,10 @@ export function guideFiles(root = 'content'): { locale: string; file: string }[]
     const dir = join(root, locale, 'help', 'guides');
     return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((file) => ({ locale, file })) : [];
   });
+}
+
+/** A module's use cases (`content/<locale>/help/use-cases/<module>.json`), English when the language has none. */
+export function helpUseCases(locale: Locale, module: string): UseCaseFile | null {
+  if (!existsSync(join('content', 'en', 'help', 'use-cases', `${module}.json`)) && !existsSync(join('content', locale, 'help', 'use-cases', `${module}.json`))) return null;
+  return loadContent(locale, `help/use-cases/${module}`, UseCaseFile);
 }

@@ -5,7 +5,9 @@ import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { localeEnabled } from '@/config/switches';
 import { loadContent } from '@/content/load';
 import { HelpHome } from '@/content/help';
-import { helpArticlePath, helpArticles, helpGuide, helpModulePath, helpModules, openPage } from '@/lib/help';
+import { helpArticlePath, helpArticles, helpGuide, helpModulePath, helpModules, helpUseCases, openPage } from '@/lib/help';
+import { UseCaseStoryView } from '@/components/help/UseCaseStoryView';
+import { forSite, pageBase } from '@/content/use-cases';
 import { HELP_LOCALES, localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { HeroAura } from '@/components/sections/ui';
@@ -23,7 +25,7 @@ async function resolve(params: Props['params']) {
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const m = helpModules(locale).find((x) => x.slug === module);
   if (!m) notFound();
-  return { locale, m, guide: helpGuide(locale, m.slug), c: loadContent(locale, 'help', HelpHome) };
+  return { locale, m, guide: helpGuide(locale, m.slug), cases: helpUseCases(locale, m.slug), c: loadContent(locale, 'help', HelpHome) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,8 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function HelpModulePage({ params }: Props) {
-  const { locale, m, guide, c } = await resolve(params);
+  const { locale, m, guide, cases, c } = await resolve(params);
   setRequestLocale(locale);
+  // A page's own stories: its catalogue page's, the patterns inside it (a tab) after.
+  const storiesOf = (href: string) => (cases?.pages ?? []).filter((s) => pageBase(s.page) === href);
   const t = await getTranslations({ locale });
   const articles = helpArticles(guide);
   const path = (p: string) => localePath(locale, p);
@@ -56,6 +60,7 @@ export default async function HelpModulePage({ params }: Props) {
           <nav aria-labelledby="toc-title" className="mt-8">
             <h2 id="toc-title" className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.onThisPage}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
+              {cases && <li><a href="#use-cases" className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 text-sm font-medium hover:border-ink">{c.useCases.title}</a></li>}
               {articles.length > 0 && <li><a href="#how-to" className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 text-sm font-medium hover:border-ink">{c.howTo}</a></li>}
               {m.groups.map((g, i) => <li key={g.heading}><a href={`#group-${i + 1}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 text-sm font-medium hover:border-ink">{g.heading}</a></li>)}
             </ul>
@@ -68,6 +73,15 @@ export default async function HelpModulePage({ params }: Props) {
           <div className="mx-auto max-w-4xl px-4 pt-14 sm:px-6">
             <h2 id="start-title" className="text-2xl font-extrabold tracking-tight">{c.moduleStart}</h2>
             <ol className="mt-5 grid list-decimal gap-3 ps-6">{guide.start.map((s) => <li key={s}>{s}</li>)}</ol>
+          </div>
+        </section>
+      )}
+
+      {cases && (
+        <section id="use-cases" aria-labelledby="use-cases-title">
+          <div className="mx-auto max-w-4xl px-4 pt-14 sm:px-6">
+            <h2 id="use-cases-title" className="text-2xl font-extrabold tracking-tight">{c.useCases.title}</h2>
+            <div className="mt-5"><UseCaseStoryView story={forSite(cases.story)} labels={c.useCases} heading="h3" /></div>
           </div>
         </section>
       )}
@@ -107,6 +121,12 @@ export default async function HelpModulePage({ params }: Props) {
                       <a href={openPage(p.href)} className="inline-flex min-h-11 shrink-0 items-center rounded-control border border-line px-4 text-sm font-semibold hover:bg-surface" aria-label={`${c.openInApp}: ${p.title}`}>{c.openInApp}</a>
                     </div>
                     <p className="mt-3">{p.help?.purpose ?? p.description}</p>
+                    {storiesOf(p.href).map((story) => (
+                      <div key={story.page} className="mt-5">
+                        <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.useCases.pageTitle}</p>
+                        <div className="mt-2"><UseCaseStoryView story={forSite(story)} labels={c.useCases} heading="h5" /></div>
+                      </div>
+                    ))}
                     {p.help?.tasks?.map((task) => (
                       <div key={task.label} className="mt-5">
                         <h5 className="font-semibold">{task.label}</h5>

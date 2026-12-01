@@ -6,6 +6,7 @@ import { checkScreenSpec } from '../src/content/screen-spec';
 import { ProductContent } from '../src/content/product';
 import { IndustryStory } from '../src/content/industry';
 import { HelpCatalogue, HelpModuleGuide, NAMED_SERVICES } from '../src/content/help';
+import { UseCaseFile, pageBase } from '../src/content/use-cases';
 import { DocContent, ExplainerContent, GuidesContent, SolutionContent } from '../src/content/pages';
 import { LOCALE_CODES, isLocale } from '../src/config/locales';
 import { SWITCHES, localeIndexed } from '../src/config/switches';
@@ -116,6 +117,59 @@ export function checkHelp(root: string): string[] {
   return problems;
 }
 
+/**
+ * Use cases: each file against the catalogue (its module, and every page a page of that module or inside one), with
+ * outside services named only in a country rule's `authority` and `scheme` (the app shows them; this site does not).
+ */
+export function checkUseCases(root: string): string[] {
+  const problems: string[] = [];
+  for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
+    const file = join(root, locale, 'help', 'catalogue.json');
+    const dir = join(root, locale, 'help', 'use-cases');
+    if (!existsSync(file) || !existsSync(dir)) continue;
+    const cat = HelpCatalogue.safeParse(JSON.parse(readFileSync(file, 'utf8')));
+    if (!cat.success) continue;
+    const modules = new Map(cat.data.sections.flatMap((s) => s.modules).map((m) => [m.slug, new Set(m.groups.flatMap((g) => g.pages.map((p) => p.href)))]));
+    const owner = new Map<string, string>();
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+      const where = `${locale}/help/use-cases/${f}`;
+      const data = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Json;
+      textProblems(where, data, '', false, problems);
+      const shown = JSON.stringify(data, (k, v) => (k === 'authority' || k === 'scheme' || k === 'sources' ? undefined : v));
+      const named = shown.match(NAMED_SERVICES);
+      if (named) problems.push(`${where} names "${named[0]}" outside a country rule's authority or scheme`);
+      if (/\bCommerce\b/.test(shown)) problems.push(`${where} says "Commerce": the product is Clafina`);
+      const slug = f.replace(/\.json$/, '');
+      const pages = modules.get(slug);
+      if (!pages) { problems.push(`${where} is not a module in the catalogue`); continue; }
+      // Each page belongs to this module, said even when the file's shape is wrong elsewhere.
+      const raw = (data as { pages?: unknown }).pages;
+      (Array.isArray(raw) ? raw : []).forEach((page: { page?: unknown }, i) => {
+        if (typeof page?.page === 'string' && !pages.has(pageBase(page.page))) problems.push(`${where} pages.${i} ${page.page} is not a page of this module`);
+      });
+      const u = UseCaseFile.safeParse(data);
+      if (!u.success) { problems.push(...u.error.issues.map((i) => `${where} ${i.path.join('.')}: ${i.message}`)); continue; }
+      if (u.data.module !== slug) problems.push(`${where} says module "${u.data.module}"`);
+      const stories = [u.data.story, ...u.data.pages];
+      stories.forEach((story, i) => {
+        const at = i === 0 ? 'story' : `pages.${i - 1}`;
+        const seen = new Set<string>();
+        for (const c of story.countries ?? []) {
+          if (seen.has(c.country)) problems.push(`${where} ${at} names ${c.country} twice`);
+          seen.add(c.country);
+        }
+        if (!story.scenarios.some((x) => x.for === 'any')) problems.push(`${where} ${at} has no scenario for any business`);
+      });
+      u.data.pages.forEach((page, i) => {
+        const before = owner.get(page.page);
+        if (before) problems.push(`${where} pages.${i} ${page.page} already has a story in ${before}`);
+        owner.set(page.page, where);
+      });
+    }
+  }
+  return problems;
+}
+
 /** Reading paths on Guides must point at how-tos that exist in the help centre. */
 export function checkGuides(root: string): string[] {
   const problems: string[] = [];
@@ -175,7 +229,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode()): strin
       else if (data.spec === 1) problems.push(...checkScreenSpec(data).map((p) => `${where} ${p}`));
     }
   }
-  problems.push(...checkHelp(root), ...checkGuides(root));
+  problems.push(...checkHelp(root), ...checkGuides(root), ...checkUseCases(root));
   if (mode === 'production') {
     problems.push(...translationGaps(root).filter((g) => isLocale(g.split('/')[0] ?? '') && localeIndexed(g.split('/')[0] as never)));
   }
