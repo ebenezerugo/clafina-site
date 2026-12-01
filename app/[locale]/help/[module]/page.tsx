@@ -7,7 +7,7 @@ import { loadContent } from '@/content/load';
 import { HelpHome } from '@/content/help';
 import { helpArticlePath, helpArticles, helpGuide, helpModulePath, helpModules, helpUseCases, openPage } from '@/lib/help';
 import { UseCaseStoryView } from '@/components/help/UseCaseStoryView';
-import { pageBase } from '@/content/use-cases';
+import { forSite, pageBase } from '@/content/use-cases';
 import { HELP_LOCALES, localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { HeroAura } from '@/components/sections/ui';
@@ -81,7 +81,7 @@ export default async function HelpModulePage({ params }: Props) {
         <section id="use-cases" aria-labelledby="use-cases-title">
           <div className="mx-auto max-w-4xl px-4 pt-14 sm:px-6">
             <h2 id="use-cases-title" className="text-2xl font-extrabold tracking-tight">{c.useCases.title}</h2>
-            <div className="mt-5"><UseCaseStoryView story={cases.story} labels={c.useCases} heading="h3" /></div>
+            <div className="mt-5"><UseCaseStoryView story={forSite(cases.story)} labels={c.useCases} heading="h3" /></div>
           </div>
         </section>
       )}
@@ -124,7 +124,7 @@ export default async function HelpModulePage({ params }: Props) {
                     {storiesOf(p.href).map((story) => (
                       <div key={story.page} className="mt-5">
                         <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.useCases.pageTitle}</p>
-                        <div className="mt-2"><UseCaseStoryView story={story} labels={c.useCases} heading="h5" /></div>
+                        <div className="mt-2"><UseCaseStoryView story={forSite(story)} labels={c.useCases} heading="h5" /></div>
                       </div>
                     ))}
                     {p.help?.tasks?.map((task) => (

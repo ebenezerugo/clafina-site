@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import type { HelpHome } from '@/content/help';
-import type { Industry, UseCaseStory } from '@/content/use-cases';
+import type { Industry, SiteStory } from '@/content/use-cases';
 
 type Kind = Industry | 'any';
 type Labels = HelpHome['useCases'];
@@ -12,13 +12,13 @@ const GENERAL: Record<string, string> = { name: 'your business', places: 'your p
 export const general = (text: string) => text.replace(/\{(\w+)\}/g, (_, key: string) => GENERAL[key] ?? '');
 
 /** The kinds of business a story says something of its own for, "any" first. */
-export function kindsOf(story: UseCaseStory): Kind[] {
+export function kindsOf(story: SiteStory): Kind[] {
   const told = new Set<Kind>(['any', ...(Object.keys(story.forYou) as Kind[]), ...story.scenarios.map((s) => s.for)]);
   return [...told].sort((a, b) => (a === 'any' ? -1 : b === 'any' ? 1 : 0));
 }
 
 /** The scenarios for one kind of business: its own first, then the general ones, three at most. */
-export function scenariosFor(story: UseCaseStory, kind: Kind) {
+export function scenariosFor(story: SiteStory, kind: Kind) {
   const own = story.scenarios.filter((s) => s.for === kind);
   const rest = story.scenarios.filter((s) => s.for !== kind && (s.for === 'any' || kind === 'any'));
   return [...own, ...rest].slice(0, 3);
@@ -29,7 +29,7 @@ export function scenariosFor(story: UseCaseStory, kind: Kind) {
  * business (chosen by tab), and where the law asks for it, each country under its own name. Authorities are named by
  * role here; the app names them.
  */
-export function UseCaseStoryView({ story, labels, heading }: { story: UseCaseStory; labels: Labels; heading: 'h3' | 'h5' }) {
+export function UseCaseStoryView({ story, labels, heading }: { story: SiteStory; labels: Labels; heading: 'h3' | 'h5' }) {
   const id = useId();
   const kinds = kindsOf(story);
   const [kind, setKind] = useState<Kind>('any');

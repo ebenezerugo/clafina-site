@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkUseCases } from '../../scripts/check-content';
-import { pageBase } from '../../src/content/use-cases';
+import { forSite, pageBase } from '../../src/content/use-cases';
 import { makeTempDir } from '../helpers/tmp';
 
 const catalogue = readFileSync('content/en/help/catalogue.json', 'utf8');
@@ -53,5 +53,12 @@ describe('use cases', () => {
   it('reads a pattern’s page as the catalogue page it sits in', () => {
     expect(pageBase('/admin/channels/:id?tab=fiscal-items')).toBe('/admin/channels');
     expect(pageBase('/sales/invoices')).toBe('/sales/invoices');
+  });
+
+  it('gives the site no authority’s or scheme’s name, only its role', () => {
+    const shown = JSON.stringify(forSite(story() as never));
+    expect(shown).not.toContain('Kenya Revenue Authority');
+    expect(shown).not.toContain('eTIMS');
+    expect(shown).toContain("Kenya's tax authority");
   });
 });

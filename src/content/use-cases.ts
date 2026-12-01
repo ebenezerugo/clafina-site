@@ -114,3 +114,10 @@ export function pageBase(pattern: string): string {
   const at = path.indexOf('/:');
   return at === -1 ? path : path.slice(0, at) || '/';
 }
+
+/** A story as this site may show it: every country rule by its role only, its authority's and scheme's names left out. */
+export type SiteStory = Omit<UseCaseStory, 'countries'> & { countries?: Omit<z.infer<typeof CountryRule>, 'authority' | 'scheme'>[] };
+export function forSite<T extends UseCaseStory>(story: T): Omit<T, 'countries'> & Pick<SiteStory, 'countries'> {
+  const { countries, ...rest } = story;
+  return countries ? { ...rest, countries: countries.map(({ authority: _a, scheme: _s, ...rule }) => rule) } : rest;
+}
