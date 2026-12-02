@@ -52,7 +52,31 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-not-listed",
+          "symptom": "An account is missing from my chart",
+          "cause": "Inactive accounts are hidden until you show them, and a chart with no accounts at all means the books were not opened yet.",
+          "steps": [
+            {
+              "lead": "Press Show inactive",
+              "rest": "on Chart of accounts.",
+              "see": "Inactive and Blocked accounts are listed, marked on the row."
+            },
+            {
+              "lead": "Open the books",
+              "rest": "under Finance if there are no accounts at all.",
+              "see": "Opening the books makes the chart from a template."
+            }
+          ],
+          "words": [
+            "account hidden",
+            "chart of accounts empty",
+            "missing ledger account"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/journals",
@@ -62,7 +86,128 @@
         "finance/journals/:id/edit",
         "finance/journals/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "journal-not-balanced",
+          "symptom": "I cannot send my journal entry",
+          "cause": "An entry needs at least two lines, each a debit or a credit and never both, and it must balance, sit in an open period and use accounts that take postings. Check before you send says which is not true.",
+          "steps": [
+            {
+              "lead": "Read Check before you send",
+              "rest": "on the entry.",
+              "see": "It says whether the entry balances, the period is open and every account takes postings."
+            },
+            {
+              "lead": "Put right what it names:",
+              "rest": "add the missing line, correct an amount, or choose another account.",
+              "see": "The check shows nothing wrong."
+            },
+            {
+              "lead": "Press Save and send for approval",
+              "rest": "",
+              "see": "The entry is sent, or approved as it is sent when no approver is needed."
+            }
+          ],
+          "words": [
+            "journal does not balance",
+            "debits credits not equal",
+            "cannot submit journal"
+          ]
+        },
+        {
+          "key": "journal-period",
+          "symptom": "Posting says no period holds the date, or the period is closed",
+          "cause": "Every entry lands in a fiscal period. The date you gave is in a year that has not been made, or in a period that is closed, so nothing can be posted into it.",
+          "steps": [
+            {
+              "lead": "Open Fiscal calendar",
+              "rest": "and find the date the document carries.",
+              "see": "The year and its periods are listed, each open or closed."
+            },
+            {
+              "lead": "Make the fiscal year",
+              "rest": "if no period holds the date.",
+              "see": "The year's periods are listed."
+            },
+            {
+              "lead": "Press Reopen the period",
+              "rest": "if the period is closed and may be reopened. A locked period is permanently closed, so change the document's date to an open period instead.",
+              "see": "The period shows as open."
+            },
+            {
+              "lead": "Post the document again",
+              "rest": "",
+              "see": "It posts into the period."
+            }
+          ],
+          "codes": [
+            "LOCKED"
+          ],
+          "words": [
+            "period closed",
+            "no fiscal period",
+            "cannot post to closed period",
+            "wrong date period"
+          ]
+        },
+        {
+          "key": "journal-waiting",
+          "symptom": "I cannot post my journal entry yet",
+          "cause": "Only an approved entry can be posted. When no approval policy asks for an entry like yours, it is approved as it is sent; otherwise it waits for an approver.",
+          "steps": [
+            {
+              "lead": "Open the entry",
+              "rest": "and look at its status.",
+              "see": "It shows as draft, waiting for approval or approved."
+            },
+            {
+              "lead": "Send it for approval",
+              "rest": "if it is a draft, or ask the approver if it is waiting.",
+              "see": "The entry shows as approved."
+            },
+            {
+              "lead": "Press Post.",
+              "rest": "",
+              "see": "The entry is in the ledger and every report."
+            }
+          ],
+          "words": [
+            "journal pending",
+            "cannot post journal"
+          ]
+        },
+        {
+          "key": "journal-wrong",
+          "symptom": "I posted an entry that is wrong",
+          "cause": "A posted entry is never changed. It is undone by another entry with the debits and credits swapped.",
+          "steps": [
+            {
+              "lead": "Open the posted entry",
+              "rest": "",
+              "see": "It shows as posted."
+            },
+            {
+              "lead": "Press Reverse the entry",
+              "rest": "",
+              "see": "A new entry with debits and credits swapped is made."
+            },
+            {
+              "lead": "Write the right entry",
+              "rest": "as a new one and post it.",
+              "see": "The ledger shows the right figures."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "correct posted journal",
+            "undo journal",
+            "edit posted entry"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/adjustments",
@@ -85,17 +230,179 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "note-posted-edit",
+          "symptom": "I cannot change a credit or debit note",
+          "cause": "Only a draft can be edited. A posted note is part of the books and is undone by another entry.",
+          "steps": [
+            {
+              "lead": "Open the note",
+              "rest": "and look at its status.",
+              "see": "It shows as draft or posted."
+            },
+            {
+              "lead": "For a draft,",
+              "rest": "edit it and save.",
+              "see": "The changes are kept."
+            },
+            {
+              "lead": "For a posted note,",
+              "rest": "press Reverse the note and make a new one.",
+              "see": "The reversal and the new note are listed."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "edit posted credit note",
+            "correct credit note"
+          ]
+        },
+        {
+          "key": "note-no-effect",
+          "symptom": "My credit note did not lower what is owed",
+          "cause": "A note changes what is owed only once it is approved, posted and applied to invoices. A credit note takes it off what is owed; a debit note adds to it.",
+          "steps": [
+            {
+              "lead": "Open the note",
+              "rest": "and look at its status and the invoices it applies to.",
+              "see": "It shows as draft, waiting for approval or posted."
+            },
+            {
+              "lead": "Press Save and send for approval,",
+              "rest": "then Post and apply once approved.",
+              "see": "The note shows as posted."
+            },
+            {
+              "lead": "Open the invoice",
+              "rest": "",
+              "see": "Its amount owed has changed."
+            }
+          ],
+          "words": [
+            "credit note not applied",
+            "invoice still owed after credit"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/books",
       "purpose": "Which books are open, and when posting happens.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-posting-account",
+          "symptom": "Posting says no account is set",
+          "cause": "A document posts each kind of amount to the account set for that role in Posting accounts. When a role has no account, posting stops and the message names the role.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "and note the role it names, such as goods received not invoiced.",
+              "see": "The message names the role with no account."
+            },
+            {
+              "lead": "Open Books and posting",
+              "rest": "under Finance and find Posting accounts.",
+              "see": "Each role is listed with the account it posts to."
+            },
+            {
+              "lead": "Choose an account",
+              "rest": "for the role the message named, and save.",
+              "see": "The role shows its account."
+            },
+            {
+              "lead": "Post the document again",
+              "rest": "",
+              "see": "It posts, and the amount lands on the account you chose."
+            }
+          ],
+          "words": [
+            "no account set",
+            "posting account missing",
+            "cannot post no ledger account"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/fiscal-calendar",
       "purpose": "Your financial years and periods, open or closed.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "period-closed-or-missing",
+          "symptom": "Posting says no period holds the date, or the period is closed",
+          "cause": "Every entry lands in a fiscal period. The date you gave is in a year that has not been made, or in a period that is closed, so nothing can be posted into it.",
+          "steps": [
+            {
+              "lead": "Open Fiscal calendar",
+              "rest": "and find the date the document carries.",
+              "see": "The year and its periods are listed, each open or closed."
+            },
+            {
+              "lead": "Make the fiscal year",
+              "rest": "if no period holds the date.",
+              "see": "The year's periods are listed."
+            },
+            {
+              "lead": "Press Reopen the period",
+              "rest": "if the period is closed and may be reopened. A locked period is permanently closed, so change the document's date to an open period instead.",
+              "see": "The period shows as open."
+            },
+            {
+              "lead": "Post the document again",
+              "rest": "",
+              "see": "It posts into the period."
+            }
+          ],
+          "codes": [
+            "LOCKED"
+          ],
+          "words": [
+            "period closed",
+            "no fiscal period",
+            "cannot post to closed period",
+            "wrong date period"
+          ]
+        },
+        {
+          "key": "period-will-not-close",
+          "symptom": "I cannot close a period",
+          "cause": "The checklist beside each period must read Yes before it can be closed, or you close it anyway with a reason. To close the year, every period in it must be closed first.",
+          "steps": [
+            {
+              "lead": "Open Fiscal calendar",
+              "rest": "and choose the period.",
+              "see": "The checklist shows each check as Yes or No."
+            },
+            {
+              "lead": "Press Put it right",
+              "rest": "beside each No.",
+              "see": "The screen that fixes it opens."
+            },
+            {
+              "lead": "Press Close",
+              "rest": "with the period's name once it says Ready to close. Or press Close anyway, with a reason.",
+              "see": "Nothing more can be posted into the period."
+            },
+            {
+              "lead": "Close every period",
+              "rest": "before pressing Close the year.",
+              "see": "The year's profit moves to retained earnings."
+            }
+          ],
+          "words": [
+            "close month",
+            "cannot close year",
+            "open periods",
+            "close anyway"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/dimensions",
@@ -113,7 +420,43 @@
     {
       "page": "/finance/tax",
       "purpose": "Tax collected and paid, ready to file.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-taken-off-refused",
+          "symptom": "It will not take the tax off a line",
+          "cause": "Your tax settings need an approval before tax is taken off a line the rules charge it on. The approval covers one change, for one customer or supplier, item and tax, and can be used once.",
+          "steps": [
+            {
+              "lead": "Ask for an approval",
+              "rest": "and say why.",
+              "see": "The request is listed in Approvals."
+            },
+            {
+              "lead": "Wait until it is approved,",
+              "rest": "then save the document.",
+              "see": "The line is saved without the tax."
+            },
+            {
+              "lead": "If a tax warning shows,",
+              "rest": "read it and acknowledge it if the choice is right.",
+              "see": "The document saves."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "remove tax",
+            "tax override",
+            "zero tax line",
+            "tax exempt approval"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/intercompany",
@@ -128,12 +471,66 @@
         "finance/consolidation/rates",
         "finance/consolidation/structure"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "not-in-group",
+          "symptom": "Consolidation says my organisation is not in a group",
+          "cause": "Group tools, such as consolidation, work only for organisations that belong to a group of companies.",
+          "steps": [
+            {
+              "lead": "Open Consolidation",
+              "rest": "under Finance.",
+              "see": "The page says the organisation is not in a group."
+            },
+            {
+              "lead": "Ask your administrator",
+              "rest": "to link the companies, or use the organisation's own reports.",
+              "see": "The group's companies are listed once they are linked."
+            }
+          ],
+          "codes": [
+            "NOT_IN_GROUP"
+          ],
+          "words": [
+            "no group",
+            "consolidate companies",
+            "group reports"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/reports",
       "purpose": "Profit and loss, balance sheet and the other finance reports.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "export-too-large",
+          "symptom": "An export says there are too many rows",
+          "cause": "A single export holds up to 20,000 rows, so the file stays complete and opens in your tools. Nothing was exported.",
+          "steps": [
+            {
+              "lead": "Narrow the dates",
+              "rest": "or the filters on the report.",
+              "see": "The report shows fewer rows."
+            },
+            {
+              "lead": "Export again.",
+              "rest": "If you need more, export in parts, for example one month at a time.",
+              "see": "The file is downloaded."
+            }
+          ],
+          "codes": [
+            "EXPORT_TOO_LARGE"
+          ],
+          "words": [
+            "download too big",
+            "export limit",
+            "20000 rows"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/audit",

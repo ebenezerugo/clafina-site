@@ -8,7 +8,7 @@ new gap, and the lists below are the gaps still to write.
 | --- | ---: | ---: | ---: |
 | Screens of the web app | 797 | 797 | 100 in 100 |
 | Menu pages, listed | 464 | 464 | 100 in 100 |
-| Menu pages, complete | 50 | 464 | 10.8 in 100 |
+| Menu pages, complete | 95 | 464 | 20.5 in 100 |
 | Permissions | 836 | 836 | 100 in 100 |
 | Refusals | 0 | 0 | 0 in 100 |
 | Phone screens | 25 | 91 | 27.5 in 100 |
@@ -116,21 +116,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/conversations`: problems
 - `/support/appointments`: problems
 - `/procurement/overview`: how-to, problems
-- `/procurement/requisitions`: problems
-- `/procurement/rfqs`: problems
-- `/procurement/orders`: problems
-- `/procurement/grns`: problems
-- `/procurement/inspections`: problems
-- `/procurement/returns`: problems
-- `/suppliers`: problems
 - `/payables/overview`: how-to, problems
-- `/payables/bills`: problems
-- `/payables/recurring-bills`: problems
-- `/payables/due`: problems
-- `/payables/exceptions`: problems
-- `/payables/received-not-billed`: problems
-- `/payables/statement-checks`: problems
-- `/payables/payments`: problems
 - `/products/categories`: how-to
 - `/products/brands`: how-to
 - `/inventory/types`: how-to
@@ -350,28 +336,19 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/finance/receive/other`: how-to
 - `/finance/payment-links`: how-to
 - `/finance/payments`: how-to
-- `/finance/treasury/accounts`: problems
-- `/finance/banks`: how-to, problems
-- `/finance/transfers`: problems
+- `/finance/banks`: how-to
 - `/finance/cash-flow`: how-to, problems
-- `/finance/statements`: problems
-- `/finance/statement-feeds`: problems
-- `/finance/reconciliation`: problems
 - `/finance/transactions`: how-to, problems
 - `/finance/budgets`: problems
 - `/finance/obligations`: how-to, problems
 - `/finance/loans`: problems
-- `/finance/accounts`: how-to, problems
-- `/finance/journals`: problems
-- `/finance/adjustments`: problems
-- `/finance/books`: how-to, problems
-- `/finance/fiscal-calendar`: problems
+- `/finance/accounts`: how-to
+- `/finance/books`: how-to
 - `/finance/dimensions`: how-to, problems
 - `/finance/currencies`: how-to, problems
-- `/finance/tax`: how-to, problems
+- `/finance/tax`: how-to
 - `/finance/intercompany`: how-to, problems
-- `/finance/consolidation`: how-to, problems
-- `/finance/reports`: problems
+- `/finance/consolidation`: how-to
 - `/finance/audit`: how-to, problems
 - `/insights/executive`: problems
 - `/insights/profitability`: problems
@@ -381,30 +358,18 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/insights/operations`: how-to, problems
 - `/insights/risk`: problems
 - `/insights/forecast`: how-to, problems
-- `/hr/staff`: problems
-- `/hr/change-requests`: problems
 - `/hr/departments`: problems
 - `/hr/teams`: how-to, problems
 - `/hr/job-functions`: how-to, problems
-- `/hr/compliance`: problems
-- `/hr/attendance`: problems
-- `/hr/rota`: how-to, problems
-- `/hr/rotations`: problems
+- `/hr/rota`: how-to
 - `/hr/shifts`: how-to, problems
-- `/hr/holidays`: problems
-- `/hr/leave/requests`: problems
-- `/hr/leave/entitlements`: how-to, problems
+- `/hr/leave/entitlements`: how-to
 - `/hr/leave/categories`: problems
-- `/hr/performance/cycles`: problems
-- `/hr/performance/reviews`: problems
 - `/hr/performance/goals`: how-to, problems
 - `/hr/performance/competencies`: how-to, problems
-- `/hr/payroll/runs`: problems
-- `/hr/payroll/payslips`: how-to, problems
-- `/hr/payroll/periods`: how-to, problems
-- `/hr/payroll/groups`: problems
-- `/hr/payroll/structures`: problems
-- `/hr/payroll/components`: how-to, problems
+- `/hr/payroll/payslips`: how-to
+- `/hr/payroll/periods`: how-to
+- `/hr/payroll/components`: how-to
 - `/hr/payroll/grades`: how-to, problems
 - `/hr/payroll/tax-tables`: how-to, problems
 - `/hr/overview`: how-to, problems
@@ -459,11 +424,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/network/returns`: how-to, problems
 - `/network/einvoicing`: how-to, problems
 - `/network/reports`: how-to, problems
-- `/people/members`: problems
-- `/people/roles`: problems
-- `/people/groups`: how-to, problems
-- `/people/approvals`: problems
-- `/approvals`: problems
+- `/people/groups`: how-to
 - `/studio`: how-to, problems
 - `/studio/brand`: problems
 - `/studio/documents`: problems
@@ -473,14 +434,8 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/studio/emails/templates`: problems
 - `/studio/blocks`: problems
 - `/studio/labels`: problems
-- `/admin/general`: problems
-- `/admin/locations`: problems
-- `/packs`: problems
-- `/packs/features`: problems
-- `/admin/appearance`: problems
 - `/admin/usage-sharing`: how-to, problems
-- `/admin/security`: how-to, problems
-- `/admin/verification`: problems
+- `/admin/security`: how-to
 - `/admin/numbering`: problems
 - `/admin/document-settings`: problems
 - `/admin/notifications`: how-to, problems
