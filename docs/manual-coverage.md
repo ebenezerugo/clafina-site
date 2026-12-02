@@ -8,7 +8,7 @@ new gap, and the lists below are the gaps still to write.
 | --- | ---: | ---: | ---: |
 | Screens of the web app | 797 | 797 | 100 in 100 |
 | Menu pages, listed | 464 | 464 | 100 in 100 |
-| Menu pages, complete | 54 | 464 | 11.6 in 100 |
+| Menu pages, complete | 212 | 464 | 45.7 in 100 |
 | Permissions | 836 | 836 | 100 in 100 |
 | Refusals | 0 | 0 | 0 in 100 |
 | Phone screens | 25 | 91 | 27.5 in 100 |
@@ -90,73 +90,29 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Pages not yet complete
 
-- `/dashboard`: problems
-- `/inbox`: problems
-- `/mail`: how-to, problems
-- `/reports`: problems
+- `/mail`: how-to
 - `/capture`: problems
 - `/sales/home`: how-to, problems
-- `/sales/quotations`: problems
-- `/sales/proformas`: problems
-- `/sales/orders`: problems
-- `/sales/waybills`: problems
-- `/sales/invoices`: problems
-- `/sales/recurring-invoices`: problems
-- `/sales/receipts`: problems
-- `/sales/refunds`: problems
-- `/sales/gift-cards`: how-to, problems
-- `/sales/gift-cards/expired`: how-to, problems
-- `/pricing`: how-to, problems
-- `/tax`: how-to, problems
-- `/sales/discount-policies`: problems
+- `/sales/gift-cards`: how-to
+- `/sales/gift-cards/expired`: how-to
+- `/pricing`: how-to
+- `/tax`: how-to
 - `/customers/home`: how-to, problems
-- `/customers/contacts`: problems
-- `/customers/organisations`: how-to, problems
-- `/customers/restricted`: how-to, problems
-- `/customers/accounts`: how-to, problems
+- `/customers/organisations`: how-to
+- `/customers/restricted`: how-to
+- `/customers/accounts`: how-to
 - `/customers/activities`: problems
 - `/customers/lists`: problems
-- `/customers/deals`: problems
-- `/customers/pipelines`: problems
-- `/loyalty/scheme`: problems
-- `/loyalty/tiers`: how-to, problems
-- `/loyalty/enrollments`: problems
-- `/loyalty/points`: how-to, problems
+- `/loyalty/tiers`: how-to
+- `/loyalty/points`: how-to
 - `/procurement/overview`: how-to, problems
-- `/procurement/requisitions`: problems
-- `/procurement/rfqs`: problems
-- `/procurement/orders`: problems
-- `/procurement/grns`: problems
-- `/procurement/inspections`: problems
-- `/procurement/returns`: problems
-- `/suppliers`: problems
 - `/payables/overview`: how-to, problems
-- `/payables/bills`: problems
-- `/payables/recurring-bills`: problems
-- `/payables/due`: problems
-- `/payables/exceptions`: problems
-- `/payables/received-not-billed`: problems
-- `/payables/statement-checks`: problems
-- `/payables/payments`: problems
-- `/products`: problems
-- `/products/service-items`: problems
-- `/products/categories`: how-to, problems
-- `/products/brands`: how-to, problems
-- `/products/units`: problems
-- `/products/price-books`: problems
-- `/products/price-changes`: problems
-- `/inventory`: problems
-- `/inventory/levels`: problems
-- `/inventory/transfers`: problems
-- `/inventory/type-transfers`: problems
-- `/inventory/counts`: problems
-- `/inventory/adjustment-requests`: problems
-- `/inventory/types`: how-to, problems
-- `/inventory/classes`: problems
-- `/projects`: how-to, problems
+- `/products/categories`: how-to
+- `/products/brands`: how-to
+- `/inventory/types`: how-to
+- `/projects`: how-to
 - `/projects/all`: problems
-- `/projects/approvals`: problems
-- `/projects/settings`: how-to, problems
+- `/projects/settings`: how-to
 - `/manufacturing/work-orders`: how-to
 - `/manufacturing/shop-floor`: how-to, problems
 - `/manufacturing/tasks`: how-to
@@ -188,39 +144,25 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/reports/maintenance/preventive`: how-to, problems
 - `/reports/materials/requirements`: how-to, problems
 - `/reports/materials/late-deliveries`: how-to, problems
-- `/assets`: how-to, problems
-- `/assets/register`: problems
-- `/assets/places`: problems
+- `/assets`: how-to
 - `/assets/bundles`: how-to, problems
-- `/assets/transfers`: problems
-- `/assets/fleet`: problems
 - `/assets/telemetry`: how-to, problems
-- `/assets/work-orders`: problems
-- `/assets/maintenance/schedules`: problems
 - `/assets/damage`: problems
 - `/assets/warranties`: problems
-- `/assets/contracts`: how-to, problems
+- `/assets/contracts`: how-to
 - `/assets/construction`: problems
-- `/assets/acquisition`: problems
-- `/assets/depreciation`: problems
-- `/assets/valuations`: problems
-- `/assets/insurance`: problems
 - `/assets/budgets`: how-to, problems
 - `/assets/replacement`: how-to, problems
-- `/assets/verification`: problems
 - `/assets/utilisation`: how-to, problems
 - `/assets/floor`: how-to, problems
-- `/assets/returns`: problems
 - `/assets/losses`: problems
 - `/assets/reinstatements`: how-to, problems
-- `/assets/disposals`: problems
 - `/assets/ask`: how-to, problems
 - `/assets/predictions`: how-to, problems
 - `/assets/anomalies`: how-to, problems
 - `/assets/documents`: how-to, problems
 - `/assets/photo-checks`: how-to, problems
 - `/reports/dashboards/asset`: how-to, problems
-- `/assets/categories`: problems
 - `/assets/classes`: how-to, problems
 - `/assets/statuses`: how-to, problems
 - `/reports/asset/register`: how-to, problems
@@ -237,26 +179,10 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/reports/asset/fleet`: how-to, problems
 - `/reports/asset/anomalies`: how-to, problems
 - `/reports/asset/lifecycle`: how-to, problems
-- `/restaurant/floor`: how-to, problems
-- `/restaurant/sold-out`: problems
-- `/restaurant/service`: how-to, problems
-- `/restaurant/waste`: problems
-- `/restaurant/tips`: problems
-- `/restaurant/menus`: problems
-- `/restaurant/prices`: problems
-- `/restaurant/kitchen`: problems
-- `/restaurant/recipes`: problems
-- `/restaurant/option-groups`: problems
-- `/restaurant/floor-plan`: problems
-- `/restaurant/settings`: how-to, problems
-- `/accommodation/front-desk`: problems
-- `/accommodation/room-rack`: problems
-- `/accommodation/housekeeping`: problems
-- `/accommodation/folios`: problems
-- `/accommodation/groups`: problems
-- `/accommodation/rates`: problems
-- `/accommodation/channels`: how-to, problems
-- `/accommodation/night-audit`: problems
+- `/restaurant/floor`: how-to
+- `/restaurant/service`: how-to
+- `/restaurant/settings`: how-to
+- `/accommodation/channels`: how-to
 - `/field-service/dispatch`: problems
 - `/field-service/jobs`: problems
 - `/field-service/checklists`: problems
@@ -308,10 +234,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/fundraising/volunteers`: problems
 - `/fundraising/volunteer-shifts`: problems
 - `/fundraising/volunteer-hours`: problems
-- `/distribution/routes`: problems
-- `/distribution/settlement`: problems
 - `/distribution/empties`: how-to, problems
-- `/distribution/storage`: problems
 - `/construction/billing`: problems
 - `/construction/diary`: problems
 - `/construction/snags`: how-to, problems
@@ -337,128 +260,69 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/classes/packs`: problems
 - `/classes/pay`: how-to, problems
 - `/bookings/timeline`: how-to, problems
-- `/bookings/day-sheet`: problems
-- `/bookings/reservations`: problems
-- `/bookings/waitlist`: problems
-- `/bookings/blocks`: problems
 - `/bookings/setup/resources`: problems
-- `/bookings/setup/offers`: problems
-- `/bookings/setup/hours`: problems
-- `/bookings/setup/pages`: problems
-- `/bookings/setup/rules`: problems
 - `/events`: how-to, problems
 - `/events/orders`: problems
 - `/events/check-in`: problems
 - `/events/venues`: problems
 - `/finance/overview`: how-to, problems
-- `/finance/wallets`: how-to, problems
-- `/finance/spend/bills`: problems
-- `/finance/spend/cards`: problems
-- `/finance/spend/company-expenses`: problems
-- `/finance/wallets/foreign-accounts`: problems
-- `/finance/wallets/stablecoin`: problems
-- `/finance/spend/payment-requests`: problems
-- `/finance/spend/batches`: problems
-- `/finance/spend/recurring`: problems
+- `/finance/wallets`: how-to
 - `/finance/schedules`: how-to, problems
-- `/finance/spend/expenses`: problems
-- `/finance/spend/beneficiaries`: problems
-- `/finance/receive/receipts`: how-to, problems
-- `/finance/receive/unidentified`: problems
-- `/finance/receive/virtual-accounts`: how-to, problems
-- `/finance/receive/other`: how-to, problems
-- `/finance/payment-links`: how-to, problems
-- `/finance/payments`: how-to, problems
-- `/finance/treasury/accounts`: problems
-- `/finance/banks`: how-to, problems
-- `/finance/transfers`: problems
+- `/finance/receive/receipts`: how-to
+- `/finance/receive/virtual-accounts`: how-to
+- `/finance/receive/other`: how-to
+- `/finance/payment-links`: how-to
+- `/finance/payments`: how-to
+- `/finance/banks`: how-to
 - `/finance/cash-flow`: how-to, problems
-- `/finance/statements`: problems
-- `/finance/statement-feeds`: problems
-- `/finance/reconciliation`: problems
 - `/finance/transactions`: how-to, problems
 - `/finance/obligations`: how-to, problems
-- `/finance/accounts`: how-to, problems
-- `/finance/journals`: problems
-- `/finance/adjustments`: problems
-- `/finance/books`: how-to, problems
-- `/finance/fiscal-calendar`: problems
+- `/finance/accounts`: how-to
+- `/finance/books`: how-to
 - `/finance/dimensions`: how-to, problems
 - `/finance/currencies`: how-to, problems
-- `/finance/tax`: how-to, problems
+- `/finance/tax`: how-to
 - `/finance/intercompany`: how-to, problems
-- `/finance/consolidation`: how-to, problems
-- `/finance/reports`: problems
+- `/finance/consolidation`: how-to
 - `/finance/audit`: how-to, problems
-- `/insights/executive`: problems
-- `/insights/profitability`: problems
-- `/insights/cash-flow`: problems
 - `/insights/working-capital`: how-to, problems
-- `/insights/customer`: problems
 - `/insights/operations`: how-to, problems
 - `/insights/risk`: problems
 - `/insights/forecast`: how-to, problems
-- `/hr/staff`: problems
-- `/hr/change-requests`: problems
 - `/hr/departments`: problems
 - `/hr/teams`: how-to, problems
 - `/hr/job-functions`: how-to, problems
-- `/hr/compliance`: problems
-- `/hr/attendance`: problems
-- `/hr/rota`: how-to, problems
-- `/hr/rotations`: problems
+- `/hr/rota`: how-to
 - `/hr/shifts`: how-to, problems
-- `/hr/holidays`: problems
-- `/hr/leave/requests`: problems
-- `/hr/leave/entitlements`: how-to, problems
+- `/hr/leave/entitlements`: how-to
 - `/hr/leave/categories`: problems
-- `/hr/performance/cycles`: problems
-- `/hr/performance/reviews`: problems
 - `/hr/performance/goals`: how-to, problems
 - `/hr/performance/competencies`: how-to, problems
-- `/hr/payroll/runs`: problems
-- `/hr/payroll/payslips`: how-to, problems
-- `/hr/payroll/periods`: how-to, problems
-- `/hr/payroll/groups`: problems
-- `/hr/payroll/structures`: problems
-- `/hr/payroll/components`: how-to, problems
+- `/hr/payroll/payslips`: how-to
+- `/hr/payroll/periods`: how-to
+- `/hr/payroll/components`: how-to
 - `/hr/payroll/grades`: how-to, problems
 - `/hr/payroll/tax-tables`: how-to, problems
 - `/hr/overview`: how-to, problems
 - `/hr/analytics`: how-to, problems
-- `/messages`: problems
-- `/meet`: problems
-- `/announcements`: problems
-- `/messaging`: problems
-- `/admin/channels`: problems
-- `/sending`: problems
-- `/email`: how-to, problems
+- `/email`: how-to
 - `/reports/dashboards/communication`: how-to, problems
 - `/reports/communication/messages`: how-to, problems
 - `/reports/communication/conversations`: how-to, problems
 - `/reports/communication/audit`: how-to, problems
-- `/drive`: problems
 - `/drive/shared`: problems
 - `/drive/workspaces`: how-to, problems
 - `/drive/recent`: how-to, problems
 - `/drive/starred`: how-to, problems
 - `/drive/search`: how-to, problems
-- `/drive/trash`: problems
 - `/drive/shared-with-me`: how-to, problems
 - `/drive/shared-by-me`: problems
-- `/drive/links`: problems
-- `/drive/requests`: problems
-- `/drive/inbox`: problems
 - `/drive/tasks`: how-to, problems
-- `/drive/signatures`: problems
 - `/drive/templates`: problems
 - `/drive/activity`: how-to, problems
 - `/drive/storage`: how-to, problems
 - `/drive/organise`: how-to, problems
-- `/calendar`: problems
-- `/calendar/links`: problems
-- `/calendar/types`: how-to, problems
-- `/calendar/availability`: problems
+- `/calendar/types`: how-to
 - `/network/overview`: how-to, problems
 - `/network/group`: how-to
 - `/network/sent`: how-to
@@ -467,33 +331,11 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/network/returns`: how-to
 - `/network/einvoicing`: how-to, problems
 - `/network/reports`: how-to, problems
-- `/people/members`: problems
-- `/people/roles`: problems
-- `/people/groups`: how-to, problems
-- `/people/approvals`: problems
-- `/approvals`: problems
-- `/studio`: how-to, problems
-- `/studio/brand`: problems
-- `/studio/documents`: problems
-- `/studio/emails`: problems
-- `/studio/storefronts`: problems
-- `/studio/publishing`: problems
-- `/studio/emails/templates`: problems
-- `/studio/blocks`: problems
-- `/studio/labels`: problems
-- `/admin/general`: problems
-- `/admin/locations`: problems
-- `/packs`: problems
-- `/packs/features`: problems
-- `/admin/appearance`: problems
+- `/people/groups`: how-to
+- `/studio`: how-to
 - `/admin/usage-sharing`: how-to, problems
-- `/admin/security`: how-to, problems
-- `/admin/verification`: problems
-- `/admin/numbering`: problems
-- `/admin/document-settings`: problems
+- `/admin/security`: how-to
 - `/admin/notifications`: how-to, problems
-- `/settings/notifications/digest`: problems
-- `/settings/notifications/milestones`: problems
 - `/admin/integrations`: how-to
 - `/admin/payments`: how-to
 - `/admin/shared-links`: how-to

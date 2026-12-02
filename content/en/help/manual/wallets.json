@@ -34,7 +34,97 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "wallets-not-set-up",
+          "symptom": "Wallets say they are not set up",
+          "cause": "Wallets are switched on for the organisation in its settings, and the wallet service must answer. Until then no wallet can be shown or paid from.",
+          "steps": [
+            {
+              "lead": "Open Settings, then Integrations, then Wallets",
+              "rest": "and switch wallets on.",
+              "see": "Wallets are on."
+            },
+            {
+              "lead": "Try again",
+              "rest": "in a little while if the wallet service could not be reached.",
+              "see": "Your wallets are listed."
+            }
+          ],
+          "codes": [
+            "UNAVAILABLE"
+          ],
+          "words": [
+            "wallet service not reached",
+            "cannot see wallets",
+            "wallets not available"
+          ]
+        },
+        {
+          "key": "wallet-not-in-books",
+          "symptom": "I cannot pay from a wallet because it is not in the books",
+          "cause": "A wallet pays only when its currency is one of your currencies and the books are open, so every payment can be recorded.",
+          "steps": [
+            {
+              "lead": "Open the books under Finance",
+              "rest": "and check they are open.",
+              "see": "The books are open."
+            },
+            {
+              "lead": "Add the wallet's currency",
+              "rest": "to your currencies.",
+              "see": "The currency is listed."
+            },
+            {
+              "lead": "Pay again.",
+              "rest": "",
+              "see": "The payment can be made from the wallet."
+            }
+          ],
+          "words": [
+            "wallet currency not in books",
+            "cannot pay from wallet",
+            "wallet posting"
+          ]
+        },
+        {
+          "key": "wallet-needs-another-approver",
+          "symptom": "Money cannot leave the wallet until someone else approves it",
+          "cause": "Wallet money that leaves needs an approval, and the person who asked cannot approve it. An approval that was already decided cannot be cancelled, and a change is refused while items wait for approval.",
+          "steps": [
+            {
+              "lead": "Open Approvals",
+              "rest": "and find the item.",
+              "see": "The wallet item, waiting."
+            },
+            {
+              "lead": "Ask another approver",
+              "rest": "to approve it.",
+              "see": "The item shows as approved."
+            },
+            {
+              "lead": "Approve or cancel the waiting items",
+              "rest": "before a change the message refuses.",
+              "see": "No wallet item is waiting."
+            }
+          ],
+          "codes": [
+            "WALLET_SELF_APPROVAL",
+            "APPROVALS_OPEN",
+            "WALLET_APPROVAL_DECIDED",
+            "WALLET_APPROVAL_NOT_FOUND",
+            "WALLET_APPROVAL_NOT_RAISED",
+            "WALLET_APPROVAL_NOT_RETRYABLE",
+            "APPROVAL_AUTHORITY"
+          ],
+          "words": [
+            "wallet approval",
+            "cannot approve own payment",
+            "payment waiting for approval"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/spend/bills",
@@ -89,7 +179,37 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-processing",
+          "symptom": "A bill shows Processing",
+          "cause": "The network has not said yes or no yet. The money stays held in the wallet until it does. It is not a failure.",
+          "steps": [
+            {
+              "lead": "Wait",
+              "rest": "and do not pay it again.",
+              "see": "The screen updates by itself."
+            },
+            {
+              "lead": "Press Check status",
+              "rest": "if the connection dropped.",
+              "see": "The bill shows as paid, or as Did not go through with the money back in the wallet."
+            },
+            {
+              "lead": "Open the row's Actions and choose View receipt",
+              "rest": "once it is paid.",
+              "see": "The receipt, with the token for an electricity bill."
+            }
+          ],
+          "words": [
+            "bill pending",
+            "airtime not received",
+            "electricity token missing",
+            "payment processing"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/spend/cards",
@@ -173,7 +293,57 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "card-payment-processing",
+          "symptom": "A card payment shows Processing or Awaiting review",
+          "cause": "Processing means the card issuer has not answered yet, and any money stays held. Awaiting review is a payment that has to be checked before it is booked. Neither is a failure.",
+          "steps": [
+            {
+              "lead": "Wait",
+              "rest": "for the screen to update.",
+              "see": "The payment shows as complete or not."
+            },
+            {
+              "lead": "Open the expense",
+              "rest": "for a payment that is awaiting review.",
+              "see": "It becomes an expense once it has been checked."
+            }
+          ],
+          "words": [
+            "card payment pending",
+            "card transaction not showing",
+            "card payment under review"
+          ]
+        },
+        {
+          "key": "card-details-not-showing",
+          "symptom": "I cannot see a card's number",
+          "cause": "The details come from the card service, and it did not answer. Showing them also asks you to confirm first.",
+          "steps": [
+            {
+              "lead": "Open the card",
+              "rest": "and press Show card details, then confirm.",
+              "see": "The number, code and expiry."
+            },
+            {
+              "lead": "Try again",
+              "rest": "in a little while.",
+              "see": "The details show."
+            }
+          ],
+          "codes": [
+            "CARD_DETAILS_UNAVAILABLE",
+            "CARD_NOT_FOUND"
+          ],
+          "words": [
+            "card number",
+            "cvv",
+            "card expiry"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/spend/company-expenses",
@@ -205,7 +375,31 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "expense-to-categorise",
+          "symptom": "An expense is stuck at To categorise",
+          "cause": "Card and bill spending is booked once it is put in an expense account. Until then it shows To categorise, and a receipt is kept with it.",
+          "steps": [
+            {
+              "lead": "Open the row's Actions",
+              "rest": "and choose Categorise.",
+              "see": "A form for the expense account."
+            },
+            {
+              "lead": "Choose the expense account",
+              "rest": "and attach the receipt.",
+              "see": "The expense leaves To categorise."
+            }
+          ],
+          "words": [
+            "uncategorised expense",
+            "receipt missing",
+            "categorise card spending"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/wallets/foreign-accounts",
@@ -252,7 +446,53 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "foreign-account-opening",
+          "symptom": "A foreign account stays on Opening",
+          "cause": "The account is being set up. Its details appear by themselves, and there is nothing to do.",
+          "steps": [
+            {
+              "lead": "Wait",
+              "rest": "and keep the screen open.",
+              "see": "The account shows its details."
+            },
+            {
+              "lead": "Open the row's Actions and choose Show details to share",
+              "rest": "once it is open.",
+              "see": "Your details, to copy or share."
+            }
+          ],
+          "words": [
+            "account pending",
+            "dollar account not ready",
+            "details not showing"
+          ]
+        },
+        {
+          "key": "foreign-wallet-currency",
+          "symptom": "I cannot open a foreign account in a currency",
+          "cause": "A foreign account is held by a wallet in that currency, and the wallet service must hold the currency. For euros you also choose the country.",
+          "steps": [
+            {
+              "lead": "Choose a wallet",
+              "rest": "that is in that currency.",
+              "see": "The wallet is accepted."
+            },
+            {
+              "lead": "Choose the country",
+              "rest": "for euros.",
+              "see": "The country is shown."
+            }
+          ],
+          "words": [
+            "wallet service does not hold currency",
+            "open account fails",
+            "euro account country"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/wallets/stablecoin",
@@ -330,7 +570,49 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "stablecoin-deposit-not-credited",
+          "symptom": "A deposit has not reached my balance",
+          "cause": "A deposit that shows Awaiting confirmation has reached the network but is not credited yet, so it is not in your balance. The sender and the receiver must also use the same network.",
+          "steps": [
+            {
+              "lead": "Wait",
+              "rest": "for the network to confirm.",
+              "see": "The deposit is credited."
+            },
+            {
+              "lead": "Check the network",
+              "rest": "with the sender.",
+              "see": "The sender used the network of your deposit address."
+            }
+          ],
+          "words": [
+            "usdt not showing",
+            "usdc deposit missing",
+            "wrong network",
+            "awaiting confirmation"
+          ]
+        },
+        {
+          "key": "stablecoin-not-enabled",
+          "symptom": "Stablecoin shows Not enabled yet",
+          "cause": "Your organisation can use stablecoin wallets only once they are switched on for it.",
+          "steps": [
+            {
+              "lead": "Ask whoever manages your organisation's settings",
+              "rest": "to switch it on.",
+              "see": "The wallet shows its deposit address."
+            }
+          ],
+          "words": [
+            "usdt not available",
+            "stablecoin disabled",
+            "crypto wallet off"
+          ]
+        }
+      ]
     }
   ]
 }
