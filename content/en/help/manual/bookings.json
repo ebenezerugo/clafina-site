@@ -13,7 +13,31 @@
     {
       "page": "/bookings/day-sheet",
       "purpose": "Who is coming, going and here today.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-show-too-early",
+          "symptom": "Mark no-show does not work yet",
+          "cause": "A no-show can be marked only after the grace time in your booking rules has passed since the start.",
+          "steps": [
+            {
+              "lead": "Open Booking rules",
+              "rest": "and look at how long after the start a guest can be marked a no-show.",
+              "see": "The rules show the grace time."
+            },
+            {
+              "lead": "Mark no-show again",
+              "rest": "from Actions once that time has passed.",
+              "see": "The booking shows as a no-show."
+            }
+          ],
+          "words": [
+            "cannot mark no show",
+            "no show too early",
+            "grace period"
+          ]
+        }
+      ]
     },
     {
       "page": "/bookings/reservations",
@@ -21,12 +45,100 @@
       "covers": [
         "bookings/reservations/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "time-just-taken",
+          "symptom": "I am told that time has just been taken",
+          "cause": "Another booking took the last free place between the time you looked and the time you pressed Reserve, or what you chose is not free then.",
+          "steps": [
+            {
+              "lead": "Choose another time",
+              "rest": "or other dates, and press Reserve again.",
+              "see": "The reservation is made if a place is free."
+            },
+            {
+              "lead": "Leave Give it to on The best fit",
+              "rest": "so the booking is given to whatever is free.",
+              "see": "The booking is given a free room or table."
+            }
+          ],
+          "words": [
+            "those dates have just been taken",
+            "fully booked",
+            "cannot reserve",
+            "double booked"
+          ]
+        },
+        {
+          "key": "hold-lapsed",
+          "symptom": "I cannot confirm a held reservation",
+          "cause": "A hold lasts only for a time. When it has lapsed, the rooms or tables are free again, and the hold cannot be confirmed.",
+          "steps": [
+            {
+              "lead": "Make the reservation anew",
+              "rest": "with New reservation.",
+              "see": "The new reservation is made if a place is free."
+            }
+          ],
+          "words": [
+            "hold expired",
+            "held booking gone",
+            "cannot confirm hold"
+          ]
+        },
+        {
+          "key": "cannot-make-invoice",
+          "symptom": "I cannot make an invoice for a reservation",
+          "cause": "Only a finished reservation is invoiced, and each one has one invoice. A held reservation, or one with nothing to invoice, makes none.",
+          "steps": [
+            {
+              "lead": "Press Check out or Complete",
+              "rest": "on the Day sheet when the guest leaves.",
+              "see": "The reservation is finished."
+            },
+            {
+              "lead": "Open the reservation",
+              "rest": "and press Make the invoice.",
+              "see": "The invoice fills in from the reservation."
+            }
+          ],
+          "words": [
+            "no invoice for booking",
+            "make the invoice missing",
+            "booking invoice already exists"
+          ]
+        }
+      ]
     },
     {
       "page": "/bookings/waitlist",
       "purpose": "Guests who wanted something that was full.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waitlist-nobody-offered",
+          "symptom": "Nobody on the waiting list is offered a place",
+          "cause": "The waiting list works only where it is switched on in the booking rules. When a place frees up, the first in line is held it and told.",
+          "steps": [
+            {
+              "lead": "Open Booking rules",
+              "rest": "and check that the waiting list is on.",
+              "see": "The rules show the waiting list setting."
+            },
+            {
+              "lead": "Press Offer a place",
+              "rest": "beside a guest, to offer one yourself in queue order.",
+              "see": "The guest is offered the place."
+            }
+          ],
+          "words": [
+            "waiting list not working",
+            "waitlist not notified",
+            "guest not offered table"
+          ]
+        }
+      ]
     },
     {
       "page": "/bookings/blocks",
@@ -34,7 +146,75 @@
       "covers": [
         "bookings/blocks/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "block-release-date-passed",
+          "symptom": "A group block will not save because the release date has passed",
+          "cause": "The release date is the day unused rooms go back on sale, and a block cannot be made with one that is already past.",
+          "steps": [
+            {
+              "lead": "Choose a later Release date",
+              "rest": "on Hold rooms for a group.",
+              "see": "The form accepts the date."
+            },
+            {
+              "lead": "Press Hold the rooms",
+              "rest": "",
+              "see": "The block is saved and listed."
+            }
+          ],
+          "words": [
+            "release date has passed",
+            "cannot hold rooms for group",
+            "allotment release"
+          ]
+        },
+        {
+          "key": "block-not-enough-rooms",
+          "symptom": "The block says not enough rooms are free",
+          "cause": "The block holds rooms for each night, and on a night when fewer are free, it is refused. The message names how many are short on each night.",
+          "steps": [
+            {
+              "lead": "Read which nights are short",
+              "rest": "in the message.",
+              "see": "Each night lists how many rooms are missing."
+            },
+            {
+              "lead": "Choose other nights",
+              "rest": "or hold only what is free.",
+              "see": "The block is saved with the rooms that are free."
+            }
+          ],
+          "words": [
+            "not enough rooms free",
+            "group block short",
+            "cannot hold all rooms"
+          ]
+        },
+        {
+          "key": "block-released",
+          "symptom": "A block says it is released or cancelled",
+          "cause": "After the release date, or once it is cancelled, a block's unused rooms are back on sale and no more can be booked from it.",
+          "steps": [
+            {
+              "lead": "Press Hold rooms for a group",
+              "rest": "at the top of Group blocks.",
+              "see": "The form for a new block opens."
+            },
+            {
+              "lead": "Choose a later release date",
+              "rest": "and the nights you need.",
+              "see": "The new block is saved."
+            }
+          ],
+          "words": [
+            "block released",
+            "rooms back on sale",
+            "cannot book from block"
+          ]
+        }
+      ]
     },
     {
       "page": "/bookings/setup/resources",
@@ -44,12 +224,61 @@
     {
       "page": "/bookings/setup/offers",
       "purpose": "What guests can book, drawn from which rooms or tables, and what it costs.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "offer-not-bookable",
+          "symptom": "Guests cannot book an offer at the time they want",
+          "cause": "An offer has the least notice and how far ahead it can be booked, and guests can book only inside them.",
+          "steps": [
+            {
+              "lead": "Open the offer",
+              "rest": "on Offers and rates.",
+              "see": "The offer shows its notice and how far ahead it can be booked."
+            },
+            {
+              "lead": "Change the least notice or how far ahead",
+              "rest": "and press Save.",
+              "see": "Guests can book inside the new limits."
+            }
+          ],
+          "words": [
+            "cannot book far ahead",
+            "same day booking not allowed",
+            "minimum notice"
+          ]
+        }
+      ]
     },
     {
       "page": "/bookings/setup/hours",
       "purpose": "When you take bookings, and the days you are closed.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "day-not-bookable",
+          "symptom": "Guests cannot book on a day",
+          "cause": "A day with no hours is closed, and a closure closes the whole place, or one resource, for the dates you gave.",
+          "steps": [
+            {
+              "lead": "Check the hours",
+              "rest": "for that day.",
+              "see": "The day shows its hours, or none if it is closed."
+            },
+            {
+              "lead": "Look under Closures and special days",
+              "rest": "for the date.",
+              "see": "Any closure shows its dates and why."
+            }
+          ],
+          "words": [
+            "closed day",
+            "cannot book on sunday",
+            "opening hours",
+            "holiday closure"
+          ]
+        }
+      ]
     },
     {
       "page": "/bookings/setup/pages",
@@ -72,12 +301,82 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "offer-not-on-page",
+          "symptom": "An offer is not on my booking page",
+          "cause": "The page lists only the offers ticked on it.",
+          "steps": [
+            {
+              "lead": "Open the page",
+              "rest": "on Booking pages.",
+              "see": "The page shows its offers."
+            },
+            {
+              "lead": "Tick the offer",
+              "rest": "and press Save.",
+              "see": "The page lists the offer for guests."
+            }
+          ],
+          "words": [
+            "booking page missing offer",
+            "guests cannot see room type",
+            "online booking page"
+          ]
+        }
+      ]
     },
     {
       "page": "/bookings/setup/rules",
       "purpose": "Deposits, cancelling, no-shows, what guests change themselves and the waiting list.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "guest-cannot-change",
+          "symptom": "A guest cannot move or cancel their own booking",
+          "cause": "Your rules say whether guests may move or cancel their own booking, and until when.",
+          "steps": [
+            {
+              "lead": "Open Booking rules",
+              "rest": "and choose Every place or This place.",
+              "see": "The rules show for that choice."
+            },
+            {
+              "lead": "Set whether guests may move or cancel",
+              "rest": "and until when, then press Save.",
+              "see": "Guests can change their booking inside the time you set."
+            }
+          ],
+          "words": [
+            "guest cancel own booking",
+            "cannot reschedule online",
+            "manage booking link"
+          ]
+        },
+        {
+          "key": "cancellation-fee",
+          "symptom": "The cancellation fee is not what I expected",
+          "cause": "A booking is free to cancel until the time in your rules, and the fee applies after it. A rule for one place can differ from the rule for every place.",
+          "steps": [
+            {
+              "lead": "Open Booking rules",
+              "rest": "and choose This place.",
+              "see": "The rules show the place's own values, or the ones for every place."
+            },
+            {
+              "lead": "Check Free cancellation until",
+              "rest": "and the cancellation fee.",
+              "see": "The two values show."
+            }
+          ],
+          "words": [
+            "cancellation charge wrong",
+            "fee after deadline",
+            "no show fee"
+          ]
+        }
+      ]
     }
   ]
 }
