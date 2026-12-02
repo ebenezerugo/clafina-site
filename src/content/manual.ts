@@ -10,6 +10,7 @@ import { z } from 'zod';
  * - `errors.json`: every refusal the app can give, by its code: what it means and how to fix it.
  * - `permissions.json`: every permission, in one plain line.
  * - `synonyms.json`: other words people use for the same thing, so search reads them.
+ * - `hints.json`: the "Why?" beside a status that blocks a task: the cause the product found and the fix's link.
  * - `inventory/*.json`: what exists in the product (screens, permissions, refusals, phone screens), synced from the
  *   product's repositories by `scripts/sync-inventory.ts`. Coverage is the manual measured against these.
  * The how-tos stay in `guides/` and the use cases in `use-cases/`.
@@ -111,8 +112,49 @@ export const ManualSynonyms = z.strictObject({
 
 /** What exists in the product, synced; never written by hand. */
 export const Inventory = z.strictObject({
-  kind: z.enum(['screens', 'permissions', 'errors', 'phone-screens']),
+  kind: z.enum(['screens', 'permissions', 'errors', 'phone-screens', 'hints']),
   synced: z.string(),
   items: z.array(z.strictObject({ key: z.string(), note: z.string().optional() })),
 });
 export type Inventory = z.infer<typeof Inventory>;
+
+/** What a hint's line and link may be filled with: what the product actually found, never a guess. */
+export const HINT_FILLS = ['place', 'item', 'channel', 'person', 'count', 'document', 'customer', 'supplier', 'amount'] as const;
+const fillProblem = (s: string): string | null => {
+  for (const m of s.matchAll(/\{([^}]*)\}/g)) if (!(HINT_FILLS as readonly string[]).includes(m[1]!)) return `unknown fill {${m[1]}}`;
+  return null;
+};
+const Filled = (max: number) =>
+  z.string().min(1).max(max).superRefine((s, ctx) => {
+    const p = fillProblem(s);
+    if (p) ctx.addIssue({ code: 'custom', message: p });
+  });
+
+/**
+ * A "Why?" hint (owner, 2 Dec 2026: "I wouldn't know that the reason why the items are showing sold out is because they
+ * have not been set for the location"): beside a status or an empty state that blocks a task, one short line with the
+ * cause the product found, and a link to the screen that fixes it. "No price at Ikeja Showroom. Set prices for this
+ * place". The product reports the cause by `key` with what it found; the words are here, one source for web, phone
+ * and till. Never a long explanation on the work screen: the line, the link, and the problem entry behind it in Help.
+ */
+export const ManualHint = z.strictObject({
+  /** The cause the product reports: `<area>.<subject>.<cause>`, e.g. `till.item.no-price`. */
+  key: z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+){2,}$/),
+  /** The status or empty state it explains, as the screen shows it: "No price". */
+  status: z.string().min(1).max(40),
+  /** The cause, one short line: "No price at {place}." */
+  line: Filled(90),
+  /** Where it is fixed: the button's words and the page, which may carry what was found (`/sales/channels/{channel}?tab=assortment`). */
+  fix: z.strictObject({ label: Filled(60), page: z.string().startsWith('/').max(200) }),
+  /** The problem entry in Help with the whole chain: `<module>:<key>`. */
+  trouble: z.string().regex(/^[a-z0-9-]+:[a-z0-9-]+$/).optional(),
+});
+export type ManualHint = z.infer<typeof ManualHint>;
+export const ManualHints = z.strictObject({ kind: z.literal('help-hints'), hints: z.array(ManualHint) });
+
+/** The catalogue page a hint's fix opens: its address up to the first fill or query. */
+export function fixBase(page: string): string {
+  const path = page.split('?')[0]!;
+  const at = path.indexOf('/{');
+  return at === -1 ? path : path.slice(0, at) || '/';
+}
