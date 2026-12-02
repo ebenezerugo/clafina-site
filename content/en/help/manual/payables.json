@@ -35,7 +35,124 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-held",
+          "symptom": "My bill will not post: it is held",
+          "cause": "When you post, the bill is matched against what was received. It is held when a line is priced above what the goods were received at by more than your settings allow, when it bills for more than came, or when another bill has the same supplier invoice number or the same date and total.",
+          "steps": [
+            {
+              "lead": "Open Held bills",
+              "rest": "under Payables.",
+              "see": "The held bills are listed in tabs by kind of hold, each with a count."
+            },
+            {
+              "lead": "Read why it is held",
+              "rest": "on the bill's row, and open the bill if you need to check the match line by line.",
+              "see": "The bill shows what was ordered, received and billed."
+            },
+            {
+              "lead": "Choose Accept the price, Accept the quantity or Not a duplicate",
+              "rest": "from the row's Actions menu, and give a reason of at least five characters.",
+              "see": "The bill is no longer held."
+            },
+            {
+              "lead": "Post the bill",
+              "rest": "again.",
+              "see": "The bill is posted and owed."
+            }
+          ],
+          "words": [
+            "bill on hold",
+            "cannot post bill",
+            "three way match",
+            "price difference bill",
+            "bill billed more than received"
+          ]
+        },
+        {
+          "key": "bill-same-person",
+          "symptom": "I cannot post a bill I entered",
+          "cause": "With no approval policy for posting bills, Document settings can ask that whoever entered or submitted a bill does not post it, so a second person puts it in the books. An approval policy, when there is one, decides instead.",
+          "steps": [
+            {
+              "lead": "Ask another person",
+              "rest": "who may post supplier bills to open the bill and press Post.",
+              "see": "The bill shows as posted and owed."
+            },
+            {
+              "lead": "Check the setting",
+              "rest": "named Whoever enters a bill does not post it, under Document settings, if your organisation is one person and no one else can post.",
+              "see": "The setting shows on or off."
+            }
+          ],
+          "words": [
+            "cannot post own bill",
+            "post button missing bill",
+            "bill needs second person"
+          ]
+        },
+        {
+          "key": "bill-number-used",
+          "symptom": "It says the supplier's invoice number is already used",
+          "cause": "Your settings can enter a supplier's invoice number once. A bill with the same number as another of that supplier's bills that is not void is refused, whatever the spaces, capitals or punctuation, so one invoice is never paid twice.",
+          "steps": [
+            {
+              "lead": "Open Supplier bills",
+              "rest": "and look for the earlier bill from that supplier.",
+              "see": "The earlier bill is listed with its number."
+            },
+            {
+              "lead": "If it is the same invoice,",
+              "rest": "use that bill and do not enter it again.",
+              "see": "The bill shows its state and what is owed."
+            },
+            {
+              "lead": "If it is a different invoice,",
+              "rest": "check the number printed on it and enter that number as their invoice number.",
+              "see": "The bill saves."
+            }
+          ],
+          "words": [
+            "duplicate invoice number",
+            "invoice already entered",
+            "same supplier invoice twice"
+          ]
+        },
+        {
+          "key": "bill-no-posting-account",
+          "symptom": "Posting says no account is set",
+          "cause": "A document posts each kind of amount to the account set for that role in Posting accounts. When a role has no account, posting stops and the message names the role.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "and note the role it names, such as goods received not invoiced.",
+              "see": "The message names the role with no account."
+            },
+            {
+              "lead": "Open Books and posting",
+              "rest": "under Finance and find Posting accounts.",
+              "see": "Each role is listed with the account it posts to."
+            },
+            {
+              "lead": "Choose an account",
+              "rest": "for the role the message named, and save.",
+              "see": "The role shows its account."
+            },
+            {
+              "lead": "Post the document again",
+              "rest": "",
+              "see": "It posts, and the amount lands on the account you chose."
+            }
+          ],
+          "words": [
+            "no account set",
+            "posting account missing",
+            "cannot post no ledger account"
+          ]
+        }
+      ]
     },
     {
       "page": "/payables/recurring-bills",
@@ -45,7 +162,37 @@
         "payables/recurring-bills/:id/edit",
         "payables/recurring-bills/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-raises-nothing",
+          "symptom": "My recurring bill raised no bill",
+          "cause": "A recurring bill raises a bill only after someone other than you has approved it. Changing the amount, the dates or the supplier sends it back for approval, and it raises nothing until it is approved again. A paused or ended recurring bill raises nothing either.",
+          "steps": [
+            {
+              "lead": "Open the recurring bill",
+              "rest": "from Recurring bills.",
+              "see": "Its state shows: draft, waiting for approval, active, paused or ended."
+            },
+            {
+              "lead": "Press Submit for approval",
+              "rest": "if it is a draft or was changed, and ask someone else to approve it.",
+              "see": "It shows as approved, with the dates it will raise."
+            },
+            {
+              "lead": "Press Resume",
+              "rest": "if it was paused.",
+              "see": "The next date shows again."
+            }
+          ],
+          "words": [
+            "recurring bill not created",
+            "rent bill not raised",
+            "schedule not running",
+            "bill did not appear"
+          ]
+        }
+      ]
     },
     {
       "page": "/payables/due",
@@ -64,17 +211,136 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-not-offered",
+          "symptom": "A bill I owe is not offered for payment",
+          "cause": "Only posted bills with something left to pay can be paid. A bill that is a draft, waiting for approval, held, or already paid in full is not offered.",
+          "steps": [
+            {
+              "lead": "Open the bill",
+              "rest": "from Supplier bills and look at its state.",
+              "see": "The bill shows as draft, submitted, held, posted or paid."
+            },
+            {
+              "lead": "Finish the step it is waiting for:",
+              "rest": "submit it, wait for its approver, release the hold on Held bills, then press Post.",
+              "see": "The bill shows as posted and owed."
+            },
+            {
+              "lead": "Open What is due",
+              "rest": "again.",
+              "see": "The bill is listed with when it falls due."
+            }
+          ],
+          "words": [
+            "cannot pay bill",
+            "bill missing from pay list",
+            "pay supplier not available"
+          ]
+        }
+      ]
     },
     {
       "page": "/payables/exceptions",
       "purpose": "Bills the match will not post yet, and bills that look doubled.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "hold-reason-needed",
+          "symptom": "It will not release a held bill",
+          "cause": "Releasing a hold needs a reason of at least five characters. A price hold is released by someone who may approve supplier invoices, so the choice does not appear for others.",
+          "steps": [
+            {
+              "lead": "Open the row's Actions menu",
+              "rest": "on Held bills.",
+              "see": "Accept the price, Accept the quantity or Not a duplicate are listed, for the kind of hold the bill has."
+            },
+            {
+              "lead": "Write a reason",
+              "rest": "of at least five characters, then confirm.",
+              "see": "The bill is no longer held."
+            },
+            {
+              "lead": "Ask someone who may approve supplier invoices",
+              "rest": "if the choice is missing from your menu.",
+              "see": "They release it, and the bill can be posted."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "release held bill",
+            "accept price",
+            "hold reason",
+            "cannot release hold"
+          ]
+        },
+        {
+          "key": "possible-duplicate",
+          "symptom": "A bill is flagged as a possible duplicate",
+          "cause": "Another bill has the same supplier invoice number, or the same date and total, so Clafina holds this one until a person says whether it is the same invoice.",
+          "steps": [
+            {
+              "lead": "Open both bills",
+              "rest": "from Held bills and compare the supplier, the date and the total.",
+              "see": "Each bill shows its supplier, date and total."
+            },
+            {
+              "lead": "If they are the same invoice,",
+              "rest": "do not post the new one.",
+              "see": "The invoice is owed once."
+            },
+            {
+              "lead": "If they are different,",
+              "rest": "choose Not a duplicate from the row's Actions menu and give a reason.",
+              "see": "The bill is no longer held."
+            }
+          ],
+          "words": [
+            "duplicate bill",
+            "same bill twice",
+            "double invoice"
+          ]
+        }
+      ]
     },
     {
       "page": "/payables/received-not-billed",
       "purpose": "Goods suppliers have delivered and not billed, by age, against the ledger.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-billed-old",
+          "symptom": "Goods show as not billed for over 90 days",
+          "cause": "Goods have come in and no bill was entered against them. Old lines usually mean a supplier's bill that was never entered.",
+          "steps": [
+            {
+              "lead": "Open Received not billed",
+              "rest": "and choose the As at date.",
+              "see": "The ages show: within 30 days, 31 to 60, 61 to 90 and over 90."
+            },
+            {
+              "lead": "Ask the supplier",
+              "rest": "for the bill they owe you for those goods.",
+              "see": "You have their invoice."
+            },
+            {
+              "lead": "Press Bill it",
+              "rest": "on the receipt and enter the supplier's bill against it.",
+              "see": "The goods leave Received not billed once billed."
+            }
+          ],
+          "words": [
+            "goods received not invoiced",
+            "grni",
+            "accrual",
+            "unbilled receipts"
+          ]
+        }
+      ]
     },
     {
       "page": "/payables/statement-checks",
@@ -83,7 +349,63 @@
         "payables/statement-checks/:supplierId/:id",
         "payables/statement-checks/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "statement-line-only-theirs",
+          "symptom": "Lines show as only on their statement",
+          "cause": "Lines are matched by reference first, then by the same amount within a week. A line that matches neither shows as only on their statement: the bill may not be entered, or it was entered under another reference.",
+          "steps": [
+            {
+              "lead": "Open the statement check",
+              "rest": "and read the lines under only on their statement.",
+              "see": "Each line shows their reference, date and amount."
+            },
+            {
+              "lead": "Look for the bill",
+              "rest": "on Supplier bills, by amount and date.",
+              "see": "You find it, or find that it was never entered."
+            },
+            {
+              "lead": "Enter the missing bill",
+              "rest": "or correct its reference, then check the statement again.",
+              "see": "The line moves to agrees."
+            }
+          ],
+          "words": [
+            "statement does not match",
+            "supplier statement differs",
+            "missing invoice on statement"
+          ]
+        },
+        {
+          "key": "statement-file-unread",
+          "symptom": "My supplier's statement will not check",
+          "cause": "The statement must be a spreadsheet saved as CSV, one line for each invoice, payment or credit note, and Clafina has to be told which column is which and how dates and decimals are written.",
+          "steps": [
+            {
+              "lead": "Save the spreadsheet as CSV",
+              "rest": "with one line for each invoice, payment or credit note.",
+              "see": "The file has a heading row and one line each."
+            },
+            {
+              "lead": "Say which column is which:",
+              "rest": "the date, their reference and the amounts, and how dates and decimals are written.",
+              "see": "Each column is named."
+            },
+            {
+              "lead": "Set the As at date",
+              "rest": "and press Check statement.",
+              "see": "The lines are grouped by outcome."
+            }
+          ],
+          "words": [
+            "csv statement",
+            "cannot upload supplier statement",
+            "columns wrong"
+          ]
+        }
+      ]
     },
     {
       "page": "/payables/payments",
@@ -93,7 +415,102 @@
         "payables/payments/:id/edit",
         "payables/payments/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payment-not-posted",
+          "symptom": "My payment is approved but not posted",
+          "cause": "The person who submitted a payment does not post it, and only an approved payment can be posted. It waits for someone else.",
+          "steps": [
+            {
+              "lead": "Open Approved, not posted",
+              "rest": "on Supplier payments.",
+              "see": "The payments waiting for someone else to post them are listed."
+            },
+            {
+              "lead": "Ask someone else",
+              "rest": "who may post payments to open the payment and press Post.",
+              "see": "The payment shows as posted."
+            },
+            {
+              "lead": "Open the bill",
+              "rest": "it settles.",
+              "see": "The amount owed on it has gone down."
+            }
+          ],
+          "words": [
+            "cannot post payment",
+            "payment stuck",
+            "approved not posted"
+          ]
+        },
+        {
+          "key": "payment-needs-account",
+          "symptom": "A payment asks which account it left from",
+          "cause": "A payment other than cash must name the account it leaves from, so the books know where the money went.",
+          "steps": [
+            {
+              "lead": "Open the payment",
+              "rest": "and choose the account it left from.",
+              "see": "The account shows on the payment."
+            },
+            {
+              "lead": "Press Save and pay",
+              "rest": "again.",
+              "see": "The payment is saved. With an approval policy it waits for an approver."
+            }
+          ],
+          "words": [
+            "no bank account on payment",
+            "account required payment"
+          ]
+        },
+        {
+          "key": "payment-approval-missing",
+          "symptom": "The payment says its approval request was not found",
+          "cause": "The payment is waiting for approval, but its approval request is missing, was withdrawn, or belongs to another person.",
+          "steps": [
+            {
+              "lead": "Open the payment",
+              "rest": "under Supplier payments and look at its status.",
+              "see": "The status shows."
+            },
+            {
+              "lead": "Send it for approval again",
+              "rest": "if it is still waiting with no request.",
+              "see": "A new request is made and listed in Approvals."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "approval request not found",
+            "payment waiting no approver"
+          ]
+        },
+        {
+          "key": "bill-owed-again",
+          "symptom": "A bill I paid shows as owed again",
+          "cause": "Voiding a posted payment makes each bill it paid owed again.",
+          "steps": [
+            {
+              "lead": "Open the payment",
+              "rest": "and look at its status.",
+              "see": "It shows as void if it was voided."
+            },
+            {
+              "lead": "Pay the bill again",
+              "rest": "with a new payment if the bill is still owed.",
+              "see": "The bill shows as part paid or paid."
+            }
+          ],
+          "words": [
+            "payment voided",
+            "bill unpaid again"
+          ]
+        }
+      ]
     }
   ]
 }
