@@ -19,14 +19,16 @@ What lives where, under `content/en/help/`:
 | `errors.json` | Every refusal the app gives, by its code: its reference, what it means, how to fix it. |
 | `permissions.json` | Every permission, in one plain line. |
 | `synonyms.json` | Other words people use for the same thing, so search reads them. |
+| `hints.json` | The "Why?" beside a status or empty state that blocks a task: the cause the product found, in one short line, and the link to the screen that fixes it. |
 | `inventory/*.json` | What exists in the product, synced by `npm run sync:inventory`. Never edited by hand. |
 
-When you add or change a screen, a route, a permission or a refusal in the product:
+When you add or change a screen, a route, a permission, a refusal or a status that blocks a task in the product:
 
 1. Run `npm run sync:inventory` here (with `COMMERCE_WEB`, `COMMERCE_API`, `COMMERCE_PHONE` pointing at your
    checkouts) so the manual knows it exists.
 2. Write its entry: a page in `manual/` (or the screen under its page's `covers`), a how-to in `guides/` for each task,
-   a line in `permissions.json`, a fix in `errors.json`.
+   a line in `permissions.json`, a fix in `errors.json`, a hint in `hints.json` for a blocking status (the product
+   reports the cause it found by the hint's key; the hint never guesses), with its problem entry in the page's `troubles`.
 3. `npm run check:content` must pass; `npm run manual:coverage` updates `docs/manual-coverage.md`.
 4. Merge here first, then sync into the product (`npm run sync:manual` in commerce-web). The product's own gate fails
    on a screen, permission or refusal that has no entry.
