@@ -11,22 +11,263 @@
       "covers": [
         "client-records/clients/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "client-consent-not-given",
+          "symptom": "A client's consent shows Not given, Expired or Withdrawn",
+          "cause": "Treatment and some actions need the client's consent for that purpose. It may never have been recorded, may have expired or been withdrawn, or was given to an older wording.",
+          "steps": [
+            {
+              "lead": "Open the client",
+              "rest": "and look at their consents.",
+              "see": "Each purpose with Given, Not given, Expired, Withdrawn or Given to an older wording."
+            },
+            {
+              "lead": "Press Record consent",
+              "rest": "for the purpose, say who signed, and press Save consent.",
+              "see": "The purpose shows Given."
+            }
+          ],
+          "codes": [
+            "CONSENT_REQUIRED"
+          ],
+          "words": [
+            "consent missing",
+            "no consent",
+            "consent expired",
+            "cannot treat client",
+            "photos blocked"
+          ]
+        },
+        {
+          "key": "client-record-asks-why",
+          "symptom": "Opening a record asks me why, or will not open",
+          "cause": "Only the care team opens a record at once. Anyone else gives a reason, and each opening is logged. A record also locks itself after a few idle minutes.",
+          "steps": [
+            {
+              "lead": "Choose Open record…",
+              "rest": "from the client's Actions.",
+              "see": "A reason is asked for unless you are on the care team."
+            },
+            {
+              "lead": "Write why you need it",
+              "rest": "and open it.",
+              "see": "The record shows and the opening is logged."
+            },
+            {
+              "lead": "To avoid the question,",
+              "rest": "ask for the practitioner to be added with Add to care team.",
+              "see": "The practitioner opens the record without a reason."
+            }
+          ],
+          "codes": [
+            "RECORD_LOCKED"
+          ],
+          "words": [
+            "cannot open record",
+            "record locked",
+            "why do I need a reason",
+            "care team"
+          ]
+        },
+        {
+          "key": "client-not-linked",
+          "symptom": "Booking or billing says the client is not linked to a customer",
+          "cause": "Charges need a customer to go to. A client who is not linked to a customer has nowhere to bill.",
+          "steps": [
+            {
+              "lead": "Open the client",
+              "rest": "from Clients.",
+              "see": "Their details."
+            },
+            {
+              "lead": "Link them to a customer,",
+              "rest": "or create the customer.",
+              "see": "The customer shows on the client."
+            },
+            {
+              "lead": "Book or bill again.",
+              "rest": "",
+              "see": "The charge goes to the customer."
+            }
+          ],
+          "codes": [
+            "CLIENT_NOT_LINKED"
+          ],
+          "words": [
+            "client not linked",
+            "no customer for client",
+            "cannot bill client"
+          ]
+        }
+      ]
     },
     {
       "page": "/client-records/templates",
       "purpose": "The fields a practice writes on a record: eyewear, hair colour, physio, therapy, vet.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "template-wont-save",
+          "symptom": "A record template will not save",
+          "cause": "A template needs at least one field and clear field names.",
+          "steps": [
+            {
+              "lead": "Read the problems",
+              "rest": "listed with the message.",
+              "see": "Each names a field."
+            },
+            {
+              "lead": "Fix each field",
+              "rest": "named: give it a label and a kind.",
+              "see": "The problems clear."
+            },
+            {
+              "lead": "Press Make the template.",
+              "rest": "",
+              "see": "The template is in the list."
+            }
+          ],
+          "codes": [
+            "TEMPLATE_INVALID"
+          ],
+          "words": [
+            "cannot save template",
+            "template invalid",
+            "field label missing"
+          ]
+        },
+        {
+          "key": "entry-wont-save",
+          "symptom": "A record entry will not save",
+          "cause": "An entry must follow its template: required fields filled and only the allowed choices.",
+          "steps": [
+            {
+              "lead": "Read the problems",
+              "rest": "listed with the message.",
+              "see": "Each field that is empty or not allowed."
+            },
+            {
+              "lead": "Fill the required fields",
+              "rest": "and use only the choices offered.",
+              "see": "The problems clear."
+            },
+            {
+              "lead": "Save the entry again.",
+              "rest": "",
+              "see": "The entry is saved on the record."
+            }
+          ],
+          "codes": [
+            "ENTRY_INVALID"
+          ],
+          "words": [
+            "entry invalid",
+            "required field",
+            "cannot save note"
+          ]
+        }
+      ]
     },
     {
       "page": "/client-records/claims",
       "purpose": "Insurer claims: what was claimed, the insurer’s answer and what it has paid.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "claim-sharing-blocked",
+          "symptom": "Sharing with an insurer is blocked",
+          "cause": "A claim can go to an insurer only when the client has given consent for sharing with an insurer.",
+          "steps": [
+            {
+              "lead": "Open the client",
+              "rest": "and look at Sharing with an insurer.",
+              "see": "Its state: Given, Not given, Expired or Withdrawn."
+            },
+            {
+              "lead": "Record the consent",
+              "rest": "under Consent first.",
+              "see": "It shows Given."
+            },
+            {
+              "lead": "Send the claim again.",
+              "rest": "",
+              "see": "The claim goes ahead."
+            }
+          ],
+          "codes": [
+            "CONSENT_REQUIRED"
+          ],
+          "words": [
+            "cannot send claim",
+            "insurer consent",
+            "claim blocked"
+          ]
+        },
+        {
+          "key": "claim-not-complete",
+          "symptom": "A claim says it is not complete",
+          "cause": "A claim needs the insurer, the policy number, its items and notes in order.",
+          "steps": [
+            {
+              "lead": "Read the list of problems",
+              "rest": "shown with the message.",
+              "see": "Each names a line or a field."
+            },
+            {
+              "lead": "Fix each one",
+              "rest": "on the claim.",
+              "see": "The problems clear."
+            },
+            {
+              "lead": "Save the claim again.",
+              "rest": "",
+              "see": "The claim is saved."
+            }
+          ],
+          "codes": [
+            "CLAIM_INVALID"
+          ],
+          "words": [
+            "claim rejected by system",
+            "claim invalid",
+            "policy number missing"
+          ]
+        }
+      ]
     },
     {
       "page": "/client-records/access-log",
       "purpose": "Every time a record was opened, changed, printed or exported, and why.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "record-locked-idle",
+          "symptom": "A record I was reading went blank and says it locked",
+          "cause": "A record locks by itself after a few idle minutes, and shows nothing until it is opened again.",
+          "steps": [
+            {
+              "lead": "Open the record again",
+              "rest": "from the client's page.",
+              "see": "A new row is written in the access log."
+            },
+            {
+              "lead": "Give the reason asked for",
+              "rest": "if you are not on the care team.",
+              "see": "The record shows again."
+            }
+          ],
+          "codes": [
+            "RECORD_LOCKED"
+          ],
+          "words": [
+            "record timed out",
+            "locked after idle",
+            "session locked client record"
+          ]
+        }
+      ]
     },
     {
       "page": "/client-records/consent-settings",
@@ -34,17 +275,125 @@
       "lastChecked": "2026-12-02",
       "covers": [
         "consent/me/:token"
+      ],
+      "troubles": [
+        {
+          "key": "consent-older-wording",
+          "symptom": "Clients show Given to an older wording",
+          "cause": "The wording of a consent was changed after they gave it. Their consent is for the older wording.",
+          "steps": [
+            {
+              "lead": "Open the client",
+              "rest": "and look at the purpose.",
+              "see": "It shows Given to an older wording."
+            },
+            {
+              "lead": "Record the consent again",
+              "rest": "so it covers the wording now in force.",
+              "see": "The purpose shows Given."
+            }
+          ],
+          "words": [
+            "consent outdated",
+            "wording changed",
+            "consent needs renewing"
+          ]
+        }
       ]
     },
     {
       "page": "/client-records/data-requests",
       "purpose": "Requests for a copy, correction or deletion, each on a 30-day clock.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "data-request-overdue",
+          "symptom": "A data request shows overdue",
+          "cause": "Each request has 30 days from the day it was received. Past that day it shows as late until it is decided.",
+          "steps": [
+            {
+              "lead": "Find the request",
+              "rest": "on Data requests.",
+              "see": "Received and due days and a clock that says how long is left or how late it is."
+            },
+            {
+              "lead": "Do what it asks",
+              "rest": "or decide to refuse it.",
+              "see": "The work is done."
+            },
+            {
+              "lead": "Press Decide,",
+              "rest": "say what was done or why it was refused, and press Save decision.",
+              "see": "The request is closed and its clock stops."
+            }
+          ],
+          "words": [
+            "request late",
+            "30 day deadline",
+            "subject access request overdue",
+            "erasure request"
+          ]
+        }
+      ]
     },
     {
       "page": "/client-records/key-rotation",
       "purpose": "Move every sealed value to a new key; where the keys stand and what is left.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rotation-already-running",
+          "symptom": "Start a rotation says one is already running",
+          "cause": "Only one change of encryption key can run at a time.",
+          "steps": [
+            {
+              "lead": "Look at the page",
+              "rest": "for the rotation in progress.",
+              "see": "How many values have moved of the total."
+            },
+            {
+              "lead": "Press Refresh",
+              "rest": "until it finishes.",
+              "see": "It shows Finished."
+            },
+            {
+              "lead": "Start the next one",
+              "rest": "only after that.",
+              "see": "A new key is made."
+            }
+          ],
+          "codes": [
+            "ROTATION_RUNNING"
+          ],
+          "words": [
+            "rotation in progress",
+            "cannot start key rotation",
+            "key change running"
+          ]
+        },
+        {
+          "key": "rotation-stopped",
+          "symptom": "A rotation shows Stopped with values left behind",
+          "cause": "Some values could not be moved. The older keys are kept, so nothing is lost.",
+          "steps": [
+            {
+              "lead": "Read the figures",
+              "rest": "on the page.",
+              "see": "How many values moved and how many failed, with The older keys are kept."
+            },
+            {
+              "lead": "Press Start a rotation",
+              "rest": "again.",
+              "see": "A new rotation starts and its progress shows on the page."
+            }
+          ],
+          "words": [
+            "key rotation failed",
+            "values left behind",
+            "encryption key rotation stopped"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -11,22 +11,241 @@
       "covers": [
         "events/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-not-selling",
+          "symptom": "Buyers cannot buy tickets for my event",
+          "cause": "An event is sold only once it is on sale, and each ticket type has its own state: On sale, On sale from a day, Sales ended, Sold out or Invite only.",
+          "steps": [
+            {
+              "lead": "Open the event",
+              "rest": "and look at where it stands.",
+              "see": "What stage it is at."
+            },
+            {
+              "lead": "Choose Put on sale",
+              "rest": "from Actions if it is a draft, or Open sales again if sales were closed.",
+              "see": "The event shows On sale."
+            },
+            {
+              "lead": "Read each ticket type's state.",
+              "rest": "Change its number or its sale days if it says Sold out, On sale from a day or Sales ended.",
+              "see": "The ticket type says On sale."
+            }
+          ],
+          "words": [
+            "tickets not for sale",
+            "sold out wrong",
+            "cannot buy tickets",
+            "event not showing online"
+          ]
+        },
+        {
+          "key": "event-wont-go-back",
+          "symptom": "An event will not go back to a draft",
+          "cause": "Once tickets are sold an event cannot be a draft again, and a cancelled event cannot be put back.",
+          "steps": [
+            {
+              "lead": "Choose Close sales",
+              "rest": "from Actions to stop selling.",
+              "see": "The event shows Closed and no one can buy."
+            },
+            {
+              "lead": "Or choose Cancel the event…",
+              "rest": "if it is not going ahead.",
+              "see": "The event is cancelled. A cancelled event stays cancelled."
+            }
+          ],
+          "words": [
+            "back to draft",
+            "undo cancel event",
+            "reopen cancelled event"
+          ]
+        }
+      ]
     },
     {
       "page": "/events/orders",
       "purpose": "Every ticket order: who bought, how they paid, and a refund when one is due.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-refund-refused",
+          "symptom": "Refund will not go through",
+          "cause": "An order is refused a refund when it was already refunded or cancelled, when a ticket in it was scanned, or when the event is over. After the refund window you must give a reason.",
+          "steps": [
+            {
+              "lead": "Find the order",
+              "rest": "by buyer, email, order code or ticket number.",
+              "see": "The order, its status and its tickets."
+            },
+            {
+              "lead": "Check its tickets.",
+              "rest": "A ticket already scanned in blocks a refund.",
+              "see": "Each ticket shows whether it is in or not yet in."
+            },
+            {
+              "lead": "Choose Refund…",
+              "rest": "from Actions, type the Reason and press Refund.",
+              "see": "The order shows Refunded and its tickets stop working."
+            }
+          ],
+          "words": [
+            "cannot refund ticket",
+            "refund window closed",
+            "refund not allowed",
+            "ticket already scanned"
+          ]
+        },
+        {
+          "key": "event-buyer-no-tickets",
+          "symptom": "The buyer says they did not get their tickets",
+          "cause": "Tickets are emailed only for an order that is Paid, and only when the order has an email address.",
+          "steps": [
+            {
+              "lead": "Find the order",
+              "rest": "in Find an order.",
+              "see": "Its status: Paid, Waiting for payment or Refunded."
+            },
+            {
+              "lead": "Check it is paid.",
+              "rest": "A buyer whose order is Waiting for payment has no tickets to send yet.",
+              "see": "Tickets are sent once the order shows Paid."
+            },
+            {
+              "lead": "Choose Email the tickets again",
+              "rest": "from Actions.",
+              "see": "A note says how many tickets were sent and to whom."
+            }
+          ],
+          "words": [
+            "tickets not received",
+            "resend tickets",
+            "no email from event",
+            "lost ticket email"
+          ]
+        },
+        {
+          "key": "event-refund-no-money",
+          "symptom": "The order shows Refunded but the buyer has not got their money",
+          "cause": "Refunding an order cancels its tickets and records the refund. It does not pay the buyer: it tells you what to give back.",
+          "steps": [
+            {
+              "lead": "Open the refunded order.",
+              "rest": "",
+              "see": "A line saying either Give an amount back to the buyer, or Raise a credit note against an invoice."
+            },
+            {
+              "lead": "Do what the line says,",
+              "rest": "returning the money in the way the buyer paid, or raising the credit note in Sales.",
+              "see": "The buyer has the money or the credit."
+            }
+          ],
+          "words": [
+            "refund not received",
+            "customer wants money back",
+            "credit note for ticket"
+          ]
+        }
+      ]
     },
     {
       "page": "/events/check-in",
       "purpose": "Scan tickets at the gate or a session and see who is in.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-not-let-in",
+          "symptom": "The scan says Not let in",
+          "cause": "The answer names the reason: the ticket is not paid for yet, was refunded or cancelled, is for another event, was already scanned in, or scanning has not opened or the event is over.",
+          "steps": [
+            {
+              "lead": "Read the reason",
+              "rest": "beside Not let in.",
+              "see": "One reason, in words."
+            },
+            {
+              "lead": "If it says not paid for yet,",
+              "rest": "find the order on Orders.",
+              "see": "Its status. Tickets work once the order shows Paid."
+            },
+            {
+              "lead": "Scan again",
+              "rest": "once the order is paid, or with the right ticket.",
+              "see": "The answer shows Welcome."
+            }
+          ],
+          "words": [
+            "ticket refused",
+            "ticket invalid",
+            "already scanned",
+            "wrong event ticket",
+            "scan failed gate"
+          ]
+        },
+        {
+          "key": "event-wrong-session",
+          "symptom": "A ticket is refused for a session",
+          "cause": "A ticket is for the sessions its type includes. A ticket that does not include the session scanned is refused.",
+          "steps": [
+            {
+              "lead": "Check Into",
+              "rest": "above the scanner.",
+              "see": "The gate, or the session you are scanning for."
+            },
+            {
+              "lead": "Choose the right session,",
+              "rest": "or The gate if you are scanning at the door.",
+              "see": "The scanner is ready for that place."
+            },
+            {
+              "lead": "Scan again.",
+              "rest": "",
+              "see": "The answer shows Welcome, or says the ticket does not include that session."
+            }
+          ],
+          "words": [
+            "session ticket not valid",
+            "ticket not for this session",
+            "wrong session"
+          ]
+        }
+      ]
     },
     {
       "page": "/events/venues",
       "purpose": "The places your events are held.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-venue-missing",
+          "symptom": "The venue I want is not on the list when I make an event",
+          "cause": "An event is held at a venue from this list. A venue not added here cannot be chosen.",
+          "steps": [
+            {
+              "lead": "Press Add a venue",
+              "rest": "at the top of Venues.",
+              "see": "A drawer asks for the name, address, city and how many it holds."
+            },
+            {
+              "lead": "Fill it in",
+              "rest": "and press Add.",
+              "see": "The venue is in the list."
+            },
+            {
+              "lead": "Go back to the event",
+              "rest": "and choose the venue.",
+              "see": "It is on the event."
+            }
+          ],
+          "words": [
+            "add venue to event",
+            "place missing",
+            "venue not found"
+          ]
+        }
+      ]
     }
   ]
 }
