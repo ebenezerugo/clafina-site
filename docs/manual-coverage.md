@@ -8,7 +8,7 @@ new gap, and the lists below are the gaps still to write.
 | --- | ---: | ---: | ---: |
 | Screens of the web app | 797 | 797 | 100 in 100 |
 | Menu pages, listed | 464 | 464 | 100 in 100 |
-| Menu pages, complete | 159 | 464 | 34.3 in 100 |
+| Menu pages, complete | 212 | 464 | 45.7 in 100 |
 | Permissions | 836 | 836 | 100 in 100 |
 | Refusals | 0 | 0 | 0 in 100 |
 | Phone screens | 25 | 91 | 27.5 in 100 |
@@ -91,7 +91,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 ## Pages not yet complete
 
 - `/mail`: how-to
-- `/assistant`: problems
 - `/capture`: problems
 - `/sales/home`: how-to, problems
 - `/sales/gift-cards`: how-to
@@ -106,12 +105,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/customers/lists`: problems
 - `/loyalty/tiers`: how-to
 - `/loyalty/points`: how-to
-- `/campaigns`: problems
-- `/campaigns/audiences`: problems
-- `/campaigns/settings`: problems
-- `/support/tickets`: problems
-- `/conversations`: problems
-- `/support/appointments`: problems
 - `/procurement/overview`: how-to, problems
 - `/payables/overview`: how-to, problems
 - `/products/categories`: how-to
@@ -120,28 +113,12 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/projects`: how-to
 - `/projects/all`: problems
 - `/projects/settings`: how-to
-- `/manufacturing/production-orders`: problems
-- `/manufacturing/work-orders`: how-to, problems
-- `/manufacturing/planning`: problems
-- `/manufacturing/schedule`: problems
+- `/manufacturing/work-orders`: how-to
 - `/manufacturing/shop-floor`: how-to, problems
-- `/manufacturing/shop-floor/work`: problems
-- `/manufacturing/products`: problems
-- `/manufacturing/boms`: problems
-- `/manufacturing/routings`: problems
-- `/manufacturing/changes`: problems
-- `/manufacturing/projects`: problems
-- `/manufacturing/tasks`: how-to, problems
+- `/manufacturing/tasks`: how-to
 - `/manufacturing/risks`: problems
 - `/manufacturing/project-changes`: how-to, problems
-- `/manufacturing/quality`: problems
-- `/manufacturing/output-holds`: problems
-- `/manufacturing/costing`: problems
-- `/manufacturing/plants`: problems
-- `/manufacturing/work-centres`: problems
-- `/manufacturing/machines`: problems
 - `/manufacturing/tools`: how-to, problems
-- `/manufacturing/people`: problems
 - `/reports/dashboards/manufacturing`: how-to, problems
 - `/reports/dashboards/project`: how-to, problems
 - `/reports/dashboards/quality`: how-to, problems
@@ -243,8 +220,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/farm/traceability`: how-to, problems
 - `/farm/settings`: how-to, problems
 - `/farm/providers`: how-to, problems
-- `/configurator/products`: problems
-- `/configurator/configurations`: problems
 - `/courses`: problems
 - `/courses/learners`: problems
 - `/courses/certificates`: problems
@@ -286,11 +261,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/classes/pay`: how-to, problems
 - `/bookings/timeline`: how-to, problems
 - `/bookings/setup/resources`: problems
-- `/memberships/members`: problems
-- `/memberships/access`: problems
-- `/memberships/billing-runs`: problems
-- `/memberships/plans`: problems
-- `/memberships/contracts`: problems
 - `/events`: how-to, problems
 - `/events/orders`: problems
 - `/events/check-in`: problems
@@ -306,9 +276,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/finance/banks`: how-to
 - `/finance/cash-flow`: how-to, problems
 - `/finance/transactions`: how-to, problems
-- `/finance/budgets`: problems
 - `/finance/obligations`: how-to, problems
-- `/finance/loans`: problems
 - `/finance/accounts`: how-to
 - `/finance/books`: how-to
 - `/finance/dimensions`: how-to, problems
@@ -356,20 +324,11 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/drive/organise`: how-to, problems
 - `/calendar/types`: how-to
 - `/network/overview`: how-to, problems
-- `/network/connections`: problems
-- `/network/group`: how-to, problems
-- `/network/catalogues`: problems
-- `/network/item-maps`: problems
-- `/network/received`: problems
-- `/network/sent`: how-to, problems
+- `/network/group`: how-to
+- `/network/sent`: how-to
 - `/network/documents`: how-to, problems
-- `/network/quote-requests`: problems
 - `/network/from-links`: problems
-- `/network/statements`: problems
-- `/network/remittances`: problems
-- `/network/nettings`: problems
-- `/network/disputes`: problems
-- `/network/returns`: how-to, problems
+- `/network/returns`: how-to
 - `/network/einvoicing`: how-to, problems
 - `/network/reports`: how-to, problems
 - `/people/groups`: how-to
@@ -377,24 +336,12 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/admin/usage-sharing`: how-to, problems
 - `/admin/security`: how-to
 - `/admin/notifications`: how-to, problems
-- `/admin/integrations`: how-to, problems
-- `/admin/payments`: how-to, problems
-- `/admin/network`: problems
-- `/admin/shared-links`: how-to, problems
-- `/admin/routing`: problems
-- `/admin/service-levels`: how-to, problems
-- `/billing`: problems
-- `/help`: problems
-- `/help/access`: problems
-- `/me`: problems
-- `/me/expenses`: problems
-- `/me/timesheet`: problems
+- `/admin/integrations`: how-to
+- `/admin/payments`: how-to
+- `/admin/shared-links`: how-to
+- `/admin/service-levels`: how-to
 - `/me/tasks`: how-to, problems
 - `/me/connections`: how-to, problems
-- `/settings/profile`: problems
-- `/settings/appearance`: problems
-- `/settings/notifications`: problems
-- `/messaging/link`: problems
 
 ## Permissions with no line
 
