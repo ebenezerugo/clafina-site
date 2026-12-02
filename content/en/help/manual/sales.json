@@ -37,7 +37,91 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quotation-cannot-send",
+          "symptom": "I cannot send my quotation",
+          "cause": "Only an approved quotation can be sent. A draft has to be submitted first, and where an approval policy covers it, it waits for an approver.",
+          "steps": [
+            {
+              "lead": "Open the quotation",
+              "rest": "and look at its status.",
+              "see": "Draft, waiting for approval or approved."
+            },
+            {
+              "lead": "Press Submit",
+              "rest": "if it is still a draft.",
+              "see": "It is approved at once, or it waits for an approver."
+            },
+            {
+              "lead": "Ask the approver to decide it",
+              "rest": "in the approvals inbox, if it is waiting.",
+              "see": "The quotation shows as approved, and it can be sent."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "quote stuck in draft",
+            "quotation waiting for approval",
+            "cannot send quote"
+          ]
+        },
+        {
+          "key": "quotation-no-order",
+          "symptom": "I cannot turn my quotation into a sales order",
+          "cause": "Only an accepted quotation becomes an order, and only a sent quotation can be marked accepted. A quotation with no lines has nothing to order, and one already turned into an order cannot be turned again.",
+          "steps": [
+            {
+              "lead": "Open the quotation",
+              "rest": "and check it shows as sent and has lines.",
+              "see": "Its status and its lines."
+            },
+            {
+              "lead": "Mark what the customer said:",
+              "rest": "accepted or declined.",
+              "see": "The quotation shows as accepted."
+            },
+            {
+              "lead": "Press Make a sales order.",
+              "rest": "",
+              "see": "The order opens, with the same lines and prices."
+            }
+          ],
+          "words": [
+            "make a sales order is missing",
+            "quotation not accepted",
+            "convert quotation"
+          ]
+        },
+        {
+          "key": "quotation-cannot-edit",
+          "symptom": "I cannot change my quotation",
+          "cause": "A quotation can be edited only while it is a draft. Once it is submitted it is kept as it was, so what the customer was offered stays on record.",
+          "steps": [
+            {
+              "lead": "Open the quotation",
+              "rest": "and look at its status.",
+              "see": "Anything but draft is fixed."
+            },
+            {
+              "lead": "Send it back to draft",
+              "rest": "if it is approved and not yet sent. Otherwise cancel it and make a new quotation with the change.",
+              "see": "A draft you can edit."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "edit quote",
+            "quotation locked",
+            "cannot edit sent quotation"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/proformas",
@@ -47,7 +131,57 @@
         "sales/proformas/:id/edit",
         "sales/proformas/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "proforma-cannot-change",
+          "symptom": "I cannot change my proforma invoice",
+          "cause": "A proforma that has been sent or paid on is not changed. Once money is paid against it, you cancel it or convert it, so what was paid for does not change underneath the customer.",
+          "steps": [
+            {
+              "lead": "Open the proforma",
+              "rest": "and look at its status and what was paid.",
+              "see": "Its status, and the amount paid."
+            },
+            {
+              "lead": "Revise it",
+              "rest": "if nothing has been paid on it yet.",
+              "see": "The proforma can be changed again."
+            },
+            {
+              "lead": "Cancel it or convert it",
+              "rest": "if money has been paid.",
+              "see": "The proforma shows as cancelled, or turns into the order or invoice."
+            }
+          ],
+          "words": [
+            "edit proforma",
+            "proforma locked",
+            "proforma already paid"
+          ]
+        },
+        {
+          "key": "proforma-already-asks",
+          "symptom": "It says a proforma already asks for payment on this quotation or order",
+          "cause": "Only one proforma at a time asks for payment on the same quotation or order.",
+          "steps": [
+            {
+              "lead": "Open the proforma the message names.",
+              "rest": "",
+              "see": "The proforma that already asks for payment."
+            },
+            {
+              "lead": "Cancel it",
+              "rest": "if you want to make another, or use it as it is.",
+              "see": "The proforma shows as cancelled and a new one can be made."
+            }
+          ],
+          "words": [
+            "duplicate proforma",
+            "cannot make another proforma"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/orders",
@@ -57,7 +191,93 @@
         "sales/orders/:id/edit",
         "sales/orders/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-not-for-sale",
+          "symptom": "An item is refused as not for sale when I add it to an order",
+          "cause": "The item is kept as a kind of stock that is not for sale, such as equipment or supplies kept for use. A sales order only takes goods whose kind of stock is for sale. The message names the item and the kind.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and find the kind the message names.",
+              "see": "Each kind, with whether it is for sale."
+            },
+            {
+              "lead": "Choose another kind for the item,",
+              "rest": "or add a kind of your own that is for sale. A built-in kind cannot be changed.",
+              "see": "The item is kept as a kind that is for sale."
+            },
+            {
+              "lead": "Add the item to the order again.",
+              "rest": "",
+              "see": "The line is accepted."
+            }
+          ],
+          "words": [
+            "cannot go on an order",
+            "item not sellable",
+            "not for sale so it cannot go on an order"
+          ]
+        },
+        {
+          "key": "order-cannot-fulfil",
+          "symptom": "I cannot fulfil my sales order",
+          "cause": "Only a confirmed order can be fulfilled, and a draft has to be submitted and approved first.",
+          "steps": [
+            {
+              "lead": "Open the order",
+              "rest": "and look at its status.",
+              "see": "Draft, waiting for approval, approved or confirmed."
+            },
+            {
+              "lead": "Submit it",
+              "rest": "if it is a draft, and ask the approver to decide if it waits.",
+              "see": "The order shows as approved."
+            },
+            {
+              "lead": "Press Confirm,",
+              "rest": "then Fulfil.",
+              "see": "The order shows as fulfilled."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "order stuck",
+            "fulfil button missing",
+            "order waiting for approval"
+          ]
+        },
+        {
+          "key": "order-no-invoice",
+          "symptom": "I cannot invoice my sales order",
+          "cause": "An order is invoiced once it is fulfilled, and it needs lines and a location, because an invoice is numbered and posted at one place. An order already invoiced is not invoiced twice.",
+          "steps": [
+            {
+              "lead": "Open the order",
+              "rest": "and check it shows as fulfilled and has lines.",
+              "see": "Its status and its lines."
+            },
+            {
+              "lead": "Set the location",
+              "rest": "on the order if it has none.",
+              "see": "The location shows on the order."
+            },
+            {
+              "lead": "Press Invoice it.",
+              "rest": "",
+              "see": "A draft invoice opens at the order's prices."
+            }
+          ],
+          "words": [
+            "invoice it missing",
+            "order already invoiced",
+            "no location on order"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/waybills",
@@ -110,7 +330,87 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waybill-cannot-dispatch",
+          "symptom": "I cannot dispatch my waybill",
+          "cause": "Your Document settings can ask for things before a waybill leaves: its approval, the location it leaves from, its vehicle and driver, or the carrier. The message names what is missing.",
+          "steps": [
+            {
+              "lead": "Open the waybill",
+              "rest": "and read the message to see what is missing.",
+              "see": "The message names it, such as the vehicle or the driver."
+            },
+            {
+              "lead": "Fill it in",
+              "rest": "on the waybill, or send it for approval if that is what is asked.",
+              "see": "The waybill shows what you added."
+            },
+            {
+              "lead": "Press Dispatch",
+              "rest": "again.",
+              "see": "The waybill shows as in transit."
+            }
+          ],
+          "words": [
+            "waybill will not dispatch",
+            "vehicle and driver required",
+            "waybill needs approval"
+          ]
+        },
+        {
+          "key": "waybill-too-many",
+          "symptom": "My waybill says it goes beyond what is left on the order",
+          "cause": "Your Document settings can stop you delivering more than was ordered. The message names the item and how much is left on the sales order.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "for the item and the quantity that is left.",
+              "see": "The item, and what is left to deliver."
+            },
+            {
+              "lead": "Lower the quantity",
+              "rest": "on that line of the waybill.",
+              "see": "The line is within what is left."
+            },
+            {
+              "lead": "Save the waybill.",
+              "rest": "",
+              "see": "The waybill is saved."
+            }
+          ],
+          "words": [
+            "more than ordered",
+            "over delivery",
+            "quantity beyond order"
+          ]
+        },
+        {
+          "key": "waybill-cannot-deliver",
+          "symptom": "I cannot mark my waybill delivered",
+          "cause": "Only a waybill on the way can be delivered, and your settings may ask for the name of the person who received it.",
+          "steps": [
+            {
+              "lead": "Check the waybill shows as in transit.",
+              "rest": "Dispatch it first if it does not.",
+              "see": "The waybill shows as in transit."
+            },
+            {
+              "lead": "Mark it delivered",
+              "rest": "and name who signed for it.",
+              "see": "The waybill shows as delivered."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "waybill delivered missing",
+            "who received it"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/invoices",
@@ -311,7 +611,150 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "invoice-not-received",
+          "symptom": "My customer did not get the invoice",
+          "cause": "The customer is emailed only when you press Send invoice, and the invoice must be posted first. Without an email address on the customer, there is nowhere to send it.",
+          "steps": [
+            {
+              "lead": "Open the customer",
+              "rest": "and check they have an email address.",
+              "see": "Their email on the customer's page."
+            },
+            {
+              "lead": "Open the invoice",
+              "rest": "and check it is posted. Submit and post it if it is not.",
+              "see": "The invoice shows as posted."
+            },
+            {
+              "lead": "Press Send invoice.",
+              "rest": "Or copy its pay link and share it yourself.",
+              "see": "They get a PDF and a pay link."
+            }
+          ],
+          "codes": [
+            "NO_EMAIL_TO_SEND"
+          ],
+          "words": [
+            "customer says no invoice",
+            "invoice email not arriving",
+            "invoice not sent"
+          ]
+        },
+        {
+          "key": "invoice-no-price",
+          "symptom": "A line on my invoice has no price",
+          "cause": "An invoice takes the price from the price book of the place it is sold at, in the invoice's currency. With no price there, the line is refused and the message names the item.",
+          "steps": [
+            {
+              "lead": "Open Price books",
+              "rest": "and open the price book for that place.",
+              "see": "The items it prices, with their prices."
+            },
+            {
+              "lead": "Add the item",
+              "rest": "with its price in the invoice's currency, and save.",
+              "see": "The item is listed with its price."
+            },
+            {
+              "lead": "Add the line to the invoice again.",
+              "rest": "",
+              "see": "The line shows its price."
+            }
+          ],
+          "words": [
+            "price missing on invoice",
+            "no price at this place",
+            "set it in the price book"
+          ]
+        },
+        {
+          "key": "invoice-not-for-sale",
+          "symptom": "My invoice says an item is not for sale, so it cannot be invoiced",
+          "cause": "The item is kept as a kind of stock that is not for sale. An invoice, like an order, takes only goods whose kind of stock is for sale.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and find the kind the message names.",
+              "see": "Each kind, with whether it is for sale."
+            },
+            {
+              "lead": "Choose a kind that is for sale for the item,",
+              "rest": "or add one of your own. A built-in kind cannot be changed.",
+              "see": "The item is kept as a kind that is for sale."
+            },
+            {
+              "lead": "Add the line again.",
+              "rest": "",
+              "see": "The line is accepted."
+            }
+          ],
+          "words": [
+            "cannot be invoiced",
+            "item not sellable invoice"
+          ]
+        },
+        {
+          "key": "invoice-cannot-change",
+          "symptom": "I cannot change or delete my invoice",
+          "cause": "A draft can be edited or deleted. Once it is submitted or posted it is part of the books, so you cancel it if it is not posted, or void it if it is.",
+          "steps": [
+            {
+              "lead": "Open the invoice",
+              "rest": "and look at its status.",
+              "see": "Draft, approved, posted, partly paid or paid."
+            },
+            {
+              "lead": "Cancel it",
+              "rest": "if it is not posted. Void it if it is posted. A posted invoice with payments on it needs those receipts voided first.",
+              "see": "The invoice shows as cancelled or void."
+            },
+            {
+              "lead": "Make a new invoice",
+              "rest": "with the right figures.",
+              "see": "A draft you can edit."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT",
+            "ALREADY_POSTED"
+          ],
+          "words": [
+            "edit posted invoice",
+            "delete invoice",
+            "invoice locked"
+          ]
+        },
+        {
+          "key": "invoice-tax-wrong",
+          "symptom": "The tax on my invoice is not what I expected",
+          "cause": "Tax follows the tax rules of the customer, the item and the place. A tax category on the item, a rule for the customer or an exemption can all change it.",
+          "steps": [
+            {
+              "lead": "Open Tax",
+              "rest": "and check the tax category on the item.",
+              "see": "The category and the tax it charges."
+            },
+            {
+              "lead": "Check the rules",
+              "rest": "for the customer and the place, and any exemption on the customer.",
+              "see": "The rule that applies."
+            },
+            {
+              "lead": "Open the invoice",
+              "rest": "again and check the tax on the line.",
+              "see": "The tax matches the rule."
+            }
+          ],
+          "words": [
+            "vat wrong",
+            "tax not charged",
+            "tax amount different"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/recurring-invoices",
@@ -321,7 +764,36 @@
         "sales/recurring-invoices/:id/edit",
         "sales/recurring-invoices/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-not-raising",
+          "symptom": "My recurring invoice did not raise an invoice",
+          "cause": "A recurring invoice raises invoices only once it is approved, and a paused one stops until you start it again. Where an approval policy covers it, it waits for an approver.",
+          "steps": [
+            {
+              "lead": "Open the recurring invoice",
+              "rest": "and look at its status.",
+              "see": "Waiting for approval, active or paused."
+            },
+            {
+              "lead": "Ask the approver to decide it,",
+              "rest": "or start it again if it was paused.",
+              "see": "It shows as active, with its next date."
+            },
+            {
+              "lead": "Check its next date",
+              "rest": "against the schedule.",
+              "see": "The invoice is raised on that date."
+            }
+          ],
+          "words": [
+            "recurring invoice paused",
+            "not generating",
+            "monthly invoice missing"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/receipts",
@@ -344,12 +816,145 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receipt-more-than-owed",
+          "symptom": "My receipt says it is more than is owed",
+          "cause": "A receipt never applies more than it brought in, and never more than is still owed on an invoice. Only posted invoices that are unpaid take payments.",
+          "steps": [
+            {
+              "lead": "Open the invoice",
+              "rest": "and read what is still owed.",
+              "see": "The amount still owed."
+            },
+            {
+              "lead": "Record the payment",
+              "rest": "for that amount or less.",
+              "see": "The payment is saved."
+            },
+            {
+              "lead": "Keep the rest as credit",
+              "rest": "on the customer's account if your settings allow it.",
+              "see": "The rest shows as credit on the customer."
+            }
+          ],
+          "words": [
+            "allocation exceeds",
+            "overpayment",
+            "receipt too big"
+          ]
+        },
+        {
+          "key": "receipt-cannot-void",
+          "symptom": "I cannot cancel a receipt I entered by mistake",
+          "cause": "Only a draft receipt is deleted. A posted receipt is voided. If part of it was refunded, it is kept as it is, and you record what is wrong with a credit note.",
+          "steps": [
+            {
+              "lead": "Open the receipt",
+              "rest": "and look at its status.",
+              "see": "Draft or posted."
+            },
+            {
+              "lead": "Void it",
+              "rest": "if it is posted and nothing was refunded.",
+              "see": "The receipt shows as void."
+            },
+            {
+              "lead": "Use a credit note",
+              "rest": "if part of it was refunded.",
+              "see": "The credit note records the correction."
+            }
+          ],
+          "words": [
+            "void receipt",
+            "delete receipt",
+            "wrong payment recorded"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/refunds",
       "purpose": "Money you give back to a customer, with the reason.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "refund-over-limit",
+          "symptom": "My refund is refused for being over the limit",
+          "cause": "Your Document settings, under Customer refunds, can set the most a refund made by hand may be, and can ask for a reason on each one.",
+          "steps": [
+            {
+              "lead": "Open Document settings",
+              "rest": "and look at Customer refunds.",
+              "see": "The most a refund by hand may be, and whether a reason is asked."
+            },
+            {
+              "lead": "Say the reason",
+              "rest": "on the refund if one is asked.",
+              "see": "The reason shows on the refund."
+            },
+            {
+              "lead": "Lower the amount,",
+              "rest": "or ask someone who may change the limit in Document settings.",
+              "see": "The refund is posted."
+            }
+          ],
+          "words": [
+            "refund maximum",
+            "refund amount too large",
+            "say why the customer is paid back"
+          ]
+        },
+        {
+          "key": "refund-no-credit",
+          "symptom": "I cannot choose a credit to refund",
+          "cause": "Only the credit of a posted receipt or a posted credit note is paid back, and it must be the customer's own. A credit already used on invoices has nothing left to pay back.",
+          "steps": [
+            {
+              "lead": "Open the customer",
+              "rest": "and look at their receipts and credit notes.",
+              "see": "What each has left as credit."
+            },
+            {
+              "lead": "Post the receipt or credit note",
+              "rest": "if it is still a draft.",
+              "see": "It shows as posted."
+            },
+            {
+              "lead": "Make the refund again.",
+              "rest": "",
+              "see": "The credit is listed to choose from."
+            }
+          ],
+          "words": [
+            "no credit to refund",
+            "refund missing credit",
+            "credit note not posted"
+          ]
+        },
+        {
+          "key": "refund-no-account",
+          "symptom": "It says the account has no ledger account",
+          "cause": "The refund is paid from an account, and the books need that account to be set up with a ledger account.",
+          "steps": [
+            {
+              "lead": "Choose another active account",
+              "rest": "to pay the refund from.",
+              "see": "The account is accepted."
+            },
+            {
+              "lead": "Open Finance",
+              "rest": "and set up the account's ledger account if you want to use this one.",
+              "see": "The account shows its ledger account."
+            }
+          ],
+          "words": [
+            "refund account missing",
+            "choose an active account"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/gift-cards",
@@ -357,12 +962,65 @@
       "covers": [
         "sales/gift-cards/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-cannot-spend",
+          "symptom": "A gift card is refused when I take payment",
+          "cause": "A card cannot be spent if it is blocked, has expired, holds less than the sale, or is in another currency than the sale. The message names which.",
+          "steps": [
+            {
+              "lead": "Open the card",
+              "rest": "and check its status, expiry and balance.",
+              "see": "Active, blocked or expired, with what it holds."
+            },
+            {
+              "lead": "Unblock it",
+              "rest": "if it was blocked by mistake, or take the rest of the payment another way.",
+              "see": "The card shows as active."
+            },
+            {
+              "lead": "Take the payment again.",
+              "rest": "",
+              "see": "The sale takes the card."
+            }
+          ],
+          "words": [
+            "gift card declined",
+            "gift card blocked",
+            "card expired at till"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/gift-cards/expired",
       "purpose": "Gift-card balances that ran out of time, and what to do with them.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-expired-balance",
+          "symptom": "A customer says their gift card ran out of time",
+          "cause": "A card cannot be spent after its expiry date. Its balance moves to the expired list, and a new expiry has to be a day from today on for the card to be spendable again.",
+          "steps": [
+            {
+              "lead": "Find the card",
+              "rest": "on the expired list.",
+              "see": "Its balance and when it expired."
+            },
+            {
+              "lead": "Give it a new expiry",
+              "rest": "a day from today on, if you choose to honour it.",
+              "see": "The card can be spent again."
+            }
+          ],
+          "words": [
+            "expired gift card",
+            "extend gift card",
+            "gift card breakage"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/channels",
@@ -517,7 +1175,86 @@
         "pricing/tiers",
         "pricing/tiers/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-not-what-expected",
+          "symptom": "The price on a document is not the one I expected",
+          "cause": "A price comes from the price book of the document's place, then rules such as tiers, promotions and agreements for that customer change it. The first rule that applies wins.",
+          "steps": [
+            {
+              "lead": "Open Pricing",
+              "rest": "and use the price check for the customer, item and place.",
+              "see": "The price, and which rule gave it."
+            },
+            {
+              "lead": "Open the rule it names",
+              "rest": "and change its dates, customer or amount if it is wrong.",
+              "see": "The rule shows your change."
+            },
+            {
+              "lead": "Open the document again",
+              "rest": "and price the line again.",
+              "see": "The line shows the price the check gave."
+            }
+          ],
+          "words": [
+            "wrong price",
+            "price different",
+            "promotion not applied",
+            "customer price not used"
+          ]
+        },
+        {
+          "key": "price-book-no-rules",
+          "symptom": "My price book prices nothing",
+          "cause": "A price book with no rules prices nothing, and one in force needs at least one rule. A book in force keeps its currency, and prices are never converted.",
+          "steps": [
+            {
+              "lead": "Open the price book",
+              "rest": "and add a rule.",
+              "see": "The rule is listed."
+            },
+            {
+              "lead": "Put it in force",
+              "rest": "when it has a rule and its dates are right.",
+              "see": "The book shows as in force."
+            },
+            {
+              "lead": "Copy it into a new book",
+              "rest": "if you need another currency.",
+              "see": "A new book in that currency."
+            }
+          ],
+          "words": [
+            "price book empty",
+            "price book not in force",
+            "book ended"
+          ]
+        },
+        {
+          "key": "agreement-approval",
+          "symptom": "A customer agreement is stuck waiting",
+          "cause": "Someone other than the person who drafted, sent or owns the agreement must approve it, and the owner cannot be the approver. It is decided in the approvals inbox, where its policy says who.",
+          "steps": [
+            {
+              "lead": "Open the agreement",
+              "rest": "and read its status and the approver named.",
+              "see": "Waiting for approval, with who decides."
+            },
+            {
+              "lead": "Ask that person",
+              "rest": "to decide it in the approvals inbox.",
+              "see": "The agreement shows as in force, or turned back with a reason."
+            }
+          ],
+          "words": [
+            "agreement pending",
+            "rebate waiting approval",
+            "true-up waiting"
+          ]
+        }
+      ]
     },
     {
       "page": "/tax",
@@ -566,12 +1303,150 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-not-charged",
+          "symptom": "Tax is not charged on a sale, or is the wrong amount",
+          "cause": "Each item has a tax category, and the tax rules decide the tax group by customer, item and place. A customer with an exemption, or an item with no category, can change what is charged.",
+          "steps": [
+            {
+              "lead": "Open the item",
+              "rest": "and check its tax category.",
+              "see": "The category."
+            },
+            {
+              "lead": "Open Tax rules",
+              "rest": "and check the rule for the customer and the place.",
+              "see": "The tax group that rule charges."
+            },
+            {
+              "lead": "Open the customer",
+              "rest": "and check for an exemption.",
+              "see": "Any exemption and its dates."
+            }
+          ],
+          "words": [
+            "vat missing",
+            "no tax on invoice",
+            "wrong tax rate"
+          ]
+        },
+        {
+          "key": "tax-override-approval",
+          "symptom": "Taking tax off a line asks for an approval",
+          "cause": "Taking tax off a line the rules charge it on needs the permission to exempt, and your settings can ask for an approval for each change. An approval covers one change, for one customer, item and tax, and can be used once.",
+          "steps": [
+            {
+              "lead": "Ask for the approval",
+              "rest": "for this change, naming the item.",
+              "see": "The request waits for an approver."
+            },
+            {
+              "lead": "Wait for it to be approved,",
+              "rest": "then save the line with the change.",
+              "see": "The line is saved without the tax."
+            },
+            {
+              "lead": "Ask again",
+              "rest": "if the message says the approval is for a different change or was already used.",
+              "see": "A new request for this change."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "exempt a line",
+            "remove tax from line",
+            "tax warning"
+          ]
+        },
+        {
+          "key": "tax-rule-preset",
+          "symptom": "I cannot change a tax rule that came with my country",
+          "cause": "A rule from a country preset can be switched off or given another priority, not rewritten. To change it, make your own copy first.",
+          "steps": [
+            {
+              "lead": "Open the rule",
+              "rest": "and choose to customise it.",
+              "see": "A copy that is yours to edit."
+            },
+            {
+              "lead": "Change the copy",
+              "rest": "and switch off the original.",
+              "see": "Only your rule applies."
+            }
+          ],
+          "words": [
+            "preset rule locked",
+            "edit tax rule"
+          ]
+        }
+      ]
     },
     {
       "page": "/sales/discount-policies",
       "purpose": "How far a discount may go, and when an approver decides.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "discount-over-limit",
+          "symptom": "A discount is over my limit, or the document waits for approval",
+          "cause": "A discount past the policy's limit waits for the approver the policy names. If no approval policy covers it, the document is refused with a message to add one.",
+          "steps": [
+            {
+              "lead": "Open Discount policies",
+              "rest": "and read the limit and who approves past it.",
+              "see": "The limit and the approver."
+            },
+            {
+              "lead": "Ask the approver to decide",
+              "rest": "in the approvals inbox, or lower the discount.",
+              "see": "The document is approved, or the discount is within the limit."
+            },
+            {
+              "lead": "Open Approvals and its policies",
+              "rest": "to add a policy if the message says none covers it.",
+              "see": "The policy is listed."
+            }
+          ],
+          "words": [
+            "discount needs approval",
+            "discount too high",
+            "discount refused"
+          ]
+        },
+        {
+          "key": "discount-policy-wrong",
+          "symptom": "My discount policy will not save",
+          "cause": "A policy needs a limit or a point above which an approver decides. A limit cannot be over a full price, an approval point above the limit never applies, and the quantities must run from small to large.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "for the rule that is wrong.",
+              "see": "The rule is named."
+            },
+            {
+              "lead": "Correct the limit,",
+              "rest": "the approval point or the quantities.",
+              "see": "The rule is in order."
+            },
+            {
+              "lead": "Save it.",
+              "rest": "",
+              "see": "The policy is saved."
+            }
+          ],
+          "words": [
+            "cannot save discount policy",
+            "approval above never applies"
+          ]
+        }
+      ]
     }
   ]
 }
