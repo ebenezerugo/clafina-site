@@ -29,7 +29,80 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "ticket-no-answer-seen",
+          "symptom": "My customer did not get my answer",
+          "cause": "Only Reply to the customer reaches them. A Note for the team is seen by your team only, so an answer written as a note stays inside.",
+          "steps": [
+            {
+              "lead": "Open the ticket",
+              "rest": "from the list.",
+              "see": "Its conversation shows replies and notes, notes marked Note for the team."
+            },
+            {
+              "lead": "Choose Reply to the customer,",
+              "rest": "write it and press Send reply.",
+              "see": "The customer gets it by email and on their page."
+            }
+          ],
+          "words": [
+            "customer did not receive reply",
+            "wrote note not reply",
+            "ticket answer not sent",
+            "internal note sent by mistake"
+          ]
+        },
+        {
+          "key": "ticket-first-reply-running",
+          "symptom": "The first reply clock keeps running after I wrote on the ticket",
+          "cause": "A note does not stop the first-reply clock. Only a reply to the customer does.",
+          "steps": [
+            {
+              "lead": "Open the ticket,",
+              "rest": "and choose Reply to the customer.",
+              "see": "The box says the customer gets this by email and the first reply is stopped by it."
+            },
+            {
+              "lead": "Write the reply and press Send reply.",
+              "rest": "",
+              "see": "First reply shows the time it took."
+            }
+          ],
+          "words": [
+            "first reply time wrong",
+            "sla clock still running",
+            "first response not counted",
+            "ticket overdue after reply"
+          ]
+        },
+        {
+          "key": "ticket-cannot-reply",
+          "symptom": "I cannot reply to tickets",
+          "cause": "Replying to tickets is a permission of its own. Without it the reply box is locked and says you may not reply.",
+          "steps": [
+            {
+              "lead": "Ask an administrator",
+              "rest": "to give your role the permission to reply to tickets. They open People, then Roles.",
+              "see": "The role lists it once it is added."
+            },
+            {
+              "lead": "Sign out and sign in again.",
+              "rest": "",
+              "see": "The reply box opens."
+            }
+          ],
+          "codes": [
+            "NOT_ALLOWED"
+          ],
+          "words": [
+            "reply box locked",
+            "no permission tickets",
+            "cannot answer ticket"
+          ]
+        }
+      ]
     },
     {
       "page": "/conversations",
@@ -55,12 +128,100 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "conversation-nobody-has-it",
+          "symptom": "New conversations are not assigned to anyone",
+          "cause": "Routing decides who gets a new conversation, and the first rule that matches decides. When no rule matches, it goes to its channel's team, or waits for someone to take it.",
+          "steps": [
+            {
+              "lead": "Open Unassigned",
+              "rest": "on Conversations.",
+              "see": "The conversations no one has taken."
+            },
+            {
+              "lead": "Open Routing",
+              "rest": "under Admin and press Try it to see which rule a message meets.",
+              "see": "It names the rule, or says no rule matches."
+            },
+            {
+              "lead": "Add or change a rule",
+              "rest": "on Routing so these come to a person or a team.",
+              "see": "New conversations arrive in Assigned to me for that person."
+            }
+          ],
+          "words": [
+            "unassigned conversations",
+            "conversation went to nobody",
+            "nobody takes messages",
+            "messages not assigned"
+          ]
+        },
+        {
+          "key": "conversation-message-not-sent",
+          "symptom": "My message did not go",
+          "cause": "Send later needs a time at least a minute from now and within a year, a channel that has been archived takes no messages, and an empty message is not sent.",
+          "steps": [
+            {
+              "lead": "Check the time you chose",
+              "rest": "for Send later, or send it now instead.",
+              "see": "The message waits at the time, or goes at once."
+            },
+            {
+              "lead": "Check the conversation's channel",
+              "rest": "is not archived.",
+              "see": "A channel that is archived says so."
+            },
+            {
+              "lead": "Write something,",
+              "rest": "or attach a file.",
+              "see": "The Send button sends it."
+            }
+          ],
+          "words": [
+            "send later not working",
+            "message not delivered",
+            "channel archived",
+            "cannot send reply"
+          ]
+        }
+      ]
     },
     {
       "page": "/support/appointments",
       "purpose": "Visits and calls booked with customers.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "appointment-not-made",
+          "symptom": "A customer asked for a time but no appointment exists",
+          "cause": "A time a customer asks for waits under Reservations. It becomes an appointment only when you Accept it and press Book it.",
+          "steps": [
+            {
+              "lead": "Open Reservations",
+              "rest": "on Appointments.",
+              "see": "The times customers asked for."
+            },
+            {
+              "lead": "Press Accept",
+              "rest": "on the one to take, or Turn down.",
+              "see": "The reservation shows its answer."
+            },
+            {
+              "lead": "Press Book it",
+              "rest": "on the reservation.",
+              "see": "An appointment is made at the time asked for, unless you choose another."
+            }
+          ],
+          "words": [
+            "reservation not showing",
+            "customer booking missing",
+            "appointment request",
+            "booking not confirmed"
+          ]
+        }
+      ]
     }
   ]
 }
