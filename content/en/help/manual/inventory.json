@@ -11,7 +11,90 @@
       "covers": [
         "inventory/stock-items"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "stock-not-what-is-on-the-shelf",
+          "symptom": "The stock on screen is not what is on the shelf",
+          "cause": "Stock is never typed over. It moves only by documents: goods in, sales, transfers, counts and corrections. A difference means something happened that no document recorded, or a document is still waiting.",
+          "steps": [
+            {
+              "lead": "Open the item's History",
+              "rest": "on the row.",
+              "see": "Every change to its stock here, with the document behind it."
+            },
+            {
+              "lead": "Look for a document that is waiting",
+              "rest": "such as a transfer on the road or a correction waiting for approval.",
+              "see": "The document that has not yet moved the stock."
+            },
+            {
+              "lead": "Start a stock count",
+              "rest": "to put what is on the shelf into the books.",
+              "see": "A correction is posted for each line that differs."
+            }
+          ],
+          "words": [
+            "wrong stock",
+            "stock does not match",
+            "quantity wrong",
+            "stock mismatch"
+          ]
+        },
+        {
+          "key": "stock-held-not-sellable",
+          "symptom": "The stock shows a quantity but a sale says it cannot be sold",
+          "cause": "Stock counts as on hand but is not always for sale. Units on the road between places, stock held for production, and stock kept as a kind that is not for sale are counted but not sold. The message says how much can be sold and how much is held.",
+          "steps": [
+            {
+              "lead": "Open the item's History",
+              "rest": "and see where the stock is.",
+              "see": "The quantity at each kind of stock."
+            },
+            {
+              "lead": "Release what is held",
+              "rest": "for the work order, or receive the transfer that is on the road.",
+              "see": "The quantity is on hand to sell."
+            },
+            {
+              "lead": "Move stock to a kind that is for sale",
+              "rest": "with a type transfer, if it was put in the wrong one.",
+              "see": "The stock is in a kind that is for sale."
+            }
+          ],
+          "words": [
+            "cannot take",
+            "held for production",
+            "on hand but cannot sell",
+            "stock in transit not available"
+          ]
+        },
+        {
+          "key": "no-access-to-place",
+          "symptom": "I cannot see or change stock at a place",
+          "cause": "Your role covers some places and not others. Reading stock, correcting it and moving it are each allowed place by place.",
+          "steps": [
+            {
+              "lead": "Choose a place",
+              "rest": "you work at.",
+              "see": "Its stock shows."
+            },
+            {
+              "lead": "Ask whoever manages your roles",
+              "rest": "to give you the stock permission at the other place.",
+              "see": "The place shows its stock to you."
+            }
+          ],
+          "codes": [
+            "NOT_ALLOWED_HERE"
+          ],
+          "words": [
+            "you may not read stock here",
+            "stock hidden",
+            "cannot adjust at this location"
+          ]
+        }
+      ]
     },
     {
       "page": "/inventory/levels",
@@ -30,7 +113,36 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "nothing-to-order",
+          "symptom": "Order what needs it says there is nothing to order",
+          "cause": "Only items at or below their reorder point are ordered. An item with no reorder point set is never ordered, so setting levels is the first step.",
+          "steps": [
+            {
+              "lead": "Tick the items",
+              "rest": "on Reorder levels and press Set levels…",
+              "see": "A form for the minimum, safety level, reorder point and reorder quantity."
+            },
+            {
+              "lead": "Enter the levels,",
+              "rest": "each at least as high as the one before, and press Save levels.",
+              "see": "Each row shows where it stands."
+            },
+            {
+              "lead": "Press Order what needs it.",
+              "rest": "",
+              "see": "What would be ordered, for each place."
+            }
+          ],
+          "words": [
+            "reorder not working",
+            "no items to reorder",
+            "low stock not showing"
+          ]
+        }
+      ]
     },
     {
       "page": "/inventory/transfers",
@@ -40,7 +152,59 @@
         "inventory/transfers/:id/edit",
         "inventory/transfers/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "transfer-cannot-send",
+          "symptom": "I cannot send my transfer",
+          "cause": "A transfer needs two different places and at least one line. Your settings can ask for the carrier or vehicle before it leaves, or for approval first. A transfer that needs no approval is sent directly.",
+          "steps": [
+            {
+              "lead": "Check the two places",
+              "rest": "are different and there is a line.",
+              "see": "The places and the lines."
+            },
+            {
+              "lead": "Name the carrier or the vehicle",
+              "rest": "if the message asks for it.",
+              "see": "The carrier shows on the transfer."
+            },
+            {
+              "lead": "Send it for approval",
+              "rest": "where the button says so, then press Send it once approved.",
+              "see": "The transfer shows as on the road."
+            }
+          ],
+          "words": [
+            "transfer will not send",
+            "transfer needs approval",
+            "carrier required"
+          ]
+        },
+        {
+          "key": "transfer-missing-goods",
+          "symptom": "Less arrived than was sent",
+          "cause": "Whatever is not received stays on the road until you say what happened to it. You can leave it there for now, or write it off as lost in transit.",
+          "steps": [
+            {
+              "lead": "Press Receive",
+              "rest": "and enter how much of each item arrived.",
+              "see": "The place's stock goes up by what arrived."
+            },
+            {
+              "lead": "Choose what happens to the missing quantity:",
+              "rest": "leave it on the road, or write it off as lost in transit.",
+              "see": "The missing quantity is still on the road, or written off."
+            }
+          ],
+          "words": [
+            "goods lost in transit",
+            "short receipt",
+            "transfer partly received",
+            "on the road"
+          ]
+        }
+      ]
     },
     {
       "page": "/inventory/type-transfers",
@@ -48,7 +212,36 @@
       "covers": [
         "inventory/type-transfers/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "type-transfer-refused",
+          "symptom": "A move between types is refused",
+          "cause": "Stock moves into a different type than the one it leaves, and only as much as is there. A hidden type takes nothing new, and stock held for production moves only by holding and releasing it for a work order.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "for the type and the quantity it names.",
+              "see": "The type, and how much is there."
+            },
+            {
+              "lead": "Choose a type",
+              "rest": "that is shown and different from the one it leaves, and lower the quantity if needed.",
+              "see": "The line is accepted."
+            },
+            {
+              "lead": "Show the type again",
+              "rest": "on Inventory types if it is hidden.",
+              "see": "The type can take stock."
+            }
+          ],
+          "words": [
+            "cannot move stock type",
+            "type is hidden",
+            "type transfer refused"
+          ]
+        }
+      ]
     },
     {
       "page": "/inventory/counts",
@@ -71,7 +264,63 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "count-cannot-approve",
+          "symptom": "I cannot approve my stock count",
+          "cause": "Only a count in progress can be approved, and at least one line must have been counted, so a sheet nobody walked is not accepted. Counted quantities cannot be negative.",
+          "steps": [
+            {
+              "lead": "Open the count",
+              "rest": "and look at its status.",
+              "see": "Draft, counting or approved."
+            },
+            {
+              "lead": "Start counting",
+              "rest": "if it is still a draft, then enter what you count on each line and save.",
+              "see": "The counted quantities show on the lines."
+            },
+            {
+              "lead": "Press Approve.",
+              "rest": "",
+              "see": "A correction is posted for each line that differs."
+            }
+          ],
+          "words": [
+            "count approval",
+            "stock count stuck",
+            "nothing counted"
+          ]
+        },
+        {
+          "key": "count-will-not-start",
+          "symptom": "My stock count will not start",
+          "cause": "A count needs a reason, which becomes the explanation on every correction it posts, and it needs lines to compare. A count that has already started cannot be started again.",
+          "steps": [
+            {
+              "lead": "Say why you are counting,",
+              "rest": "such as a month-end count.",
+              "see": "The reason is kept."
+            },
+            {
+              "lead": "Add the items to count",
+              "rest": "while the count is still a draft.",
+              "see": "The lines are listed."
+            },
+            {
+              "lead": "Press Start counting.",
+              "rest": "",
+              "see": "The count fixes what the books say for each item."
+            }
+          ],
+          "words": [
+            "cannot start count",
+            "count needs a reason",
+            "count has no lines"
+          ]
+        }
+      ]
     },
     {
       "page": "/inventory/adjustment-requests",
@@ -79,17 +328,163 @@
       "covers": [
         "inventory/adjustment-requests/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "adjustment-waiting",
+          "symptom": "My correction has not changed the quantity",
+          "cause": "Where corrections are asked for first, the quantity changes only when the approvers agree. Until then the request waits, and the stock shows the old quantity.",
+          "steps": [
+            {
+              "lead": "Open Adjustment requests",
+              "rest": "and find your request.",
+              "see": "Its status and who decides."
+            },
+            {
+              "lead": "Ask the approver",
+              "rest": "to decide it in the approvals inbox.",
+              "see": "The request shows as approved."
+            },
+            {
+              "lead": "Open the item's History.",
+              "rest": "",
+              "see": "The correction appears, and the quantity changes."
+            }
+          ],
+          "words": [
+            "adjustment pending",
+            "stock correction not applied",
+            "quantity not updated"
+          ]
+        },
+        {
+          "key": "adjustment-refused",
+          "symptom": "Adjust quantity is refused",
+          "cause": "A correction needs a reason and at least one line, with the new quantity or the change, not both. An item can be on a correction only once, and your role must allow corrections at that place.",
+          "steps": [
+            {
+              "lead": "Say the new quantity or the change,",
+              "rest": "not both, and choose a reason.",
+              "see": "The drawer shows what the system will hold after."
+            },
+            {
+              "lead": "Put each item on one line.",
+              "rest": "",
+              "see": "No item is repeated."
+            },
+            {
+              "lead": "Save the correction,",
+              "rest": "or ask for it where it must be asked for first.",
+              "see": "The correction is saved or asked for."
+            }
+          ],
+          "words": [
+            "correction refused",
+            "cannot adjust stock",
+            "adjustment needs reason"
+          ]
+        }
+      ]
     },
     {
       "page": "/inventory/types",
       "purpose": "Kinds of stock, such as sellable, damaged or held for production.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "type-cannot-change",
+          "symptom": "I cannot change or delete a kind of stock",
+          "cause": "A built-in kind keeps its code and its behaviour, and only its name and description change. A kind that is used cannot be deleted. The kind that new items are stocked as cannot be hidden.",
+          "steps": [
+            {
+              "lead": "Add a kind of your own",
+              "rest": "with the behaviour you want.",
+              "see": "Your kind is listed."
+            },
+            {
+              "lead": "Move the items",
+              "rest": "to it with a type transfer, if you want to stop using the built-in one.",
+              "see": "The old kind holds nothing."
+            }
+          ],
+          "words": [
+            "built in type",
+            "cannot delete inventory type",
+            "cannot hide type"
+          ]
+        },
+        {
+          "key": "type-hidden",
+          "symptom": "Stock cannot go into a kind because it is hidden",
+          "cause": "A hidden kind takes nothing new. Show it again, or use another kind.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and open the kind.",
+              "see": "Its settings."
+            },
+            {
+              "lead": "Show it again.",
+              "rest": "",
+              "see": "The kind can take stock."
+            }
+          ],
+          "words": [
+            "type hidden",
+            "nothing new goes into it"
+          ]
+        }
+      ]
     },
     {
       "page": "/inventory/classes",
       "purpose": "Classes that group stock by how it is planned and counted.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "classes-nothing-due",
+          "symptom": "Nothing is due for counting",
+          "cause": "Every item has been counted within the interval of its class, so none is due yet. Run now puts items in a class only by the value that left stock.",
+          "steps": [
+            {
+              "lead": "Press Run now",
+              "rest": "to refresh the classes.",
+              "see": "Each item in class A, B or C."
+            },
+            {
+              "lead": "Check the class intervals",
+              "rest": "in Settings, Stock levels and classes.",
+              "see": "How often each class is counted."
+            }
+          ],
+          "words": [
+            "no items to count",
+            "cycle count empty",
+            "abc classes"
+          ]
+        },
+        {
+          "key": "classes-too-big",
+          "symptom": "My classes will not save",
+          "cause": "Classes A and B cannot make up all of the value. Leave room for class C.",
+          "steps": [
+            {
+              "lead": "Open Settings, Stock levels and classes.",
+              "rest": "",
+              "see": "The share of value for A and B."
+            },
+            {
+              "lead": "Lower the shares",
+              "rest": "so something is left for C, and save.",
+              "see": "The classes are saved."
+            }
+          ],
+          "words": [
+            "class a and b",
+            "leave room for c"
+          ]
+        }
+      ]
     }
   ]
 }
