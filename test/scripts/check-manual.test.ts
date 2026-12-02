@@ -50,4 +50,18 @@ describe('what exists in the product', () => {
     expect(errorsOf(JSON.stringify({ codes: [{ code: 'FEATURE_OFF', reference: 'PCK-001' }] }))).toEqual([{ key: 'FEATURE_OFF', note: 'PCK-001' }]);
     expect(phoneScreensOf('    "mail/setup" to { Route.BusinessEmail },\n    "meet" to { Route.Meet },')).toEqual(['mail/setup', 'meet']);
   });
+
+  it('checks a "Why?" hint: its fix is a page of the app, its fills are known, its problem is written', () => {
+    const hints = (list: unknown[]) => JSON.stringify({ kind: 'help-hints', hints: list });
+    const good = { key: 'till.item.no-price', status: 'No price', line: 'No price for {item} at {place}.', fix: { label: 'Set prices for {place}', page: '/products/price-books' }, trouble: 'sales:no-price' };
+    const p = page({ troubles: [{ key: 'no-price', symptom: 'No price on the till', cause: 'No price at that place.', steps: [{ lead: 'Open Price books', rest: '' }] }] });
+    expect(checkManual(root({ 'en/help/manual/sales.json': manual([p]), 'en/help/hints.json': hints([good]) }))).toEqual([]);
+    const badFill = { ...good, key: 'till.item.fill', line: 'Ask {whoever}.' };
+    expect(checkManual(root({ 'en/help/manual/sales.json': manual([p]), 'en/help/hints.json': hints([badFill]) })).some((x) => x.includes('unknown fill {whoever}'))).toBe(true);
+    const bad = { ...good, key: 'till.item.bad', fix: { label: 'Fix', page: '/nowhere/{channel}' }, trouble: 'sales:missing' };
+    const problems = checkManual(root({ 'en/help/manual/sales.json': manual([p]), 'en/help/hints.json': hints([good, bad]) }));
+    expect(problems.some((x) => x.includes('fixes at /nowhere/{channel}, which is not a page of the app'))).toBe(true);
+    expect(problems.some((x) => x.includes('names the problem sales:missing, which the manual does not have'))).toBe(true);
+  });
 });
+

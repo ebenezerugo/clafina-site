@@ -7,7 +7,7 @@ import { ProductContent } from '../src/content/product';
 import { IndustryStory } from '../src/content/industry';
 import { HelpCatalogue, HelpModuleGuide, NAMED_SERVICES } from '../src/content/help';
 import { UseCaseFile, pageBase } from '../src/content/use-cases';
-import { Inventory, ManualErrors, ManualFile, ManualPermissions, ManualSynonyms } from '../src/content/manual';
+import { Inventory, ManualErrors, ManualFile, ManualHints, ManualPermissions, ManualSynonyms, fixBase } from '../src/content/manual';
 import { DocContent, ExplainerContent, GuidesContent, SolutionContent } from '../src/content/pages';
 import { LOCALE_CODES, isLocale } from '../src/config/locales';
 import { SWITCHES, localeIndexed } from '../src/config/switches';
@@ -237,6 +237,27 @@ export function checkManual(root: string): string[] {
       const y = ManualSynonyms.safeParse(JSON.parse(readFileSync(synFile, 'utf8')));
       if (!y.success) problems.push(...y.error.issues.map((i) => `${locale}/help/synonyms.json ${i.path.join('.')}: ${i.message}`));
     }
+    const hintFile = join(help, 'hints.json');
+    const hintRefs: { key: string; trouble: string }[] = [];
+    if (existsSync(hintFile)) {
+      const raw = JSON.parse(readFileSync(hintFile, 'utf8')) as Json;
+      const named = shownText(raw).match(NAMED_SERVICES);
+      if (named) problems.push(`${locale}/help/hints.json names "${named[0]}"`);
+      textProblems(`${locale}/help/hints.json`, raw, '', false, problems);
+      const h = ManualHints.safeParse(raw);
+      if (!h.success) problems.push(...h.error.issues.map((i) => `${locale}/help/hints.json ${i.path.join('.')}: ${i.message}`));
+      else {
+        const allPages = new Set([...modules.values()].flatMap((p) => [...p]));
+        const seen = new Set<string>();
+        for (const x of h.data.hints) {
+          if (seen.has(x.key)) problems.push(`${locale}/help/hints.json ${x.key} is written twice`);
+          seen.add(x.key);
+          if (!allPages.has(fixBase(x.fix.page))) problems.push(`${locale}/help/hints.json ${x.key} fixes at ${x.fix.page}, which is not a page of the app`);
+          if (x.trouble) hintRefs.push({ key: x.key, trouble: x.trouble });
+        }
+      }
+    }
+    const troubleKeys = new Set<string>();
     const covered = new Map<string, string>();
     const written = new Set<string>();
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
@@ -274,10 +295,12 @@ export function checkManual(root: string): string[] {
         for (const t of page.troubles ?? []) {
           if (keys.has(t.key)) problems.push(`${at} repeats the key "${t.key}"`);
           keys.add(t.key);
+          troubleKeys.add(`${slug}:${t.key}`);
           for (const code of t.codes ?? []) if (!errorCodes.has(code)) problems.push(`${at} problem ${t.key} names ${code}, which errors.json does not have`);
         }
       });
     }
+    for (const r of hintRefs) if (!troubleKeys.has(r.trouble)) problems.push(`${locale}/help/hints.json ${r.key} names the problem ${r.trouble}, which the manual does not have`);
   }
   return problems;
 }
