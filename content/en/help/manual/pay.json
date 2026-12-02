@@ -12,7 +12,66 @@
         "finance/spend/payment-requests/:id",
         "finance/spend/payment-requests/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "request-needs-another-approver",
+          "symptom": "My payment request is waiting and I cannot approve it",
+          "cause": "You never approve your own request. Someone else decides it in the approvals inbox, and only then can it be paid.",
+          "steps": [
+            {
+              "lead": "Open Approvals",
+              "rest": "and find the request.",
+              "see": "The request, waiting for its approver."
+            },
+            {
+              "lead": "Ask the approver",
+              "rest": "to decide it.",
+              "see": "The request shows as approved."
+            },
+            {
+              "lead": "Pay it:",
+              "rest": "Pay now, Pay on a date…, or Record as paid by hand.",
+              "see": "The payment shows as paid or scheduled."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "cannot approve my own request",
+            "payment waiting",
+            "who approves payments"
+          ]
+        },
+        {
+          "key": "request-no-account",
+          "symptom": "A payment says the person has no approved account",
+          "cause": "A person or supplier is paid into an approved account in the currency of the payment. Without one, the payment cannot be made.",
+          "steps": [
+            {
+              "lead": "Open Beneficiaries",
+              "rest": "and find them.",
+              "see": "Their accounts, with whether each is approved."
+            },
+            {
+              "lead": "Add an account in that currency",
+              "rest": "and have it approved.",
+              "see": "The account shows as approved."
+            },
+            {
+              "lead": "Pay the request again,",
+              "rest": "or pay in cash.",
+              "see": "The payment can be made."
+            }
+          ],
+          "words": [
+            "no approved account",
+            "cannot pay supplier",
+            "add in beneficiaries"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/spend/batches",
@@ -22,7 +81,59 @@
         "finance/spend/batches/new",
         "finance/spend/batches/pay-bills"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "batch-no-line-paid",
+          "symptom": "A batch paid nothing",
+          "cause": "A batch pays each line from the account it names, and the account must be open and hold the batch's currency. When no line could be paid, each line says why.",
+          "steps": [
+            {
+              "lead": "Open the batch",
+              "rest": "and read each line.",
+              "see": "Why each line was not paid."
+            },
+            {
+              "lead": "Choose an open account",
+              "rest": "in the batch's currency.",
+              "see": "The account is accepted."
+            },
+            {
+              "lead": "Fix each line",
+              "rest": "as it says, then press Pay it.",
+              "see": "The lines are paid."
+            }
+          ],
+          "words": [
+            "batch not paid",
+            "bank file",
+            "payment run",
+            "currency mismatch"
+          ]
+        },
+        {
+          "key": "batch-cannot-change",
+          "symptom": "I cannot change or call off a batch",
+          "cause": "A batch that is on its way, with payments already sent, cannot be changed or called off. A bill can be in a batch once.",
+          "steps": [
+            {
+              "lead": "Open the batch",
+              "rest": "and look at its status.",
+              "see": "Draft, approved or on its way."
+            },
+            {
+              "lead": "Mark each line Paid or Not paid",
+              "rest": "as the bank reports.",
+              "see": "The lines show the bank's answer."
+            }
+          ],
+          "words": [
+            "batch locked",
+            "call off batch",
+            "bill picked once"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/spend/recurring",
@@ -32,7 +143,36 @@
         "finance/spend/recurring/:id/edit",
         "finance/spend/recurring/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-payment-not-paid",
+          "symptom": "A recurring payment did not pay",
+          "cause": "A recurring payment raises a request on each date once it is approved. What happens next depends on your choice: each request waits for review, is submitted, or is carried through under the approval.",
+          "steps": [
+            {
+              "lead": "Open the recurring payment",
+              "rest": "and look at its status.",
+              "see": "Waiting for approval or active, with its next date."
+            },
+            {
+              "lead": "Check what happens on each date.",
+              "rest": "",
+              "see": "Review, submit or carry through."
+            },
+            {
+              "lead": "Open Payment requests",
+              "rest": "and decide the request it raised.",
+              "see": "The request is approved and paid."
+            }
+          ],
+          "words": [
+            "rent not paid",
+            "subscription not paid",
+            "recurring not running"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/schedules",
@@ -48,12 +188,136 @@
     {
       "page": "/finance/spend/expenses",
       "purpose": "Money staff spent for the business, to approve and repay.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "claim-cannot-reimburse",
+          "symptom": "I cannot reimburse a claim",
+          "cause": "Reimbursing a claim needs the person to have an approved account in the claim's currency, an account chosen for reimbursements in the settings, and the posting account for reimbursements payable in the books.",
+          "steps": [
+            {
+              "lead": "Add an approved account",
+              "rest": "for the person in Beneficiaries.",
+              "see": "The account shows as approved."
+            },
+            {
+              "lead": "Choose the account reimbursements are paid from",
+              "rest": "in Settings, Documents, Expense claims.",
+              "see": "The account is chosen."
+            },
+            {
+              "lead": "Set the posting account",
+              "rest": "for reimbursements payable under Finance, Posting accounts. Then choose Ask to reimburse.",
+              "see": "A payment request repays the person."
+            }
+          ],
+          "words": [
+            "reimbursement fails",
+            "staff expense not paid back",
+            "claim approved but not paid"
+          ]
+        },
+        {
+          "key": "claim-staff-only",
+          "symptom": "I cannot make an expense claim",
+          "cause": "Expenses are claimed by members of staff. If you are not on the staff list, ask HR to add you.",
+          "steps": [
+            {
+              "lead": "Ask HR",
+              "rest": "to add you to the staff list.",
+              "see": "You are a member of staff."
+            },
+            {
+              "lead": "Make the claim again.",
+              "rest": "",
+              "see": "The claim is saved."
+            }
+          ],
+          "words": [
+            "expenses not available",
+            "not a member of staff",
+            "claim expense"
+          ]
+        },
+        {
+          "key": "claim-maybe-duplicate",
+          "symptom": "A claim says it may have been claimed already",
+          "cause": "A line looks like one already claimed, so it is listed for you to check before it is sent.",
+          "steps": [
+            {
+              "lead": "Read the lines it lists.",
+              "rest": "",
+              "see": "The claims that look the same."
+            },
+            {
+              "lead": "Remove the line",
+              "rest": "if it is a duplicate, or say why it is not.",
+              "see": "The claim can be sent."
+            }
+          ],
+          "words": [
+            "duplicate expense",
+            "claimed already",
+            "same receipt twice"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/spend/beneficiaries",
       "purpose": "The accounts you pay, saved and checked.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-names-differ",
+          "symptom": "A new account is waiting and cannot be paid",
+          "cause": "An account is paid only once it is approved. If the name the bank holds differs from the name you gave, or no bank could check it, you say why it should be paid.",
+          "steps": [
+            {
+              "lead": "Press Check with the bank",
+              "rest": "on the account.",
+              "see": "The name the bank holds, beside the name you gave."
+            },
+            {
+              "lead": "Say why it should be paid",
+              "rest": "if the names differ.",
+              "see": "The reason is kept."
+            },
+            {
+              "lead": "Ask the approver",
+              "rest": "to approve the account.",
+              "see": "The account shows as approved."
+            }
+          ],
+          "words": [
+            "account not approved",
+            "name does not match bank",
+            "cannot verify account"
+          ]
+        },
+        {
+          "key": "account-number-refused",
+          "symptom": "The account number is refused",
+          "cause": "An account number is six to twenty digits. A retired beneficiary takes no new account, and only an active account is replaced or retired.",
+          "steps": [
+            {
+              "lead": "Check the digits",
+              "rest": "against the bank's details.",
+              "see": "Between six and twenty digits."
+            },
+            {
+              "lead": "Add the account",
+              "rest": "to an active beneficiary.",
+              "see": "The account is listed."
+            }
+          ],
+          "words": [
+            "invalid account number",
+            "beneficiary retired",
+            "replace account"
+          ]
+        }
+      ]
     }
   ]
 }
