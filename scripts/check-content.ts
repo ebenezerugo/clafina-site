@@ -5,7 +5,7 @@ import { CONTENT_SCHEMAS } from '../src/content/registry';
 import { checkScreenSpec } from '../src/content/screen-spec';
 import { ProductContent } from '../src/content/product';
 import { IndustryStory } from '../src/content/industry';
-import { HelpCatalogue, HelpModuleGuide, NAMED_SERVICES } from '../src/content/help';
+import { HelpCatalogue, HelpModuleGuide, HelpPictures, NAMED_SERVICES } from '../src/content/help';
 import { UseCaseFile, pageBase } from '../src/content/use-cases';
 import { Inventory, ManualErrors, ManualFile, ManualPermissions, ManualSynonyms } from '../src/content/manual';
 import { DocContent, ExplainerContent, GuidesContent, SolutionContent } from '../src/content/pages';
@@ -299,6 +299,36 @@ export function checkGuides(root: string): string[] {
   return problems;
 }
 
+/**
+ * The Help pictures: each listed picture points at a real guide step, and every step's `picture` has its file under
+ * public/help/pictures (a missing file would show a broken picture in Help).
+ */
+export function checkPictures(root: string, pictures = join(root, '..', 'public', 'help', 'pictures')): string[] {
+  const problems: string[] = [];
+  const guides = join(root, 'en', 'help', 'guides');
+  if (!existsSync(guides)) return problems;
+  const steps = new Map<string, { picture?: string }>();
+  for (const file of readdirSync(guides).filter((f) => f.endsWith('.json'))) {
+    const data = JSON.parse(readFileSync(join(guides, file), 'utf8')) as { articles: { slug: string; steps: { picture?: string }[] }[] };
+    for (const a of data.articles) a.steps.forEach((st, i) => {
+      steps.set(`${file.replace(/\.json$/, '')}/${a.slug}/${i + 1}`, st);
+      if (st.picture && !existsSync(join(pictures, `${st.picture}.png`)))
+        problems.push(`en/help/guides/${file} ${a.slug} step ${i + 1} shows picture ${st.picture}, which has no file`);
+    });
+  }
+  const listFile = join(root, 'en', 'help', 'pictures.json');
+  if (!existsSync(listFile)) return problems;
+  const list = HelpPictures.safeParse(JSON.parse(readFileSync(listFile, 'utf8')));
+  if (!list.success) return [...problems, `en/help/pictures.json: ${list.error.issues[0]?.message}`];
+  const names = new Set<string>();
+  for (const p of list.data.pictures) {
+    if (names.has(p.name)) problems.push(`en/help/pictures.json lists ${p.name} twice`);
+    names.add(p.name);
+    if (!steps.has(`${p.module}/${p.article}/${p.step}`)) problems.push(`en/help/pictures.json ${p.name} points at ${p.module}/${p.article} step ${p.step}, which does not exist`);
+  }
+  return problems;
+}
+
 /** Problems that must fail the build. In production, gaps in indexed languages count too. */
 export function checkContent(root: string, mode: BuildMode = buildMode()): string[] {
   const problems: string[] = [];
@@ -341,7 +371,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode()): strin
       else if (data.spec === 1) problems.push(...checkScreenSpec(data).map((p) => `${where} ${p}`));
     }
   }
-  problems.push(...checkHelp(root), ...checkGuides(root), ...checkUseCases(root), ...checkManual(root));
+  problems.push(...checkHelp(root), ...checkGuides(root), ...checkUseCases(root), ...checkManual(root), ...checkPictures(root));
   if (mode === 'production') {
     problems.push(...translationGaps(root).filter((g) => isLocale(g.split('/')[0] ?? '') && localeIndexed(g.split('/')[0] as never)));
   }

@@ -34,3 +34,20 @@ When you add or change a screen, a route, a permission or a refusal in the produ
 Write in plain words, outcome first, one task per article. Every step names the exact words on the screen and says what
 you will see after it. Never name another company's product. Name outside services only in a refusal's or a country
 rule's own fields; this site shows them by role.
+
+## Pictures of the screen (owner, 2 December 2026)
+
+The 50 most-used tasks show a picture of the real screen with the spot to press ringed. They are listed in
+`content/en/help/pictures.json` (guide step, the page it starts on, the words on the control) and saved as
+`public/help/pictures/<name>.png`. Retake them each release, and whenever a listed screen changes:
+
+```bash
+HELP_CAPTURE_EMAIL=<test account> HELP_CAPTURE_PASSWORD=<its password> HELP_CAPTURE_ORG="Commerce Test Organisation" \
+  npx tsx scripts/capture-pictures.ts            # takes them from the local app (127.0.0.1:4200) in the installed Chrome
+npx tsx scripts/capture-pictures.ts --apply      # writes `picture` on the guide steps whose picture was taken
+```
+
+Use a test account from `commerce-api/src/database/fixtures/test-accounts.ts` (never the owner one); the sign-in values
+stay in the environment and are never written to a file. A control the script cannot find is reported, not guessed:
+it means the guide names a button the screen does not show, so fix the guide's words. The content check fails a step
+whose picture has no file and a listed picture whose step does not exist.

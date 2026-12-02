@@ -147,3 +147,24 @@ export const HelpHome = z.strictObject({
   }),
 });
 export type HelpHome = z.infer<typeof HelpHome>;
+
+/**
+ * The Help pictures to take (content/en/help/pictures.json): which guide step, the page it starts on and the words on
+ * the control to ring. scripts/capture-pictures.ts takes them from the running app; the check holds each to a real step.
+ */
+export const HelpPictures = z.object({
+  kind: z.literal('help-pictures'),
+  pictures: z
+    .array(
+      z.object({
+        name: z.string().regex(/^[a-z0-9-]+$/),
+        module: z.string().regex(/^[a-z0-9-]+$/),
+        article: z.string().regex(/^[a-z0-9-]+$/),
+        step: z.number().int().min(1),
+        page: z.string().regex(/^\/[a-z0-9/_-]*$/),
+        mark: z.object({ text: z.string().min(1) }),
+      }),
+    )
+    .max(80),
+});
+export type HelpPicture = z.infer<typeof HelpPictures>['pictures'][number];
