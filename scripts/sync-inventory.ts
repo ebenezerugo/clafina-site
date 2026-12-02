@@ -3,8 +3,8 @@
  * product's repositories at their default branch with `git show` (a dirty checkout does not matter) and writes
  * `content/en/help/inventory/<kind>.json`:
  * - screens: commerce-web `src/app/@core/usage/usage-screens.json` (every page route, generated from the routes);
- * - permissions: commerce-api `contracts/permissions.json`, else the slugs in `src/modules/auth/permission.catalog.ts`;
- * - errors: commerce-api `contracts/error-codes.json` (the refusal registry), when it exists;
+ * - permissions: commerce-api `documentation/contracts/permissions.json`, else the slugs in `src/modules/auth/permission.catalog.ts`;
+ * - errors: commerce-api `documentation/contracts/error-codes.json` (the refusal registry), when it exists;
  * - phone-screens: commerce-mobile-app `PageRoutes.kt`, the phone's page keys.
  *   COMMERCE_WEB=../commerce-web COMMERCE_API=../commerce-api COMMERCE_PHONE=../commerce-mobile-app npm run sync:inventory
  */
@@ -74,10 +74,10 @@ function main() {
   write('screens', stamp(web), screensOf(screens).map((key) => ({ key })));
 
   const catalog = show(api, 'src/modules/auth/permission.catalog.ts') ?? '';
-  write('permissions', stamp(api), permissionsOf(catalog, show(api, 'contracts/permissions.json')));
-  const codes = show(api, 'contracts/error-codes.json');
+  write('permissions', stamp(api), permissionsOf(catalog, show(api, 'documentation/contracts/permissions.json')));
+  const codes = show(api, 'documentation/contracts/error-codes.json');
   if (codes) write('errors', stamp(api), errorsOf(codes));
-  else console.warn('inventory errors: commerce-api has no contracts/error-codes.json yet; left as it was');
+  else console.warn('inventory errors: commerce-api has no documentation/contracts/error-codes.json yet; left as it was');
 
   const routes = show(phone, 'shared/src/commonMain/kotlin/com/commerce/mobile/presentation/PageRoutes.kt');
   if (routes) write('phone-screens', stamp(phone), phoneScreensOf(routes).map((key) => ({ key })));
