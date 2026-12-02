@@ -28,7 +28,55 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "available-below-book",
+          "symptom": "Available is lower than the book balance",
+          "cause": "Available is the book balance, less what is restricted and what is on its way out.",
+          "steps": [
+            {
+              "lead": "Open the account's card",
+              "rest": "",
+              "see": "It shows the book balance, what is restricted and what is available."
+            },
+            {
+              "lead": "Check what is on its way out",
+              "rest": "under Transfers.",
+              "see": "Transfers sent and not yet arrived are listed."
+            }
+          ],
+          "words": [
+            "balance different",
+            "available balance",
+            "restricted amount"
+          ]
+        },
+        {
+          "key": "account-change-reason",
+          "symptom": "It asks for a reason when I change an account",
+          "cause": "A changed restricted amount or minimum needs a reason, and it goes in the audit trail.",
+          "steps": [
+            {
+              "lead": "Write the reason",
+              "rest": "in the field asked for.",
+              "see": "The reason shows on the form."
+            },
+            {
+              "lead": "Save again.",
+              "rest": "",
+              "see": "The change shows on the account and in the audit trail."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "minimum balance reason",
+            "restricted amount reason"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/banks",
@@ -55,12 +103,86 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "connect-account-first",
+          "symptom": "It says to connect the account to its bank first",
+          "cause": "The account's statement is set to come from a connected bank, but the account is not connected to its bank yet.",
+          "steps": [
+            {
+              "lead": "Open Statement feeds",
+              "rest": "under Banking and open the account's Statement feed.",
+              "see": "The feed settings show."
+            },
+            {
+              "lead": "Choose The bank, connected",
+              "rest": "and give your consent on the bank's page.",
+              "see": "The account shows as connected."
+            },
+            {
+              "lead": "Press Fetch now",
+              "rest": "or wait for the schedule.",
+              "see": "Lines are brought in and wait to be matched."
+            }
+          ],
+          "words": [
+            "bank not connected",
+            "connect bank account",
+            "no bank feed"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/transfers",
       "purpose": "Money moved between your own accounts.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "transfer-never-arrived",
+          "symptom": "A transfer I sent never arrived",
+          "cause": "Only a transfer that was sent and has not arrived can be marked as failed. Marking it failed puts the money back in the account it left.",
+          "steps": [
+            {
+              "lead": "Open the transfer",
+              "rest": "from Transfers.",
+              "see": "It shows as sent."
+            },
+            {
+              "lead": "Mark it failed",
+              "rest": "from the transfer.",
+              "see": "The transfer shows as failed and the money is back in the account it left."
+            }
+          ],
+          "words": [
+            "transfer stuck in transit",
+            "cash in transit",
+            "transfer failed"
+          ]
+        },
+        {
+          "key": "transfer-account-missing",
+          "symptom": "An account is not offered for a transfer",
+          "cause": "Both accounts of a transfer must be active, so a retired account is not offered.",
+          "steps": [
+            {
+              "lead": "Open Financial accounts",
+              "rest": "and find the account.",
+              "see": "It shows as active or retired."
+            },
+            {
+              "lead": "Choose an active account",
+              "rest": "for the transfer.",
+              "see": "The transfer saves."
+            }
+          ],
+          "words": [
+            "cannot select account transfer",
+            "retired account"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/cash-flow",
@@ -70,7 +192,74 @@
     {
       "page": "/finance/statements",
       "purpose": "Bank statements brought in to check against your books.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "lines-left-out",
+          "symptom": "Some lines were left out when I imported a statement",
+          "cause": "Lines already brought in are left out, so a file that overlaps an earlier one is safe to import.",
+          "steps": [
+            {
+              "lead": "Open the preview",
+              "rest": "before importing.",
+              "see": "It shows which lines are new and which are already there."
+            },
+            {
+              "lead": "Press Import the lines",
+              "rest": "",
+              "see": "Only the new lines are brought in."
+            }
+          ],
+          "words": [
+            "duplicate lines",
+            "import skipped lines",
+            "overlapping statement"
+          ]
+        },
+        {
+          "key": "closing-balance-asked",
+          "symptom": "The import asks me for a closing balance",
+          "cause": "The file has no closing balance, so Clafina cannot tell whether the lines add up without it.",
+          "steps": [
+            {
+              "lead": "Copy the closing balance",
+              "rest": "from the bank's statement into the box asked.",
+              "see": "The preview shows whether the lines add up."
+            },
+            {
+              "lead": "Press Import the lines",
+              "rest": "",
+              "see": "The lines are brought in."
+            }
+          ],
+          "words": [
+            "statement does not add up",
+            "missing balance"
+          ]
+        },
+        {
+          "key": "statement-columns-wrong",
+          "symptom": "The amounts or dates came in wrong",
+          "cause": "A spreadsheet file needs a column mapping that says which column holds the date, description and amounts.",
+          "steps": [
+            {
+              "lead": "Start the import again",
+              "rest": "and choose the account and the file.",
+              "see": "The preview shows the lines."
+            },
+            {
+              "lead": "Choose its column mapping",
+              "rest": "or press Add a column mapping and say which column is which.",
+              "see": "The preview shows the dates and amounts in the right places."
+            }
+          ],
+          "words": [
+            "csv columns",
+            "import mapping",
+            "wrong amounts statement"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/statement-feeds",
@@ -118,7 +307,68 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-new-lines",
+          "symptom": "No new statement lines arrive",
+          "cause": "Each account takes its statement from one place: an upload, the bank connected, the bank sending lines through the API, or the wallet. Lines arrive only through the way chosen.",
+          "steps": [
+            {
+              "lead": "Open Statement feeds",
+              "rest": "and read where the account's statement comes from, and when the last one arrived.",
+              "see": "The account shows its way in and the last arrival."
+            },
+            {
+              "lead": "For uploads,",
+              "rest": "use Bring in a statement in Actions.",
+              "see": "The lines are brought in."
+            },
+            {
+              "lead": "For a connected bank,",
+              "rest": "open the feed and press Fetch now.",
+              "see": "New lines are fetched."
+            },
+            {
+              "lead": "For the API,",
+              "rest": "check the key is not revoked in Statement API keys.",
+              "see": "The key shows when it was last used."
+            }
+          ],
+          "words": [
+            "statement not updating",
+            "bank lines missing",
+            "feed not working"
+          ]
+        },
+        {
+          "key": "api-key-lost",
+          "symptom": "I lost a statement API key",
+          "cause": "A key is shown once, when it is made, and cannot be shown again.",
+          "steps": [
+            {
+              "lead": "Open Statement API keys",
+              "rest": "at the top of Statement feeds.",
+              "see": "The keys are listed with when each was last used."
+            },
+            {
+              "lead": "Choose Rotate",
+              "rest": "in the key's Actions menu.",
+              "see": "A new key is shown once."
+            },
+            {
+              "lead": "Copy it",
+              "rest": "into the bank's or system's settings and press Done.",
+              "see": "The new key shows in the list."
+            }
+          ],
+          "words": [
+            "forgot api key",
+            "key not shown again",
+            "rotate key"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/reconciliation",
@@ -126,7 +376,63 @@
       "covers": [
         "finance/reconciliation/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "reconciliation-cannot-approve",
+          "symptom": "I cannot approve my reconciliation",
+          "cause": "Someone else approves a reconciliation, not whoever prepared it, and it can be submitted only once the difference is nothing.",
+          "steps": [
+            {
+              "lead": "Resolve what is left",
+              "rest": "with Find exceptions: post an adjustment such as bank charges, record money to identify, or mark a timing difference or accepted.",
+              "see": "The difference shows as nothing."
+            },
+            {
+              "lead": "Press Submit for approval.",
+              "rest": "",
+              "see": "The reconciliation shows as submitted."
+            },
+            {
+              "lead": "Ask someone else",
+              "rest": "to press Approve and lock.",
+              "see": "The account is locked through that day."
+            }
+          ],
+          "words": [
+            "approve and lock",
+            "difference not zero",
+            "reconcile approval"
+          ]
+        },
+        {
+          "key": "reconciliation-locked",
+          "symptom": "I cannot change a line that was reconciled",
+          "cause": "When a reconciliation is approved, the account is locked through its last day. Reopening it, with a reason, lifts the lock.",
+          "steps": [
+            {
+              "lead": "Open the reconciliation",
+              "rest": "from Reconciliation.",
+              "see": "It shows as approved and locked."
+            },
+            {
+              "lead": "Reopen it",
+              "rest": "and give a reason.",
+              "see": "The lock lifts with it."
+            },
+            {
+              "lead": "Make the change",
+              "rest": "and submit it again.",
+              "see": "The reconciliation waits for approval."
+            }
+          ],
+          "words": [
+            "reopen reconciliation",
+            "locked bank lines",
+            "unmatch"
+          ]
+        }
+      ]
     },
     {
       "page": "/finance/transactions",
