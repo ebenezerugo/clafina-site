@@ -8,7 +8,7 @@ new gap, and the lists below are the gaps still to write.
 | --- | ---: | ---: | ---: |
 | Screens of the web app | 797 | 797 | 100 in 100 |
 | Menu pages, listed | 464 | 464 | 100 in 100 |
-| Menu pages, complete | 212 | 464 | 45.7 in 100 |
+| Menu pages, complete | 273 | 464 | 58.8 in 100 |
 | Permissions | 836 | 836 | 100 in 100 |
 | Refusals | 0 | 0 | 0 in 100 |
 | Phone screens | 25 | 91 | 27.5 in 100 |
@@ -91,7 +91,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 ## Pages not yet complete
 
 - `/mail`: how-to
-- `/capture`: problems
 - `/sales/home`: how-to, problems
 - `/sales/gift-cards`: how-to
 - `/sales/gift-cards/expired`: how-to
@@ -183,88 +182,28 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/restaurant/service`: how-to
 - `/restaurant/settings`: how-to
 - `/accommodation/channels`: how-to
-- `/field-service/dispatch`: problems
-- `/field-service/jobs`: problems
-- `/field-service/checklists`: problems
-- `/field-service/job-templates`: problems
 - `/field-service/service-areas`: how-to, problems
-- `/client-records/clients`: problems
-- `/client-records/templates`: problems
-- `/client-records/claims`: problems
-- `/client-records/access-log`: how-to, problems
-- `/client-records/consent-settings`: how-to, problems
-- `/client-records/data-requests`: problems
-- `/client-records/key-rotation`: problems
-- `/rentals/items`: problems
-- `/rentals/agreements`: problems
-- `/rentals/returns-due`: problems
-- `/rentals/driver-runs`: problems
-- `/farm/home`: how-to, problems
-- `/farm/fields`: how-to, problems
-- `/farm/tasks`: problems
-- `/farm/calendar`: how-to, problems
-- `/farm/scouting`: problems
-- `/farm/fields/list`: problems
-- `/farm/seasons`: problems
-- `/farm/crop-plans`: problems
-- `/farm/inputs-applied`: problems
-- `/farm/harvest`: problems
-- `/farm/batches`: problems
-- `/farm/animals`: how-to, problems
-- `/farm/vaccinations`: how-to, problems
-- `/farm/outgrowers`: how-to, problems
-- `/farm/collection-points`: how-to, problems
-- `/farm/payment-runs`: problems
-- `/farm/cooperatives`: how-to, problems
-- `/farm/costs-profit`: problems
-- `/farm/traceability`: how-to, problems
-- `/farm/settings`: how-to, problems
-- `/farm/providers`: how-to, problems
-- `/courses`: problems
-- `/courses/learners`: problems
-- `/courses/certificates`: problems
-- `/me/learning`: how-to, problems
+- `/client-records/access-log`: how-to
+- `/client-records/consent-settings`: how-to
+- `/farm/home`: how-to
+- `/farm/fields`: how-to
+- `/farm/calendar`: how-to
+- `/farm/animals`: how-to
+- `/farm/vaccinations`: how-to
+- `/farm/outgrowers`: how-to
+- `/farm/collection-points`: how-to
+- `/farm/cooperatives`: how-to
+- `/farm/traceability`: how-to
+- `/farm/settings`: how-to
+- `/farm/providers`: how-to
+- `/me/learning`: how-to
 - `/fundraising`: how-to, problems
-- `/fundraising/donors`: problems
-- `/fundraising/gifts`: problems
-- `/fundraising/campaigns`: problems
-- `/fundraising/grants`: problems
-- `/fundraising/tax-receipts`: problems
-- `/fundraising/online-gifts`: problems
-- `/fundraising/volunteers`: problems
-- `/fundraising/volunteer-shifts`: problems
-- `/fundraising/volunteer-hours`: problems
 - `/distribution/empties`: how-to, problems
-- `/construction/billing`: problems
-- `/construction/diary`: problems
-- `/construction/snags`: how-to, problems
-- `/construction/subcontractors`: problems
-- `/construction/programme`: problems
-- `/construction/drawings`: problems
-- `/construction/transmittals`: problems
-- `/construction/rfis`: problems
-- `/construction/final-account`: problems
-- `/construction/handover`: problems
-- `/property/units`: problems
-- `/property/leases`: problems
-- `/property/rent-roll`: problems
-- `/property/inspections`: problems
-- `/property/requests`: problems
-- `/property/levies`: problems
-- `/property/listings`: problems
-- `/property/deals`: problems
-- `/property/meters`: problems
-- `/property/service-charges`: problems
-- `/classes/schedule`: problems
-- `/classes/check-in`: problems
-- `/classes/packs`: problems
-- `/classes/pay`: how-to, problems
+- `/construction/snags`: how-to
+- `/classes/pay`: how-to
 - `/bookings/timeline`: how-to, problems
 - `/bookings/setup/resources`: problems
-- `/events`: how-to, problems
-- `/events/orders`: problems
-- `/events/check-in`: problems
-- `/events/venues`: problems
+- `/events`: how-to
 - `/finance/overview`: how-to, problems
 - `/finance/wallets`: how-to
 - `/finance/schedules`: how-to, problems

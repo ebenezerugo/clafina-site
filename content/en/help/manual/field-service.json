@@ -8,7 +8,36 @@
     {
       "page": "/field-service/dispatch",
       "purpose": "Jobs by technician and hour, the waiting queue, late jobs and the vans.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "job-clash",
+          "symptom": "Giving a job to a technician shows a clash",
+          "cause": "The technician already has another job in that time window.",
+          "steps": [
+            {
+              "lead": "Read the line under the job",
+              "rest": "in the queue.",
+              "see": "Who it clashes with and when."
+            },
+            {
+              "lead": "Choose someone else",
+              "rest": "under Give to, or change the job's window.",
+              "see": "No clash is shown."
+            },
+            {
+              "lead": "Press Assign.",
+              "rest": "",
+              "see": "The job is on the technician's row."
+            }
+          ],
+          "words": [
+            "double booked technician",
+            "job overlaps",
+            "cannot assign job"
+          ]
+        }
+      ]
     },
     {
       "page": "/field-service/jobs",
@@ -16,7 +45,65 @@
       "covers": [
         "field-service/jobs/:taskId"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "job-wont-finish",
+          "symptom": "Finish the job lists what is still missing",
+          "cause": "A job finishes only when its required steps are done, the signature is taken where the checklist asks for one, and there is a payment or an invoice for the work. The technician must also be marked On site.",
+          "steps": [
+            {
+              "lead": "Read the list",
+              "rest": "shown when you press Finish the job.",
+              "see": "Each required step not done, the signature, or a payment or invoice."
+            },
+            {
+              "lead": "Do each one:",
+              "rest": "answer the step, take the signature, or enter the payment taken or add lines to invoice.",
+              "see": "The list gets shorter."
+            },
+            {
+              "lead": "Press Finish the job.",
+              "rest": "",
+              "see": "The job shows as done."
+            }
+          ],
+          "words": [
+            "cannot finish job",
+            "required step missing",
+            "signature needed",
+            "job stuck on site"
+          ]
+        },
+        {
+          "key": "job-no-van-part",
+          "symptom": "Taking a part says the job has no van",
+          "cause": "A part is taken from the van's stock, so the job must have a van.",
+          "steps": [
+            {
+              "lead": "Open Dispatch",
+              "rest": "and find the job.",
+              "see": "Its technician and van."
+            },
+            {
+              "lead": "Choose a van",
+              "rest": "under Give to, since parts come from one, and press Assign.",
+              "see": "The van shows on the job."
+            },
+            {
+              "lead": "Take the part again",
+              "rest": "from the checklist step.",
+              "see": "The part is taken from the van's stock."
+            }
+          ],
+          "words": [
+            "part from van",
+            "no van",
+            "van stock",
+            "cannot add part"
+          ]
+        }
+      ]
     },
     {
       "page": "/field-service/checklists",
@@ -24,12 +111,65 @@
       "covers": [
         "field-service/checklists/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "checklist-old-version",
+          "symptom": "A job still shows the old checklist after I changed it",
+          "cause": "A job keeps the version of its checklist it started on. A new version is used by jobs made after it.",
+          "steps": [
+            {
+              "lead": "Open the checklist",
+              "rest": "and check its versions.",
+              "see": "Each version with what changed."
+            },
+            {
+              "lead": "Make a new job",
+              "rest": "and choose the checklist.",
+              "see": "The job starts on the newest version."
+            }
+          ],
+          "words": [
+            "checklist change not showing",
+            "old checklist",
+            "new version"
+          ]
+        }
+      ]
     },
     {
       "page": "/field-service/job-templates",
       "purpose": "Kinds of job named once: title, length, priority, checklist and the parts it needs.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "template-retired",
+          "symptom": "A job template is missing when I make a job",
+          "cause": "A retired template starts no new job. It stays in the list marked Retired.",
+          "steps": [
+            {
+              "lead": "Find the template",
+              "rest": "on Job templates.",
+              "see": "It shows as Retired."
+            },
+            {
+              "lead": "Press Restore",
+              "rest": "on its row.",
+              "see": "It shows as Active and says it is back in use."
+            },
+            {
+              "lead": "Make the job again.",
+              "rest": "",
+              "see": "The template is offered."
+            }
+          ],
+          "words": [
+            "template not available",
+            "retired template",
+            "job template missing"
+          ]
+        }
+      ]
     },
     {
       "page": "/field-service/service-areas",
