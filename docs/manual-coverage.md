@@ -8,7 +8,7 @@ new gap, and the lists below are the gaps still to write.
 | --- | ---: | ---: | ---: |
 | Screens of the web app | 797 | 797 | 100 in 100 |
 | Menu pages, listed | 464 | 464 | 100 in 100 |
-| Menu pages, complete | 95 | 464 | 20.5 in 100 |
+| Menu pages, complete | 159 | 464 | 34.3 in 100 |
 | Permissions | 836 | 836 | 100 in 100 |
 | Refusals | 0 | 0 | 0 in 100 |
 | Phone screens | 25 | 91 | 27.5 in 100 |
@@ -90,11 +90,8 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Pages not yet complete
 
-- `/dashboard`: problems
-- `/inbox`: problems
-- `/mail`: how-to, problems
+- `/mail`: how-to
 - `/assistant`: problems
-- `/reports`: problems
 - `/capture`: problems
 - `/sales/home`: how-to, problems
 - `/sales/gift-cards`: how-to
@@ -120,10 +117,9 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/products/categories`: how-to
 - `/products/brands`: how-to
 - `/inventory/types`: how-to
-- `/projects`: how-to, problems
+- `/projects`: how-to
 - `/projects/all`: problems
-- `/projects/approvals`: problems
-- `/projects/settings`: how-to, problems
+- `/projects/settings`: how-to
 - `/manufacturing/production-orders`: problems
 - `/manufacturing/work-orders`: how-to, problems
 - `/manufacturing/planning`: problems
@@ -171,39 +167,25 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/reports/maintenance/preventive`: how-to, problems
 - `/reports/materials/requirements`: how-to, problems
 - `/reports/materials/late-deliveries`: how-to, problems
-- `/assets`: how-to, problems
-- `/assets/register`: problems
-- `/assets/places`: problems
+- `/assets`: how-to
 - `/assets/bundles`: how-to, problems
-- `/assets/transfers`: problems
-- `/assets/fleet`: problems
 - `/assets/telemetry`: how-to, problems
-- `/assets/work-orders`: problems
-- `/assets/maintenance/schedules`: problems
 - `/assets/damage`: problems
 - `/assets/warranties`: problems
-- `/assets/contracts`: how-to, problems
+- `/assets/contracts`: how-to
 - `/assets/construction`: problems
-- `/assets/acquisition`: problems
-- `/assets/depreciation`: problems
-- `/assets/valuations`: problems
-- `/assets/insurance`: problems
 - `/assets/budgets`: how-to, problems
 - `/assets/replacement`: how-to, problems
-- `/assets/verification`: problems
 - `/assets/utilisation`: how-to, problems
 - `/assets/floor`: how-to, problems
-- `/assets/returns`: problems
 - `/assets/losses`: problems
 - `/assets/reinstatements`: how-to, problems
-- `/assets/disposals`: problems
 - `/assets/ask`: how-to, problems
 - `/assets/predictions`: how-to, problems
 - `/assets/anomalies`: how-to, problems
 - `/assets/documents`: how-to, problems
 - `/assets/photo-checks`: how-to, problems
 - `/reports/dashboards/asset`: how-to, problems
-- `/assets/categories`: problems
 - `/assets/classes`: how-to, problems
 - `/assets/statuses`: how-to, problems
 - `/reports/asset/register`: how-to, problems
@@ -223,14 +205,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/restaurant/floor`: how-to
 - `/restaurant/service`: how-to
 - `/restaurant/settings`: how-to
-- `/accommodation/front-desk`: problems
-- `/accommodation/room-rack`: problems
-- `/accommodation/housekeeping`: problems
-- `/accommodation/folios`: problems
-- `/accommodation/groups`: problems
-- `/accommodation/rates`: problems
-- `/accommodation/channels`: how-to, problems
-- `/accommodation/night-audit`: problems
+- `/accommodation/channels`: how-to
 - `/field-service/dispatch`: problems
 - `/field-service/jobs`: problems
 - `/field-service/checklists`: problems
@@ -310,15 +285,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/classes/packs`: problems
 - `/classes/pay`: how-to, problems
 - `/bookings/timeline`: how-to, problems
-- `/bookings/day-sheet`: problems
-- `/bookings/reservations`: problems
-- `/bookings/waitlist`: problems
-- `/bookings/blocks`: problems
 - `/bookings/setup/resources`: problems
-- `/bookings/setup/offers`: problems
-- `/bookings/setup/hours`: problems
-- `/bookings/setup/pages`: problems
-- `/bookings/setup/rules`: problems
 - `/memberships/members`: problems
 - `/memberships/access`: problems
 - `/memberships/billing-runs`: problems
@@ -350,11 +317,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/finance/intercompany`: how-to, problems
 - `/finance/consolidation`: how-to
 - `/finance/audit`: how-to, problems
-- `/insights/executive`: problems
-- `/insights/profitability`: problems
-- `/insights/cash-flow`: problems
 - `/insights/working-capital`: how-to, problems
-- `/insights/customer`: problems
 - `/insights/operations`: how-to, problems
 - `/insights/risk`: problems
 - `/insights/forecast`: how-to, problems
@@ -374,39 +337,24 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/hr/payroll/tax-tables`: how-to, problems
 - `/hr/overview`: how-to, problems
 - `/hr/analytics`: how-to, problems
-- `/messages`: problems
-- `/meet`: problems
-- `/announcements`: problems
-- `/messaging`: problems
-- `/admin/channels`: problems
-- `/sending`: problems
-- `/email`: how-to, problems
+- `/email`: how-to
 - `/reports/dashboards/communication`: how-to, problems
 - `/reports/communication/messages`: how-to, problems
 - `/reports/communication/conversations`: how-to, problems
 - `/reports/communication/audit`: how-to, problems
-- `/drive`: problems
 - `/drive/shared`: problems
 - `/drive/workspaces`: how-to, problems
 - `/drive/recent`: how-to, problems
 - `/drive/starred`: how-to, problems
 - `/drive/search`: how-to, problems
-- `/drive/trash`: problems
 - `/drive/shared-with-me`: how-to, problems
 - `/drive/shared-by-me`: problems
-- `/drive/links`: problems
-- `/drive/requests`: problems
-- `/drive/inbox`: problems
 - `/drive/tasks`: how-to, problems
-- `/drive/signatures`: problems
 - `/drive/templates`: problems
 - `/drive/activity`: how-to, problems
 - `/drive/storage`: how-to, problems
 - `/drive/organise`: how-to, problems
-- `/calendar`: problems
-- `/calendar/links`: problems
-- `/calendar/types`: how-to, problems
-- `/calendar/availability`: problems
+- `/calendar/types`: how-to
 - `/network/overview`: how-to, problems
 - `/network/connections`: problems
 - `/network/group`: how-to, problems
@@ -425,22 +373,10 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/network/einvoicing`: how-to, problems
 - `/network/reports`: how-to, problems
 - `/people/groups`: how-to
-- `/studio`: how-to, problems
-- `/studio/brand`: problems
-- `/studio/documents`: problems
-- `/studio/emails`: problems
-- `/studio/storefronts`: problems
-- `/studio/publishing`: problems
-- `/studio/emails/templates`: problems
-- `/studio/blocks`: problems
-- `/studio/labels`: problems
+- `/studio`: how-to
 - `/admin/usage-sharing`: how-to, problems
 - `/admin/security`: how-to
-- `/admin/numbering`: problems
-- `/admin/document-settings`: problems
 - `/admin/notifications`: how-to, problems
-- `/settings/notifications/digest`: problems
-- `/settings/notifications/milestones`: problems
 - `/admin/integrations`: how-to, problems
 - `/admin/payments`: how-to, problems
 - `/admin/network`: problems
