@@ -18,7 +18,59 @@
         "procurement/requisitions/:id/edit",
         "procurement/requisitions/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "requisition-locked",
+          "symptom": "I cannot change a requisition",
+          "cause": "A requisition can only be changed while it is a draft. Once it is sent for approval or approved it is kept as it was.",
+          "steps": [
+            {
+              "lead": "Open Approvals",
+              "rest": "and find the request under My requests.",
+              "see": "The request shows who it is waiting on."
+            },
+            {
+              "lead": "Withdraw the request",
+              "rest": "if it is still waiting. The requisition goes back to where it was before it was submitted.",
+              "see": "The requisition shows as a draft."
+            },
+            {
+              "lead": "Edit the requisition",
+              "rest": "and send it for approval again.",
+              "see": "It waits for approval."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "edit requisition",
+            "cannot edit request to buy"
+          ]
+        },
+        {
+          "key": "requisition-waiting",
+          "symptom": "My requisition has not moved",
+          "cause": "With no approval policy and more than one person in the organisation, someone other than the person who asked approves it. It waits for that person.",
+          "steps": [
+            {
+              "lead": "Open My requests",
+              "rest": "under Approvals.",
+              "see": "The row says who the request is waiting on and for how long."
+            },
+            {
+              "lead": "Ask that person",
+              "rest": "to approve it, or withdraw it and choose another route.",
+              "see": "The requisition shows as approved."
+            }
+          ],
+          "words": [
+            "requisition stuck",
+            "waiting for approval purchase request"
+          ]
+        }
+      ]
     },
     {
       "page": "/procurement/rfqs",
@@ -28,7 +80,36 @@
         "procurement/rfqs/:id/edit",
         "procurement/rfqs/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quote-cannot-award",
+          "symptom": "I cannot award a quote",
+          "cause": "A request for quote can be awarded only once it has been sent to suppliers and a quote has been chosen. If the chosen quote is not the lowest, a reason is needed.",
+          "steps": [
+            {
+              "lead": "Open the request",
+              "rest": "and check that it has been sent to suppliers.",
+              "see": "Under Suppliers asked, each supplier is listed with their link."
+            },
+            {
+              "lead": "Press Choose",
+              "rest": "on the quote you want.",
+              "see": "The quote shows as chosen."
+            },
+            {
+              "lead": "Press Award",
+              "rest": "and give a reason if it is not the lowest.",
+              "see": "The other quotes are set aside, and Make the order is offered."
+            }
+          ],
+          "words": [
+            "award rfq",
+            "cannot choose supplier quote",
+            "quote not lowest"
+          ]
+        }
+      ]
     },
     {
       "page": "/procurement/orders",
@@ -54,7 +135,83 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-late",
+          "symptom": "My order shows as late",
+          "cause": "An order that is still waiting for goods after its expected date shows as late.",
+          "steps": [
+            {
+              "lead": "Open the order",
+              "rest": "and read its expected date and what has been received.",
+              "see": "Each line shows received, billed and still to come."
+            },
+            {
+              "lead": "Ask the supplier",
+              "rest": "when the rest will come, or receive the goods if they have arrived.",
+              "see": "The line shows what has been received."
+            },
+            {
+              "lead": "Close the order",
+              "rest": "from its menu if nothing more will come.",
+              "see": "The order shows as closed and no longer as late."
+            }
+          ],
+          "words": [
+            "late purchase order",
+            "overdue order",
+            "supplier has not delivered"
+          ]
+        },
+        {
+          "key": "order-not-sent",
+          "symptom": "My purchase order has not gone to the supplier",
+          "cause": "With an approval policy, or a second person to approve it, the order waits for approval first. Once approved, it is sent.",
+          "steps": [
+            {
+              "lead": "Open My requests",
+              "rest": "under Approvals.",
+              "see": "The row says who the order is waiting on."
+            },
+            {
+              "lead": "Ask that person",
+              "rest": "to approve it.",
+              "see": "The order shows as approved and sent."
+            },
+            {
+              "lead": "Share the order",
+              "rest": "with the supplier as a PDF, by email or as a link.",
+              "see": "The supplier has it."
+            }
+          ],
+          "words": [
+            "po not sent",
+            "purchase order stuck",
+            "order waiting approval"
+          ]
+        },
+        {
+          "key": "order-cannot-cancel",
+          "symptom": "I cannot cancel an order",
+          "cause": "A closed order cannot be cancelled. Close an order when nothing more will come; cancel it only when it should never have gone out.",
+          "steps": [
+            {
+              "lead": "Open the order",
+              "rest": "and look at its state.",
+              "see": "It shows as closed or open."
+            },
+            {
+              "lead": "Leave a closed order as it is.",
+              "rest": "It stays as a record of what was ordered."
+            }
+          ],
+          "words": [
+            "cancel purchase order",
+            "closed order cancel"
+          ]
+        }
+      ]
     },
     {
       "page": "/procurement/grns",
@@ -64,7 +221,80 @@
         "procurement/grns/:id/edit",
         "procurement/grns/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receive-too-many",
+          "symptom": "It will not let me receive more than was ordered",
+          "cause": "You cannot receive more than the order asked for, beyond the allowance in your settings.",
+          "steps": [
+            {
+              "lead": "Count the goods again",
+              "rest": "and enter what truly came on each line.",
+              "see": "Each line shows the quantity counted."
+            },
+            {
+              "lead": "If the supplier sent more on purpose,",
+              "rest": "ask whoever manages your settings to raise the allowance, or change the order first.",
+              "see": "The receipt saves."
+            }
+          ],
+          "words": [
+            "over receipt",
+            "received more than ordered",
+            "quantity exceeds order"
+          ]
+        },
+        {
+          "key": "goods-not-in-stock",
+          "symptom": "Goods I received are not in stock",
+          "cause": "Nothing is counted into stock until you press Save and receive. With an approval policy the receipt then waits for an approver.",
+          "steps": [
+            {
+              "lead": "Open the receipt",
+              "rest": "from Goods received and look at its status.",
+              "see": "It shows as draft, waiting for approval or approved."
+            },
+            {
+              "lead": "Press Save and receive",
+              "rest": "if it is still a draft.",
+              "see": "The receipt waits for approval or is approved."
+            },
+            {
+              "lead": "Ask the approver",
+              "rest": "if it is waiting.",
+              "see": "The goods are in stock and the order shows them as received."
+            }
+          ],
+          "words": [
+            "stock not updated",
+            "receipt not counted",
+            "grn pending"
+          ]
+        },
+        {
+          "key": "no-for-use-box",
+          "symptom": "I do not see the For use box on a receipt",
+          "cause": "The For use box shows only to people who may put goods into service. A unit that cannot be put into service yet, such as a serial number already on record, stays on Ready to put into service in Assets.",
+          "steps": [
+            {
+              "lead": "Ask someone who may put goods into service",
+              "rest": "to receive those units.",
+              "see": "The For use box shows on their receipt."
+            },
+            {
+              "lead": "Open Ready to put into service",
+              "rest": "in Assets for a unit that stayed there.",
+              "see": "The unit is listed with what is missing."
+            }
+          ],
+          "words": [
+            "assets on receipt",
+            "put into service",
+            "serial number already used"
+          ]
+        }
+      ]
     },
     {
       "page": "/procurement/inspections",
@@ -74,7 +304,31 @@
         "procurement/inspections/:id/edit",
         "procurement/inspections/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rejected-still-in-stock",
+          "symptom": "Rejected goods are still in my stock",
+          "cause": "An inspection moves no stock: what was received is already in stock. Rejected goods leave by a return to the supplier, or by a stock adjustment for scrap.",
+          "steps": [
+            {
+              "lead": "Open the completed inspection",
+              "rest": "and press Return rejected goods to send them back.",
+              "see": "The return fills in from the rejected lines."
+            },
+            {
+              "lead": "For scrap,",
+              "rest": "make a stock adjustment instead.",
+              "see": "The stock goes down by what was scrapped."
+            }
+          ],
+          "words": [
+            "inspection stock",
+            "rejected goods stock",
+            "quarantine stock"
+          ]
+        }
+      ]
     },
     {
       "page": "/procurement/returns",
@@ -85,7 +339,79 @@
         "procurement/returns/:id/edit",
         "procurement/returns/new"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "return-stock-unchanged",
+          "symptom": "Stock did not change after I made a return",
+          "cause": "Stock only changes when the return is approved. Then the goods leave stock, at what they cost on the receipt.",
+          "steps": [
+            {
+              "lead": "Open the return",
+              "rest": "and look at its status.",
+              "see": "It shows as draft or waiting for approval."
+            },
+            {
+              "lead": "Press Send for approval",
+              "rest": "if it is a draft, and ask the approver.",
+              "see": "Once approved, the goods leave stock."
+            }
+          ],
+          "words": [
+            "return to supplier stock",
+            "goods not removed",
+            "return pending"
+          ]
+        },
+        {
+          "key": "return-too-many",
+          "symptom": "I cannot return more than came",
+          "cause": "A return cannot send back more than came on the receipt, and it needs at least one item.",
+          "steps": [
+            {
+              "lead": "Open the return",
+              "rest": "and look at the quantity on each line.",
+              "see": "Each line shows how many came."
+            },
+            {
+              "lead": "Lower the quantity",
+              "rest": "to what came or less.",
+              "see": "The return saves."
+            }
+          ],
+          "words": [
+            "return quantity",
+            "too many returned"
+          ]
+        },
+        {
+          "key": "debit-note-owed-same",
+          "symptom": "The debit note did not lower what I owe",
+          "cause": "A debit note posts nothing. The supplier's credit note, entered under Finance, Adjustments, is what lowers what you owe them.",
+          "steps": [
+            {
+              "lead": "Press Link their credit note",
+              "rest": "on the debit note when it comes.",
+              "see": "The credit note is listed on the debit note."
+            },
+            {
+              "lead": "Enter their credit note",
+              "rest": "under Finance, Adjustments, if you have not.",
+              "see": "The credit note is posted and applied to the bill."
+            },
+            {
+              "lead": "Open the supplier's bills",
+              "rest": "",
+              "see": "The amount owed has gone down."
+            }
+          ],
+          "words": [
+            "debit note no effect",
+            "supplier credit note",
+            "owe supplier after return"
+          ]
+        }
+      ]
     }
   ]
 }

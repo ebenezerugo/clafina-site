@@ -15,17 +15,147 @@
         "assets/insurance-claims",
         "assets/scan/:number"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "import-rows-rejected",
+          "symptom": "The import lists rows with a problem",
+          "cause": "The file is checked before anything is registered, and each row with a problem is listed with what is wrong.",
+          "steps": [
+            {
+              "lead": "Read the problem",
+              "rest": "beside each row listed.",
+              "see": "Each row says what is wrong with it."
+            },
+            {
+              "lead": "Fix those rows in the file",
+              "rest": "or leave them out, and choose the file again.",
+              "see": "Press Check the file and the list is shorter."
+            },
+            {
+              "lead": "Register the good rows",
+              "rest": "",
+              "see": "The good rows are registered, and the others are not."
+            }
+          ],
+          "words": [
+            "import failed",
+            "spreadsheet import errors",
+            "bulk upload assets"
+          ]
+        },
+        {
+          "key": "used-stock-no-price",
+          "symptom": "A used asset put back to stock has no price",
+          "cause": "Where the used item has no price at a place, it needs one set there.",
+          "steps": [
+            {
+              "lead": "Open the product's page",
+              "rest": "to see new and used side by side.",
+              "see": "Each shows its stock."
+            },
+            {
+              "lead": "Press Set price",
+              "rest": "on the used item and give it a price.",
+              "see": "The used item shows the price."
+            }
+          ],
+          "words": [
+            "used item no price",
+            "secondhand stock price",
+            "used grade"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/register",
       "purpose": "Everything the business owns and keeps: who has it, where it is, what state it is in.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "duplicate-identifier",
+          "symptom": "Registering says a serial number, tag or barcode is used already",
+          "cause": "Serial number, barcode, RFID tag and NFC tag can each belong to only one asset. A product kept by serial number needs a serial number for each asset.",
+          "steps": [
+            {
+              "lead": "Check the number or tag",
+              "rest": "you typed against the asset that has it.",
+              "see": "The register shows the asset that already holds it."
+            },
+            {
+              "lead": "Give each asset its own",
+              "rest": "serial number, barcode or tag, and press Register asset.",
+              "see": "The asset is registered and gets the next asset number."
+            }
+          ],
+          "words": [
+            "serial number already used",
+            "duplicate tag",
+            "barcode in use",
+            "cannot register asset"
+          ]
+        },
+        {
+          "key": "category-or-place-not-offered",
+          "symptom": "I cannot choose a category, class or place",
+          "cause": "Categories, classes and places can be retired. They stay on old records but cannot be chosen for new ones.",
+          "steps": [
+            {
+              "lead": "Choose another category, class or place",
+              "rest": "from the list.",
+              "see": "The form accepts it."
+            },
+            {
+              "lead": "Ask your administrator",
+              "rest": "if you still need the old one.",
+              "see": "Your administrator can tell you what to use instead."
+            }
+          ],
+          "codes": [
+            "RETIRED",
+            "PLACE_RETIRED"
+          ],
+          "words": [
+            "category retired",
+            "place retired",
+            "missing category",
+            "cannot pick place"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/places",
       "purpose": "Where assets are kept, from site to shelf.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "place-retired",
+          "symptom": "A place is not offered when I add an asset",
+          "cause": "Retired places stay on old records but cannot be picked for new ones.",
+          "steps": [
+            {
+              "lead": "Open Places",
+              "rest": "and look for the place.",
+              "see": "The places are listed."
+            },
+            {
+              "lead": "Choose an active place",
+              "rest": "or ask your administrator.",
+              "see": "An active place is accepted on the new asset."
+            }
+          ],
+          "codes": [
+            "PLACE_RETIRED"
+          ],
+          "words": [
+            "place missing",
+            "location not in list",
+            "retired place"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/bundles",
@@ -38,7 +168,32 @@
     {
       "page": "/assets/transfers",
       "purpose": "Assets moving to another place or person.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-receive-asset",
+          "symptom": "I cannot receive an asset that was sent to us",
+          "cause": "Only someone at the destination can receive it, and an asset must be sent before it can be received. Where an approval policy asks, it cannot be sent until it is approved.",
+          "steps": [
+            {
+              "lead": "Check who is at the destination",
+              "rest": "and ask someone there to open Asset transfers.",
+              "see": "The transfer is listed as on its way."
+            },
+            {
+              "lead": "Press Receive it",
+              "rest": "",
+              "see": "The asset's place changes to the destination."
+            }
+          ],
+          "words": [
+            "transfer stuck",
+            "asset not received",
+            "move asset not arriving",
+            "send it greyed"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/fleet",
@@ -46,7 +201,32 @@
       "covers": [
         "assets/fleet/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-trips-on-vehicle",
+          "symptom": "A vehicle shows no trips or position",
+          "cause": "Trips and position show only once a tracker is connected with its id at the provider and the meter it feeds.",
+          "steps": [
+            {
+              "lead": "Open the vehicle",
+              "rest": "on Fleet.",
+              "see": "The vehicle shows its details."
+            },
+            {
+              "lead": "Press Connect a tracker",
+              "rest": "with its id at the provider and the meter it feeds.",
+              "see": "Its trips and position show on the vehicle."
+            }
+          ],
+          "words": [
+            "gps not working",
+            "vehicle tracking",
+            "trips missing",
+            "tracker"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/telemetry",
@@ -59,12 +239,60 @@
       "covers": [
         "assets/work-orders/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "still-under-maintenance",
+          "symptom": "An asset still shows as under maintenance",
+          "cause": "An asset shows as under maintenance from the day the work starts, and goes back only when the job is completed.",
+          "steps": [
+            {
+              "lead": "Open the job",
+              "rest": "on Maintenance jobs.",
+              "see": "The job shows its state."
+            },
+            {
+              "lead": "Press Complete it",
+              "rest": "with what was done and the asset's condition now.",
+              "see": "The asset's status goes back."
+            }
+          ],
+          "words": [
+            "repair finished but asset in repair",
+            "work order not closed",
+            "status stuck"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/maintenance/schedules",
       "purpose": "Upkeep that repeats by date or by use.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "schedule-raised-no-job",
+          "symptom": "A maintenance schedule has not raised a job",
+          "cause": "A schedule by date raises its job a number of days ahead, and a schedule by meter raises it only when a meter reading brings it due.",
+          "steps": [
+            {
+              "lead": "Open the schedule",
+              "rest": "on the asset's maintenance tab.",
+              "see": "The schedule shows whether it is by date or by meter, and when it was last done."
+            },
+            {
+              "lead": "Press Record a meter reading",
+              "rest": "for a schedule by meter.",
+              "see": "A reading that brings the schedule due raises its job."
+            }
+          ],
+          "words": [
+            "maintenance not generated",
+            "service due not showing",
+            "meter reading"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/damage",
@@ -82,7 +310,31 @@
       "covers": [
         "assets/contracts/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "contract-covers-nothing",
+          "symptom": "A service contract does not cover my asset",
+          "cause": "A contract covers only the assets added to it.",
+          "steps": [
+            {
+              "lead": "Open the contract",
+              "rest": "on Service contracts.",
+              "see": "The contract shows the assets it covers."
+            },
+            {
+              "lead": "Add the asset",
+              "rest": "to the contract.",
+              "see": "The asset is listed on the contract."
+            }
+          ],
+          "words": [
+            "maintenance contract assets",
+            "contract not linked",
+            "add asset to contract"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/construction",
@@ -95,7 +347,36 @@
     {
       "page": "/assets/acquisition",
       "purpose": "Bring a new asset into service and start its life in the books.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-listed",
+          "symptom": "Goods I received are not listed to put into service",
+          "cause": "The list shows received goods still to put into service. Turn on Ready to put into service and it shows only the lines marked for use on a receipt.",
+          "steps": [
+            {
+              "lead": "Open Put into service",
+              "rest": "and look at the list.",
+              "see": "The received goods still to put into service are listed."
+            },
+            {
+              "lead": "Turn Ready to put into service off",
+              "rest": "to see every received line.",
+              "see": "The list shows more lines."
+            },
+            {
+              "lead": "Use Put stock into service",
+              "rest": "for goods already on the shelf.",
+              "see": "The form opens for the stock."
+            }
+          ],
+          "words": [
+            "receipt not showing",
+            "capitalise goods",
+            "stock to asset"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/depreciation",
@@ -103,12 +384,60 @@
       "covers": [
         "assets/depreciation/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-review-own-run",
+          "symptom": "I cannot review my own depreciation run",
+          "cause": "Where your settings ask, someone other than the person who made the run must review it before it can be posted.",
+          "steps": [
+            {
+              "lead": "Ask another person",
+              "rest": "to open the run on Depreciation.",
+              "see": "The run shows as a draft with one line for each asset."
+            },
+            {
+              "lead": "Ask them to press Review it, then Post to the ledger",
+              "rest": "",
+              "see": "One balanced entry is posted, and each asset's value goes down."
+            }
+          ],
+          "words": [
+            "review depreciation",
+            "post depreciation blocked",
+            "same person cannot approve"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/valuations",
       "purpose": "Revalue assets and record the difference.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "valuation-waiting",
+          "symptom": "A valuation has not been posted",
+          "cause": "With an approval policy, a valuation waits for an approver. With none, it is approved at once and posted.",
+          "steps": [
+            {
+              "lead": "Open the valuation",
+              "rest": "on Valuations.",
+              "see": "It shows whether it is waiting."
+            },
+            {
+              "lead": "Ask the approver",
+              "rest": "to decide it.",
+              "see": "It is posted once it is approved."
+            }
+          ],
+          "words": [
+            "revaluation pending",
+            "impairment not posted",
+            "valuation approval"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/insurance",
@@ -116,7 +445,31 @@
       "covers": [
         "assets/insurance/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "asset-not-covered",
+          "symptom": "An insured asset does not show as covered",
+          "cause": "A policy covers only the assets put on it.",
+          "steps": [
+            {
+              "lead": "Open the policy",
+              "rest": "on Insurance.",
+              "see": "The policy shows its cover and dates."
+            },
+            {
+              "lead": "Press Put an asset on this policy",
+              "rest": "for each asset it covers.",
+              "see": "Each asset is listed on the policy."
+            }
+          ],
+          "words": [
+            "asset not insured",
+            "policy does not list asset",
+            "add asset to policy"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/budgets",
@@ -134,7 +487,36 @@
       "covers": [
         "assets/verification/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "count-will-not-close",
+          "symptom": "A count will not close",
+          "cause": "A count closes only when nothing is pending and every difference is dealt with.",
+          "steps": [
+            {
+              "lead": "Press Mark the rest missing",
+              "rest": "when you have looked everywhere.",
+              "see": "The assets not found are marked missing."
+            },
+            {
+              "lead": "Press Deal with it",
+              "rest": "on each difference.",
+              "see": "Each difference is put right, reported, or accepted."
+            },
+            {
+              "lead": "Press Close the count",
+              "rest": "",
+              "see": "The count is closed."
+            }
+          ],
+          "words": [
+            "cannot close count",
+            "stocktake stuck",
+            "differences pending"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/utilisation",
@@ -152,7 +534,58 @@
       "covers": [
         "assets/returns/:id"
       ],
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-leaver-checklist",
+          "symptom": "There is no checklist for a leaver",
+          "cause": "A checklist opens by itself when a member of staff who holds assets is marked as leaving in Human resources. For anyone else, you open it by hand.",
+          "steps": [
+            {
+              "lead": "Press Open a checklist",
+              "rest": "on Leavers' returns.",
+              "see": "The form to choose the person opens."
+            },
+            {
+              "lead": "Choose the person",
+              "rest": "and press Open the checklist.",
+              "see": "The checklist lists the assets they hold."
+            }
+          ],
+          "words": [
+            "leaver assets",
+            "staff leaving return equipment",
+            "offboarding checklist"
+          ]
+        },
+        {
+          "key": "cannot-close-checklist",
+          "symptom": "I cannot close a leaver's checklist",
+          "cause": "A checklist closes only when nothing is still to come back.",
+          "steps": [
+            {
+              "lead": "Press Take it back",
+              "rest": "on each asset as it comes back.",
+              "see": "The asset shows as taken back."
+            },
+            {
+              "lead": "Choose Not returned: report it or Do not ask for it back",
+              "rest": "for an asset that will not come, with a reason.",
+              "see": "The asset is no longer waiting."
+            },
+            {
+              "lead": "Press Close the checklist",
+              "rest": "",
+              "see": "The checklist is closed."
+            }
+          ],
+          "words": [
+            "checklist stuck",
+            "equipment not returned",
+            "close return list"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/losses",
@@ -167,7 +600,37 @@
     {
       "page": "/assets/disposals",
       "purpose": "Assets sold or scrapped, and the gain or loss.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-carry-out-disposal",
+          "symptom": "I cannot carry out a disposal",
+          "cause": "A disposal can be carried out only once it is approved, and where your settings ask for an inspection, that is recorded before approval.",
+          "steps": [
+            {
+              "lead": "Open the disposal",
+              "rest": "on Disposals.",
+              "see": "It shows as awaiting disposal, or awaiting approval."
+            },
+            {
+              "lead": "Press Record the inspection",
+              "rest": "if your settings ask for one.",
+              "see": "The inspection is on the disposal."
+            },
+            {
+              "lead": "Press Carry it out",
+              "rest": "once it is approved.",
+              "see": "The disposal is carried out, and the gain or loss shows."
+            }
+          ],
+          "words": [
+            "sell asset blocked",
+            "scrap asset not working",
+            "disposal approval",
+            "carry out greyed"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/ask",
@@ -202,7 +665,32 @@
     {
       "page": "/assets/categories",
       "purpose": "Groups of assets that share rules for upkeep and value.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "asset-no-depreciation-figure",
+          "symptom": "An asset has no useful life or method of its own",
+          "cause": "A category with no figure of its own takes its parent's, and an asset takes its life, method and residual value from its class or category.",
+          "steps": [
+            {
+              "lead": "Open Asset categories",
+              "rest": "and find the category.",
+              "see": "The category shows its useful life, method and residual value."
+            },
+            {
+              "lead": "Enter the figures",
+              "rest": "on the category, or on its parent.",
+              "see": "The assets in it take the figures."
+            }
+          ],
+          "words": [
+            "useful life missing",
+            "depreciation method not set",
+            "residual value",
+            "no depreciation"
+          ]
+        }
+      ]
     },
     {
       "page": "/assets/classes",
