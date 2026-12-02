@@ -6,7 +6,7 @@ new gap, and the lists below are the gaps still to write.
 
 | What | Has its entry | Of | Share |
 | --- | ---: | ---: | ---: |
-| Screens of the web app | 729 | 797 | 91.5 in 100 |
+| Screens of the web app | 797 | 797 | 100 in 100 |
 | Menu pages, listed | 464 | 464 | 100 in 100 |
 | Menu pages, complete | 0 | 464 | 0 in 100 |
 | Permissions | 0 | 836 | 0 in 100 |
@@ -17,74 +17,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Screens with no entry
 
-- `accept-invitation`
-- `account-status`
-- `admin`
-- `announcement/:token`
-- `book/:token`
-- `book/manage/:token`
-- `c/:token`
-- `certificates/verify`
-- `chat/:key`
-- `configurator/configure`
-- `connect/agent`
-- `consent/me/:token`
-- `construction/certify/:token`
-- `construction/my-snags/:token`
-- `d/:token`
-- `digest/:id`
-- `distribution/van-loads/:id`
-- `feature-unavailable`
-- `finance/cost-centers`
-- `forgot-password`
-- `give/:slug`
-- `give/me/:token`
-- `insights/:dashboard`
-- `login`
-- `logout`
-- `manufacturing/scan/:code`
-- `my-classes/:token`
-- `network/dead-letters`
-- `network/group-schedules`
-- `network/group-schedules/:id`
-- `network/review`
-- `organizations/create`
-- `organizations/select`
-- `pay/:token`
-- `people/person/:userId`
-- `portal`
-- `portal/account`
-- `portal/banking`
-- `portal/documents`
-- `portal/invoices`
-- `portal/login`
-- `portal/orders`
-- `portal/orders/:id`
-- `portal/profile`
-- `portal/quality`
-- `portal/rfqs`
-- `portal/rfqs/:id`
-- `portal/shared`
-- `preferences/:token`
-- `procurement/debit-notes/:id`
-- `property/portal/landlord/:token`
-- `property/portal/tenant/:token`
-- `r/:token`
-- `register`
-- `reserve/:token`
-- `reserve/manage/:token`
-- `reset-password`
-- `s/:token`
-- `search`
-- `settings`
-- `setup-account`
-- `sign/:token`
-- `sso`
-- `support-session`
-- `support-session-ended`
-- `two-fa`
-- `unauthorized`
-- `verify-email`
+- none
 
 ## Phone screens with no entry
 
