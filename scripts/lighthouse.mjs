@@ -8,7 +8,7 @@
 //
 // Same phone on every machine. Simulated throttling slows the host's CPU by a fixed factor, so a slow runner measured a
 // slower phone than a fast one: the same page scored 0.93 on one runner and 0.99 on the next. Lighthouse's own guidance
-// (docs/throttling.md) is to choose the CPU slowdown from the host's benchmark index. One warm-up run measures it, and
+// (docs/throttling.md) is to choose the CPU slowdown from the host's benchmark index. Three warm-up runs measure it (median), and
 // the slowdown becomes 4 x benchmark / 2300: 4x on the runners the budgets were set on (benchmark 2200-2400), which is
 // a phone of benchmark about 575, inside Lighthouse's mid-tier mobile range (125-800). Set LIGHTHOUSE_CPU_SLOWDOWN to
 // a number to use that instead.
@@ -38,12 +38,17 @@ async function measureBenchmark(collect, url) {
       server.stdout.on('data', (d) => String(d).includes(collect.startServerReadyPattern) && resolve());
       server.on('exit', () => reject(new Error('The static server stopped before it was ready')));
     });
+    // One sample wanders (2900-4200 within one CI job), so the median of three is used.
     const dir = mkdtempSync(join(tmpdir(), 'lh-bench-'));
-    const report = join(dir, 'warmup.json');
-    spawnSync('npx', ['lighthouse', url, '--quiet', '--only-categories=performance', '--output=json', `--output-path=${report}`, '--chrome-flags=--headless=new'], { stdio: 'inherit' });
-    const benchmark = existsSync(report) ? JSON.parse(readFileSync(report, 'utf8')).environment?.benchmarkIndex : undefined;
+    const samples = [];
+    for (let i = 0; i < 3; i++) {
+      const report = join(dir, `warmup-${i}.json`);
+      spawnSync('npx', ['lighthouse', url, '--quiet', '--only-categories=performance', '--output=json', `--output-path=${report}`, '--chrome-flags=--headless=new'], { stdio: 'inherit' });
+      const value = existsSync(report) ? JSON.parse(readFileSync(report, 'utf8')).environment?.benchmarkIndex : undefined;
+      if (Number.isFinite(value)) samples.push(value);
+    }
     rmSync(dir, { recursive: true, force: true });
-    return benchmark;
+    return samples.length ? median(samples) : undefined;
   } finally {
     // Wait until the port is free again: Lighthouse CI starts its own server on it next.
     const stopped = new Promise((resolve) => server.once('exit', resolve));
