@@ -208,11 +208,11 @@
     },
     {
       "page": "/inventory/type-transfers",
-      "purpose": "Stock moved from one inventory type to another, for a reason you choose.",
+      "purpose": "Stock moved from one inventory type to another, for a reason you choose. Every type and line shows what is there, free to move, and what is left after.",
       "covers": [
         "inventory/type-transfers/:id"
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-04",
       "troubles": [
         {
           "key": "type-transfer-refused",
@@ -220,14 +220,14 @@
           "cause": "Stock moves into a different type than the one it leaves, and only as much as is there. A hidden type takes nothing new, and stock held for production moves only by holding and releasing it for a work order.",
           "steps": [
             {
-              "lead": "Read the message",
-              "rest": "for the type and the quantity it names.",
-              "see": "The type, and how much is there."
+              "lead": "Read the counts",
+              "rest": "under the line: Free in the type it leaves, and both types before and after.",
+              "see": "How much you can move, in the item's own unit."
             },
             {
-              "lead": "Choose a type",
-              "rest": "that is shown and different from the one it leaves, and lower the quantity if needed.",
-              "see": "The line is accepted."
+              "lead": "Lower the quantity",
+              "rest": "to the free count, or press Move all, and choose a type that is shown and different from the one it leaves.",
+              "see": "The line is accepted and the summary above the buttons adds it up."
             },
             {
               "lead": "Show the type again",
@@ -239,6 +239,28 @@
             "cannot move stock type",
             "type is hidden",
             "type transfer refused"
+          ]
+        },
+        {
+          "key": "type-transfer-item-none",
+          "symptom": "An item is greyed out when you add it to a type transfer",
+          "cause": "The item holds nothing in the type you are sending from at this place, so there is nothing of it to move. Send from lists what each type holds here, and empty types can't be picked.",
+          "steps": [
+            {
+              "lead": "Check Send from",
+              "rest": "for a type that holds the item at this place.",
+              "see": "The item shows how much is free in that type."
+            },
+            {
+              "lead": "Change the place",
+              "rest": "if the item is kept somewhere else.",
+              "see": "The counts change to that place."
+            }
+          ],
+          "words": [
+            "item greyed out",
+            "nothing to move",
+            "none in type"
           ]
         }
       ]
