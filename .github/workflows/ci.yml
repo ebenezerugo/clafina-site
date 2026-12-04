@@ -35,7 +35,6 @@ jobs:
       - run: npm run check:output
       - run: npm run check:links
       - run: npx playwright test
-      - run: npx lhci autorun
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         # Reports are kept only when something failed, and only for a few days: artifact storage is limited.
         if: failure()
@@ -45,5 +44,35 @@ jobs:
           path: |
             playwright-report/
             test-results/
-            .lighthouseci/
+          if-no-files-found: ignore
+
+  lighthouse:
+    # The phone Lighthouse budgets, in three parallel shares of the pages in lighthouserc.json (each page still
+    # gets five runs and is judged on the median run). Each share builds the site itself: the built folder is too
+    # big to pass between jobs. Each page's score and metrics are written to the job summary.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        share: ['1/3', '2/3', '3/3']
+    name: lighthouse (${{ matrix.share }})
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run rebuild:native
+      - run: npm run build
+      - run: node scripts/lighthouse.mjs ${{ matrix.share }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        # Kept only when a budget failed, for a few days. The folder starts with a dot, so hidden files must be included.
+        if: failure()
+        with:
+          name: lighthouse-${{ strategy.job-index }}
+          retention-days: 3
+          path: .lighthouseci/
+          include-hidden-files: true
           if-no-files-found: ignore
