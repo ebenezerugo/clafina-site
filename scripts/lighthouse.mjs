@@ -1,5 +1,5 @@
 // Runs the phone Lighthouse budgets from lighthouserc.json on one share of its pages, then prints what each page
-// measured (median run): score and the five metrics the score is made from. CI runs the shares in parallel jobs.
+// measured: the median score of its runs (what the budgets are judged on) and the metrics of that run. CI runs the shares in parallel jobs.
 //
 //   node scripts/lighthouse.mjs            every page
 //   node scripts/lighthouse.mjs 2/3        the second of three shares
@@ -74,7 +74,7 @@ function median(values) {
   return sorted[Math.floor(sorted.length / 2)];
 }
 
-/** One row per page: the run Lighthouse CI asserts on (median-run), with its metrics. */
+/** One row per page: the median of its scores (the budgets use aggregationMethod "median"), with that run's metrics. */
 export function summarise(reports) {
   const byUrl = new Map();
   for (const lhr of reports) {
