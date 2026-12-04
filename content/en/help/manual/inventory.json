@@ -11,7 +11,7 @@
       "covers": [
         "inventory/stock-items"
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-04",
       "troubles": [
         {
           "key": "stock-not-what-is-on-the-shelf",
@@ -93,6 +93,64 @@
             "stock hidden",
             "cannot adjust at this location"
           ]
+        },
+        {
+          "key": "sell-at-place-ask",
+          "symptom": "You can't get an item ready to sell at a place yourself",
+          "cause": "Moving stock, setting prices and adding items to tills each need a right at that place. Without them, Sell at another place offers Ask for it instead.",
+          "steps": [
+            {
+              "lead": "Choose Ask for it",
+              "rest": "on the item, or tick several items and choose Ask for these.",
+              "see": "A stock request to the place that holds it, a price request, and a purchase request where nowhere has it."
+            },
+            {
+              "lead": "Open Transfers",
+              "rest": "at the place that holds the stock.",
+              "see": "Your request, marked Requested by your place, for them to send."
+            }
+          ]
+        },
+        {
+          "key": "sell-at-place-no-stock",
+          "symptom": "Sell at another place says nowhere has the item",
+          "cause": "No place holds any of it free to send, so the only way to get it is to buy it.",
+          "steps": [
+            {
+              "lead": "Choose Ask for it",
+              "rest": "to raise a purchase request for the place.",
+              "see": "The request, waiting for the buyer."
+            },
+            {
+              "lead": "Or order it yourself",
+              "rest": "from Purchase orders.",
+              "see": "The order, delivered to the place."
+            }
+          ]
+        },
+        {
+          "key": "sell-at-place-no-price",
+          "symptom": "Sell at another place has no price to fill in",
+          "cause": "No place sells the item yet, so there is no price to copy.",
+          "steps": [
+            {
+              "lead": "Type the price",
+              "rest": "in Price at the place.",
+              "see": "The summary shows the place selling at that price."
+            }
+          ]
+        },
+        {
+          "key": "sell-at-place-more-than-free",
+          "symptom": "Sell at another place won't move the quantity you typed",
+          "cause": "The quantity is more than is free where it comes from. Stock held for orders is not free.",
+          "steps": [
+            {
+              "lead": "Lower the quantity",
+              "rest": "to what is free, or pick another place in From.",
+              "see": "Each place in From shows how much it has free."
+            }
+          ]
         }
       ]
     },
@@ -152,7 +210,7 @@
         "inventory/transfers/:id/edit",
         "inventory/transfers/new"
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-04",
       "troubles": [
         {
           "key": "transfer-cannot-send",
@@ -202,6 +260,23 @@
             "short receipt",
             "transfer partly received",
             "on the road"
+          ]
+        },
+        {
+          "key": "transfer-requested",
+          "symptom": "A transfer says Requested by another place",
+          "cause": "That place asked for the stock with Ask for it. Nothing moves until your place sends it.",
+          "steps": [
+            {
+              "lead": "Open the transfer",
+              "rest": "and check the lines.",
+              "see": "What they asked for, and how much you hold."
+            },
+            {
+              "lead": "Send it",
+              "rest": "or call it off if you can't spare the stock.",
+              "see": "The transfer on the road, or called off."
+            }
           ]
         }
       ]
