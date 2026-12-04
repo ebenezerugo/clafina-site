@@ -5,11 +5,52 @@
 //   node scripts/lighthouse.mjs 2/3        the second of three shares
 //
 // The table also goes to the job summary on GitHub, so a failure shows which metric moved without downloading anything.
-import { spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+//
+// Same phone on every machine. Simulated throttling slows the host's CPU by a fixed factor, so a slow runner measured a
+// slower phone than a fast one: the same page scored 0.93 on one runner and 0.99 on the next. Lighthouse's own guidance
+// (docs/throttling.md) is to choose the CPU slowdown from the host's benchmark index. One warm-up run measures it, and
+// the slowdown becomes 4 x benchmark / 2300: 4x on the runners the budgets were set on (benchmark 2200-2400), which is
+// a phone of benchmark about 575, inside Lighthouse's mid-tier mobile range (125-800). Set LIGHTHOUSE_CPU_SLOWDOWN to
+// a number to use that instead.
+import { spawn, spawnSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const OUT = '.lighthouseci';
+/** The benchmark index at which the default 4x slowdown gives the phone the budgets were set for. */
+export const REFERENCE_BENCHMARK = 2300;
+const DEFAULT_SLOWDOWN = 4;
+
+/** CPU slowdown that turns a host of this benchmark index into the reference phone, kept within 1.5x-10x. */
+export function slowdownFor(benchmark) {
+  if (!Number.isFinite(benchmark) || benchmark <= 0) return DEFAULT_SLOWDOWN;
+  const raw = (DEFAULT_SLOWDOWN * benchmark) / REFERENCE_BENCHMARK;
+  return Math.round(Math.min(10, Math.max(1.5, raw)) * 10) / 10;
+}
+
+/** Starts the static server from the config, runs one Lighthouse pass on `url` and returns the host's benchmark index. */
+async function measureBenchmark(collect, url) {
+  const [command, ...args] = collect.startServerCommand.split(' ');
+  const server = spawn(command, args, { stdio: ['ignore', 'pipe', 'inherit'] });
+  try {
+    await new Promise((resolve, reject) => {
+      server.stdout.on('data', (d) => String(d).includes(collect.startServerReadyPattern) && resolve());
+      server.on('exit', () => reject(new Error('The static server stopped before it was ready')));
+    });
+    const dir = mkdtempSync(join(tmpdir(), 'lh-bench-'));
+    const report = join(dir, 'warmup.json');
+    spawnSync('npx', ['lighthouse', url, '--quiet', '--only-categories=performance', '--output=json', `--output-path=${report}`, '--chrome-flags=--headless=new'], { stdio: 'inherit' });
+    const benchmark = existsSync(report) ? JSON.parse(readFileSync(report, 'utf8')).environment?.benchmarkIndex : undefined;
+    rmSync(dir, { recursive: true, force: true });
+    return benchmark;
+  } finally {
+    // Wait until the port is free again: Lighthouse CI starts its own server on it next.
+    const stopped = new Promise((resolve) => server.once('exit', resolve));
+    if (server.exitCode === null) server.kill();
+    await stopped;
+  }
+}
 
 /** The pages for share `index` of `count`, dealt round-robin so every share gets a mix of page kinds. */
 export function share(urls, index, count) {
@@ -67,7 +108,7 @@ export function table(rows) {
   return lines.join('\n');
 }
 
-function main() {
+async function main() {
   const [index, count] = parseShare(process.argv[2]);
   const config = JSON.parse(readFileSync('lighthouserc.json', 'utf8'));
   const urls = share(config.ci.collect.url, index, count);
@@ -75,18 +116,28 @@ function main() {
     console.log(`Share ${index}/${count} has no pages`);
     return 0;
   }
+  const fixed = Number(process.env.LIGHTHOUSE_CPU_SLOWDOWN);
+  const benchmark = fixed > 0 ? undefined : await measureBenchmark(config.ci.collect, urls[0]);
+  const slowdown = fixed > 0 ? fixed : slowdownFor(benchmark);
+  const note = `CPU slowdown ${slowdown}x${benchmark ? ` (this machine's benchmark index ${Math.round(benchmark)})` : ''}`;
+  console.log(note);
+
+  const settings = config.ci.collect.settings ?? {};
+  config.ci.collect = { ...config.ci.collect, url: urls, settings: { ...settings, throttling: { ...settings.throttling, cpuSlowdownMultiplier: slowdown } } };
+  const rc = join(mkdtempSync(join(tmpdir(), 'lhci-')), 'lighthouserc.json');
+  writeFileSync(rc, JSON.stringify(config));
   rmSync(OUT, { recursive: true, force: true });
-  const run = spawnSync('npx', ['lhci', 'autorun', ...urls.map((u) => `--collect.url=${u}`)], { stdio: 'inherit' });
+  const run = spawnSync('npx', ['lhci', 'autorun', `--config=${rc}`], { stdio: 'inherit' });
 
   const reports = existsSync(OUT)
     ? readdirSync(OUT).filter((f) => /^lhr-.*\.json$/.test(f)).map((f) => JSON.parse(readFileSync(join(OUT, f), 'utf8')))
     : [];
   if (reports.length) {
-    const text = `### Phone Lighthouse, share ${index}/${count}\n\n${table(summarise(reports))}\n`;
+    const text = `### Phone Lighthouse, share ${index}/${count}\n\n${note}\n\n${table(summarise(reports))}\n`;
     console.log(`\n${text}`);
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
   }
   return run.status ?? 1;
 }
 
-if (process.argv[1]?.endsWith('lighthouse.mjs')) process.exit(main());
+if (process.argv[1]?.endsWith('lighthouse.mjs')) process.exit(await main());

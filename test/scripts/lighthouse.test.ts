@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- plain JavaScript script, no type declarations
-import { share, summarise, table } from '../../scripts/lighthouse.mjs';
+import { share, slowdownFor, summarise, table } from '../../scripts/lighthouse.mjs';
 
 const lhr = (url: string, score: number, tbt: number) => ({
   requestedUrl: url,
@@ -35,5 +35,19 @@ describe('lighthouse summary', () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ page: '/en/', score: 0.96, tbt: 150, scores: [0.99, 0.93, 0.96] });
     expect(table(rows)).toContain('| /en/ | 96 | 99 93 96 | 1000 ms | 1200 ms | 150 ms | 0.000 | 1100 ms | 1500 |');
+  });
+});
+
+describe('lighthouse CPU slowdown', () => {
+  it('keeps 4x on the reference runner and scales with the machine', () => {
+    expect(slowdownFor(2300)).toBe(4);
+    expect(slowdownFor(1150)).toBe(2);
+    expect(slowdownFor(4140)).toBe(7.2);
+  });
+  it('stays within 1.5x-10x and falls back to 4x without a benchmark', () => {
+    expect(slowdownFor(200)).toBe(1.5);
+    expect(slowdownFor(20000)).toBe(10);
+    expect(slowdownFor(undefined)).toBe(4);
+    expect(slowdownFor(0)).toBe(4);
   });
 });
