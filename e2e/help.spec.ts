@@ -1,5 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+type Catalogue = { sections: { modules: { slug: string; groups: { pages: unknown[] }[] }[] }[] };
+const catalogue = JSON.parse(readFileSync('content/en/help/catalogue.json', 'utf8')) as Catalogue;
+/** The pages the catalogue gives a module: the guide shows every one, so the count follows the menu. */
+const pagesOf = (slug: string) =>
+  catalogue.sections.flatMap((s) => s.modules).find((m) => m.slug === slug)!.groups.reduce((n, g) => n + g.pages.length, 0);
 
 test.describe('help centre', () => {
   test('the home lists every module and searches the guide', async ({ page }) => {
@@ -18,7 +25,7 @@ test.describe('help centre', () => {
   test('a module guide shows every page of the menu, with links into the app', async ({ page }) => {
     await page.goto('/en/help/sales/');
     await expect(page.getByRole('heading', { level: 1, name: 'Sales' })).toBeVisible();
-    await expect(page.locator('#pages article')).toHaveCount(15);
+    await expect(page.locator('#pages article')).toHaveCount(pagesOf('sales'));
     await expect(page.locator('#sales-invoices')).toContainText('Sell › Sales › Invoices');
     await expect(page.locator('#sales-invoices ol li').first()).toBeVisible();
     expect(await page.locator('#how-to li').count()).toBeGreaterThanOrEqual(5);
