@@ -24,37 +24,40 @@ export const Mark = ({ icon, tone }: { icon: SiteIconName; tone: string }) => (
  * Four cards floating over the hero's product screen. Each shows one moment from the part of the business on the
  * screen behind it, and changes when the screen does (timed in globals.css by --i). The two lower cards also drift a
  * little, so each sits in a holder that drifts while the cards inside it take turns in the same place.
- * Decorative, so hidden from assistive technology; a phone gets the first moment only, standing still.
+ * Decorative, so hidden from assistive technology. On a small screen the two upper cards sit on the screen's corners
+ * and the two lower ones stand side by side under it.
  */
 export function FloatingCards({ slides }: { slides: HeroCards[] }) {
   // Each card runs a little behind the screen, and each by a different amount, so they never all change together.
   const turn = (i: number, late: string) => ({ 'data-i': i, style: { '--i': i, '--o': late } as CSSProperties });
   return (
-    <div aria-hidden="true">
+    <div aria-hidden="true" className="order-last">
       {slides.map(({ a }, i) => (
-        <div key={`a${i}`} {...turn(i, '1.1s')} className={`${FLOAT_CARD} hero-slide hero-card -top-5 start-3 max-w-[92%] sm:start-6 lg:start-[-2.5rem] lg:top-[13rem] ${i ? 'hidden lg:flex' : ''}`}>
+        <div key={`a${i}`} {...turn(i, '1.1s')} className={`${FLOAT_CARD} hero-slide hero-card -top-6 start-0 max-w-full sm:start-4 lg:start-[-2.5rem] lg:top-[13rem] lg:max-w-[92%]`}>
           <Mark icon={a.icon} tone="bg-[#dcfce7] text-[#15803d]" />
-          <div className="min-w-0"><p className="text-sm font-semibold">{a.title}</p><p className="truncate text-xs text-muted">{a.detail}</p></div>
-          {a.amount && <p className="ms-2 text-base font-bold tabular">{a.amount}</p>}
+          <div className="min-w-0"><p className="truncate text-sm font-semibold">{a.title}</p><p className="truncate text-xs text-muted">{a.detail}</p></div>
+          {a.amount && <p className="text-sm font-bold tabular lg:ms-2 lg:text-base">{a.amount}</p>}
         </div>
       ))}
       {slides.map(({ b }, i) => (
-        <div key={`b${i}`} {...turn(i, '3.4s')} className={`${FLOAT_CARD} hero-slide hero-card hidden lg:flex lg:end-6 lg:top-4`}>
+        <div key={`b${i}`} {...turn(i, '3.4s')} className={`${FLOAT_CARD} hero-slide hero-card end-0 top-[14.75rem] max-w-full sm:end-4 sm:top-[19rem] lg:end-6 lg:top-4 lg:max-w-none`}>
           <Mark icon={b.icon} tone="bg-[#ede9fe] text-[#6d28d9]" />
-          <div><p className="text-sm font-semibold">{b.title}</p><p className="text-xs text-muted">{b.detail}</p></div>
+          <div className="min-w-0"><p className="truncate text-sm font-semibold lg:overflow-visible">{b.title}</p><p className="truncate text-xs text-muted lg:overflow-visible">{b.detail}</p></div>
         </div>
       ))}
-      <div className="hero-drift absolute z-10 hidden lg:bottom-12 lg:start-[-1rem] lg:grid">
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:contents">
+      <div className="hero-drift relative z-10 grid lg:absolute lg:bottom-12 lg:start-[-1rem]">
         {slides.map(({ c }, i) => (
-          <div key={`c${i}`} {...turn(i, '4.6s')} className={`${CARD} hero-slide hero-card flex-col !items-start gap-2 self-end justify-self-start [grid-area:1/1]`}>
-            <div className="flex items-center gap-3"><Mark icon={c.icon} tone="bg-[#fef3c7] text-[#b45309]" /><p className="text-sm font-semibold">{c.title}</p></div>
+          <div key={`c${i}`} {...turn(i, '4.6s')} className={`${CARD} hero-slide hero-card flex-col !items-start gap-2 [grid-area:1/1] lg:self-end lg:justify-self-start`}>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"><Mark icon={c.icon} tone="bg-[#fef3c7] text-[#b45309]" /><p className="text-sm font-semibold">{c.title}</p></div>
             <p className="text-xs text-muted">{c.detail}</p>
             <span className="rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-page">{c.action}</span>
           </div>
         ))}
       </div>
-      <div className="hero-drift hero-drift-late absolute z-10 hidden w-[13rem] xl:bottom-[-1.25rem] xl:start-[14.25rem] xl:grid min-[1720px]:!bottom-auto min-[1720px]:!start-[calc(100%+1.5rem)] min-[1720px]:!top-[19rem] min-[1720px]:!w-[17rem]">
+      <div className="hero-drift hero-drift-late relative z-10 grid lg:hidden xl:absolute xl:bottom-[-1.25rem] xl:start-[14.25rem] xl:grid xl:w-[13rem] min-[1720px]:!bottom-auto min-[1720px]:!start-[calc(100%+1.5rem)] min-[1720px]:!top-[19rem] min-[1720px]:!w-[17rem]">
         {slides.map(({ d }, i) => <TrendCard key={`d${i}`} trend={d} n={i} turn={turn(i, '2.3s')} />)}
+      </div>
       </div>
     </div>
   );
@@ -63,7 +66,7 @@ export function FloatingCards({ slides }: { slides: HeroCards[] }) {
 function TrendCard({ trend, n, turn }: { trend: Trend; n: number; turn: { 'data-i': number; style: CSSProperties } }) {
   const { line, area, end } = trendPaths(trend.points);
   return (
-    <div {...turn} className={`${CARD} hero-slide hero-card flex-col !items-stretch gap-2 self-end [grid-area:1/1]`}>
+    <div {...turn} className={`${CARD} hero-slide hero-card flex-col !items-stretch gap-2 [grid-area:1/1] xl:self-end`}>
       <p className="text-xs font-semibold text-muted">{trend.title}</p>
       <p className="text-xl font-bold tabular">{trend.value}</p>
       <svg viewBox="0 0 200 64" className="h-16 w-full overflow-visible" preserveAspectRatio="none">

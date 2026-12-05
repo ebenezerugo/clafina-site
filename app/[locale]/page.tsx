@@ -82,7 +82,7 @@ export default async function Home({ params }: Props) {
             <p className="band-muted mt-6 max-w-xl text-xl">{c.hero.lede}</p>
             <div className="mt-10"><CtaButtons primary={start} secondary={demoCta} tone="colour" /></div>
           </div>
-          <div className="relative max-h-[22rem] sm:max-h-[30rem] lg:h-[38rem] lg:max-h-none">
+          <div className="relative flex min-w-0 flex-col pb-14 lg:block lg:h-[38rem] lg:pb-0">
             <FloatingCards
               slides={c.hero.slides.map((s) => ({
                 a: heroMoment(s.a, c.oneRecord.currency, locale), b: heroMoment(s.b, c.oneRecord.currency, locale),
@@ -90,12 +90,14 @@ export default async function Home({ params }: Props) {
                 d: { ...s.d, value: typeof s.d.value === 'number' ? formatMoney(s.d.value, c.oneRecord.currency, locale) : s.d.value },
               }))}
             />
-            <div className="overflow-hidden rounded-t-xl lg:absolute lg:inset-y-0 lg:start-0 lg:w-[62rem] lg:overflow-visible">
-              <div className="rounded-xl bg-surface p-2 shadow-[0_0_0_1px_rgb(255_255_255/0.18),0_40px_80px_-30px_rgb(0_0_0/0.6)] sm:p-3 lg:mt-14">
-                {/* One screen from each part of the business, shown in turn on a wide screen; a phone gets the first. */}
+            {/* On a small screen the product screen is shown large enough to read: its side menu is tucked out of view and it
+                runs off the far edge of the page, so what shows is the working part of the screen. */}
+            <div className="-me-4 h-[20rem] overflow-hidden rounded-s-xl bg-surface shadow-[0_0_0_1px_rgb(255_255_255/0.18),0_40px_80px_-30px_rgb(0_0_0/0.6)] sm:me-0 sm:h-auto sm:rounded-xl lg:absolute lg:inset-y-0 lg:start-0 lg:w-[62rem] lg:overflow-visible lg:bg-transparent lg:shadow-none">
+              <div className="ms-[-11.2rem] w-[56rem] sm:ms-0 sm:w-auto sm:rounded-xl sm:p-3 lg:mt-14 lg:bg-surface lg:shadow-[0_0_0_1px_rgb(255_255_255/0.18),0_40px_80px_-30px_rgb(0_0_0/0.6)]">
+                {/* One screen from each part of the business, shown in turn. */}
                 <div className="relative">
                   {c.hero.slides.map((s, i) => (
-                    <div key={s.screen} data-i={i} aria-hidden={i > 0 || undefined} style={{ '--i': i } as CSSProperties} className={`hero-slide hero-screen ${i ? 'absolute inset-0 hidden lg:block' : ''}`}>
+                    <div key={s.screen} data-i={i} aria-hidden={i > 0 || undefined} style={{ '--i': i } as CSSProperties} className={`hero-slide hero-screen ${i ? 'absolute inset-0' : ''}`}>
                       <Screen id={s.screen} locale={locale} />
                     </div>
                   ))}
