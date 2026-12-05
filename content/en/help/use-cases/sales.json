@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "Why use Sales?",
+    "title": "Every sale is a promise, then a debt, then money in the bank",
+    "rule": "A customer only owes you what you can show: what they asked for, what you delivered and what you charged. Without that paper trail, money is hard to collect and the tax office has no reason to believe your figures.",
+    "why": "Sales keeps each step of a sale as its own document, so nothing is agreed by memory. A price you offered (a quotation) becomes an order, the order becomes a delivery and an invoice, and the invoice is closed by a receipt when the money comes in.",
+    "steps": [
+      "You offer a price with a quotation, or start straight from a sales order or an invoice.",
+      "Each document starts as a draft you can change. Once it is posted, you cancel or void it instead, so the record stays honest.",
+      "Posting an invoice records what the customer owes you and the tax on it, in your books, at once.",
+      "When the money comes in, a receipt pays the invoice, and the customer's balance goes down."
+    ],
+    "forYou": {
+      "any": "{name} can see, at any moment, who owes it money, for what and since when, across {places}, in {currency}.",
+      "retail": "Most of your sales happen at the till and post themselves. Use Sales for what the till does not cover: orders for delivery, sales on credit to regular customers, and refunds.",
+      "wholesale": "Your customers are other businesses that buy on credit. Sales turns each order into a delivery note and an invoice with the price agreed for that customer, and shows who is late paying before you supply them again.",
+      "restaurant": "Table and counter sales go through the till. Use Sales for catering jobs, corporate accounts that pay monthly, and event bookings that need a deposit first.",
+      "hotel": "Room charges collect on the guest's folio. Sales is for group bookings, company accounts and conference packages invoiced to a business.",
+      "construction": "You bill in stages. Sales holds the proforma for the advance payment, then an invoice for each stage of work, so the client pays against what was agreed.",
+      "healthcare": "Patients mostly pay at the desk. Sales is for bills sent to companies and insurers that pay later, so you can follow each one up.",
+      "services": "You sell time and skills. Quote the job, invoice when it is done or every month on a recurring invoice, and see which clients have not paid.",
+      "manufacturing": "Orders often come before the goods are made. A sales order holds the customer's promise while production runs, then becomes the delivery and the invoice."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Send a quotation by link, then turn it into an order with one press when the customer says yes.", "example": "Any business · Lagos" },
+      { "for": "any", "text": "Set up a recurring invoice for a monthly fee, so nobody has to remember to send it.", "example": "Service business · Abuja" },
+      { "for": "wholesale", "text": "Give each trade customer a credit limit and see orders that would go past it before they are confirmed.", "example": "Distributor · Onitsha" },
+      { "for": "construction", "text": "Ask for a mobilisation advance on a proforma invoice before work starts on site.", "example": "Building contractor · Port Harcourt" },
+      { "for": "restaurant", "text": "Invoice a company for the staff lunches it ordered over the month, in one invoice.", "example": "Restaurant · Victoria Island" },
+      { "for": "retail", "text": "Take an order for delivery by phone and invoice it when the rider hands it over.", "example": "Electronics shop · Ikeja" },
+      { "for": "hotel", "text": "Invoice a conference package to the company that booked it, with a deposit first.", "example": "Hotel · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "Why send invoices from here?",
+      "title": "An invoice is the paper that says what a customer owes and why",
+      "rule": "A customer is only obliged to pay what was agreed and billed, and tax offices expect every taxable sale to be backed by an invoice that shows the tax.",
+      "why": "Invoices turn a sale into a debt you can collect. Each one names the customer, what was supplied, the price and the tax, and gets its own number that never repeats, so nothing can be lost or quietly changed.",
+      "steps": [
+        "You make the invoice from an order or on its own, as a draft you can still change.",
+        "You submit it. With an approval policy it waits for an approver; with none, it is approved at once.",
+        "You post it. The customer now owes it, and your books record the sale and the tax due.",
+        "You send it by email or as a link, and the customer can pay online where you take online payments.",
+        "When money comes in, a receipt pays it, and the invoice shows as paid."
+      ],
+      "forYou": {
+        "any": "{name} sees every unpaid invoice with how long it has been waiting, so you know whom to call first.",
+        "wholesale": "Trade customers buy on credit. Invoices from here carry each customer's own prices and payment terms, and late ones show before you supply that customer again.",
+        "construction": "Invoice each stage of work as it is done, against the contract, so the client pays for progress and you are never far out of pocket.",
+        "services": "Invoice the job when it is finished, or every month on a recurring invoice, and see which clients have not paid.",
+        "healthcare": "Bill the companies and insurers that pay for patients' care on one invoice a month, and follow up what is unpaid.",
+        "hotel": "Invoice company accounts and group bookings here; a guest's own stay is settled on their folio."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Send an invoice as a link the customer opens on their phone and pays straight away.", "example": "Any business · Lagos" },
+        { "for": "any", "text": "Void an invoice raised in error instead of deleting it, so the numbers still run in order.", "example": "Shop · Kano" },
+        { "for": "wholesale", "text": "Invoice a supermarket chain at its agreed trade prices, with 30 days to pay.", "example": "Distributor · Aba" },
+        { "for": "construction", "text": "Bill a client for each completed floor of a building against the contract sum.", "example": "Contractor · Abuja" },
+        { "for": "services", "text": "Bill a retainer every month and the extra hours on top.", "example": "Consultancy · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "Why send a quotation?",
+      "title": "A quotation fixes the price before anyone commits",
+      "why": "Customers compare prices, and a price said on the phone is easily disputed later. A quotation writes down what you offered, for how long, and on which terms. When the customer agrees, it becomes the sales order with the same lines and prices, so nothing is typed twice.",
+      "steps": [
+        "You make the quotation with the customer, where you sell from and the items. Prices come from that place's price book.",
+        "You submit it; with an approval policy, a big discount waits for an approver.",
+        "You send it by email, link or PDF, and it shows as sent.",
+        "You mark what the customer said. An accepted quotation becomes a sales order in one press."
+      ],
+      "forYou": {
+        "any": "{name} keeps every price it has offered, so a customer who comes back months later gets the same answer from anyone on the team.",
+        "construction": "Quote the job from your bill of quantities, so the client agrees to a figure before materials are bought.",
+        "wholesale": "Quote bulk prices to a new trade customer and keep the offer on file when they order.",
+        "manufacturing": "Quote a made-to-order job with its lead time, before production is planned.",
+        "events": "Quote a full event package (hall, catering, equipment), and turn it into the booking when the client agrees."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Send three options as three quotations and turn the one chosen into the order.", "example": "Any business · Ibadan" },
+        { "for": "construction", "text": "Quote a renovation, get it accepted, then raise the advance invoice from the order.", "example": "Contractor · Lekki" },
+        { "for": "wholesale", "text": "Quote a pallet price to a new supermarket and keep it valid for 14 days.", "example": "Distributor · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "Why record receipts?",
+      "title": "A receipt says the money came in, and which invoice it pays",
+      "why": "Money arriving in your bank does not say what it is for. A receipt ties each payment to the customer and to the invoices it settles, so balances are right and nobody is chased for money they have paid.",
+      "steps": [
+        "You record a payment you received, or it arrives by itself from an online payment.",
+        "You apply it to the customer's open invoices, oldest first or as the customer asked.",
+        "Anything left over is held as the customer's credit, to use on a later invoice.",
+        "Your books show the money in the account it was paid into."
+      ],
+      "forYou": {
+        "any": "{name} never chases a customer for money already paid, and sees credit a customer holds before they buy again.",
+        "wholesale": "Trade customers often pay several invoices in one transfer. Spread one receipt across them, and keep the change as credit.",
+        "services": "Clients paying part now and part later are easy to follow: each part is a receipt on the same invoice."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Apply one bank transfer to three invoices and keep the extra as credit.", "example": "Any business · Lagos" },
+        { "for": "wholesale", "text": "Record cash collected by a sales rep on the round, invoice by invoice.", "example": "Distributor · Onitsha" },
+        { "for": "services", "text": "Take a deposit on a job and apply it to the final invoice.", "example": "Interior designer · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "Why set taxes here?",
+      "title": "Tax you charge belongs to the government, so it must be charged right",
+      "rule": "Where a business is registered for sales tax or VAT, it must charge it on taxable sales, show it on the invoice and pay it over to the tax authority.",
+      "why": "Getting the tax wrong costs you twice: too little and you pay the difference yourself, too much and customers are overcharged. Setting each tax once here means every invoice, till sale and online order charges it the same way.",
+      "steps": [
+        "You set the taxes you charge and how each is worked out.",
+        "Items and customers carry the tax that applies to them, including exempt and zero-rated items.",
+        "Every invoice and till sale charges the tax by itself and shows it on the document.",
+        "Your books keep what you owe the tax office, ready for your return."
+      ],
+      "forYou": {
+        "any": "{name} charges the same tax on the same item everywhere it sells, and sees what it owes the tax office in {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (formerly FIRS)", "role": "Nigeria's tax authority", "status": "info", "says": "VAT is charged on taxable goods and services by registered businesses and paid over every month.", "forYou": "Set the VAT you charge in Nigeria here; {name}'s invoices then show it and your books keep what is due each month." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "Kenya's tax authority", "status": "info", "says": "VAT-registered sellers charge VAT, and businesses report their sales through the authority's electronic system.", "forYou": "Set your VAT here, and map items on your tills' Item codes so each sale reaches the authority with the right tax type." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "Ghana's tax authority", "status": "info", "says": "VAT-registered sellers charge VAT together with the levies the law adds to it.", "forYou": "Set VAT and each levy here so invoices show them line by line, as the authority expects." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Mark basic food items as zero-rated so the till charges no VAT on them.", "example": "Supermarket · Nairobi" },
+        { "for": "any", "text": "Charge a customer that is exempt from tax without changing the item's own tax.", "example": "Supplier to an embassy · Abuja" },
+        { "for": "services", "text": "Set the tax for services separately from goods when they differ.", "example": "Repair shop · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "Why map items?",
+      "title": "Some countries want every sale reported to the tax office as it happens",
+      "rule": "In some countries, a till must send each sale to the tax authority within moments, and the receipt must carry the authority's own reference. This is called fiscal reporting.",
+      "why": "The authority does not read your product names: to it, \"Jollof rice, large\" means nothing. It wants every item under its own classification code (a number from its list for that kind of goods) and a tax type (which VAT treatment applies), so it can check the tax on each sale.",
+      "steps": [
+        "You give an item, or a whole category at once, the authority's code and tax type on this page. An item's own mapping wins over its category's.",
+        "An item you have not mapped uses the defaults in the country's fiscal settings.",
+        "Every till sale is sent with those codes as it is paid.",
+        "The receipt prints the authority's reference number and a QR code the customer can scan to check it."
+      ],
+      "forYou": {
+        "any": "Mapping once, by category, covers most of what {name} sells; only the exceptions need their own line.",
+        "restaurant": "Map the menu by course or category once, and keep drinks on their own tax type where the law treats them differently.",
+        "retail": "Map by department: one mapping covers a whole shelf, and only items taxed differently need their own.",
+        "wholesale": "Map by product range, and check pack sizes: the authority also asks how an item is packed and counted."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "Kenya's tax authority", "status": "live", "says": "Businesses report their sales through the authority's electronic system, with its item codes and tax types A to E.", "forYou": "Every till sale at {places} is sent to the authority with these codes. An item with no code at all is refused until it is mapped, so map before you sell it." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "Ghana's tax authority", "status": "live", "says": "VAT-registered businesses brought onto the authority's electronic system report each sale through it; an item with no tax must say whether it is exempt or zero-rated.", "forYou": "Every till sale at {places} is reported with its tax type. Say for each untaxed item whether it is exempt or zero-rated." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, formerly FIRS)", "scheme": "e-invoicing", "role": "Nigeria's tax authority", "status": "not-yet", "says": "E-invoicing applies to large businesses now and is being extended to smaller businesses in phases. Clafina's connection to it is being prepared.", "forYou": "Clafina does not send your till sales to the tax authority yet. If {name} is a large business, e-invoicing already applies to you; keep your items mapped, so your sales carry the right codes from the day the connection is ready. Smaller businesses are being brought in, in phases. A branch you open in Kenya or Ghana must report from its first sale." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Map the whole menu once by course, so a new dish only needs its category.", "example": "Restaurant chain of 3 · Nairobi" },
+        { "for": "restaurant", "text": "Keep drinks and food on different tax types, as the authority treats them differently.", "example": "Bar and grill · Accra" },
+        { "for": "retail", "text": "Put zero-rated staples on their own tax type and leave the rest of the shop on the standard one.", "example": "Supermarket · Mombasa" },
+        { "for": "any", "text": "Map whole categories first, then fix the few items the authority refuses.", "example": "Any business · Nairobi" }
+      ]
+    }
+  ]
+}

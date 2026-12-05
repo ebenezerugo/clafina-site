@@ -26,7 +26,7 @@ export function Section({ id, eyebrow, title, intro, children, tone = 'page', al
 }) {
   const centred = align === 'center';
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={TONES[tone]}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`section-deferred ${TONES[tone]}`}>
       {tone === 'night' && <div aria-hidden="true" className="night-glow" />}
       <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
         <div className={`reveal max-w-3xl ${centred ? 'mx-auto text-center' : ''}`}>

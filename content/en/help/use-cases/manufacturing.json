@@ -1,0 +1,954 @@
+{
+  "kind": "help-use-cases",
+  "module": "manufacturing",
+  "sources": [
+    "content/en/help/guides/manufacturing.json (the articles on plants, work centres, machines, people, bills, routings, lifecycle, changes, production orders, planning, scheduling, shop floor, quality, held output, projects, risks and costing)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/production/work-orders.component.ts and work-order-detail.component.ts (statuses, material filters, actions)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/shopfloor/shop-floor.component.ts (windows, tabs, OEE parts)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/automation, audit and search components"
+  ],
+  "story": {
+    "question": "Why use Manufacturing?",
+    "title": "Know what you can make, what it needs and what it cost, before and after the work is done",
+    "rule": "A promise to deliver is only as good as your knowledge of the materials, machines, people and time behind it.",
+    "why": "Manufacturing holds everything between deciding what to make and finished goods reaching stock. A bill of materials is the list of what goes into a product. A routing is the list of steps it passes through. A production order says how many to make and by when. Planning turns it into work orders (the jobs for the floor), holds the materials, and tells you early if the date is at risk.",
+    "steps": [
+      "You describe each product once: its bill of materials and its routing, released from a day you choose.",
+      "You set up the plants, work centres (the places where work is done), machines, tools and people, with their working hours and skills.",
+      "You make a production order. Planning works out the work orders, the materials and the dates. You release it to the floor.",
+      "Operators start, report and complete each step from their phone or a floor screen. Stock moves and cost builds as they report.",
+      "Quality checks, stops and spoilt units are recorded as they happen, and you read what the job cost against what it should have cost."
+    ],
+    "forYou": {
+      "any": "{name} can tell a customer yes or no to a delivery date with reasons, and see across {places} what is running, what is stopped and what is late.",
+      "manufacturing": "This is your whole production line on one record: design, schedule, floor, quality and cost. A change to a bill or routing is released as a new version, so a running order keeps the version it was planned with.",
+      "wholesale": "If you pack, blend or assemble what you sell, make it here. Finished goods land in stock, ready for sales orders, at what they cost to make.",
+      "restaurant": "A central kitchen is a plant. The recipe is the bill of materials, the prep steps are the routing, and each batch is a production order that feeds stock for your outlets.",
+      "construction": "Parts made for a job, such as frames, panels or fittings, can be made as a manufacturing project with its own tasks, risks and budget.",
+      "farming": "Processing what you grow, such as pressing oil, milling or packing, can be run as production orders with the yield and the waste recorded."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Check whether a new order can be delivered by the customer's date, and see which material or machine holds it back",
+        "example": "Furniture maker · Lagos"
+      },
+      {
+        "for": "manufacturing",
+        "text": "Release a bill of materials and a routing for a new product, then make the first production order from it",
+        "example": "Plastics factory · Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Make each day's sauces and bakes as a production order, so the stock for every outlet is counted and costed",
+        "example": "Central kitchen · Accra"
+      },
+      {
+        "for": "farming",
+        "text": "Record a batch of cassava milled into flour, with the units spoilt and the cost of the run",
+        "example": "Agro-processor · Ibadan"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "question": "Why make production orders?",
+      "title": "A production order says what to make, how many and by when, and turns it into work",
+      "rule": "The promise to make something must be written down before material is used. A production order is that promise.",
+      "why": "A production order is your instruction to make a quantity of a product by a date. Planning turns it into work orders (one for the product and one for each sub-assembly stock cannot cover), holds the free stock it needs and works out the dates. You see at once if it will finish late or if materials are short.",
+      "steps": [
+        "You press New production order and choose the product, the quantity, the day it is needed and the plant. It can be for a project's deliverable, a line of a sales order, or nothing in particular.",
+        "It starts as a draft. You press Plan it and read About the plan, which says whether it will finish late or materials are short.",
+        "If materials are short, you ask for what is short from Actions and a draft purchase requisition is raised for them.",
+        "You press Release to the floor and its work orders show to the people who do the work."
+      ],
+      "forYou": {
+        "any": "You promise a date only after planning has shown you the materials and the time behind it.",
+        "manufacturing": "Make one order per customer job or per batch. Changing the quantity, date or plant of a planned order plans it again, so the figures never go stale.",
+        "wholesale": "Link the order to a line of a sales order, so the customer's quantity and date fill in and finished goods come back against that sale.",
+        "construction": "Link the order to a project deliverable, so what you make for a job is counted against that job.",
+        "restaurant": "Use one order per prep batch for a day or an event, so ingredients are held before the kitchen starts."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Plan a 500-unit order and find that two materials are short, then raise the requisition from the same page",
+          "example": "Soap maker · Kumasi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Make an order from a line of a customer's sales order so the finished goods are tied to that sale",
+          "example": "Packaged-food distributor · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Make an order for a project deliverable, such as 40 window frames, so its cost lands on the project",
+          "example": "Joinery workshop · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Plan the order again after a new bill of materials is released, so it takes the newer version",
+          "example": "Garment factory · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "question": "What is a work order?",
+      "title": "A work order is one job for the floor: what to make, how many, where and by when",
+      "rule": "People on the floor need one clear job at a time, with the materials and steps beside it.",
+      "why": "A work order is made when a production order is planned. It holds the product or sub-assembly, the operations copied from its routing, the materials and where each stands in stock, and who is doing it. You use this page to see which jobs are waiting, under way, paused or completed, and which are short of materials.",
+      "steps": [
+        "Open Work orders and filter by status, or by materials that are available, partly there or short.",
+        "Open a work order to see its operations, its materials and the sub-assemblies beneath it.",
+        "From its actions you hold what is free, ask for what is short, order work sent out to a supplier, or give held stock back.",
+        "Choose an operator, then complete the work order when it is done. You can also print its label for the floor."
+      ],
+      "forYou": {
+        "any": "One list shows what is open, waiting, under way, paused and completed, so nothing sits unnoticed.",
+        "manufacturing": "Filter by materials short to see which jobs cannot start, then ask for what is short in one step.",
+        "wholesale": "Print the label so packers can scan the work order and open it on the floor screen.",
+        "restaurant": "A prep job for a menu item is a work order, and the cook sees the ingredients to draw."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Filter for work orders with short materials on Monday morning and ask for the missing items before anyone starts",
+          "example": "Bakery · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Order the work sent out to a coating supplier for one work order while the rest stays in house",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "any",
+          "text": "Call off a work order for a cancelled customer order and give the held stock back",
+          "example": "Furniture maker · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "question": "How do I check a delivery date?",
+      "title": "Answer a customer yes or no on a date, and know why, without committing anything",
+      "rule": "You should not promise a date you cannot keep.",
+      "why": "Planning asks whether a quantity can be made by a day, without keeping any stock or booking any time. You get yes or no, the day it would finish and the latest day work must begin. It shows what holds the date back: materials, suppliers, capacity, maintenance, workforce and routings. It also lists material shortages, what to make because stock is at or below its reorder point, and the weekly load on each work centre.",
+      "steps": [
+        "Open Planning and go to Can we deliver?, then choose the product, the quantity and the day, and a plant if you want one.",
+        "Press Check the date and read the answer, the finish day and the latest start day.",
+        "Read the factors: each says what holds the date back.",
+        "Open Shortages and raise requisitions for what live work orders still lack, or open To make to start a production order for items at or below their reorder point."
+      ],
+      "forYou": {
+        "any": "You answer a customer in minutes, with reasons, and nothing is reserved until you decide.",
+        "manufacturing": "Use Capacity to see which work centre has more waiting than it can do in a week, before you accept another order.",
+        "wholesale": "To make shows items at or below their reorder point, so you make stock before a customer asks.",
+        "farming": "Check whether a processing run for a buyer's quantity can be done before the harvest window closes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tell a buyer yes, by the 14th, and the latest day to start, from the answer on screen",
+          "example": "Printing works · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Read the Capacity view and find that the welding centre is over-booked in week 3, then move work",
+          "example": "Fabrication shop · Johannesburg"
+        },
+        {
+          "for": "wholesale",
+          "text": "Start production orders from the To make list for items that fell to their reorder point",
+          "example": "Cosmetics maker · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "question": "How does scheduling work?",
+      "title": "Put every operation on a machine and a time, and move it by dragging",
+      "rule": "Machines and people can only do one thing at a time. A schedule that ignores that is a wish.",
+      "why": "Schedule places each operation on a machine and gives it people, most urgent first, using the working hours, skills, machine state and shifts you have set up. A move that breaks a rule is refused with the reason. You can see the result by machine, work centre, person, line or order, as a timeline, a calendar or a board.",
+      "steps": [
+        "Press Run the scheduler. Each operation is placed on a machine, most urgent first. Try the scheduler shows the result without keeping it.",
+        "Look at the board by machine, work centre, person, line or order.",
+        "Drag a bar to a new time. If it cannot go there, you are told why, and can choose to move it and plan the rest around it.",
+        "Open Needs attention for what is not scheduled yet, and Bottlenecks for work centres with more work than they can do."
+      ],
+      "forYou": {
+        "any": "A moved operation stays where you put it the next time the scheduler runs, so your decisions are kept.",
+        "manufacturing": "When a machine breaks down, its operations stop and the orders waiting for it are scheduled again. Use Scenarios to ask what-ifs on a copy of the plan.",
+        "construction": "Workshop work for a project can be seen by order, so you can tell the site team when parts will be ready."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Try the scheduler on a copy first, check the result, then keep it",
+          "example": "Packaging factory · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Drag an urgent order ahead of others and accept the refusal reason when the machine is closed that day",
+          "example": "Plastic moulding plant · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Open Bottlenecks and find the one centre holding up three orders, then add a shift",
+          "example": "Metal fabricator · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Run a scenario for a machine out for a week and see which deliveries move",
+          "example": "Furniture maker · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "question": "What does the Shop floor page show?",
+      "title": "See what is being made, by whom, on which machine, and how it is going",
+      "rule": "The person running a plant needs the state of the floor without walking it.",
+      "why": "Shop floor is the live view of the plant: work orders in hand and late, machines running and stopped, people clocked on to an operation, and figures for a window of time: units produced, production rate, scrap, downtime and efficiency (OEE, which combines how available, how fast and how good the output was). It updates when anything on the floor is reported.",
+      "steps": [
+        "Choose the window: the last 8 hours, 24 hours, 3 days or a week.",
+        "Read Now for work in hand, and Machines and people for what is running or stopped and why.",
+        "Open Stops to see where the time went, and press My work to open your own jobs.",
+        "Administrators keep the list of reasons for stops, pauses and scrap under Reasons."
+      ],
+      "forYou": {
+        "any": "One page tells a supervisor what is late, what is stopped and who is on what, with the reason for each stop.",
+        "manufacturing": "Read scrap and downtime for the window, and OEE with its three parts in words beside it, to see which part to fix.",
+        "wholesale": "If you pack or assemble, the same page shows the packing lines and who is on them."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Open the page at the start of a shift and see which machine is stopped and the reason given",
+          "example": "Bottling plant · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare the last week's scrap and downtime to find which stop reason cost the most time",
+          "example": "Plastics factory · Mombasa"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Check that nobody is clocked on to a finished operation at the end of the day",
+          "example": "Garment factory · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "question": "How do operators use My work?",
+      "title": "Start, report and complete a step from your phone or a floor screen",
+      "rule": "The record of what was made must be made by the person who made it, at the time.",
+      "why": "My work lists the jobs given to you, with running ones first. You open an operation and see the quantities, materials, instructions, safety notes, drawings and the machine. You start it, report good and spoilt units, report any problem, and complete it. Stock and cost move as you report. It keeps working without a connection and sends what you did when you are back online.",
+      "steps": [
+        "Open My work, or scan a work order's label, and open the operation.",
+        "Issue the materials drawn at this step. Give back what you do not use, and write off what is damaged.",
+        "Press Start: the machine shows as running and your time starts. Report good and spoilt units as you go, with a reason for the spoilt ones.",
+        "Press Complete when done. On the last operation, good units are received into stock. If you made fewer than asked, say why."
+      ],
+      "forYou": {
+        "any": "Operators do not write on paper and nobody retypes it later. What they report is what the plant records.",
+        "manufacturing": "Report a stop or a defect from the same screen. A stop pauses the operation, sets the machine's state and counts as downtime until you press that the problem is over.",
+        "restaurant": "Cooks can report the quantity prepared and what was spoilt, so the kitchen's stock is right without a count at the end of the day."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Scan the label on a work order, issue the materials and press Start",
+          "example": "Bakery · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Report 3 spoilt units with the reason, then complete with fewer than asked and explain why",
+          "example": "Electronics assembly · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Pause for a power cut and resume when it is back, working offline in between",
+          "example": "Factory floor · Kano"
+        },
+        {
+          "for": "any",
+          "text": "Join an operation that is already running so a second operator's time is counted",
+          "example": "Joinery · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "question": "What is the product lifecycle?",
+      "title": "Move a new product from idea to released, with its bill and routing released together",
+      "rule": "What you make should be approved before it is made, and changes should leave a record.",
+      "why": "Product lifecycle takes a product through its stages: concept, engineering, bill, routing, approval and released. A move that is refused shows the reason. Its bill of materials and routing are bundled as a revision and released together. An order stays tied to the versions it was planned with, so a change does not surprise work in progress.",
+      "steps": [
+        "Press Start a product, or start it at concept on a product's page.",
+        "Move it on one stage at a time. When a move is refused, the reason shows beside it.",
+        "Press New revision and choose the draft bill and, if you have one, the draft routing. Press Check, then Submit for release.",
+        "With an approval policy it waits for an approver. With none, it is released at once."
+      ],
+      "forYou": {
+        "any": "You know which version of a product is in force, who released it and when. Drawings and specifications are linked from your Drive and tell you when a newer version is out.",
+        "manufacturing": "After release, your settings may ask for an approved engineering change before a new revision.",
+        "construction": "Use it for items you design and make repeatedly, such as standard doors or panels."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Take a new product from concept to released and submit the bill and routing as one revision",
+          "example": "Cosmetics brand · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Link a drawing from the Drive and see a warning when a newer drawing is out",
+          "example": "Metal works · Pretoria"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Submit a revision for approval and have the engineering lead release it",
+          "example": "Furniture maker · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "question": "Why keep a bill of materials?",
+      "title": "List what goes into each product, so cost, stock and planning are right",
+      "rule": "You cannot cost, plan or buy for a product you have not written down.",
+      "why": "A bill of materials (BOM) lists each component and how much of it makes the product, with any scrap it starts with and the operation where it is drawn. A phantom bill is a sub-assembly read through into the bill above it, never made on its own. Co-products and by-products are what else making it gives you, with each co-product's share of the cost. A bill is released from a day you choose, and each new version ends the one before.",
+      "steps": [
+        "Press New bill of materials and choose the product. Choose Made and stocked, or Phantom.",
+        "Add an item for each component with its quantity and any scrap.",
+        "Add co-products and by-products if making it gives you something else too. Press Save lines, then Check.",
+        "Press Release and choose the day it takes effect. To change a released bill, choose a new version, which starts as a copy of the last."
+      ],
+      "forYou": {
+        "any": "Press Work it out to see what a quantity needs at every level, at today's stock cost.",
+        "manufacturing": "Phantom bills keep a shared sub-assembly in one place, so you change it once for every product that uses it.",
+        "restaurant": "The bill is your recipe: ingredients, quantities and trim loss. By-products such as stock from bones can carry part of the cost.",
+        "farming": "A milling bill can show the flour as the product and bran as a by-product with its share of the cost."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add every component for a new product and press Check to find a missing item before release",
+          "example": "Garment maker · Accra"
+        },
+        {
+          "for": "restaurant",
+          "text": "Write a recipe as a bill with the trim loss on each ingredient and see its cost at today's prices",
+          "example": "Restaurant group · Dubai"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Release a new version from the first of next month so running orders keep the old one",
+          "example": "Paint factory · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Record flour as the product and bran as a by-product that takes a share of the cost",
+          "example": "Grain mill · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "question": "What does a routing hold?",
+      "title": "Set out each step, where it is done, how long it takes and what it needs",
+      "rule": "Time and capacity can only be planned for steps that are written down.",
+      "why": "A routing is the list of operations a product passes through. Each operation has a work centre and times for setup (once), run (per unit), queue, move and inspect. It can name the crew size, work instructions, the skills and tools needed and the machine. An operation can be sent out to a supplier with a charge per unit and the days it is away.",
+      "steps": [
+        "Press New routing and choose the product and its bill.",
+        "Add an operation for each step, numbered 10, 20 and so on, with its work centre and minutes.",
+        "Add the skills and tools it needs. You can also name the machine.",
+        "Press Save operations, then Check, then Release and Release this version."
+      ],
+      "forYou": {
+        "any": "Under Time needed, Work it out shows how long a quantity takes from start to finish.",
+        "manufacturing": "Skills and tools are used by the scheduler, so a step goes to someone who can do it and a tool that is in date for calibration.",
+        "wholesale": "A packing or labelling line is a routing too, so you can plan its hours."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "List cutting, sewing and finishing as three operations and see the hours for 200 units",
+          "example": "Garment maker · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Send the coating step to an outside supplier with a charge per unit and three days away",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add a welding skill and a jig to an operation so only a skilled welder is scheduled",
+          "example": "Fabricator · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "question": "Why use engineering changes?",
+      "title": "Write down what should change in a design, why and who decided",
+      "rule": "A change to what you make should be decided and recorded before it reaches the floor.",
+      "why": "An engineering change is a request to change a product's design: what changes, why, what it affects, the priority and the day it is wanted from. It is decided, through your approval policy if you have one, and carried out through a new revision that names it. A change to drawings only is marked done directly.",
+      "steps": [
+        "Press New change request and choose the product.",
+        "Say what changes, why, what it affects, its priority and the day it is wanted from. The reason can be formatted and can mention a colleague or a record.",
+        "Press Submit for a decision. It is approved or rejected.",
+        "Carry it out: a drawings-only change is marked done, and any other is carried out by the revision that names it."
+      ],
+      "forYou": {
+        "any": "Whoever asked for it, or an administrator, can call it off. The decision and the reason stay on record.",
+        "manufacturing": "After a product is released, your settings may require an approved change before a new revision, so nobody edits a live design without a record.",
+        "construction": "Use it when a client changes a specification and the parts being made must follow."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ask to change a material in a product because the supplier stopped making it",
+          "example": "Paint maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Mark a drawings-only correction as done without a new revision",
+          "example": "Machine shop · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Reject a change because its effect on cost was not shown, and ask for it again",
+          "example": "Electronics maker · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "question": "What are manufacturing projects?",
+      "title": "Run a large job with phases, deliverables, tasks, a budget and an approval",
+      "rule": "A big job is many small jobs. Without a plan it is hard to see which one is late.",
+      "why": "A manufacturing project is a large job with phases, milestones, deliverables and tasks. It has a type, customer, manager, plant, dates, priority and budget. It is sent for approval, then moves from scheduled to in production, quality review, completed and closed. Production orders are made from its deliverables, and each project is also a value in your ledger's Project dimension, so its costs can be read in Finance.",
+      "steps": [
+        "Press New project and give its type, customer, manager, plant, dates, priority and budget.",
+        "Open Plan and press Add the standard phases, or Add a phase. Add milestones and deliverables.",
+        "Add tasks with dates, effort and who does them, and add dependencies so a task waits for what comes before it.",
+        "Press Send for approval. Make production orders from its deliverables, then move the project on as the work goes."
+      ],
+      "forYou": {
+        "any": "Critical path, from Actions, shows which tasks hold up the end date, and What does that do? shows the effect of a delay.",
+        "manufacturing": "Use it for made-to-order jobs, such as a production line for a client or a batch of custom equipment.",
+        "construction": "Use it for work made off-site for a building project, with the dates the site needs it."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Plan a custom order for a client with phases for design, build and test, and a budget by kind of cost",
+          "example": "Equipment maker · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Plan the fabrication of 60 steel frames for a site, with a milestone for each delivery",
+          "example": "Steel fabricator · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Open the critical path to see which task holds up the end date",
+          "example": "Joinery · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "question": "How do project tasks work?",
+      "title": "Break a project into tasks with owners, dates and dependencies",
+      "rule": "A project date is the sum of its tasks. When tasks have owners and dates, the delays are visible.",
+      "why": "Tasks are the steps of a manufacturing project. Each has dates, effort, someone to do it and a place. A sub-task breaks a task down, and the parent adds them up. A dependency makes a task wait for what comes before it. This page shows the tasks across your projects.",
+      "steps": [
+        "Open a project's Tasks and press Add a task.",
+        "Give its dates, effort, who does it and where.",
+        "Add a sub-task to break it down, and add dependencies so it waits for what comes before.",
+        "Follow the tasks here, and open the project's critical path from its Actions."
+      ],
+      "forYou": {
+        "any": "You see who owns what, and which task holds the end date back.",
+        "manufacturing": "Tasks can sit beside production orders in the same project, so the engineering work and the making are on one plan.",
+        "construction": "Dependencies keep an install task behind the fabrication task it needs."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Assign each task to a person with a due date and see overdue ones in one list",
+          "example": "Equipment maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Break build into three sub-tasks so the parent shows the total effort",
+          "example": "Machine shop · Pretoria"
+        },
+        {
+          "for": "construction",
+          "text": "Add a dependency so the site fitting waits for the frames to be made",
+          "example": "Joinery · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "question": "Why keep a risk register?",
+      "title": "Keep what could go wrong where everyone sees it, scored and followed",
+      "rule": "A risk written down can be reduced. A risk remembered by one person is a surprise for the others.",
+      "why": "Each project risk has a kind, a probability and an impact from 1 to 5. The score is the two multiplied. You move it on from the register: start mitigating, accept it, mark that it happened, or close it. The project's risk level is its worst live risk, issue or dependency.",
+      "steps": [
+        "On a project's Risks tab, press Record one, with its kind, probability and impact.",
+        "Read the score and the project's risk level.",
+        "Move it on from the register: Start mitigating, Accept it, It happened, or Close.",
+        "Review the register across projects here."
+      ],
+      "forYou": {
+        "any": "Everyone sees the same list, so a risk someone noticed is not lost when they leave.",
+        "manufacturing": "A material found short can raise a project's risk by itself, as Automation records.",
+        "construction": "Record supplier delays and site access risks beside the tasks they threaten."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record a late-supplier risk with a probability of 4 and an impact of 5, and start mitigating it",
+          "example": "Equipment maker · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Close a risk once the second supplier is confirmed",
+          "example": "Machine shop · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Accept a weather risk and keep it on record for the project review",
+          "example": "Steel fabricator · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "question": "What are project changes?",
+      "title": "Change a project's scope, cost or dates after it is approved, and keep the old version",
+      "rule": "After a client agrees, a change should be asked for and decided, not made quietly.",
+      "why": "A project change moves the date, the budget or a deliverable's quantity. You ask for it, send it for a decision and, once approved, apply it to the project. The project's version goes up and the old one is kept. This page lists every change across your projects and where each stands.",
+      "steps": [
+        "On a project's Changes tab, press Ask for a change and say what it moves.",
+        "Press Send for a decision.",
+        "Once it is approved, press Apply to the project. The version goes up.",
+        "Use this page to see all changes in one list."
+      ],
+      "forYou": {
+        "any": "You can show a client what changed, when and who approved it.",
+        "manufacturing": "Use it when a customer raises the quantity or moves the delivery date after the order started.",
+        "construction": "Use it for a variation: a changed scope that moves the cost and the dates."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ask for a two-week delay in a project date and apply it once the manager approves",
+          "example": "Equipment maker · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Raise a deliverable's quantity from 80 to 100 and apply the approved change",
+          "example": "Furniture maker · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Add budget for a client's extra fittings and keep the earlier version on record",
+          "example": "Joinery · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/quality",
+      "question": "How does quality work?",
+      "title": "Say what is checked, record the result, and decide what happens to what failed",
+      "rule": "A defect found at the factory costs far less than one found by the customer.",
+      "why": "Quality holds your inspection plans, the inspections raised from them, non-conformance reports and traceability. A plan says what is checked: incoming goods, work in process or final output, how much of a lot is sampled and how many defective units are allowed. An inspection passes or fails on its own rules, with reasons. A failed one opens a report where you decide: accept it as it is, rework or repair it, scrap a quantity, or return it to the supplier.",
+      "steps": [
+        "Open Plans and press New plan. Choose the item, the kind and how much is sampled, then add each check. Mark a check critical if one failure should fail the lot.",
+        "An inspection is raised when an operation completes, or press Inspect for goods received. Press Record the result with a reading for every check.",
+        "A failed inspection opens a report. Decide what to do, then add actions with an owner and a due date.",
+        "Verify each action, with someone other than the person who did it, and close the report."
+      ],
+      "forYou": {
+        "any": "Traceability shows what went into a product, or where a lot went. That helps if a recall is needed.",
+        "manufacturing": "Let it go on (waive) lets a lot go on without passing, with the reason kept. Rework is inspected again, and a pass releases what was held.",
+        "restaurant": "Use incoming checks for deliveries, such as temperature and condition, and keep the lot so you can trace what was served.",
+        "farming": "Check incoming produce by sample against your grade, and record what was rejected."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set a sample of 8 units from every lot of 200 and allow one defective",
+          "example": "Beverage bottler · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Return a failed batch of raw material to the supplier and keep the lot held until the return is made",
+          "example": "Plastics factory · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Trace a lot of sealant back to the batches of resin that went into it",
+          "example": "Paint maker · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Record the temperature on a delivery of chilled goods and reject it if it fails",
+          "example": "Central kitchen · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "question": "What is output awaiting release?",
+      "title": "Hold finished goods until quality clears them, then release or reject",
+      "rule": "Goods that have not passed a check should not be sold.",
+      "why": "When your settings hold output back, finished goods wait here instead of going to sellable stock. Each line is what a work order made and how much still waits. You release some or all to sale, or reject and scrap them, with a reason.",
+      "steps": [
+        "Open Output awaiting release.",
+        "Choose Release to sale and say how many. They move into stock you can sell, at the cost they carry.",
+        "Or choose Reject, say how many and why, and press Reject and scrap. They are scrapped at what they cost.",
+        "The rest keeps waiting."
+      ],
+      "forYou": {
+        "any": "You can release part of a lot now and decide on the rest later.",
+        "manufacturing": "A lot that fails stays held until you decide, so nothing slips into a shipment.",
+        "farming": "Hold produce until its grade is checked, then release the lot that passed."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Release 180 of 200 units after inspection and reject 20 with the reason",
+          "example": "Cosmetics maker · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Hold a batch until the lab result is in, then release it to sale",
+          "example": "Paint factory · Mombasa"
+        },
+        {
+          "for": "any",
+          "text": "Reject and scrap a lot that failed and see the cost written off",
+          "example": "Food processor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "question": "What does costing show?",
+      "title": "See what a job cost from what really happened, and what it earned",
+      "rule": "Knowing a price is not the same as knowing a profit.",
+      "why": "Costing sets a work order's real cost (materials, labour, machine time, overhead and work sent out) against what it should have cost, and shows profit by project, product, customer, order, department or plant. Work in progress is kept in the books as the work goes, and cleared when the goods are received.",
+      "steps": [
+        "Open a work order's Cost tab and read each kind of cost against its expected figure.",
+        "Press Apply labour and machine time now if you want the cost brought up to date before it happens by itself.",
+        "Press Record a cost under Costs recorded for energy, maintenance, rework and other costs against a work order, order or project.",
+        "Open Variances for work orders finished in a period, Projects for budget against actual and forecast cost, and Profit to group by project, product, customer or plant."
+      ],
+      "forYou": {
+        "any": "You can tell which product makes money and which only looks like it does.",
+        "manufacturing": "Variances show where a job ran over: materials used, time taken or a machine slower than rated.",
+        "wholesale": "Finished goods are received into stock at what they cost to make, so your margin on selling them is real."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Read the variance report for last month and find the product whose materials cost the most over the standard",
+          "example": "Furniture maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Record the cost of an energy bill against a production order",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare profit by customer and find one whose orders lose money",
+          "example": "Equipment maker · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "question": "How do I set up plants?",
+      "title": "Register where you make things, its lines and what stands in it",
+      "rule": "Capacity, cost and people are all tied to a place. Set the place first.",
+      "why": "A plant is one of your organisation's locations used for making things. You give it a short code, a kind (plant, warehouse or workshop) and a manager. Under it you add production lines, then work centres, machines and tools, shown as a tree. Plants, lines, work centres, machines and tools are retired, never deleted, and a plant or line can only be retired once nothing active stands in it.",
+      "steps": [
+        "Open Plants and find the location. Press Set up.",
+        "Give a short code, a kind and a manager if you want one.",
+        "Open the plant to see its lines, work centres and machines as a tree, with its tools.",
+        "Choose Add a production line from Actions for each line."
+      ],
+      "forYou": {
+        "any": "Roles can be limited to plants, so a person sees only the plants they work in.",
+        "manufacturing": "Each plant is planned, scheduled and costed separately.",
+        "restaurant": "Your central kitchen is a plant, with its prep stations as lines."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set up the main factory with two production lines and a manager",
+          "example": "Soap maker · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add a second workshop in another city as its own plant",
+          "example": "Furniture maker · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Set up the central kitchen as a plant with a hot line and a cold line",
+          "example": "Restaurant group · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "question": "What is a work centre?",
+      "title": "Say where work is done, how much it takes at once, what an hour costs and when it is open",
+      "rule": "Planning can only be as good as the hours and rates it is given.",
+      "why": "A work centre is a place where work is done: a cutting bench, a packing line or an oven bank. It has a code, a plant and line, how many jobs it can do at once, its efficiency and cost rates per hour for labour, machine and overhead. Its calendar holds working hours, shifts, closed days and extra hours. A work centre with no hours set is taken as Monday to Friday, eight hours a day, and the plan says so.",
+      "steps": [
+        "Press New work centre and give its code, name, plant, line, capacity, efficiency and cost rates.",
+        "Open it and go to Calendar. Press Add hours for each day's window with any break.",
+        "Choose the shifts it runs on, if your shifts are kept in Human resources.",
+        "Add closed days and extra hours. The next two weeks are worked out so you can check them."
+      ],
+      "forYou": {
+        "any": "Planning and the scheduler read this calendar to work out when work can be done.",
+        "manufacturing": "Public holidays close a work centre unless you say it works on holidays. Extra hours still count.",
+        "restaurant": "Set the kitchen's prep hours so work is planned for when the team is in."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set the bakery oven to work 5am to 1pm with a break and see the next two weeks",
+          "example": "Bakery · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add labour, machine and overhead rates per hour so costing is right",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Close the centre on a company day off and add extra hours on a Saturday",
+          "example": "Garment factory · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "question": "Why register machines?",
+      "title": "Keep each machine's state, so the schedule knows whether it can work",
+      "rule": "A schedule that does not know a machine is broken is useless.",
+      "why": "A machine belongs to a work centre. You record its make, model, serial number, capacity per hour and operating cost. You change its state when it changes: running, idle, setup, maintenance, breakdown and so on, with a reason. Its page shows its state, availability and utilisation over recent days. When a machine breaks down, the operations running on it pause and the orders waiting for it are scheduled again.",
+      "steps": [
+        "Press New machine and choose its work centre. Add its make, model, serial number, capacity and cost.",
+        "Open it to see its state, availability and utilisation.",
+        "Press Change state when it changes, and say why, and since when if it was earlier.",
+        "Choose Take out of use from Actions when it will not work for a while. Bring back into use makes it available again."
+      ],
+      "forYou": {
+        "any": "Downtime needs a reason unless your settings say otherwise, so you learn what stops you most.",
+        "manufacturing": "Open maintenance on a machine and its breakdowns take its time out of the schedule."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record a breakdown with its reason and see the waiting orders scheduled again",
+          "example": "Bottling plant · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Take an old press out of use for a month and bring it back after repair",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare utilisation across five machines and find the one that sits idle",
+          "example": "Plastics factory · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "question": "Why keep tools?",
+      "title": "Track tools and their calibration, so a tool that is due is not used",
+      "rule": "A gauge or jig that is out of date can ruin a lot without anyone noticing.",
+      "why": "Tools are the jigs, moulds, gauges and instruments an operation needs. Press New tool to add one, and Record a calibration done after each calibration. A tool shows as due soon or overdue before the date. Routings name the tools an operation needs.",
+      "steps": [
+        "Press New tool and describe it.",
+        "Record a calibration done after each calibration.",
+        "Watch for tools shown as due soon or overdue.",
+        "Name the tool on the routing operation that needs it."
+      ],
+      "forYou": {
+        "any": "You find out a gauge is due before it fails an inspection.",
+        "manufacturing": "A mould or die can be named on the operation, so the schedule knows it is needed.",
+        "healthcare": "If you make or test items such as dressings or lab samples, a calibrated instrument keeps your results trustworthy."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record a calibration done on a torque wrench and see the next due date",
+          "example": "Machine shop · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Spot a moulding tool overdue for service before a big order starts",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add a measuring gauge to the inspect step of a routing",
+          "example": "Electronics assembly · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/people",
+      "question": "Why add people and skills?",
+      "title": "Give staff a shop-floor profile and the skills they hold, so work goes to who can do it",
+      "rule": "Giving a job to someone not trained for it risks safety and quality.",
+      "why": "Shop-floor people are members of staff in Human resources with a role (operator, engineer, supervisor, inspector or technician), a home work centre, a cost rate and the most hours they work a day and a week. Their shifts, holidays and leave are read from Human resources. You add each skill with a level from 1 to 10. Certificates and the next two weeks of shifts and leave show on the same page.",
+      "steps": [
+        "Press Add a person and choose the member of staff.",
+        "Give their role, home work centre, cost rate and hour limits.",
+        "Open the person and press Add a skill for each skill they hold, with a level from 1 to 10.",
+        "Press Save skills."
+      ],
+      "forYou": {
+        "any": "The scheduler gives work to people who hold the skill and are on shift, not on leave.",
+        "manufacturing": "Add skills such as welding or operating the packaging line, so those operations do not go to someone untrained."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Give a welder skill level 8 and see only welding operations come to them",
+          "example": "Fabricator · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add an inspector with a certificate and see their next two weeks of shifts",
+          "example": "Electronics maker · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Set a daily hour limit for an operator so the schedule does not overload them",
+          "example": "Garment factory · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/automation",
+      "question": "What does Automation do?",
+      "title": "See what the system did by itself when materials ran short or work fell behind",
+      "rule": "Problems on the floor need a response at once. Someone should not have to notice them first.",
+      "why": "Automation records what the system did by itself. A material found short raises a requisition and the project's risk. An operation that falls behind is scheduled again and the project's forecast moves. A machine that breaks down stops its operations and has its orders scheduled again. Each event says what was done, and what was left alone and why.",
+      "steps": [
+        "Open Automation and read the list of events, with the kind and the order each is about.",
+        "Filter by kind: material shortage, production delay or machine breakdown, or show only what is still so.",
+        "Press Look for shortages and delays now to scan without waiting.",
+        "Open the order an event is about to act on it."
+      ],
+      "forYou": {
+        "any": "You can see why a requisition appeared or an order moved, with a plain sentence each time."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Read why a requisition for resin was raised overnight",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Find that a breakdown caused three orders to be scheduled again",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Scan for shortages now before the morning meeting",
+          "example": "Furniture maker · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/audit",
+      "question": "What does the audit trail show?",
+      "title": "See who changed what in manufacturing, from what to what, when and from where",
+      "rule": "For records that decide what you make and what it costs, you need to know who changed them.",
+      "why": "Every important change in manufacturing is recorded: who made it, what it was and what it became, when, and from where. You filter by kind of record, by what was done and by date. It lists the newest first and shows the total.",
+      "steps": [
+        "Open Audit trail.",
+        "Choose the kind of record and what was done, and a date.",
+        "Read each change, who made it and the address and device it came from.",
+        "Use the filters to narrow to one record."
+      ],
+      "forYou": {
+        "any": "When a figure looks wrong, you can see the change that made it so.",
+        "manufacturing": "Review releases of bills and routings, and changes of machine state."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Find who released a bill of materials and when",
+          "example": "Paint maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Filter for state changes on a machine over the weekend",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Check what changed on a production order before a dispute with a customer",
+          "example": "Furniture maker · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/search",
+      "question": "How do I search manufacturing?",
+      "title": "Find any order, product, machine, lot or person by name or number",
+      "rule": "Finding a record quickly beats scrolling through lists.",
+      "why": "Search covers projects, tasks, production and work orders, products, materials, machines, people, suppliers, customers, quality records and documents. Each kind shows only if you may read it, and only at the plants your role covers. Use two letters or more of a name, number or lot.",
+      "steps": [
+        "Open Search manufacturing and type a name, number or lot.",
+        "Read the results grouped by kind.",
+        "Open the one you want."
+      ],
+      "forYou": {
+        "any": "Results follow your permissions and plants, so you never see what you are not meant to.",
+        "manufacturing": "Type a lot number to find the work order and quality records that touched it."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Type a customer's name and find their orders and projects",
+          "example": "Furniture maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Search a lot number to find the inspection that cleared it",
+          "example": "Paint maker · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Find a machine by serial number",
+          "example": "Metal works · Durban"
+        }
+      ]
+    }
+  ]
+}

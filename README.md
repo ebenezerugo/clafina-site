@@ -10,7 +10,8 @@ in `docs/superpowers/plans/`.
 ## Run it
 
 ```bash
-npm ci
+npm ci                 # from the lockfile; install scripts stay off (.npmrc)
+npm run hooks          # once: the pre-push gate (git config core.hooksPath .githooks)
 npm run dev            # http://localhost:4310
 npm run build          # static site in out/ (preview mode: every switch on)
 npm run serve:out      # serve out/ like Cloudflare does, on http://127.0.0.1:4311
@@ -30,7 +31,7 @@ Do not use ports 3000, 4200 or 8088 on the development machine: those belong to 
 | `npm run check:output` | `docs/`, `brand/` and Markdown never reach `out/` |
 | `npm run check:links` | Every internal link in `out/` resolves |
 | `npx playwright test` | Languages, right-to-left, menus, 404s, fonts, accessibility (axe) and screenshots |
-| `npx lhci autorun` | Phone Lighthouse: performance ≥ 95, accessibility 100, SEO 100 |
+| `node scripts/lighthouse.mjs` | Phone Lighthouse: performance ≥ 95, accessibility 100, SEO 100 (CI runs it in three shares, e.g. `2/3`; each page's metrics go to the job summary) |
 
 CI runs all of them on every pull request (`.github/workflows/ci.yml`).
 

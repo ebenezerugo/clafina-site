@@ -1,0 +1,240 @@
+{
+  "kind": "help-use-cases",
+  "module": "inventory",
+  "sources": [
+    "content/en/help/guides/inventory.json (see stock, reorder levels, transfers, counts, corrections, type transfers, stock classes)",
+    "content/en/help/catalogue.json (description of Inventory types)"
+  ],
+  "story": {
+    "question": "Why track stock here?",
+    "title": "Know what you have, where it is and why it changed",
+    "rule": "Stock is money sitting on a shelf. A quantity that someone can overwrite without a reason is a quantity nobody can trust.",
+    "why": "Inventory shows what each of your places holds and every way it changes. A quantity is never typed over. Each change is a movement, with the document that caused it: a sale, a receipt, a transfer, a count or a correction. So when a figure looks wrong, you can follow it back to the cause.",
+    "steps": [
+      "You open Stock levels, choose a place and see what is on hand against the reorder level.",
+      "Stock changes only through documents: receipts add it, sales take it away, transfers move it between places.",
+      "You count the shelf now and then. Approving a count posts a correction for each line that differs, with the reason you gave.",
+      "When stock falls to its reorder point, Clafina can draft the purchase requisitions for you to review."
+    ],
+    "forYou": {
+      "any": "{name} sees the stock at each of {places} and can follow any figure back to the document behind it.",
+      "retail": "Keep each shop's shelves honest, move stock from the warehouse to the shops, and be told before a bestseller runs out.",
+      "wholesale": "Keep the warehouse and the vans counted, and move stock between them with a record of who sent and who received.",
+      "restaurant": "Count the kitchen and the bar, and see what ingredients are running low before service.",
+      "hotel": "Count the minibars, linen and kitchen stores, and see what each floor or store has used.",
+      "construction": "Move materials from the yard to each site, and count what is left on each.",
+      "healthcare": "Count medicines and supplies, and keep what is held back or damaged apart from what can be given out.",
+      "manufacturing": "Keep raw materials, goods in progress and finished goods apart, and move stock between them for a reason.",
+      "farming": "Count what is in the store and the cold room, and move produce to market with a record."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Open an item's history to see every change to its stock at one place, and the document behind each.", "example": "Any business · Lagos" },
+      { "for": "any", "text": "Count a shelf at month end, enter what you find and approve it, so the books match the shelf.", "example": "Shop · Nairobi" },
+      { "for": "retail", "text": "Send stock from the warehouse to a shop, and receive it there with the count that arrived.", "example": "Retailer · Accra" },
+      { "for": "wholesale", "text": "Set a reorder level for each item and raise the requisitions for all that have fallen below it at once.", "example": "Distributor · Onitsha" },
+      { "for": "restaurant", "text": "Write off spoiled stock with a reason, so waste shows in the figures.", "example": "Restaurant · Johannesburg" },
+      { "for": "healthcare", "text": "Move damaged goods out of what is sellable, so they are never given out by mistake.", "example": "Pharmacy · Kigali" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/inventory",
+      "question": "How do I see my stock?",
+      "title": "See what each place holds and how it got there",
+      "rule": "You cannot sell, buy or count what you cannot see.",
+      "why": "Stock levels lists what each place holds. Each row shows what is on hand, the reorder level and the price there. Choose History on a row to see every change to that item's stock at that place, and the document that caused it.",
+      "steps": [
+        "You open Stock levels and choose the place.",
+        "You search for an item by name or SKU, the code that identifies it.",
+        "You read what is on hand against the reorder level.",
+        "You choose History on a row to see each movement, and the document behind it."
+      ],
+      "forYou": {
+        "any": "{name} can answer how many it has and where, without walking the shelves.",
+        "retail": "Check a shop's stock before promising a customer an item.",
+        "wholesale": "Check the warehouse before you confirm a large order.",
+        "restaurant": "Check what is in the kitchen before the supplier calls.",
+        "construction": "Check what is in the yard before you send a lorry to site."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Search for an item and see what each place holds.", "example": "Shop · Lagos" },
+        { "for": "any", "text": "Open History to find out why a quantity fell on a day nobody remembers.", "example": "Trading company · Abuja" },
+        { "for": "retail", "text": "Tell a customer at the till whether the other shop has their size.", "example": "Shoe shop · Nairobi" }
+      ]
+    },
+    {
+      "page": "/inventory/levels",
+      "question": "How do reorder levels help?",
+      "title": "Be told when to buy more, and draft the order",
+      "rule": "Running out loses sales. Buying too early ties up money.",
+      "why": "A reorder level is the quantity at which you want to buy more. For each item at each place you set a minimum, a safety level, a reorder point and a reorder quantity. Each row then shows where it stands: out of stock, below the minimum, below the safety level, at the reorder point or fine.",
+      "steps": [
+        "You open Reorder levels. Stock records are listed against their levels, worst first.",
+        "You tick items and press Set levels, then enter the four figures, each at least as high as the one before.",
+        "You press Order what needs it. You see what would be ordered for each place and about what it costs.",
+        "You press Raise, and a draft purchase requisition is made for each place. Nothing goes to a supplier: a buyer reviews and sends it on."
+      ],
+      "forYou": {
+        "any": "{name} stops finding out an item is gone when a customer asks for it.",
+        "retail": "Set higher levels for fast sellers, and let the system draft the order for the week.",
+        "wholesale": "Set levels for each item at the warehouse, so buying starts before a customer is turned away.",
+        "restaurant": "Set levels for staples such as oil and rice, so the kitchen never stops for them.",
+        "healthcare": "Set levels for essential medicines, so a shortage is seen early."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Set a reorder level on every item that sells weekly, then raise the requisitions in one press.", "example": "Shop · Lagos" },
+        { "for": "wholesale", "text": "Sort by worst first and buy what is out of stock before anything else.", "example": "Distributor · Aba" },
+        { "for": "healthcare", "text": "Set a safety level on essential medicines to give time to reorder.", "example": "Pharmacy · Nairobi" },
+        { "for": "restaurant", "text": "Raise a requisition for the bar's low items every Thursday.", "example": "Bar · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/transfers",
+      "question": "Why use transfers between places?",
+      "title": "Move stock from one place to another, with a record at both ends",
+      "rule": "Stock that leaves one place must arrive at another, or someone has to say where it went.",
+      "why": "A transfer sends stock from one of your places to another. While it travels it is counted, but it cannot be sold, so nobody sells what is on the road. At the other end someone receives it and says how much arrived. Anything missing is either left on the road for now, or written off as lost in transit.",
+      "steps": [
+        "You press New transfer and choose where it goes from and to, and the day it is expected.",
+        "You add what is being sent and how many of each.",
+        "You press Save and send. Where your settings ask for approval, it waits, and you press Send it once it is approved.",
+        "At the other end, someone presses Receive and says who counted and how much of each item arrived.",
+        "You say what happens to anything missing."
+      ],
+      "forYou": {
+        "any": "{name} can see stock in transit, so it is not counted twice or sold by mistake.",
+        "retail": "Restock each shop from the warehouse, and find out the same day if a box did not arrive.",
+        "wholesale": "Load the vans from the warehouse with a record of what each carries.",
+        "construction": "Move materials from the yard to a site, and note what reached it.",
+        "restaurant": "Move stock from the central kitchen to each branch."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Send twenty cartons to another branch and receive them there with the count that arrived.", "example": "Trading company · Lagos" },
+        { "for": "retail", "text": "Record two boxes short at a shop and write them off as lost in transit.", "example": "Retailer · Nairobi" },
+        { "for": "construction", "text": "Move cement from the yard to a site with the carrier and vehicle noted.", "example": "Contractor · Kumasi" },
+        { "for": "restaurant", "text": "Restock three branches from the central kitchen each morning.", "example": "Restaurant chain · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/counts",
+      "question": "Why count stock?",
+      "title": "Count the shelf and put the books right",
+      "rule": "Stock is lost, damaged and miscounted in every business. A count is how the books catch up with the shelf.",
+      "why": "A stock count compares what the books say with what is really on the shelf. You start it at the shelf, so the books' figure is fixed at that moment. You enter what you count. When you approve the count, a correction is posted for each line that differs, with the reason you gave. It cannot be undone.",
+      "steps": [
+        "You press Start a count, choose where, what to count and why, such as a month-end count.",
+        "You press Start counting when you are at the shelf.",
+        "You enter what you count on each line, or use Count on a phone to go item by item.",
+        "You save your counts, then press Approve. A correction is posted for each line that differs."
+      ],
+      "forYou": {
+        "any": "{name} can find out where stock is going missing, and put its books right.",
+        "retail": "Count a shop after hours and see which items went missing.",
+        "wholesale": "Count the warehouse by aisle at month end.",
+        "restaurant": "Count the bar and the dry store before the month closes.",
+        "healthcare": "Count medicines and see differences before an inspection."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Run a month-end count and approve it so every correction carries the reason.", "example": "Shop · Lagos" },
+        { "for": "retail", "text": "Count on a phone while walking the shelves, then approve at the desk.", "example": "Supermarket · Nairobi" },
+        { "for": "wholesale", "text": "Count one warehouse zone each week instead of closing for a day.", "example": "Distributor · Onitsha" }
+      ]
+    },
+    {
+      "page": "/inventory/adjustment-requests",
+      "question": "Why ask before correcting stock?",
+      "title": "A hand correction needs a reason, and sometimes a second person",
+      "rule": "Changing a stock figure by hand is how mistakes and theft are hidden. It should leave a trail.",
+      "why": "You can correct a quantity by saying what it is, or how much to add or take away, with a reason. The drawer shows what the system holds and what it will hold after. Where your settings ask, the correction waits for approvers, and the quantity changes only when they agree.",
+      "steps": [
+        "On Stock levels, you choose Adjust quantity on the item's row.",
+        "You say the quantity is, or add or take away, and choose a reason.",
+        "You press Save the correction, or Ask for the correction where it must be asked for first.",
+        "You follow the request on Adjustment requests."
+      ],
+      "forYou": {
+        "any": "At {name}, every change to stock by hand has a reason beside it and, where needed, a second person's yes.",
+        "retail": "Write off a damaged item with the reason, so shrinkage shows in the figures.",
+        "restaurant": "Write off spoiled food each evening with a reason.",
+        "healthcare": "Write off expired medicine with its reason.",
+        "wholesale": "Correct a miscount, with a manager's approval."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Take away two broken units with the reason damaged.", "example": "Shop · Lagos" },
+        { "for": "any", "text": "Wait for the manager to approve a large correction before the quantity changes.", "example": "Warehouse · Abuja" },
+        { "for": "restaurant", "text": "Write off a crate of spoiled tomatoes at the end of the day.", "example": "Restaurant · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/type-transfers",
+      "question": "What is a type transfer?",
+      "title": "Move goods from one kind of stock to another without changing their value",
+      "rule": "Not all stock on a shelf can be sold. Goods waiting for release, damaged or kept for production should not be counted as sellable.",
+      "why": "An inventory type is a kind of stock, such as sellable, damaged or held for production. A type transfer moves goods at one place from one type to another, such as from awaiting release to sellable, for a reason you choose. Their value does not change.",
+      "steps": [
+        "You press New type transfer and choose the place, and the type goods are sent from and received into.",
+        "You add the items and how many of each, with the reason.",
+        "You press Save as a draft, then Move the stock.",
+        "Where your settings ask for approval, the button reads Send for approval and it waits."
+      ],
+      "forYou": {
+        "any": "{name} sells only what can really be sold, and still knows what it holds in the other types.",
+        "retail": "Move returned items to damaged until they are inspected.",
+        "manufacturing": "Move materials into the type held for production.",
+        "healthcare": "Move goods under inspection to sellable once they are cleared.",
+        "wholesale": "Release goods that arrived on hold to sellable when they pass."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Move a delivery from awaiting release to sellable after you check it.", "example": "Shop · Lagos" },
+        { "for": "retail", "text": "Move a returned item to damaged so it is not sold.", "example": "Retailer · Nairobi" },
+        { "for": "manufacturing", "text": "Move materials to held for production when a job starts.", "example": "Factory · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/types",
+      "question": "What are inventory types?",
+      "title": "Keep sellable stock apart from stock that cannot be sold",
+      "rule": "A figure that mixes good and bad stock is a figure that misleads.",
+      "why": "Inventory types are kinds of stock, such as sellable, damaged or held for production. They let you hold goods in your places without counting them as available to sell.",
+      "steps": [
+        "You see the types your business uses.",
+        "Stock sits in one type at each place.",
+        "You use a type transfer to move goods from one type to another."
+      ],
+      "forYou": {
+        "any": "{name} can hold damaged or waiting goods without them being offered to customers.",
+        "retail": "Keep damaged returns apart from what is on the shelf.",
+        "manufacturing": "Keep materials for production apart from finished goods.",
+        "healthcare": "Keep goods on hold apart from what may be given out."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Hold a delivery as awaiting release until it is checked.", "example": "Shop · Lagos" },
+        { "for": "retail", "text": "Keep returns in damaged until a decision is made.", "example": "Retailer · Nairobi" },
+        { "for": "manufacturing", "text": "Hold materials as held for production.", "example": "Factory · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/classes",
+      "question": "Why count valuable items more often?",
+      "title": "Count what matters most most often",
+      "rule": "A small share of items usually holds most of the value. Those items deserve more attention than the rest.",
+      "why": "Stock classes rank items by the value that leaves stock, and say which are due for a count. The items that matter most are counted more often, and the rest less, so counting time goes where the money is.",
+      "steps": [
+        "You open Stock classes and see items ranked by the value that leaves stock.",
+        "You see which are due for a count.",
+        "You count those through Stock counts."
+      ],
+      "forYou": {
+        "any": "{name} spends its counting time where losses would hurt most.",
+        "retail": "Count the expensive items weekly and the cheap ones quarterly.",
+        "wholesale": "Count the fast, high-value lines more often than slow, cheap ones.",
+        "manufacturing": "Count the costly materials more often."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Count the top-ranked items every week and leave the slowest for the quarter end.", "example": "Trading company · Lagos" },
+        { "for": "retail", "text": "Count phones and tablets weekly and accessories monthly.", "example": "Electronics shop · Nairobi" },
+        { "for": "wholesale", "text": "Count the best-selling lines in the warehouse first.", "example": "Distributor · Aba" }
+      ]
+    }
+  ]
+}

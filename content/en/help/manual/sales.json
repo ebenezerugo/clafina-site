@@ -1,0 +1,2010 @@
+{
+  "kind": "help-manual",
+  "module": "sales",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/sales/home",
+      "purpose": "Everything between a customer asking for a price and the money reaching your bank.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/sales/quotations",
+      "purpose": "A price offered to a customer, which becomes a sales order once they accept.",
+      "covers": [
+        "sales/quotations/:id",
+        "sales/quotations/:id/edit",
+        "sales/quotations/new"
+      ],
+      "questions": [
+        {
+          "key": "send-quotation",
+          "question": "Send a quotation and turn it into an order",
+          "answer": "Sell › Quotations › New quotation: pick the customer, add the lines and a valid-until date, then submit it; a discount past your limit waits for a manager. Send the link, record the answer, then make a sales order. The phone does the same, and saving needs a connection.",
+          "words": [
+            "quotation",
+            "quotations",
+            "quote",
+            "estimate",
+            "price offer",
+            "valid until",
+            "expiry",
+            "counter offer",
+            "convert to order",
+            "sales order"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quotation-cannot-send",
+          "symptom": "I cannot send my quotation",
+          "cause": "Only an approved quotation can be sent. A draft has to be submitted first, and where an approval policy covers it, it waits for an approver.",
+          "steps": [
+            {
+              "lead": "Open the quotation",
+              "rest": "and look at its status.",
+              "see": "Draft, waiting for approval or approved."
+            },
+            {
+              "lead": "Press Submit",
+              "rest": "if it is still a draft.",
+              "see": "It is approved at once, or it waits for an approver."
+            },
+            {
+              "lead": "Ask the approver to decide it",
+              "rest": "in the approvals inbox, if it is waiting.",
+              "see": "The quotation shows as approved, and it can be sent."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "quote stuck in draft",
+            "quotation waiting for approval",
+            "cannot send quote"
+          ]
+        },
+        {
+          "key": "quotation-no-order",
+          "symptom": "I cannot turn my quotation into a sales order",
+          "cause": "Only an accepted quotation becomes an order, and only a sent quotation can be marked accepted. A quotation with no lines has nothing to order, and one already turned into an order cannot be turned again.",
+          "steps": [
+            {
+              "lead": "Open the quotation",
+              "rest": "and check it shows as sent and has lines.",
+              "see": "Its status and its lines."
+            },
+            {
+              "lead": "Mark what the customer said:",
+              "rest": "accepted or declined.",
+              "see": "The quotation shows as accepted."
+            },
+            {
+              "lead": "Press Make a sales order.",
+              "rest": "",
+              "see": "The order opens, with the same lines and prices."
+            }
+          ],
+          "words": [
+            "make a sales order is missing",
+            "quotation not accepted",
+            "convert quotation"
+          ]
+        },
+        {
+          "key": "quotation-cannot-edit",
+          "symptom": "I cannot change my quotation",
+          "cause": "A quotation can be edited only while it is a draft. Once it is submitted it is kept as it was, so what the customer was offered stays on record.",
+          "steps": [
+            {
+              "lead": "Open the quotation",
+              "rest": "and look at its status.",
+              "see": "Anything but draft is fixed."
+            },
+            {
+              "lead": "Send it back to draft",
+              "rest": "if it is approved and not yet sent. Otherwise cancel it and make a new quotation with the change.",
+              "see": "A draft you can edit."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "edit quote",
+            "quotation locked",
+            "cannot edit sent quotation"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/proformas",
+      "purpose": "Ask for payment before you supply, with an invoice you can send now.",
+      "covers": [
+        "sales/proformas/:id",
+        "sales/proformas/:id/edit",
+        "sales/proformas/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "proforma-cannot-change",
+          "symptom": "I cannot change my proforma invoice",
+          "cause": "A proforma that has been sent or paid on is not changed. Once money is paid against it, you cancel it or convert it, so what was paid for does not change underneath the customer.",
+          "steps": [
+            {
+              "lead": "Open the proforma",
+              "rest": "and look at its status and what was paid.",
+              "see": "Its status, and the amount paid."
+            },
+            {
+              "lead": "Revise it",
+              "rest": "if nothing has been paid on it yet.",
+              "see": "The proforma can be changed again."
+            },
+            {
+              "lead": "Cancel it or convert it",
+              "rest": "if money has been paid.",
+              "see": "The proforma shows as cancelled, or turns into the order or invoice."
+            }
+          ],
+          "words": [
+            "edit proforma",
+            "proforma locked",
+            "proforma already paid"
+          ]
+        },
+        {
+          "key": "proforma-already-asks",
+          "symptom": "It says a proforma already asks for payment on this quotation or order",
+          "cause": "Only one proforma at a time asks for payment on the same quotation or order.",
+          "steps": [
+            {
+              "lead": "Open the proforma the message names.",
+              "rest": "",
+              "see": "The proforma that already asks for payment."
+            },
+            {
+              "lead": "Cancel it",
+              "rest": "if you want to make another, or use it as it is.",
+              "see": "The proforma shows as cancelled and a new one can be made."
+            }
+          ],
+          "words": [
+            "duplicate proforma",
+            "cannot make another proforma"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/orders",
+      "purpose": "What a customer has agreed to buy, before it is delivered and invoiced.",
+      "covers": [
+        "sales/orders/:id",
+        "sales/orders/:id/edit",
+        "sales/orders/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-not-for-sale",
+          "symptom": "An item is refused as not for sale when I add it to an order",
+          "cause": "The item is kept as a kind of stock that is not for sale, such as equipment or supplies kept for use. A sales order only takes goods whose kind of stock is for sale. The message names the item and the kind.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and find the kind the message names.",
+              "see": "Each kind, with whether it is for sale."
+            },
+            {
+              "lead": "Choose another kind for the item,",
+              "rest": "or add a kind of your own that is for sale. A built-in kind cannot be changed.",
+              "see": "The item is kept as a kind that is for sale."
+            },
+            {
+              "lead": "Add the item to the order again.",
+              "rest": "",
+              "see": "The line is accepted."
+            }
+          ],
+          "words": [
+            "cannot go on an order",
+            "item not sellable",
+            "not for sale so it cannot go on an order"
+          ]
+        },
+        {
+          "key": "order-cannot-fulfil",
+          "symptom": "I cannot fulfil my sales order",
+          "cause": "Only a confirmed order can be fulfilled, and a draft has to be submitted and approved first.",
+          "steps": [
+            {
+              "lead": "Open the order",
+              "rest": "and look at its status.",
+              "see": "Draft, waiting for approval, approved or confirmed."
+            },
+            {
+              "lead": "Submit it",
+              "rest": "if it is a draft, and ask the approver to decide if it waits.",
+              "see": "The order shows as approved."
+            },
+            {
+              "lead": "Press Confirm,",
+              "rest": "then Fulfil.",
+              "see": "The order shows as fulfilled."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "order stuck",
+            "fulfil button missing",
+            "order waiting for approval"
+          ]
+        },
+        {
+          "key": "order-no-invoice",
+          "symptom": "I cannot invoice my sales order",
+          "cause": "An order is invoiced once it is fulfilled, and it needs lines and a location, because an invoice is numbered and posted at one place. An order already invoiced is not invoiced twice.",
+          "steps": [
+            {
+              "lead": "Open the order",
+              "rest": "and check it shows as fulfilled and has lines.",
+              "see": "Its status and its lines."
+            },
+            {
+              "lead": "Set the location",
+              "rest": "on the order if it has none.",
+              "see": "The location shows on the order."
+            },
+            {
+              "lead": "Press Invoice it.",
+              "rest": "",
+              "see": "A draft invoice opens at the order's prices."
+            }
+          ],
+          "words": [
+            "invoice it missing",
+            "order already invoiced",
+            "no location on order"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/waybills",
+      "purpose": "The delivery notes: what is going out, who carries it, and whether it has arrived.",
+      "covers": [
+        "sales/waybills/:id",
+        "sales/waybills/:id/edit",
+        "sales/waybills/new"
+      ],
+      "questions": [
+        {
+          "key": "waybill-make-and-dispatch",
+          "question": "Make a waybill for goods you are sending out",
+          "answer": "Waybills › New waybill: it starts as a Draft. Send for approval, or Dispatch it when no approval is asked. Dispatching takes its stock out of the location.",
+          "words": [
+            "delivery note",
+            "dispatch",
+            "goods out",
+            "send goods",
+            "driver",
+            "delivery",
+            "way bill"
+          ]
+        },
+        {
+          "key": "waybill-follow-delivery",
+          "question": "Follow a delivery and record that it arrived",
+          "answer": "Open the waybill: Update position while it is On the way, Mark delivered when it arrives, then Record the receipt once it is signed for. Delivery note (PDF) gives you the paper copy.",
+          "words": [
+            "delivered",
+            "signed for",
+            "proof of delivery",
+            "on the way",
+            "delivery note pdf",
+            "receipt of goods"
+          ]
+        },
+        {
+          "key": "waybill-disputed-delivery",
+          "question": "Handle a delivery the customer disputes",
+          "answer": "Open the waybill and press Dispute (its status then shows Disputed), and Settle the dispute when it is sorted out. To find a waybill, use Find a waybill with its number, customer, order or driver.",
+          "words": [
+            "dispute",
+            "wrong goods",
+            "short delivery",
+            "damaged",
+            "complaint",
+            "find waybill",
+            "cancel waybill"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waybill-cannot-dispatch",
+          "symptom": "I cannot dispatch my waybill",
+          "cause": "Your Document settings can ask for things before a waybill leaves: its approval, the location it leaves from, its vehicle and driver, or the carrier. The message names what is missing.",
+          "steps": [
+            {
+              "lead": "Open the waybill",
+              "rest": "and read the message to see what is missing.",
+              "see": "The message names it, such as the vehicle or the driver."
+            },
+            {
+              "lead": "Fill it in",
+              "rest": "on the waybill, or send it for approval if that is what is asked.",
+              "see": "The waybill shows what you added."
+            },
+            {
+              "lead": "Press Dispatch",
+              "rest": "again.",
+              "see": "The waybill shows as in transit."
+            }
+          ],
+          "words": [
+            "waybill will not dispatch",
+            "vehicle and driver required",
+            "waybill needs approval"
+          ]
+        },
+        {
+          "key": "waybill-too-many",
+          "symptom": "My waybill says it goes beyond what is left on the order",
+          "cause": "Your Document settings can stop you delivering more than was ordered. The message names the item and how much is left on the sales order.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "for the item and the quantity that is left.",
+              "see": "The item, and what is left to deliver."
+            },
+            {
+              "lead": "Lower the quantity",
+              "rest": "on that line of the waybill.",
+              "see": "The line is within what is left."
+            },
+            {
+              "lead": "Save the waybill.",
+              "rest": "",
+              "see": "The waybill is saved."
+            }
+          ],
+          "words": [
+            "more than ordered",
+            "over delivery",
+            "quantity beyond order"
+          ]
+        },
+        {
+          "key": "waybill-cannot-deliver",
+          "symptom": "I cannot mark my waybill delivered",
+          "cause": "Only a waybill on the way can be delivered, and your settings may ask for the name of the person who received it.",
+          "steps": [
+            {
+              "lead": "Check the waybill shows as in transit.",
+              "rest": "Dispatch it first if it does not.",
+              "see": "The waybill shows as in transit."
+            },
+            {
+              "lead": "Mark it delivered",
+              "rest": "and name who signed for it.",
+              "see": "The waybill shows as delivered."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "waybill delivered missing",
+            "who received it"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/invoices",
+      "purpose": "Invoices you have sent to customers, and whether they have been paid. Drafts are here too; your customer cannot see a draft.",
+      "covers": [
+        "d/:token",
+        "sales/invoices/:id",
+        "sales/invoices/:id/edit",
+        "sales/invoices/new"
+      ],
+      "words": [
+        {
+          "word": "Draft",
+          "meaning": "Saved but not sent. Your customer cannot see it, and it owes nothing yet."
+        },
+        {
+          "word": "Overdue",
+          "meaning": "Past the due date and still not fully paid."
+        },
+        {
+          "word": "Still owed",
+          "meaning": "What is left to pay on an invoice after the payments recorded against it."
+        },
+        {
+          "word": "Payment section",
+          "meaning": "On each invoice: what is due, paid and left, every payment, and every way the customer can pay it."
+        },
+        {
+          "word": "On its way",
+          "meaning": "A payment started but not settled yet: a checkout being paid, or a payment request not yet paid."
+        },
+        {
+          "word": "VAT",
+          "meaning": "Value added tax, collected on what you sell. It belongs to the tax office, not to you."
+        }
+      ],
+      "numbers": [
+        {
+          "name": "Sent",
+          "how": "Invoices sent and waiting for payment that are not yet late, and what they add up to."
+        },
+        {
+          "name": "Overdue",
+          "how": "Invoices past their due date with something still owed, and what is owed on them."
+        },
+        {
+          "name": "Paid this month",
+          "how": "Payments received this calendar month for invoices you sent."
+        }
+      ],
+      "questions": [
+        {
+          "key": "send-invoice",
+          "question": "Send an invoice and get paid",
+          "answer": "Make the invoice, press Send: the customer gets the PDF and a pay link, and you see when they open and pay it.",
+          "words": [
+            "bill customer",
+            "invoice",
+            "pay link",
+            "email invoice",
+            "send"
+          ]
+        },
+        {
+          "key": "invoice-payment-section",
+          "question": "See what is paid on an invoice, and how the customer can pay",
+          "answer": "Open the invoice: its Payment section shows what is due, paid and left, every receipt, and each way to pay — online, a payment link to copy, your bank accounts, their own account number — and lets you record a payment.",
+          "words": [
+            "payment status",
+            "balance",
+            "amount due",
+            "partly paid",
+            "payment link",
+            "copy link",
+            "virtual account",
+            "account number",
+            "bank details",
+            "how to pay"
+          ]
+        },
+        {
+          "key": "get-paid-after-sending",
+          "question": "Get paid after you send an invoice from the phone",
+          "answer": "After you send an invoice, the Get paid sheet offers the ways open now: Payment link and QR, An account number for this customer, Bank details, or Record cash or transfer. Only ways your business has set up appear.",
+          "words": [
+            "get paid",
+            "payment link",
+            "qr code",
+            "customer pays",
+            "collect money",
+            "after sending invoice",
+            "how to pay"
+          ]
+        },
+        {
+          "key": "get-paid-share-bank-details",
+          "question": "Share your bank details so a customer can pay by transfer",
+          "answer": "On the Get paid sheet choose Bank details and press Share to send your account to the customer for a transfer.",
+          "words": [
+            "bank details",
+            "account number",
+            "send account",
+            "transfer",
+            "share"
+          ]
+        },
+        {
+          "key": "get-paid-only-record-open",
+          "question": "Get paid only offers Record cash or transfer",
+          "answer": "Only recording a payment is open now means no online way is set up yet. Press Set up more ways to be paid. Record cash or transfer is for money you already received for this invoice.",
+          "words": [
+            "no payment link",
+            "link missing",
+            "only record",
+            "set up more ways",
+            "record cash",
+            "no qr"
+          ]
+        },
+        {
+          "key": "send-an-invoice",
+          "question": "Send an invoice",
+          "answer": "Press New invoice at the top right.",
+          "steps": [
+            {
+              "lead": "Press New invoice",
+              "rest": "at the top right."
+            },
+            {
+              "lead": "Choose a customer.",
+              "rest": "Their email and terms fill in."
+            },
+            {
+              "lead": "Add what you sold.",
+              "rest": "VAT is worked out for you."
+            },
+            {
+              "lead": "Press Send invoice.",
+              "rest": "They get a PDF and a pay link."
+            }
+          ]
+        },
+        {
+          "key": "record-a-payment",
+          "question": "Record a payment",
+          "answer": "Open the invoice from the list.",
+          "steps": [
+            {
+              "lead": "Open the invoice",
+              "rest": "from the list."
+            },
+            {
+              "lead": "Press Record payment.",
+              "rest": "Enter the amount and how it came in."
+            },
+            {
+              "lead": "Press Save.",
+              "rest": "Still owed goes down; at nothing the invoice is Paid."
+            }
+          ]
+        },
+        {
+          "key": "get-paid-through-a-payment-link",
+          "question": "Get paid through a payment link",
+          "answer": "Open the invoice and go to its Payment section.",
+          "steps": [
+            {
+              "lead": "Open the invoice",
+              "rest": "and go to its Payment section."
+            },
+            {
+              "lead": "Press Get a payment link.",
+              "rest": "It is copied: paste it in a message to the customer."
+            },
+            {
+              "lead": "Watch the section.",
+              "rest": "Each payment shows as it lands, and the balance goes down."
+            }
+          ]
+        },
+        {
+          "key": "remind-a-customer",
+          "question": "Remind a customer",
+          "answer": "Open the Overdue tab.",
+          "steps": [
+            {
+              "lead": "Open the Overdue tab.",
+              "rest": ""
+            },
+            {
+              "lead": "Open Actions on the invoice",
+              "rest": "and press Send reminder."
+            },
+            {
+              "lead": "Check the message and send it.",
+              "rest": "The reminder is noted on the invoice."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "invoice-not-received",
+          "symptom": "My customer did not get the invoice",
+          "cause": "The customer is emailed only when you press Send invoice, and the invoice must be posted first. Without an email address on the customer, there is nowhere to send it.",
+          "steps": [
+            {
+              "lead": "Open the customer",
+              "rest": "and check they have an email address.",
+              "see": "Their email on the customer's page."
+            },
+            {
+              "lead": "Open the invoice",
+              "rest": "and check it is posted. Submit and post it if it is not.",
+              "see": "The invoice shows as posted."
+            },
+            {
+              "lead": "Press Send invoice.",
+              "rest": "Or copy its pay link and share it yourself.",
+              "see": "They get a PDF and a pay link."
+            }
+          ],
+          "codes": [
+            "NO_EMAIL_TO_SEND"
+          ],
+          "words": [
+            "customer says no invoice",
+            "invoice email not arriving",
+            "invoice not sent"
+          ]
+        },
+        {
+          "key": "invoice-no-price",
+          "symptom": "A line on my invoice has no price",
+          "cause": "An invoice takes the price from the price book of the place it is sold at, in the invoice's currency. With no price there, the line is refused and the message names the item.",
+          "steps": [
+            {
+              "lead": "Open Price books",
+              "rest": "and open the price book for that place.",
+              "see": "The items it prices, with their prices."
+            },
+            {
+              "lead": "Add the item",
+              "rest": "with its price in the invoice's currency, and save.",
+              "see": "The item is listed with its price."
+            },
+            {
+              "lead": "Add the line to the invoice again.",
+              "rest": "",
+              "see": "The line shows its price."
+            }
+          ],
+          "words": [
+            "price missing on invoice",
+            "no price at this place",
+            "set it in the price book"
+          ]
+        },
+        {
+          "key": "invoice-not-for-sale",
+          "symptom": "My invoice says an item is not for sale, so it cannot be invoiced",
+          "cause": "The item is kept as a kind of stock that is not for sale. An invoice, like an order, takes only goods whose kind of stock is for sale.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and find the kind the message names.",
+              "see": "Each kind, with whether it is for sale."
+            },
+            {
+              "lead": "Choose a kind that is for sale for the item,",
+              "rest": "or add one of your own. A built-in kind cannot be changed.",
+              "see": "The item is kept as a kind that is for sale."
+            },
+            {
+              "lead": "Add the line again.",
+              "rest": "",
+              "see": "The line is accepted."
+            }
+          ],
+          "words": [
+            "cannot be invoiced",
+            "item not sellable invoice"
+          ]
+        },
+        {
+          "key": "invoice-cannot-change",
+          "symptom": "I cannot change or delete my invoice",
+          "cause": "A draft can be edited or deleted. Once it is submitted or posted it is part of the books, so you cancel it if it is not posted, or void it if it is.",
+          "steps": [
+            {
+              "lead": "Open the invoice",
+              "rest": "and look at its status.",
+              "see": "Draft, approved, posted, partly paid or paid."
+            },
+            {
+              "lead": "Cancel it",
+              "rest": "if it is not posted. Void it if it is posted. A posted invoice with payments on it needs those receipts voided first.",
+              "see": "The invoice shows as cancelled or void."
+            },
+            {
+              "lead": "Make a new invoice",
+              "rest": "with the right figures.",
+              "see": "A draft you can edit."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT",
+            "ALREADY_POSTED"
+          ],
+          "words": [
+            "edit posted invoice",
+            "delete invoice",
+            "invoice locked"
+          ]
+        },
+        {
+          "key": "invoice-tax-wrong",
+          "symptom": "The tax on my invoice is not what I expected",
+          "cause": "Tax follows the tax rules of the customer, the item and the place. A tax category on the item, a rule for the customer or an exemption can all change it.",
+          "steps": [
+            {
+              "lead": "Open Tax",
+              "rest": "and check the tax category on the item.",
+              "see": "The category and the tax it charges."
+            },
+            {
+              "lead": "Check the rules",
+              "rest": "for the customer and the place, and any exemption on the customer.",
+              "see": "The rule that applies."
+            },
+            {
+              "lead": "Open the invoice",
+              "rest": "again and check the tax on the line.",
+              "see": "The tax matches the rule."
+            }
+          ],
+          "words": [
+            "vat wrong",
+            "tax not charged",
+            "tax amount different"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/recurring-invoices",
+      "purpose": "Invoices that repeat on a schedule, such as every month.",
+      "covers": [
+        "sales/recurring-invoices/:id",
+        "sales/recurring-invoices/:id/edit",
+        "sales/recurring-invoices/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-not-raising",
+          "symptom": "My recurring invoice did not raise an invoice",
+          "cause": "A recurring invoice raises invoices only once it is approved, and a paused one stops until you start it again. Where an approval policy covers it, it waits for an approver.",
+          "steps": [
+            {
+              "lead": "Open the recurring invoice",
+              "rest": "and look at its status.",
+              "see": "Waiting for approval, active or paused."
+            },
+            {
+              "lead": "Ask the approver to decide it,",
+              "rest": "or start it again if it was paused.",
+              "see": "It shows as active, with its next date."
+            },
+            {
+              "lead": "Check its next date",
+              "rest": "against the schedule.",
+              "see": "The invoice is raised on that date."
+            }
+          ],
+          "words": [
+            "recurring invoice paused",
+            "not generating",
+            "monthly invoice missing"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "purpose": "Money received from customers: applied to their invoices, or held as credit.",
+      "covers": [
+        "sales/receipts/:id",
+        "sales/receipts/new"
+      ],
+      "questions": [
+        {
+          "key": "record-payment",
+          "question": "Record a payment a customer made",
+          "answer": "Open Sell › Receipts, choose who paid and the invoice it is for; part payments are fine and the invoice shows what is still owed.",
+          "words": [
+            "receipt",
+            "paid",
+            "payment",
+            "part payment",
+            "transfer received"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receipt-more-than-owed",
+          "symptom": "My receipt says it is more than is owed",
+          "cause": "A receipt never applies more than it brought in, and never more than is still owed on an invoice. Only posted invoices that are unpaid take payments.",
+          "steps": [
+            {
+              "lead": "Open the invoice",
+              "rest": "and read what is still owed.",
+              "see": "The amount still owed."
+            },
+            {
+              "lead": "Record the payment",
+              "rest": "for that amount or less.",
+              "see": "The payment is saved."
+            },
+            {
+              "lead": "Keep the rest as credit",
+              "rest": "on the customer's account if your settings allow it.",
+              "see": "The rest shows as credit on the customer."
+            }
+          ],
+          "words": [
+            "allocation exceeds",
+            "overpayment",
+            "receipt too big"
+          ]
+        },
+        {
+          "key": "receipt-cannot-void",
+          "symptom": "I cannot cancel a receipt I entered by mistake",
+          "cause": "Only a draft receipt is deleted. A posted receipt is voided. If part of it was refunded, it is kept as it is, and you record what is wrong with a credit note.",
+          "steps": [
+            {
+              "lead": "Open the receipt",
+              "rest": "and look at its status.",
+              "see": "Draft or posted."
+            },
+            {
+              "lead": "Void it",
+              "rest": "if it is posted and nothing was refunded.",
+              "see": "The receipt shows as void."
+            },
+            {
+              "lead": "Use a credit note",
+              "rest": "if part of it was refunded.",
+              "see": "The credit note records the correction."
+            }
+          ],
+          "words": [
+            "void receipt",
+            "delete receipt",
+            "wrong payment recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/refunds",
+      "purpose": "Money you give back to a customer, with the reason.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "refund-over-limit",
+          "symptom": "My refund is refused for being over the limit",
+          "cause": "Your Document settings, under Customer refunds, can set the most a refund made by hand may be, and can ask for a reason on each one.",
+          "steps": [
+            {
+              "lead": "Open Document settings",
+              "rest": "and look at Customer refunds.",
+              "see": "The most a refund by hand may be, and whether a reason is asked."
+            },
+            {
+              "lead": "Say the reason",
+              "rest": "on the refund if one is asked.",
+              "see": "The reason shows on the refund."
+            },
+            {
+              "lead": "Lower the amount,",
+              "rest": "or ask someone who may change the limit in Document settings.",
+              "see": "The refund is posted."
+            }
+          ],
+          "words": [
+            "refund maximum",
+            "refund amount too large",
+            "say why the customer is paid back"
+          ]
+        },
+        {
+          "key": "refund-no-credit",
+          "symptom": "I cannot choose a credit to refund",
+          "cause": "Only the credit of a posted receipt or a posted credit note is paid back, and it must be the customer's own. A credit already used on invoices has nothing left to pay back.",
+          "steps": [
+            {
+              "lead": "Open the customer",
+              "rest": "and look at their receipts and credit notes.",
+              "see": "What each has left as credit."
+            },
+            {
+              "lead": "Post the receipt or credit note",
+              "rest": "if it is still a draft.",
+              "see": "It shows as posted."
+            },
+            {
+              "lead": "Make the refund again.",
+              "rest": "",
+              "see": "The credit is listed to choose from."
+            }
+          ],
+          "words": [
+            "no credit to refund",
+            "refund missing credit",
+            "credit note not posted"
+          ]
+        },
+        {
+          "key": "refund-no-account",
+          "symptom": "It says the account has no ledger account",
+          "cause": "The refund is paid from an account, and the books need that account to be set up with a ledger account.",
+          "steps": [
+            {
+              "lead": "Choose another active account",
+              "rest": "to pay the refund from.",
+              "see": "The account is accepted."
+            },
+            {
+              "lead": "Open Finance",
+              "rest": "and set up the account's ledger account if you want to use this one.",
+              "see": "The account shows its ledger account."
+            }
+          ],
+          "words": [
+            "refund account missing",
+            "choose an active account"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards",
+      "purpose": "What the cards still hold is what the shop owes.",
+      "covers": [
+        "sales/gift-cards/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-cannot-spend",
+          "symptom": "A gift card is refused when I take payment",
+          "cause": "A card cannot be spent if it is blocked, has expired, holds less than the sale, or is in another currency than the sale. The message names which.",
+          "steps": [
+            {
+              "lead": "Open the card",
+              "rest": "and check its status, expiry and balance.",
+              "see": "Active, blocked or expired, with what it holds."
+            },
+            {
+              "lead": "Unblock it",
+              "rest": "if it was blocked by mistake, or take the rest of the payment another way.",
+              "see": "The card shows as active."
+            },
+            {
+              "lead": "Take the payment again.",
+              "rest": "",
+              "see": "The sale takes the card."
+            }
+          ],
+          "words": [
+            "gift card declined",
+            "gift card blocked",
+            "card expired at till"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards/expired",
+      "purpose": "Gift-card balances that ran out of time, and what to do with them.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-expired-balance",
+          "symptom": "A customer says their gift card ran out of time",
+          "cause": "A card cannot be spent after its expiry date. Its balance moves to the expired list, and a new expiry has to be a day from today on for the card to be spendable again.",
+          "steps": [
+            {
+              "lead": "Find the card",
+              "rest": "on the expired list.",
+              "see": "Its balance and when it expired."
+            },
+            {
+              "lead": "Give it a new expiry",
+              "rest": "a day from today on, if you choose to honour it.",
+              "see": "The card can be spent again."
+            }
+          ],
+          "words": [
+            "expired gift card",
+            "extend gift card",
+            "gift card breakage"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/channels",
+      "purpose": "Where you sell, a shop, a till or a marketplace, whose orders come back as sales orders.",
+      "covers": [
+        "sales/channels/:id"
+      ],
+      "questions": [
+        {
+          "key": "shop-start-online-store",
+          "question": "Open an online store from your phone",
+          "answer": "Online store › Start your online store: six short steps (Name and address, A look, Pages, Products, Ways to pay and Delivery). You can stop and come back. It needs a connection.",
+          "words": [
+            "online shop",
+            "ecommerce",
+            "website",
+            "sell online",
+            "web shop",
+            "storefront",
+            "channel"
+          ]
+        },
+        {
+          "key": "shop-go-live",
+          "question": "Put your online store live, or pause it",
+          "answer": "Online store › Go live, once the checklist says Everything is in place. Its status reads Draft, Live or Paused; Pause and Resume switch it off and on again.",
+          "words": [
+            "go live",
+            "publish shop",
+            "pause shop",
+            "shop closed",
+            "launch",
+            "not connected",
+            "reconnect"
+          ]
+        },
+        {
+          "key": "shop-payment-and-delivery",
+          "question": "Choose how shoppers pay and get their goods",
+          "answer": "In the store’s setup, Ways customers can pay lets you switch on each way: taken at checkout, by transfer, paid on delivery or on account. A card needs a payment provider that works for your currency. Delivery is Customers collect or One flat price.",
+          "words": [
+            "checkout",
+            "card payment",
+            "pay on delivery",
+            "collect",
+            "shipping price",
+            "flat rate",
+            "delivery fee"
+          ]
+        },
+        {
+          "key": "till-kind",
+          "question": "Make a till a shop counter or a restaurant till",
+          "answer": "Each till says what it is. A shop counter sells, takes payment and keeps its shift; a restaurant till also has the floor, tabs, kitchen and menus. In the till's channel, open Tills: the Kind column shows each one. To change it, open the till's Actions and choose Make it a shop counter or Make it a restaurant till; the till follows within a minute. A new till takes the kind you pick when you register it, or, left to Decided by its place, a restaurant where the place serves tables and a shop counter elsewhere. Changing it needs the right to choose a till's kind.",
+          "words": [
+            "till kind",
+            "shop counter",
+            "restaurant till",
+            "tables on the till",
+            "floor on the till",
+            "kitchen on the till",
+            "till type",
+            "retail till"
+          ]
+        },
+        {
+          "key": "till-calculator",
+          "question": "Use the calculator on the till",
+          "answer": "On the sell screen, tap Calculator, or press F9 on a keyboard. Work the sum; the last sums show above it. Then tap Use as quantity to put the result on the chosen line, Use as price to set its price, or, on the pay screen, Use as cash received. A price set this way is held to your own limits: below the list price it counts as a discount, and above your limit a supervisor enters their PIN. If you may not change prices, Use as price is not offered. It works without a connection. Esc or F9 closes it.",
+          "words": [
+            "calculator",
+            "calc",
+            "work out",
+            "sum",
+            "multiply",
+            "quantity",
+            "price by weight",
+            "cash received",
+            "F9"
+          ]
+        },
+        {
+          "key": "till-saved-sales",
+          "question": "Save a sale and serve the next customer",
+          "answer": "On the sell screen, tap Save sale. The sale is kept as Sale 1, Sale 2 and so on, with the customer's name when the sale has one, and a new sale starts. Every till at the same place sees it: open Saved sales from the menu, where your till's sales come first and the others are under On other tills here. Tap Pick up to carry on with it, on this till or any other at the place; once one till picks it up, it leaves every list, and a till that tries after is told which till has it. Discard throws a saved sale away. Saving, and picking up your own till's sales, work without a connection; they show Not sent yet until the till is back online. Another till's sale needs a connection to pick up.",
+          "words": [
+            "save sale",
+            "hold",
+            "held sale",
+            "park",
+            "parked sale",
+            "recall",
+            "pick up",
+            "next customer",
+            "another till",
+            "saved sales"
+          ]
+        },
+        {
+          "key": "till-scale",
+          "question": "Weigh an item on the till with a scale",
+          "answer": "Choose the scale once under Devices (computer or Android till) or Settings, Scale (web till). Then add an item that is sold by weight, by tapping it or scanning it: the till reads the scale and puts the weight on the sale. Only a steady weight is used. If the platter is still moving the till says The weight is still moving, adds nothing, and you try again a moment later. With no scale chosen, or for an item sold in litres or metres, the till asks you to type the weight.",
+          "words": [
+            "scale",
+            "weigh",
+            "weight",
+            "weighing",
+            "sold by weight",
+            "kilograms",
+            "kg",
+            "platter",
+            "still moving",
+            "type the weight"
+          ]
+        },
+        {
+          "key": "till-scale-connect",
+          "question": "Connect a scale to the till",
+          "answer": "Plug the scale into the till with its serial or USB cable. On a computer or an Android till, open Devices, Scale, choose your scale's maker (Mettler-Toledo, CAS, Toledo or Dibal), type the port (for example /dev/ttyUSB0 or COM3 on a computer, usb on Android) and choose the speed the scale is set to, usually 9600. Press Read the scale: it shows the weight, or says why it cannot. On the web till, open Settings, Scale, choose the maker, Choose a port and allow it in the browser (Chrome or Edge). Test scale reads a steady 0.500 kg with no cable, for practice.",
+          "words": [
+            "connect scale",
+            "serial",
+            "usb",
+            "port",
+            "COM",
+            "baud",
+            "speed",
+            "Mettler",
+            "CAS",
+            "Toledo",
+            "Dibal",
+            "read the scale",
+            "test scale"
+          ]
+        },
+        {
+          "key": "till-weighed-labels",
+          "question": "Sell from price and weight labels",
+          "answer": "Labels that a shop scale prints for loose goods carry the item and the weight, or the price, in their barcode (13 digits starting 20 to 29). Scan one and the till puts the item on the sale with that weight, or with the quantity that price buys at the item's price. The item is found by its barcode or SKU. A label for an item that is not sold by weight is refused. To change the layout the labels follow, open Devices, Scale, Weighed labels, and type the kind, the number of item digits, value digits and decimals, and the first and last prefix; off turns label reading off.",
+          "words": [
+            "weighed label",
+            "price label",
+            "weight barcode",
+            "scale label",
+            "20 prefix",
+            "in-store barcode",
+            "EAN-13",
+            "loose goods",
+            "deli",
+            "butcher",
+            "market"
+          ]
+        },
+        {
+          "key": "till-card-terminal-network",
+          "question": "Connect a card machine to the till over the network",
+          "answer": "Open Devices, Card terminal and choose Network terminal: nexo Retailer, or Network terminal: ZVT, the one your machine speaks (your card provider tells you, and may need to switch on the cash register connection). Type the machine's address, for example 192.168.1.60, and for the first kind its terminal id. For ZVT, type the machine's password once; it is kept in the device's secure store and never shown. The status line says whether the machine answers. A Test terminal for each kind lets you practise: an amount ending .01 is declined, .02 gets no answer.",
+          "words": [
+            "card machine",
+            "card terminal",
+            "pos terminal",
+            "nexo",
+            "ZVT",
+            "network",
+            "address",
+            "ip",
+            "password",
+            "connect",
+            "practice terminal"
+          ]
+        },
+        {
+          "key": "till-card-terminal-says-no",
+          "question": "The card machine declines, cancels or does not answer",
+          "answer": "The till shows the machine's own words when it gave any, for example Declined by the issuer. A declined or cancelled payment adds nothing to the sale: take the payment another way or try again. If the machine does not answer in time the till asks it to stop and says so: check that it is on, on the same network, and at the address in Devices, then press Check the devices. A payment the machine approved but the till did not hear about must be checked on the machine's own report before you take it again.",
+          "words": [
+            "declined",
+            "cancelled",
+            "no answer",
+            "timed out",
+            "card machine offline",
+            "refused",
+            "terminal says",
+            "try again"
+          ]
+        },
+        {
+          "key": "till-label-printer",
+          "question": "Print price and shelf labels",
+          "answer": "Open Devices, Label printer, choose Network label printer (ZPL), the kind Zebra printers use, type its address (for example 192.168.1.70, port 9100 is used) and the size of your labels in millimetres, for example 50x30. Press Print a test label. Shelf labels show the name, the price large and the price per unit; price tags show the name and price; weighed labels show the weight, the price per kilogram, the total and a barcode the till can read back at the counter. The status line tells you when the printer is out of labels, paused or open.",
+          "words": [
+            "label printer",
+            "shelf label",
+            "price tag",
+            "Zebra",
+            "ZPL",
+            "labels",
+            "barcode label",
+            "9100",
+            "label size"
+          ]
+        },
+        {
+          "key": "till-customer-display",
+          "question": "Show the sale to the customer on a second screen",
+          "answer": "On the web till open Settings, Customer display, Open the customer display, and drag the new window to the customer's screen. It shows each item as it is added, the total, and the change after a cash payment, and Welcome when no sale is open. On an Android till with a second screen it shows by itself; Devices, Customer display has a test sale. If the browser blocks the window, allow pop-ups for the till's page.",
+          "words": [
+            "customer display",
+            "second screen",
+            "pole display",
+            "customer facing",
+            "change",
+            "total on screen",
+            "pop-up"
+          ]
+        },
+        {
+          "key": "till-web-devices",
+          "question": "Use a scale, a receipt printer and a cash drawer on the web till",
+          "answer": "The web till uses the browser's own access to devices, in Chrome or Edge over a secure connection. In Settings choose the receipt printer (USB, or serial and Bluetooth serial) and the scale's port: the browser asks you once to allow each. The cash drawer opens through the receipt printer. If a browser cannot do this, Settings says so in one line: use Chrome or Edge, or print through the print dialog and type weights by hand. A card machine on the network needs the computer or Android till.",
+          "words": [
+            "web till",
+            "browser",
+            "Chrome",
+            "Edge",
+            "web serial",
+            "usb printer",
+            "cash drawer",
+            "allow",
+            "permission"
+          ]
+        },
+        {
+          "key": "till-sale-discount",
+          "question": "Give a discount on the whole sale",
+          "answer": "On the sell screen, tap Discount the sale. Choose Percent or Amount, enter it, say why in Reason, and tap Apply. The till shares the discount out over the lines, in proportion to what each comes to after its own discount, so every line and the receipt show their part. Your limit still holds: the sale's discount as a whole and each line's own discount are checked against the most you may give, and above it a supervisor enters their PIN. To change it, tap Change the discount; Remove discount puts each line's own discount back. A saved sale keeps its discount.",
+          "words": [
+            "discount",
+            "whole sale",
+            "sale discount",
+            "percent off",
+            "money off",
+            "reduce the total",
+            "staff discount"
+          ]
+        },
+        {
+          "key": "till-gift-receipt",
+          "question": "Print a gift receipt",
+          "answer": "After a sale, tap Print gift receipt. It lists the items, the quantities, the receipt number and the date, and leaves out every price, the total and the payments, so the customer can hand it on with the gift. The same choice is there when you send the receipt.",
+          "words": [
+            "gift receipt",
+            "no prices",
+            "present",
+            "gift"
+          ]
+        },
+        {
+          "key": "till-send-receipt",
+          "question": "Send the receipt by email, chat app or text message",
+          "answer": "After a sale, tap Send receipt. Choose email, chat app or text message; the customer's email or phone is filled in when the sale has a customer, or type it. Turn on Gift receipt to send the copy with no prices, then tap Send. It shows Sent once it is on its way. Without a connection, or before the sale has reached Clafina, it shows Will send when online and goes out by itself as soon as it can.",
+          "words": [
+            "send receipt",
+            "email receipt",
+            "sms receipt",
+            "text receipt",
+            "e-receipt",
+            "digital receipt",
+            "chat app receipt"
+          ]
+        },
+        {
+          "key": "till-open-price",
+          "question": "Sell an item whose price you type at the till",
+          "answer": "Some items have no fixed price, such as a custom cake or a repair. Mark them Price typed at the till on the product (see Add a product to sell). When you add one on the till, it asks What is the price?: enter it and the item goes on the sale at that price. A price of zero is refused. This is the item's own price, not a change of price, so no supervisor is needed, and the line can be changed later from Edit.",
+          "words": [
+            "open price",
+            "no price",
+            "price on the day",
+            "custom price",
+            "enter price",
+            "variable price"
+          ]
+        },
+        {
+          "key": "till-age-check",
+          "question": "Check a customer's age for an item",
+          "answer": "An item with a Minimum age on its product asks Customer is 18 or over? (or whatever its age is) when you add it. Tap ID seen when you have checked their ID, or Date of birth to enter it as day, month and year; the till works out the age and refuses the item when the customer is too young. Not old enough takes the item off the sale. You are asked once per sale: a later item with the same or a lower age is covered. The sale records that the age was checked, how, and by whom; a date of birth is never kept or sent.",
+          "words": [
+            "age check",
+            "age",
+            "ID",
+            "proof of age",
+            "alcohol",
+            "tobacco",
+            "over 18",
+            "minimum age",
+            "challenge 25"
+          ]
+        },
+        {
+          "key": "till-ask-for-it",
+          "question": "Ask for an item the till cannot sell",
+          "answer": "When an item shows No stock or No price under its name, tap Ask for it. The till names the place that holds it and asks it for stock, or asks for a price, for your place: tap Send. The till shows the transfer or price request number, and the item becomes sellable on every till at the place as soon as the stock or price arrives. If you may make items sellable here, the sheet also shows Sell this here: it shows where the stock comes from and the price, then Make it sellable here, or Send for approval when a manager must agree. Asking needs a connection.",
+          "words": [
+            "ask for it",
+            "no stock",
+            "no price",
+            "sold out",
+            "another place",
+            "transfer",
+            "price request",
+            "sell this here",
+            "make it sellable"
+          ]
+        },
+        {
+          "key": "till-exchange",
+          "question": "Exchange items on the till",
+          "answer": "On the Returns screen find the sale by its receipt number, tick what is coming back and tap Exchange. The returned items show at the top of the sale as Returned lines with a minus amount. Add the new items. The total reads Difference: if the customer owes money they pay it as usual, if they are owed money the till gives it back the way the sale was paid, and if it is nothing, tap Complete. One receipt headed Exchange shows both parts. An exchange works offline when the sale is in the till's own copy.",
+          "words": [
+            "exchange",
+            "swap",
+            "return and sell",
+            "returned",
+            "difference",
+            "exchange credit"
+          ]
+        },
+        {
+          "key": "till-return-without-receipt",
+          "question": "Take something back with no receipt",
+          "answer": "On the Returns screen tap No receipt (it only shows when your place allows it). Search or scan each item, set the quantity, and the price: it starts at today's price and can be lowered but not raised. Give a reason. The money goes back as store credit to a customer you choose, or onto a gift card, new or existing, and as cash only when your place allows cash. A cashier who may not do this, or an amount over the place's limit, asks for a supervisor's PIN.",
+          "words": [
+            "no receipt",
+            "return without receipt",
+            "lost receipt",
+            "store credit",
+            "gift card",
+            "reason"
+          ]
+        },
+        {
+          "key": "till-quick-keys",
+          "question": "Use quick keys on the till",
+          "answer": "When the search box is empty the sell screen shows your place's quick-key pages: a tab for each page and a coloured button for each item. Tap a button to add the item exactly as tapping its card does. If your place has no quick-key pages the favourites show as before. An item that is no longer in the till's catalogue is left out. On a restaurant till the menu shows the same pages above its sections, with only the keys whose item is a dish on that menu; tapping one orders the dish, and a dish with choices still asks for them.",
+          "words": [
+            "quick keys",
+            "buttons",
+            "pages",
+            "tabs",
+            "favourites",
+            "colours"
+          ]
+        },
+        {
+          "key": "till-coupons",
+          "question": "Add a coupon to a sale",
+          "answer": "On the sale tap Add coupon, then type or scan the code and tap Apply. If the code applies, the sale shows a Coupon row with its amount and each line carries its share; if not, the sheet says why, for example that the coupon has expired or has been used up. Tap Remove coupon to take it off. There is one coupon to a sale. A coupon needs a connection: offline the button says Coupons need a connection. A coupon's share does not count against your discount limit. A saved sale keeps its coupon and checks it again when you open it.",
+          "words": [
+            "coupon",
+            "promo code",
+            "discount code",
+            "remove coupon",
+            "used up",
+            "expired"
+          ]
+        },
+        {
+          "key": "till-layby",
+          "question": "Put goods on lay-by at the till",
+          "answer": "Where your business has lay-by on, a sale with a customer and no payment yet has a Lay-by button beside Charge. Tap it, check the due date, set the deposit (it cannot be less than your minimum, and a deposit that pays everything is a sale), then take the deposit like any payment. The goods are set aside so nobody else can sell them, and the receipt headed Lay-by shows the number, what was paid and what is left. Gift cards, items with an open price, items made to order and services cannot go on lay-by. It works offline: the till sends the lay-by when it is back online, and the ERP sets the goods aside then.",
+          "words": [
+            "lay-by",
+            "layby",
+            "layaway",
+            "deposit",
+            "put aside",
+            "pay in parts",
+            "hold goods"
+          ]
+        },
+        {
+          "key": "till-layby-pay",
+          "question": "Take a lay-by payment or hand the goods over",
+          "answer": "Open More, then Lay-bys, and find the customer by name or the lay-by by its number (LB, the till's code and a number). Tap Pay, type an amount up to what is left and take it through the payment screen; the receipt is headed Lay-by payment. When nothing is left, tap Hand over: the till makes the sale of those goods, paid from the lay-by, and prints a receipt headed Lay-by collected. The goods leave stock at hand-over, not before. A known lay-by can take a payment offline.",
+          "words": [
+            "lay-by payment",
+            "instalment",
+            "pay the rest",
+            "hand over",
+            "collect goods",
+            "pick up goods"
+          ]
+        },
+        {
+          "key": "till-layby-cancel",
+          "question": "Cancel a lay-by",
+          "answer": "Open the lay-by in More, then Lay-bys, and tap Cancel. A supervisor types their PIN. The till shows what was paid, the cancellation fee your business keeps, and what goes back to the customer and how: as store credit, or back the way each payment was made, as your business has set. The goods go back on the shelf and the receipt is headed Lay-by cancelled. A manager can also cancel from Sales, then Lay-bys.",
+          "words": [
+            "cancel lay-by",
+            "cancellation fee",
+            "refund lay-by",
+            "customer changed their mind"
+          ]
+        },
+        {
+          "key": "till-layby-setup",
+          "question": "Set up lay-by for a till",
+          "answer": "Open Sales channels, choose the channel, then its Point of sale settings, and turn on Lay-by. Set the smallest deposit as a percent, the longest lay-by in days, the cancellation fee as a percent of what was paid, whether money goes back as store credit or the way it came, and how many days before the due date the customer is reminded (by email or the chat app, once). Each cashier's Start lay-bys limit decides who may start one. Managers see every lay-by under Sales, then Lay-bys, where they can cancel one or move its due date.",
+          "words": [
+            "lay-by settings",
+            "turn on lay-by",
+            "deposit percent",
+            "reminder",
+            "lay-by limits"
+          ]
+        },
+        {
+          "key": "till-layby-credit",
+          "question": "Why a customer's lay-by money is not store credit",
+          "answer": "Money a customer paid towards a lay-by is held for that lay-by. On the customer's page it shows as Lay-by credit, apart from Store credit, and the till cannot spend it on other sales. When the goods are handed over it pays for them. When the lay-by is cancelled or runs past its due date, what is left after the fee becomes ordinary store credit, or goes back the way it came.",
+          "words": [
+            "lay-by credit",
+            "earmarked money",
+            "store credit",
+            "customer advance"
+          ]
+        },
+        {
+          "key": "till-offers",
+          "question": "How automatic offers work on the till",
+          "answer": "Offers your business sets up, such as a percentage off, buy some and get more free or cheaper, a bundle at one price, or spend an amount and save, apply on the till by themselves when the sale matches, with no code to type. Each line an offer touches shows Offer and its amount under it, and the totals show a row for each offer by its name. An offer runs only on its days and hours and between its dates, by the till's own clock, and it works offline. A cashier's own discount, a changed price or an open price leaves that line out of offers. An offer's share does not count against your discount limit, and a coupon applies only to lines no offer has touched. The ERP works every offer out again when the sale is sent.",
+          "words": [
+            "offer",
+            "automatic discount",
+            "buy one get one",
+            "bundle",
+            "happy hour",
+            "spend and save"
+          ]
+        },
+        {
+          "key": "till-who-served",
+          "question": "Say who served a customer",
+          "answer": "Where your place asks for it, the sale has a Who served? button above Save sale. Tap it and choose the person; the till remembers your choice for the next sale. When someone else served one item, tap Edit on that line, then Someone else served this, and choose them; Same as the sale takes it back. If your place requires a name, Charge says Choose who served until every item has someone. Who served is what commission is worked out from.",
+          "words": [
+            "who served",
+            "served by",
+            "salesperson",
+            "commission",
+            "staff",
+            "attendant"
+          ]
+        },
+        {
+          "key": "till-clock-in",
+          "question": "Clock in and out at the till",
+          "answer": "Where your place uses clocking, the sign-in screen has Clock in or out. Tap it, choose your name, type your PIN and tap Clock in, or Clock out when you are already in. Once signed in, open More and tap Clock in or out. If your place asks you to clock in before selling, the till says Clock in first until you do, and again after you clock out. Clocking works offline: the till keeps the time you tapped and sends it when it is back online, and your attendance in the ERP shows the till's time.",
+          "words": [
+            "clock in",
+            "clock out",
+            "attendance",
+            "time sheet",
+            "start of shift",
+            "punch in"
+          ]
+        },
+        {
+          "key": "till-quick-keys-setup",
+          "question": "Set up quick keys for a till",
+          "answer": "Open Sales channels, open the till's channel, then POS and Quick keys. Add pages (up to 12), give each a name, and add buttons (up to 48 a page): choose the item, an optional short label and a colour, and drag buttons into the order you want. A place can have its own pages; a place with none uses the channel's. You need the right to manage quick keys. Tills pick the change up the next time they refresh.",
+          "words": [
+            "quick keys",
+            "pages",
+            "buttons",
+            "colour",
+            "label",
+            "drag",
+            "place"
+          ]
+        },
+        {
+          "key": "till-no-receipt-setup",
+          "question": "Allow returns without a receipt",
+          "answer": "Open Sales channels, open the till's channel, then POS settings, beside Return window. Turn on Returns without a receipt, choose whether cash refunds are allowed, and optionally set the largest amount a till may take back without a supervisor. Then open each cashier in People and tick May return without a receipt for those who may. Off by default.",
+          "words": [
+            "returns without receipt",
+            "no receipt",
+            "cash refund",
+            "limit",
+            "cashier right",
+            "supervisor"
+          ]
+        },
+        {
+          "key": "till-coupon-limits",
+          "question": "Limit how often a coupon can be used",
+          "answer": "Open Pricing, open the promotion, and set Maximum uses and Maximum uses per customer; leave them empty for no limit. The promotion shows Used N times. A used-up code is refused on the till with a short reason, and a sale that used a code the office no longer accepts is kept but listed for a manager to look at. Returning a sale does not give a use back.",
+          "words": [
+            "coupon",
+            "promotion",
+            "maximum uses",
+            "per customer",
+            "used up",
+            "redemptions"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "till-not-for-sale",
+          "symptom": "Items show \"Not for sale\" on the till",
+          "cause": "The till's channel only sells what its assortment rules take in. An item no rule takes in is not for sale there, even if it is in stock.",
+          "steps": [
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open the till's channel.",
+              "see": "The channel's page, with its tabs down the side."
+            },
+            {
+              "lead": "Open Assortment",
+              "rest": "and add a rule that takes the item in: its type and category, a tag, or the item itself.",
+              "see": "Below the rules, the item is listed with the price it will sell at."
+            },
+            {
+              "lead": "Open the till again",
+              "rest": "",
+              "see": "The item is for sale, or shows the next thing it needs: a price or stock."
+            }
+          ],
+          "words": [
+            "not for sale on till",
+            "item not available on pos",
+            "can't sell item",
+            "item greyed out on till"
+          ]
+        },
+        {
+          "key": "till-no-price",
+          "symptom": "Items show \"No price\" on the till",
+          "cause": "The till sells at the price book of its place. An item with no price there cannot be sold, so the till shows No price.",
+          "steps": [
+            {
+              "lead": "Open Price books",
+              "rest": "and open the price book for the till's place.",
+              "see": "The items it prices, with their prices."
+            },
+            {
+              "lead": "Add the item",
+              "rest": "with its price, and save.",
+              "see": "The item is listed with its price."
+            },
+            {
+              "lead": "Open the till again",
+              "rest": "",
+              "see": "The item shows its price."
+            }
+          ],
+          "words": [
+            "no price on till",
+            "price missing pos",
+            "item has no price"
+          ]
+        },
+        {
+          "key": "till-sold-out",
+          "symptom": "Items show \"Sold out\" on the till",
+          "cause": "A till sells only what its place holds, from the kinds of stock its channel sells from, less any safety stock and up to the channel's share. With nothing there, the item shows Sold out, even if another place has it.",
+          "steps": [
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open the till's channel, then Availability.",
+              "see": "Each item it sells, with what its places hold and what the channel can sell now."
+            },
+            {
+              "lead": "Get stock to that place:",
+              "rest": "receive goods there, or move stock in from another place with a transfer.",
+              "see": "The place's stock goes up as soon as the receipt or transfer is done."
+            },
+            {
+              "lead": "Check the channel's settings",
+              "rest": "if stock is there but still not offered: the kinds of stock it sells from, the safety stock and its share.",
+              "see": "Availability shows the item can be sold."
+            }
+          ],
+          "words": [
+            "sold out on till",
+            "items sold out pos",
+            "out of stock on till but have stock",
+            "everything sold out"
+          ]
+        },
+        {
+          "key": "till-shows-restaurant",
+          "symptom": "A shop's till shows tables, tabs or a kitchen",
+          "cause": "The till is a restaurant till. Before till kinds, any till at a place with the restaurant pack on showed the floor.",
+          "steps": [
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open the till's channel, then Tills.",
+              "see": "Each till with its Kind: Shop counter or Restaurant."
+            },
+            {
+              "lead": "Open the till's Actions",
+              "rest": "and choose Make it a shop counter.",
+              "see": "The Kind reads Shop counter; within a minute the till shows no floor, tabs or kitchen."
+            }
+          ]
+        },
+        {
+          "key": "till-restaurant-not-set-up",
+          "symptom": "A restaurant till says \"No restaurant set up\"",
+          "cause": "The till is a restaurant till, but its place has no floor or menu yet, or the restaurant pack is off there.",
+          "steps": [
+            {
+              "lead": "Choose Draw the floor",
+              "rest": "beside the message, and draw the place's tables, or add a menu for the place.",
+              "see": "The message goes once the place has a floor or a menu."
+            },
+            {
+              "lead": "Or, if the till only sells over a counter,",
+              "rest": "open its Actions and choose Make it a shop counter.",
+              "see": "The Kind reads Shop counter and the message goes."
+            }
+          ]
+        },
+        {
+          "key": "till-saved-sale-not-on-other-till",
+          "symptom": "A saved sale is not on another till",
+          "cause": "The other till is at a different place, or the till that saved it is offline, so the sale has not been shared yet.",
+          "steps": [
+            {
+              "lead": "On the till that saved it, open Saved sales",
+              "rest": "from the menu.",
+              "see": "The sale shows Not sent yet while that till is offline; it is shared as soon as the till is back online."
+            },
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open the channel, then Tills.",
+              "see": "Each till with its place. Saved sales are shared only between tills at the same place."
+            }
+          ]
+        },
+        {
+          "key": "till-layby-not-held",
+          "symptom": "A lay-by stands but its goods were not set aside",
+          "cause": "The lay-by was made offline, or the shelf held fewer than the customer chose by the time it reached the ERP. The agreement and the deposit stand; the goods are not held.",
+          "steps": [
+            {
+              "lead": "Open the sync problems",
+              "rest": "for the channel and find the Lay-by stock not held entry.",
+              "see": "It names the lay-by and how much of each item could be held."
+            },
+            {
+              "lead": "Count the stock",
+              "rest": "at the place, or move the goods there.",
+              "see": "The shelf shows enough for the lay-by."
+            },
+            {
+              "lead": "Mark the entry accepted",
+              "rest": "once the goods are safe for the customer.",
+              "see": "The entry leaves the open list."
+            }
+          ],
+          "words": [
+            "lay-by goods not held",
+            "layby stock",
+            "goods sold from lay-by"
+          ]
+        },
+        {
+          "key": "till-ask-for-it-refused",
+          "symptom": "Ask for it is greyed out or refused on the till",
+          "cause": "The till is offline, the till has no place, or the cashier has no sign-in or a role that may not ask.",
+          "steps": [
+            {
+              "lead": "Check the till is online",
+              "rest": "at the top of the sell screen.",
+              "see": "Ask for it works again once the till is back online."
+            },
+            {
+              "lead": "Open Sales channels",
+              "rest": "then the channel's Tills, and give the till a place.",
+              "see": "The till shows its place's name."
+            },
+            {
+              "lead": "Open the cashier in People",
+              "rest": "and make sure they can sign in and have a role at the place that may ask for stock or prices.",
+              "see": "Ask for it sends, and shows the request number."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "page": "/pricing",
+      "purpose": "Who pays what, and when: the rules that set a price.",
+      "covers": [
+        "pricing/agreements",
+        "pricing/agreements/:id",
+        "pricing/books",
+        "pricing/check",
+        "pricing/commitments",
+        "pricing/overview",
+        "pricing/promotions",
+        "pricing/rebates",
+        "pricing/reports",
+        "pricing/tiers",
+        "pricing/tiers/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-not-what-expected",
+          "symptom": "The price on a document is not the one I expected",
+          "cause": "A price comes from the price book of the document's place, then rules such as tiers, promotions and agreements for that customer change it. The first rule that applies wins.",
+          "steps": [
+            {
+              "lead": "Open Pricing",
+              "rest": "and use the price check for the customer, item and place.",
+              "see": "The price, and which rule gave it."
+            },
+            {
+              "lead": "Open the rule it names",
+              "rest": "and change its dates, customer or amount if it is wrong.",
+              "see": "The rule shows your change."
+            },
+            {
+              "lead": "Open the document again",
+              "rest": "and price the line again.",
+              "see": "The line shows the price the check gave."
+            }
+          ],
+          "words": [
+            "wrong price",
+            "price different",
+            "promotion not applied",
+            "customer price not used"
+          ]
+        },
+        {
+          "key": "price-book-no-rules",
+          "symptom": "My price book prices nothing",
+          "cause": "A price book with no rules prices nothing, and one in force needs at least one rule. A book in force keeps its currency, and prices are never converted.",
+          "steps": [
+            {
+              "lead": "Open the price book",
+              "rest": "and add a rule.",
+              "see": "The rule is listed."
+            },
+            {
+              "lead": "Put it in force",
+              "rest": "when it has a rule and its dates are right.",
+              "see": "The book shows as in force."
+            },
+            {
+              "lead": "Copy it into a new book",
+              "rest": "if you need another currency.",
+              "see": "A new book in that currency."
+            }
+          ],
+          "words": [
+            "price book empty",
+            "price book not in force",
+            "book ended"
+          ]
+        },
+        {
+          "key": "agreement-approval",
+          "symptom": "A customer agreement is stuck waiting",
+          "cause": "Someone other than the person who drafted, sent or owns the agreement must approve it, and the owner cannot be the approver. It is decided in the approvals inbox, where its policy says who.",
+          "steps": [
+            {
+              "lead": "Open the agreement",
+              "rest": "and read its status and the approver named.",
+              "see": "Waiting for approval, with who decides."
+            },
+            {
+              "lead": "Ask that person",
+              "rest": "to decide it in the approvals inbox.",
+              "see": "The agreement shows as in force, or turned back with a reason."
+            }
+          ],
+          "words": [
+            "agreement pending",
+            "rebate waiting approval",
+            "true-up waiting"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/tax",
+      "purpose": "The taxes you charge and how each one is worked out.",
+      "covers": [
+        "tax/categories",
+        "tax/certificates",
+        "tax/changes",
+        "tax/filings",
+        "tax/groups",
+        "tax/locations",
+        "tax/parties",
+        "tax/presets",
+        "tax/registrations",
+        "tax/return",
+        "tax/rules",
+        "tax/taxes",
+        "tax/test",
+        "tax/withholding"
+      ],
+      "questions": [
+        {
+          "key": "vat-setup",
+          "question": "Set up VAT and other taxes",
+          "answer": "Tax: choose your country’s taxes and rates; each line can carry more than one tax, and the VAT return is worked out for you.",
+          "words": [
+            "vat",
+            "tax",
+            "withholding",
+            "rate",
+            "7.5"
+          ]
+        },
+        {
+          "key": "business-settings-tax-question",
+          "question": "Tell Clafina whether you charge tax",
+          "answer": "Business settings › Tax: answer Do you charge tax on what you sell? On Yes, choose How tax works for you, add a Tax number if you have one and press Set up tax; it then lists what changed. On No nothing changes and you can set it up later.",
+          "words": [
+            "vat",
+            "tax number",
+            "do i charge tax",
+            "tax codes",
+            "tax rules",
+            "set up tax",
+            "tin"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-not-charged",
+          "symptom": "Tax is not charged on a sale, or is the wrong amount",
+          "cause": "Each item has a tax category, and the tax rules decide the tax group by customer, item and place. A customer with an exemption, or an item with no category, can change what is charged.",
+          "steps": [
+            {
+              "lead": "Open the item",
+              "rest": "and check its tax category.",
+              "see": "The category."
+            },
+            {
+              "lead": "Open Tax rules",
+              "rest": "and check the rule for the customer and the place.",
+              "see": "The tax group that rule charges."
+            },
+            {
+              "lead": "Open the customer",
+              "rest": "and check for an exemption.",
+              "see": "Any exemption and its dates."
+            }
+          ],
+          "words": [
+            "vat missing",
+            "no tax on invoice",
+            "wrong tax rate"
+          ]
+        },
+        {
+          "key": "tax-override-approval",
+          "symptom": "Taking tax off a line asks for an approval",
+          "cause": "Taking tax off a line the rules charge it on needs the permission to exempt, and your settings can ask for an approval for each change. An approval covers one change, for one customer, item and tax, and can be used once.",
+          "steps": [
+            {
+              "lead": "Ask for the approval",
+              "rest": "for this change, naming the item.",
+              "see": "The request waits for an approver."
+            },
+            {
+              "lead": "Wait for it to be approved,",
+              "rest": "then save the line with the change.",
+              "see": "The line is saved without the tax."
+            },
+            {
+              "lead": "Ask again",
+              "rest": "if the message says the approval is for a different change or was already used.",
+              "see": "A new request for this change."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "exempt a line",
+            "remove tax from line",
+            "tax warning"
+          ]
+        },
+        {
+          "key": "tax-rule-preset",
+          "symptom": "I cannot change a tax rule that came with my country",
+          "cause": "A rule from a country preset can be switched off or given another priority, not rewritten. To change it, make your own copy first.",
+          "steps": [
+            {
+              "lead": "Open the rule",
+              "rest": "and choose to customise it.",
+              "see": "A copy that is yours to edit."
+            },
+            {
+              "lead": "Change the copy",
+              "rest": "and switch off the original.",
+              "see": "Only your rule applies."
+            }
+          ],
+          "words": [
+            "preset rule locked",
+            "edit tax rule"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/discount-policies",
+      "purpose": "How far a discount may go, and when an approver decides.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "discount-over-limit",
+          "symptom": "A discount is over my limit, or the document waits for approval",
+          "cause": "A discount past the policy's limit waits for the approver the policy names. If no approval policy covers it, the document is refused with a message to add one.",
+          "steps": [
+            {
+              "lead": "Open Discount policies",
+              "rest": "and read the limit and who approves past it.",
+              "see": "The limit and the approver."
+            },
+            {
+              "lead": "Ask the approver to decide",
+              "rest": "in the approvals inbox, or lower the discount.",
+              "see": "The document is approved, or the discount is within the limit."
+            },
+            {
+              "lead": "Open Approvals and its policies",
+              "rest": "to add a policy if the message says none covers it.",
+              "see": "The policy is listed."
+            }
+          ],
+          "words": [
+            "discount needs approval",
+            "discount too high",
+            "discount refused"
+          ]
+        },
+        {
+          "key": "discount-policy-wrong",
+          "symptom": "My discount policy will not save",
+          "cause": "A policy needs a limit or a point above which an approver decides. A limit cannot be over a full price, an approval point above the limit never applies, and the quantities must run from small to large.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "for the rule that is wrong.",
+              "see": "The rule is named."
+            },
+            {
+              "lead": "Correct the limit,",
+              "rest": "the approval point or the quantities.",
+              "see": "The rule is in order."
+            },
+            {
+              "lead": "Save it.",
+              "rest": "",
+              "see": "The policy is saved."
+            }
+          ],
+          "words": [
+            "cannot save discount policy",
+            "approval above never applies"
+          ]
+        }
+      ]
+    }
+  ]
+}
