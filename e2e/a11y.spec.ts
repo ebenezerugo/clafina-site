@@ -4,6 +4,9 @@ import { expect, test } from '@playwright/test';
 for (const path of ['/en/', '/ar/', '/ja/', '/en/does-not-exist/', '/']) {
   test(`no accessibility violations on ${path}`, async ({ page }) => {
     await page.goto(path);
+    // The home hero's cards fade from one moment to the next. Caught half-way through a fade, their text is paler
+    // than it ever rests, and axe reports its contrast. The check is of the page at rest, so the hero is held still.
+    await page.addStyleTag({ content: '.hero-slide { animation: none !important; }' });
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
