@@ -43,14 +43,14 @@ export default async function Compare({ params }: Props) {
             </tr>
           </thead>
           <tbody>
-            <tr><th colSpan={PLANS.length + 1} scope="colgroup" className="bg-surface px-4 py-2 text-start text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.limitsGroup}</th></tr>
+            <tr><th colSpan={PLANS.length + 1} scope="colgroup" className="bg-surface px-4 py-2 text-start text-[13px] font-semibold text-muted">{c.limitsGroup}</th></tr>
             {limitRows.map((row) => (
               <tr key={row.label} className="border-t border-line">
                 <th scope="row" className="p-4 text-start font-medium">{row.label}</th>
                 {row.cells.map((cell, i) => <td key={i} className="p-4 text-center tabular">{cell}</td>)}
               </tr>
             ))}
-            <tr><th colSpan={PLANS.length + 1} scope="colgroup" className="bg-surface px-4 py-2 text-start text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.featuresGroup}</th></tr>
+            <tr><th colSpan={PLANS.length + 1} scope="colgroup" className="bg-surface px-4 py-2 text-start text-[13px] font-semibold text-muted">{c.featuresGroup}</th></tr>
             {ALL_FEATURES.map((f) => (
               <tr key={f} className="border-t border-line">
                 <th scope="row" className="p-4 text-start font-medium">{p.features[f]}</th>

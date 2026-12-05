@@ -19,7 +19,7 @@ export function industryParts(locale: Locale, id: string): SlideParts {
   const ind = c.industries.find((x) => x.id === id);
   if (!ind) throw new Error(`No till content for ${id}`);
   const money = (n: number) => formatMoney(n, c.currency, locale);
-  const label = c.label.replace('{industry}', ind.headline) as `Illustrative example${string}`;
+  const label = c.label.replace('{industry}', ind.headline);
   return {
     notice: (
       <>

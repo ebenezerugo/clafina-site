@@ -87,7 +87,7 @@ export default async function WhyPage({ params }: Props) {
           </div>
           {others.length > 0 && (
             <nav aria-label={t('nav.groups.why')} className="mt-12">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{t('nav.groups.why')}</p>
+              <p className="text-[13px] font-semibold text-muted">{t('nav.groups.why')}</p>
               <ul className="mt-3 flex flex-wrap gap-3">{others.map((r) => <li key={r.id}><a href={localePath(locale, r.path)} className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 font-medium hover:border-ink">{t(`routes.${r.id}` as never)}</a></li>)}</ul>
             </nav>
           )}

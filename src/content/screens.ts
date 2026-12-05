@@ -5,7 +5,7 @@ const tone = z.enum(['good', 'warn', 'bad', 'info']);
 const icon = z.enum(['home', 'sales', 'money', 'more', 'plus', 'bell', 'help', 'box', 'bank', 'alert', 'check', 'up', 'down', 'chevron', 'search', 'cart', 'users', 'chart', 'menu', 'phone', 'clock', 'receipt', 'table', 'leaf']);
 const org = z.object({ initials: z.string(), name: z.string(), place: z.string() });
 const nav = z.array(z.object({ label: z.string().optional(), items: z.array(z.object({ label: z.string(), badge: z.string().optional(), active: z.boolean().optional() })) }));
-const base = { illustrative: z.literal(true), label: z.string().startsWith('Illustrative example'), currency: z.enum(['NGN', 'USD', 'GHS', 'KES', 'EUR']) };
+const base = { illustrative: z.literal(true), label: z.string().min(1), currency: z.enum(['NGN', 'USD', 'GHS', 'KES', 'EUR']) };
 const attention = z.object({ tone, icon, title: z.string(), body: z.string(), action: z.string().optional(), amount: z.number().optional() });
 
 export const SalesHomeScreen = z.object({

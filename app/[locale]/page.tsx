@@ -19,7 +19,7 @@ import { resolveText } from '@/profiles/tokens';
 import { AskBand } from '@/components/sections/AskBand';
 import { FloatingCards } from '@/components/sections/FloatingCards';
 import { PhoneDevice } from '@/components/devices/Devices';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, IllustrativeLabel, Section } from '@/components/sections/ui';
+import { ClaimText, CtaBand, CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
 import { IconTile, MODULE_ICONS, POINT_ICONS, SiteIcon } from '@/components/icons/SiteIcon';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -81,7 +81,6 @@ export default async function Home({ params }: Props) {
                 <li key={w.id} className="inline-flex items-center gap-2"><SiteIcon name={POINT_ICONS[w.id] ?? 'check'} size={16} />{w.title}</li>
               ))}
             </ul>
-            <IllustrativeLabel text={c.illustrative} />
           </div>
           <div className="relative max-h-[22rem] sm:max-h-[30rem] lg:h-[38rem] lg:max-h-none">
             <FloatingCards cards={{ ...c.hero.cards, paid: { ...c.hero.cards.paid, amount: formatMoney(c.hero.cards.paid.amount, c.oneRecord.currency, locale) }, trend: { ...c.hero.cards.trend, value: formatMoney(c.hero.cards.trend.value, c.oneRecord.currency, locale) } }} />
@@ -105,7 +104,6 @@ export default async function Home({ params }: Props) {
                   label={resolveText(c.oneRecord.story.poster)} eager={false} paused={false} chapterKey={0} poster play={c.oneRecord.story.watch} />;
               })()}
             </a>
-            <IllustrativeLabel text={c.illustrative} />
           </figure>
           <div className="min-w-0">
             <ol className="grid gap-5">
@@ -135,7 +133,6 @@ export default async function Home({ params }: Props) {
 
       <Section id="surfaces" eyebrow={c.surfaces.eyebrow} title={c.surfaces.title} intro={c.surfaces.intro} tone="band">
         <TillShowcase locale={locale} />
-        <IllustrativeLabel text={c.illustrative} />
       </Section>
       {/* The six screens, on the light page under the band: what each is for, and one live moment from it. */}
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
@@ -163,7 +160,7 @@ export default async function Home({ params }: Props) {
             const wide = i === product.groups.length - 1 && product.groups.length % 3 === 2;
             return (
               <div key={g.id} className={`lift min-w-0 rounded-2xl p-7 ${BENTO_TINTS[i % BENTO_TINTS.length]} ${wide ? 'md:col-span-2' : ''}`}>
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{t(`nav.groups.${g.id}` as never)}</h3>
+                <h3 className="text-[13px] font-semibold text-muted">{t(`nav.groups.${g.id}` as never)}</h3>
                 <ul className={`mt-5 grid gap-1 ${wide ? 'sm:grid-cols-2' : ''}`}>
                   {items.map((id) => {
                     const href = link(locale, id);

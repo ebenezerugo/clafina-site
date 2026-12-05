@@ -5,7 +5,7 @@ import { TemplatesContent } from '@/content/pages';
 import { formatMoney } from '@/screens/kit/money';
 import { openPage } from '@/lib/help';
 import { enabledLocales, pageLocale, pageMetadata } from '@/lib/simple-page';
-import { Eyebrow, HeroAura, IllustrativeLabel } from '@/components/sections/ui';
+import { Eyebrow, HeroAura } from '@/components/sections/ui';
 import { PrintButton } from '@/components/resources/PrintButton';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -70,7 +70,6 @@ export default async function TemplatesPage({ params }: Props) {
                   </div>
                   <p className="mt-8 text-sm text-muted">{d.note}</p>
                 </div>
-                <div data-no-print=""><IllustrativeLabel text={c.illustrative} /></div>
               </article>
             );
           })}

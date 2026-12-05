@@ -19,8 +19,7 @@ for (const slug of SOLUTIONS) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     const ids = await page.locator('main > section').evaluateAll((s) => s.map((x) => x.id));
     expect(ids).toEqual(['hero', 'pains', 'story', 'modules', 'plan', 'faq', 'cta']);
-    await expect(page.locator('#story [data-illustrative]')).toContainText('Illustrative example');
-    for (const s of await page.locator('[data-screen]').all()) await expect(s).toHaveAttribute('aria-label', /^Illustrative example/);
+    for (const s of await page.locator('[data-screen]').all()) await expect(s).toHaveAttribute('aria-label', /\S/);
     await clean(page);
   });
 }

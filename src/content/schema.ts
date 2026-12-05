@@ -21,7 +21,6 @@ const Section = { eyebrow: z.string().min(1), title: z.string().min(1) };
 
 export const HomeContent = z.object({
   meta: PageMeta,
-  illustrative: z.literal('Illustrative example'),
   hero: z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
@@ -72,7 +71,6 @@ export type StoryCard = z.infer<typeof StoryCard>;
 export const StoryContent = z.object({
   kind: z.literal('story'),
   meta: PageMeta,
-  illustrative: z.literal('Illustrative example'),
   hero: z.object({ eyebrow: z.string().min(1), title: z.string().min(1), lede: z.string().min(1) }),
   cast: z.array(z.object({ id: z.string().min(1), name: z.string().min(1), role: z.string().min(1) })).min(1),
   trailTitle: z.string().min(1),

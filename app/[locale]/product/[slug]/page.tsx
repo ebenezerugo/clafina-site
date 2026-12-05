@@ -11,7 +11,7 @@ import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { Screen, isPhoneScreen } from '@/screens/Screen';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, IllustrativeLabel, Section } from '@/components/sections/ui';
+import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -56,7 +56,6 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-6 max-w-2xl text-xl text-muted">{c.hero.lede}</p>
           <div className="mt-10"><CtaButtons primary={{ href: signupUrl({ locale }), label: t('nav.startFree') }} secondary={demo ? { href: demo, label: t('routes.demo') } : null} /></div>
           <div className="mt-14 lit-frame relative bg-surface p-2 sm:p-3"><Screen id={c.hero.screen} locale={locale} /></div>
-          <IllustrativeLabel text={c.illustrative} />
         </div>
       </section>
 
@@ -79,7 +78,6 @@ export default async function ProductPage({ params }: Props) {
             </div>
           ))}
         </div>
-        <IllustrativeLabel text={c.illustrative} />
       </Section>
 
       <Section id="features" title={c.featuresTitle}>
@@ -88,7 +86,7 @@ export default async function ProductPage({ params }: Props) {
             const items = group.items.filter(visible);
             return items.length ? (
               <div key={group.title}>
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{group.title}</h3>
+                <h3 className="text-[13px] font-semibold text-muted">{group.title}</h3>
                 <ul className="mt-4 grid gap-3">
                   {items.map((item) => <li key={item.text} className="flex gap-3 border-t border-line pt-3" data-prelaunch={item.prelaunch}><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0 text-good"><path d="M20 6 9 17l-5-5" /></svg><ClaimText text={item.text} claim={item.claim} /></li>)}
                 </ul>

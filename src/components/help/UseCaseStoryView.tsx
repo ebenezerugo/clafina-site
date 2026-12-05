@@ -44,22 +44,22 @@ export function UseCaseStoryView({ story, labels, heading }: { story: SiteStory;
         <div className="grid content-start gap-4">
           {story.rule && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{labels.rule}</p>
+              <p className="text-[13px] font-semibold text-muted">{labels.rule}</p>
               <p className="mt-1">{general(story.rule)}</p>
             </div>
           )}
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{labels.why}</p>
+            <p className="text-[13px] font-semibold text-muted">{labels.why}</p>
             <p className="mt-1">{general(story.why)}</p>
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{labels.steps}</p>
+            <p className="text-[13px] font-semibold text-muted">{labels.steps}</p>
             <ol className="mt-2 grid list-decimal gap-1.5 ps-6">{story.steps.map((s) => <li key={s}>{general(s)}</li>)}</ol>
           </div>
         </div>
         {story.countries && story.countries.length > 0 && (
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{labels.law}</p>
+            <p className="text-[13px] font-semibold text-muted">{labels.law}</p>
             <ul className="mt-2 grid gap-2">
               {story.countries.map((c) => (
                 <li key={c.country} className="rounded-lg border border-line p-3 text-sm">
@@ -106,7 +106,7 @@ export function UseCaseStoryView({ story, labels, heading }: { story: SiteStory;
               {scenariosFor(story, kind).map((s) => (
                 <li key={s.text} className="rounded-lg border border-line p-3">
                   {s.text}
-                  <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.08em] text-muted">{s.example}</span>
+                  <span className="mt-1 block text-xs font-semibold text-muted">{s.example}</span>
                 </li>
               ))}
             </ul>

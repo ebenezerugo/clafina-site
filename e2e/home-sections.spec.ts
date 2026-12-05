@@ -6,12 +6,11 @@ test('home shows its sections in order', async ({ page }) => {
   expect(ids).toEqual(['hero', 'one-record', 'surfaces', 'modules', 'industries', 'works-where-you-work', 'ask', 'trust', 'cta']);
 });
 
-test('every screen on the home page is labelled illustrative', async ({ page }) => {
+test('every screen on the home page is described', async ({ page }) => {
   await page.goto('/en/');
   const screens = page.locator('[data-screen]');
   expect(await screens.count()).toBeGreaterThanOrEqual(4);
-  for (const s of await screens.all()) await expect(s).toHaveAttribute('aria-label', /^Illustrative example/);
-  await expect(page.getByText('Illustrative example', { exact: false }).first()).toBeVisible();
+  for (const s of await screens.all()) await expect(s).toHaveAttribute('aria-label', /\S/);
 });
 
 test('the one-record steps are all visible with reduced motion', async ({ browser }) => {

@@ -22,7 +22,7 @@ for (const locale of ['en', 'ar']) {
     await page.waitForTimeout(500);
     const problems = await page.evaluate(() => {
       const out: string[] = [];
-      const name = (s: Element) => (s.getAttribute('aria-label') ?? '').replace(/^Illustrative example: /, '').slice(0, 60);
+      const name = (s: Element) => (s.getAttribute('aria-label') ?? '').slice(0, 60);
       const scrolls = (el: Element) => {
         for (let a = el.parentElement; a; a = a.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(a).overflowX)) return true;
         return false;

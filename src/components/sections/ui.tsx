@@ -2,20 +2,15 @@ import type { ReactNode } from 'react';
 import { isOn, type SwitchKey } from '@/config/switches';
 import { SiteIcon } from '@/components/icons/SiteIcon';
 
-/** A small label over a heading: a pill with a dot of the river's colour. */
+/** A small label over a heading: plain text in the brand colour, with no box around it. */
 const EYEBROW = {
-  page: 'border border-line bg-raised text-muted shadow-sm',
-  night: 'border border-night-line bg-night-raised text-on-night-muted',
-  band: 'border border-white/25 bg-white/10 text-white',
+  page: 'text-primary',
+  night: 'text-on-night-muted',
+  band: 'text-white/85',
 } as const;
 
 export function Eyebrow({ children, tone = 'page' }: { children: ReactNode; tone?: keyof typeof EYEBROW }) {
-  return (
-    <p className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] ${EYEBROW[tone]}`}>
-      <span aria-hidden="true" className={`size-1.5 rounded-full ${tone === 'band' ? 'bg-white' : 'dot-river'}`} />
-      {children}
-    </p>
-  );
+  return <p className={`text-[15px] font-semibold ${EYEBROW[tone]}`}>{children}</p>;
 }
 
 const TONES = { page: '', surface: 'bg-surface', night: 'night relative isolate overflow-hidden', band: 'band relative isolate overflow-hidden' } as const;
@@ -44,15 +39,6 @@ export function Section({ id, eyebrow, title, intro, children, tone = 'page', al
 export function ClaimText({ text, claim }: { text: string; claim?: string }) {
   if (claim && !isOn(claim as SwitchKey)) return null;
   return <span data-claim={claim}>{text}</span>;
-}
-
-export function IllustrativeLabel({ text }: { text: string }) {
-  return (
-    <p data-illustrative="" className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-raised px-3 py-1 text-xs font-semibold text-muted">
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9" /><path d="M12 8h.01M11 12h1v4h1" /></svg>
-      {text}
-    </p>
-  );
 }
 
 const PRIMARY = 'group inline-flex min-h-12 items-center gap-2 rounded-control bg-primary px-6 font-semibold text-on-primary shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--c-primary)_70%,transparent)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-[0_12px_28px_-8px_color-mix(in_srgb,var(--c-primary)_80%,transparent)]';

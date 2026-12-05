@@ -7,7 +7,6 @@ const story = () => ({
   kind: 'industry-story',
   sources: ['POINT_OF_SALE.md'],
   meta: { title: 'Retail · Clafina', description: 'A day at a shop.' },
-  illustrative: 'Illustrative example',
   core: true,
   hero: { eyebrow: 'Retail', title: 'Run the shop.', lede: 'Till and shop.', screen: 'till-sell' },
   business: { name: 'Adaeze Home Goods', place: 'Enugu', label: true, about: 'A homeware shop.' },

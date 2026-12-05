@@ -49,7 +49,7 @@ export function MegaMenu({ menus, links, label }: { menus: Menu[]; links: MenuIt
               <div className="mx-auto grid max-w-7xl gap-8 px-6 py-8" style={{ gridTemplateColumns: `repeat(${Math.min(menu.groups.length, 5)}, minmax(0, 1fr))` }}>
                 {menu.groups.map((group) => (
                   <div key={group.id} className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{group.label}</p>
+                    <p className="text-[13px] font-semibold text-muted">{group.label}</p>
                     <ul className={`mt-3 grid gap-1 ${group.items.length > 8 ? 'grid-cols-3' : ''}`}>
                       {group.items.map((item) => (
                         <li key={item.id}>

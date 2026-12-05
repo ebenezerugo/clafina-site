@@ -82,7 +82,7 @@ export function MobileMenu({ menus, links, labels, actions }: {
                   <div className="grid gap-5 pb-5">
                     {menu.groups.map((group) => (
                       <div key={group.id}>
-                        {menu.groups.length > 1 && <p className="pb-1 text-xs font-bold uppercase tracking-[0.12em] text-muted">{group.label}</p>}
+                        {menu.groups.length > 1 && <p className="pb-1 text-[13px] font-semibold text-muted">{group.label}</p>}
                         <ul className={group.items.length > 8 ? 'grid grid-cols-2 gap-x-4' : 'grid'}>
                           {group.items.map((item) => (
                             <li key={item.id}><a href={item.href} className="flex min-h-11 items-center rounded-md text-[15px] text-ink hover:text-primary">{item.label}</a></li>

@@ -35,11 +35,11 @@ export default async function ScreenGallery({ params }: { params: Promise<{ loca
   return (
     <main className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6">
       <h1 className="text-3xl font-extrabold">Screen kit</h1>
-      <p className="text-muted">Internal preview of the product screen parts. Illustrative examples only.</p>
+      <p className="text-muted">Internal preview of the product screen parts.</p>
 
       <section aria-labelledby="desktop" className="grid gap-4">
         <h2 id="desktop" className="text-xl font-bold">Web app</h2>
-        <ScaledScreen width={1280} height={800} dir={dir} label="Illustrative example: the Sales home page in the web app, with totals and items that need attention.">
+        <ScaledScreen width={1280} height={800} dir={dir} label="The Sales home page in the web app, with totals and items that need attention.">
           <AppFrame
             org={org}
             goTo="Go to page…"
@@ -85,7 +85,7 @@ export default async function ScreenGallery({ params }: { params: Promise<{ loca
       <section aria-labelledby="phone" className="grid gap-4">
         <h2 id="phone" className="text-xl font-bold">Phone app</h2>
         <div className="max-w-[390px]">
-          <ScaledScreen width={390} height={844} dir={dir} label="Illustrative example: the phone app home page with today's sales and two items that need attention.">
+          <ScaledScreen width={390} height={844} dir={dir} label="The phone app home page with today's sales and two items that need attention.">
             <PhoneFrame org={org} tabs={[{ label: 'Home', icon: 'home', active: true }, { label: 'Sales', icon: 'sales' }, { label: 'New', icon: 'plus' }, { label: 'Money', icon: 'money' }, { label: 'More', icon: 'more' }]}>
               <div className="s-title">Good morning</div>
               <StatCard icon="sales" label="Sales today" value={m(2486500)} change={{ tone: 'good', text: '+12.4%', dir: 'up' }} />

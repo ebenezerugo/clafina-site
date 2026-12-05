@@ -67,7 +67,7 @@ export default async function DocPage({ params }: Props) {
 
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[220px_1fr]">
         <nav aria-labelledby="toc-title" className="lg:sticky lg:top-24 lg:self-start">
-          <h2 id="toc-title" className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{w.contents}</h2>
+          <h2 id="toc-title" className="text-[13px] font-semibold text-muted">{w.contents}</h2>
           <ol className="mt-3 grid gap-2 text-sm">{c.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} className="hover:underline">{s.heading}</a></li>)}</ol>
         </nav>
         <div className="min-w-0 max-w-3xl">

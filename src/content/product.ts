@@ -8,7 +8,6 @@ export const ProductContent = z.strictObject({
   kind: z.literal('product'),
   sources: z.array(z.string()).min(1),
   meta: PageMeta,
-  illustrative: z.literal('Illustrative example'),
   hero: z.strictObject({ eyebrow: z.string(), title: z.string(), lede: z.string(), screen: z.string() }),
   jobsTitle: z.string(),
   jobs: z.array(z.strictObject({ title: z.string(), body: z.string() })).length(3),

@@ -10,7 +10,6 @@ export const SolutionContent = z.strictObject({
   kind: z.literal('solution'),
   sources: z.array(z.string()).min(1),
   meta: PageMeta,
-  illustrative: z.literal('Illustrative example'),
   hero: Hero.extend({ screen: z.string() }),
   painsTitle: z.string(),
   pains: z.array(z.strictObject({ pain: z.string(), fix: z.string(), prelaunch: z.string().optional() })).min(3).max(6),
@@ -84,7 +83,6 @@ const TemplateLine = z.strictObject({ item: z.string(), qty: z.number().positive
 /** Free printable documents: an illustrative invoice, quotation and receipt. */
 export const TemplatesContent = z.strictObject({
   meta: PageMeta,
-  illustrative: z.literal('Illustrative example'),
   hero: Hero,
   howToTitle: z.string(),
   howTo: z.array(z.string()).min(2),

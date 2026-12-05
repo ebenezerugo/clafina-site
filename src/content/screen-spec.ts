@@ -39,7 +39,7 @@ const org = z.strictObject({ initials: z.string().max(3), name: z.string(), plac
 export const ScreenSpec = z.strictObject({
   spec: z.literal(1),
   illustrative: z.literal(true),
-  label: z.string().startsWith('Illustrative example'),
+  label: z.string().min(1),
   currency: z.enum(['NGN', 'USD', 'GHS', 'KES', 'EUR']),
   frame: z.enum(['app', 'phone']),
   org,
