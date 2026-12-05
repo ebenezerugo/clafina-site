@@ -44,6 +44,7 @@ export default async function DocPage({ params }: Props) {
   const t = await getTranslations({ locale });
   const updated = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${c.updated}T00:00:00Z`));
   const email = c.contact.email ? fact(SITE.emails[c.contact.email]) : undefined;
+  const legalIdentity = route.group === 'legal' ? [fact(SITE.legalName), fact(SITE.address)].filter(Boolean) : [];
   const roles = route.id === 'careers' ? (fact(SITE.openRoles) ?? []) : [];
   const inboxes = route.id === 'contact' ? EMAILS.map((k) => [k, fact(SITE.emails[k])] as const).filter(([, v]) => v) : [];
 
@@ -93,6 +94,7 @@ export default async function DocPage({ params }: Props) {
           <section id="contact" aria-labelledby="contact-title" className="mt-14 rounded-2xl bg-surface p-6">
             <h2 id="contact-title" className="text-xl font-bold">{c.contact.title}</h2>
             <p className="mt-2 text-muted">{c.contact.body}</p>
+            {legalIdentity.length > 0 && <p className="mt-2 text-muted">{legalIdentity.join(" · ")}</p>}
             {c.contact.email && <p className="mt-3">{email ? <a href={`mailto:${email}`} className="font-semibold hover:underline">{email}</a> : <span className="text-muted">{w.emailPending}</span>}</p>}
             {c.contact.routes.length > 0 && (
               <ul className="mt-4 flex flex-wrap gap-3">
