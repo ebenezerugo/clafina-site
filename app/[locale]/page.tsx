@@ -76,9 +76,9 @@ export default async function Home({ params }: Props) {
             <h1 id="hero-title" className="mt-6 text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">{c.hero.title}</h1>
             <p className="band-muted mt-6 max-w-xl text-xl">{c.hero.lede}</p>
             <div className="mt-10"><CtaButtons primary={start} secondary={demoCta} tone="colour" /></div>
-            <ul className="band-muted mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+            <ul className="mt-10 grid max-w-md grid-cols-2 gap-x-8 gap-y-4 border-t border-white/15 pt-6 text-sm font-medium text-white">
               {c.works.items.map((w) => (
-                <li key={w.id} className="inline-flex items-center gap-2"><SiteIcon name={POINT_ICONS[w.id] ?? 'check'} size={16} />{w.title}</li>
+                <li key={w.id} className="border-s-2 border-white/35 ps-3 leading-snug">{w.title}</li>
               ))}
             </ul>
           </div>
