@@ -8,9 +8,15 @@ import { LIGHT, lightFor } from '../illustrations/kit.mjs';
 import { tokenMarkup } from '../src/profiles/tokens';
 import { SCENES as QUO } from '../illustrations/stories/quo-0221.mjs';
 import { SCENES as FARM } from '../illustrations/stories/farm.mjs';
+import { SCENES as SUMMARY } from '../illustrations/stories/sale-summary.mjs';
 
 /** The scenes of each story, in order, with the clock time each one shows. */
 const STORIES = {
+  'sale-summary': {
+    scenes: SUMMARY,
+    light: false,
+    frames: [['agreement', 'Mon 09:20'], ['paperwork', 'Mon 09:22'], ['delivery', 'Tue 16:05'], ['payment', 'Wed 10:12']],
+  },
   'quo-0221': {
     scenes: QUO,
     frames: [

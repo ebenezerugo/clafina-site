@@ -86,3 +86,31 @@
 .ill .arrive { animation: ill-arrive 1.8s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes ill-arrive { from { transform: translateX(-420px); } }
 @media (prefers-reduced-motion: reduce) { .ill .rainfall, .ill .flash { animation: none !important; } .ill .flash { opacity: 0; } }
+
+/* The homepage summary uses one motion vocabulary: settle, reveal, acknowledge. */
+.summary-illustration.ill-grain::after { opacity: .18; }
+.summary-illustration .scene-in { animation: summary-scene .65s ease-out both; }
+@keyframes summary-scene { from { opacity: .15; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.ill .summary-paper, .ill .summary-reveal, .ill .summary-badge { animation: summary-settle .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes summary-settle { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.ill .summary-badge { animation-duration: .5s; }
+.ill .summary-nod { transform-box: fill-box; transform-origin: center bottom; animation: summary-nod 3s ease-in-out 1; }
+@keyframes summary-nod { 0%, 35%, 100% { transform: rotate(0); } 55% { transform: rotate(3deg); } 75% { transform: rotate(-1deg); } }
+.ill .summary-gesture { transform-box: fill-box; transform-origin: left top; animation: summary-gesture 3.5s ease-in-out 1; }
+@keyframes summary-gesture { 0%, 25%, 100% { transform: rotate(0); } 55% { transform: rotate(-5deg); } }
+.ill .summary-eyes { transform-box: fill-box; transform-origin: center; animation: summary-blink 5s ease-in-out infinite; }
+@keyframes summary-blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.08); } }
+.ill .summary-flow { animation: summary-flow .7s ease-out both; }
+@keyframes summary-flow { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.ill .summary-truck { animation: summary-arrive 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes summary-arrive { from { opacity: 0; transform: translateX(-65px); } to { opacity: 1; transform: none; } }
+.ill .summary-signature { stroke-dasharray: 180; animation: summary-sign 1s ease-out 1.3s both; }
+@keyframes summary-sign { from { stroke-dashoffset: 180; } to { stroke-dashoffset: 0; } }
+.sale-summary[data-running="false"] .ill *, .sale-summary[data-running="false"] .ill { animation-play-state: paused !important; }
+.sale-summary[data-animated="false"] .ill *, .sale-summary[data-animated="false"] .ill { animation: none !important; }
+.summary-step:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .sale-summary .ill *, .sale-summary .ill { animation: none !important; }
+  .sale-summary .summary-signature { stroke-dashoffset: 0; }
+  .sale-summary * { transition: none !important; }
+}

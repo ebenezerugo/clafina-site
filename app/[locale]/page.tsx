@@ -4,7 +4,7 @@ import { isLocale, type Locale } from '@/config/locales';
 import { NAV, navItemIds } from '@/config/nav';
 import { routeById } from '@/config/routes';
 import { mentionable, pageAvailable } from '@/config/switches';
-import { HomeContent } from '@/content/schema';
+import { HomeContent, StoryContent } from '@/content/schema';
 import { loadContent } from '@/content/load';
 import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
@@ -14,10 +14,8 @@ import { PhoneHome } from '@/screens/PhoneHome';
 import { SalesHome } from '@/screens/SalesHome';
 import { ShopPhone } from '@/screens/ShopPhone';
 import { TillSell } from '@/screens/TillSell';
-import { Scene } from '@/illustrations/Scene';
 import { readFrame } from '@/illustrations/frames';
-import { Tk } from '@/profiles/Tk';
-import { resolveText } from '@/profiles/tokens';
+import { SaleSummary } from '@/components/stories/SaleSummary';
 import { AskBand } from '@/components/sections/AskBand';
 import { FloatingCards, FLOAT_CARD, Mark } from '@/components/sections/FloatingCards';
 import { PhoneDevice, ReceiptPrinter, TillTerminal } from '@/components/devices/Devices';
@@ -64,6 +62,7 @@ export default async function Home({ params }: Props) {
   const demoCta = demo ? { href: demo, label: c.hero.secondaryCta } : null;
   const money = (v: string) => (/^\d+$/.test(v) ? formatMoney(Number(v), c.oneRecord.currency, locale) : v);
   const storyHref = link(locale, 'story-quo-0221');
+  const story = loadContent(locale, 'stories/quo-0221', StoryContent);
   const product = NAV.menus.find((m) => m.id === 'product')!;
   const industries = navItemIds(NAV.menus.find((m) => m.id === 'industries')!).filter((id) => id !== 'industries');
 
@@ -97,26 +96,8 @@ export default async function Home({ params }: Props) {
       </section>
 
       <Section id="one-record" eyebrow={c.oneRecord.eyebrow} title={c.oneRecord.title} intro={c.oneRecord.intro} tone="surface" align="center">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <figure className="min-w-0">
-            <a href={storyHref ?? undefined} className="group block overflow-hidden rounded-2xl border border-line shadow-[0_30px_60px_-36px_rgb(11_16_32/0.55)] transition-transform hover:-translate-y-0.5">
-              <Scene markup={readFrame('quo-0221', 'agree')} label={resolveText(c.oneRecord.story.poster)} />
-            </a>
-            <IllustrativeLabel text={c.illustrative} />
-          </figure>
-          <div className="min-w-0">
-            <ol className="grid gap-5">
-              {c.oneRecord.steps.map((step, i) => (
-                <li key={step.id} data-step={step.id} className="grid grid-cols-[auto_1fr] gap-x-4">
-                  <span aria-hidden="true" className="dot-river row-span-2 inline-flex size-9 items-center justify-center rounded-full text-sm font-bold text-white">{i + 1}</span>
-                  <h3 className="text-lg font-bold"><Tk text={step.title} /></h3>
-                  <p className="text-muted"><Tk text={step.body} /></p>
-                </li>
-              ))}
-            </ol>
-            {storyHref && <a href={storyHref} className="group mt-8 inline-flex min-h-12 items-center gap-2 rounded-control bg-primary px-6 font-semibold text-on-primary transition-colors hover:bg-primary-hover">{c.oneRecord.story.link}<span className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100"><SiteIcon name="arrow" size={18} /></span></a>}
-          </div>
-        </div>
+        <SaleSummary steps={c.oneRecord.steps} frames={['agreement', 'paperwork', 'delivery', 'payment'].map((frame) => readFrame('sale-summary', frame))}
+          controls={story.controls} illustrative={c.illustrative} href={storyHref} linkLabel={c.oneRecord.story.link} />
       </Section>
 
       <Section id="surfaces" eyebrow={c.surfaces.eyebrow} title={c.surfaces.title} intro={c.surfaces.intro} tone="band">
