@@ -27,7 +27,7 @@ export const HomeContent = z.object({
     lede: z.string().min(1),
     primaryCta: z.string().min(1),
     secondaryCta: z.string().min(1),
-    /** Four short facts under the buttons: offline, currencies, languages and live numbers, in that order. */
+    /** Four short facts under the buttons, one each from different parts of the product: books, stock, people, the till. */
     points: z.array(z.string().min(1)).length(4),
     /** The small cards floating over the product in the hero: one moment each from money, stock and the assistant. */
     cards: z.object({
