@@ -69,7 +69,7 @@ export default async function HelpPage({ params }: Props) {
           <div className="mt-10 grid gap-12">
             {cat.sections.map((s) => (
               <div key={s.slug}>
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{s.title}</h3>
+                <h3 className="text-[13px] font-semibold text-muted">{s.title}</h3>
                 <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {s.modules.map((m) => {
                     const pages = m.groups.reduce((n, g) => n + g.pages.length, 0);

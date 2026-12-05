@@ -19,23 +19,26 @@ export const PageMeta = z.object({ title: z.string().min(1), description: z.stri
 const Item = z.object({ id: z.string(), title: z.string().min(1), body: z.string().min(1) });
 const Section = { eyebrow: z.string().min(1), title: z.string().min(1) };
 
+/** One moment on a floating hero card: an icon from SiteIcon, two short lines and, for money, an amount. */
+const HeroMoment = z.object({ icon: z.string().min(1), title: z.string().min(1), detail: z.string().min(1), amount: z.number().int().positive().optional() });
+const HeroTask = z.object({ icon: z.string().min(1), title: z.string().min(1), detail: z.string().min(1), action: z.string().min(1) });
+/** A small chart: a month of daily figures, the total (money when a number, else as written) and one line about it. */
+const HeroTrend = z.object({ title: z.string().min(1), value: z.union([z.number().int().positive(), z.string().min(1)]), note: z.string().min(1), points: z.array(z.number().nonnegative()).min(5), from: z.string().min(1), to: z.string().min(1) });
+
 export const HomeContent = z.object({
   meta: PageMeta,
-  illustrative: z.literal('Illustrative example'),
   hero: z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
     lede: z.string().min(1),
     primaryCta: z.string().min(1),
     secondaryCta: z.string().min(1),
-    /** The small cards floating over the product in the hero: one moment each from money, stock and the assistant. */
-    cards: z.object({
-      paid: z.object({ title: z.string().min(1), detail: z.string().min(1), amount: z.number().int().positive() }),
-      low: z.object({ title: z.string().min(1), detail: z.string().min(1), action: z.string().min(1) }),
-      insight: z.object({ title: z.string().min(1), detail: z.string().min(1) }),
-      /** A small chart: one month of daily sales, the total and how it compares. */
-      trend: z.object({ title: z.string().min(1), value: z.number().int().positive(), note: z.string().min(1), points: z.array(z.number().nonnegative()).min(5), from: z.string().min(1), to: z.string().min(1) }),
-    }),
+    /**
+     * What the hero shows in turn: one web screen and one phone screen from each part of the business, with four
+     * moments from it on the cards floating over them (a and b: a line each; c: something to act on; d: a small chart).
+     * Six of them, because the timing in globals.css (hero-screen, hero-card) is cut for six.
+     */
+    slides: z.array(z.object({ screen: z.string().min(1), phone: z.string().endsWith('-phone'), a: HeroMoment, b: HeroMoment, c: HeroTask, d: HeroTrend })).length(6),
   }),
   oneRecord: z.object({ ...Section, intro: z.string(), currency: z.enum(['NGN', 'USD']), story: z.object({ link: z.string().min(1), watch: z.string().min(1), length: z.string().min(1), poster: z.string().min(1) }), steps: z.array(Item.extend({ visual: z.array(z.object({ label: z.string(), value: z.string() })) })).length(4) }),
   surfaces: z.object({
@@ -72,7 +75,6 @@ export type StoryCard = z.infer<typeof StoryCard>;
 export const StoryContent = z.object({
   kind: z.literal('story'),
   meta: PageMeta,
-  illustrative: z.literal('Illustrative example'),
   hero: z.object({ eyebrow: z.string().min(1), title: z.string().min(1), lede: z.string().min(1) }),
   cast: z.array(z.object({ id: z.string().min(1), name: z.string().min(1), role: z.string().min(1) })).min(1),
   trailTitle: z.string().min(1),

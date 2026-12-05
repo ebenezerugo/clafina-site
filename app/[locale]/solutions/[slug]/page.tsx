@@ -12,7 +12,7 @@ import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { visible } from '@/lib/visible';
 import { Screen, isPhoneScreen } from '@/screens/Screen';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, IllustrativeLabel, Section } from '@/components/sections/ui';
+import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -63,7 +63,6 @@ export default async function SolutionPage({ params }: Props) {
           </div>
           <div className={`min-w-0 ${isPhoneScreen(c.hero.screen) ? 'mx-auto w-full max-w-[320px]' : ''}`}>
             <div className="lit-frame relative bg-surface p-2 sm:p-3"><Screen id={c.hero.screen} locale={locale} /></div>
-            <IllustrativeLabel text={c.illustrative} />
           </div>
         </div>
       </section>
@@ -83,7 +82,6 @@ export default async function SolutionPage({ params }: Props) {
         <div className={`grid items-start gap-10 ${c.story.screen ? 'lg:grid-cols-[1fr_1.2fr]' : ''}`}>
           <div>
             <p className="font-bold">{c.story.business.name}, {c.story.business.place}</p>
-            <IllustrativeLabel text={c.illustrative} />
             <p className="mt-6 text-lg">{c.story.before}</p>
             <p className="mt-4 text-lg text-muted">{c.story.after}</p>
           </div>

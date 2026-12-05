@@ -25,7 +25,6 @@ export const IndustryStory = z
     kind: z.literal('industry-story'),
     sources: z.array(z.string()).min(1),
     meta: PageMeta,
-    illustrative: z.literal('Illustrative example'),
     /** Retail and manufacturing are built into the core; every other story is a pack. */
     core: z.boolean(),
     hero: z.strictObject({ eyebrow: z.string(), title: z.string(), lede: z.string(), screen: z.string() }),

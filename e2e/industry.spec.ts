@@ -13,15 +13,14 @@ for (const slug of STORIES) {
       const ids = await page.locator('main > section').evaluateAll((s) => s.map((x) => x.id));
       expect(ids.filter((id) => id !== 'related')).toEqual(['hero', 'day', 'words', 'switches', 'shares', 'modules', 'faq', 'cta']);
     });
-    test('labels the day and every screen illustrative', async ({ page }) => {
+    test('orders the day and describes every screen', async ({ page }) => {
       await page.goto(`/en/industries/${slug}/`);
-      await expect(page.locator('#day [data-illustrative]')).toContainText('Illustrative example');
       const times = await page.locator('#day time').allTextContents();
       expect(times.length).toBeGreaterThanOrEqual(6);
       expect([...times].sort()).toEqual(times);
       const screens = page.locator('[data-screen]');
       expect(await screens.count()).toBeGreaterThanOrEqual(3);
-      for (const s of await screens.all()) await expect(s).toHaveAttribute('aria-label', /^Illustrative example/);
+      for (const s of await screens.all()) await expect(s).toHaveAttribute('aria-label', /\S/);
     });
     test('links only to pages that exist, and carries FAQ data', async ({ page }) => {
       await page.goto(`/en/industries/${slug}/`);

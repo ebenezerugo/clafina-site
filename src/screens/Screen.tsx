@@ -11,10 +11,13 @@ const CUSTOM: Record<string, (p: { locale: Locale }) => React.ReactNode> = {
 };
 const PHONE = new Set(['phone-home', 'shop-phone']);
 
-/** Any product screen by id: a hand-built one, or a spec in content/<locale>/screens/<id>.json. */
-export function Screen({ id, locale }: { id: string; locale: Locale }) {
+/**
+ * Any product screen by id: a hand-built one, or a spec in content/<locale>/screens/<id>.json.
+ * phoneHeight shortens a phone spec to fit a drawn device, whose display is not as tall as the 844 it is written for.
+ */
+export function Screen({ id, locale, phoneHeight }: { id: string; locale: Locale; phoneHeight?: number }) {
   const Custom = CUSTOM[id];
-  return Custom ? <Custom locale={locale} /> : <SpecScreen id={id} locale={locale} />;
+  return Custom ? <Custom locale={locale} /> : <SpecScreen id={id} locale={locale} phoneHeight={phoneHeight} />;
 }
 
 /** Whether a screen is drawn as a phone, so layouts can give it a narrow column. */

@@ -11,7 +11,7 @@ import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { StoryPlayer } from '@/components/stories/StoryPlayer';
 import { Tk } from '@/profiles/Tk';
-import { CtaBand, Eyebrow, IllustrativeLabel } from '@/components/sections/ui';
+import { CtaBand, Eyebrow } from '@/components/sections/ui';
 
 const STORY = 'quo-0221';
 type Props = { params: Promise<{ locale: string }> };
@@ -52,7 +52,6 @@ export default async function JourneyOfAQuote({ params }: Props) {
           totals={c.totals}
           frameBase={`/stories/${STORY}`}
         />
-        <IllustrativeLabel text={c.illustrative} />
       </section>
 
       <CtaBand title={c.cta.title} body={c.cta.body} primary={{ href: signupUrl({ locale }), label: t('nav.startFree') }} secondary={demo} />

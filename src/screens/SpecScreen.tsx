@@ -62,7 +62,7 @@ function BlockView({ b, money }: { b: Block; money: (n: number) => string }) {
 }
 
 /** Any product screen described by a content file in content/<locale>/screens/<id>.json. */
-export function SpecScreen({ locale, id }: { locale: Locale; id: string }) {
+export function SpecScreen({ locale, id, phoneHeight = 844 }: { locale: Locale; id: string; phoneHeight?: number }) {
   const s = loadContent(locale, `screens/${id}`, ScreenSpec);
   const money = (n: number) => formatMoney(n, s.currency as Currency, locale);
   const dir = localeInfo(locale).dir;
@@ -70,7 +70,7 @@ export function SpecScreen({ locale, id }: { locale: Locale; id: string }) {
 
   if (s.frame === 'phone') {
     return (
-      <ScaledScreen width={390} height={844} label={s.label} dir={dir}>
+      <ScaledScreen width={390} height={phoneHeight} label={s.label} dir={dir}>
         <PhoneFrame org={s.org} tabs={s.tabs ?? []}>
           <div><div className="s-title">{s.title}</div>{s.subtitle && <p className="s-sub">{s.subtitle}</p>}</div>
           {blocks}

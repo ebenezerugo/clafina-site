@@ -13,11 +13,11 @@ for (const slug of PRODUCTS) {
       const ids = await page.locator('main > section').evaluateAll((s) => s.map((x) => x.id));
       expect(ids).toEqual(['hero', 'jobs', 'tour', 'features', 'connects', 'surfaces', 'industries', 'faq', 'cta']);
     });
-    test('labels every screen illustrative', async ({ page }) => {
+    test('describes every screen', async ({ page }) => {
       await page.goto(`/en/product/${slug}/`);
       const screens = page.locator('[data-screen]');
       expect(await screens.count()).toBeGreaterThanOrEqual(2);
-      for (const s of await screens.all()) await expect(s).toHaveAttribute('aria-label', /^Illustrative example/);
+      for (const s of await screens.all()) await expect(s).toHaveAttribute('aria-label', /\S/);
     });
     test('links only to pages that exist, and carries FAQ data', async ({ page }) => {
       await page.goto(`/en/product/${slug}/`);

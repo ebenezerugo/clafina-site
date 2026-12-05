@@ -14,7 +14,7 @@ test('screens describe themselves once and hide their contents', async ({ page }
   await page.goto('/en/screens/');
   const screen = page.locator('[data-screen]').first();
   await expect(screen).toHaveAttribute('role', 'img');
-  await expect(screen).toHaveAttribute('aria-label', /Illustrative example/);
+  await expect(screen).toHaveAttribute('aria-label', /\S/);
   await expect(screen.locator('> div')).toHaveAttribute('aria-hidden', 'true');
 });
 

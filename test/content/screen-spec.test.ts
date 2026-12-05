@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { checkScreenSpec } from '@/content/screen-spec';
 
 const base = {
-  spec: 1, illustrative: true, label: 'Illustrative example: a list of invoices.', currency: 'NGN', frame: 'app',
+  spec: 1, illustrative: true, label: 'A list of invoices.', currency: 'NGN', frame: 'app',
   org: { initials: 'BH', name: 'Bright Harbour Traders', place: 'Main store' },
   nav: [{ items: [{ label: 'Invoices', active: true }] }], title: 'Invoices',
   blocks: [
@@ -27,8 +27,8 @@ describe('screen specs', () => {
     const blocks = [{ type: 'table', columns: [{ label: 'A' }, { label: 'B' }], rows: [['only one']] }];
     expect(checkScreenSpec({ ...base, blocks })).toEqual(['blocks.0.rows.0 has 1 cells for 2 columns']);
   });
-  it('rejects a label that does not say illustrative', () => {
-    expect(checkScreenSpec({ ...base, label: 'A list of invoices.' }).join()).toContain('label');
+  it('rejects an empty label', () => {
+    expect(checkScreenSpec({ ...base, label: '' }).join()).toContain('label');
   });
   it('checks tables nested in a row', () => {
     const blocks = [{ type: 'row', blocks: [{ type: 'table', columns: [{ label: 'A' }], rows: [['a', 'b']] }] }];

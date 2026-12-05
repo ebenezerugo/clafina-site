@@ -60,7 +60,7 @@ export default async function HelpModulePage({ params }: Props) {
           <h1 id="module-title" className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{m.title}</h1>
           {guide && <p className="mt-5 max-w-2xl text-lg text-muted">{guide.intro}</p>}
           <nav aria-labelledby="toc-title" className="mt-8">
-            <h2 id="toc-title" className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.onThisPage}</h2>
+            <h2 id="toc-title" className="text-[13px] font-semibold text-muted">{c.onThisPage}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {cases && <li><a href="#use-cases" className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 text-sm font-medium hover:border-ink">{c.useCases.title}</a></li>}
               {articles.length > 0 && <li><a href="#how-to" className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 text-sm font-medium hover:border-ink">{c.howTo}</a></li>}
@@ -111,7 +111,7 @@ export default async function HelpModulePage({ params }: Props) {
           <h2 id="pages-title" className="text-2xl font-extrabold tracking-tight">{c.everyPage}</h2>
           {m.groups.map((g, i) => (
             <div key={g.heading} id={`group-${i + 1}`} className="mt-10 scroll-mt-24">
-              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{g.heading}</h3>
+              <h3 className="text-[13px] font-semibold text-muted">{g.heading}</h3>
               <div className="mt-4 divide-y divide-line border-y border-line">
                 {g.pages.map((p) => (
                   <article key={p.href} id={p.anchor} aria-labelledby={`${p.anchor}-title`} className="scroll-mt-24 py-6">
@@ -125,7 +125,7 @@ export default async function HelpModulePage({ params }: Props) {
                     <p className="mt-3">{entryOf(p.href)?.purpose ?? p.description}</p>
                     {storiesOf(p.href).map((story) => (
                       <div key={story.page} className="mt-5">
-                        <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{c.useCases.pageTitle}</p>
+                        <p className="text-[13px] font-semibold text-muted">{c.useCases.pageTitle}</p>
                         <div className="mt-2"><UseCaseStoryView story={forSite(story)} labels={c.useCases} heading="h5" /></div>
                       </div>
                     ))}

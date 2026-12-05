@@ -15,7 +15,7 @@ import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { visible } from '@/lib/visible';
 import { Screen, isPhoneScreen } from '@/screens/Screen';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, IllustrativeLabel, Section } from '@/components/sections/ui';
+import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -69,12 +69,10 @@ export default async function IndustryPage({ params }: Props) {
           <p className="mt-6 max-w-2xl text-xl text-muted">{c.hero.lede}</p>
           <div className="mt-10"><CtaButtons primary={{ href: signupUrl({ locale }), label: t('nav.startFree') }} secondary={demo ? { href: demo, label: t('routes.demo') } : null} /></div>
           <div className={`mt-14 lit-frame relative bg-surface p-2 sm:p-3 ${isPhoneScreen(c.hero.screen) ? 'mx-auto max-w-[340px]' : ''}`}><Screen id={c.hero.screen} locale={locale} /></div>
-          <IllustrativeLabel text={c.illustrative} />
         </div>
       </section>
 
       <Section id="day" title={<Tk text={c.dayTitle} />} intro={<Tk text={`${c.business.name}, ${c.business.place}. ${c.business.about}`} />} tone="surface">
-        <IllustrativeLabel text={c.illustrative} />
         <ol className="mt-10 grid gap-14">
           {moments.map((m) => (
             <li key={m.time} data-prelaunch={m.prelaunch} className={`grid gap-6 border-s-2 border-line ps-6 ${m.scene && c.story ? 'lg:grid-cols-[1fr_1.4fr]' : m.screen ? (isPhoneScreen(m.screen) ? 'lg:grid-cols-[1fr_300px]' : 'lg:grid-cols-[1fr_1.4fr]') : ''} lg:gap-10`}>
@@ -84,9 +82,9 @@ export default async function IndustryPage({ params }: Props) {
                   <span className="rounded-full border border-line bg-raised px-3 py-0.5 text-sm font-semibold">{t(`surfaces.${m.surface}`)}</span>
                 </p>
                 <h3 className="mt-3 text-2xl font-bold"><Tk text={m.title} /></h3>
-                <p className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-muted">{t('industry.moment')}</p>
+                <p className="mt-4 text-[13px] font-semibold text-muted">{t('industry.moment')}</p>
                 <p className="mt-1 text-lg"><Tk text={m.problem} /></p>
-                <p className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-muted">{t('industry.handles')}</p>
+                <p className="mt-4 text-[13px] font-semibold text-muted">{t('industry.handles')}</p>
                 <p className="mt-1 text-lg text-muted"><Tk text={m.handles} /></p>
               </div>
               {m.scene && c.story ? (

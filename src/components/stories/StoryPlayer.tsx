@@ -92,7 +92,7 @@ export function StoryPlayer({ chapters, papers, trailTitle, totals, didLabel, co
           <h2 className="text-2xl font-extrabold sm:text-[1.65rem]"><Tk text={chapter.title} /></h2>
           <p className="max-w-[70ch] text-muted"><Tk text={chapter.text} /></p>
           <p className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="me-1 text-xs font-bold uppercase tracking-[0.08em] text-primary">{didLabel}</span>
+            <span className="me-1 text-xs font-bold text-primary">{didLabel}</span>
             {chapter.did.map((d) => <span key={d.text} className={`rounded-full px-3 py-1 text-sm font-semibold ${DID_TONE[d.kind]}`}><Tk text={d.text} /></span>)}
           </p>
         </div>
@@ -110,7 +110,7 @@ export function StoryPlayer({ chapters, papers, trailTitle, totals, didLabel, co
       </article>
 
       <aside aria-label={trailTitle} className="grid gap-2.5 lg:sticky lg:top-24">
-        <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-muted">{trailTitle}</h2>
+        <h2 className="text-[13px] font-semibold text-muted">{trailTitle}</h2>
         <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
           {papers.map((p) => {
             const state = chapter.done.includes(p.id) ? 'done' : chapter.paper === p.id ? 'now' : firstOf(p.id) < at ? 'sent' : 'todo';

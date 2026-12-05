@@ -14,7 +14,7 @@ import { SalesHome } from '@/screens/SalesHome';
 import { ShopPhone } from '@/screens/ShopPhone';
 import { TillSell } from '@/screens/TillSell';
 import { OneRecordDiagram } from '@/components/sections/OneRecordDiagram';
-import { ClaimText, CtaButtons, Eyebrow, IllustrativeLabel, Section } from '@/components/sections/ui';
+import { ClaimText, CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string }> };
 const localeOf = async (p: Props['params']): Promise<Locale> => { const { locale } = await p; return isLocale(locale) ? locale : 'en'; };
@@ -54,7 +54,6 @@ export default async function Platform({ params }: Props) {
           </ul>
         </div>
         <div className="mt-12 max-w-4xl"><LedgerEntry locale={locale} /></div>
-        <IllustrativeLabel text={c.illustrative} />
       </Section>
 
       <Section id="surfaces" eyebrow={c.surfaces.eyebrow} title={c.surfaces.title} tone="surface">
@@ -66,7 +65,6 @@ export default async function Platform({ params }: Props) {
             </div>
           ))}
         </div>
-        <IllustrativeLabel text={c.illustrative} />
       </Section>
 
       <Section id="packs" eyebrow={c.packs.eyebrow} title={c.packs.title} intro={c.packs.intro}>

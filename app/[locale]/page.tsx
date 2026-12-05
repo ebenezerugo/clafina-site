@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, type Locale } from '@/config/locales';
@@ -10,8 +11,7 @@ import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
 import { alternates, organizationJsonLd, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { formatMoney } from '@/screens/kit/money';
-import { PhoneHome } from '@/screens/PhoneHome';
-import { SalesHome } from '@/screens/SalesHome';
+import { Screen } from '@/screens/Screen';
 import { TillShowcase } from '@/components/till/TillShowcase';
 import { PhotoScene } from '@/components/stories/PhotoScene';
 import { Tk } from '@/profiles/Tk';
@@ -19,8 +19,8 @@ import { resolveText } from '@/profiles/tokens';
 import { AskBand } from '@/components/sections/AskBand';
 import { FloatingCards } from '@/components/sections/FloatingCards';
 import { PhoneDevice } from '@/components/devices/Devices';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, IllustrativeLabel, Section } from '@/components/sections/ui';
-import { IconTile, MODULE_ICONS, POINT_ICONS, SiteIcon } from '@/components/icons/SiteIcon';
+import { ClaimText, CtaBand, CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
+import { IconTile, MODULE_ICONS, POINT_ICONS, SiteIcon, isSiteIcon } from '@/components/icons/SiteIcon';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -45,6 +45,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: { title: content.meta.title, description: content.meta.description, url: alt.canonical, siteName: 'Clafina', type: 'website' },
     twitter: { card: 'summary_large_image', title: content.meta.title, description: content.meta.description },
   };
+}
+
+/** A hero moment ready to draw: its icon checked, its amount written as money. */
+function heroMoment(m: { icon: string; title: string; detail: string; amount?: number }, currency: 'NGN' | 'USD', locale: Locale) {
+  return { icon: isSiteIcon(m.icon) ? m.icon : 'check' as const, title: m.title, detail: m.detail, amount: m.amount ? formatMoney(m.amount, currency, locale) : undefined };
 }
 
 function link(locale: Locale, id: string): string | null {
@@ -76,19 +81,36 @@ export default async function Home({ params }: Props) {
             <h1 id="hero-title" className="mt-6 text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">{c.hero.title}</h1>
             <p className="band-muted mt-6 max-w-xl text-xl">{c.hero.lede}</p>
             <div className="mt-10"><CtaButtons primary={start} secondary={demoCta} tone="colour" /></div>
-            <ul className="band-muted mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
-              {c.works.items.map((w) => (
-                <li key={w.id} className="inline-flex items-center gap-2"><SiteIcon name={POINT_ICONS[w.id] ?? 'check'} size={16} />{w.title}</li>
-              ))}
-            </ul>
-            <IllustrativeLabel text={c.illustrative} />
           </div>
           <div className="relative max-h-[22rem] sm:max-h-[30rem] lg:h-[38rem] lg:max-h-none">
-            <FloatingCards cards={{ ...c.hero.cards, paid: { ...c.hero.cards.paid, amount: formatMoney(c.hero.cards.paid.amount, c.oneRecord.currency, locale) }, trend: { ...c.hero.cards.trend, value: formatMoney(c.hero.cards.trend.value, c.oneRecord.currency, locale) } }} />
+            <FloatingCards
+              slides={c.hero.slides.map((s) => ({
+                a: heroMoment(s.a, c.oneRecord.currency, locale), b: heroMoment(s.b, c.oneRecord.currency, locale),
+                c: { ...s.c, icon: isSiteIcon(s.c.icon) ? s.c.icon : 'check' },
+                d: { ...s.d, value: typeof s.d.value === 'number' ? formatMoney(s.d.value, c.oneRecord.currency, locale) : s.d.value },
+              }))}
+            />
             <div className="overflow-hidden rounded-t-xl lg:absolute lg:inset-y-0 lg:start-0 lg:w-[62rem] lg:overflow-visible">
-              <div className="rounded-xl bg-surface p-2 shadow-[0_0_0_1px_rgb(255_255_255/0.18),0_40px_80px_-30px_rgb(0_0_0/0.6)] sm:p-3 lg:mt-14"><SalesHome locale={locale} /></div>
+              <div className="rounded-xl bg-surface p-2 shadow-[0_0_0_1px_rgb(255_255_255/0.18),0_40px_80px_-30px_rgb(0_0_0/0.6)] sm:p-3 lg:mt-14">
+                {/* One screen from each part of the business, shown in turn on a wide screen; a phone gets the first. */}
+                <div className="relative">
+                  {c.hero.slides.map((s, i) => (
+                    <div key={s.screen} data-i={i} aria-hidden={i > 0 || undefined} style={{ '--i': i } as CSSProperties} className={`hero-slide hero-screen ${i ? 'absolute inset-0 hidden lg:block' : ''}`}>
+                      <Screen id={s.screen} locale={locale} />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-            <PhoneDevice className="!absolute end-4 top-[6.5rem] hidden w-[13.5rem] lg:block xl:end-0"><PhoneHome locale={locale} height={806} /></PhoneDevice>
+            <PhoneDevice className="!absolute end-4 top-[6.5rem] hidden w-[13.5rem] lg:block xl:end-0">
+              <div className="hero-phone relative">
+                {c.hero.slides.map((s, i) => (
+                  <div key={s.phone} data-i={i} aria-hidden={i > 0 || undefined} style={{ '--i': i, '--o': '1.8s' } as CSSProperties} className={`hero-slide hero-screen ${i ? 'absolute inset-0' : ''}`}>
+                    <Screen id={s.phone} locale={locale} phoneHeight={806} />
+                  </div>
+                ))}
+              </div>
+            </PhoneDevice>
           </div>
         </div>
       </section>
@@ -105,7 +127,6 @@ export default async function Home({ params }: Props) {
                   label={resolveText(c.oneRecord.story.poster)} eager={false} paused={false} chapterKey={0} poster play={c.oneRecord.story.watch} />;
               })()}
             </a>
-            <IllustrativeLabel text={c.illustrative} />
           </figure>
           <div className="min-w-0">
             <ol className="grid gap-5">
@@ -135,7 +156,6 @@ export default async function Home({ params }: Props) {
 
       <Section id="surfaces" eyebrow={c.surfaces.eyebrow} title={c.surfaces.title} intro={c.surfaces.intro} tone="band">
         <TillShowcase locale={locale} />
-        <IllustrativeLabel text={c.illustrative} />
       </Section>
       {/* The six screens, on the light page under the band: what each is for, and one live moment from it. */}
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
@@ -163,7 +183,7 @@ export default async function Home({ params }: Props) {
             const wide = i === product.groups.length - 1 && product.groups.length % 3 === 2;
             return (
               <div key={g.id} className={`lift min-w-0 rounded-2xl p-7 ${BENTO_TINTS[i % BENTO_TINTS.length]} ${wide ? 'md:col-span-2' : ''}`}>
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{t(`nav.groups.${g.id}` as never)}</h3>
+                <h3 className="text-[13px] font-semibold text-muted">{t(`nav.groups.${g.id}` as never)}</h3>
                 <ul className={`mt-5 grid gap-1 ${wide ? 'sm:grid-cols-2' : ''}`}>
                   {items.map((id) => {
                     const href = link(locale, id);

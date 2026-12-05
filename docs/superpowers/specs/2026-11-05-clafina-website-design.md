@@ -138,7 +138,7 @@ clafina-site/
 - **Components:** header with mega menus (Product, Industries, Solutions, Resources), nine-column
   footer, breadcrumbs, language and country switcher, hero variants, feature grids, story timeline,
   surface chips, screen frame, "Coming next" list, FAQ accordion, CTA band, comparison table, pricing
-  cards with currency, the "Illustrative example" label.
+  cards with currency.
 - **Footer:** a top band (newsletter, app download badges, language and country switcher); columns
   Product, Industries, Solutions, Resources, Partners, Developers, Company, Trust, Legal; a bottom
   band (socials, company and address lines, currency note, copyright).
@@ -208,9 +208,10 @@ sample, or without a `confirmedBy` name and date.
 - Built features may be claimed. Appendix A items are claimed as features, tagged `prelaunch`.
   Anything else not yet built appears only under "Coming next", without dates.
 - Claims in section 9 appear only through their switches.
-- Every invented business carries the "Illustrative example" label and a clearly fictional name; no
-  real brands; screen numbers are illustrative.
-- Build checks: banned words, the label on every story page, no percentages or
+- Every invented business carries a clearly fictional name; no real brands; screen numbers are
+  illustrative. Pages show no label saying so (dropped 2026-12-05); each screen file keeps its
+  `illustrative: true` mark and a plain description for screen readers.
+- Build checks: banned words, the illustrative mark on every story and screen file, no percentages or
   "certified/compliant" wording outside switched content, every required `site.ts` value set for
   production.
 - Translations carry regional detail (currency, places, names) without stereotypes.
