@@ -17,7 +17,6 @@ Revised 26 November 2026. Working drafts for counsel and owner approval. Nigeria
 | [Feature notice templates](feature-notice-templates.md) | At collection for recordings, AI, verification and sensitive data |
 | [Service description and subscription order](service-description-and-order.md) | Enterprise order, enablement, support and exit schedule |
 | [Product workflow review](product-workflow-review.md) | Evidence and drafting implications by business workflow |
-| [Vendor benchmark](vendor-benchmark.md) | Zoho, Odoo, QuickBooks and SAP precedents and Clafina drafting decisions |
 | [Privacy operations](privacy-operations.md) | Internal rights intake, retention, breach response and litigation holds |
 
 ## Findings and publication decisions
