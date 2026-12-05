@@ -35,6 +35,8 @@ const PATHS = {
 } as const;
 
 export type SiteIconName = keyof typeof PATHS;
+/** Whether a name from content is one of the icons drawn here. */
+export const isSiteIcon = (name: string): name is SiteIconName => name in PATHS;
 
 export function SiteIcon({ name, size = 20, className }: { name: SiteIconName; size?: number; className?: string }) {
   return (

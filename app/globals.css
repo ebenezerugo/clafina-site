@@ -101,6 +101,29 @@
 .lift { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
 .lift:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: color-mix(in srgb, var(--c-river-2) 35%, var(--c-line)); }
 
+/* The hero's product changes by itself: six slides share one 36-second turn, six seconds each. The screen, the phone
+   and each card take their turns a little apart (--o, set where each is drawn), the way a real day's news arrives, so
+   the hero never changes all at once. Without motion, or on a phone, the first of each stays. */
+.hero-slide:not([data-i="0"]) { opacity: 0; }
+@keyframes hero-screen { 0% { opacity: 0; } 2.5%, 16.66% { opacity: 1; } 19%, 100% { opacity: 0; } }
+@keyframes hero-card {
+  0% { opacity: 0; transform: translateY(12px) scale(.97); }
+  2.5%, 16.66% { opacity: 1; transform: none; }
+  19%, 100% { opacity: 0; transform: translateY(-8px) scale(.98); }
+}
+@keyframes hero-drift { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  /* The delay is always in the past, so whatever is due is already in view when the page opens: slide 0 for the
+     screen, and for a piece that runs late (--o) the last slide until its own turn comes round. */
+  .hero-slide { animation: 36s linear calc(var(--i) * 6s - .9s + var(--o, 0s) - 36s) infinite both; }
+  .hero-screen { animation-name: hero-screen; }
+  .hero-card { animation-name: hero-card; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  .hero-drift { animation: hero-drift 5s ease-in-out infinite alternate; }
+  .hero-drift-late { animation-delay: -2.5s; }
+}
+/* In the hero's phone the last block runs to the tab bar, so a short screen leaves no empty floor. */
+.hero-phone .s-phone-body > :last-child { flex: 1 0 auto; }
+
 /* Sections rise into view as they are scrolled to, where the browser can tie motion to scrolling. */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @supports (animation-timeline: view()) {
