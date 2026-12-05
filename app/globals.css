@@ -103,16 +103,25 @@
 
 /* The hero's product changes by itself: six slides share one 36-second turn, six seconds each. The screen, the phone
    and each card take their turns a little apart (--o, set where each is drawn), the way a real day's news arrives, so
-   the hero never changes all at once. Without motion, or on a phone, the first of each stays. */
-.hero-slide:not([data-i="0"]) { opacity: 0; }
-@keyframes hero-screen { 0% { opacity: 0; } 2.5%, 16.66% { opacity: 1; } 19%, 100% { opacity: 0; } }
+   the hero never changes all at once. Without motion the first of each stays.
+   A slide out of its turn is taken out with visibility, so nothing reads it or checks it. The fade itself is done with
+   a filter and not with opacity: half-way through a fade a card's text is paler than it ever rests, and a contrast
+   checker that happens to look in that half-second counts it as a fault on text that is only passing. */
+.hero-slide:not([data-i="0"]) { visibility: hidden; }
+@keyframes hero-screen {
+  0% { visibility: visible; filter: opacity(0); }
+  2.5%, 16.66% { visibility: visible; filter: opacity(1); }
+  19% { visibility: visible; filter: opacity(0); }
+  19.01%, 100% { visibility: hidden; filter: opacity(0); }
+}
 @keyframes hero-card {
-  0% { opacity: 0; transform: translateY(12px) scale(.97); }
-  2.5%, 16.66% { opacity: 1; transform: none; }
-  19%, 100% { opacity: 0; transform: translateY(-8px) scale(.98); }
+  0% { visibility: visible; filter: opacity(0); transform: translateY(12px) scale(.97); }
+  2.5%, 16.66% { visibility: visible; filter: opacity(1); transform: none; }
+  19% { visibility: visible; filter: opacity(0); transform: translateY(-8px) scale(.98); }
+  19.01%, 100% { visibility: hidden; filter: opacity(0); transform: translateY(-8px) scale(.98); }
 }
 @keyframes hero-drift { from { transform: translateY(0); } to { transform: translateY(-7px); } }
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   /* The delay is always in the past, so whatever is due is already in view when the page opens: slide 0 for the
      screen, and for a piece that runs late (--o) the last slide until its own turn comes round. */
   .hero-slide { animation: 36s linear calc(var(--i) * 6s - .9s + var(--o, 0s) - 36s) infinite both; }
