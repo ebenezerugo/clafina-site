@@ -70,7 +70,7 @@ export function HeroAura() {
  */
 export function CtaBand({ title, body, primary, secondary }: { title: string; body: string; primary: { href: string; label: string }; secondary?: { href: string; label: string } | null }) {
   return (
-    <section id="cta" aria-labelledby="cta-title" className="px-4 pb-20 pt-4 sm:px-6 lg:pb-28">
+    <section id="cta" aria-labelledby="cta-title" className="px-4 pt-16 sm:px-6 lg:pt-24">
       <div className="night relative isolate mx-auto max-w-7xl overflow-hidden rounded-2xl px-6 py-16 sm:px-12 lg:py-20">
         <div aria-hidden="true" className="night-glow" />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--c-river-1),var(--c-river-2),var(--c-river-3),transparent)]" />
