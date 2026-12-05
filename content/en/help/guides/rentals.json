@@ -6,10 +6,10 @@
     "commerce-api/documentation/INDUSTRY_PACKS.md",
     "commerce-web/src/app/features/rentals/presentation"
   ],
-  "intro": "The rentals pack, for equipment, party, car and tool hire: what you hire out, each agreement from hand-out to return, and what is due back. Switch it on in Settings › Industry packs for the places that hire things out.",
+  "intro": "The rentals pack, for equipment, party, car and tool hire: the products you hire out and their terms, each agreement from hand-out to return, and what is due back. Switch it on in Settings › Industry packs for the places that hire things out.",
   "start": [
     "Switch the rentals pack on in Settings › Industry packs, for the places that hire things out.",
-    "Add each item you hire out on Items, with its rate and deposit, then add its units with their tag codes.",
+    "Choose each product you hire out on Items, with its rates and deposit, then add its units: each unit is an asset of that product.",
     "Reserve your first rental on Agreements, and hand it out when the customer collects it.",
     "Check Returns due each day for what is late and what is due back."
   ],
@@ -17,20 +17,53 @@
     {
       "slug": "add-an-item-to-hire",
       "title": "Add something to hire out",
-      "summary": "An item is what you hire out, with its rate and deposit. Its units are the real pieces, each with a tag you scan at hand-out and return.",
+      "summary": "A hire item starts from a catalogue product, which gives its name, picture and tax. Set its rates and deposit per place, then add units: each is an asset with a tag you scan at hand-out and return.",
       "page": "/rentals/items",
       "steps": [
-        { "lead": "Press New item", "rest": "on Items." },
-        { "lead": "Give it a name and rate,", "rest": "charged per day or per hour, and the deposit for each unit. Add its own late rate if it has one." },
-        { "lead": "Press Make the item,", "rest": "then open it." },
-        { "lead": "Enter the new unit's tag code", "rest": "and press Add the unit, once for each piece you own." },
-        { "lead": "Use Is it free?", "rest": "to check how many units are free for a period: enter from, back by and how many, and press Ask." }
+        {
+          "lead": "Press Hire out a product",
+          "rest": "on Items.",
+          "see": "A drawer to choose the product."
+        },
+        {
+          "lead": "Choose the product.",
+          "rest": "Search by name, SKU or barcode. If it is not in your catalogue yet, make it there and then; it is set up to be hired out.",
+          "see": "The product is chosen."
+        },
+        {
+          "lead": "Set the rates,",
+          "rest": "charged per day or per hour. Add a price a week and a month if you give one, and its own late rate if it has one.",
+          "see": "The rates are in the form."
+        },
+        {
+          "lead": "Set the deposit and cover:",
+          "rest": "the deposit for each unit, and the damage cover a day if you offer it.",
+          "see": "The deposit and cover are in the form."
+        },
+        {
+          "lead": "Press Set the terms,",
+          "rest": "then open the item.",
+          "see": "The item is in the list and opens."
+        },
+        {
+          "lead": "Add its units.",
+          "rest": "Under Units, choose an asset of this product that is not a unit yet, or leave Make a new asset and enter a tag code. Press Add the unit, once for each piece you own.",
+          "see": "The unit is in the item's list of units."
+        },
+        {
+          "lead": "Use Is it free?",
+          "rest": "to check how many units are free for a period: enter from, back by and how many, and press Ask.",
+          "see": "Free with how many units, or Not free with how many are free for those dates."
+        }
       ],
       "tips": [
-        "A unit that needs mending can be taken off for mending, so nobody hires it. Press Put back when it is fixed.",
+        "A product has one set of terms at each place. To change the rates, open the item; to change its name, picture or tax, change the product in the catalogue.",
+        "A unit is off the calendar while its asset is retired or has a maintenance job open. Take off for mending opens that job; Put back cancels one that has not started, and one under way is finished in Assets.",
         "Without its own late rate, an item's late fee follows your rentals settings."
       ],
-      "related": ["hire-something-out"]
+      "related": [
+        "hire-something-out"
+      ]
     },
     {
       "slug": "hire-something-out",
@@ -38,18 +71,45 @@
       "summary": "Reserve the units for the customer's dates, then hand them out with each tag scanned, the customer's signature and the deposit.",
       "page": "/rentals/agreements",
       "steps": [
-        { "lead": "Press Reserve a rental", "rest": "on Agreements." },
-        { "lead": "Choose the customer, the item and how many,", "rest": "with From and Due back, and who brings it back: the customer or your collector. Press Reserve." },
-        { "lead": "Press Hand out", "rest": "on the rental when the customer collects it." },
-        { "lead": "Scan each unit's tag", "rest": "and note its condition." },
-        { "lead": "Let the customer sign", "rest": "for the condition." },
-        { "lead": "Enter the deposit held", "rest": "with a reference, and press Hand out." }
+        {
+          "lead": "Press Reserve a rental",
+          "rest": "on Agreements.",
+          "see": "A drawer for the rental."
+        },
+        {
+          "lead": "Choose the customer, the item and how many,",
+          "rest": "with From and Due back, and who brings it back: the customer or your collector. Press Reserve.",
+          "see": "The rental is reserved and appears in the list."
+        },
+        {
+          "lead": "Press Hand out",
+          "rest": "on the rental when the customer collects it.",
+          "see": "The rental opens to be handed out."
+        },
+        {
+          "lead": "Scan each unit's tag",
+          "rest": "and note its condition.",
+          "see": "Each unit is ticked with its condition."
+        },
+        {
+          "lead": "Let the customer sign",
+          "rest": "for the condition.",
+          "see": "The customer's signature is on the rental."
+        },
+        {
+          "lead": "Enter the deposit held",
+          "rest": "with a reference, and press Hand out.",
+          "see": "The rental shows as out."
+        }
       ],
       "tips": [
         "A unit is never held by two rentals at once.",
         "Press Extend to give a new due time, with the reason."
       ],
-      "related": ["take-a-rental-back", "add-an-item-to-hire"]
+      "related": [
+        "take-a-rental-back",
+        "add-an-item-to-hire"
+      ]
     },
     {
       "slug": "take-a-rental-back",
@@ -57,19 +117,74 @@
       "summary": "Scan each unit back, note any damage, then settle: rent, late fees and damage become one invoice, and the deposit pays them first.",
       "page": "/rentals/returns-due",
       "steps": [
-        { "lead": "Find the rental on Returns due", "rest": "and press Check in. The rental opens." },
-        { "lead": "Press Take it back.", "rest": "A drawer lists each unit on the rental." },
-        { "lead": "Tick each unit as its tag is scanned,", "rest": "and note its condition now." },
-        { "lead": "Tick Damaged if it is,", "rest": "and say what the damage comes to. The unit leaves the calendar until it is mended." },
-        { "lead": "Press Record the return.", "rest": "A late fee is charged for the time past due." },
-        { "lead": "Confirm or waive each damage charge", "rest": "under Charges." },
-        { "lead": "Press Settle,", "rest": "say where the rest of the deposit went, and press Settle the rental." }
+        {
+          "lead": "Find the rental on Returns due",
+          "rest": "and press Check in. The rental opens.",
+          "see": "The rental opens."
+        },
+        {
+          "lead": "Press Take it back.",
+          "rest": "A drawer lists each unit on the rental.",
+          "see": "A drawer lists each unit on the rental."
+        },
+        {
+          "lead": "Tick each unit as its tag is scanned,",
+          "rest": "and note its condition now.",
+          "see": "Each unit is ticked, with its condition."
+        },
+        {
+          "lead": "Tick Damaged if it is,",
+          "rest": "and say what the damage comes to. The unit leaves the calendar until it is mended.",
+          "see": "The unit is marked damaged with the cost, and leaves the calendar until it is mended."
+        },
+        {
+          "lead": "Press Record the return.",
+          "rest": "A late fee is charged for the time past due.",
+          "see": "The rental shows as returned, with a late fee if it came back late."
+        },
+        {
+          "lead": "Confirm or waive each damage charge",
+          "rest": "under Charges.",
+          "see": "Each damage charge shows as confirmed or waived."
+        },
+        {
+          "lead": "Press Settle,",
+          "rest": "say where the rest of the deposit went, and press Settle the rental.",
+          "see": "The rental shows as settled."
+        }
       ],
       "tips": [
         "Until the item is back, Returns due shows the late fee so far as an estimate.",
-        "A rental cannot be settled while a damage charge is still undecided."
+        "A rental cannot be settled while a damage charge is still undecided.",
+        "Each line of the settlement invoice keeps what priced it: the hire rate, the damage cover or a confirmed damage charge.",
+        "Before the invoice is made, Clafina works each of those prices out again from the rental. If one does not match, settling stops and says which line and both figures."
       ],
-      "related": ["hire-something-out"]
+      "related": [
+        "hire-something-out"
+      ]
+    },
+    {
+      "slug": "see-the-drivers-day",
+      "title": "See what the driver delivers and fetches today",
+      "summary": "See each delivery and collection for a day, by time, with the address.",
+      "page": "/rentals/driver-runs",
+      "steps": [
+        {
+          "lead": "Choose the Day",
+          "rest": "to look at. It shows the runs for that day, by time, with the address.",
+          "see": "The runs for that day by time, with the address."
+        },
+        {
+          "lead": "Open the Rental",
+          "rest": "by choosing its number, to see the agreement.",
+          "see": "The agreement opens."
+        }
+      ],
+      "after": "You know the day's runs in order.",
+      "tips": [
+        "A run with no driver says Nobody yet.",
+        "Only rentals your own driver delivers or fetches back show here."
+      ]
     }
   ]
 }

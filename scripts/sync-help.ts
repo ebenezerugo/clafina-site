@@ -2,8 +2,9 @@
  * Copies the app's own map of pages into the help centre, so the guide follows the app's menu exactly.
  *
  * Reads, from local clones of the app repositories:
- * - commerce-web: the menu layout, every page's sentence and old names, and the page help (tasks, words, numbers);
- * - commerce-api: the guide's questions ("Send an invoice and get paid").
+ * - commerce-web: the menu layout, every page's sentence and old names.
+ * What each page holds for its reader (purpose, words, questions, problems) is the user manual's, in
+ * content/en/help/manual: written here, not synced.
  * Writes content/en/help/catalogue.json. Run it when the app's menu changes:
  *   COMMERCE_WEB=../commerce-web COMMERCE_API=../commerce-api npm run sync:help
  */
@@ -18,9 +19,7 @@ interface Exported {
   user: Entry[];
   searchOnly: { trail: string; items: Entry[] }[];
   text: Record<string, { description: string; aliases?: string[] }>;
-  pageHelp: Record<string, unknown>;
   titles: Record<string, string>;
-  questions: { key: string; title: string; summary: string; path: string; where: string; words: string[] }[];
 }
 
 const web = resolve(process.env.COMMERCE_WEB ?? '../commerce-web');
@@ -33,10 +32,8 @@ writeFileSync(
   probe,
   `import { NAV_LAYOUT, NAV_USER_MENU, NAV_SEARCH_ONLY, catalogueEntry } from './src/app/@core/constants/nav-layout';
 import { NAV_PAGE_TEXT } from './src/app/@core/constants/nav-page-text';
-import { PAGE_HELP } from './src/app/@core/constants/page-help';
-import { GUIDE_ARTICLES } from ${JSON.stringify(join(api, 'src/modules/support/guide/guide-articles'))};
 const titles = Object.fromEntries(Object.keys(NAV_PAGE_TEXT).map((h) => [h, catalogueEntry(h).title]));
-process.stdout.write(JSON.stringify({ layout: NAV_LAYOUT, user: NAV_USER_MENU, searchOnly: NAV_SEARCH_ONLY, text: NAV_PAGE_TEXT, pageHelp: PAGE_HELP, titles, questions: GUIDE_ARTICLES }));
+process.stdout.write(JSON.stringify({ layout: NAV_LAYOUT, user: NAV_USER_MENU, searchOnly: NAV_SEARCH_ONLY, text: NAV_PAGE_TEXT, titles }));
 `,
 );
 let data: Exported;
@@ -60,7 +57,6 @@ const page = (e: Entry, trail: string[]) => {
     where: [...trail, neutral(title)].join(' › '),
     description: neutral(text.description),
     aliases: (text.aliases ?? []).map(neutral),
-    ...(data.pageHelp[href] ? { help: JSON.parse(neutral(JSON.stringify(data.pageHelp[href]))) } : {}),
   };
 };
 
@@ -98,7 +94,6 @@ const catalogue: HelpCatalogue = {
       modules: [{ title: 'Your account', slug: uniqueSlug('Your account'), groups: [{ heading: 'Your own pages', pages: data.user.map((e) => page(e, ['Your menu'])) }] }],
     },
   ],
-  questions: data.questions.map((q) => ({ key: q.key, title: neutral(q.title), summary: neutral(q.summary), path: q.path, where: neutral(q.where), words: q.words.map(neutral) })),
 };
 
 const missing = Object.keys(data.text).filter((h) => !used.has(h) && !data.user.some((e) => (typeof e === 'string' ? e : e.href) === h));
@@ -106,4 +101,4 @@ if (missing.length) console.warn(`Not in the menu, left out: ${missing.join(', '
 mkdirSync('content/en/help', { recursive: true });
 writeFileSync('content/en/help/catalogue.json', `${JSON.stringify(catalogue, null, 2)}\n`);
 const pages = catalogue.sections.flatMap((s) => s.modules).reduce((n, m) => n + m.groups.reduce((k, g) => k + g.pages.length, 0), 0);
-console.log(`Help catalogue: ${catalogue.sections.length} sections, ${catalogue.sections.flatMap((s) => s.modules).length} modules, ${pages} pages, ${catalogue.questions.length} questions (web ${catalogue.synced.web}, api ${catalogue.synced.api}).`);
+console.log(`Help catalogue: ${catalogue.sections.length} sections, ${catalogue.sections.flatMap((s) => s.modules).length} modules, ${pages} pages (web ${catalogue.synced.web}, api ${catalogue.synced.api}).`);

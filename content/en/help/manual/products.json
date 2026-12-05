@@ -1,0 +1,602 @@
+{
+  "kind": "help-manual",
+  "module": "products",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/products",
+      "purpose": "Everything you sell or stock, with prices and variants.",
+      "covers": [
+        "products/:productId",
+        "products/:productId/configure",
+        "products/:productId/edit",
+        "products/:productId/variants/new",
+        "products/add",
+        "products/import",
+        "products/new"
+      ],
+      "questions": [
+        {
+          "key": "catalogue-add-product",
+          "question": "Add a product to sell",
+          "answer": "Products › Add a product: type the Name and the Selling price (for one, before tax). How many you have, a barcode and a photo are optional. Nothing is saved until you are online.",
+          "words": [
+            "new product",
+            "new item",
+            "add item",
+            "barcode",
+            "price list",
+            "sku",
+            "goods",
+            "catalogue"
+          ]
+        },
+        {
+          "key": "catalogue-open-price",
+          "question": "Let the till type an item's price at the sale",
+          "answer": "Open the product, and on the variant tick Price typed at the till. The item can then be sold on your tills with no price in any price book: the cashier enters the price for each sale (see Sell an item whose price you type at the till). Untick it to go back to the price book's price.",
+          "words": [
+            "open price",
+            "price typed at the till",
+            "no price",
+            "custom price",
+            "variable price"
+          ]
+        },
+        {
+          "key": "catalogue-minimum-age",
+          "question": "Ask for the customer's age before selling an item",
+          "answer": "Open the product and enter a Minimum age, from 1 to 99. Every till then asks the cashier to check the customer's age when the item is added (see Check a customer's age for an item). Leave it empty for items anyone may buy.",
+          "words": [
+            "minimum age",
+            "age check",
+            "age restricted",
+            "alcohol",
+            "tobacco",
+            "over 18"
+          ]
+        },
+        {
+          "key": "catalogue-retire-product",
+          "question": "Stop selling a product without deleting it",
+          "answer": "Open the row’s Actions and choose Retire. The product is kept, shown as Retired, and Bring back returns it. To find one, use Search products or scan a barcode.",
+          "words": [
+            "delete product",
+            "remove product",
+            "discontinue",
+            "hide product",
+            "bring back",
+            "retired",
+            "archive"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "item-not-on-the-till",
+          "symptom": "My new item does not show on the till or the shop",
+          "cause": "Saving an item does not put it on every channel. A channel sells only what its assortment takes in, at the price in the price book of its place, and from stock that place holds. Each of the three shows its own word on the till: Not for sale, No price or Sold out.",
+          "steps": [
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open the channel, then Assortment, and add the item or its category.",
+              "see": "The item is listed with the price it will sell at."
+            },
+            {
+              "lead": "Open Price books",
+              "rest": "and check the item has a price for the channel's place.",
+              "see": "The item and its price."
+            },
+            {
+              "lead": "Open Inventory",
+              "rest": "and check the place holds stock of it.",
+              "see": "The quantity on hand at that place."
+            }
+          ],
+          "words": [
+            "item missing from pos",
+            "new product not showing",
+            "cannot sell new item",
+            "product not in shop"
+          ]
+        },
+        {
+          "key": "import-rows-fail",
+          "symptom": "My import says rows need fixing and nothing was created",
+          "cause": "The import checks every row before it creates anything. A row with a problem is listed, and the rest wait until it is fixed. The place must exist, and the organisation needs a unit to count items in.",
+          "steps": [
+            {
+              "lead": "Read the rows listed",
+              "rest": "and the problem beside each.",
+              "see": "Each row with what is wrong."
+            },
+            {
+              "lead": "Fix them in the grid",
+              "rest": "or in your file and upload it again.",
+              "see": "The rows no longer show a problem."
+            },
+            {
+              "lead": "Press Import",
+              "rest": "again.",
+              "see": "The items are created."
+            }
+          ],
+          "words": [
+            "import failed",
+            "rows need fixing",
+            "spreadsheet import error",
+            "upload products problem"
+          ]
+        },
+        {
+          "key": "barcode-refused",
+          "symptom": "My barcode is refused",
+          "cause": "A barcode must be a valid 13-digit code with a correct check digit, and no other variant may already carry it. A variant that already has a barcode keeps it until you change it.",
+          "steps": [
+            {
+              "lead": "Check the digits",
+              "rest": "against the code printed on the pack.",
+              "see": "Thirteen digits."
+            },
+            {
+              "lead": "Search for the barcode",
+              "rest": "on Products to find the variant that already has it.",
+              "see": "The variant that carries it."
+            },
+            {
+              "lead": "Change the barcode",
+              "rest": "on one of them and save.",
+              "see": "The barcode is saved."
+            }
+          ],
+          "words": [
+            "invalid ean",
+            "barcode already used",
+            "duplicate barcode"
+          ]
+        },
+        {
+          "key": "cannot-type-over-stock",
+          "symptom": "I cannot type in how many I have",
+          "cause": "A quantity is never typed over. Stock changes only through a document: a goods receipt, a transfer, a count, or a correction that is asked for first where your settings say so. This keeps every change explained.",
+          "steps": [
+            {
+              "lead": "Open Inventory",
+              "rest": "and open the item's History.",
+              "see": "Every change to its stock, with the document behind it."
+            },
+            {
+              "lead": "Start a stock count",
+              "rest": "to put what is on the shelf into the books, or use Adjust quantity on the item's row.",
+              "see": "A correction is posted, or asked for."
+            }
+          ],
+          "words": [
+            "change stock quantity",
+            "edit quantity on hand",
+            "stock on hand cannot be set"
+          ]
+        },
+        {
+          "key": "serial-tracking-stuck",
+          "symptom": "I cannot turn off serial numbers on an item",
+          "cause": "Some units of the item already have serial numbers, so it stays tracked by serial number to keep them findable.",
+          "steps": [
+            {
+              "lead": "Open the item",
+              "rest": "and look at its units.",
+              "see": "The units with their serial numbers."
+            },
+            {
+              "lead": "Keep the tracking as it is,",
+              "rest": "or move the stock to a new product that is not tracked by serial number.",
+              "see": "The new product holds the stock."
+            }
+          ],
+          "codes": [
+            "SERIAL_UNITS_EXIST"
+          ],
+          "words": [
+            "serial numbers cannot be removed",
+            "untrack serial"
+          ]
+        },
+        {
+          "key": "retire-priced-by-answer",
+          "symptom": "I cannot retire a product or variant",
+          "cause": "It prices an answer in a configurator, so retiring it would leave that answer with no price.",
+          "steps": [
+            {
+              "lead": "Open the configurator",
+              "rest": "that the message names.",
+              "see": "The answer that uses the item."
+            },
+            {
+              "lead": "Take the item off the answer.",
+              "rest": "",
+              "see": "The answer no longer names the item."
+            },
+            {
+              "lead": "Retire the item",
+              "rest": "again.",
+              "see": "The item is retired."
+            }
+          ],
+          "codes": [
+            "RETIRED"
+          ],
+          "words": [
+            "cannot delete product",
+            "product in configurator",
+            "archive item"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/service-items",
+      "purpose": "Things you sell that are not stocked, such as delivery or labour.",
+      "covers": [
+        "products/service-items/:serviceId"
+      ],
+      "questions": [
+        {
+          "key": "catalogue-add-service",
+          "question": "Add a service you charge for",
+          "answer": "Services › Add a service: give its Name and Selling price, and say what it is Sold per if you want to.",
+          "words": [
+            "service item",
+            "labour",
+            "repair",
+            "consulting",
+            "hourly",
+            "fee",
+            "work you charge for"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "service-cannot-delete",
+          "symptom": "I cannot delete a service",
+          "cause": "Documents already name this service, and a document keeps what it says. A service that is in use is marked inactive instead.",
+          "steps": [
+            {
+              "lead": "Open the service",
+              "rest": "and switch Offered off.",
+              "see": "It can no longer be chosen on new documents."
+            },
+            {
+              "lead": "Leave it as it is",
+              "rest": "on the old documents.",
+              "see": "Old quotations and invoices keep their lines."
+            }
+          ],
+          "words": [
+            "remove service",
+            "delete service item",
+            "service in use"
+          ]
+        },
+        {
+          "key": "service-not-offered",
+          "symptom": "A service does not show on quotations and invoices",
+          "cause": "Only a service with Offered on can be chosen on new quotations and invoices.",
+          "steps": [
+            {
+              "lead": "Open Service items",
+              "rest": "and open the service.",
+              "see": "Its settings."
+            },
+            {
+              "lead": "Switch Offered on",
+              "rest": "and save.",
+              "see": "It can be chosen on new documents."
+            }
+          ],
+          "words": [
+            "service missing from invoice",
+            "cannot pick service",
+            "service not available"
+          ]
+        },
+        {
+          "key": "service-needs-setup",
+          "symptom": "Adding a service says the business has no unit or no account",
+          "cause": "A service needs a unit to be sold in, such as an hour or a visit, and the books need an account to post it to.",
+          "steps": [
+            {
+              "lead": "Open Units of measure",
+              "rest": "and add the unit, such as an hour.",
+              "see": "The unit is listed."
+            },
+            {
+              "lead": "Open the books under Finance",
+              "rest": "and set them up if the message says they are not open.",
+              "see": "The books are open."
+            },
+            {
+              "lead": "Add the service again.",
+              "rest": "",
+              "see": "The service is listed."
+            }
+          ],
+          "words": [
+            "no unit for service",
+            "books have no account",
+            "cannot add service"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/categories",
+      "purpose": "Groups that keep your products tidy.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "category-cannot-delete",
+          "symptom": "I cannot delete a category",
+          "cause": "Products or subcategories are still in it. A category with anything in it cannot be deleted until they are moved to another.",
+          "steps": [
+            {
+              "lead": "Open the category",
+              "rest": "and see which products and subcategories are in it.",
+              "see": "The list the message mentions."
+            },
+            {
+              "lead": "Move them",
+              "rest": "to another category.",
+              "see": "The category is empty."
+            },
+            {
+              "lead": "Delete it",
+              "rest": "again.",
+              "see": "The category is gone."
+            }
+          ],
+          "words": [
+            "remove category",
+            "category in use",
+            "category will not delete"
+          ]
+        },
+        {
+          "key": "category-cannot-move",
+          "symptom": "A category will not move where I want it",
+          "cause": "A category cannot sit in itself or in one of its own subcategories, and the tree has a limit on how many levels deep it goes.",
+          "steps": [
+            {
+              "lead": "Choose a different parent",
+              "rest": "that is not inside the category you are moving.",
+              "see": "The parent is accepted."
+            },
+            {
+              "lead": "Flatten the tree",
+              "rest": "if it is already as deep as it may go.",
+              "see": "The category sits at an allowed level."
+            }
+          ],
+          "words": [
+            "category parent",
+            "subcategory not allowed",
+            "too many levels"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/brands",
+      "purpose": "The brands of the products you sell.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "brand-cannot-delete",
+          "symptom": "I cannot delete a brand",
+          "cause": "Products still use it. Move them to another brand first.",
+          "steps": [
+            {
+              "lead": "Open the brand",
+              "rest": "and see which products use it.",
+              "see": "The products, with a count."
+            },
+            {
+              "lead": "Change their brand",
+              "rest": "to another one.",
+              "see": "No product uses it."
+            },
+            {
+              "lead": "Delete the brand",
+              "rest": "again.",
+              "see": "The brand is gone."
+            }
+          ],
+          "words": [
+            "remove brand",
+            "brand in use"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/units",
+      "purpose": "How things are counted: each, kilo, box, and how they convert.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "unit-will-not-save",
+          "symptom": "My unit will not save",
+          "cause": "A unit is defined against the base unit of its kind. Its factor must be above zero, a pack holds a whole number of two or more, the base unit always has a factor of one, and a unit cannot change kind once quantities are recorded against it.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "for the rule that is wrong.",
+              "see": "The rule is named."
+            },
+            {
+              "lead": "Say the unit again",
+              "rest": "in a sentence, such as a carton of 20 pieces.",
+              "see": "The conversion is shown."
+            },
+            {
+              "lead": "Use Try a conversion",
+              "rest": "before you save.",
+              "see": "The converted quantity shows."
+            }
+          ],
+          "words": [
+            "cannot add unit",
+            "conversion factor",
+            "base unit cannot change",
+            "unit code exists"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/price-books",
+      "purpose": "Lists of prices for a customer group, a place or a season.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-change-not-applied",
+          "symptom": "I changed a price and it did not change",
+          "cause": "Where your settings ask for it, a price change is sent as a request first. It waits for an approver and takes effect on its day, so the price book still shows the old price until then.",
+          "steps": [
+            {
+              "lead": "Open Price change requests",
+              "rest": "and find your request.",
+              "see": "Its status: waiting for approval, waiting for its day, applied, rejected or called off."
+            },
+            {
+              "lead": "Ask the approver to decide it,",
+              "rest": "or wait for the day you set.",
+              "see": "The request shows as applied."
+            },
+            {
+              "lead": "Open Price books",
+              "rest": "again.",
+              "see": "The new price shows."
+            }
+          ],
+          "words": [
+            "price not updated",
+            "price still old",
+            "price change pending"
+          ]
+        },
+        {
+          "key": "price-needs-reason",
+          "symptom": "A price change asks me for a reason or refuses a zero price",
+          "cause": "Your settings can ask for a reason on every price change, and a price has to be above zero. A cut of one hundred percent or more would leave nothing to charge.",
+          "steps": [
+            {
+              "lead": "Say why the price changes",
+              "rest": "in the reason field.",
+              "see": "The reason is kept with the change."
+            },
+            {
+              "lead": "Enter a price above zero,",
+              "rest": "or a smaller cut.",
+              "see": "The new price is accepted."
+            }
+          ],
+          "words": [
+            "reason required for price",
+            "price must be more than zero",
+            "cannot set price to zero"
+          ]
+        },
+        {
+          "key": "item-missing-from-price-book",
+          "symptom": "An item is not in the price book of a place",
+          "cause": "A price is set for one item at one place. With no row there, the item has no price at that place and cannot be sold from it.",
+          "steps": [
+            {
+              "lead": "Open Price books",
+              "rest": "and choose the place.",
+              "see": "The items priced there."
+            },
+            {
+              "lead": "Add the item",
+              "rest": "with its selling price and save.",
+              "see": "The item is listed with its price."
+            }
+          ],
+          "words": [
+            "no price at place",
+            "item has no price",
+            "price missing"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/price-changes",
+      "purpose": "Asks to change what items sell for, and where each one stands.",
+      "covers": [
+        "products/price-changes/:requestId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-change-clash",
+          "symptom": "My price change request is refused because another one exists",
+          "cause": "Another request already asks to change one of these prices. One price can be waiting in only one request at a time.",
+          "steps": [
+            {
+              "lead": "Open the request the message names.",
+              "rest": "",
+              "see": "The prices it asks to change."
+            },
+            {
+              "lead": "Decide it, or call it off.",
+              "rest": "",
+              "see": "It shows as applied or called off."
+            },
+            {
+              "lead": "Send your request",
+              "rest": "again.",
+              "see": "It goes to the approver."
+            }
+          ],
+          "words": [
+            "already asks to change",
+            "duplicate price request"
+          ]
+        },
+        {
+          "key": "price-change-cannot-send",
+          "symptom": "I cannot send my price change request",
+          "cause": "A request needs a reason and at least one line, the day it takes effect cannot be in the past, and each price must exist and not be retired. The same price cannot be asked for twice, and an unchanged price is refused.",
+          "steps": [
+            {
+              "lead": "Read the message",
+              "rest": "for the line and what is wrong.",
+              "see": "The line is named."
+            },
+            {
+              "lead": "Correct it:",
+              "rest": "add the reason, move the date, or price the item first on Price books.",
+              "see": "The line is accepted."
+            },
+            {
+              "lead": "Press Send the request.",
+              "rest": "",
+              "see": "It goes to the approver."
+            }
+          ],
+          "words": [
+            "effective date in the past",
+            "price change needs a reason",
+            "request needs lines"
+          ]
+        }
+      ]
+    }
+  ]
+}

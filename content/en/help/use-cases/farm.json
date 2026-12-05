@@ -1,0 +1,665 @@
+{
+  "kind": "help-use-cases",
+  "module": "farm",
+  "sources": [
+    "content/en/help/guides/farm.json (every step on the pages: fields, crop plans, seasons, tasks, inputs, scouting, batches, harvest, outgrowers, costs)",
+    "commerce-web origin/master src/app/features/farm/presentation (animals, vaccinations, cooperatives, traceability, fields map, farm calendar, farm home, farm settings, providers: their titles and empty-state text)",
+    "content/en/help/catalogue.json (page descriptions)"
+  ],
+  "story": {
+    "question": "Why use Farm?",
+    "title": "Know what every field, flock and harvest cost you, and what it earned",
+    "rule": "A farm only knows whether it made money when each cost is written down where it happened: the seed on the field, the feed in the pen, the day's labour on the task.",
+    "why": "Farm keeps one record of the land and what is done on it. A season is one crop on one field. A crop plan is a template for a crop: its steps of work, inputs and expected yield. A batch is a flock, pond or pen followed day by day. Every cost lands on the season or batch where it happened, so the profit by field or crop is a sum, not a guess.",
+    "steps": [
+      "You tell Farm what each farm farms, then add your fields and draw each boundary on the map.",
+      "You make a crop plan, then start a season from it on a field. The plan's steps become tasks with dates, and its inputs become the budget.",
+      "As work is done, you record who did it, what was applied and what was weighed in. Inputs come out of your store at cost.",
+      "Harvest becomes lots you can trace, and the books show what each field, crop and hectare earned after every cost."
+    ],
+    "forYou": {
+      "any": "{name} sees what is planned, what is late and what each field has cost so far, across {places}, in {currency}.",
+      "farming": "You grow crops, raise birds or fish, keep cattle, or buy from smallholders. Farm follows each of these the way you already work, from the field or pen to the buyer, and tells you where the money went.",
+      "wholesale": "If you buy produce from growers and sell it on, the outgrower pages weigh each delivery, receipt the grower at once and pay them what their produce earned less inputs you advanced.",
+      "restaurant": "If you farm for your own kitchen, a lot's trace shows where the produce came from, so you can answer a guest or an inspector."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Draw each field's boundary once, so the area and the cost a hectare are always right.",
+        "example": "Mixed farm · Ibadan"
+      },
+      {
+        "for": "farming",
+        "text": "Start a maize season from a crop plan and let the steps of work appear as tasks with dates.",
+        "example": "Maize farm · Kaduna"
+      },
+      {
+        "for": "farming",
+        "text": "Place a batch of day-old chicks, record each day's feed and deaths, and see the cost of each bird sold.",
+        "example": "Poultry farm · Abeokuta"
+      },
+      {
+        "for": "wholesale",
+        "text": "Weigh smallholders' deliveries at a collection point and pay each grower at the end of the month.",
+        "example": "Cocoa buyer · Kumasi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Show a guest where the tomatoes on their plate were grown, from the lot to the field.",
+        "example": "Farm-to-table restaurant · Nairobi"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/farm/fields",
+      "question": "Why use the fields map?",
+      "title": "See every field on one map, coloured by what you want to know",
+      "why": "A field is a piece of land with a drawn boundary. The map shows all of them at once and colours them by crop, by stage of growth, by problem or by satellite vigour (how green and healthy the crop looks from above). A field with no boundary is in the list but not on the map.",
+      "steps": [
+        "You draw each field's boundary on its own page. The area is worked out for you.",
+        "You open the map and choose how to colour it: crop, stage, problem or satellite vigour.",
+        "You open a field to see its crop and what is happening there. A field with no season shows as fallow, meaning resting."
+      ],
+      "forYou": {
+        "any": "{name} can look at a whole farm in one glance and see which fields need a visit first.",
+        "farming": "Colour by problem after a bad week of rain to find which fields to walk first. Colour by stage at planting time to see which fields are still bare."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Colour the map by problem to find the fields where pests or disease were reported.",
+          "example": "Vegetable farm · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Colour by crop to see how much land is under each crop this season.",
+          "example": "Grain farm · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Colour by satellite vigour to spot a patch that is doing worse than its neighbours.",
+          "example": "Rice farm · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/farm/fields/list",
+      "question": "Why record each field?",
+      "title": "Each field has a boundary, a soil and a history of what grew there",
+      "rule": "Costs and yields only mean something per hectare, and a hectare is only right when the field is measured, not guessed.",
+      "why": "A field page holds the boundary you drew, the measured area beside the area on the title, the soil, the irrigation and whether the land is owned, leased or rented. A soil test sits against its aims and last year's. Retiring a field keeps every season it carried.",
+      "steps": [
+        "You press New field, name it and choose its farm, soil and ownership. For leased land you enter what it costs and what that is charged per.",
+        "You draw the boundary corner by corner, or import a file, or use points walked in the field.",
+        "Clafina works out the area and tells you if the boundary overlaps another field.",
+        "You add soil tests over the years and compare them."
+      ],
+      "forYou": {
+        "any": "{name} has one record of each piece of land, and its lease cost is charged to the crops that grow on it.",
+        "farming": "Walk the boundary with a phone and import the points. Your cost a hectare then uses the real area, not the area on an old paper."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add a leased field with its yearly rent, so the rent is part of what that crop costs.",
+          "example": "Farm · Eldoret"
+        },
+        {
+          "for": "farming",
+          "text": "Keep last year's and this year's soil tests side by side before choosing a fertiliser.",
+          "example": "Cassava farm · Ogun"
+        },
+        {
+          "for": "farming",
+          "text": "Find that two fields overlap on the map and fix the boundary before the area is used in costs.",
+          "example": "Smallholding · Morogoro"
+        }
+      ]
+    },
+    {
+      "page": "/farm/crop-plans",
+      "question": "Why make a crop plan?",
+      "title": "A crop plan is the recipe for a crop, with its cost and expected margin",
+      "why": "A crop plan lists the steps of work for a crop (when each starts in days from planting, how long it lasts), the inputs each step uses with their cost, and the yield and price you expect. From it Clafina works out the cost, the yield and the margin a hectare. Changing a plan saves a new version, and seasons already started keep the version they began with.",
+      "steps": [
+        "You choose the crop and name the plan, with the yield a hectare in tonnes and today's price a tonne.",
+        "You add a step for each piece of work and, on each step, the seed, fertiliser or chemicals it uses.",
+        "You save the plan and see its cost, yield and margin a hectare.",
+        "Once you have harvested the crop for a few seasons, the yield shown is your own average."
+      ],
+      "forYou": {
+        "any": "{name} can compare the margin a hectare of each crop before choosing what to plant.",
+        "farming": "Build the plan once for maize, tomatoes or cassava, then start a season from it on any field. Every field gets the same steps, in the right order, with the right inputs."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Compare the margin a hectare of two crops before deciding which one to plant on a new field.",
+          "example": "Farm · Abuja"
+        },
+        {
+          "for": "farming",
+          "text": "Write down land preparation, planting, weeding and harvest as steps, each with its days and cost.",
+          "example": "Maize farm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Raise the price in a plan after the market moves, and see how the margin changes for new seasons.",
+          "example": "Vegetable farm · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/seasons",
+      "question": "What is a season?",
+      "title": "A season is one crop on one field, with everything done and spent there",
+      "rule": "You cannot know what a crop earned unless every cost is tied to the crop it was for.",
+      "why": "A season puts a crop plan on a field for the hectares you plant. It carries a budget by cost line, the tasks, the inputs, the labour and the harvest. Plan against actual shows, for each cost line, what you planned, what you have spent and what is left. Closing the season once it is harvested fixes its value.",
+      "steps": [
+        "You choose the field, the hectares, the crop plan and the variety, and name the season.",
+        "You enter the planting day, the expected harvest and the supervisor.",
+        "You check the budget and start the season. The plan's steps become tasks from the planting day.",
+        "You follow plan against actual, and request any inputs the store cannot cover. You can move the planting day and its tasks move with it.",
+        "You close the season after harvest."
+      ],
+      "forYou": {
+        "any": "{name} sees, for every crop in the ground, how much has been spent against the budget and how much is left.",
+        "farming": "If the rains start late, move the planting day and every task follows. If the store is short of fertiliser, you can ask for what is missing in one draft purchase request."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Start a season from a plan and see the budget by cost line before spending anything.",
+          "example": "Farm · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Move the planting day by two weeks when the rains are late, and let every task move with it.",
+          "example": "Maize farm · Zaria"
+        },
+        {
+          "for": "farming",
+          "text": "Press Request what is short to draft a purchase request for the seed and fertiliser the store does not have.",
+          "example": "Rice farm · Mwea"
+        }
+      ]
+    },
+    {
+      "page": "/farm/tasks",
+      "question": "Why record work and who did it?",
+      "title": "Record who worked, how much, and what they earned, so pay and cost agree",
+      "rule": "People are paid for work done, and a crop's cost should include the labour that went into it. One record can serve both.",
+      "why": "A task is a piece of work on a field: what is to be done, the kind of work and the days. It is paid by the day, the hour or the piece (a piece is what you count in: a bag, a crate or a row). You record each worker's days, hours or pieces, and a person signs the work off. The labour is then costed to the season once and ready for payroll.",
+      "steps": [
+        "Tasks from a season's plan appear on their own. For other work you make a new task and choose how it is paid.",
+        "On the day, you press Work on and add each person with the days, hours or pieces they did.",
+        "Each line is priced at the task's rate. Where sign-off is on, it waits for a person to approve.",
+        "On sign-off, the labour is costed to the season and pay lines are made for the monthly payroll run."
+      ],
+      "forYou": {
+        "any": "{name} no longer pays from a notebook. The pay lines come from what was recorded and signed.",
+        "farming": "Pay pickers by the crate and weeders by the row. A casual worker can be on the staff list without ever signing in."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record a day's work with each person's hours, then sign it off so it reaches payroll.",
+          "example": "Farm · Ilorin"
+        },
+        {
+          "for": "farming",
+          "text": "Pay tea pickers by the kilo plucked at an agreed rate, and see each person's month on one list.",
+          "example": "Tea estate · Kericho"
+        },
+        {
+          "for": "farming",
+          "text": "Change a rate for next week knowing nothing already recorded moves.",
+          "example": "Horticulture farm · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/calendar",
+      "question": "Why use the farm calendar?",
+      "title": "See what is planned and what is done on every field, day by day",
+      "why": "The calendar puts the work of every field on one page by day. Steps from your seasons appear on it as soon as a season starts, and so do tasks you make by hand. It shows what is planned and what is finished, so a late task is easy to see.",
+      "steps": [
+        "You start a season, and its steps of work land on the calendar from the planting day.",
+        "You add any extra task, such as a treatment after a scouting report.",
+        "You look at a week or a month to see what each field needs and who is on it."
+      ],
+      "forYou": {
+        "any": "{name} can plan the week's work and see clashes before they happen.",
+        "farming": "A treatment from a scouting report goes on the calendar as a task, so a spray is never left in a notebook."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Look at next week to see which fields need work and how many people are needed.",
+          "example": "Farm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Put a spray on the calendar after checking the weather and the days left before harvest.",
+          "example": "Vegetable farm · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Open a late month to see which planned steps were never done.",
+          "example": "Grain farm · Arusha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/scouting",
+      "question": "Why report pests and disease?",
+      "title": "Report what you find in the field, and treat it with the facts in front of you",
+      "rule": "A treatment on a crop must fit the weather, the stock you have and the days left before harvest. Checking these first prevents a wasted spray or a crop that cannot be sold.",
+      "why": "Scouting is walking the fields to look for pests, disease and damage. A report names the field, what it is, how bad it is and how much of the field it covers, and puts a photo on it. Reports show on the map. When you choose a product, Clafina checks the weather that day, the waiting period against the planned harvest, the stock in the store and the cost.",
+      "steps": [
+        "You report a finding on a field, with a photo. Where your settings ask for photos, a report stays a draft until it has one.",
+        "You open the report and choose a suggested product, or another one, and press Check it.",
+        "You see the weather, the waiting period, the stock and the cost, then put the treatment on the calendar.",
+        "When the treatment is recorded the report shows as treated, and you close it with a note."
+      ],
+      "forYou": {
+        "any": "{name} has a dated record of every problem found and what was done about it.",
+        "farming": "A waiting period is the days a crop must wait after a spray before it can be harvested. The check shows it against your planned harvest before you spray."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Photograph a pest at the edge of a field and report it from your phone.",
+          "example": "Farm · Ogbomosho"
+        },
+        {
+          "for": "farming",
+          "text": "Check a fungicide against tomorrow's weather before putting it on the calendar.",
+          "example": "Tomato farm · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "See on the map which fields have open reports before the supervisor starts the round.",
+          "example": "Cut-flower farm · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/inputs-applied",
+      "question": "Why record what you apply?",
+      "title": "Every seed, fertiliser and spray put on a field is written down, with who and when",
+      "rule": "What you put on a crop affects its safety, its cost and whether a buyer will take it. A clear record answers an auditor or a buyer without searching.",
+      "why": "An application is a record of one product put on a field: how much, over how many hectares, by what method, by whom and when. It comes out of the farm's store at cost and is charged to the season. The weather at the time is kept with it. A product with a waiting period holds the harvest of that season until the period ends.",
+      "steps": [
+        "You record an application: the season, the product, the quantity, the hectares and the method.",
+        "You say who applied it and tick the protective equipment worn.",
+        "The product comes out of the store at cost and is charged to the season.",
+        "An application with missing equipment, an untrained applicator, a rate off the label or a crop the product is not approved for shows as Needs a look. It stays in the register."
+      ],
+      "forYou": {
+        "any": "{name} can export every application for an auditor as a spreadsheet file.",
+        "farming": "Your buyer asks what was sprayed on a lot. The register answers from the field, the date and the product, not from memory."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Export every application of the season as a spreadsheet file for an auditor.",
+          "example": "Export farm · Mombasa"
+        },
+        {
+          "for": "farming",
+          "text": "Record a fertiliser spread with the hectares covered and see its cost land on the season.",
+          "example": "Maize farm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Review the applications marked Needs a look, and fix the missing training or equipment.",
+          "example": "Vegetable farm · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/harvest",
+      "question": "Why weigh harvest into lots?",
+      "title": "Each harvest becomes a lot you can trace from the field to the buyer",
+      "rule": "A buyer who finds a problem needs to know which field, which spray and which store a lot came from. Without lots, the whole harvest is under suspicion.",
+      "why": "A lot is the harvest of one season, one day and one grade, received into stock under its own number. You weigh each load, note its moisture and grade, record drying loss, release the lot for sale once it is dry enough, and note who bought it. A lot's trace shows where it came from and where it went.",
+      "steps": [
+        "You record each weighed load with the scale reading, moisture and grade. Loads of the same season, day and grade go into one lot.",
+        "As the lot dries, you record the weight now or the loss, and the moisture.",
+        "When it is dry enough, you release it to sale. A lot above the release moisture in your settings cannot be released yet.",
+        "When it is sold, you record the buyer and kilos against the invoice or order."
+      ],
+      "forYou": {
+        "any": "{name} knows how much of each lot is in store, released and sold.",
+        "farming": "If a field was sprayed and its waiting period has not ended, harvesting warns you, or is refused if your settings say so. Dry the grain, release it, then sell it, and every step is on record.",
+        "wholesale": "Ask your supplier for the lot number. Their trace shows the field, the season and the storage."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Weigh loads at the field gate and see them added to the day's lot.",
+          "example": "Farm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Hold a lot of maize until it dries below the moisture you set, then release it to sale.",
+          "example": "Maize farm · Makurdi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Record which buyer took which lot, so a complaint leads straight to the field.",
+          "example": "Grain trader · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/batches",
+      "question": "Why follow a batch day by day?",
+      "title": "A flock, pond or pen is followed each day, so you know what it cost to raise",
+      "why": "A batch is a group of birds, fish or animals placed together from a goods receipt, in one house, pond or pen. You record each day's feed, water, a sample weight and any deaths, give shots on schedule, and for layers grade the eggs. Feed and medicine come out of the store at cost and are charged to the batch. At the end you close it or sell it into stock, at its cost to date.",
+      "steps": [
+        "You place a batch from a posted goods receipt: the kind, breed, how many, the house, pond or pen and the day.",
+        "You choose a vaccination schedule and the feed. The schedule's shots fall due.",
+        "Each day you record the day: feed eaten, water, a sample weight and any deaths with their cause.",
+        "When it ends, you close the batch or sell it. A batch inside a withdrawal period after a medicine cannot be sold."
+      ],
+      "forYou": {
+        "any": "{name} sees feed, medicine and losses against each batch, not mixed into one farm total.",
+        "farming": "A withdrawal period is the time after a medicine when the animal or its eggs must not be sold. Clafina holds the sale until it ends. Eggs from a layer in that time go to stock that is not for sale."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Place a batch from the goods receipt, so the cost of the chicks is the starting cost of the batch.",
+          "example": "Poultry farm · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Record each day's feed and deaths from your phone, and watch the cost of each bird build up.",
+          "example": "Broiler farm · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Grade the eggs each evening, and see the layers' output against the feed they ate.",
+          "example": "Layer farm · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Close a fish pond after harvest and see what it cost for each kilo.",
+          "example": "Fish farm · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/animals",
+      "question": "Why register an animal?",
+      "title": "Register the animals that matter one by one, and leave the flocks as batches",
+      "why": "A flock does not need tags, but a cow, a goat or a breeding pig matters on its own. An animal here has a tag, a species, a breed, a sex, a birth date, its herd, its parents (sire and dam) and notes. You can filter animals by status.",
+      "steps": [
+        "You register an animal with its tag, for example JOS-C-0041, and its species.",
+        "You add breed, sex, birth date, herd and its sire and dam if you know them.",
+        "You open its page to see its shots and notes, and filter the list by status."
+      ],
+      "forYou": {
+        "any": "{name} keeps one record for each animal that matters, and none for the ones that do not.",
+        "farming": "Record the sire and dam when a calf is born, and a breeding line is on file when you sell or buy animals later."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Register a bull and its herd with a tag, and note each calf with its sire and dam.",
+          "example": "Cattle ranch · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Keep a breeding register for goats with birth dates and parents.",
+          "example": "Goat farm · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Filter animals by status to see which are still on the farm.",
+          "example": "Pig farm · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/vaccinations",
+      "question": "Why keep a vaccination schedule?",
+      "title": "Every shot is on the calendar, and no animal is sold before it should be",
+      "rule": "An animal given a medicine is not safe to sell for a set number of days. A dated record of each shot is what keeps meat, milk and eggs safe to sell.",
+      "why": "A schedule says which shots a breed needs and when. Placing a batch puts its breed's shots on the calendar. The list shows each shot, what it is for (a batch or an animal), when it is due, whether it is overdue and the date until which sale is blocked, called the withdrawal period. You record the date given, with the quantity from the store if you used any.",
+      "steps": [
+        "You make the schedule for each breed, with each shot and its timing.",
+        "Placing a batch or registering an animal puts the shots on the list as due.",
+        "You give the shot and record when, and how much came from the store. Or you mark it skipped.",
+        "The withdrawal period shows in the Sale column, and sale is blocked until it ends."
+      ],
+      "forYou": {
+        "any": "{name} sees what is due and what is overdue, in order, across the farm.",
+        "farming": "A broiler flock has its own set of shots on its own days. Overdue ones show first, so none is forgotten."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Open the list of shots due this week and give them in order.",
+          "example": "Poultry farm · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Record a shot with the vaccine taken from the store, so stock and cost stay right.",
+          "example": "Dairy farm · Nakuru"
+        },
+        {
+          "for": "farming",
+          "text": "See that a batch is still in a withdrawal period, and hold the sale for the days left.",
+          "example": "Pig farm · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/outgrowers",
+      "question": "Why register outgrowers?",
+      "title": "Smallholders who grow for you, with what they promised and what you advanced",
+      "why": "An outgrower is a smallholder who grows a crop for you. A scheme groups them: crop, price a kilo, window and how they are paid. You register each grower with the kilos expected. If they need seed or fertiliser you issue inputs on advance, which are later taken from what they earn. Over their limit, an advance waits for approval before anything leaves the store.",
+      "steps": [
+        "You make a scheme, then register each grower in it: crop, kilos expected, price a kilo and how they are paid.",
+        "If a grower needs inputs, you issue them on advance. An advance over their limit waits for approval.",
+        "Their deliveries are weighed at a collection point, and each receipt goes on their record.",
+        "At the end of the period, a payment run pays them their produce less open advances."
+      ],
+      "forYou": {
+        "any": "{name} knows how much each grower has promised, delivered and owes.",
+        "farming": "If you buy from smallholders, giving a grower seed on advance is normal. Here it is tracked, so it is taken out of their payment, oldest first, and never forgotten.",
+        "wholesale": "Treat each scheme as your supply base: who will deliver what, at what price, and how much you have already put into them."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Register a grower with the kilos expected and the price agreed for the season.",
+          "example": "Cocoa buyer · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Issue fertiliser on advance to a grower and see it deducted from their next payment.",
+          "example": "Cassava processor · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Group growers into a scheme with one price a kilo and one delivery window.",
+          "example": "Sesame trader · Gombe"
+        }
+      ]
+    },
+    {
+      "page": "/farm/collection-points",
+      "question": "Why weigh at a collection point?",
+      "title": "Weigh each delivery where growers bring it, and hand the grower a receipt at once",
+      "rule": "A grower trusts the buyer when the weight is written down in front of them. A receipt on the spot ends most disputes before they start.",
+      "why": "A collection point is where growers bring produce. For each delivery you choose the grower and the point, enter the scale reading and the grade, and press Receipt it. The grower gets a receipt at once. A delivery above the moisture in your settings is rejected and worth nothing.",
+      "steps": [
+        "You add a collection point and choose it when the delivery arrives.",
+        "You pick the grower, enter the scale reading and the grade, and press Receipt it.",
+        "The grower receives a receipt, and the weight counts towards the next payment run."
+      ],
+      "forYou": {
+        "any": "{name} has every weighed delivery on record by grower, place and day.",
+        "farming": "A wet delivery is rejected by the rule you set, not by the opinion of whoever is at the scale."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Weigh a delivery and hand over the receipt before the grower leaves.",
+          "example": "Buying centre · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Reject a delivery that is too wet and say so with the reading in front of the grower.",
+          "example": "Grain buying post · Kaduna"
+        },
+        {
+          "for": "wholesale",
+          "text": "Compare what each collection point received this week.",
+          "example": "Produce buyer · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/payment-runs",
+      "question": "Why pay growers in a run?",
+      "title": "Pay each grower what their produce earned, less the inputs you advanced",
+      "why": "A payment run works out, for a scheme and a period, what each grower is owed: their deliveries at the price, less their open advances, oldest first. You check the run and approve it, and a draft bill is made in Payables (the part of Clafina for what you owe) for each grower ready to be paid.",
+      "steps": [
+        "You draft a run: you choose the scheme and the period.",
+        "Each grower's produce less open advances is worked out. A grower with no payout details is held, not dropped.",
+        "You check the run and press Approve the run.",
+        "A draft bill is made in Payables for each grower, ready to pay. A grower who owes more than they delivered has the rest carried to the next run."
+      ],
+      "forYou": {
+        "any": "{name} pays many small people from one checked run instead of a list in a notebook.",
+        "farming": "Growers see what they earned and what was taken for inputs. A short season does not leave them in debt for ever: the balance is carried and shown."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Draft the month's run and check each grower's total before approving.",
+          "example": "Cocoa buyer · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Take back a seed advance from a grower's first delivery, oldest advance first.",
+          "example": "Cassava processor · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Find the growers held for missing payout details, and ask them for the details.",
+          "example": "Cashew buyer · Ilorin"
+        }
+      ]
+    },
+    {
+      "page": "/farm/cooperatives",
+      "question": "Why record a cooperative?",
+      "title": "A cooperative sells together and shares the money by what each member delivered",
+      "why": "A cooperative pools its members' produce into one sale and shares the money by what each delivered. A pooled sale is shared by the kilos each member delivered, less the inputs each member owes, and the page shows the arithmetic. You can set a levy on the pooled sale, a share kept for the cooperative, and link the cooperative to a scheme. Shared machinery is noted on its page.",
+      "steps": [
+        "You make the cooperative: its name, farm, scheme and levy.",
+        "You add each member from your registered growers.",
+        "You record a pooled sale. The page shows the arithmetic and what the members get a kilo.",
+        "Each member is shown what they delivered and what they owe in inputs."
+      ],
+      "forYou": {
+        "any": "{name} can show every member how their share was worked out.",
+        "farming": "A group of smallholders gets a better price by selling together. This page makes the split fair and visible."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record a pooled sale and show each member their share, worked out from their deliveries.",
+          "example": "Cooperative · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Set the levy on pooled sales that the cooperative keeps for its costs.",
+          "example": "Farmers' group · Kisumu"
+        },
+        {
+          "for": "wholesale",
+          "text": "Buy once from a cooperative instead of from forty farmers.",
+          "example": "Produce buyer · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/costs-profit",
+      "question": "How does Farm show profit?",
+      "title": "See what each field, crop, season and hectare earned after every cost",
+      "rule": "A farm is only profitable when its costs are counted where they happened, not spread evenly across everything.",
+      "why": "Labour, inputs, feed, medicine, machinery and land each reach a season or batch once, where they happen. This page adds them up. You can group by field, crop, season, hectare or farm, choose a period and compare with the year before. Each row shows area, tonnes, revenue, cost, result and margin, and cost for each hectare and each tonne. A season not yet harvested shows a forecast from the plan's yield and price, marked as a projection.",
+      "steps": [
+        "You choose how to group the figures and the period.",
+        "You can tick Compare with the year before.",
+        "You read the rows and compare cost for each hectare and each tonne.",
+        "You can export the figures as a CSV file (a spreadsheet file)."
+      ],
+      "forYou": {
+        "any": "{name} sees which crop paid and which did not, with every cost counted.",
+        "farming": "Compare the cost a tonne of the same crop on two fields. The difference points to a cost you can change."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Group by crop to find out which crop earned most for each hectare.",
+          "example": "Mixed farm · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Compare this year with last for the same field, and see which cost line rose.",
+          "example": "Maize farm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Export the figures to show a lender or a partner.",
+          "example": "Commercial farm · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/traceability",
+      "question": "Why make a trace page?",
+      "title": "Let a buyer scan a code and see where their produce came from",
+      "rule": "Buyers increasingly want proof of where food came from. A page they can open themselves is easier to trust than a claim.",
+      "why": "Traceability is what a buyer sees when they scan the QR code (a square code a phone can scan) on a lot. You choose which parts of the page are shown, add your certifications, see a preview of the label and publish. Only the parts you switched on are published, and a field's boundary never is. A lot can be taken down later, and its page then says it is no longer valid.",
+      "steps": [
+        "You choose what the page shows and save it.",
+        "You check the preview of the label on a lot. A harvest makes a lot to preview.",
+        "You publish the page. It lists the version and the day under Published.",
+        "To take one lot's page down, you open the lot in Harvest and lots."
+      ],
+      "forYou": {
+        "any": "{name} answers where a product came from with one scan, and shows only what you chose to show.",
+        "farming": "Sell a premium crop with its story: field, season and storage. The buyer does not have to take your word.",
+        "restaurant": "Put the trace on a menu or a table card for the dishes that are grown on your own farm."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Print a QR code on each bag so a buyer can see the field it came from.",
+          "example": "Rice farm · Kigali"
+        },
+        {
+          "for": "farming",
+          "text": "Publish the trace of an export lot for the buyer abroad.",
+          "example": "Sesame exporter · Kano"
+        },
+        {
+          "for": "restaurant",
+          "text": "Show guests the farm behind the vegetables on today's menu.",
+          "example": "Restaurant · Nairobi"
+        }
+      ]
+    }
+  ]
+}

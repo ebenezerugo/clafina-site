@@ -1,0 +1,217 @@
+{
+  "kind": "help-manual",
+  "module": "distribution",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/distribution/routes",
+      "purpose": "Vans out, stops visited, sales against last week, and each van's load.",
+      "questions": [
+        {
+          "key": "van-routes-today",
+          "question": "See which vans are out today and how they are doing",
+          "answer": "Van routes shows each van on a route for the day: how many are out, how many stops are done and what has been sold. Use Day before, Today and Day after to change the day.",
+          "words": [
+            "van",
+            "route",
+            "driver",
+            "delivery round",
+            "sales rep",
+            "stops",
+            "distribution"
+          ]
+        },
+        {
+          "key": "van-route-stops-and-payments",
+          "question": "See a van’s stops, load and payments",
+          "answer": "Open a route: Stops in order show Planned, Visited or Skipped; the Load sheet shows what was loaded and what is left; Payments are listed as Cash, Transfer, Card or On credit.",
+          "words": [
+            "load sheet",
+            "stops",
+            "visited",
+            "skipped",
+            "van sales",
+            "cash collected",
+            "on credit"
+          ]
+        },
+        {
+          "key": "van-route-load-and-empties",
+          "question": "Check what a van took out and what should come back",
+          "answer": "A route shows what it Loaded and what was Sold, and the Empties expected back. Its load goes from Out to Back, to settle, then Settled.",
+          "words": [
+            "empties",
+            "bottles",
+            "crates",
+            "return load",
+            "settle van",
+            "stock on van",
+            "left on the van"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "distribution/van-loads/:id"
+      ],
+      "troubles": [
+        {
+          "key": "van-cannot-load",
+          "symptom": "I cannot start a load for a van",
+          "cause": "A van has one load for a day. The van and the route must be at the same warehouse, and the van must be free to load; the message names its status if it is not.",
+          "steps": [
+            {
+              "lead": "Open the day's loads",
+              "rest": "and look for a load for that van.",
+              "see": "Any load the van already has that day."
+            },
+            {
+              "lead": "Choose a route at the van's warehouse,",
+              "rest": "or another van.",
+              "see": "The van and the route are at the same warehouse."
+            },
+            {
+              "lead": "Press Start the load.",
+              "rest": "",
+              "see": "The load opens."
+            }
+          ],
+          "words": [
+            "van has a load",
+            "different warehouses",
+            "cannot start van load"
+          ]
+        },
+        {
+          "key": "stop-cannot-record",
+          "symptom": "I cannot record a stop",
+          "cause": "Stops are recorded only while the van is out, so the load must be sent out first. A stop cannot sell more than the van still carries, and cannot take more in payment than was sold at it.",
+          "steps": [
+            {
+              "lead": "Check the van shows as out.",
+              "rest": "Press Send it out if it does not.",
+              "see": "The van shows as out."
+            },
+            {
+              "lead": "Lower the quantity",
+              "rest": "to what is left on the van, shown on the load sheet.",
+              "see": "The quantity is within what is left."
+            },
+            {
+              "lead": "Enter payments",
+              "rest": "that add up to no more than the sale.",
+              "see": "The stop is saved."
+            }
+          ],
+          "words": [
+            "stop not saving",
+            "more than left on the van",
+            "payment more than sold"
+          ]
+        },
+        {
+          "key": "load-fixed",
+          "symptom": "I cannot change a van's load",
+          "cause": "Loading happens while the van is loading. Once it has left, its load is fixed, and a load has a limit on how many lines it holds.",
+          "steps": [
+            {
+              "lead": "Open the load",
+              "rest": "and look at its status.",
+              "see": "Loading or out."
+            },
+            {
+              "lead": "Record what changed",
+              "rest": "as a stop or a failed delivery.",
+              "see": "The goods stay on the van, or the sale is recorded."
+            }
+          ],
+          "words": [
+            "add to load after leaving",
+            "load locked",
+            "van has left"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/settlement",
+      "purpose": "Count a van back: payments, stock and empties against what was sold.",
+      "covers": [
+        "distribution/settlement/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "settlement-difference",
+          "symptom": "Settling a van shows differences",
+          "cause": "The count of payments, stock and empties is set against what was sold and loaded. A small cash shortfall within your tolerance clears. Every other difference goes to the driver's account for you to review.",
+          "steps": [
+            {
+              "lead": "Press See what it comes to.",
+              "rest": "",
+              "see": "Each difference, with what it means."
+            },
+            {
+              "lead": "Recount",
+              "rest": "the line that differs, if it looks wrong.",
+              "see": "The difference changes."
+            },
+            {
+              "lead": "Settle the van,",
+              "rest": "then choose Charge the driver or Write it off under Drivers' differences.",
+              "see": "Each difference is closed."
+            }
+          ],
+          "words": [
+            "cash short",
+            "van short",
+            "stock difference",
+            "driver charged"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/empties",
+      "purpose": "Crates out, deposits held, customers over their limit.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/distribution/storage",
+      "purpose": "Month-end storage billing for a 3PL warehouse: workings and invoices.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "storage-cannot-invoice",
+          "symptom": "I cannot make the storage invoices",
+          "cause": "Storage is invoiced as a service item you choose in the distribution settings, from a rate card for the warehouse. The month must be worked out first, and an invoiced month is fixed.",
+          "steps": [
+            {
+              "lead": "Choose the service item",
+              "rest": "storage is invoiced as, in the distribution settings.",
+              "see": "The item is chosen."
+            },
+            {
+              "lead": "Make a rate card",
+              "rest": "for the warehouse.",
+              "see": "The rate card is listed."
+            },
+            {
+              "lead": "Work out the month,",
+              "rest": "then make the invoices.",
+              "see": "An invoice for each client."
+            }
+          ],
+          "words": [
+            "month not worked out",
+            "month is invoiced",
+            "rate card missing",
+            "storage billing"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,975 @@
+{
+  "kind": "help-manual",
+  "module": "manufacturing",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "purpose": "What is to be made, for whom and by when, and how far each order is planned.",
+      "covers": [
+        "manufacturing/production-orders/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfo-cannot-make-alone",
+          "symptom": "New production order will not make an order on its own",
+          "cause": "Depending on your organisation's rules, a production order must come from a project, a sales order or a plan, and cannot be made for nothing in particular.",
+          "steps": [
+            {
+              "lead": "Start it from the source:",
+              "rest": "a project's deliverable or a line of a sales order.",
+              "see": "The product, quantity and date fill in."
+            },
+            {
+              "lead": "Check the quantity, the day it is needed and the plant,",
+              "rest": "then press Add the production order.",
+              "see": "It starts as a draft."
+            },
+            {
+              "lead": "Ask an administrator",
+              "rest": "if you need to make orders on their own."
+            }
+          ],
+          "words": [
+            "cannot create production order",
+            "production order needs project",
+            "order without sales order",
+            "make to stock order"
+          ]
+        },
+        {
+          "key": "mfo-not-planned",
+          "symptom": "Release to the floor is refused",
+          "cause": "The floor gets an order's work only after the order is planned. An order with no plant named cannot have stock held for it.",
+          "steps": [
+            {
+              "lead": "Check the plant",
+              "rest": "is named on the order.",
+              "see": "The plant shows on the order."
+            },
+            {
+              "lead": "Press Plan it.",
+              "rest": "",
+              "see": "Work orders are made, free stock is held and dates are worked out."
+            },
+            {
+              "lead": "Press Release to the floor.",
+              "rest": "",
+              "see": "Its work orders show on the shop floor."
+            }
+          ],
+          "words": [
+            "cannot release production order",
+            "release to floor",
+            "order not planned",
+            "plan before release"
+          ]
+        },
+        {
+          "key": "mfo-late-or-short",
+          "symptom": "The plan says the order will finish late or materials are short",
+          "cause": "Plan it works out the dates from what stock can cover and the work centres' time. About the plan tells you when it would finish late or when materials are short.",
+          "steps": [
+            {
+              "lead": "Read About the plan",
+              "rest": "on the order.",
+              "see": "It names what is late or short."
+            },
+            {
+              "lead": "Get the short materials",
+              "rest": "by receiving or buying them, in Inventory or Procurement.",
+              "see": "Free stock covers the order when you plan again."
+            },
+            {
+              "lead": "Press Plan it again.",
+              "rest": "",
+              "see": "The dates and the warnings are worked out again."
+            }
+          ],
+          "words": [
+            "production order late",
+            "materials short",
+            "cannot finish on time",
+            "short of material"
+          ]
+        },
+        {
+          "key": "mfo-released-locked",
+          "symptom": "I cannot change a released order",
+          "cause": "A released order is not changed. Call it off and make another.",
+          "steps": [
+            {
+              "lead": "Choose Call off",
+              "rest": "on the order.",
+              "see": "It shows as called off."
+            },
+            {
+              "lead": "Make a new production order",
+              "rest": "with the right details, and plan and release it.",
+              "see": "The new order is a draft, then planned, then released."
+            }
+          ],
+          "words": [
+            "edit released order",
+            "change production order",
+            "cannot change quantity",
+            "order locked"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "purpose": "The steps of each production order, given to people and machines.",
+      "covers": [
+        "manufacturing/work-orders/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfw-last-operation-blocked",
+          "symptom": "I cannot complete the last operation of a work order",
+          "cause": "A work order cannot finish while a sub-assembly it draws is still open.",
+          "steps": [
+            {
+              "lead": "Read the message.",
+              "rest": "It names the work order of the sub-assembly."
+            },
+            {
+              "lead": "Open that work order",
+              "rest": "and finish it first.",
+              "see": "It shows as completed."
+            },
+            {
+              "lead": "Complete the last operation again.",
+              "rest": "",
+              "see": "The operation completes and good units go into stock."
+            }
+          ],
+          "words": [
+            "cannot complete work order",
+            "sub assembly not finished",
+            "last operation blocked"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "purpose": "What to make and buy to meet demand.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfn-cannot-deliver",
+          "symptom": "Can we deliver says no",
+          "cause": "The answer weighs materials, suppliers, capacity, maintenance, workforce and routings, and each says what holds the date back.",
+          "steps": [
+            {
+              "lead": "Read the factors",
+              "rest": "under the answer.",
+              "see": "Each one says what holds the date back."
+            },
+            {
+              "lead": "Fix the one that is holding it:",
+              "rest": "receive materials, free capacity, or finish a routing.",
+              "see": "Check the date again shows an earlier day."
+            },
+            {
+              "lead": "Press Check the date again.",
+              "rest": "",
+              "see": "The answer says yes or no with the day it would finish."
+            }
+          ],
+          "words": [
+            "cannot meet delivery date",
+            "delivery date no",
+            "capacity check",
+            "can we deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "purpose": "The production timetable on a board you can move.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfs-cannot-move",
+          "symptom": "A bar will not move on the board",
+          "cause": "A move is refused when the machine is offline, or when it would break a link: a step cannot start before the step it follows allows.",
+          "steps": [
+            {
+              "lead": "Read the reason",
+              "rest": "shown when you drop the bar.",
+              "see": "It says why it cannot go there."
+            },
+            {
+              "lead": "Choose Move it and plan the rest around it",
+              "rest": "if you want it there anyway.",
+              "see": "The operations after it are planned again."
+            },
+            {
+              "lead": "Or choose Bring back into use",
+              "rest": "from the machine's Actions, on Machines.",
+              "see": "The machine is available again."
+            }
+          ],
+          "words": [
+            "cannot reschedule",
+            "schedule move refused",
+            "machine offline schedule",
+            "bar will not drag"
+          ]
+        },
+        {
+          "key": "mfs-not-scheduled",
+          "symptom": "An operation has no time or no people on the schedule",
+          "cause": "An operation gets people only after it has a place on the schedule.",
+          "steps": [
+            {
+              "lead": "Open Needs attention",
+              "rest": "on Schedule.",
+              "see": "What is not scheduled yet is listed."
+            },
+            {
+              "lead": "Press Schedule the order,",
+              "rest": "or Run the scheduler.",
+              "see": "Each operation is placed on a machine."
+            },
+            {
+              "lead": "Give it people",
+              "rest": "once it has a time.",
+              "see": "They see it in My work."
+            }
+          ],
+          "words": [
+            "order not on schedule",
+            "unscheduled operations",
+            "cannot assign people",
+            "needs attention"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "purpose": "What is running on the shop floor right now.",
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "manufacturing/scan/:code"
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "purpose": "The jobs given to you today.",
+      "covers": [
+        "manufacturing/shop-floor/work/:operationId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mff-cannot-start",
+          "symptom": "I cannot start an operation",
+          "cause": "An operation is started by the person it was given to, on a machine that is not running another operation. A person with no role in manufacturing has to be added to manufacturing first, on People.",
+          "steps": [
+            {
+              "lead": "Read the message.",
+              "rest": "It says that the operation was not given to you, or names the operation the machine is running."
+            },
+            {
+              "lead": "Pause or finish that other operation first,",
+              "rest": "or ask a supervisor to give you this one.",
+              "see": "It shows in your list."
+            },
+            {
+              "lead": "Press Start.",
+              "rest": "",
+              "see": "The machine shows as running and your time starts."
+            }
+          ],
+          "words": [
+            "cannot start operation",
+            "operation not given to me",
+            "machine already running",
+            "no jobs in my work"
+          ]
+        },
+        {
+          "key": "mff-cannot-complete",
+          "symptom": "Complete is refused",
+          "cause": "An operation must be started before it can be completed.",
+          "steps": [
+            {
+              "lead": "Press Start first",
+              "rest": "if the operation has not started.",
+              "see": "The operation shows as running."
+            },
+            {
+              "lead": "Report the good and spoilt units,",
+              "rest": "then press Complete.",
+              "see": "The operation shows as completed. If you made fewer than asked, it asks why."
+            }
+          ],
+          "words": [
+            "cannot complete operation",
+            "start the operation first",
+            "complete not working"
+          ]
+        },
+        {
+          "key": "mff-problem-open",
+          "symptom": "Report a problem says the machine is stopped already",
+          "cause": "A machine can be stopped once at a time. The earlier stop must end before another is reported.",
+          "steps": [
+            {
+              "lead": "Press The problem is over",
+              "rest": "on the earlier stop.",
+              "see": "The machine is available again and the minutes count as downtime."
+            },
+            {
+              "lead": "Report the new problem.",
+              "rest": "",
+              "see": "The operation pauses."
+            }
+          ],
+          "words": [
+            "machine stopped already",
+            "report stop refused",
+            "downtime open"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "purpose": "Products being designed, released or retired.",
+      "covers": [
+        "manufacturing/products/:variantId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfp-released-locked",
+          "symptom": "A released product will not change",
+          "cause": "A product that is released changes only through an engineering change request, and a revision can be made only once the product has reached approval.",
+          "steps": [
+            {
+              "lead": "Open Engineering changes",
+              "rest": "and press New change request for the product.",
+              "see": "The request form opens."
+            },
+            {
+              "lead": "Get it approved,",
+              "rest": "then make the revision that names it.",
+              "see": "The product's draft version changes."
+            },
+            {
+              "lead": "Move the product",
+              "rest": "through engineering, its bill and its routing before approval.",
+              "see": "The stages show as done in turn."
+            }
+          ],
+          "words": [
+            "cannot edit released product",
+            "product locked",
+            "engineering change needed",
+            "revise product"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "purpose": "What goes into a product, and how much of each.",
+      "covers": [
+        "manufacturing/boms/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfb-released-locked",
+          "symptom": "I cannot change a released bill of materials",
+          "cause": "A released version is kept as it was. Only a draft can be changed, and a released bill keeps its kind and the quantity it is for.",
+          "steps": [
+            {
+              "lead": "Make a new version",
+              "rest": "of the bill's lines."
+            },
+            {
+              "lead": "Change the lines,",
+              "rest": "press Save lines, then Check.",
+              "see": "Anything that would stop the release is listed."
+            },
+            {
+              "lead": "Press Release…",
+              "rest": "and choose the day it takes effect. A day that has passed is refused.",
+              "see": "Release this version makes it the bill in use."
+            }
+          ],
+          "words": [
+            "edit bom",
+            "released bom locked",
+            "bill of materials cannot change",
+            "new bom version"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "purpose": "The steps and machines a product passes through.",
+      "covers": [
+        "manufacturing/routings/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfr-release-blocked",
+          "symptom": "I cannot release a routing",
+          "cause": "A routing cannot be released when two steps share a number, when a machine or tool it names is out of use, or when a machine is not in the work centre the step names.",
+          "steps": [
+            {
+              "lead": "Press Check.",
+              "rest": "",
+              "see": "Everything that would stop the release is listed, with the step."
+            },
+            {
+              "lead": "Fix each step:",
+              "rest": "change its number, pick a machine in the step's work centre, or bring the machine or tool back into use.",
+              "see": "The item leaves the list."
+            },
+            {
+              "lead": "Press Release…,",
+              "rest": "then Release this version.",
+              "see": "The routing is the one in use."
+            }
+          ],
+          "words": [
+            "routing release blocked",
+            "machine not in work centre",
+            "tool out of use",
+            "operation numbered twice"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "purpose": "Changes to a product design, with who approved them.",
+      "covers": [
+        "manufacturing/changes/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfc-not-carried-out",
+          "symptom": "An approved change has not changed anything",
+          "cause": "An approved change is carried out by the revision that names it, except a change to drawings only, which you mark done.",
+          "steps": [
+            {
+              "lead": "Open the change.",
+              "rest": "",
+              "see": "It shows whether it is approved or still waiting for a decision."
+            },
+            {
+              "lead": "For a change to drawings only,",
+              "rest": "press Mark as done.",
+              "see": "It shows as done."
+            },
+            {
+              "lead": "For any other,",
+              "rest": "make the revision that names this change from the product's page.",
+              "see": "The revision shows the change it carries out."
+            }
+          ],
+          "words": [
+            "change request not applied",
+            "engineering change done",
+            "change not implemented"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "purpose": "Large manufacturing jobs made of many tasks, with a budget.",
+      "covers": [
+        "manufacturing/projects/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfj-approved-locked",
+          "symptom": "I cannot change an approved project's dates or budget",
+          "cause": "Once a project is approved, its budget, dates and plan change through a project change, which keeps the history. An accepted deliverable's quantity changes the same way.",
+          "steps": [
+            {
+              "lead": "Open the project's Changes tab",
+              "rest": "and press Ask for a change.",
+              "see": "The request form opens."
+            },
+            {
+              "lead": "Say what it moves",
+              "rest": "and press Send for a decision.",
+              "see": "It waits for the decision."
+            },
+            {
+              "lead": "Press Apply to the project",
+              "rest": "once it is approved.",
+              "see": "The project's version goes up and the old one is kept."
+            }
+          ],
+          "words": [
+            "edit approved project",
+            "project budget locked",
+            "change project date",
+            "accepted deliverable quantity"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "purpose": "The tasks of your projects, who has them and when they are due.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mft-dates-locked",
+          "symptom": "I cannot change a task's dates, effort or cost",
+          "cause": "A task made of sub-tasks takes its dates, effort and cost from them. A task cannot finish before it started, and a done task takes no new sub-tasks.",
+          "steps": [
+            {
+              "lead": "Change the sub-tasks",
+              "rest": "instead.",
+              "see": "The parent adds them up."
+            },
+            {
+              "lead": "Add dependencies",
+              "rest": "on a task that has to wait.",
+              "see": "The task waits for what comes before it."
+            }
+          ],
+          "words": [
+            "cannot edit task dates",
+            "parent task",
+            "task effort locked",
+            "sub tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "purpose": "What could go wrong in a project, and what you will do.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "purpose": "Changes to a project’s scope, cost or dates.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/quality",
+      "purpose": "Inspections, defects and the problems they found.",
+      "covers": [
+        "manufacturing/quality/inspections/:id",
+        "manufacturing/quality/ncrs/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfq-record-refused",
+          "symptom": "Record the result is refused",
+          "cause": "A result needs a reading for every check on every unit sampled, and a measurement must have a lower or an upper limit.",
+          "steps": [
+            {
+              "lead": "Read the message.",
+              "rest": "It names the unit and the check that needs a reading."
+            },
+            {
+              "lead": "Give each missing reading,",
+              "rest": "then press Record the result.",
+              "see": "It passes or fails, with the reasons in words."
+            },
+            {
+              "lead": "If a check has no limit,",
+              "rest": "open its plan and give it a lower or an upper limit.",
+              "see": "The plan saves."
+            }
+          ],
+          "words": [
+            "inspection will not record",
+            "reading missing",
+            "check needs limit",
+            "quality result refused"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "purpose": "Finished goods held back until quality lets them go.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfh-cannot-release",
+          "symptom": "I cannot release or reject held goods",
+          "cause": "Release needs the work order to still show that many good units on its last operation. Reject and scrap needs the units to still be in stock at the plant, and the report to name the operation they were made at.",
+          "steps": [
+            {
+              "lead": "Read the message.",
+              "rest": "It says which count or stock no longer matches."
+            },
+            {
+              "lead": "Settle the work order's counts",
+              "rest": "or what became of the stock first.",
+              "see": "The held quantity matches again."
+            },
+            {
+              "lead": "Choose Release to sale, or Reject,",
+              "rest": "and give the quantity.",
+              "see": "Units move to stock you can sell, or are scrapped at what they cost."
+            }
+          ],
+          "words": [
+            "release held output",
+            "reject and scrap refused",
+            "output awaiting release",
+            "goods on hold"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "purpose": "What each job cost to make and what it earned.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfx-cannot-record-cost",
+          "symptom": "I cannot record a cost against a work order",
+          "cause": "A work order that was called off takes no more cost, and a completed one takes costs only when your organisation's cost settings allow it.",
+          "steps": [
+            {
+              "lead": "Open the work order's Cost tab.",
+              "rest": "",
+              "see": "Its state shows."
+            },
+            {
+              "lead": "Record the cost against the order or project instead,",
+              "rest": "under Costs recorded.",
+              "see": "The cost shows on Cost and profit."
+            },
+            {
+              "lead": "Ask an administrator",
+              "rest": "if completed orders should take costs.",
+              "see": "The setting allows it."
+            }
+          ],
+          "words": [
+            "cost not recorded",
+            "work order completed cost",
+            "cannot add cost",
+            "called off work order"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "purpose": "The factories and workshops where you make things.",
+      "covers": [
+        "manufacturing/plants/:locationId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfl-cannot-retire",
+          "symptom": "I cannot retire a plant",
+          "cause": "A plant that still has lines, work centres or machines cannot be retired. A retired plant makes nothing new.",
+          "steps": [
+            {
+              "lead": "Open the plant.",
+              "rest": "",
+              "see": "Its lines, work centres and machines show as a tree."
+            },
+            {
+              "lead": "Retire or move",
+              "rest": "each of them first.",
+              "see": "The plant has none left."
+            },
+            {
+              "lead": "Retire the plant.",
+              "rest": "",
+              "see": "It shows as retired."
+            }
+          ],
+          "words": [
+            "retire plant",
+            "plant still has machines",
+            "cannot close workshop"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "purpose": "The areas of a plant where work is done.",
+      "covers": [
+        "manufacturing/work-centres/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfk-hours-refused",
+          "symptom": "Working hours are refused",
+          "cause": "Hours must end after they start and must not overlap on one day, and a break cannot be as long as the hours it sits in. A night shift is kept as a shift in Human resources.",
+          "steps": [
+            {
+              "lead": "Check each day's window",
+              "rest": "in Calendar.",
+              "see": "Each window ends after it starts."
+            },
+            {
+              "lead": "Press Save hours.",
+              "rest": "",
+              "see": "The next two weeks are worked out below."
+            },
+            {
+              "lead": "For a night shift,",
+              "rest": "choose the shifts it runs on, if your shifts are kept in Human resources, and press Save shifts.",
+              "see": "The shifts show on the calendar."
+            }
+          ],
+          "words": [
+            "working hours error",
+            "hours overlap",
+            "night shift",
+            "break too long"
+          ]
+        },
+        {
+          "key": "mfk-cannot-retire",
+          "symptom": "I cannot retire a work centre",
+          "cause": "A work centre with machines still in it stays until they are moved or retired.",
+          "steps": [
+            {
+              "lead": "Move or retire",
+              "rest": "the machines in the work centre.",
+              "see": "The work centre has none left."
+            },
+            {
+              "lead": "Retire the work centre.",
+              "rest": "",
+              "see": "It shows as retired, as it was."
+            }
+          ],
+          "words": [
+            "retire work centre",
+            "machines still in work centre"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "purpose": "Your machines, their hours and their upkeep.",
+      "covers": [
+        "manufacturing/machines/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfm-cannot-leave-use",
+          "symptom": "I cannot take a machine out of use",
+          "cause": "A machine that is running must be stopped before it is taken out of use.",
+          "steps": [
+            {
+              "lead": "Pause or complete",
+              "rest": "the operation it is running.",
+              "see": "The machine is no longer running."
+            },
+            {
+              "lead": "Choose Take out of use from Actions.",
+              "rest": "",
+              "see": "The machine shows as out of use."
+            }
+          ],
+          "words": [
+            "machine out of use",
+            "machine is running",
+            "retire machine",
+            "cannot move machine to another plant"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "purpose": "Tools and fixtures, and who has them.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/people",
+      "purpose": "The people who work on the shop floor, and what they can do.",
+      "covers": [
+        "manufacturing/people/:staffId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfu-person-not-found",
+          "symptom": "I cannot find a person to add",
+          "cause": "Only an active member of staff can be added to the shop floor. Someone who left, or was never added to the staff list, is not offered.",
+          "steps": [
+            {
+              "lead": "Check the person",
+              "rest": "is on the staff list and active, under Human resources, then Staff.",
+              "see": "They show as active."
+            },
+            {
+              "lead": "Press Add a person",
+              "rest": "and choose them.",
+              "see": "They are on the shop floor with the role you give."
+            }
+          ],
+          "words": [
+            "add shop floor person",
+            "staff not listed",
+            "cannot add worker",
+            "person not active"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/reports/dashboards/manufacturing",
+      "purpose": "How production is running: how well the lines are used, what is late and what is short.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/project",
+      "purpose": "How your manufacturing projects are doing against budget and time.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/quality",
+      "purpose": "How well what you make passes its checks, and what is open because it did not.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/maintenance",
+      "purpose": "Which machines are running, which are stopped, and which services are due.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/materials",
+      "purpose": "Whether production has the materials it needs, and what is on its way.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/automation",
+      "purpose": "Rules that act on production without anyone pressing a button.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/audit",
+      "purpose": "Who changed what in manufacturing, and when.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/search",
+      "purpose": "Search across everything in manufacturing.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/production-orders",
+      "purpose": "Production orders with their status, quantity and dates.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/operation-efficiency",
+      "purpose": "How long each step took against how long it should.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/machine-time",
+      "purpose": "How many hours each machine ran, and how many it sat idle.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/automation-log",
+      "purpose": "What manufacturing rules did, and when.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/status",
+      "purpose": "Where each project stands against its plan.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/cost",
+      "purpose": "What each project has cost against its budget.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/profitability",
+      "purpose": "What each project earned after its costs.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/risk",
+      "purpose": "Open project risks, by how serious they are.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/inspections",
+      "purpose": "Inspections done, passed and failed.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/defects",
+      "purpose": "Defects found, by product and cause.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/ncrs",
+      "purpose": "Non-conformance reports and how they were closed.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/scrap",
+      "purpose": "What was scrapped, how much and why.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/downtime",
+      "purpose": "Time machines stood still, and the reasons.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/breakdowns",
+      "purpose": "Breakdowns by machine, with repair time and cost.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/preventive",
+      "purpose": "Planned upkeep done on time and late.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/materials/requirements",
+      "purpose": "The materials needed to meet your production plan.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/materials/late-deliveries",
+      "purpose": "Materials that arrived late or have not arrived.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

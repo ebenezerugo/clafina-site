@@ -1,0 +1,364 @@
+{
+  "kind": "help-use-cases",
+  "module": "banking",
+  "sources": [
+    "content/en/help/guides/banking.json (accounts, transfers, statements, feeds, reconciliation)",
+    "commerce-web src/app/features/liquidity/presentation/cash-flow.component.ts (confirmed cash, expected in and out, adjustments)"
+  ],
+  "story": {
+    "question": "Why use Banking?",
+    "title": "Banking shows where your money is held, and proves the books agree with the bank",
+    "rule": "A balance in the books means little until it matches what the bank says, with the difference explained.",
+    "why": "Your books say what you have. The bank says what you have. Banking is where the two are brought together. You list every place money sits (banks, cash, mobile money, wallets), bring in what the bank reports, match it line by line to the books, and lock the month once someone else agrees.",
+    "steps": [
+      "You add each account where money is held.",
+      "Each account's statement arrives: uploaded, fetched from the bank or sent by it.",
+      "Lines are matched to the books by rule and by hand.",
+      "What differs is explained, and a second person approves and locks the account up to that day."
+    ],
+    "forYou": {
+      "any": "{name} knows its real cash, not just what the books think, across {places}.",
+      "retail": "Match till takings paid into the bank to the books each week and see exactly what is missing.",
+      "wholesale": "Several bank accounts and many transfers: match them once a week and see what is still open.",
+      "restaurant": "Cash takings, card settlements and bank charges are matched, so the till and bank agree.",
+      "hotel": "Card settlements and transfers for bookings are matched to the folios they belong to.",
+      "construction": "Project accounts are matched separately, so each job's cash is clear.",
+      "services": "Keep client payments and expenses matched, so month-end is a short job.",
+      "property": "Rent received and owner payments are matched account by account."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Import last month's bank statement and match it to the books.",
+        "example": "Any business · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Move money between your own accounts without counting it as income.",
+        "example": "Shop · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Pay cash takings into the bank and confirm it on the statement.",
+        "example": "Supermarket · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Lock a reconciled month so nobody changes it by accident.",
+        "example": "Distributor · Onitsha"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "question": "Why list every account?",
+      "title": "Financial accounts list every place your money sits, and what you can really spend",
+      "why": "A bank account, a cash drawer, petty cash, mobile money, a wallet and a card are all places where money is held. Each one is a financial account. Each shows what is available: the book balance, less what is restricted (set aside for a purpose) and what is on its way out. You can also set a minimum balance you want to keep.",
+      "steps": [
+        "You press Add an account and choose the kind: bank, cash, petty cash, mobile money, wallet or card.",
+        "You give its name, currency and details. A card is kept by its last four digits only.",
+        "You choose its ledger account (its place in the books), or let it make one.",
+        "You add a minimum balance and what is restricted if you want. Its card then shows what is available, the book balance and what the bank last said."
+      ],
+      "forYou": {
+        "any": "{name} sees all its cash in one place, in {currency} and others, rather than adding up bank apps by hand.",
+        "retail": "Have an account for each till float and one for the bank, so shortages show where they happen.",
+        "restaurant": "Keep petty cash, tips and the bank account apart.",
+        "construction": "One account per project keeps client money and site cash separate.",
+        "farming": "Keep mobile money, cash for labour and the bank in view together.",
+        "events": "Hold a deposit set aside for an event as restricted, so it is not spent early."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add a mobile money account next to the bank so every balance is in one place.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Set a minimum balance so the account warns you before it runs low.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Add a petty cash account and see who spent from it.",
+          "example": "Restaurant · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Keep a client's advance for one project as restricted money.",
+          "example": "Contractor · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "question": "What is on the Banking page?",
+      "title": "Banking lists your connected banks and the statements that came from them",
+      "why": "A connected bank is one Clafina can get statement lines from. The Banking page shows each bank, its accounts and the statements that arrived, so you can see at once which accounts are up to date and which have gone quiet.",
+      "steps": [
+        "You open Banking and see each connected bank and its accounts.",
+        "You see when each account last received statement lines.",
+        "You open one to look at its statements or to start matching them."
+      ],
+      "forYou": {
+        "any": "{name} sees which accounts are current and which have not had a statement for days.",
+        "wholesale": "With accounts at several banks, see at a glance which one is behind.",
+        "hotel": "See that settlement accounts for card sales have today's lines."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Spot an account that has not received a statement this week.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Open an account's latest statement to start matching.",
+          "example": "Shop · Kigali"
+        },
+        {
+          "for": "wholesale",
+          "text": "Check all five bank accounts have this week's lines before the Friday payment run.",
+          "example": "Distributor · Aba"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "question": "Why record transfers?",
+      "title": "Moving money between your own accounts is not income or spending, and should not look like it",
+      "why": "If you move money from the bank to a mobile money account, you have not earned or spent anything. A transfer records the move so both accounts agree, with any bank fee. While it is on its way, the money sits in a cash in transit account, so nothing disappears and nothing is counted twice.",
+      "steps": [
+        "You press New transfer and choose the kind: between banks, cash into the bank, or cash out of it.",
+        "You choose the account it leaves, the account it arrives in, the amount and any bank fee. Across currencies, you say what arrives.",
+        "You ask for the transfer. Where a policy says so, an approver says yes first.",
+        "You mark it sent with the bank's reference, then mark it arrived and that its leaving is on the statement."
+      ],
+      "forYou": {
+        "any": "{name}'s income and costs are not distorted by money moving between its own accounts.",
+        "retail": "Pay each day's cash takings into the bank, and see which deposit is still on its way.",
+        "restaurant": "Move tips and petty cash around and keep both balances right.",
+        "farming": "Move money from the bank to mobile money to pay seasonal workers.",
+        "property": "Move rent collected into the owner's account and see the fee."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Move money from the bank to a mobile money account and record the fee.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Mark a transfer failed so the money is back in the account it left.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Pay cash takings into the bank and confirm the deposit when the bank shows it.",
+          "example": "Supermarket · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Fund a wages wallet the day before payday.",
+          "example": "Farm · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "question": "Why forecast cash?",
+      "title": "Cash flow shows if you can pay what is coming, before it is due",
+      "why": "Cash is what is confirmed in your books today. Money expected is not cash until its day. The cash flow forecast takes what is in the books and adds what documents say will arrive and leave over the coming weeks, so you can see a shortfall coming. You can add a sum you know about that no invoice shows yet, such as a tax payment.",
+      "steps": [
+        "You open Cash flow and see cash confirmed today, with restricted cash counted apart.",
+        "You see the money the documents say will arrive, and the money they say will leave, over the forecast.",
+        "You add an adjustment for something you know of that no document shows yet.",
+        "You read the weeks where cash would fall short and act before they arrive."
+      ],
+      "forYou": {
+        "any": "{name} finds out about a gap in cash weeks ahead, when it can still delay a payment or chase an invoice.",
+        "retail": "See that the supplier payments due in three weeks are more than the tills will bring in, and plan stock accordingly.",
+        "construction": "See that a stage payment due in four weeks must arrive before the next crew payroll.",
+        "restaurant": "Check that cash covers rent and wages before a slow season.",
+        "farming": "Plan between harvests when income is lumpy and costs are not.",
+        "education": "See the gap between terms when fees stop and salaries do not."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add an expected tax payment as an adjustment and see its effect on the forecast.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Find the week cash falls short and move a payment later.",
+          "example": "Shop · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Plan the lean months before the harvest, with costs that carry on.",
+          "example": "Farm · Kaduna"
+        },
+        {
+          "for": "education",
+          "text": "See whether cash lasts through the holidays when fees stop.",
+          "example": "School · Kampala"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statements",
+      "question": "Why import statements?",
+      "title": "A statement from the bank is the proof of what really moved, and the starting point for matching",
+      "why": "A bank statement is the bank's own list of what went in and out. Clafina brings it in so each line can be matched to your books. Importing is safe to repeat: lines already brought in are left out, so an overlapping file does no harm. The preview checks the lines add up with the opening and closing balances.",
+      "steps": [
+        "You press Import a statement and choose the account and the bank's file.",
+        "For a spreadsheet, you say which column holds the date, description and amounts.",
+        "You check the preview: the lines, which are new, the balances and whether it adds up.",
+        "You import the lines. Those already in are left out."
+      ],
+      "forYou": {
+        "any": "{name} can bring in a month of statements in minutes, and trust that nothing is counted twice.",
+        "retail": "Import the weekly statement for each bank account and match takings.",
+        "wholesale": "Import statements from several banks, each with its own file layout, using a saved column mapping.",
+        "services": "Import a month's statement at close and clear it in one sitting."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Import a bank's spreadsheet and map its columns once for next time.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Import an overlapping file safely, leaving out lines already in.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Import statements for three banks on the same afternoon.",
+          "example": "Distributor · Onitsha"
+        },
+        {
+          "for": "services",
+          "text": "Check that an imported statement adds up to the bank's closing balance.",
+          "example": "Consultancy · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "question": "Why choose how statements arrive?",
+      "title": "A statement feed decides how an account's lines reach Clafina: uploaded, fetched or sent",
+      "why": "Each account can get its statement in a different way. You can upload files yourself, have Clafina fetch them from the bank, let the bank or a system send them as they happen, or take them from the wallet itself. Whatever the way, the lines land waiting to be matched to the books.",
+      "steps": [
+        "You open the account's Actions and choose Statement feed.",
+        "You choose where the statement comes from: uploaded files, the bank (connected), the bank sending it by a key, or the wallet itself.",
+        "For the sending option, you make a key to put in the bank's or system's settings. It is shown once and can only send statement lines.",
+        "You save. Each account can follow its own settings or the organisation's."
+      ],
+      "forYou": {
+        "any": "{name} picks the least work for each account: automatic where the bank allows it, a file where it does not.",
+        "wholesale": "Main bank fetched automatically, a smaller bank uploaded by file.",
+        "retail": "A bank that sends lines as they happen keeps takings matched through the day.",
+        "services": "A wallet's lines come from the wallet itself with no file."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Switch an account from uploaded files to fetched lines once the bank is connected.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Make a key for a payment system and revoke it when the system is retired.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Mix methods: connected bank for one account and files for another.",
+          "example": "Distributor · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "question": "Why reconcile?",
+      "title": "Reconciling proves that the books and the bank say the same, and someone else agrees",
+      "why": "To reconcile is to match the bank's statement to your books, line by line, until the difference is nothing, or fully explained. Lines with the same reference, amount and date are matched for you. What is left is matched by hand or explained: a bank charge becomes an adjustment, money nobody can place goes to Money to identify, a delay is marked as a timing difference. A second person approves it and the account is locked up to that day.",
+      "steps": [
+        "You press Reconcile an account and choose the account and the statement's last day.",
+        "You start it. Lines with the same reference, amount and date are matched for you.",
+        "You match the rest by hand, and press Find exceptions to see what does not agree.",
+        "You resolve each exception: post an adjustment, record money to identify, or mark a timing difference.",
+        "When the difference is nothing, you submit it. Someone else approves and locks the account up to that day."
+      ],
+      "forYou": {
+        "any": "{name} closes each month knowing the bank agrees, and a lock stops anyone changing the past without a reason.",
+        "retail": "Missing takings show as a gap on a specific day, so you can look at that till.",
+        "wholesale": "Many transfers a day are matched by rule, and only the odd ones need a person.",
+        "hotel": "Card settlements arrive net of fees. Reconciling finds the fee and posts it.",
+        "construction": "Each project account is reconciled separately, so each client's money is clear.",
+        "property": "Rent paid on different days is matched to the statement and the lease."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Reconcile the main bank account at month end and lock it.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Reopen a locked reconciliation, with a reason, to correct one line.",
+          "example": "Shop · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Match two hundred statement lines by rule and spend the time on the six that differ.",
+          "example": "Distributor · Aba"
+        },
+        {
+          "for": "hotel",
+          "text": "Post the bank's card fee as an adjustment found in an exception.",
+          "example": "Hotel · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "question": "Why look at every transaction?",
+      "title": "Transactions is every money movement in order, so you can find any one",
+      "why": "When someone asks 'where did this money go', you need one list with everything in date order. Transactions shows each money movement across your accounts, in order, so you can trace a payment from the statement to the invoice or bill it settled.",
+      "steps": [
+        "You open Transactions and see money moving in and out, newest first.",
+        "You filter by account, date or amount to find the one you want.",
+        "You open a line to see what it is tied to: an invoice, a payment, a transfer or an adjustment."
+      ],
+      "forYou": {
+        "any": "{name} answers 'where did that money go' from one list, not from five screens.",
+        "retail": "Trace a day's takings from the till to the bank deposit.",
+        "services": "Find the payment a client says they made and show its date.",
+        "property": "See every payment from a tenant over the year."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Find a payment by its amount and open the invoice it settled.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Answer an auditor by listing every movement on one account for a quarter.",
+          "example": "Shop · Johannesburg"
+        },
+        {
+          "for": "services",
+          "text": "Show a client the date and reference of their last payment.",
+          "example": "Agency · Nairobi"
+        }
+      ]
+    }
+  ]
+}
