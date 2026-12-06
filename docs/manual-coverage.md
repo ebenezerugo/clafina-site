@@ -6,10 +6,10 @@ new gap, and the lists below are the gaps still to write.
 
 | What | Has its entry | Of | Share |
 | --- | ---: | ---: | ---: |
-| Screens of the web app | 813 | 813 | 100 in 100 |
-| Menu pages, listed | 479 | 479 | 100 in 100 |
-| Menu pages, complete | 284 | 479 | 59.3 in 100 |
-| Permissions | 856 | 856 | 100 in 100 |
+| Screens of the web app | 815 | 815 | 100 in 100 |
+| Menu pages, listed | 481 | 481 | 100 in 100 |
+| Menu pages, complete | 287 | 481 | 59.7 in 100 |
+| Permissions | 859 | 859 | 100 in 100 |
 | Refusals | 0 | 0 | 0 in 100 |
 | Phone screens | 25 | 91 | 27.5 in 100 |
 
@@ -276,7 +276,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/network/reports`: how-to, problems
 - `/people/groups`: how-to
 - `/studio`: how-to
-- `/admin/usage-sharing`: how-to, problems
 - `/admin/security`: how-to
 - `/admin/notifications`: how-to, problems
 - `/admin/integrations`: how-to
@@ -288,7 +287,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Permissions with no line
 
-0 of 856.
+0 of 859.
 
 ## Refusals with no fix
 
