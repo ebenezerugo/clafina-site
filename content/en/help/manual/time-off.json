@@ -42,12 +42,12 @@
     {
       "page": "/hr/leave/requests",
       "purpose": "Leave people have asked for, to approve or decline.",
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-06",
       "troubles": [
         {
           "key": "leave-not-accepted",
           "symptom": "My leave request is not accepted",
-          "cause": "A leave request is checked against the person's balance and other leave, against the notice your settings ask for, and against the most days at a time. Leave is taken from one year's entitlement, so a request across two years is made once for each year.",
+          "cause": "A leave request is checked against the person's balance and other leave, against the notice your settings ask for, and against the most days at a time. It is also checked against the kind's rules: a kind only for women or men, or one that opens after some months of service, is refused in one line saying why. Leave is taken from one year's entitlement, so a request across two years is made once for each year. For a kind given a twelfth each month, only what has built up by the leave's first day can be asked for.",
           "steps": [
             {
               "lead": "Open Balances, under Time off,",
@@ -69,7 +69,73 @@
             "not enough leave",
             "leave refused",
             "insufficient balance",
-            "notice period leave"
+            "notice period leave",
+            "not eligible",
+            "paternity leave refused",
+            "maternity leave",
+            "months of service"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/leave/away",
+      "purpose": "A month of leave by person: approved leave and leave waiting for a decision, the days off and the holidays, for a department, team or place.",
+      "lastChecked": "2026-12-06",
+      "words": [
+        {
+          "word": "Approved",
+          "meaning": "A filled day: leave that was approved."
+        },
+        {
+          "word": "Waiting for a decision",
+          "meaning": "An outlined day: leave asked for that no one has approved or refused yet."
+        },
+        {
+          "word": "½",
+          "meaning": "Half of that day is taken."
+        },
+        {
+          "word": "Day off or holiday",
+          "meaning": "A shaded day: not a working day of your week, or a public holiday. Leave does not count it."
+        }
+      ],
+      "numbers": [
+        {
+          "name": "Away",
+          "how": "For each person, the approved days of leave in the month, counted as leave is counted: working days that are not a holiday where they work. A request that runs into the next month counts only its days in this one."
+        },
+        {
+          "name": "Waiting",
+          "how": "The days in the month of leave still waiting for a decision. They are not in Away until approved."
+        },
+        {
+          "name": "People, days away (above the grid)",
+          "how": "How many people have leave in the month under the filters chosen, with their approved and waiting days added up."
+        }
+      ],
+      "questions": [
+        {
+          "key": "whos-away-month",
+          "question": "See who is away this month",
+          "answer": "Open Who's away, under Time off. Each person with leave in the month has a row and each day a column. Use the arrows to move a month, This month to come back, and Department, Team or Place to see only those people.",
+          "words": [
+            "team calendar",
+            "leave calendar",
+            "who is off",
+            "out of office",
+            "absence calendar",
+            "holiday planner"
+          ]
+        },
+        {
+          "key": "whos-away-missing-person",
+          "question": "Someone on leave is not on Who's away",
+          "answer": "Who's away lists leave that is approved or waiting for a decision. Refused and cancelled leave is left out, and so is leave that falls only on days off or holidays. A person kept at a place you may not see is left out too.",
+          "words": [
+            "missing from calendar",
+            "leave not showing",
+            "not on who's away"
           ]
         }
       ]
@@ -77,41 +143,179 @@
     {
       "page": "/hr/leave/entitlements",
       "purpose": "How much leave each person has and has taken.",
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-06",
       "troubles": [
         {
           "key": "no-leave-days",
           "symptom": "A person has no leave days",
-          "cause": "Leave days are given for each year. Only people with no entitlement yet get one when you give the year's leave, so people who joined later need it again.",
+          "cause": "Leave days are given for each year, and only to people the kind is for. Someone who joined after the year's leave was given needs it given again.",
           "steps": [
             {
-              "lead": "Open Balances, under Time off,",
-              "rest": "and choose the year.",
-              "see": "The people and their days are listed."
+              "lead": "Open the person's page",
+              "rest": "and the Leave tab, or Balances under Time off.",
+              "see": "Their days for the year show, or nothing."
             },
             {
-              "lead": "Press Give the year's leave to everyone.",
-              "rest": "",
-              "see": "Each person with none gets each kind's days, plus what they carry over."
+              "lead": "Press Give the year's leave",
+              "rest": "on their Leave tab, or Give the year's leave to everyone on Balances.",
+              "see": "They get each kind they qualify for: their share of the year if they joined or leave during it, plus what they carry over."
             },
             {
-              "lead": "To correct leave that has begun,",
-              "rest": "change the entitlement rather than cancelling it.",
-              "see": "The days left change."
+              "lead": "If a kind is still missing,",
+              "rest": "open Kinds of leave and read its rules: it may be only for women or men, or for one contract type.",
+              "see": "The Rules column says who each kind is for."
             }
           ],
           "words": [
             "no leave balance",
             "entitlement missing",
-            "new joiner leave"
+            "new joiner leave",
+            "joiner prorated",
+            "leaver leave",
+            "part year leave"
           ]
+        },
+        {
+          "key": "leave-share-wrong",
+          "symptom": "A joiner or leaver has the whole year's leave",
+          "cause": "Their entitlement was given before their first or last day was recorded, or its days were set by hand, or the kind is not prorated.",
+          "steps": [
+            {
+              "lead": "Check their first day",
+              "rest": "and, for a leaver, their last day on their page.",
+              "see": "The dates are right."
+            },
+            {
+              "lead": "Open Kinds of leave",
+              "rest": "and check the kind says Joiners and leavers get their share of the year.",
+              "see": "The Rules column does not say not prorated."
+            },
+            {
+              "lead": "Press Give the year's leave",
+              "rest": "on their Leave tab.",
+              "see": "Their days are worked out again. Days set by hand are kept: change them by hand."
+            }
+          ],
+          "words": [
+            "prorate",
+            "pro rata leave",
+            "joiner too much leave",
+            "leaver leave share"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Given",
+          "meaning": "The days of the kind for the year, plus what was carried over from last year. Someone who joined or left during the year is given their share."
+        },
+        {
+          "word": "Built up",
+          "meaning": "For a kind given a twelfth each month: the days built up so far this year. Only these can be asked for."
+        },
+        {
+          "word": "Set by hand",
+          "meaning": "The days were changed by hand. Giving the year's leave again keeps them."
+        }
+      ],
+      "numbers": [
+        {
+          "name": "Given (a joiner's or leaver's share)",
+          "how": "The kind's days a year times the share of the year they work here: each month a twelfth, a month worked in part by its days. Rounded to the nearest half day, or whole day if the kind says so. Someone who joined on 2 February gets 27 of February's 28 days and ten whole months: 20 days × 10.96 ÷ 12 = 18.27, so 18.5."
+        },
+        {
+          "name": "Can still ask for",
+          "how": "Built up (all of it for a kind given at once) plus carried over, less taken, less what is waiting for a decision."
         }
       ]
     },
     {
       "page": "/hr/leave/categories",
       "purpose": "The kinds of leave and the rules for each.",
-      "lastChecked": "2026-12-02"
+      "lastChecked": "2026-12-06",
+      "words": [
+        {
+          "word": "For",
+          "meaning": "Everyone, women only or men only. People the kind is not for are not given it and cannot ask for it."
+        },
+        {
+          "word": "Months of service before it can be taken",
+          "meaning": "Leave of this kind can only start once the person has worked here that long, counted from their first day."
+        },
+        {
+          "word": "Only these contract types",
+          "meaning": "The kind goes only to people with a contract in force of one of these types, such as Full-time. Empty: everyone."
+        },
+        {
+          "word": "Joiners and leavers get their share of the year",
+          "meaning": "Someone who joins or leaves during the year gets that part of the year's days. Leave it off for kinds such as sick leave that everyone gets whole."
+        },
+        {
+          "word": "Round their share to",
+          "meaning": "The nearest half day or whole day. A share exactly between rounds up."
+        },
+        {
+          "word": "Given",
+          "meaning": "All at once for the year, or a twelfth each month, from the first day of each month worked."
+        }
+      ],
+      "questions": [
+        {
+          "key": "leave-kind-for-women-or-men",
+          "question": "Give maternity leave only to women and paternity leave only to men",
+          "answer": "Open Kinds of leave, change the kind and choose Women only or Men only under For. Then give the year's leave again on Balances: people it is not for are not given it, and those who hold it with nothing taken lose it. A person whose record has no gender is not given a kind for women or men only.",
+          "words": [
+            "maternity",
+            "paternity",
+            "gender",
+            "women only",
+            "men only",
+            "eligibility"
+          ]
+        },
+        {
+          "key": "leave-builds-up-monthly",
+          "question": "Let leave build up month by month",
+          "answer": "Open Kinds of leave, change the kind and choose A twelfth each month under Given. Each person then builds up a twelfth of their days on the first of each month they work, and can ask only for what has built up by the leave's first day.",
+          "words": [
+            "accrual",
+            "accrue",
+            "monthly leave",
+            "earned leave"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "leave-kind-not-given",
+          "symptom": "Someone is not given a kind of leave, or is refused it",
+          "cause": "The kind has rules on who it is for: women or men only, a contract type, or months of service before it can be taken. The refusal says which.",
+          "steps": [
+            {
+              "lead": "Open Kinds of leave",
+              "rest": "and read the kind's Rules.",
+              "see": "Who it is for and when it opens show."
+            },
+            {
+              "lead": "Check the person's page",
+              "rest": "for their gender, first day and contract.",
+              "see": "Their record matches the rule, or shows what is missing."
+            },
+            {
+              "lead": "Give the year's leave again",
+              "rest": "on their Leave tab once the record is right.",
+              "see": "The kind is given to them."
+            }
+          ],
+          "words": [
+            "not eligible for leave",
+            "paternity missing",
+            "leave kind missing",
+            "only for male staff",
+            "opens after months of service"
+          ]
+        }
+      ]
     }
   ]
 }
