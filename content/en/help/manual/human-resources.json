@@ -478,8 +478,89 @@
       "lastChecked": "2026-12-02"
     },
     {
+      "page": "/hr/payroll",
+      "purpose": "Where each period stands, and its next step.",
+      "questions": [
+        {
+          "key": "how-payroll-works",
+          "question": "How does payroll work, from start to finish?",
+          "answer": "Human resources › Run payroll. Set up once: make a pay group (how often and in what currency people are paid), give each person that pay group on their staff record and a salary in Salary structures, then make the year's periods. Then, for each period: Start the run, Calculate it, review each person's pay and Approve it, then Pay it, which posts the cost to the books and makes each person's payslip. Last, Remit pays PAYE and pension over to the revenue service and the pension administrator. Each period shows where it stands and the one next step.",
+          "words": [
+            "payroll",
+            "how payroll works",
+            "run payroll",
+            "pay staff",
+            "salaries",
+            "payroll steps"
+          ]
+        },
+        {
+          "key": "payroll-next-step",
+          "question": "What do I do next on payroll?",
+          "answer": "Open Human resources › Run payroll. The period to work on is marked, and its button is the next step: Start the run, Calculate, Review, Pay, or Remit PAYE and pension. A period marked Done has nothing left.",
+          "words": [
+            "next step payroll",
+            "payroll to do",
+            "what is left payroll"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "group-has-no-people",
+          "symptom": "A pay group says no one is in the group",
+          "cause": "Nobody's staff record names that pay group, so a run for it would pay nobody.",
+          "steps": [
+            {
+              "lead": "Open Staff",
+              "rest": "and open each person to be paid in the group.",
+              "see": "Their staff record opens."
+            },
+            {
+              "lead": "Edit the record",
+              "rest": "and choose the pay group.",
+              "see": "Run payroll counts them in the group."
+            },
+            {
+              "lead": "Give each a salary",
+              "rest": "in Salary structures, if they have none.",
+              "see": "They show with a salary today."
+            }
+          ],
+          "words": [
+            "no one in pay group",
+            "empty pay group",
+            "nobody to pay"
+          ]
+        },
+        {
+          "key": "no-periods-for-year",
+          "symptom": "A pay group has no periods for the year",
+          "cause": "Runs pay one group for one period, and the year's periods are made once per group.",
+          "steps": [
+            {
+              "lead": "Open Payroll periods",
+              "rest": "and press Make a year's periods.",
+              "see": "A form asks for the pay group and the year."
+            },
+            {
+              "lead": "Choose the group and year",
+              "rest": "and press Make the periods.",
+              "see": "Each period of the year is listed with its pay date."
+            }
+          ],
+          "words": [
+            "no payroll periods",
+            "make periods",
+            "payroll year"
+          ]
+        }
+      ]
+    },
+    {
       "page": "/hr/payroll/runs",
-      "purpose": "Pay runs: calculate, approve and pay everyone.",
+      "purpose": "Every payroll run, latest first.",
       "covers": [
         "hr/payroll/runs/:id"
       ],
@@ -498,7 +579,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-06",
       "troubles": [
         {
           "key": "run-exists",
@@ -524,7 +605,7 @@
         {
           "key": "run-step-missing",
           "symptom": "I cannot approve or pay a run",
-          "cause": "A run moves in order: it must be calculated before it is approved, and approved before it is paid.",
+          "cause": "A run moves in order: calculated, then approved, then paid, then its PAYE and pension remitted. A run with nothing to pay is never approved or paid.",
           "steps": [
             {
               "lead": "Open the run",
@@ -546,6 +627,34 @@
             "cannot pay payroll",
             "approve payroll",
             "run must be calculated"
+          ]
+        },
+        {
+          "key": "nothing-to-pay",
+          "symptom": "A run says nothing to pay, and offers no Approve or Pay",
+          "cause": "The run's gross is zero: no one in the pay group has pay for the period, because nobody is in the group or nobody has a salary in force. A run that pays nobody is never approved or paid, so nothing reaches the books or the payslips.",
+          "steps": [
+            {
+              "lead": "Open Run payroll",
+              "rest": "and read the Set up once list.",
+              "see": "It says which group has no one in it."
+            },
+            {
+              "lead": "Give people the pay group and a salary,",
+              "rest": "on their staff record and in Salary structures.",
+              "see": "The group shows its people."
+            },
+            {
+              "lead": "Open the run",
+              "rest": "and press Calculate again.",
+              "see": "Each person's pay appears, and Approve this run is offered."
+            }
+          ],
+          "words": [
+            "nothing to pay",
+            "payroll zero",
+            "run paid zero",
+            "empty payroll run"
           ]
         },
         {
