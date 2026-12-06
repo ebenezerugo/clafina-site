@@ -6,10 +6,10 @@ new gap, and the lists below are the gaps still to write.
 
 | What | Has its entry | Of | Share |
 | --- | ---: | ---: | ---: |
-| Screens of the web app | 797 | 797 | 100 in 100 |
-| Menu pages, listed | 464 | 464 | 100 in 100 |
-| Menu pages, complete | 273 | 464 | 58.8 in 100 |
-| Permissions | 836 | 836 | 100 in 100 |
+| Screens of the web app | 813 | 813 | 100 in 100 |
+| Menu pages, listed | 479 | 479 | 100 in 100 |
+| Menu pages, complete | 284 | 479 | 59.3 in 100 |
+| Permissions | 856 | 856 | 100 in 100 |
 | Refusals | 0 | 0 | 0 in 100 |
 | Phone screens | 25 | 91 | 27.5 in 100 |
 
@@ -93,6 +93,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/mail`: how-to
 - `/sales/home`: how-to, problems
 - `/sales/gift-cards`: how-to
+- `/sales/laybys`: how-to, problems
 - `/sales/gift-cards/expired`: how-to
 - `/pricing`: how-to
 - `/tax`: how-to
@@ -187,7 +188,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/client-records/consent-settings`: how-to
 - `/farm/home`: how-to
 - `/farm/fields`: how-to
-- `/farm/calendar`: how-to
 - `/farm/animals`: how-to
 - `/farm/vaccinations`: how-to
 - `/farm/outgrowers`: how-to
@@ -228,17 +228,21 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/insights/operations`: how-to, problems
 - `/insights/risk`: problems
 - `/insights/forecast`: how-to, problems
-- `/hr/departments`: problems
+- `/people/directory`: how-to
 - `/hr/teams`: how-to, problems
 - `/hr/job-functions`: how-to, problems
+- `/hr/leave/away`: problems
+- `/hr/leave/entitlements`: how-to
 - `/hr/rota`: how-to
 - `/hr/shifts`: how-to, problems
-- `/hr/leave/entitlements`: how-to
-- `/hr/leave/categories`: problems
+- `/hr/feedback`: how-to
 - `/hr/performance/goals`: how-to, problems
 - `/hr/performance/competencies`: how-to, problems
+- `/hr/payroll`: how-to
 - `/hr/payroll/payslips`: how-to
 - `/hr/payroll/periods`: how-to
+- `/hr/commission`: how-to, problems
+- `/hr/commission/rules`: how-to, problems
 - `/hr/payroll/components`: how-to
 - `/hr/payroll/grades`: how-to, problems
 - `/hr/payroll/tax-tables`: how-to, problems
@@ -284,7 +288,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Permissions with no line
 
-0 of 836.
+0 of 856.
 
 ## Refusals with no fix
 
