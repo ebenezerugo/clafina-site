@@ -281,6 +281,105 @@
       ]
     },
     {
+      "page": "/inventory/lots",
+      "purpose": "Each lot you hold at each place, when it expires and what it cost; the lots to sell first or write down.",
+      "questions": [
+        {
+          "key": "lots-what-is-a-lot",
+          "question": "Keep stock by lot",
+          "answer": "Set an item's How its units are told apart to By batch, or put it in an inventory type that is Tracked by lot, so new items of that type start tracked by lot. Each delivery then keeps its lot number, its expiry and its own cost. Lots and expiry lists what is left of each lot at each place, at that cost.",
+          "words": [
+            "lot",
+            "batch",
+            "expiry",
+            "best before",
+            "tracked by lot",
+            "perishable"
+          ]
+        },
+        {
+          "key": "lots-which-lot-leaves",
+          "question": "Which lot is sold or sent first",
+          "answer": "The lot that expires soonest leaves first. On an invoice or a transfer, a line can name another lot in Lot; that lot leaves at its own cost, and goes on to the other place with its number and expiry.",
+          "words": [
+            "pick a lot",
+            "first expired first out",
+            "fefo",
+            "choose lot on invoice",
+            "lot on transfer"
+          ]
+        },
+        {
+          "key": "lots-cost",
+          "question": "What a lot is worth",
+          "answer": "Cost each is what that lot came in at. An item tracked by lot is costed lot by lot, so a sale from a dearer lot costs more. Value is what is held times that cost. Items costed at the average still show their lots, but sell at the average.",
+          "words": [
+            "lot cost",
+            "value by lot",
+            "average cost"
+          ]
+        },
+        {
+          "key": "lots-write-down",
+          "question": "Find lots to write down",
+          "answer": "Choose Expired, or Expiring within 30 or 90 days. The list shows those lots, soonest first, with what they are worth at their own cost. A stock correction that takes stock out takes the lot that expires soonest first, so expired lots go first, at their own cost.",
+          "words": [
+            "expired stock",
+            "write off expired",
+            "near expiry",
+            "expiring soon",
+            "write down"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "lots-not-listed",
+          "symptom": "An item's lots are not listed",
+          "cause": "Only deliveries received with a lot number show a lot. Stock received before the item was tracked by lot, or received without a number, shows as No lot.",
+          "steps": [
+            {
+              "lead": "Open the item",
+              "rest": "and set How its units are told apart to By batch.",
+              "see": "The item is tracked by lot."
+            },
+            {
+              "lead": "Enter the lot number and expiry",
+              "rest": "when you next receive it.",
+              "see": "The lot is listed with its expiry and cost."
+            }
+          ],
+          "words": [
+            "no lot",
+            "lot missing",
+            "batch not showing"
+          ]
+        },
+        {
+          "key": "lots-no-picker",
+          "symptom": "There is no Lot to choose on an invoice line",
+          "cause": "Lot shows only on an invoice, for an item held in named lots at the invoice's place, and only to someone who may read stock there. Without it the lot that expires soonest leaves.",
+          "steps": [
+            {
+              "lead": "Choose the place",
+              "rest": "on the invoice.",
+              "see": "Lot appears under each line whose item is held in lots there."
+            },
+            {
+              "lead": "Ask for stock reading",
+              "rest": "at that place, if it still does not show.",
+              "see": "Lot appears."
+            }
+          ],
+          "words": [
+            "cannot choose lot",
+            "lot picker missing"
+          ]
+        }
+      ]
+    },
+    {
       "page": "/inventory/levels",
       "purpose": "When each item should be bought again, and how much.",
       "questions": [
@@ -612,7 +711,7 @@
     {
       "page": "/inventory/types",
       "purpose": "Kinds of stock, such as sellable, damaged or held for production.",
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-06",
       "troubles": [
         {
           "key": "type-cannot-change",
@@ -655,6 +754,19 @@
           "words": [
             "type hidden",
             "nothing new goes into it"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "types-tracked-by-lot",
+          "question": "Start new items tracked by lot",
+          "answer": "Add a kind of your own with Tracked by lot on, for food, drink, medicine or anything with an expiry. A new item put in it starts tracked by lot, and you can still change that on the item.",
+          "words": [
+            "tracked by lot",
+            "lot by default",
+            "perishable type",
+            "expiry items"
           ]
         }
       ]
