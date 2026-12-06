@@ -114,6 +114,7 @@ export const ROUTES = [
   r('legal-cookies', '/legal/cookies/', 'legal', true),
   r('legal-acceptable-use', '/legal/acceptable-use/', 'legal', true),
   r('legal-dpa', '/legal/data-processing/', 'legal', true),
+  r('legal-data-deletion', '/legal/data-deletion/', 'legal', true),
 ] as const satisfies readonly RouteDef[];
 
 export type RouteId = (typeof ROUTES)[number]['id'];
