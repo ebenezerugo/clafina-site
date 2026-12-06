@@ -39,7 +39,7 @@
       "covers": [
         "farm/fields/:id"
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-06",
       "troubles": [
         {
           "key": "field-not-on-map",
@@ -49,12 +49,17 @@
             {
               "lead": "Open the field",
               "rest": "from the list.",
-              "see": "Its details and the boundary tools."
+              "see": "The Boundary card says No boundary yet."
             },
             {
-              "lead": "Press Draw the boundary",
-              "rest": "and click each corner in order, then press Save the boundary.",
-              "see": "The area shows beside the area on the title."
+              "lead": "Press Mark the boundary",
+              "rest": "and choose Draw on the map.",
+              "see": "The map, with a hint: click the first corner of the field."
+            },
+            {
+              "lead": "Click each corner in order,",
+              "rest": "then click the first corner again to finish, and press Save the boundary.",
+              "see": "The area drawn beside the area on the title."
             },
             {
               "lead": "Open the map again.",
@@ -68,6 +73,100 @@
             "map empty",
             "draw field"
           ]
+        },
+        {
+          "key": "field-boundary-ways",
+          "symptom": "I don't know which way to mark the boundary",
+          "cause": "Mark the boundary offers three ways. Draw on the map when you can see the field's edge on the map. Walk it when you are at the field. Upload a map file when you already have the outline from another mapping tool or a surveyor.",
+          "steps": [
+            {
+              "lead": "Press Mark the boundary,",
+              "rest": "or Change the boundary on a field that has one.",
+              "see": "Three ways, each with one line on what it is for."
+            },
+            {
+              "lead": "Draw on the map:",
+              "rest": "click each corner; the area shows from the third corner. Undo takes back the last corner and Clear starts again.",
+              "see": "The shape fills as you go."
+            },
+            {
+              "lead": "Walk it with the phone:",
+              "rest": "stand at each corner and press Add where I am, or open Paste coordinates and paste one latitude, longitude a line, such as 6.96620, 3.67920.",
+              "see": "The corners on the map and the area so far."
+            },
+            {
+              "lead": "Upload a map file:",
+              "rest": "choose a GeoJSON (.geojson, .json) or KML (.kml) file holding the field outline.",
+              "see": "The outline on the map and its area, before you save."
+            },
+            {
+              "lead": "Press Save the boundary.",
+              "rest": "",
+              "see": "The area drawn beside the area on the title."
+            }
+          ],
+          "words": [
+            "draw boundary",
+            "walk boundary",
+            "import boundary",
+            "kml",
+            "geojson",
+            "gps points",
+            "mark field edge",
+            "how to draw a field"
+          ]
+        },
+        {
+          "key": "field-area-against-title",
+          "symptom": "The drawn area is not the area on the title",
+          "cause": "The Boundary card compares the area you marked with the area on the title or lease, both to one decimal. The line turns amber only when they differ by more than a twentieth of the title.",
+          "steps": [
+            {
+              "lead": "Check the corners",
+              "rest": "with Change the boundary: a corner clicked off the field's edge adds or takes away area.",
+              "see": "The area updates as you move corners."
+            },
+            {
+              "lead": "Or correct the title area",
+              "rest": "with Change details, if the title figure was typed wrong.",
+              "see": "The two figures agree."
+            }
+          ],
+          "words": [
+            "area does not match title",
+            "larger than the title",
+            "smaller than the title",
+            "hectares wrong"
+          ]
+        },
+        {
+          "key": "field-boundary-input-refused",
+          "symptom": "The pasted points, my location or the file are not taken",
+          "cause": "Each pasted line must be one latitude, longitude pair; your location needs the browser's permission; a file must be GeoJSON or KML holding exactly one field outline.",
+          "steps": [
+            {
+              "lead": "Read the line under the box:",
+              "rest": "it names the first line that is not a latitude, longitude pair. Fix or remove that line.",
+              "see": "How many points were read."
+            },
+            {
+              "lead": "Allow location",
+              "rest": "for Clafina in the browser, or paste the points instead.",
+              "see": "Add where I am adds a corner."
+            },
+            {
+              "lead": "For a file,",
+              "rest": "export just the one field from your mapping tool, as GeoJSON or KML.",
+              "see": "The outline shows on the map before you save."
+            }
+          ],
+          "words": [
+            "pasted coordinates rejected",
+            "location could not be read",
+            "file not accepted",
+            "no field outline in file",
+            "shapefile"
+          ]
         }
       ]
     },
@@ -79,7 +178,7 @@
         "farm/tasks/pay-lines",
         "farm/tasks/types"
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-06",
       "troubles": [
         {
           "key": "work-no-pay-line",
@@ -124,34 +223,231 @@
             "cancel farm task",
             "task stuck"
           ]
+        },
+        {
+          "key": "farm-page-not-read",
+          "symptom": "The page says it could not be read",
+          "cause": "Clafina did not answer, so nothing on the page could be read. Several parts failing for the same reason are said once, with one Retry. Rows read earlier stay on the screen.",
+          "steps": [
+            {
+              "lead": "Press Retry",
+              "rest": "on the line at the top of the page.",
+              "see": "Every part of the page is read again."
+            },
+            {
+              "lead": "If it still fails,",
+              "rest": "check your connection and try again in a minute.",
+              "see": "The figures and rows come back."
+            }
+          ],
+          "words": [
+            "could not be read",
+            "page not loading",
+            "retry",
+            "showing what was read earlier"
+          ]
         }
       ]
     },
     {
       "page": "/farm/calendar",
-      "purpose": "Planned and finished work on every field, by day.",
-      "lastChecked": "2026-12-02",
+      "purpose": "Plan and follow the work on every field by day: what is planned, in progress, done or late, who does it, and the weather it meets.",
+      "lastChecked": "2026-12-06",
+      "questions": [
+        {
+          "key": "calendar-plan-work",
+          "question": "Plan work on a field for a day",
+          "answer": "Press an empty day in the field's row, or Plan work at the top.",
+          "steps": [
+            {
+              "lead": "Press an empty day",
+              "rest": " in the field's row (on a phone, press Plan work at the top)."
+            },
+            {
+              "lead": "New task opens",
+              "rest": " with that field and day filled in. Say what is to be done and how it is paid."
+            },
+            {
+              "lead": "Press Make the task",
+              "rest": ". It lands on its days in the calendar."
+            }
+          ],
+          "words": [
+            "plan work",
+            "new task",
+            "schedule work",
+            "add task to calendar"
+          ]
+        },
+        {
+          "key": "calendar-open-task",
+          "question": "See or change a task from the calendar",
+          "answer": "Rest on a task's name for a quick look, or press the task to open it beside the calendar.",
+          "steps": [
+            {
+              "lead": "Rest on the task's name",
+              "rest": " for a quick look: its state, field and dates."
+            },
+            {
+              "lead": "Press the task",
+              "rest": " to open it beside the calendar. Open full page to change it."
+            }
+          ],
+          "words": [
+            "task details",
+            "edit task",
+            "open task"
+          ]
+        },
+        {
+          "key": "calendar-move-around",
+          "question": "See another week, two weeks or a month",
+          "answer": "Use the arrows, Today and the date at the top; choose 1 week, 2 weeks or Month.",
+          "steps": [
+            {
+              "lead": "Press the arrows",
+              "rest": " to go back or forward, or pick a day in the date box."
+            },
+            {
+              "lead": "Press Today",
+              "rest": " to come back to this week."
+            },
+            {
+              "lead": "Choose 1 week, 2 weeks or Month",
+              "rest": " for how much to show."
+            }
+          ],
+          "words": [
+            "next week",
+            "last month",
+            "month view",
+            "go to date"
+          ]
+        },
+        {
+          "key": "calendar-by-team",
+          "question": "See each team's work",
+          "answer": "Press By team. Each row is a team, and each task says its field.",
+          "words": [
+            "team schedule",
+            "crew",
+            "who is working"
+          ]
+        },
+        {
+          "key": "calendar-find-late",
+          "question": "Find late or clashing work",
+          "answer": "Press Overdue or Clashes above the calendar to show only that work. Needs attention, under the calendar, lists each one.",
+          "words": [
+            "overdue",
+            "late work",
+            "double booked",
+            "clash",
+            "conflict"
+          ]
+        },
+        {
+          "key": "calendar-move-spray",
+          "question": "Move a spray that meets rain",
+          "answer": "Under Needs attention, press Move to beside the spray. It moves to the nearest dry day in the forecast.",
+          "words": [
+            "rain",
+            "spray",
+            "weather",
+            "reschedule spray"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Planned",
+          "meaning": "Work that has not started. Its block has a dashed line."
+        },
+        {
+          "word": "In progress",
+          "meaning": "Work that has started and is not finished."
+        },
+        {
+          "word": "Done",
+          "meaning": "Work that is finished. Its block is green."
+        },
+        {
+          "word": "Overdue",
+          "meaning": "Work not finished by its last day. Its block is red and it is listed under Needs attention."
+        },
+        {
+          "word": "Clashes",
+          "meaning": "Two unfinished tasks on the same field, or for the same team, on the same days."
+        },
+        {
+          "word": "No spraying",
+          "meaning": "The spray can under a day's weather: rain is forecast too soon after it for a spray to work."
+        },
+        {
+          "word": "Arrows on a block",
+          "meaning": "The work started before, or runs on after, the days shown."
+        }
+      ],
       "troubles": [
         {
           "key": "calendar-empty",
-          "symptom": "Nothing is planned in the calendar window",
+          "symptom": "Nothing is planned in the calendar",
           "cause": "The calendar shows tasks. They come from a season's plan or from tasks you make.",
           "steps": [
             {
-              "lead": "Start a season",
-              "rest": "from Seasons, with a crop plan.",
-              "see": "Its steps of work are made into tasks from the planting day."
+              "lead": "Press Plan work",
+              "rest": " at the top, or in the empty calendar.",
+              "see": "New task opens; the task lands on its days."
             },
             {
-              "lead": "Or press New task",
-              "rest": "on Tasks and work.",
-              "see": "The task lands on its day."
+              "lead": "Or start a season",
+              "rest": " from Seasons, with a crop plan.",
+              "see": "Its steps of work are made into tasks from the planting day."
             }
           ],
           "words": [
             "calendar blank",
             "no work planned",
             "farm calendar empty"
+          ]
+        },
+        {
+          "key": "calendar-filtered",
+          "symptom": "A task I expect is not on the calendar",
+          "cause": "A kind of work or a state is chosen above the calendar, or another farm is picked.",
+          "steps": [
+            {
+              "lead": "Press Clear filters",
+              "rest": ", or choose All kinds of work and press the chosen states again.",
+              "see": "Every task in those days shows."
+            },
+            {
+              "lead": "Choose All farms",
+              "rest": " in the farm box.",
+              "see": "Work on every farm you can see shows."
+            }
+          ],
+          "words": [
+            "task missing",
+            "task not showing",
+            "filter"
+          ]
+        },
+        {
+          "key": "calendar-no-weather",
+          "symptom": "No weather shows on the calendar",
+          "cause": "The weather comes from where the farm's fields are. A farm with no field drawn has no place yet.",
+          "steps": [
+            {
+              "lead": "Draw a field",
+              "rest": " on Fields, on the map.",
+              "see": "The farm's forecast shows on the calendar within a few minutes."
+            }
+          ],
+          "words": [
+            "no forecast",
+            "weather missing",
+            "rain forecast"
           ]
         }
       ]
@@ -629,7 +925,7 @@
       "covers": [
         "farm/outgrowers/:id"
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-06",
       "troubles": [
         {
           "key": "advance-waits",
@@ -651,6 +947,34 @@
             "advance pending approval",
             "over limit advance",
             "inputs not issued"
+          ]
+        },
+        {
+          "key": "grower-no-bank",
+          "symptom": "A grower shows No bank details, or is held at a payment run",
+          "cause": "A grower is paid into the account on their supplier's payee, where Finance keeps every bank account. Until an account is added there and approved, a payment run holds the grower. An account moved from an older grower record needs its bank chosen first.",
+          "steps": [
+            {
+              "lead": "Open the grower",
+              "rest": "and press Bank details.",
+              "see": "The payee, with any account by its last four digits."
+            },
+            {
+              "lead": "Add the account,",
+              "rest": "or change one that says choose the bank, and save it.",
+              "see": "The account, waiting for approval if your business approves new accounts."
+            },
+            {
+              "lead": "Ask someone allowed to approve payees",
+              "rest": "to approve it, then draft the run again.",
+              "see": "Paid to shows the bank, and the grower is ready to be paid."
+            }
+          ],
+          "words": [
+            "no payout details",
+            "grower bank account",
+            "grower held payment run",
+            "change grower account"
           ]
         }
       ]
