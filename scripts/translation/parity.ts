@@ -9,9 +9,12 @@ const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v =
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const count = (text: string, term: string) =>
   text.match(new RegExp(String.raw`(?<![\p{L}\p{N}_])${escape(term)}(?![\p{L}\p{N}_])`, 'gu'))?.length ?? 0;
-/** Each English term as a pattern for a whole phrase in any case, each word singular or plural (bills of materials). */
+/**
+ * Each English term as a pattern for a whole phrase in any case, each word singular or plural (bills of materials),
+ * its words apart or joined by hyphens (point-of-sale).
+ */
 const termPattern = (term: string) => new RegExp(String.raw`(?<![\p{L}\p{N}_])${term.split(/\s+/)
-  .map((w) => (w.endsWith('y') ? `${escape(w.slice(0, -1))}(?:y|ies)` : `${escape(w)}(?:s|es)?`)).join(String.raw`\s+`)}(?![\p{L}\p{N}_])`, 'giu');
+  .map((w) => (w.endsWith('y') ? `${escape(w.slice(0, -1))}(?:y|ies)` : `${escape(w)}(?:s|es)?`)).join(String.raw`(?:\s+|-)`)}(?![\p{L}\p{N}_])`, 'giu');
 /** Lower case, without accents, one kind of apostrophe. */
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’ʼ]/g, "'").toLocaleLowerCase();
 /** The approved word as a pattern for folded text, each of its words free to take an ending (factures, bons de commande). */

@@ -91,6 +91,12 @@ describe('approved terms', () => {
     expect(parity({ a: 'A bank transfer, then a stock transfer.' }, { a: 'Un virement, puis un mouvement.' }, 'fr/x.json', nt, { terms: t }).warnings)
       .toEqual(['fr/x.json a has "transfer" but not "transfert"']);
   });
+  it('finds a phrase whose words the English joins with hyphens', () => {
+    const t = { 'point of sale': 'point de vente' };
+    expect(parity({ a: 'A point-of-sale screen.' }, { a: 'Un écran de caisse.' }, 'fr/x.json', nt, { terms: t }).warnings)
+      .toEqual(['fr/x.json a has "point of sale" but not "point de vente"']);
+    expect(parity({ a: 'A point-of-sale screen.' }, { a: 'Un écran de point de vente.' }, 'fr/x.json', nt, { terms: t }).warnings).toEqual([]);
+  });
   it('matches whole words only, and leaves identifiers and errors alone', () => {
     expect(w('Invoicing runs nightly.', 'La facturation tourne la nuit.')).toEqual([]);
     expect(parity({ screen: 'invoice-list' }, { screen: 'invoice-list' }, 'fr/x.json', nt, { terms }).warnings).toEqual([]);

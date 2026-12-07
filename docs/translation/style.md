@@ -14,10 +14,20 @@ list for your language before you start and keep it open while you work.
 - Copy the English file, then change only the strings that are copy. Keep every key, the key order,
   the nesting and the length of every array. A translated file is complete: no key left out, none
   added, no array item dropped or split in two.
-- Never touch a key, an identifier, a number, a token or a never-translate name. URL slugs, route
-  ids, screen ids, anchors, `href`s, codes, colours, dates in `2026-11-05` form and clock times stay
-  English and byte for byte the same. `npm run check:translations` reports most of these, but not
-  all of them.
+- Never touch a key, an identifier, a token or a never-translate name, and never change a number's
+  value. URL slugs, route ids, screen ids, anchors, `href`s, codes, colours, dates in `2026-11-05`
+  form and clock times stay English and byte for byte the same. `npm run check:translations`
+  reports most of these, but not all of them.
+- Numbers. JSON number values (`"money": 95000`), numbers inside identifiers (`INV-0412`) and
+  anything inside a token stay byte for byte. Figures written out in a prose string keep their value
+  and take the language's form:
+  - French `12 400,50`: a narrow no-break space (U+202F) between thousands, a comma for decimals.
+  - Portuguese `12.400,50`: a point between thousands, a comma for decimals.
+  - Spanish as in English, `12,400.50`. Latin America is split between the two styles, and the
+    English style is the one read without doubt in Mexico and Central America.
+  - Percentages follow the same decimal rule. French puts U+202F before `%` (`7,5 %`); Spanish and
+    Portuguese write it with no space (`7.5%`, `7,5%`).
+  - Money written in naira is the exception: it is copied as it is (see below).
 - Never-translate names: **Clafina**, **Storefront Studio**, **Meet**, **Capture**. They stay in
   English and in capitals wherever the English has them. The product is Clafina, never "Commerce".
   `Meet` and `Capture` are the names of modules; the ordinary verbs "meet" and "capture" are
@@ -134,6 +144,7 @@ of the word):
 | About | À propos | Acerca de | Sobre |
 | Contact | Contact | Contacto | Contato |
 | Terms | Conditions | Términos | Termos |
+| Owners (solution page) | Propriétaires | Dueños | Donos |
 | Drive | Drive | Drive | Drive |
 | Studio | Studio | Studio | Studio |
 | Cookies, Webhooks | unchanged | unchanged | unchanged |
@@ -152,6 +163,28 @@ Words that need care, and are not in `terms`:
 - **tab** (restaurant): an open bill at the bar. *addition*, *cuenta abierta*, *comanda*.
 - **lot**: a batch of stock with one expiry. *lot*, *lote*, *lote*; "a lot of" is just "many".
 - **deal with**: to handle; only the CRM *deal* is *affaire*, *oportunidad*, *negócio*.
+- **cancel and void**: kept apart in every language, because the glossary is built on the
+  difference. You *cancel* something not yet posted (a draft, an order, a booking); it simply stops.
+  You *void* a posted document: it stops counting but stays on record with its reason. French
+  *annuler* / *invalider* (noun *invalidation*); Spanish *cancelar* / *anular*; Portuguese
+  *cancelar* / *estornar*. The approved French word is the verb *invalider*, so the noun
+  *invalidation* and the forms *invalidé*, *invalidez* draw a warning that may be ignored. In Brazil
+  *estorno* also means a card refund; a refund to a card is *reembolso*.
+- **phone**: a phone number is *téléphone*, *teléfono*, *telefone*; the device, or the phone app, is
+  *téléphone*, *celular*, *celular*.
+- **owner**: the owner of the business, of a record, or the app's Owner role is French
+  *propriétaire*; *dirigeant* only in prose about the person who runs the company. Spanish:
+  *dueño* for the person who owns the business, in prose and on the Owners page; *propietario* for
+  the owner of a record, an asset or a property, and for the Owner role. Portuguese: *dono* and
+  *proprietário* on the same split.
+- **property** (French): one property, a building or a unit, is *un bien* (the approved word);
+  the sector, including the industry page titled Property, is *l'immobilier*. On that page the
+  warning `has "property" but not "bien"` may be ignored.
+- **delivery note and proof of delivery** (Portuguese): the document sent with the goods is the
+  *nota de entrega* (the approved word); the signed proof that they arrived is the *comprovante de
+  entrega*.
+- **expiry** (Spanish): *caducidad*, and an expiry date is *fecha de caducidad*, so that it never
+  collides with a due date, *fecha de vencimiento*.
 
 ## French
 
@@ -161,12 +194,12 @@ Words that need care, and are not in `terms`:
 - Guillemets `« »`, with a narrow no-break space (U+202F) after `«` and before `»`.
 - A narrow no-break space (U+202F) before `;`, `?` and `%`; a no-break space (U+00A0) before `:`.
   `Que se passe-t-il ?` is written with U+202F before the `?`.
-- Numbers: `12 400` with U+202F, decimals with a comma (`7,5`).
+- Figures in prose: `12 400,50` and `7,5 %`, with U+202F (see Numbers in the brief).
 - Do not start a title or a sentence with the word `Commerce`: the build reads it as the old product
   name. Say `Vente au détail`, `Le commerce de détail…` lower in the sentence, or rephrase.
 - Treat Clafina as masculine where a word must agree with it (*le logiciel*): `Clafina est prêt`.
-- Use the imperative with `vous` for actions (`Envoyez le devis`), the infinitive on buttons
-  (`Envoyer`).
+- Use the imperative with `vous` for actions (`Envoyez le devis`), the infinitive on buttons and
+  on the site's calls to action (`Envoyer`, `Réserver une démo`, `Commencer gratuitement`).
 
 ## Spanish
 
@@ -176,11 +209,11 @@ Words that need care, and are not in `terms`:
 - `computadora`, `celular`, `correo`, `archivo`; never the Spain-only `ordenador`, `móvil`,
   `fichero`, `albarán`, `coger`. Avoid words that belong to one country (`checar`, `platicar`).
 - Quotation marks “ ”.
-- Numbers as the English writes them (`12,400`, `7.5`), as in Mexico, the largest market.
+- Figures in prose as the English writes them: `12,400.50`, `7.5%` (see Numbers in the brief).
 - Treat Clafina as masculine where a word must agree with it (*el sistema*): `Clafina está listo`.
   No article in front of the name.
-- Use the imperative with `usted` for actions (`Envíe la cotización`), the infinitive on buttons
-  (`Enviar`).
+- Use the imperative with `usted` for actions (`Envíe la cotización`), the infinitive on buttons and
+  on the site's calls to action (`Enviar`, `Agendar una demo`, `Comenzar gratis`).
 
 ## Portuguese
 
@@ -189,14 +222,32 @@ Words that need care, and are not in `terms`:
 - `celular`, `usuário`, `arquivo`, `tela`, `equipe`, `cadastro`, `aplicativo`; never the
   Portugal-only `telemóvel`, `utilizador`, `ficheiro`, `ecrã`, `equipa`, `registo`.
 - Quotation marks “ ”.
-- Numbers: `12.400`, decimals with a comma (`7,5`).
+- Figures in prose: `12.400,50`, `7,5%` (see Numbers in the brief).
 - Use the article with the name, as Brazilians do with software: `o Clafina`, `no Clafina`,
   `com o Clafina`.
 - Use the imperative with `você` for actions (`Envie o orçamento`), the infinitive on buttons in
   the app (`Enviar`). The site's calls to action use the imperative, as Brazilian sites do:
-  `Comece grátis`, `Agende uma demo`, `Fale com vendas`.
+  `Comece grátis`, `Agende uma demo`, `Fale com vendas`, `Compare os planos`, `Baixe os
+  aplicativos`, `Seja um parceiro`. `Entrar` (sign in) stays as Brazilian sites write it.
 - `fatura` is the invoice. Do not write `nota fiscal`: that is the Brazilian tax document, and
   claiming Clafina issues one is a compliance claim the site does not make.
+
+## Awaiting a native reviewer
+
+These choices are judgement calls. Use them as approved until a native reviewer decides; if a
+sentence shows one reading badly, tell the reviewer with that sentence.
+
+- French *invalider* for void (see cancel and void above).
+- French *immobilisation* for asset. Use it in accounting contexts (the register, depreciation,
+  disposal). On maintenance pages, where the asset is a machine or a van, *équipement* may read
+  better: use it there and ignore the warning.
+- Spanish *nota de entrega* for delivery note, rather than *remisión*.
+- Spanish *guía de remisión* for waybill (a legal document in Peru).
+- Spanish *billetera* for wallet (Mexico also says *cartera*).
+- Spanish *granja* for farm.
+- Portuguese *reserva com sinal* for lay-by.
+- Portuguese *IVA* for VAT. The tax's name normally comes from the `⟦t:label⟧` token; where the
+  English writes VAT in general prose, keep *IVA*.
 
 ## How a translator works
 
