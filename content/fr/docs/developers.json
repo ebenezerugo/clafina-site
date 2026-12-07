@@ -1,0 +1,108 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/MCP_CATALOG.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Développeurs · Clafina",
+    "description": "Développez sur Clafina : l'API et ses clés, ce qu'une clé peut faire, les limites de débit, les événements et webhooks, et le serveur MCP pour les assistants IA."
+  },
+  "hero": {
+    "eyebrow": "Développeurs",
+    "title": "Développez sur le même registre que celui qui fait tourner votre entreprise.",
+    "lede": "Tout ce que fait un écran Clafina passe par l'API. Vos scripts, vos systèmes et vos assistants IA peuvent l'utiliser aussi, avec les mêmes autorisations que la personne qui les connecte."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "api",
+      "heading": "L'API",
+      "paragraphs": [
+        "L'API de Clafina est celle qu'utilisent ses propres écrans : du JSON sur HTTPS, sous un chemin versionné. Tous les modules y sont, des factures et du stock à la paie et aux projets, donc presque tout ce que vous pouvez faire sur un écran, un script peut le faire aussi.",
+        "Chaque appel est vérifié par rapport à l'autorisation dont il a besoin, dans l'organisation pour laquelle il agit. Un refus revient en toutes lettres, en nommant le champ ou la règle, comme l'écran l'afficherait."
+      ],
+      "list": [
+        "Les requêtes qui déplacent de l'argent prennent une clé d'idempotence, si bien qu'une nouvelle tentative ne fait jamais le travail deux fois.",
+        "Chaque montant porte sa devise."
+      ]
+    },
+    {
+      "id": "keys",
+      "heading": "Clés API",
+      "paragraphs": [
+        "Une clé est créée par une personne qui gère les paramètres de votre organisation, depuis Intégrations → Clés API. Donnez-lui un nom, les autorisations dont elle a besoin et une durée de validité : sans limite, 30 ou 90 jours, ou un an.",
+        "La clé n'est affichée qu'une fois. Nous n'en gardons qu'une empreinte, avec un indice sur ses derniers caractères pour que vous puissiez distinguer vos clés. Vous voyez quand chacune a servi pour la dernière fois, et d'où.",
+        "Révoquer une clé l'arrête aussitôt. La clé est conservée avec le nom de la personne qui l'a révoquée et la date."
+      ]
+    },
+    {
+      "id": "scopes",
+      "heading": "Ce qu'une clé peut faire",
+      "paragraphs": [
+        "Une clé agit au nom de la personne qui l'a créée, dans cette organisation, avec uniquement les autorisations qui lui ont été données. Elle ne peut jamais faire plus que ce que la personne qui l'a créée peut encore faire : si cette personne part ou perd un rôle, la clé le perd aussi.",
+        "Une clé ne peut pas accéder au profil, au mot de passe ou aux sessions d'une personne, et elle ne peut ni créer ni gérer d'autres clés.",
+        "En plus des autorisations, chaque clé porte une règle pour les outils d'IA : si elle peut seulement lire, aussi créer des brouillons, ou aussi confirmer des actions qui touchent des personnes ou déplacent de l'argent ; si une confirmation est d'abord demandée à la personne, enregistrée comme une proposition qu'elle confirme dans Clafina, ou simplement exécutée ; et quels modules elle peut utiliser."
+      ]
+    },
+    {
+      "id": "rate-limits",
+      "heading": "Limites de débit",
+      "paragraphs": [
+        "Tout ce qui est accessible sans connexion est soumis à des limites par adresse, pour que personne ne puisse deviner un mot de passe ou un code en les essayant tous, ni inonder une boîte de réception. Sur les pages où l'on peut deviner quelque chose, seules les mauvaises réponses comptent.",
+        "La clé de canal d'une boutique en ligne a sa propre limite d'appels par minute, que vous pouvez régler pour ce canal.",
+        "Quand une limite est atteinte, la réponse est un 429 avec un en-tête Retry-After et une phrase qui indique combien de temps attendre. Attendez ce délai, puis réessayez."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Événements et webhooks",
+      "paragraphs": [
+        "Clafina peut prévenir votre système quand quelque chose se produit : une facture est créée, un paiement arrive, une commande client change de statut, un ticket est clos. Vous choisissez les événements, vous indiquez une adresse HTTPS, et chaque événement y est envoyé, signé, puis renvoyé si votre système ne répond pas.",
+        "Les plateformes d'intégration peuvent s'abonner de la même façon avec une clé API : elles lisent les types d'événements et des exemples d'événements, puis activent ou désactivent un déclencheur. Chaque abonnement est un webhook ordinaire que vos administrateurs peuvent voir, tester, mettre en pause ou supprimer.",
+        "La page des webhooks présente les événements, la façon de vérifier une signature et le fonctionnement des nouvelles tentatives."
+      ]
+    },
+    {
+      "id": "mcp",
+      "heading": "Le serveur MCP pour les assistants IA",
+      "paragraphs": [
+        "Clafina fait tourner un serveur Model Context Protocol, pour qu'un assistant IA qui parle MCP puisse travailler avec votre entreprise : retrouver les factures en retard, vérifier le stock, préparer un brouillon de devis chiffré à partir de votre grille tarifaire.",
+        "L'assistant se connecte avec OAuth. Vous l'approuvez dans votre navigateur, choisissez l'organisation et cochez ce qu'il peut faire. Rien n'est collé nulle part. Il agit ensuite en votre nom, dans la limite de vos autorisations, réduites encore par ce que vous avez coché, et vérifiées de nouveau à chaque appel. Pour un outil sans OAuth, utilisez une clé API avec une règle.",
+        "Chaque outil est marqué lecture, brouillon ou confirmation. Tout ce qui touche des personnes, déplace de l'argent ou du stock, s'enregistre en comptabilité ou ne peut pas être annulé est une confirmation, et par défaut la personne est consultée avant l'exécution. Un assistant trouve ce dont il a besoin en parcourant les modules et en cherchant par mots, plutôt que de recevoir tous les outils d'un coup."
+      ],
+      "list": [
+        "Seul ce que l'appelant peut utiliser est listé.",
+        "Les paramètres de sécurité restent à l'écart : les clés, les connexions d'agents, le consentement, l'accès du support et les modifications des webhooks ou des prestataires de paiement ne sont jamais des outils.",
+        "Les outils d'écriture prennent une clé d'idempotence, si bien qu'une nouvelle tentative ne fait le travail qu'une fois.",
+        "Un travail long indique sa progression, ou s'exécute comme une tâche que l'assistant peut consulter.",
+        "Chaque appel est inscrit dans une piste d'audit avec son résultat.",
+        "Vous voyez et déconnectez vos assistants dans Intégrations → Connexions d'agents, et votre organisation peut désactiver les assistants."
+      ]
+    },
+    {
+      "id": "single-sign-on",
+      "heading": "Authentification unique",
+      "paragraphs": [
+        "Connectez votre fournisseur d'identité par OpenID Connect ou SAML 2.0 depuis Intégrations. Prouvez chaque domaine de messagerie avec un enregistrement DNS ; les membres dont l'adresse e-mail appartient à un domaine prouvé se connectent alors par votre fournisseur."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Commencer à développer",
+    "body": "Inscrivez-vous pour un accès développeur, ou lisez comment fonctionnent les webhooks. Pour de l'aide avec un appel qui ne se comporte pas comme prévu, écrivez au support.",
+    "email": "support",
+    "routes": [
+      "developers-signup",
+      "developers-webhooks",
+      "product-integrations",
+      "help"
+    ]
+  }
+}

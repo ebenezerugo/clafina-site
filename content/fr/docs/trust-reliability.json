@@ -1,0 +1,96 @@
+{
+  "kind": "doc",
+  "sources": [
+    "docs/product-source/POINT_OF_SALE.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/LIVE_UPDATES.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/MOBILE.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages",
+    "docs/product-facts.md#product-pos--point-of-sale"
+  ],
+  "meta": {
+    "title": "Fiabilité · Clafina",
+    "description": "Des caisses qui vendent hors ligne, aucun enregistrement perdu entre deux étapes, des copies reconstruites depuis la source et des écrans qui montrent l'état des choses."
+  },
+  "hero": {
+    "eyebrow": "Centre de confiance",
+    "title": "Conçu pour continuer à fonctionner.",
+    "lede": "Internet coupe, un téléphone perd le signal, un service auquel vous êtes connecté ne répond plus. Clafina est conçu pour que le travail continue et que rien ne soit perdu quand cela arrive."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "offline-tills",
+      "heading": "Des caisses qui vendent hors ligne",
+      "paragraphs": [
+        "Une caisse Clafina inscrit d'abord chaque vente dans son propre journal, puis l'envoie. Vendre en ligne et vendre hors ligne suivent le même chemin ; hors ligne, la file d'attente est simplement plus longue. La caisse dans le navigateur s'ouvre même sans aucun réseau.",
+        "Les ventes sont envoyées de la plus ancienne à la plus récente et renvoyées jusqu'à ce que Clafina confirme les avoir reçues. La caisse ne supprime rien tant qu'on ne lui a pas confirmé l'arrivée, et chaque vente n'est enregistrée qu'une fois, quel que soit le nombre d'envois.",
+        "Vous décidez jusqu'où une caisse peut aller seule : quels produits elle peut vendre hors ligne et en quelle quantité, combien de temps elle peut rester hors ligne, le montant par poste et les moyens de paiement. La caisse vérifie ces limites avant que le client soit débité, pas après."
+      ],
+      "list": [
+        "Le stock que vous réservez à une caisse ne peut pas être vendu par la boutique ni par une autre caisse.",
+        "Si deux caisses ont vendu la dernière unité pendant qu'elles étaient hors ligne, les deux ventes sont maintenues et Clafina le signale, en indiquant où l'article est encore en stock.",
+        "Tout ce qui demande l'intervention d'une personne, comme un prix qui a changé, attend comme exception de synchronisation que quelqu'un le règle."
+      ]
+    },
+    {
+      "id": "phone",
+      "heading": "Téléphones et terrain",
+      "paragraphs": [
+        "L'application sur téléphone garde une partie du travail quand le signal disparaît et l'envoie plus tard. Les approbations et tout ce qui déplace de l'argent attendent une connexion, pour que rien ne soit approuvé deux fois ni payé sur des chiffres périmés.",
+        "L'écran de l'atelier de production et les contrôles d'immobilisations sur le terrain continuent aussi de fonctionner hors ligne et se mettent à jour à la reconnexion."
+      ]
+    },
+    {
+      "id": "nothing-lost",
+      "heading": "Rien de perdu entre deux étapes",
+      "paragraphs": [
+        "Quand vous enregistrez quelque chose, l'enregistrement, son entrée d'audit et l'annonce de sa modification sont écrits ensemble, ou pas du tout. Ainsi, une modification qui échoue n'annonce jamais à une autre partie de Clafina qu'elle a eu lieu.",
+        "Un document qui ne peut pas être comptabilisé tout de suite attend dans une file et est retenté. Un webhook auquel votre système ne répond pas est renvoyé, et une connexion à un autre service qui cesse de fonctionner est marquée en échec, avec la raison."
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "Sauvegardes et restauration",
+      "paragraphs": [
+        "Ce que vous enregistrez est la source. Les copies rapides que lisent vos écrans sont reconstruites à partir d'elle, et les événements entre les deux sont conservés assez longtemps pour être rejoués. Si une copie est perdue, elle est reconstruite, pas devinée.",
+        "Vos chiffres peuvent aussi être vérifiés par rapport à la source : les tableaux de bord indiquent s'ils concordent avec la comptabilité, et la piste d'audit financière peut être contrôlée pour détecter toute rupture.",
+        {
+          "text": "L'e-mail professionnel est sauvegardé de façon chiffrée dans un lieu séparé, plusieurs fois par jour. Un serveur de messagerie entier ou une seule boîte peut être restauré, et le courrier qui arrive pendant une panne attend et est distribué ensuite.",
+          "prelaunch": "product-email"
+        }
+      ]
+    },
+    {
+      "id": "live-status",
+      "heading": "Voir où en sont les choses",
+      "paragraphs": [
+        "Les écrans de Clafina se mettent à jour au fil des événements, par une seule connexion en direct, sans actualisation. Si la connexion tombe, l'écran se remet à jour quand elle revient.",
+        "Chaque partie indique son propre état. Une caisse montre ce qu'elle est encore en train d'envoyer et tout problème. La page des intégrations montre chaque connexion comme connectée ou en échec, avec la raison. Un point de terminaison de webhook qui échoue sans cesse est mis en pause et l'indique, et la page d'état d'une boutique en ligne montre le retard de son flux."
+      ]
+    },
+    {
+      "id": "availability",
+      "heading": "Disponibilité",
+      "paragraphs": [
+        "Nous ne publierons ici un chiffre de disponibilité qu'une fois en mesure de le garantir.",
+        {
+          "text": "Clafina est disponible 99,9 % du temps.",
+          "claim": "claims.uptime"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Quelque chose ne fonctionne pas ?",
+    "body": "Dites à notre équipe de support ce que vous voyez et depuis quand. Le centre d'aide répond aux questions courantes.",
+    "email": "support",
+    "routes": ["help", "why-offline", "product-pos", "trust-security"]
+  }
+}

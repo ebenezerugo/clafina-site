@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Soyez prévenu de ce qui se passe dans Clafina : les événements à choisir, la signature de chaque envoi, les nouvelles tentatives et le journal des envois."
+  },
+  "hero": {
+    "eyebrow": "Développeurs",
+    "title": "Webhooks : soyez informé au moment où cela se produit.",
+    "lede": "Donnez une adresse à Clafina et choisissez les événements. Chaque fois que l'un d'eux se produit, nous l'y envoyons, signé, et nous réessayons jusqu'à ce que votre système réponde."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Points de terminaison",
+      "paragraphs": [
+        "Un point de terminaison est une adresse à vous qui reçoit les événements. Ajoutez-en autant que vous voulez, dans Intégrations : un nom, l'adresse, les événements souhaités, et s'il est actif ou en pause.",
+        "L'adresse doit être en HTTPS sur l'internet public. Elle est vérifiée à l'enregistrement puis à chaque appel, et les redirections ne sont pas suivies. Comme une adresse contient souvent un jeton, elle est scellée et affichée sans ses paramètres de requête.",
+        "Quand vous ajoutez un point de terminaison, vous recevez son secret de signature. Il n'est affiché qu'une fois : conservez-le en lieu sûr."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Événements",
+      "paragraphs": [
+        "Chaque type d'enregistrement a quatre événements : créé, modifié, statut changé (une modification qui a changé son statut) et supprimé. Choisissez ceux dont chaque point de terminaison a besoin.",
+        "Les événements sont volontairement légers. Chacun porte son id, son type, le moment où il s'est produit, votre organisation, ainsi que le type, l'id, le statut, le statut précédent et l'emplacement de l'enregistrement. Votre système lit le reste par l'API avec sa propre clé, si bien qu'un webhook ne transmet jamais plus que ce que cette clé peut lire."
+      ],
+      "list": [
+        "Devis, commandes clients, factures, paiements et bordereaux de livraison",
+        "Bons de commande, réceptions de marchandises, factures fournisseurs et paiements fournisseurs",
+        "Clients, fournisseurs et produits",
+        "Affaires et tickets de support"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "Comment les événements sont envoyés",
+      "paragraphs": [
+        "Un événement n'est envoyé qu'une fois enregistrée la modification qu'il décrit. Une modification qui échoue n'en envoie jamais.",
+        "Chaque événement part une fois vers chaque point de terminaison qui le demande. L'id de l'événement est le même pour chaque point de terminaison et chaque nouvelle tentative : si vous voyez un id deux fois, vous l'avez déjà traité."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "Vérifier la signature",
+      "paragraphs": [
+        "Chaque envoi est signé en HMAC-SHA256 avec le secret du point de terminaison. Un en-tête de signature porte l'heure d'envoi, en secondes, et la signature, sous la forme t=<seconds>,v1=<hex>. D'autres en-têtes portent l'id de l'événement, son type et l'id de l'envoi.",
+        "Pour vérifier un envoi, prenez les secondes, un point et le corps brut exactement tel que reçu, calculez le HMAC-SHA256 avec votre secret, et comparez-le à v1. Refusez un envoi dont l'heure date de plus de cinq minutes, pour qu'un ancien message ne puisse pas être renvoyé."
+      ],
+      "list": [
+        "Utilisez le corps brut, avant toute analyse, sinon la signature ne correspondra pas.",
+        "Comparez les signatures en temps constant.",
+        "Cliquez sur « Nouveau secret » pour le changer : les envois sont signés avec le nouveau à partir de ce moment."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Nouvelles tentatives et mise en pause",
+      "paragraphs": [
+        "Répondez avec un statut 2xx dès que vous avez l'événement. Sinon, l'envoi est retenté, jusqu'à huit tentatives en tout : à une minute d'intervalle au début, puis en doublant, sur environ quatre heures.",
+        "Si un point de terminaison échoue 15 fois de suite, il est mis en pause, avec la raison affichée. Réactivez-le quand votre système est prêt. Tant qu'un point de terminaison est en pause ou supprimé, ses envois sont ignorés, et non mis de côté pour plus tard."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "Le journal des envois",
+      "paragraphs": [
+        "Chaque point de terminaison garde un journal de ses derniers envois : l'événement, le statut, le nombre de tentatives, la date de la prochaine, et ce que votre système a répondu, y compris le début de sa réponse et toute erreur.",
+        "Depuis le journal, vous pouvez renvoyer n'importe quel envoi, exactement tel qu'il était. « Tester » envoie un ping et affiche la réponse aussitôt. Supprimer un point de terminaison le retire du service et conserve son journal."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Boutiques en ligne et plateformes d'intégration",
+      "paragraphs": [
+        "Une boutique en ligne gérée en dehors de Clafina peut avoir son propre webhook pour son canal de vente, signé et retenté de la même façon, avec son propre journal des envois et sa relance.",
+        "Les plateformes d'intégration s'abonnent avec une clé API : elles listent les types d'événements, récupèrent un exemple de chacun, et activent ou désactivent un abonnement. Chacun apparaît comme un point de terminaison ordinaire que vos administrateurs peuvent tester, mettre en pause ou supprimer."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Prêt à vous connecter ?",
+    "body": "Inscrivez-vous pour un accès développeur, ou revenez à la présentation de l'API pour les clés et les limites.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}
