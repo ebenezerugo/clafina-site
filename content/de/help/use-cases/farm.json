@@ -1,0 +1,665 @@
+{
+  "kind": "help-use-cases",
+  "module": "farm",
+  "sources": [
+    "content/en/help/guides/farm.json (every step on the pages: fields, crop plans, seasons, tasks, inputs, scouting, batches, harvest, outgrowers, costs)",
+    "commerce-web origin/master src/app/features/farm/presentation (animals, vaccinations, cooperatives, traceability, fields map, farm calendar, farm home, farm settings, providers: their titles and empty-state text)",
+    "content/en/help/catalogue.json (page descriptions)"
+  ],
+  "story": {
+    "question": "Warum Farm nutzen?",
+    "title": "Wissen, was jedes Feld, jede Herde und jede Ernte gekostet und was sie eingebracht hat",
+    "rule": "Eine Farm weiß nur dann, ob sie Geld verdient hat, wenn alle Kosten dort festgehalten werden, wo sie entstanden sind: das Saatgut auf dem Feld, das Futter im Stall, die Tagesarbeit bei der Aufgabe.",
+    "why": "Farm führt einen einzigen Nachweis über das Land und was darauf geschieht. Eine Saison ist eine Kultur auf einem Feld. Ein Anbauplan ist eine Vorlage für eine Kultur: ihre Arbeitsschritte, Betriebsmittel und der erwartete Ertrag. Eine Tiergruppe ist eine Herde, ein Teich oder ein Stall, Tag für Tag verfolgt. Alle Kosten landen bei der Saison oder Tiergruppe, wo sie entstanden sind, sodass der Gewinn nach Feld oder Kultur eine Summe ist und keine Schätzung.",
+    "steps": [
+      "Sie geben in Farm an, was jede Farm betreibt, fügen dann Ihre Felder hinzu und zeichnen jede Grenze auf der Karte ein.",
+      "Sie legen einen Anbauplan an und starten daraus eine Saison auf einem Feld. Die Schritte des Plans werden zu Aufgaben mit Datum, und seine Betriebsmittel werden zum Budget.",
+      "Während die Arbeit erledigt wird, erfassen Sie, wer sie erledigt hat, was ausgebracht und was eingewogen wurde. Betriebsmittel werden zu Kosten aus Ihrem Lager entnommen.",
+      "Die Ernte wird zu rückverfolgbaren Chargen, und die Buchhaltung zeigt, was jedes Feld, jede Kultur und jeder Hektar nach allen Kosten eingebracht hat."
+    ],
+    "forYou": {
+      "any": "{name} sieht, was geplant ist, was verspätet ist und was jedes Feld bisher gekostet hat, für {places}, in {currency}.",
+      "farming": "Sie bauen Kulturen an, ziehen Geflügel oder Fisch auf, halten Rinder oder kaufen bei Kleinbauern. Farm verfolgt all das so, wie Sie bereits arbeiten, vom Feld oder Stall bis zum Käufer, und zeigt Ihnen, wohin das Geld gegangen ist.",
+      "wholesale": "Wenn Sie Ernte von Erzeugern kaufen und weiterverkaufen, wiegen die Seiten für Vertragsanbauer jede Lieferung, quittieren dem Erzeuger sofort und zahlen ihm den Wert seiner Ernte abzüglich der Betriebsmittel, die Sie vorgestreckt haben.",
+      "restaurant": "Bauen Sie für Ihre eigene Küche an, zeigt die Rückverfolgung einer Charge, woher die Erzeugnisse stammen, sodass Sie einem Gast oder einem Prüfer antworten können."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Die Grenze jedes Feldes einmal einzeichnen, damit Fläche und Kosten je Hektar immer stimmen.",
+        "example": "Gemischtbetrieb · Ibadan"
+      },
+      {
+        "for": "farming",
+        "text": "Eine Maissaison aus einem Anbauplan starten und die Arbeitsschritte als Aufgaben mit Datum erscheinen lassen.",
+        "example": "Maisfarm · Kaduna"
+      },
+      {
+        "for": "farming",
+        "text": "Eine Tiergruppe Eintagsküken anlegen, täglich Futter und Abgänge erfassen und die Kosten jedes verkauften Vogels sehen.",
+        "example": "Geflügelfarm · Abeokuta"
+      },
+      {
+        "for": "wholesale",
+        "text": "Lieferungen von Kleinbauern an einer Sammelstelle wiegen und jeden Erzeuger am Monatsende bezahlen.",
+        "example": "Kakaoaufkäufer · Kumasi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Einem Gast zeigen, wo die Tomaten auf seinem Teller gewachsen sind, von der Charge bis zum Feld.",
+        "example": "Farm-to-Table-Restaurant · Nairobi"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/farm/fields",
+      "question": "Warum die Feldkarte nutzen?",
+      "title": "Jedes Feld auf einer Karte sehen, eingefärbt nach dem, was Sie wissen möchten",
+      "why": "Ein Feld ist ein Stück Land mit eingezeichneter Grenze. Die Karte zeigt alle auf einmal und färbt sie nach Kultur, Wachstumsstadium, Problem oder Satelliten-Wuchskraft ein (wie grün und gesund die Kultur von oben aussieht). Ein Feld ohne Grenze steht in der Liste, aber nicht auf der Karte.",
+      "steps": [
+        "Sie zeichnen die Grenze jedes Feldes auf seiner eigenen Seite ein. Die Fläche wird für Sie berechnet.",
+        "Sie öffnen die Karte und wählen die Einfärbung: Kultur, Stadium, Problem oder Satelliten-Wuchskraft.",
+        "Sie öffnen ein Feld, um seine Kultur zu sehen und was dort geschieht. Ein Feld ohne Saison wird als Brache angezeigt, also ruhend."
+      ],
+      "forYou": {
+        "any": "{name} überblickt eine ganze Farm auf einen Blick und sieht, welche Felder zuerst besucht werden müssen.",
+        "farming": "Färben Sie nach einer Woche mit schlechtem Regen nach Problem ein, um zu sehen, welche Felder Sie zuerst begehen sollten. Färben Sie zur Pflanzzeit nach Stadium ein, um zu sehen, welche Felder noch kahl sind."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Karte nach Problem einfärben, um die Felder zu finden, auf denen Schädlinge oder Krankheiten gemeldet wurden.",
+          "example": "Gemüsefarm · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Nach Kultur einfärben, um zu sehen, wie viel Land in dieser Saison mit jeder Kultur bestellt ist.",
+          "example": "Getreidefarm · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Nach Satelliten-Wuchskraft einfärben, um eine Stelle zu entdecken, die schlechter steht als ihre Umgebung.",
+          "example": "Reisfarm · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/farm/fields/list",
+      "question": "Warum jedes Feld erfassen?",
+      "title": "Jedes Feld hat eine Grenze, einen Boden und eine Geschichte dessen, was dort gewachsen ist",
+      "rule": "Kosten und Erträge sagen erst je Hektar etwas aus, und ein Hektar stimmt nur, wenn das Feld vermessen und nicht geschätzt ist.",
+      "why": "Eine Feldseite enthält die eingezeichnete Grenze, die gemessene Fläche neben der Fläche laut Grundbuch, den Boden, die Bewässerung und ob das Land eigen, gepachtet oder gemietet ist. Eine Bodenprobe steht neben den Zielwerten und dem Vorjahr. Ein deaktiviertes Feld behält jede Saison, die es getragen hat.",
+      "steps": [
+        "Sie klicken auf „Neues Feld“, benennen es und wählen Farm, Boden und Eigentumsverhältnis. Bei gepachtetem Land geben Sie an, was es kostet und wofür das berechnet wird.",
+        "Sie zeichnen die Grenze Ecke für Ecke, importieren eine Datei oder nutzen auf dem Feld abgegangene Punkte.",
+        "Clafina berechnet die Fläche und meldet, ob sich die Grenze mit einem anderen Feld überschneidet.",
+        "Sie fügen über die Jahre Bodenproben hinzu und vergleichen sie."
+      ],
+      "forYou": {
+        "any": "{name} hat einen einzigen Nachweis für jedes Stück Land, und seine Pacht wird den Kulturen belastet, die darauf wachsen.",
+        "farming": "Gehen Sie die Grenze mit dem Smartphone ab und importieren Sie die Punkte. Ihre Kosten je Hektar beruhen dann auf der echten Fläche, nicht auf der eines alten Papiers."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein gepachtetes Feld mit seiner Jahrespacht hinzufügen, sodass die Pacht Teil der Kosten dieser Kultur ist.",
+          "example": "Farm · Eldoret"
+        },
+        {
+          "for": "farming",
+          "text": "Die Bodenproben von letztem und diesem Jahr nebeneinanderlegen, bevor ein Dünger gewählt wird.",
+          "example": "Maniokfarm · Ogun"
+        },
+        {
+          "for": "farming",
+          "text": "Feststellen, dass sich zwei Felder auf der Karte überschneiden, und die Grenze korrigieren, bevor die Fläche in die Kosten eingeht.",
+          "example": "Kleinbetrieb · Morogoro"
+        }
+      ]
+    },
+    {
+      "page": "/farm/crop-plans",
+      "question": "Warum einen Anbauplan anlegen?",
+      "title": "Ein Anbauplan ist das Rezept für eine Kultur, mit ihren Kosten und der erwarteten Marge",
+      "why": "Ein Anbauplan führt die Arbeitsschritte für eine Kultur auf (wann jeder in Tagen ab der Pflanzung beginnt und wie lange er dauert), die Betriebsmittel jedes Schritts mit ihren Kosten sowie den erwarteten Ertrag und Preis. Daraus berechnet Clafina Kosten, Ertrag und Marge je Hektar. Eine Änderung am Plan speichert eine neue Version, und bereits gestartete Saisons behalten die Version, mit der sie begonnen haben.",
+      "steps": [
+        "Sie wählen die Kultur und benennen den Plan, mit dem Ertrag je Hektar in Tonnen und dem heutigen Preis je Tonne.",
+        "Sie fügen für jeden Arbeitsgang einen Schritt hinzu und bei jedem Schritt das Saatgut, den Dünger oder die Pflanzenschutzmittel, die er braucht.",
+        "Sie speichern den Plan und sehen Kosten, Ertrag und Marge je Hektar.",
+        "Haben Sie die Kultur einige Saisons lang geerntet, ist der angezeigte Ertrag Ihr eigener Durchschnitt."
+      ],
+      "forYou": {
+        "any": "{name} kann die Marge je Hektar jeder Kultur vergleichen, bevor entschieden wird, was gepflanzt wird.",
+        "farming": "Legen Sie den Plan einmal für Mais, Tomaten oder Maniok an und starten Sie daraus eine Saison auf jedem beliebigen Feld. Jedes Feld erhält dieselben Schritte, in der richtigen Reihenfolge, mit den richtigen Betriebsmitteln."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Marge je Hektar zweier Kulturen vergleichen, bevor entschieden wird, welche auf einem neuen Feld gepflanzt wird.",
+          "example": "Farm · Abuja"
+        },
+        {
+          "for": "farming",
+          "text": "Bodenvorbereitung, Pflanzung, Jäten und Ernte als Schritte festhalten, jeden mit seinen Tagen und Kosten.",
+          "example": "Maisfarm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Den Preis in einem Plan nach einer Marktbewegung anheben und sehen, wie sich die Marge für neue Saisons ändert.",
+          "example": "Gemüsefarm · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/seasons",
+      "question": "Was ist eine Saison?",
+      "title": "Eine Saison ist eine Kultur auf einem Feld, mit allem, was dort getan und ausgegeben wurde",
+      "rule": "Sie können nicht wissen, was eine Kultur eingebracht hat, wenn nicht alle Kosten der Kultur zugeordnet sind, für die sie anfielen.",
+      "why": "Eine Saison legt einen Anbauplan auf ein Feld, für die Hektar, die Sie bepflanzen. Sie trägt ein Budget nach Kostenposition, die Aufgaben, die Betriebsmittel, die Arbeit und die Ernte. „Plan und Ist“ zeigt für jede Kostenposition, was Sie geplant haben, was Sie ausgegeben haben und was übrig ist. Wird die Saison nach der Ernte abgeschlossen, steht ihr Wert fest.",
+      "steps": [
+        "Sie wählen Feld, Hektar, Anbauplan und Sorte und benennen die Saison.",
+        "Sie geben Pflanztag, erwartete Ernte und Vorarbeiter ein.",
+        "Sie prüfen das Budget und starten die Saison. Die Schritte des Plans werden ab dem Pflanztag zu Aufgaben.",
+        "Sie verfolgen „Plan und Ist“ und fordern Betriebsmittel an, die das Lager nicht deckt. Sie können den Pflanztag verschieben, und seine Aufgaben verschieben sich mit.",
+        "Sie schließen die Saison nach der Ernte ab."
+      ],
+      "forYou": {
+        "any": "{name} sieht für jede Kultur im Boden, wie viel im Vergleich zum Budget ausgegeben wurde und wie viel übrig ist.",
+        "farming": "Setzt der Regen spät ein, verschieben Sie den Pflanztag, und jede Aufgabe folgt. Fehlt im Lager Dünger, können Sie das Fehlende in einer einzigen Bestellanforderung im Entwurf anfordern."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Saison aus einem Plan starten und das Budget nach Kostenposition sehen, bevor etwas ausgegeben wird.",
+          "example": "Farm · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Den Pflanztag um zwei Wochen verschieben, wenn der Regen spät kommt, und jede Aufgabe mitwandern lassen.",
+          "example": "Maisfarm · Zaria"
+        },
+        {
+          "for": "farming",
+          "text": "Auf „Fehlendes anfordern“ klicken, um eine Bestellanforderung für das Saatgut und den Dünger zu entwerfen, die das Lager nicht hat.",
+          "example": "Reisfarm · Mwea"
+        }
+      ]
+    },
+    {
+      "page": "/farm/tasks",
+      "question": "Warum Arbeit erfassen und wer sie erledigt hat?",
+      "title": "Erfassen, wer gearbeitet hat, wie viel und was er verdient hat, damit Lohn und Kosten übereinstimmen",
+      "rule": "Menschen werden für geleistete Arbeit bezahlt, und die Kosten einer Kultur sollten die Arbeit enthalten, die in sie geflossen ist. Ein einziger Eintrag kann beides leisten.",
+      "why": "Eine Aufgabe ist ein Arbeitsgang auf einem Feld: was zu tun ist, die Arbeitsart und die Tage. Sie wird nach Tag, Stunde oder Stück bezahlt (ein Stück ist die Einheit, in der Sie zählen: ein Sack, eine Kiste oder eine Reihe). Sie erfassen die Tage, Stunden oder Stück jeder Arbeitskraft, und eine Person zeichnet die Arbeit ab. Die Arbeitskosten werden dann der Saison einmal zugerechnet und stehen für die Lohnabrechnung bereit.",
+      "steps": [
+        "Aufgaben aus dem Plan einer Saison erscheinen von selbst. Für andere Arbeit legen Sie eine neue Aufgabe an und wählen, wie sie bezahlt wird.",
+        "Am Tag selbst klicken Sie auf „Arbeit erfassen“ und fügen jede Person mit ihren Tagen, Stunden oder Stück hinzu.",
+        "Jede Zeile wird zum Satz der Aufgabe bewertet. Ist die Abzeichnung eingeschaltet, wartet sie auf die Freigabe durch eine Person.",
+        "Bei der Abzeichnung werden die Arbeitskosten der Saison zugerechnet und Lohnpositionen für den monatlichen Lohnlauf erstellt."
+      ],
+      "forYou": {
+        "any": "{name} zahlt nicht mehr aus einem Notizbuch. Die Lohnpositionen stammen aus dem, was erfasst und abgezeichnet wurde.",
+        "farming": "Bezahlen Sie Pflücker nach Kiste und Jäter nach Reihe. Eine Aushilfe kann auf der Mitarbeiterliste stehen, ohne sich je anzumelden."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Arbeit eines Tages mit den Stunden jeder Person erfassen und dann abzeichnen, damit sie in die Lohnabrechnung gelangt.",
+          "example": "Farm · Ilorin"
+        },
+        {
+          "for": "farming",
+          "text": "Teepflücker nach gepflückten Kilo zu einem vereinbarten Satz bezahlen und den Monat jeder Person auf einer Liste sehen.",
+          "example": "Teeplantage · Kericho"
+        },
+        {
+          "for": "farming",
+          "text": "Einen Satz für nächste Woche ändern, in dem Wissen, dass sich nichts bereits Erfasstes verschiebt.",
+          "example": "Gartenbaubetrieb · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/calendar",
+      "question": "Warum den Farmkalender nutzen?",
+      "title": "Tag für Tag sehen, was auf jedem Feld geplant und was erledigt ist",
+      "why": "Der Kalender zeigt die Arbeit jedes Feldes auf einer Seite nach Tag. Schritte aus Ihren Saisons erscheinen darin, sobald eine Saison startet, ebenso Aufgaben, die Sie von Hand anlegen. Er zeigt, was geplant und was abgeschlossen ist, sodass eine verspätete Aufgabe leicht zu erkennen ist.",
+      "steps": [
+        "Sie starten eine Saison, und ihre Arbeitsschritte erscheinen ab dem Pflanztag im Kalender.",
+        "Sie fügen weitere Aufgaben hinzu, etwa eine Behandlung nach einem Bericht der Feldbegehung.",
+        "Sie sehen sich eine Woche oder einen Monat an, um zu sehen, was jedes Feld braucht und wer dort eingeteilt ist."
+      ],
+      "forYou": {
+        "any": "{name} kann die Arbeit der Woche planen und Überschneidungen sehen, bevor sie entstehen.",
+        "farming": "Eine Behandlung aus einem Bericht der Feldbegehung kommt als Aufgabe in den Kalender, sodass eine Spritzung nie in einem Notizbuch liegen bleibt."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die nächste Woche ansehen, um zu sehen, welche Felder Arbeit brauchen und wie viele Leute nötig sind.",
+          "example": "Farm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Eine Spritzung in den Kalender eintragen, nachdem Wetter und verbleibende Tage bis zur Ernte geprüft sind.",
+          "example": "Gemüsefarm · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Einen verspäteten Monat öffnen, um zu sehen, welche geplanten Schritte nie erledigt wurden.",
+          "example": "Getreidefarm · Arusha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/scouting",
+      "question": "Warum Schädlinge und Krankheiten melden?",
+      "title": "Melden, was Sie auf dem Feld finden, und mit den Fakten vor Augen behandeln",
+      "rule": "Eine Behandlung muss zu Wetter, vorhandenem Bestand und verbleibenden Tagen bis zur Ernte passen. Wer das vorher prüft, vermeidet eine vergeudete Spritzung oder eine Ernte, die sich nicht verkaufen lässt.",
+      "why": "Feldbegehung heißt, die Felder auf Schädlinge, Krankheiten und Schäden abzugehen. Ein Bericht nennt das Feld, was es ist, wie schwer es ist und welchen Teil des Feldes es betrifft, und erhält ein Foto. Berichte erscheinen auf der Karte. Wählen Sie ein Produkt, prüft Clafina das Wetter an diesem Tag, die Wartezeit im Vergleich zur geplanten Ernte, den Bestand im Lager und die Kosten.",
+      "steps": [
+        "Sie melden einen Befund auf einem Feld, mit Foto. Wo Ihre Einstellungen Fotos verlangen, bleibt ein Bericht Entwurf, bis er eines hat.",
+        "Sie öffnen den Bericht, wählen ein vorgeschlagenes oder ein anderes Produkt und klicken auf „Prüfen“.",
+        "Sie sehen Wetter, Wartezeit, Bestand und Kosten und tragen die Behandlung dann in den Kalender ein.",
+        "Ist die Behandlung erfasst, wird der Bericht als behandelt angezeigt, und Sie schließen ihn mit einer Notiz."
+      ],
+      "forYou": {
+        "any": "{name} hat einen datierten Nachweis über jedes gefundene Problem und was dagegen getan wurde.",
+        "farming": "Die Wartezeit sind die Tage, die eine Kultur nach einer Spritzung warten muss, bevor sie geerntet werden darf. Die Prüfung zeigt sie vor dem Spritzen im Vergleich zu Ihrer geplanten Ernte."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen Schädling am Feldrand fotografieren und vom Smartphone aus melden.",
+          "example": "Farm · Ogbomosho"
+        },
+        {
+          "for": "farming",
+          "text": "Ein Fungizid mit dem Wetter von morgen abgleichen, bevor es in den Kalender kommt.",
+          "example": "Tomatenfarm · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Auf der Karte sehen, welche Felder offene Berichte haben, bevor der Vorarbeiter seine Runde beginnt.",
+          "example": "Schnittblumenfarm · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/inputs-applied",
+      "question": "Warum erfassen, was Sie ausbringen?",
+      "title": "Jedes Saatgut, jeder Dünger und jede Spritzung auf einem Feld wird festgehalten, mit wem und wann",
+      "rule": "Was Sie auf eine Kultur ausbringen, beeinflusst ihre Sicherheit, ihre Kosten und ob ein Käufer sie abnimmt. Ein klarer Nachweis beantwortet die Fragen eines Prüfers oder Käufers ohne Suchen.",
+      "why": "Eine Ausbringung ist der Eintrag für ein Produkt auf einem Feld: wie viel, auf wie vielen Hektar, mit welcher Methode, von wem und wann. Sie wird zu Kosten aus dem Lager der Farm entnommen und der Saison belastet. Das Wetter zu diesem Zeitpunkt wird dazu gespeichert. Ein Produkt mit Wartezeit sperrt die Ernte dieser Saison, bis die Frist abgelaufen ist.",
+      "steps": [
+        "Sie erfassen eine Ausbringung: Saison, Produkt, Menge, Hektar und Methode.",
+        "Sie geben an, wer sie ausgebracht hat, und haken die getragene Schutzausrüstung an.",
+        "Das Produkt wird zu Kosten aus dem Lager entnommen und der Saison belastet.",
+        "Eine Ausbringung mit fehlender Ausrüstung, einem nicht geschulten Anwender, einer Aufwandmenge außerhalb der Gebrauchsanweisung oder einer Kultur, für die das Produkt nicht zugelassen ist, wird als „Zu prüfen“ angezeigt. Sie bleibt im Verzeichnis."
+      ],
+      "forYou": {
+        "any": "{name} kann jede Ausbringung für einen Prüfer als Tabellendatei exportieren.",
+        "farming": "Ihr Käufer fragt, was auf eine Charge gespritzt wurde. Das Verzeichnis antwortet aus Feld, Datum und Produkt, nicht aus dem Gedächtnis."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Jede Ausbringung der Saison als Tabellendatei für einen Prüfer exportieren.",
+          "example": "Exportfarm · Mombasa"
+        },
+        {
+          "for": "farming",
+          "text": "Eine Düngergabe mit den behandelten Hektar erfassen und sehen, wie ihre Kosten bei der Saison ankommen.",
+          "example": "Maisfarm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Die als „Zu prüfen“ markierten Ausbringungen durchsehen und die fehlende Schulung oder Ausrüstung nachholen.",
+          "example": "Gemüsefarm · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/harvest",
+      "question": "Warum die Ernte in Chargen einwiegen?",
+      "title": "Jede Ernte wird zu einer Charge, die Sie vom Feld bis zum Käufer zurückverfolgen können",
+      "rule": "Ein Käufer, der ein Problem findet, muss wissen, von welchem Feld, aus welcher Spritzung und aus welchem Lager eine Charge stammt. Ohne Chargen steht die ganze Ernte unter Verdacht.",
+      "why": "Eine Charge ist die Ernte einer Saison, eines Tages und einer Güteklasse, unter eigener Nummer in den Bestand übernommen. Sie wiegen jede Ladung, notieren Feuchte und Güteklasse, erfassen den Trocknungsverlust, geben die Charge zum Verkauf frei, sobald sie trocken genug ist, und notieren, wer sie gekauft hat. Die Rückverfolgung einer Charge zeigt, woher sie kam und wohin sie ging.",
+      "steps": [
+        "Sie erfassen jede gewogene Ladung mit Waagenanzeige, Feuchte und Güteklasse. Ladungen derselben Saison, desselben Tages und derselben Güteklasse kommen in eine Charge.",
+        "Während die Charge trocknet, erfassen Sie das jetzige Gewicht oder den Verlust und die Feuchte.",
+        "Ist sie trocken genug, geben Sie sie zum Verkauf frei. Eine Charge über der Freigabefeuchte aus Ihren Einstellungen kann noch nicht freigegeben werden.",
+        "Wird sie verkauft, erfassen Sie Käufer und Kilo zur Rechnung oder zum Auftrag."
+      ],
+      "forYou": {
+        "any": "{name} weiß, wie viel von jeder Charge im Lager, freigegeben und verkauft ist.",
+        "farming": "Wurde ein Feld gespritzt und ist seine Wartezeit noch nicht abgelaufen, warnt die Ernte Sie oder wird abgelehnt, wenn Ihre Einstellungen es so vorsehen. Trocknen Sie das Getreide, geben Sie es frei und verkaufen Sie es dann, und jeder Schritt ist festgehalten.",
+        "wholesale": "Fragen Sie Ihren Lieferanten nach der Chargennummer. Seine Rückverfolgung zeigt Feld, Saison und Lagerung."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ladungen am Feldtor wiegen und sehen, wie sie der Charge des Tages hinzugefügt werden.",
+          "example": "Farm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Eine Charge Mais zurückhalten, bis sie unter die eingestellte Feuchte getrocknet ist, und sie dann zum Verkauf freigeben.",
+          "example": "Maisfarm · Makurdi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Erfassen, welcher Käufer welche Charge genommen hat, damit eine Reklamation direkt zum Feld führt.",
+          "example": "Getreidehändler · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/batches",
+      "question": "Warum eine Tiergruppe Tag für Tag verfolgen?",
+      "title": "Eine Herde, ein Teich oder ein Stall wird täglich verfolgt, damit Sie wissen, was die Aufzucht gekostet hat",
+      "why": "Eine Tiergruppe besteht aus Vögeln, Fischen oder Tieren, die zusammen aus einem Wareneingang eingestallt werden, in einem Stall, Teich oder Gehege. Sie erfassen täglich Futter, Wasser, ein Stichprobengewicht und Abgänge, impfen nach Plan und sortieren bei Legehennen die Eier. Futter und Medikamente werden zu Kosten aus dem Lager entnommen und der Tiergruppe belastet. Am Ende schließen Sie sie ab oder verkaufen sie in den Bestand, zu ihren bisherigen Kosten.",
+      "steps": [
+        "Sie legen eine Tiergruppe aus einem verbuchten Wareneingang an: Art, Rasse, Anzahl, Stall, Teich oder Gehege und Tag.",
+        "Sie wählen einen Impfplan und das Futter. Die Impfungen des Plans werden fällig.",
+        "Jeden Tag erfassen Sie den Tag: verbrauchtes Futter, Wasser, ein Stichprobengewicht und Abgänge mit ihrer Ursache.",
+        "Am Ende schließen Sie die Tiergruppe ab oder verkaufen sie. Eine Tiergruppe in der Wartezeit nach einem Medikament kann nicht verkauft werden."
+      ],
+      "forYou": {
+        "any": "{name} sieht Futter, Medikamente und Verluste für jede Tiergruppe einzeln, nicht vermischt in einer Farmsumme.",
+        "farming": "Die Wartezeit ist die Zeit nach einem Medikament, in der das Tier oder seine Eier nicht verkauft werden dürfen. Clafina hält den Verkauf zurück, bis sie abgelaufen ist. Eier von Legehennen in dieser Zeit gehen in einen nicht verkäuflichen Bestand."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Tiergruppe aus dem Wareneingang anlegen, sodass die Kosten der Küken die Anfangskosten der Tiergruppe sind.",
+          "example": "Geflügelfarm · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Täglich Futter und Abgänge vom Smartphone aus erfassen und sehen, wie sich die Kosten jedes Vogels aufbauen.",
+          "example": "Masthähnchenfarm · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Jeden Abend die Eier sortieren und die Legeleistung mit dem verbrauchten Futter vergleichen.",
+          "example": "Legehennenfarm · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Einen Fischteich nach der Ernte abschließen und sehen, was jedes Kilo gekostet hat.",
+          "example": "Fischfarm · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/animals",
+      "question": "Warum ein Tier registrieren?",
+      "title": "Die Tiere einzeln registrieren, die einzeln zählen, und Herden als Tiergruppen führen",
+      "why": "Eine Herde braucht keine Marken, aber eine Kuh, eine Ziege oder ein Zuchtschwein zählt einzeln. Ein Tier hat hier eine Marke, eine Tierart, eine Rasse, ein Geschlecht, ein Geburtsdatum, seine Herde, seine Eltern (Vater und Mutter) und Notizen. Sie können Tiere nach Status filtern.",
+      "steps": [
+        "Sie registrieren ein Tier mit seiner Marke, zum Beispiel JOS-C-0041, und seiner Tierart.",
+        "Sie fügen Rasse, Geschlecht, Geburtsdatum, Herde sowie Vater und Mutter hinzu, wenn Sie sie kennen.",
+        "Sie öffnen seine Seite, um Impfungen und Notizen zu sehen, und filtern die Liste nach Status."
+      ],
+      "forYou": {
+        "any": "{name} führt einen Eintrag für jedes Tier, das einzeln zählt, und keinen für die anderen.",
+        "farming": "Erfassen Sie Vater und Mutter bei der Geburt eines Kalbs, dann ist eine Zuchtlinie hinterlegt, wenn Sie später Tiere verkaufen oder kaufen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen Bullen und seine Herde mit Marke registrieren und jedes Kalb mit Vater und Mutter festhalten.",
+          "example": "Rinderfarm · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Ein Zuchtregister für Ziegen mit Geburtsdaten und Eltern führen.",
+          "example": "Ziegenfarm · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Tiere nach Status filtern, um zu sehen, welche noch auf der Farm sind.",
+          "example": "Schweinefarm · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/vaccinations",
+      "question": "Warum einen Impfplan führen?",
+      "title": "Jede Impfung steht im Kalender, und kein Tier wird zu früh verkauft",
+      "rule": "Ein Tier, das ein Medikament erhalten hat, darf eine festgelegte Zahl von Tagen nicht verkauft werden. Ein datierter Nachweis jeder Impfung sorgt dafür, dass Fleisch, Milch und Eier verkauft werden dürfen.",
+      "why": "Ein Impfplan legt fest, welche Impfungen eine Rasse braucht und wann. Beim Anlegen einer Tiergruppe kommen die Impfungen ihrer Rasse in den Kalender. Die Liste zeigt jede Impfung, wofür sie ist (eine Tiergruppe oder ein Tier), wann sie fällig ist, ob sie überfällig ist und das Datum, bis zu dem der Verkauf gesperrt ist, die sogenannte Wartezeit. Sie erfassen das Datum der Gabe, mit der Menge aus dem Lager, falls Sie welche verwendet haben.",
+      "steps": [
+        "Sie legen den Impfplan für jede Rasse an, mit jeder Impfung und ihrem Zeitpunkt.",
+        "Beim Anlegen einer Tiergruppe oder Registrieren eines Tieres kommen die Impfungen als fällig auf die Liste.",
+        "Sie impfen und erfassen, wann und wie viel aus dem Lager kam. Oder Sie markieren sie als ausgelassen.",
+        "Die Wartezeit erscheint in der Spalte „Verkauf“, und der Verkauf ist gesperrt, bis sie abgelaufen ist."
+      ],
+      "forYou": {
+        "any": "{name} sieht, was fällig und was überfällig ist, der Reihe nach, über die ganze Farm.",
+        "farming": "Eine Masthähnchenherde hat ihre eigenen Impfungen an eigenen Tagen. Überfällige erscheinen zuerst, sodass keine vergessen wird."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Liste der diese Woche fälligen Impfungen öffnen und sie der Reihe nach geben.",
+          "example": "Geflügelfarm · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Eine Impfung mit dem Impfstoff aus dem Lager erfassen, damit Bestand und Kosten stimmen.",
+          "example": "Milchviehbetrieb · Nakuru"
+        },
+        {
+          "for": "farming",
+          "text": "Sehen, dass eine Tiergruppe noch in der Wartezeit ist, und den Verkauf für die verbleibenden Tage zurückhalten.",
+          "example": "Schweinefarm · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/outgrowers",
+      "question": "Warum Vertragsanbauer registrieren?",
+      "title": "Kleinbauern, die für Sie anbauen, mit dem, was sie zugesagt haben, und dem, was Sie vorgestreckt haben",
+      "why": "Ein Vertragsanbauer ist ein Kleinbauer, der eine Kultur für Sie anbaut. Ein Programm fasst sie zusammen: Kultur, Preis je Kilo, Zeitfenster und Art der Bezahlung. Sie registrieren jeden Erzeuger mit den erwarteten Kilo. Braucht er Saatgut oder Dünger, strecken Sie Betriebsmittel vor, die später von seinem Verdienst abgezogen werden. Über seinem Limit wartet ein Vorschuss auf Freigabe, bevor etwas das Lager verlässt.",
+      "steps": [
+        "Sie legen ein Programm an und registrieren darin jeden Erzeuger: Kultur, erwartete Kilo, Preis je Kilo und Art der Bezahlung.",
+        "Braucht ein Erzeuger Betriebsmittel, strecken Sie sie vor. Ein Vorschuss über seinem Limit wartet auf Freigabe.",
+        "Seine Lieferungen werden an einer Sammelstelle gewogen, und jede Quittung kommt in seinen Nachweis.",
+        "Am Ende des Zeitraums zahlt ein Zahlungslauf ihm seine Ernte abzüglich offener Vorschüsse."
+      ],
+      "forYou": {
+        "any": "{name} weiß, wie viel jeder Erzeuger zugesagt, geliefert hat und schuldet.",
+        "farming": "Wenn Sie bei Kleinbauern kaufen, ist es üblich, einem Erzeuger Saatgut vorzustrecken. Hier wird es verfolgt, also von seiner Zahlung abgezogen, die ältesten zuerst, und nie vergessen.",
+        "wholesale": "Betrachten Sie jedes Programm als Ihre Lieferbasis: wer was zu welchem Preis liefern wird und wie viel Sie schon in die Erzeuger investiert haben."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen Erzeuger mit den erwarteten Kilo und dem für die Saison vereinbarten Preis registrieren.",
+          "example": "Kakaoaufkäufer · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Einem Erzeuger Dünger vorstrecken und sehen, wie er von seiner nächsten Zahlung abgezogen wird.",
+          "example": "Maniokverarbeiter · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Erzeuger in einem Programm mit einem Preis je Kilo und einem Lieferzeitfenster zusammenfassen.",
+          "example": "Sesamhändler · Gombe"
+        }
+      ]
+    },
+    {
+      "page": "/farm/collection-points",
+      "question": "Warum an einer Sammelstelle wiegen?",
+      "title": "Jede Lieferung dort wiegen, wo Erzeuger sie abliefern, und dem Erzeuger sofort eine Quittung geben",
+      "rule": "Ein Erzeuger vertraut dem Käufer, wenn das Gewicht vor seinen Augen notiert wird. Eine Quittung an Ort und Stelle beendet die meisten Streitfälle, bevor sie beginnen.",
+      "why": "An einer Sammelstelle liefern Erzeuger ihre Ernte ab. Für jede Lieferung wählen Sie Erzeuger und Sammelstelle, geben Waagenanzeige und Güteklasse ein und klicken auf „Quittieren“. Der Erzeuger erhält sofort eine Quittung. Eine Lieferung über der Feuchte aus Ihren Einstellungen wird abgelehnt und ist nichts wert.",
+      "steps": [
+        "Sie fügen eine Sammelstelle hinzu und wählen sie, wenn die Lieferung eintrifft.",
+        "Sie wählen den Erzeuger, geben Waagenanzeige und Güteklasse ein und klicken auf „Quittieren“.",
+        "Der Erzeuger erhält eine Quittung, und das Gewicht zählt für den nächsten Zahlungslauf."
+      ],
+      "forYou": {
+        "any": "{name} hat jede gewogene Lieferung nach Erzeuger, Ort und Tag festgehalten.",
+        "farming": "Eine nasse Lieferung wird nach der Regel abgelehnt, die Sie festgelegt haben, nicht nach der Meinung dessen, der gerade an der Waage steht."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Lieferung wiegen und die Quittung übergeben, bevor der Erzeuger geht.",
+          "example": "Aufkaufstelle · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Eine zu nasse Lieferung ablehnen und das mit dem Messwert vor den Augen des Erzeugers begründen.",
+          "example": "Getreideaufkaufstelle · Kaduna"
+        },
+        {
+          "for": "wholesale",
+          "text": "Vergleichen, was jede Sammelstelle diese Woche angenommen hat.",
+          "example": "Erntehändler · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/payment-runs",
+      "question": "Warum Erzeuger in einem Lauf bezahlen?",
+      "title": "Jedem Erzeuger zahlen, was seine Ernte eingebracht hat, abzüglich der vorgestreckten Betriebsmittel",
+      "why": "Ein Zahlungslauf berechnet für ein Programm und einen Zeitraum, was jedem Erzeuger zusteht: seine Lieferungen zum Preis, abzüglich seiner offenen Vorschüsse, die ältesten zuerst. Sie prüfen den Lauf und geben ihn frei, und für jeden zahlungsbereiten Erzeuger wird eine Lieferantenrechnung im Entwurf unter Verbindlichkeiten erstellt (dem Teil von Clafina für das, was Sie schulden).",
+      "steps": [
+        "Sie entwerfen einen Lauf: Sie wählen Programm und Zeitraum.",
+        "Die Ernte jedes Erzeugers abzüglich offener Vorschüsse wird berechnet. Ein Erzeuger ohne freigegebene Bankverbindung wird zurückgehalten, nicht gestrichen.",
+        "Sie prüfen den Lauf und klicken auf „Lauf freigeben“.",
+        "Für jeden Erzeuger wird eine Lieferantenrechnung im Entwurf unter Verbindlichkeiten erstellt, bereit zur Zahlung. Schuldet ein Erzeuger mehr, als er geliefert hat, wird der Rest auf den nächsten Lauf vorgetragen."
+      ],
+      "forYou": {
+        "any": "{name} bezahlt viele kleine Erzeuger aus einem geprüften Lauf statt aus einer Liste im Notizbuch.",
+        "farming": "Erzeuger sehen, was sie verdient haben und was für Betriebsmittel abgezogen wurde. Eine schwache Saison lässt sie nicht für immer verschuldet zurück: Der Saldo wird vorgetragen und angezeigt."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Lauf des Monats entwerfen und vor der Freigabe die Summe jedes Erzeugers prüfen.",
+          "example": "Kakaoaufkäufer · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Einen Saatgutvorschuss von der ersten Lieferung eines Erzeugers zurückholen, den ältesten Vorschuss zuerst.",
+          "example": "Maniokverarbeiter · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Die Erzeuger ohne Bankverbindung finden, sie nach ihrem Konto fragen und es bei ihrem Zahlungsempfänger hinzufügen.",
+          "example": "Cashew-Aufkäufer · Ilorin"
+        }
+      ]
+    },
+    {
+      "page": "/farm/cooperatives",
+      "question": "Warum eine Genossenschaft erfassen?",
+      "title": "Eine Genossenschaft verkauft gemeinsam und teilt das Geld nach der Liefermenge jedes Mitglieds",
+      "why": "Eine Genossenschaft bündelt die Ernte ihrer Mitglieder in einem Verkauf und teilt das Geld nach der Liefermenge jedes Mitglieds. Ein gebündelter Verkauf wird nach den Kilo aufgeteilt, die jedes Mitglied geliefert hat, abzüglich der Betriebsmittel, die es schuldet, und die Seite zeigt die Rechnung. Sie können auf den gebündelten Verkauf eine Umlage festlegen, einen Anteil, den die Genossenschaft behält, und die Genossenschaft mit einem Programm verknüpfen. Gemeinsam genutzte Maschinen werden auf ihrer Seite vermerkt.",
+      "steps": [
+        "Sie legen die Genossenschaft an: Name, Farm, Programm und Umlage.",
+        "Sie fügen jedes Mitglied aus Ihren registrierten Erzeugern hinzu.",
+        "Sie erfassen einen gebündelten Verkauf. Die Seite zeigt die Rechnung und was die Mitglieder je Kilo erhalten.",
+        "Jedem Mitglied wird gezeigt, was es geliefert hat und was es für Betriebsmittel schuldet."
+      ],
+      "forYou": {
+        "any": "{name} kann jedem Mitglied zeigen, wie sein Anteil berechnet wurde.",
+        "farming": "Eine Gruppe von Kleinbauern erzielt gemeinsam einen besseren Preis. Diese Seite macht die Aufteilung fair und sichtbar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen gebündelten Verkauf erfassen und jedem Mitglied seinen Anteil zeigen, berechnet aus seinen Lieferungen.",
+          "example": "Genossenschaft · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Die Umlage auf gebündelte Verkäufe festlegen, die die Genossenschaft für ihre Kosten behält.",
+          "example": "Bauerngruppe · Kisumu"
+        },
+        {
+          "for": "wholesale",
+          "text": "Einmal bei einer Genossenschaft kaufen statt bei vierzig Landwirten.",
+          "example": "Erntehändler · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/costs-profit",
+      "question": "Wie zeigt Farm den Gewinn?",
+      "title": "Sehen, was jedes Feld, jede Kultur, jede Saison und jeder Hektar nach allen Kosten eingebracht hat",
+      "rule": "Eine Farm ist nur dann rentabel, wenn ihre Kosten dort gezählt werden, wo sie entstanden sind, und nicht gleichmäßig auf alles verteilt.",
+      "why": "Arbeit, Betriebsmittel, Futter, Medikamente, Maschinen und Land erreichen eine Saison oder Tiergruppe jeweils einmal, dort, wo sie anfallen. Diese Seite zählt sie zusammen. Sie können nach Feld, Kultur, Saison, Hektar oder Farm gruppieren, einen Zeitraum wählen und mit dem Vorjahr vergleichen. Jede Zeile zeigt Fläche, Tonnen, Erlös, Kosten, Ergebnis und Marge sowie die Kosten je Hektar und je Tonne. Eine noch nicht geerntete Saison zeigt eine Vorhersage aus Ertrag und Preis des Plans, als Prognose gekennzeichnet.",
+      "steps": [
+        "Sie wählen die Gruppierung der Zahlen und den Zeitraum.",
+        "Sie können „Mit Vorjahr vergleichen“ anhaken.",
+        "Sie lesen die Zeilen und vergleichen die Kosten je Hektar und je Tonne.",
+        "Sie können die Zahlen als CSV-Datei (eine Tabellendatei) exportieren."
+      ],
+      "forYou": {
+        "any": "{name} sieht, welche Kultur sich gelohnt hat und welche nicht, mit allen Kosten gezählt.",
+        "farming": "Vergleichen Sie die Kosten je Tonne derselben Kultur auf zwei Feldern. Der Unterschied weist auf Kosten hin, die Sie ändern können."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nach Kultur gruppieren, um herauszufinden, welche Kultur je Hektar am meisten eingebracht hat.",
+          "example": "Gemischtbetrieb · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Dieses Jahr mit dem letzten für dasselbe Feld vergleichen und sehen, welche Kostenposition gestiegen ist.",
+          "example": "Maisfarm · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Die Zahlen exportieren, um sie einem Kreditgeber oder Partner zu zeigen.",
+          "example": "Landwirtschaftsbetrieb · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/traceability",
+      "question": "Warum eine Seite zur Rückverfolgung erstellen?",
+      "title": "Einen Käufer einen Code scannen lassen, damit er sieht, woher seine Ware stammt",
+      "rule": "Käufer wollen immer öfter einen Nachweis, woher Lebensmittel stammen. Einer Seite, die sie selbst öffnen können, vertraut man leichter als einer Behauptung.",
+      "why": "Rückverfolgbarkeit ist das, was ein Käufer sieht, wenn er den QR-Code (einen quadratischen Code, den ein Smartphone scannen kann) auf einer Charge scannt. Sie wählen, welche Teile der Seite angezeigt werden, fügen Ihre Zertifizierungen hinzu, sehen eine Vorschau des Etiketts und veröffentlichen. Nur die eingeschalteten Teile werden veröffentlicht, die Grenze eines Feldes nie. Eine Charge kann später zurückgezogen werden, und ihre Seite meldet dann, dass sie nicht mehr gültig ist.",
+      "steps": [
+        "Sie wählen, was die Seite zeigt, und speichern sie.",
+        "Sie prüfen die Vorschau des Etiketts auf einer Charge. Eine Ernte erzeugt eine Charge für die Vorschau.",
+        "Sie veröffentlichen die Seite. Sie nennt die Version und den Tag unter „Veröffentlicht“.",
+        "Um die Seite einer einzelnen Charge zurückzuziehen, öffnen Sie die Charge unter Ernte und Chargen."
+      ],
+      "forYou": {
+        "any": "{name} beantwortet mit einem Scan, woher ein Produkt stammt, und zeigt nur, was Sie zeigen wollten.",
+        "farming": "Verkaufen Sie eine Premiumkultur mit ihrer Geschichte: Feld, Saison und Lagerung. Der Käufer muss Ihnen nicht einfach glauben.",
+        "restaurant": "Setzen Sie die Rückverfolgung auf eine Speisekarte oder einen Tischaufsteller für die Gerichte, deren Zutaten auf Ihrer eigenen Farm wachsen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen QR-Code auf jeden Sack drucken, damit ein Käufer sieht, von welchem Feld er stammt.",
+          "example": "Reisfarm · Kigali"
+        },
+        {
+          "for": "farming",
+          "text": "Die Rückverfolgung einer Exportcharge für den Käufer im Ausland veröffentlichen.",
+          "example": "Sesamexporteur · Kano"
+        },
+        {
+          "for": "restaurant",
+          "text": "Gästen die Farm hinter dem Gemüse auf der heutigen Speisekarte zeigen.",
+          "example": "Restaurant · Nairobi"
+        }
+      ]
+    }
+  ]
+}

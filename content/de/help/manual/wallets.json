@@ -1,0 +1,618 @@
+{
+  "kind": "help-manual",
+  "module": "wallets",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/wallets",
+      "purpose": "Wallets, die Geld zum Bezahlen und Kassieren halten.",
+      "covers": [
+        "finance/wallets/:id",
+        "finance/wallets/activity",
+        "finance/wallets/fundings",
+        "finance/wallets/payouts",
+        "finance/wallets/transfers"
+      ],
+      "questions": [
+        {
+          "key": "wallets",
+          "question": "Ein Wallet prüfen und Geld zwischen Wallets bewegen",
+          "answer": "Finanzen › Wallets: das Geld, das der Wallet-Dienst für Sie hält, Wallet für Wallet, mit dem, was jedes ausgeben kann (sein Saldo abzüglich dessen, was für laufende Zahlungen reserviert ist). Bewegen Sie Geld zwischen Ihren eigenen Wallets; über dem Schwellenwert eines Wallets wartet die Umbuchung auf Freigabe, und das Geld bleibt reserviert. Auf dem Smartphone geht das nur online, und eine andere Währung öffnet die Webversion.",
+          "words": [
+            "wallet",
+            "wallets",
+            "geld bewegen",
+            "überweisung",
+            "geld umbuchen",
+            "verfügbar",
+            "reserviert",
+            "limits",
+            "kontonummer",
+            "aufladen"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "wallets-not-set-up",
+          "symptom": "Wallets melden, sie seien nicht eingerichtet",
+          "cause": "Wallets werden für die Organisation in ihren Einstellungen eingeschaltet, und der Wallet-Dienst muss antworten. Bis dahin lässt sich kein Wallet anzeigen oder daraus bezahlen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie Organisation › Verbindungen › Integrationen und dann „Wallets“",
+              "rest": "und schalten Sie Wallets ein.",
+              "see": "Wallets sind eingeschaltet."
+            },
+            {
+              "lead": "Versuchen Sie es",
+              "rest": "in einer Weile erneut, wenn der Wallet-Dienst nicht erreichbar war.",
+              "see": "Ihre Wallets werden aufgelistet."
+            }
+          ],
+          "codes": [
+            "UNAVAILABLE"
+          ],
+          "words": [
+            "wallet-dienst nicht erreichbar",
+            "wallets nicht sichtbar",
+            "wallets nicht verfügbar"
+          ]
+        },
+        {
+          "key": "wallet-not-in-books",
+          "symptom": "Ich kann nicht aus einem Wallet bezahlen, weil es nicht in der Buchhaltung ist",
+          "cause": "Ein Wallet zahlt nur, wenn seine Währung zu Ihren Währungen gehört und die Buchhaltung eröffnet ist, damit jede Zahlung verbucht werden kann.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Buchhaltung unter Finanzen",
+              "rest": "und prüfen Sie, ob sie eröffnet ist.",
+              "see": "Die Buchhaltung ist eröffnet."
+            },
+            {
+              "lead": "Fügen Sie die Währung des Wallets",
+              "rest": "Ihren Währungen hinzu.",
+              "see": "Die Währung steht in der Liste."
+            },
+            {
+              "lead": "Bezahlen Sie erneut.",
+              "rest": "",
+              "see": "Die Zahlung kann aus dem Wallet erfolgen."
+            }
+          ],
+          "words": [
+            "wallet-währung nicht in buchhaltung",
+            "aus wallet bezahlen geht nicht",
+            "wallet verbuchung"
+          ]
+        },
+        {
+          "key": "wallet-needs-another-approver",
+          "symptom": "Geld kann das Wallet erst verlassen, wenn jemand anderes es freigibt",
+          "cause": "Geld, das ein Wallet verlässt, braucht eine Freigabe, und wer es angefordert hat, kann es nicht selbst freigeben. Eine bereits entschiedene Freigabe lässt sich nicht abbrechen, und eine Änderung wird abgelehnt, solange Vorgänge auf Freigabe warten.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „Freigaben“",
+              "rest": "und suchen Sie den Vorgang.",
+              "see": "Der Wallet-Vorgang, wartend."
+            },
+            {
+              "lead": "Bitten Sie eine andere freigebende Person,",
+              "rest": "ihn freizugeben.",
+              "see": "Der Vorgang erscheint als freigegeben."
+            },
+            {
+              "lead": "Geben Sie die wartenden Vorgänge frei oder brechen Sie sie ab,",
+              "rest": "bevor Sie die abgelehnte Änderung erneut versuchen.",
+              "see": "Kein Wallet-Vorgang wartet."
+            }
+          ],
+          "codes": [
+            "WALLET_SELF_APPROVAL",
+            "APPROVALS_OPEN",
+            "WALLET_APPROVAL_DECIDED",
+            "WALLET_APPROVAL_NOT_FOUND",
+            "WALLET_APPROVAL_NOT_RAISED",
+            "WALLET_APPROVAL_NOT_RETRYABLE",
+            "APPROVAL_AUTHORITY"
+          ],
+          "words": [
+            "wallet freigabe",
+            "eigene zahlung freigeben geht nicht",
+            "zahlung wartet auf freigabe"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/bills",
+      "purpose": "Bezahlen Sie Handyguthaben, Datenvolumen, Strom, Kabelfernsehen und Zahlungen an Behörden aus einem Wallet und bewahren Sie jeden Beleg auf. Die Gebühr wird vor dem Bestätigen angezeigt.",
+      "words": [
+        {
+          "word": "In Bearbeitung",
+          "meaning": "Der Anbieter hat noch nicht Ja oder Nein gesagt. Das Geld bleibt im Wallet reserviert, und diese Ansicht aktualisiert sich von selbst. Es ist kein Fehler: Zahlen Sie nicht noch einmal."
+        },
+        {
+          "word": "Nicht ausgeführt",
+          "meaning": "Die Rechnung wurde nicht bezahlt, und das Geld ist wieder im Wallet."
+        }
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Rechnung bezahlen",
+          "answer": "Klicken Sie auf „Rechnung bezahlen“  und wählen Sie das Wallet und was Sie bezahlen.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Rechnung bezahlen“",
+              "rest": " und wählen Sie das Wallet und was Sie bezahlen."
+            },
+            {
+              "lead": "Füllen Sie die Angaben aus.",
+              "rest": " Klicken Sie bei Strom und Zahlungen an Behörden auf „Prüfen“, um zu sehen, wem die Nummer gehört und was offen ist."
+            },
+            {
+              "lead": "Prüfen Sie.",
+              "rest": " Sie sehen Betrag, Gebühr, Summe und was danach im Wallet bleibt."
+            },
+            {
+              "lead": "Klicken Sie auf „Bezahlen“.",
+              "rest": " Bricht die Verbindung ab, klicken Sie auf „Status prüfen“: Es wird nie doppelt bezahlt."
+            }
+          ]
+        },
+        {
+          "key": "find-an-electricity-token",
+          "question": "Einen Strom-Token finden",
+          "answer": "Öffnen Sie die „Aktionen“ der Zeile  und wählen Sie „Beleg ansehen“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile",
+              "rest": " und wählen Sie „Beleg ansehen“."
+            },
+            {
+              "lead": "Kopieren Sie den Token",
+              "rest": " oder nutzen Sie „Teilen“ oder „Herunterladen“. Nur wer Rechnungen bezahlen darf, sieht ihn."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-processing",
+          "symptom": "Eine Rechnung zeigt „In Bearbeitung“",
+          "cause": "Der Anbieter hat noch nicht Ja oder Nein gesagt. Bis dahin bleibt das Geld im Wallet reserviert. Es ist kein Fehler.",
+          "steps": [
+            {
+              "lead": "Warten Sie",
+              "rest": "und zahlen Sie nicht noch einmal.",
+              "see": "Die Ansicht aktualisiert sich von selbst."
+            },
+            {
+              "lead": "Klicken Sie auf „Status prüfen“,",
+              "rest": "wenn die Verbindung abgebrochen ist.",
+              "see": "Die Rechnung erscheint als bezahlt oder als „Nicht ausgeführt“, mit dem Geld zurück im Wallet."
+            },
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile und wählen Sie „Beleg ansehen“,",
+              "rest": "sobald sie bezahlt ist.",
+              "see": "Der Beleg, bei einer Stromrechnung mit dem Token."
+            }
+          ],
+          "words": [
+            "rechnung ausstehend",
+            "handyguthaben nicht erhalten",
+            "strom-token fehlt",
+            "zahlung in bearbeitung"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/cards",
+      "purpose": "Virtuelle Karten für Ihr Team. Geben Sie einem Teammitglied eine Karte für ein Budget aus, laden Sie Geld darauf, legen Sie ihre Limits fest und sperren Sie sie. Jede Zahlung mit einer Karte wird zu einer Ausgabe, die kategorisiert wird.",
+      "covers": [
+        "finance/spend/cards/:cardId"
+      ],
+      "words": [
+        {
+          "word": "In Bearbeitung",
+          "meaning": "Der Kartenanbieter hat noch nicht Ja oder Nein gesagt. Etwaiges Geld bleibt im Wallet reserviert, und diese Ansicht aktualisiert sich von selbst. Es ist kein Fehler: Starten Sie den Vorgang nicht noch einmal."
+        },
+        {
+          "word": "Wartet auf Prüfung",
+          "meaning": "Eine Zahlung mit der Karte, die geprüft werden muss, bevor sie verbucht wird. Danach wird sie zu einer Ausgabe."
+        }
+      ],
+      "questions": [
+        {
+          "key": "issue-a-card",
+          "question": "Karte ausgeben",
+          "answer": "Klicken Sie auf „Karte ausgeben“  und wählen Sie das Wallet, aus dem die Karte zahlt, und das Teammitglied, das sie erhält.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Karte ausgeben“",
+              "rest": " und wählen Sie das Wallet, aus dem die Karte zahlt, und das Teammitglied, das sie erhält."
+            },
+            {
+              "lead": "Geben Sie an, wofür die Karte ist",
+              "rest": ", eine Budgetposition, falls Sie eine nutzen, und etwaige Limits."
+            },
+            {
+              "lead": "Prüfen Sie.",
+              "rest": " Sie sehen Gebühr, Summe und was danach im Wallet bleibt."
+            },
+            {
+              "lead": "Klicken Sie auf „Karte ausgeben“.",
+              "rest": " Bricht die Verbindung ab, klicken Sie auf „Status prüfen“: Die Karte wird nie doppelt ausgegeben."
+            }
+          ]
+        },
+        {
+          "key": "put-money-on-a-card-or-take-it-back",
+          "question": "Geld auf eine Karte laden oder zurückholen",
+          "answer": "Öffnen Sie die „Aktionen“ der Zeile  und wählen Sie „Aufladen“ oder „Geld zurückholen“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile",
+              "rest": " und wählen Sie „Aufladen“ oder „Geld zurückholen“."
+            },
+            {
+              "lead": "Geben Sie den Betrag ein und prüfen Sie.",
+              "rest": " Die Gebühr wird angezeigt, bevor sich etwas bewegt."
+            }
+          ]
+        },
+        {
+          "key": "see-a-card-s-number-code-and-expiry",
+          "question": "Nummer, Prüfcode und Ablaufdatum einer Karte ansehen",
+          "answer": "Öffnen Sie die Karte  und klicken Sie auf „Kartendaten anzeigen“. Bestätigen Sie dann.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Karte",
+              "rest": " und klicken Sie auf „Kartendaten anzeigen“. Bestätigen Sie dann."
+            },
+            {
+              "lead": "Kopieren Sie, was Sie brauchen.",
+              "rest": " Die Daten werden nach einer Minute von selbst verborgen, und auch, wenn Sie die Seite verlassen."
+            }
+          ]
+        },
+        {
+          "key": "freeze-a-lost-card",
+          "question": "Eine verlorene Karte sperren",
+          "answer": "Öffnen Sie die „Aktionen“ der Zeile  und wählen Sie „Sperren“. Wählen Sie „Entsperren“, um sie wieder zu nutzen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile",
+              "rest": " und wählen Sie „Sperren“. Wählen Sie „Entsperren“, um sie wieder zu nutzen."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "card-payment-processing",
+          "symptom": "Eine Kartenzahlung zeigt „In Bearbeitung“ oder „Wartet auf Prüfung“",
+          "cause": "„In Bearbeitung“ heißt, der Kartenanbieter hat noch nicht geantwortet, und etwaiges Geld bleibt reserviert. „Wartet auf Prüfung“ ist eine Zahlung, die geprüft werden muss, bevor sie verbucht wird. Beides ist kein Fehler.",
+          "steps": [
+            {
+              "lead": "Warten Sie",
+              "rest": "darauf, dass sich die Ansicht aktualisiert.",
+              "see": "Die Zahlung erscheint als abgeschlossen oder nicht."
+            },
+            {
+              "lead": "Öffnen Sie die Ausgabe",
+              "rest": "bei einer Zahlung, die auf Prüfung wartet.",
+              "see": "Nach der Prüfung wird sie zu einer Ausgabe."
+            }
+          ],
+          "words": [
+            "kartenzahlung ausstehend",
+            "kartenumsatz nicht sichtbar",
+            "kartenzahlung in prüfung"
+          ]
+        },
+        {
+          "key": "card-details-not-showing",
+          "symptom": "Ich kann die Nummer einer Karte nicht sehen",
+          "cause": "Die Daten kommen vom Kartendienst, und der hat nicht geantwortet. Zum Anzeigen müssen Sie außerdem zuerst bestätigen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Karte",
+              "rest": "und klicken Sie auf „Kartendaten anzeigen“. Bestätigen Sie dann.",
+              "see": "Nummer, Prüfcode und Ablaufdatum."
+            },
+            {
+              "lead": "Versuchen Sie es",
+              "rest": "in einer Weile erneut.",
+              "see": "Die Daten werden angezeigt."
+            }
+          ],
+          "codes": [
+            "CARD_DETAILS_UNAVAILABLE",
+            "CARD_NOT_FOUND"
+          ],
+          "words": [
+            "kartennummer",
+            "cvv",
+            "ablaufdatum karte"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/company-expenses",
+      "purpose": "Was Karten und Rechnungen ausgegeben haben, jeweils eine Ausgabe, die einem Ausgabenkonto zugeordnet und mit einem Beleg versehen wird. Teammitglieder sehen ihre eigenen.",
+      "words": [
+        {
+          "word": "Zu kategorisieren",
+          "meaning": "Ausgegeben, aber noch keinem Ausgabenkonto zugeordnet."
+        }
+      ],
+      "questions": [
+        {
+          "key": "categorise-an-expense",
+          "question": "Eine Ausgabe kategorisieren",
+          "answer": "Öffnen Sie die „Aktionen“ der Zeile  und wählen Sie „Kategorisieren“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile",
+              "rest": " und wählen Sie „Kategorisieren“."
+            },
+            {
+              "lead": "Wählen Sie das Ausgabenkonto",
+              "rest": " und fügen Sie bei Bedarf eine Notiz hinzu."
+            },
+            {
+              "lead": "Hängen Sie den Beleg an.",
+              "rest": " Laden Sie eine Datei hoch oder hängen Sie eine aus Drive an."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "expense-to-categorise",
+          "symptom": "Eine Ausgabe bleibt bei „Zu kategorisieren“ hängen",
+          "cause": "Karten- und Rechnungsausgaben werden verbucht, sobald sie einem Ausgabenkonto zugeordnet sind. Bis dahin zeigen sie „Zu kategorisieren“, und ein Beleg wird dazu aufbewahrt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile",
+              "rest": "und wählen Sie „Kategorisieren“.",
+              "see": "Ein Formular für das Ausgabenkonto."
+            },
+            {
+              "lead": "Wählen Sie das Ausgabenkonto",
+              "rest": "und hängen Sie den Beleg an.",
+              "see": "Die Ausgabe verlässt „Zu kategorisieren“."
+            }
+          ],
+          "words": [
+            "nicht kategorisierte ausgabe",
+            "beleg fehlt",
+            "kartenausgaben kategorisieren"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/foreign-accounts",
+      "purpose": "Konten, die US-Dollar, Euro, Pfund, Cedi und kenianische Schilling empfangen, damit Personen und Firmen im Ausland Sie in ihrer eigenen Währung bezahlen können. Das Geld kommt in einem Wallet in dieser Währung an.",
+      "words": [
+        {
+          "word": "Wird eröffnet",
+          "meaning": "Das Konto wird eingerichtet. Die Daten erscheinen hier von selbst; Sie müssen nichts tun."
+        }
+      ],
+      "questions": [
+        {
+          "key": "open-a-foreign-account",
+          "question": "Ein Fremdwährungskonto eröffnen",
+          "answer": "Klicken Sie auf „Fremdwährungskonto eröffnen“  und wählen Sie die Währung.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Fremdwährungskonto eröffnen“",
+              "rest": " und wählen Sie die Währung."
+            },
+            {
+              "lead": "Wählen Sie das Wallet, das es führt.",
+              "rest": " Es muss ein Wallet in dieser Währung sein. Wählen Sie bei Euro auch das Land."
+            },
+            {
+              "lead": "Prüfen und eröffnen Sie es.",
+              "rest": " Die Daten zum Weitergeben erscheinen, sobald es eröffnet ist."
+            }
+          ]
+        },
+        {
+          "key": "send-your-details-to-a-payer",
+          "question": "Ihre Daten an einen Zahler senden",
+          "answer": "Öffnen Sie die „Aktionen“ der Zeile  und wählen Sie „Daten zum Teilen anzeigen“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile",
+              "rest": " und wählen Sie „Daten zum Teilen anzeigen“."
+            },
+            {
+              "lead": "Wählen Sie „Zeile kopieren“, „Alles kopieren“ oder „Teilen“.",
+              "rest": " Das sind Empfangsdaten: Sie sind zum Weitergeben gedacht."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "foreign-account-opening",
+          "symptom": "Ein Fremdwährungskonto bleibt bei „Wird eröffnet“",
+          "cause": "Das Konto wird eingerichtet. Seine Daten erscheinen von selbst, und Sie müssen nichts tun.",
+          "steps": [
+            {
+              "lead": "Warten Sie",
+              "rest": "und lassen Sie die Ansicht geöffnet.",
+              "see": "Das Konto zeigt seine Daten."
+            },
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Zeile und wählen Sie „Daten zum Teilen anzeigen“,",
+              "rest": "sobald es eröffnet ist.",
+              "see": "Ihre Daten, zum Kopieren oder Teilen."
+            }
+          ],
+          "words": [
+            "konto ausstehend",
+            "dollarkonto nicht bereit",
+            "daten werden nicht angezeigt"
+          ]
+        },
+        {
+          "key": "foreign-wallet-currency",
+          "symptom": "Ich kann kein Fremdwährungskonto in einer Währung eröffnen",
+          "cause": "Ein Fremdwährungskonto wird von einem Wallet in dieser Währung geführt, und der Wallet-Dienst muss die Währung führen. Bei Euro wählen Sie außerdem das Land.",
+          "steps": [
+            {
+              "lead": "Wählen Sie ein Wallet,",
+              "rest": "das in dieser Währung geführt wird.",
+              "see": "Das Wallet wird angenommen."
+            },
+            {
+              "lead": "Wählen Sie das Land",
+              "rest": "bei Euro.",
+              "see": "Das Land wird angezeigt."
+            }
+          ],
+          "words": [
+            "wallet-dienst führt währung nicht",
+            "konto eröffnen fehlgeschlagen",
+            "euro-konto land"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/stablecoin",
+      "purpose": "Ein Wallet, das USDT oder USDC hält. Rufen Sie eine Einzahlungsadresse in einem Netzwerk ab, um zu empfangen, heben Sie an eine Adresse anderswo ab oder tauschen Sie in Naira oder US-Dollar um. Gebühren und Kurse werden angezeigt, bevor etwas gesendet wird.",
+      "words": [
+        {
+          "word": "Netzwerk",
+          "meaning": "Die Blockchain, auf der eine Münze übertragen wird, etwa Tron oder Polygon. Sender und Empfänger müssen dasselbe nutzen."
+        },
+        {
+          "word": "Wartet auf Bestätigung",
+          "meaning": "Die Einzahlung hat das Netzwerk erreicht, ist aber noch nicht gutgeschrieben. Sie ist nicht in Ihrem Saldo."
+        },
+        {
+          "word": "Noch nicht freigeschaltet",
+          "meaning": "Ihre Organisation kann dies nutzen, sobald es eingeschaltet ist."
+        }
+      ],
+      "questions": [
+        {
+          "key": "receive-usdt-or-usdc",
+          "question": "USDT oder USDC empfangen",
+          "answer": "Klicken Sie auf „Einzahlungsadresse abrufen“  unter dem Netzwerk, das der Sender nutzt.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Einzahlungsadresse abrufen“",
+              "rest": " unter dem Netzwerk, das der Sender nutzt."
+            },
+            {
+              "lead": "Kopieren Sie die Adresse und senden Sie nur diese Münze über dieses Netzwerk.",
+              "rest": " Alles andere, was dorthin gesendet wird, kann endgültig verloren gehen."
+            },
+            {
+              "lead": "Warten Sie, bis die Einzahlung gutgeschrieben ist.",
+              "rest": " Bis dahin steht dort „Wartet auf Bestätigung“, und sie ist nicht in Ihrem Saldo."
+            }
+          ]
+        },
+        {
+          "key": "withdraw-to-another-address",
+          "question": "An eine andere Adresse abheben",
+          "answer": "Klicken Sie auf „Abheben“  und wählen Sie das Netzwerk, das der Empfänger nutzt.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Abheben“",
+              "rest": " und wählen Sie das Netzwerk, das der Empfänger nutzt."
+            },
+            {
+              "lead": "Geben Sie Adresse und Betrag ein.",
+              "rest": " Prüfen Sie die Adresse mit dem Empfänger."
+            },
+            {
+              "lead": "Prüfen Sie die Gebühr und den Saldo danach und klicken Sie dann auf „Abheben“.",
+              "rest": " Steht dort „In Bearbeitung“, wird die Abhebung bestätigt: Prüfen Sie ihren Status und starten Sie keine weitere."
+            }
+          ]
+        },
+        {
+          "key": "convert-to-naira-or-dollars",
+          "question": "In Naira oder Dollar umtauschen",
+          "answer": "Klicken Sie auf „Umtauschen“  und wählen Sie das Wallet auf der anderen Seite.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Umtauschen“",
+              "rest": " und wählen Sie das Wallet auf der anderen Seite."
+            },
+            {
+              "lead": "Geben Sie den Betrag ein, den Sie verkaufen.",
+              "rest": " Der Kurs und was Sie erhalten folgen."
+            },
+            {
+              "lead": "Klicken Sie auf „Umtauschen“, bevor der Kurs abläuft.",
+              "rest": " Ist er abgelaufen, wird zuerst ein neuer Kurs angezeigt."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "stablecoin-deposit-not-credited",
+          "symptom": "Eine Einzahlung ist nicht in meinem Saldo angekommen",
+          "cause": "Eine Einzahlung mit „Wartet auf Bestätigung“ hat das Netzwerk erreicht, ist aber noch nicht gutgeschrieben, also nicht in Ihrem Saldo. Sender und Empfänger müssen außerdem dasselbe Netzwerk nutzen.",
+          "steps": [
+            {
+              "lead": "Warten Sie",
+              "rest": "darauf, dass das Netzwerk bestätigt.",
+              "see": "Die Einzahlung ist gutgeschrieben."
+            },
+            {
+              "lead": "Klären Sie das Netzwerk",
+              "rest": "mit dem Sender.",
+              "see": "Der Sender hat das Netzwerk Ihrer Einzahlungsadresse genutzt."
+            }
+          ],
+          "words": [
+            "usdt nicht sichtbar",
+            "usdc-einzahlung fehlt",
+            "falsches netzwerk",
+            "wartet auf bestätigung"
+          ]
+        },
+        {
+          "key": "stablecoin-not-enabled",
+          "symptom": "Stablecoin zeigt „Noch nicht freigeschaltet“",
+          "cause": "Ihre Organisation kann Stablecoin-Wallets erst nutzen, wenn sie für sie eingeschaltet sind.",
+          "steps": [
+            {
+              "lead": "Bitten Sie die Person, die die Einstellungen Ihrer Organisation verwaltet,",
+              "rest": "sie einzuschalten.",
+              "see": "Das Wallet zeigt seine Einzahlungsadresse."
+            }
+          ],
+          "words": [
+            "usdt nicht verfügbar",
+            "stablecoin deaktiviert",
+            "krypto-wallet aus"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "kind": "help-use-cases",
+  "module": "banking",
+  "sources": [
+    "content/en/help/guides/banking.json (accounts, transfers, statements, feeds, reconciliation)",
+    "commerce-web src/app/features/liquidity/presentation/cash-flow.component.ts (confirmed cash, expected in and out, adjustments)"
+  ],
+  "story": {
+    "question": "Warum „Banken“ nutzen?",
+    "title": "„Banken“ zeigt, wo Ihr Geld liegt, und belegt, dass die Buchhaltung mit der Bank übereinstimmt",
+    "rule": "Ein Saldo in der Buchhaltung sagt wenig, bis er mit dem übereinstimmt, was die Bank sagt, und die Differenz erklärt ist.",
+    "why": "Ihre Buchhaltung sagt, was Sie haben. Die Bank sagt, was Sie haben. Unter „Banken“ wird beides zusammengeführt. Sie erfassen jeden Ort, an dem Geld liegt (Banken, Bargeld, Mobile Money, Wallets), übernehmen, was die Bank meldet, gleichen es Zeile für Zeile mit der Buchhaltung ab und sperren den Monat, sobald jemand anderes zustimmt.",
+    "steps": [
+      "Sie legen jedes Konto an, auf dem Geld liegt.",
+      "Der Auszug jedes Kontos kommt an: hochgeladen, von der Bank abgerufen oder von ihr gesendet.",
+      "Zeilen werden nach Regel und von Hand mit der Buchhaltung abgeglichen.",
+      "Was abweicht, wird erklärt, und eine zweite Person gibt die Abstimmung frei und sperrt das Konto bis zu diesem Tag."
+    ],
+    "forYou": {
+      "any": "{name} kennt seinen tatsächlichen Geldbestand über {places}, nicht nur das, was die Buchhaltung annimmt.",
+      "retail": "Gleichen Sie die bei der Bank eingezahlten Kasseneinnahmen jede Woche mit der Buchhaltung ab und sehen Sie genau, was fehlt.",
+      "wholesale": "Mehrere Bankkonten und viele Überweisungen: Gleichen Sie sie einmal pro Woche ab und sehen Sie, was noch offen ist.",
+      "restaurant": "Bareinnahmen, Kartenabrechnungen und Bankgebühren werden abgeglichen, sodass Kasse und Bank übereinstimmen.",
+      "hotel": "Kartenabrechnungen und Überweisungen für Buchungen werden den Folios zugeordnet, zu denen sie gehören.",
+      "construction": "Projektkonten werden getrennt abgeglichen, sodass das Geld jedes Auftrags klar ist.",
+      "services": "Halten Sie Zahlungen von Klienten und Ausgaben abgeglichen, damit der Monatsabschluss schnell erledigt ist.",
+      "property": "Eingegangene Mieten und Zahlungen an Eigentümer werden Konto für Konto abgeglichen."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Den Kontoauszug des letzten Monats importieren und mit der Buchhaltung abgleichen.",
+        "example": "Jedes Unternehmen · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Geld zwischen eigenen Konten umbuchen, ohne es als Einnahme zu zählen.",
+        "example": "Laden · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Bareinnahmen bei der Bank einzahlen und im Kontoauszug bestätigen.",
+        "example": "Supermarkt · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Einen abgestimmten Monat sperren, damit niemand ihn versehentlich ändert.",
+        "example": "Großhändler · Onitsha"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "question": "Warum jedes Konto erfassen?",
+      "title": "Finanzkonten zeigen jeden Ort, an dem Ihr Geld liegt, und was Sie wirklich ausgeben können",
+      "why": "Ein Bankkonto, eine Kassenschublade, eine Handkasse, Mobile Money, ein Wallet und eine Karte sind alles Orte, an denen Geld liegt. Jeder davon ist ein Finanzkonto. Jedes zeigt, was verfügbar ist: den Buchsaldo abzüglich des gebundenen Betrags (für einen Zweck zurückgelegt) und dessen, was gerade abfließt. Sie können außerdem einen Mindestsaldo festlegen, den Sie halten wollen.",
+      "steps": [
+        "Sie klicken auf „Konto hinzufügen“ und wählen die Art: Bank, Bargeld, Handkasse, Mobile Money, Wallet oder Karte.",
+        "Sie geben Name, Währung und Details an. Eine Karte wird nur mit ihren letzten vier Ziffern geführt.",
+        "Sie wählen sein Sachkonto (seinen Platz in der Buchhaltung) oder lassen eines anlegen.",
+        "Sie ergänzen bei Bedarf einen Mindestsaldo und den gebundenen Betrag. Die Kachel des Kontos zeigt dann, was verfügbar ist, den Buchsaldo und den letzten Stand der Bank."
+      ],
+      "forYou": {
+        "any": "{name} sieht sein ganzes Geld an einem Ort, in {currency} und anderen Währungen, statt Bank-Apps von Hand zusammenzurechnen.",
+        "retail": "Führen Sie ein Konto für jedes Wechselgeld der Kassen und eines für die Bank, damit Fehlbeträge dort sichtbar werden, wo sie entstehen.",
+        "restaurant": "Halten Sie Handkasse, Trinkgeld und Bankkonto getrennt.",
+        "construction": "Ein Konto pro Projekt hält das Geld der Bauherren und die Baustellenkasse getrennt.",
+        "farming": "Behalten Sie Mobile Money, Bargeld für Arbeitskräfte und die Bank zusammen im Blick.",
+        "events": "Führen Sie eine für eine Veranstaltung zurückgelegte Anzahlung als gebunden, damit sie nicht zu früh ausgegeben wird."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Mobile-Money-Konto neben der Bank anlegen, damit jeder Saldo an einem Ort ist.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen Mindestsaldo festlegen, damit das Konto warnt, bevor es knapp wird.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Eine Handkasse anlegen und sehen, wer daraus ausgegeben hat.",
+          "example": "Restaurant · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Den Vorschuss eines Kunden für ein Projekt als gebundenes Geld führen.",
+          "example": "Bauunternehmen · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "question": "Was steht auf der Seite Banken?",
+      "title": "„Banken“ listet Ihre verbundenen Banken und die Auszüge auf, die von ihnen kamen",
+      "why": "Eine verbundene Bank ist eine, von der Clafina Auszugszeilen erhalten kann. Die Seite Banken zeigt jede Bank, ihre Konten und die eingegangenen Auszüge, sodass Sie sofort sehen, welche Konten aktuell sind und bei welchen nichts mehr kommt.",
+      "steps": [
+        "Sie öffnen „Banken“ und sehen jede verbundene Bank mit ihren Konten.",
+        "Sie sehen, wann jedes Konto zuletzt Auszugszeilen erhalten hat.",
+        "Sie öffnen eines, um seine Auszüge anzusehen oder mit dem Abgleich zu beginnen."
+      ],
+      "forYou": {
+        "any": "{name} sieht, welche Konten aktuell sind und welche seit Tagen keinen Auszug hatten.",
+        "wholesale": "Mit Konten bei mehreren Banken sehen Sie auf einen Blick, welches im Rückstand ist.",
+        "hotel": "Sehen Sie, ob die Abrechnungskonten für Kartenverkäufe die Zeilen von heute haben."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Konto erkennen, das diese Woche keinen Auszug erhalten hat.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Den neuesten Auszug eines Kontos öffnen, um mit dem Abgleich zu beginnen.",
+          "example": "Laden · Kigali"
+        },
+        {
+          "for": "wholesale",
+          "text": "Vor dem Zahlungslauf am Freitag prüfen, ob alle fünf Bankkonten die Zeilen dieser Woche haben.",
+          "example": "Großhändler · Aba"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "question": "Warum Umbuchungen erfassen?",
+      "title": "Geld zwischen Ihren eigenen Konten zu bewegen ist weder Einnahme noch Ausgabe und sollte auch nicht so aussehen",
+      "why": "Wenn Sie Geld von der Bank auf ein Mobile-Money-Konto bewegen, haben Sie nichts verdient und nichts ausgegeben. Eine Umbuchung erfasst die Bewegung, sodass beide Konten stimmen, samt einer etwaigen Bankgebühr. Solange das Geld unterwegs ist, steht es auf einem Konto „Geld unterwegs“, sodass nichts verschwindet und nichts doppelt zählt.",
+      "steps": [
+        "Sie klicken auf „Neue Umbuchung“ und wählen die Art: zwischen Banken, Bargeld zur Bank oder Bargeld von der Bank.",
+        "Sie wählen das abgebende Konto, das empfangende Konto, den Betrag und eine etwaige Bankgebühr. Bei unterschiedlichen Währungen geben Sie an, was ankommt.",
+        "Sie beantragen die Umbuchung. Wo eine Richtlinie es verlangt, stimmt zuerst eine freigebende Person zu.",
+        "Sie markieren sie mit der Referenz der Bank als gesendet, dann als angekommen und schließlich, dass ihr Abgang im Kontoauszug steht."
+      ],
+      "forYou": {
+        "any": "Einnahmen und Kosten von {name} werden nicht durch Geld verzerrt, das zwischen den eigenen Konten wandert.",
+        "retail": "Zahlen Sie die Bareinnahmen jedes Tages bei der Bank ein und sehen Sie, welche Einzahlung noch unterwegs ist.",
+        "restaurant": "Verschieben Sie Trinkgeld und Handkasse und halten Sie beide Salden richtig.",
+        "farming": "Bewegen Sie Geld von der Bank auf Mobile Money, um Saisonkräfte zu bezahlen.",
+        "property": "Buchen Sie eingenommene Miete auf das Konto des Eigentümers um und sehen Sie die Gebühr."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Geld von der Bank auf ein Mobile-Money-Konto umbuchen und die Gebühr erfassen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine Umbuchung als fehlgeschlagen markieren, damit das Geld wieder auf dem abgebenden Konto ist.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Bareinnahmen bei der Bank einzahlen und die Einzahlung bestätigen, sobald die Bank sie zeigt.",
+          "example": "Supermarkt · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Am Tag vor dem Zahltag ein Wallet für Löhne aufladen.",
+          "example": "Farm · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "question": "Warum den Cashflow vorhersagen?",
+      "title": "Der Cashflow zeigt, ob Sie bezahlen können, was ansteht, bevor es fällig ist",
+      "why": "Geld ist, was heute in Ihrer Buchhaltung bestätigt ist. Erwartetes Geld ist erst an seinem Tag Geld. Die Cashflow-Prognose nimmt, was in der Buchhaltung steht, und ergänzt, was laut Dokumenten in den kommenden Wochen eingeht und abfließt, sodass Sie einen Engpass kommen sehen. Sie können einen bekannten Betrag ergänzen, den noch keine Rechnung zeigt, zum Beispiel eine Steuerzahlung.",
+      "steps": [
+        "Sie öffnen „Cashflow“ und sehen das heute bestätigte Geld, gebundenes Geld getrennt gezählt.",
+        "Sie sehen das Geld, das laut Dokumenten im Prognosezeitraum eingeht, und das Geld, das laut Dokumenten abfließt.",
+        "Sie ergänzen eine Korrektur für etwas, von dem Sie wissen, das aber noch kein Dokument zeigt.",
+        "Sie lesen ab, in welchen Wochen das Geld nicht reichen würde, und handeln, bevor sie kommen."
+      ],
+      "forYou": {
+        "any": "{name} erfährt Wochen im Voraus von einer Lücke im Geldbestand, wenn es noch eine Zahlung verschieben oder einer Rechnung nachgehen kann.",
+        "retail": "Sehen Sie, dass die in drei Wochen fälligen Lieferantenzahlungen höher sind als das, was die Kassen einbringen, und planen Sie den Bestand entsprechend.",
+        "construction": "Sehen Sie, dass eine in vier Wochen fällige Abschlagszahlung vor der nächsten Lohnzahlung für die Kolonne eingehen muss.",
+        "restaurant": "Prüfen Sie vor einer ruhigen Saison, ob das Geld für Miete und Löhne reicht.",
+        "farming": "Planen Sie die Zeit zwischen den Ernten, wenn die Einnahmen schwanken und die Kosten nicht.",
+        "education": "Sehen Sie die Lücke zwischen den Halbjahren, wenn das Schulgeld ausbleibt und die Gehälter nicht."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine erwartete Steuerzahlung als Korrektur ergänzen und ihre Wirkung auf die Prognose sehen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Die Woche finden, in der das Geld nicht reicht, und eine Zahlung nach hinten verschieben.",
+          "example": "Laden · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Die mageren Monate vor der Ernte planen, mit Kosten, die weiterlaufen.",
+          "example": "Farm · Kaduna"
+        },
+        {
+          "for": "education",
+          "text": "Sehen, ob das Geld über die Ferien reicht, wenn das Schulgeld ausbleibt.",
+          "example": "Schule · Kampala"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statements",
+      "question": "Warum Kontoauszüge importieren?",
+      "title": "Ein Auszug der Bank ist der Nachweis dessen, was sich wirklich bewegt hat, und der Ausgangspunkt für den Abgleich",
+      "why": "Ein Kontoauszug ist die eigene Liste der Bank über alle Ein- und Ausgänge. Clafina übernimmt ihn, damit jede Zeile mit Ihrer Buchhaltung abgeglichen werden kann. Der Import lässt sich gefahrlos wiederholen: Bereits übernommene Zeilen werden ausgelassen, sodass eine überlappende Datei keinen Schaden anrichtet. Die Vorschau prüft, ob die Zeilen mit Anfangs- und Endsaldo aufgehen.",
+      "steps": [
+        "Sie klicken auf „Kontoauszug importieren“ und wählen das Konto und die Datei der Bank.",
+        "Bei einer Tabelle geben Sie an, in welcher Spalte Datum, Beschreibung und Beträge stehen.",
+        "Sie prüfen die Vorschau: die Zeilen, welche neu sind, die Salden und ob alles aufgeht.",
+        "Sie importieren die Zeilen. Bereits vorhandene werden ausgelassen."
+      ],
+      "forYou": {
+        "any": "{name} kann die Auszüge eines Monats in Minuten übernehmen und sich darauf verlassen, dass nichts doppelt zählt.",
+        "retail": "Importieren Sie den Wochenauszug jedes Bankkontos und gleichen Sie die Einnahmen ab.",
+        "wholesale": "Importieren Sie Auszüge mehrerer Banken, jede mit eigenem Dateiaufbau, über eine gespeicherte Spaltenzuordnung.",
+        "services": "Importieren Sie beim Abschluss den Auszug eines Monats und erledigen Sie ihn in einem Durchgang."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Tabelle einer Bank importieren und ihre Spalten einmal für das nächste Mal zuordnen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine überlappende Datei gefahrlos importieren und bereits vorhandene Zeilen auslassen.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Am selben Nachmittag Auszüge von drei Banken importieren.",
+          "example": "Großhändler · Onitsha"
+        },
+        {
+          "for": "services",
+          "text": "Prüfen, ob ein importierter Auszug mit dem Endsaldo der Bank aufgeht.",
+          "example": "Beratungsfirma · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "question": "Warum festlegen, wie Auszüge ankommen?",
+      "title": "Eine Auszugsquelle bestimmt, wie die Zeilen eines Kontos zu Clafina gelangen: hochgeladen, abgerufen oder gesendet",
+      "why": "Jedes Konto kann seinen Auszug auf andere Weise erhalten. Sie können Dateien selbst hochladen, Clafina sie bei der Bank abrufen lassen, die Bank oder ein System sie laufend senden lassen oder sie direkt aus dem Wallet nehmen. Auf welchem Weg auch immer: Die Zeilen kommen an und warten auf den Abgleich mit der Buchhaltung.",
+      "steps": [
+        "Sie öffnen die Aktionen des Kontos und wählen „Auszugsquelle“.",
+        "Sie wählen, woher der Auszug kommt: hochgeladene Dateien, die Bank (verbunden), die Bank, die ihn mit einem Schlüssel sendet, oder das Wallet selbst.",
+        "Für das Senden erstellen Sie einen Schlüssel, der in die Einstellungen der Bank oder des Systems kommt. Er wird einmal angezeigt und kann nur Auszugszeilen senden.",
+        "Sie speichern. Jedes Konto kann eigenen Einstellungen oder denen der Organisation folgen."
+      ],
+      "forYou": {
+        "any": "{name} wählt für jedes Konto den geringsten Aufwand: automatisch, wo die Bank es zulässt, per Datei, wo nicht.",
+        "wholesale": "Die Hauptbank wird automatisch abgerufen, eine kleinere Bank per Datei hochgeladen.",
+        "retail": "Eine Bank, die Zeilen laufend sendet, hält die Einnahmen über den Tag abgeglichen.",
+        "services": "Die Zeilen eines Wallets kommen direkt aus dem Wallet, ganz ohne Datei."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Konto von hochgeladenen Dateien auf abgerufene Zeilen umstellen, sobald die Bank verbunden ist.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen Schlüssel für ein Zahlungssystem erstellen und widerrufen, wenn das System außer Betrieb geht.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Wege mischen: verbundene Bank für ein Konto, Dateien für ein anderes.",
+          "example": "Großhändler · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "question": "Warum abstimmen?",
+      "title": "Die Abstimmung belegt, dass Buchhaltung und Bank dasselbe sagen, und jemand anderes bestätigt es",
+      "why": "Abstimmen heißt, den Kontoauszug der Bank Zeile für Zeile mit Ihrer Buchhaltung abzugleichen, bis die Differenz null oder vollständig erklärt ist. Zeilen mit gleicher Referenz, gleichem Betrag und gleichem Datum werden für Sie abgeglichen. Der Rest wird von Hand abgeglichen oder erklärt: Eine Bankgebühr wird zur Korrektur, Geld, das niemand zuordnen kann, kommt unter Ungeklärte Zahlungen, eine Verzögerung wird als zeitliche Differenz markiert. Eine zweite Person gibt die Abstimmung frei, und das Konto ist bis zu diesem Tag gesperrt.",
+      "steps": [
+        "Sie klicken auf „Konto abstimmen“ und wählen das Konto und den letzten Tag des Kontoauszugs.",
+        "Sie starten. Zeilen mit gleicher Referenz, gleichem Betrag und gleichem Datum werden für Sie abgeglichen.",
+        "Sie gleichen den Rest von Hand ab und klicken auf „Ausnahmen suchen“, um zu sehen, was nicht übereinstimmt.",
+        "Sie klären jede Ausnahme: eine Korrektur verbuchen, Geld unter Ungeklärte Zahlungen erfassen oder eine zeitliche Differenz markieren.",
+        "Ist die Differenz null, reichen Sie die Abstimmung ein. Jemand anderes gibt sie frei und sperrt das Konto bis zu diesem Tag."
+      ],
+      "forYou": {
+        "any": "{name} schließt jeden Monat in der Gewissheit ab, dass die Bank übereinstimmt, und eine Sperre verhindert, dass jemand die Vergangenheit ohne Begründung ändert.",
+        "retail": "Fehlende Einnahmen erscheinen als Lücke an einem bestimmten Tag, sodass Sie sich diese Kasse ansehen können.",
+        "wholesale": "Viele Überweisungen am Tag werden nach Regel abgeglichen, und nur die ungewöhnlichen brauchen einen Menschen.",
+        "hotel": "Kartenabrechnungen kommen abzüglich Gebühren an. Die Abstimmung findet die Gebühr und verbucht sie.",
+        "construction": "Jedes Projektkonto wird getrennt abgestimmt, sodass das Geld jedes Bauherrn klar ist.",
+        "property": "An verschiedenen Tagen gezahlte Miete wird mit Kontoauszug und Mietvertrag abgeglichen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Das Hauptbankkonto zum Monatsende abstimmen und sperren.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine gesperrte Abstimmung mit Begründung wieder öffnen, um eine Zeile zu korrigieren.",
+          "example": "Laden · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Zweihundert Auszugszeilen nach Regel abgleichen und die Zeit für die sechs abweichenden nutzen.",
+          "example": "Großhändler · Aba"
+        },
+        {
+          "for": "hotel",
+          "text": "Die Kartengebühr der Bank, gefunden als Ausnahme, als Korrektur verbuchen.",
+          "example": "Hotel · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "question": "Warum jede Transaktion ansehen?",
+      "title": "„Transaktionen“ zeigt jede Geldbewegung in zeitlicher Reihenfolge, sodass Sie jede einzelne finden",
+      "why": "Wenn jemand fragt, wo dieses Geld geblieben ist, brauchen Sie eine Liste mit allem nach Datum. „Transaktionen“ zeigt jede Geldbewegung über Ihre Konten hinweg in zeitlicher Reihenfolge, sodass Sie eine Zahlung vom Kontoauszug bis zur Rechnung oder Lieferantenrechnung verfolgen können, die sie beglichen hat.",
+      "steps": [
+        "Sie öffnen „Transaktionen“ und sehen ein- und ausgehendes Geld, das neueste zuerst.",
+        "Sie filtern nach Konto, Datum oder Betrag, um die gesuchte zu finden.",
+        "Sie öffnen eine Zeile und sehen, womit sie verknüpft ist: einer Rechnung, einer Zahlung, einer Umbuchung oder einer Korrektur."
+      ],
+      "forYou": {
+        "any": "{name} beantwortet die Frage, wo das Geld geblieben ist, aus einer Liste, nicht aus fünf Ansichten.",
+        "retail": "Verfolgen Sie die Einnahmen eines Tages von der Kasse bis zur Bankeinzahlung.",
+        "services": "Finden Sie die Zahlung, die ein Klient geleistet haben will, und zeigen Sie ihr Datum.",
+        "property": "Sehen Sie jede Zahlung eines Mieters über das Jahr."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Zahlung über ihren Betrag finden und die Rechnung öffnen, die sie beglichen hat.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Für einen Prüfer jede Bewegung auf einem Konto in einem Quartal auflisten.",
+          "example": "Laden · Johannesburg"
+        },
+        {
+          "for": "services",
+          "text": "Einem Klienten Datum und Referenz seiner letzten Zahlung zeigen.",
+          "example": "Agentur · Nairobi"
+        }
+      ]
+    }
+  ]
+}

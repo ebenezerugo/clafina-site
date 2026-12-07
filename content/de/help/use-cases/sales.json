@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "Wozu der Bereich Verkauf?",
+    "title": "Jeder Verkauf ist erst ein Versprechen, dann eine Forderung, dann Geld auf der Bank",
+    "rule": "Ein Kunde schuldet Ihnen nur, was Sie belegen können: was er angefragt hat, was Sie geliefert und was Sie berechnet haben. Ohne diese Belegkette ist Geld schwer einzutreiben, und das Finanzamt hat keinen Grund, Ihren Zahlen zu glauben.",
+    "why": "Der Bereich Verkauf hält jeden Schritt eines Verkaufs als eigenes Dokument fest, damit nichts nur mündlich vereinbart ist. Ein angebotener Preis (ein Angebot) wird zum Auftrag, der Auftrag zu einer Lieferung und einer Rechnung, und die Rechnung wird durch einen Zahlungseingang beglichen, wenn das Geld eintrifft.",
+    "steps": [
+      "Sie bieten mit einem Angebot einen Preis an oder beginnen direkt mit einem Kundenauftrag oder einer Rechnung.",
+      "Jedes Dokument beginnt als Entwurf, den Sie ändern können. Ist es verbucht, brechen Sie es ab oder stornieren es, statt es zu ändern, damit die Aufzeichnungen ehrlich bleiben.",
+      "Das Verbuchen einer Rechnung erfasst sofort in Ihrer Buchhaltung, was der Kunde Ihnen schuldet, und die Steuer darauf.",
+      "Wenn das Geld eingeht, begleicht ein Zahlungseingang die Rechnung, und der Saldo des Kunden sinkt."
+    ],
+    "forYou": {
+      "any": "{name} sieht jederzeit, wer Ihnen Geld schuldet, wofür und seit wann, für {places} und umgerechnet in {currency}.",
+      "retail": "Die meisten Ihrer Verkäufe laufen über die Kasse und verbuchen sich selbst. Nutzen Sie den Bereich Verkauf für das, was die Kasse nicht abdeckt: Bestellungen zur Lieferung, Verkäufe auf Rechnung an Stammkunden und Erstattungen.",
+      "wholesale": "Ihre Kunden sind andere Unternehmen, die auf Rechnung kaufen. Der Bereich Verkauf macht aus jedem Auftrag einen Lieferschein und eine Rechnung mit dem für diesen Kunden vereinbarten Preis und zeigt, wer im Zahlungsverzug ist, bevor Sie ihn erneut beliefern.",
+      "restaurant": "Verkäufe am Tisch und an der Theke laufen über die Kasse. Nutzen Sie den Bereich Verkauf für Catering-Aufträge, Firmenkunden, die monatlich zahlen, und Veranstaltungsbuchungen, die zuerst eine Anzahlung brauchen.",
+      "hotel": "Zimmerleistungen sammeln sich auf dem Folio des Gastes. Der Bereich Verkauf ist für Gruppenbuchungen, Firmenkonten und Konferenzpakete, die einem Unternehmen in Rechnung gestellt werden.",
+      "construction": "Sie rechnen in Abschnitten ab. Der Bereich Verkauf enthält die Proformarechnung für die Vorauszahlung und dann eine Rechnung für jeden Bauabschnitt, sodass der Auftraggeber nach dem Vereinbarten zahlt.",
+      "healthcare": "Patienten zahlen meist am Empfang. Der Bereich Verkauf ist für Rechnungen an Unternehmen und Versicherer, die später zahlen, damit Sie jede einzeln nachverfolgen können.",
+      "services": "Sie verkaufen Zeit und Können. Erstellen Sie ein Angebot für den Auftrag, stellen Sie ihn nach Abschluss oder monatlich über eine wiederkehrende Rechnung in Rechnung, und sehen Sie, welche Kunden nicht bezahlt haben.",
+      "manufacturing": "Aufträge kommen oft, bevor die Ware hergestellt ist. Ein Kundenauftrag hält die Zusage des Kunden fest, während die Produktion läuft, und wird dann zur Lieferung und zur Rechnung."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Senden Sie ein Angebot als Link und wandeln Sie es mit einem Klick in einen Auftrag um, wenn der Kunde zusagt.", "example": "Jedes Unternehmen · Lagos" },
+      { "for": "any", "text": "Richten Sie für eine Monatsgebühr eine wiederkehrende Rechnung ein, damit niemand daran denken muss, sie zu senden.", "example": "Dienstleister · Abuja" },
+      { "for": "wholesale", "text": "Geben Sie jedem Geschäftskunden ein Kreditlimit und sehen Sie Aufträge, die es überschreiten würden, bevor sie bestätigt werden.", "example": "Großhändler · Onitsha" },
+      { "for": "construction", "text": "Fordern Sie vor Baubeginn auf der Baustelle mit einer Proformarechnung einen Mobilisierungsvorschuss an.", "example": "Bauunternehmen · Port Harcourt" },
+      { "for": "restaurant", "text": "Stellen Sie einem Unternehmen die im Monat bestellten Mittagessen seiner Mitarbeiter in einer einzigen Rechnung in Rechnung.", "example": "Restaurant · Victoria Island" },
+      { "for": "retail", "text": "Nehmen Sie eine Bestellung zur Lieferung telefonisch an und stellen Sie sie in Rechnung, wenn der Fahrer sie übergibt.", "example": "Elektronikgeschäft · Ikeja" },
+      { "for": "hotel", "text": "Stellen Sie ein Konferenzpaket dem Unternehmen in Rechnung, das es gebucht hat, mit vorheriger Anzahlung.", "example": "Hotel · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "Warum Rechnungen von hier senden?",
+      "title": "Eine Rechnung ist das Papier, das festhält, was ein Kunde schuldet und warum",
+      "rule": "Ein Kunde muss nur zahlen, was vereinbart und berechnet wurde, und Finanzämter erwarten, dass jeder steuerpflichtige Verkauf durch eine Rechnung belegt ist, die die Steuer ausweist.",
+      "why": "Rechnungen machen aus einem Verkauf eine Forderung, die Sie einziehen können. Jede nennt den Kunden, die Lieferung oder Leistung, den Preis und die Steuer und erhält eine eigene, nie wiederholte Nummer, sodass nichts verloren gehen oder unbemerkt geändert werden kann.",
+      "steps": [
+        "Sie erstellen die Rechnung aus einem Auftrag oder für sich allein, als Entwurf, den Sie noch ändern können.",
+        "Sie reichen sie ein. Mit einer Freigaberichtlinie wartet sie auf eine freigebende Person; ohne Richtlinie ist sie sofort freigegeben.",
+        "Sie verbuchen sie. Jetzt schuldet der Kunde den Betrag, und Ihre Buchhaltung erfasst den Verkauf und die fällige Steuer.",
+        "Sie senden sie per E-Mail oder als Link, und der Kunde kann online zahlen, wo Sie Onlinezahlungen annehmen.",
+        "Wenn Geld eingeht, begleicht ein Zahlungseingang die Rechnung, und sie wird als bezahlt angezeigt."
+      ],
+      "forYou": {
+        "any": "{name} sieht jede unbezahlte Rechnung und wie lange sie schon wartet, sodass Sie wissen, wen Sie zuerst anrufen.",
+        "wholesale": "Geschäftskunden kaufen auf Rechnung. Rechnungen von hier tragen die eigenen Preise und Zahlungsbedingungen jedes Kunden, und überfällige erscheinen, bevor Sie diesen Kunden erneut beliefern.",
+        "construction": "Stellen Sie jeden Bauabschnitt nach Fertigstellung gemäß Vertrag in Rechnung, sodass der Auftraggeber den Fortschritt bezahlt und Sie nie weit in Vorleistung gehen.",
+        "services": "Stellen Sie den Auftrag nach Abschluss oder monatlich über eine wiederkehrende Rechnung in Rechnung, und sehen Sie, welche Kunden nicht bezahlt haben.",
+        "healthcare": "Berechnen Sie Unternehmen und Versicherern, die für die Behandlung von Patienten zahlen, eine Rechnung pro Monat, und verfolgen Sie Unbezahltes nach.",
+        "hotel": "Stellen Sie Firmenkonten und Gruppenbuchungen hier in Rechnung; den eigenen Aufenthalt eines Gastes rechnet sein Folio ab."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Senden Sie eine Rechnung als Link, den der Kunde auf seinem Smartphone öffnet und sofort bezahlt.", "example": "Jedes Unternehmen · Lagos" },
+        { "for": "any", "text": "Stornieren Sie eine irrtümlich erstellte Rechnung, statt sie zu löschen, damit die Nummern lückenlos bleiben.", "example": "Laden · Kano" },
+        { "for": "wholesale", "text": "Stellen Sie einer Supermarktkette ihre vereinbarten Händlerpreise in Rechnung, mit 30 Tagen Zahlungsziel.", "example": "Großhändler · Aba" },
+        { "for": "construction", "text": "Berechnen Sie einem Auftraggeber jedes fertige Stockwerk eines Gebäudes gegen die Vertragssumme.", "example": "Bauunternehmen · Abuja" },
+        { "for": "services", "text": "Berechnen Sie jeden Monat ein Stundenkontingent und die zusätzlichen Stunden obendrauf.", "example": "Beratungsfirma · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "Warum ein Angebot senden?",
+      "title": "Ein Angebot legt den Preis fest, bevor sich jemand bindet",
+      "why": "Kunden vergleichen Preise, und ein am Telefon genannter Preis wird später leicht bestritten. Ein Angebot hält fest, was Sie angeboten haben, wie lange und zu welchen Bedingungen. Stimmt der Kunde zu, wird es zum Kundenauftrag mit denselben Positionen und Preisen, sodass nichts zweimal eingegeben wird.",
+      "steps": [
+        "Sie erstellen das Angebot mit dem Kunden, dem Standort, von dem aus Sie verkaufen, und den Artikeln. Die Preise stammen aus der Preisliste dieses Standorts.",
+        "Sie reichen es ein; mit einer Freigaberichtlinie wartet ein hoher Rabatt auf eine freigebende Person.",
+        "Sie senden es per E-Mail, Link oder PDF, und es wird als gesendet angezeigt.",
+        "Sie halten die Antwort des Kunden fest. Ein angenommenes Angebot wird mit einem Klick zum Kundenauftrag."
+      ],
+      "forYou": {
+        "any": "{name} behält jeden angebotenen Preis, sodass ein Kunde, der Monate später wiederkommt, von jedem im Team dieselbe Antwort erhält.",
+        "construction": "Erstellen Sie das Angebot für den Auftrag aus Ihrem Leistungsverzeichnis, damit der Auftraggeber einer Summe zustimmt, bevor Material gekauft wird.",
+        "wholesale": "Bieten Sie einem neuen Geschäftskunden Mengenpreise an und halten Sie das Angebot bereit, wenn er bestellt.",
+        "manufacturing": "Bieten Sie einen Auftrag in Auftragsfertigung mit seiner Lieferzeit an, bevor die Produktion geplant wird.",
+        "events": "Bieten Sie ein komplettes Veranstaltungspaket an (Saal, Catering, Technik) und machen Sie daraus die Buchung, wenn der Kunde zustimmt."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Senden Sie drei Optionen als drei Angebote und wandeln Sie das gewählte in den Auftrag um.", "example": "Jedes Unternehmen · Ibadan" },
+        { "for": "construction", "text": "Erstellen Sie ein Angebot für eine Renovierung, lassen Sie es annehmen und stellen Sie dann aus dem Auftrag die Vorschussrechnung.", "example": "Bauunternehmen · Lekki" },
+        { "for": "wholesale", "text": "Bieten Sie einem neuen Supermarkt einen Palettenpreis an und halten Sie ihn 14 Tage gültig.", "example": "Großhändler · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "Warum Zahlungseingänge erfassen?",
+      "title": "Ein Zahlungseingang zeigt, dass das Geld da ist und welche Rechnung es begleicht",
+      "why": "Geld, das auf Ihrem Bankkonto eingeht, sagt nicht, wofür es ist. Ein Zahlungseingang ordnet jede Zahlung dem Kunden und den Rechnungen zu, die sie begleicht, sodass die Salden stimmen und niemand wegen bereits gezahlten Geldes gemahnt wird.",
+      "steps": [
+        "Sie erfassen eine erhaltene Zahlung, oder sie kommt von selbst aus einer Onlinezahlung.",
+        "Sie verrechnen sie mit den offenen Rechnungen des Kunden, die älteste zuerst oder wie der Kunde es wünscht.",
+        "Was übrig bleibt, wird als Guthaben des Kunden gehalten und mit einer späteren Rechnung verrechnet.",
+        "Ihre Buchhaltung zeigt das Geld auf dem Konto, auf das es eingezahlt wurde."
+      ],
+      "forYou": {
+        "any": "{name} mahnt nie einen Kunden für bereits gezahltes Geld und sieht das Guthaben eines Kunden, bevor er erneut kauft.",
+        "wholesale": "Geschäftskunden zahlen oft mehrere Rechnungen mit einer Überweisung. Verteilen Sie einen Zahlungseingang auf alle, und behalten Sie den Rest als Guthaben.",
+        "services": "Kunden, die einen Teil jetzt und einen Teil später zahlen, lassen sich leicht verfolgen: Jeder Teil ist ein Zahlungseingang auf dieselbe Rechnung."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Verrechnen Sie eine Überweisung mit drei Rechnungen und behalten Sie den Überschuss als Guthaben.", "example": "Jedes Unternehmen · Lagos" },
+        { "for": "wholesale", "text": "Erfassen Sie Bargeld, das ein Außendienstmitarbeiter auf seiner Tour kassiert hat, Rechnung für Rechnung.", "example": "Großhändler · Onitsha" },
+        { "for": "services", "text": "Nehmen Sie eine Anzahlung für einen Auftrag an und verrechnen Sie sie mit der Schlussrechnung.", "example": "Innenarchitektin · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "Warum Steuern hier festlegen?",
+      "title": "Die Steuer, die Sie berechnen, gehört dem Staat und muss daher richtig berechnet werden",
+      "rule": "Ist ein Unternehmen für Umsatzsteuer oder MwSt. registriert, muss es sie auf steuerpflichtige Verkäufe berechnen, auf der Rechnung ausweisen und an die Steuerbehörde abführen.",
+      "why": "Eine falsche Steuer kostet Sie doppelt: Ist sie zu niedrig, zahlen Sie die Differenz selbst, ist sie zu hoch, zahlen Kunden zu viel. Wenn Sie jede Steuer hier einmal festlegen, berechnet jede Rechnung, jeder Kassenverkauf und jede Onlinebestellung sie auf dieselbe Weise.",
+      "steps": [
+        "Sie legen die Steuern fest, die Sie berechnen, und wie jede ermittelt wird.",
+        "Artikel und Kunden tragen die Steuer, die für sie gilt, auch steuerbefreite und nullbesteuerte Artikel.",
+        "Jede Rechnung und jeder Kassenverkauf berechnet die Steuer von selbst und weist sie auf dem Dokument aus.",
+        "Ihre Buchhaltung hält fest, was Sie dem Finanzamt schulden, bereit für Ihre Steuererklärung."
+      ],
+      "forYou": {
+        "any": "{name} berechnet überall, wo es verkauft, dieselbe Steuer auf denselben Artikel und sieht, was es dem Finanzamt schuldet, umgerechnet in {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (ehemals FIRS)", "role": "Die Steuerbehörde Nigerias", "status": "info", "says": "Registrierte Unternehmen berechnen MwSt. auf steuerpflichtige Waren und Dienstleistungen und führen sie monatlich ab.", "forYou": "Legen Sie hier die MwSt. fest, die Sie in Nigeria berechnen; dann weist {name} sie auf den Rechnungen aus, und Ihre Buchhaltung hält fest, was jeden Monat fällig ist." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "Die Steuerbehörde Kenias", "status": "info", "says": "Für die MwSt. registrierte Verkäufer berechnen MwSt., und Unternehmen melden ihre Verkäufe über das elektronische System der Behörde.", "forYou": "Legen Sie hier Ihre MwSt. fest und ordnen Sie Artikel unter „Artikelcodes“ Ihrer Kassen zu, damit jeder Verkauf die Behörde mit der richtigen Steuerart erreicht." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "Die Steuerbehörde Ghanas", "status": "info", "says": "Für die MwSt. registrierte Verkäufer berechnen MwSt. zusammen mit den Abgaben, die das Gesetz hinzufügt.", "forYou": "Legen Sie hier die MwSt. und jede Abgabe fest, damit Rechnungen sie Zeile für Zeile ausweisen, wie die Behörde es erwartet." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Kennzeichnen Sie Grundnahrungsmittel als nullbesteuert, damit die Kasse keine MwSt. darauf berechnet.", "example": "Supermarkt · Nairobi" },
+        { "for": "any", "text": "Berechnen Sie einem steuerbefreiten Kunden keine Steuer, ohne die eigene Steuer des Artikels zu ändern.", "example": "Lieferant einer Botschaft · Abuja" },
+        { "for": "services", "text": "Legen Sie die Steuer für Dienstleistungen getrennt von Waren fest, wenn sie sich unterscheidet.", "example": "Reparaturwerkstatt · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "Warum Artikel zuordnen?",
+      "title": "Manche Länder wollen jeden Verkauf sofort an das Finanzamt gemeldet haben",
+      "rule": "In manchen Ländern muss eine Kasse jeden Verkauf binnen Augenblicken an die Steuerbehörde senden, und der Beleg muss die eigene Referenz der Behörde tragen. Das nennt man Fiskalmeldung.",
+      "why": "Die Behörde liest Ihre Produktnamen nicht: Für sie bedeutet „Jollof-Reis, groß“ nichts. Sie will jeden Artikel unter ihrem eigenen Klassifizierungscode (einer Nummer aus ihrer Liste für diese Warenart) und mit einer Steuerart (welche MwSt.-Behandlung gilt), damit sie die Steuer auf jeden Verkauf prüfen kann.",
+      "steps": [
+        "Sie geben einem Artikel oder einer ganzen Kategorie auf einmal auf dieser Seite den Code und die Steuerart der Behörde. Die eigene Zuordnung eines Artikels hat Vorrang vor der seiner Kategorie.",
+        "Ein Artikel, den Sie nicht zugeordnet haben, verwendet die Standardwerte aus den Fiskaleinstellungen des Landes.",
+        "Jeder Kassenverkauf wird mit diesen Codes gesendet, sobald er bezahlt ist.",
+        "Der Beleg druckt die Referenznummer der Behörde und einen QR-Code, den der Kunde zur Prüfung scannen kann."
+      ],
+      "forYou": {
+        "any": "Eine einmalige Zuordnung nach Kategorie deckt das meiste ab, was {name} verkauft; nur die Ausnahmen brauchen eine eigene Zeile.",
+        "restaurant": "Ordnen Sie die Speisekarte einmal nach Gang oder Kategorie zu, und führen Sie Getränke mit einer eigenen Steuerart, wo das Gesetz sie anders behandelt.",
+        "retail": "Ordnen Sie nach Abteilung zu: Eine Zuordnung deckt ein ganzes Regal ab, und nur abweichend besteuerte Artikel brauchen eine eigene.",
+        "wholesale": "Ordnen Sie nach Produktgruppe zu und prüfen Sie die Packungsgrößen: Die Behörde fragt auch, wie ein Artikel verpackt und gezählt wird."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "Die Steuerbehörde Kenias", "status": "live", "says": "Unternehmen melden ihre Verkäufe über das elektronische System der Behörde, mit deren Artikelcodes und den Steuerarten A bis E.", "forYou": "Jeder Kassenverkauf, den {places} tätigen, wird mit diesen Codes an die Behörde gesendet. Ein Artikel ganz ohne Code wird abgelehnt, bis er zugeordnet ist; ordnen Sie ihn also zu, bevor Sie ihn verkaufen." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "Die Steuerbehörde Ghanas", "status": "live", "says": "Für die MwSt. registrierte Unternehmen, die an das elektronische System der Behörde angeschlossen sind, melden jeden Verkauf darüber; ein Artikel ohne Steuer muss angeben, ob er steuerbefreit oder nullbesteuert ist.", "forYou": "Jeder Kassenverkauf, den {places} tätigen, wird mit seiner Steuerart gemeldet. Geben Sie für jeden unbesteuerten Artikel an, ob er steuerbefreit oder nullbesteuert ist." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, ehemals FIRS)", "scheme": "E-Rechnung", "role": "Die Steuerbehörde Nigerias", "status": "not-yet", "says": "Die E-Rechnung gilt bereits für große Unternehmen und wird schrittweise auf kleinere ausgeweitet. Die Anbindung von Clafina wird vorbereitet.", "forYou": "Clafina sendet Ihre Kassenverkäufe noch nicht an die Steuerbehörde. Ist {name} ein großes Unternehmen, gilt die E-Rechnung für Sie bereits; halten Sie Ihre Artikel zugeordnet, damit Ihre Verkäufe vom ersten Tag der Anbindung an die richtigen Codes tragen. Kleinere Unternehmen werden schrittweise einbezogen. Eine Filiale, die Sie in Kenia oder Ghana eröffnen, muss ab ihrem ersten Verkauf melden." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Ordnen Sie die ganze Speisekarte einmal nach Gang zu, damit ein neues Gericht nur seine Kategorie braucht.", "example": "Restaurantkette mit 3 Filialen · Nairobi" },
+        { "for": "restaurant", "text": "Führen Sie Getränke und Speisen mit unterschiedlichen Steuerarten, weil die Behörde sie unterschiedlich behandelt.", "example": "Bar und Grill · Accra" },
+        { "for": "retail", "text": "Geben Sie nullbesteuerten Grundnahrungsmitteln eine eigene Steuerart und lassen Sie den Rest des Sortiments bei der Standardsteuerart.", "example": "Supermarkt · Mombasa" },
+        { "for": "any", "text": "Ordnen Sie zuerst ganze Kategorien zu und korrigieren Sie dann die wenigen Artikel, die die Behörde ablehnt.", "example": "Jedes Unternehmen · Nairobi" }
+      ]
+    }
+  ]
+}

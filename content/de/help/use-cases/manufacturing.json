@@ -1,0 +1,954 @@
+{
+  "kind": "help-use-cases",
+  "module": "manufacturing",
+  "sources": [
+    "content/en/help/guides/manufacturing.json (the articles on plants, work centres, machines, people, bills, routings, lifecycle, changes, production orders, planning, scheduling, shop floor, quality, held output, projects, risks and costing)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/production/work-orders.component.ts and work-order-detail.component.ts (statuses, material filters, actions)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/shopfloor/shop-floor.component.ts (windows, tabs, OEE parts)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/automation, audit and search components"
+  ],
+  "story": {
+    "question": "Warum Fertigung nutzen?",
+    "title": "Wissen, was Sie herstellen können, was es braucht und was es gekostet hat, vor und nach der Arbeit",
+    "rule": "Ein Lieferversprechen ist nur so gut wie Ihr Wissen über Material, Maschinen, Menschen und Zeit dahinter.",
+    "why": "Fertigung umfasst alles zwischen der Entscheidung, was hergestellt wird, und der Fertigware im Lager. Eine Stückliste ist die Liste dessen, was in ein Produkt eingeht. Ein Arbeitsplan ist die Liste der Schritte, die es durchläuft. Ein Fertigungsauftrag sagt, wie viel bis wann hergestellt wird. Die Planung macht daraus Arbeitsaufträge (die Aufträge für die Halle), reserviert das Material und sagt Ihnen früh, wenn der Termin gefährdet ist.",
+    "steps": [
+      "Sie beschreiben jedes Produkt einmal: seine Stückliste und seinen Arbeitsplan, freigegeben ab einem Tag Ihrer Wahl.",
+      "Sie richten Werke, Arbeitsplätze (die Orte, an denen gearbeitet wird), Maschinen, Werkzeuge und Menschen ein, mit ihren Arbeitszeiten und Qualifikationen.",
+      "Sie legen einen Fertigungsauftrag an. Die Planung berechnet Arbeitsaufträge, Material und Termine. Sie geben ihn für die Fertigung frei.",
+      "Bediener starten, melden und schließen jeden Schritt auf dem Smartphone oder an einem Hallenbildschirm ab. Mit jeder Meldung wird Bestand bewegt und wachsen die Kosten.",
+      "Qualitätsprüfungen, Stillstände und Ausschuss werden erfasst, wenn sie geschehen, und Sie sehen, was der Auftrag gekostet hat, im Vergleich zu dem, was er hätte kosten sollen."
+    ],
+    "forYou": {
+      "any": "{name} kann einem Kunden einen Liefertermin mit Gründen zusagen oder absagen und über {places} hinweg sehen, was läuft, was steht und was verspätet ist.",
+      "manufacturing": "Das ist Ihre ganze Produktion in einem Datensatz: Konstruktion, Zeitplan, Halle, Qualität und Kosten. Eine Änderung an einer Stückliste oder einem Arbeitsplan wird als neue Version freigegeben, sodass ein laufender Auftrag die Version behält, mit der er geplant wurde.",
+      "wholesale": "Wenn Sie abpacken, mischen oder montieren, was Sie verkaufen, stellen Sie es hier her. Die Fertigware landet im Bestand, bereit für Kundenaufträge, zu ihren Herstellkosten.",
+      "restaurant": "Eine Zentralküche ist ein Werk. Das Rezept ist die Stückliste, die Vorbereitungsschritte sind der Arbeitsplan, und jede Charge ist ein Fertigungsauftrag, der den Bestand Ihrer Filialen auffüllt.",
+      "construction": "Teile für einen Auftrag, etwa Rahmen, Paneele oder Beschläge, können als Fertigungsprojekt mit eigenen Aufgaben, Risiken und eigenem Budget hergestellt werden.",
+      "farming": "Die Verarbeitung Ihrer Ernte, etwa Öl pressen, mahlen oder abpacken, kann als Fertigungsaufträge laufen, mit erfasster Ausbeute und erfasstem Abfall."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Prüfen, ob ein neuer Auftrag bis zum Wunschtermin des Kunden geliefert werden kann, und sehen, welches Material oder welche Maschine ihn aufhält",
+        "example": "Möbelhersteller · Lagos"
+      },
+      {
+        "for": "manufacturing",
+        "text": "Stückliste und Arbeitsplan für ein neues Produkt freigeben und daraus den ersten Fertigungsauftrag anlegen",
+        "example": "Kunststofffabrik · Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Die Soßen und Backwaren jedes Tages als Fertigungsauftrag herstellen, damit der Bestand jeder Filiale gezählt und bewertet ist",
+        "example": "Zentralküche · Accra"
+      },
+      {
+        "for": "farming",
+        "text": "Eine Charge Maniok, zu Mehl gemahlen, erfassen, mit dem Ausschuss und den Kosten des Laufs",
+        "example": "Agrarverarbeiter · Ibadan"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "question": "Warum Fertigungsaufträge anlegen?",
+      "title": "Ein Fertigungsauftrag sagt, was, wie viel und bis wann hergestellt wird, und macht daraus Arbeit",
+      "rule": "Das Versprechen, etwas herzustellen, muss schriftlich vorliegen, bevor Material verbraucht wird. Ein Fertigungsauftrag ist dieses Versprechen.",
+      "why": "Ein Fertigungsauftrag ist Ihre Anweisung, eine Menge eines Produkts bis zu einem Termin herzustellen. Die Planung macht daraus Arbeitsaufträge (einen für das Produkt und einen für jede Baugruppe, die der Bestand nicht deckt), reserviert den benötigten freien Bestand und berechnet die Termine. Sie sehen sofort, ob er zu spät fertig wird oder Material fehlt.",
+      "steps": [
+        "Sie klicken auf „Neuer Fertigungsauftrag“ und wählen Produkt, Menge, Bedarfstermin und Werk. Er kann für einen Liefergegenstand eines Projekts, eine Position eines Kundenauftrags oder nichts Bestimmtes sein.",
+        "Er beginnt als Entwurf. Sie klicken auf „Planen“ und lesen „Zum Plan“; dort steht, ob er zu spät fertig wird oder Material fehlt.",
+        "Fehlt Material, fordern Sie die Fehlmengen über das Menü „Aktionen“ an, und eine Bedarfsanforderung wird als Entwurf erstellt.",
+        "Sie klicken auf „Für die Fertigung freigeben“, und seine Arbeitsaufträge erscheinen bei den Menschen, die die Arbeit machen."
+      ],
+      "forYou": {
+        "any": "Sie sagen einen Termin erst zu, wenn die Planung Ihnen Material und Zeit dahinter gezeigt hat.",
+        "manufacturing": "Legen Sie einen Auftrag pro Kundenauftrag oder pro Charge an. Ändern Sie Menge, Termin oder Werk eines geplanten Auftrags, wird er neu geplant, sodass die Zahlen nie veralten.",
+        "wholesale": "Verknüpfen Sie den Auftrag mit einer Position eines Kundenauftrags, damit Menge und Termin des Kunden ausgefüllt werden und die Fertigware diesem Verkauf zugeordnet wird.",
+        "construction": "Verknüpfen Sie den Auftrag mit einem Liefergegenstand des Projekts, damit das, was Sie für einen Auftrag herstellen, diesem Auftrag zugerechnet wird.",
+        "restaurant": "Legen Sie einen Auftrag pro Vorbereitungscharge für einen Tag oder eine Veranstaltung an, damit die Zutaten reserviert sind, bevor die Küche beginnt."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen Auftrag über 500 Einheiten planen, feststellen, dass zwei Materialien fehlen, und die Bedarfsanforderung auf derselben Seite erstellen",
+          "example": "Seifenhersteller · Kumasi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Einen Auftrag aus einer Position eines Kundenauftrags anlegen, damit die Fertigware diesem Verkauf zugeordnet ist",
+          "example": "Großhändler für verpackte Lebensmittel · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Einen Auftrag für einen Liefergegenstand eines Projekts anlegen, etwa 40 Fensterrahmen, damit seine Kosten beim Projekt landen",
+          "example": "Schreinerei · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Den Auftrag nach Freigabe einer neuen Stückliste neu planen, damit er die neuere Version übernimmt",
+          "example": "Bekleidungsfabrik · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "question": "Was ist ein Arbeitsauftrag?",
+      "title": "Ein Arbeitsauftrag ist ein Auftrag für die Halle: was, wie viel, wo und bis wann",
+      "rule": "Die Menschen in der Halle brauchen jeweils einen klaren Auftrag, mit Material und Schritten daneben.",
+      "why": "Ein Arbeitsauftrag entsteht, wenn ein Fertigungsauftrag geplant wird. Er enthält das Produkt oder die Baugruppe, die aus dem Arbeitsplan übernommenen Arbeitsgänge, das Material mit seinem Stand im Bestand und wer ihn bearbeitet. Auf dieser Seite sehen Sie, welche Aufträge warten, in Arbeit, pausiert oder abgeschlossen sind und welchen Material fehlt.",
+      "steps": [
+        "Sie öffnen die Seite Arbeitsaufträge und filtern nach Status oder nach Material: verfügbar, teilweise da oder fehlend.",
+        "Sie öffnen einen Arbeitsauftrag und sehen seine Arbeitsgänge, sein Material und die Baugruppen darunter.",
+        "Über seine Aktionen reservieren Sie freien Bestand, fordern Fehlmengen an, bestellen Fremdarbeit bei einem Lieferanten oder geben reservierten Bestand zurück.",
+        "Sie wählen einen Bediener und schließen den Arbeitsauftrag ab, wenn er erledigt ist. Sie können auch sein Etikett für die Halle drucken."
+      ],
+      "forYou": {
+        "any": "Eine Liste zeigt, was offen ist, wartet, in Arbeit, pausiert und abgeschlossen ist, sodass nichts unbemerkt liegen bleibt.",
+        "manufacturing": "Filtern Sie nach fehlendem Material, um zu sehen, welche Aufträge nicht beginnen können, und fordern Sie die Fehlmengen in einem Schritt an.",
+        "wholesale": "Drucken Sie das Etikett, damit die Packer den Arbeitsauftrag scannen und am Hallenbildschirm öffnen können.",
+        "restaurant": "Eine Vorbereitung für ein Gericht auf der Karte ist ein Arbeitsauftrag, und der Koch sieht die zu entnehmenden Zutaten."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Am Montagmorgen nach Arbeitsaufträgen mit fehlendem Material filtern und die fehlenden Artikel anfordern, bevor jemand beginnt",
+          "example": "Bäckerei · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Für einen Arbeitsauftrag die Beschichtung bei einem Lieferanten bestellen, während der Rest im Haus bleibt",
+          "example": "Metallbau · Durban"
+        },
+        {
+          "for": "any",
+          "text": "Einen Arbeitsauftrag für einen stornierten Kundenauftrag abbrechen und den reservierten Bestand zurückgeben",
+          "example": "Möbelhersteller · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "question": "Wie prüfe ich einen Liefertermin?",
+      "title": "Einem Kunden einen Termin zusagen oder absagen und den Grund kennen, ohne sich auf etwas festzulegen",
+      "rule": "Sagen Sie keinen Termin zu, den Sie nicht halten können.",
+      "why": "Die Bedarfsplanung fragt, ob eine Menge bis zu einem Tag hergestellt werden kann, ohne Bestand zu reservieren oder Zeit zu belegen. Sie erhalten Ja oder Nein, den Tag, an dem es fertig wäre, und den spätesten Tag, an dem die Arbeit beginnen muss. Sie zeigt, was den Termin aufhält: Material, Lieferanten, Kapazität, Wartung, Personal und Arbeitspläne. Außerdem listet sie Materialengpässe auf, was zu fertigen ist, weil der Bestand auf oder unter dem Meldebestand liegt, und die wöchentliche Auslastung jedes Arbeitsplatzes.",
+      "steps": [
+        "Sie öffnen die Seite Bedarfsplanung, wechseln zu „Können wir liefern?“ und wählen Produkt, Menge und Tag und, falls gewünscht, ein Werk.",
+        "Sie klicken auf „Termin prüfen“ und lesen die Antwort, den Fertigstellungstag und den spätesten Starttag.",
+        "Sie lesen die Faktoren: Jeder sagt, was den Termin aufhält.",
+        "Sie öffnen „Fehlmengen“ und erstellen Bedarfsanforderungen für das, was laufenden Arbeitsaufträgen noch fehlt, oder Sie öffnen „Zu fertigen“, um einen Fertigungsauftrag für Artikel auf oder unter ihrem Meldebestand anzulegen."
+      ],
+      "forYou": {
+        "any": "Sie antworten einem Kunden in Minuten, mit Gründen, und nichts ist reserviert, bis Sie entscheiden.",
+        "manufacturing": "Sehen Sie unter „Kapazität“, welcher Arbeitsplatz in einer Woche mehr wartende Arbeit hat, als er schafft, bevor Sie einen weiteren Auftrag annehmen.",
+        "wholesale": "„Zu fertigen“ zeigt Artikel auf oder unter ihrem Meldebestand, sodass Sie Bestand herstellen, bevor ein Kunde fragt.",
+        "farming": "Prüfen Sie, ob ein Verarbeitungslauf für die Menge eines Käufers erledigt werden kann, bevor das Erntefenster schließt."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einem Käufer zusagen: ja, bis zum 14., mit dem spätesten Starttag, aus der Antwort auf dem Bildschirm",
+          "example": "Druckerei · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Die Ansicht „Kapazität“ lesen, feststellen, dass der Schweißplatz in Woche 3 überbucht ist, und Arbeit verschieben",
+          "example": "Stahlbaubetrieb · Johannesburg"
+        },
+        {
+          "for": "wholesale",
+          "text": "Fertigungsaufträge aus der Liste „Zu fertigen“ für Artikel anlegen, die auf ihren Meldebestand gefallen sind",
+          "example": "Kosmetikhersteller · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "question": "Wie funktioniert die Zeitplanung?",
+      "title": "Jeden Arbeitsgang auf eine Maschine und eine Zeit legen und per Ziehen verschieben",
+      "rule": "Maschinen und Menschen können immer nur eine Sache gleichzeitig tun. Ein Zeitplan, der das ignoriert, ist ein Wunsch.",
+      "why": "Der Zeitplan legt jeden Arbeitsgang auf eine Maschine und gibt ihm Menschen, das Dringendste zuerst, anhand der Arbeitszeiten, Qualifikationen, Maschinenzustände und Schichten, die Sie eingerichtet haben. Ein Verschieben, das gegen eine Regel verstößt, wird mit Grund abgelehnt. Sie sehen das Ergebnis nach Maschine, Arbeitsplatz, Person, Linie oder Auftrag, als Zeitachse, Kalender oder Tafel.",
+      "steps": [
+        "Sie klicken auf „Zeitplanung ausführen“. Jeder Arbeitsgang wird auf eine Maschine gelegt, das Dringendste zuerst. „Zeitplanung testen“ zeigt das Ergebnis, ohne es zu übernehmen.",
+        "Sie sehen sich die Plantafel nach Maschine, Arbeitsplatz, Person, Linie oder Auftrag an.",
+        "Sie ziehen einen Balken auf eine neue Zeit. Geht das nicht, erfahren Sie den Grund und können ihn trotzdem verschieben und den Rest neu einplanen lassen.",
+        "Sie öffnen „Braucht Aufmerksamkeit“ für alles, was noch nicht eingeplant ist, und „Engpässe“ für Arbeitsplätze mit mehr Arbeit, als sie leisten können."
+      ],
+      "forYou": {
+        "any": "Ein verschobener Arbeitsgang bleibt beim nächsten Lauf der Zeitplanung, wo Sie ihn hingelegt haben, sodass Ihre Entscheidungen erhalten bleiben.",
+        "manufacturing": "Fällt eine Maschine aus, stoppen ihre Arbeitsgänge, und die Aufträge, die auf sie warten, werden neu eingeplant. Stellen Sie unter „Szenarien“ Was-wäre-wenn-Fragen an einer Kopie des Plans.",
+        "construction": "Werkstattarbeit für ein Projekt lässt sich nach Auftrag ansehen, sodass Sie dem Baustellenteam sagen können, wann die Teile fertig sind."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Zeitplanung zuerst an einer Kopie testen, das Ergebnis prüfen und es dann übernehmen",
+          "example": "Verpackungsfabrik · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Einen dringenden Auftrag vor andere ziehen und die Ablehnung akzeptieren, wenn die Maschine an dem Tag geschlossen ist",
+          "example": "Kunststoffspritzerei · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "„Engpässe“ öffnen, den einen Arbeitsplatz finden, der drei Aufträge aufhält, und eine Schicht hinzufügen",
+          "example": "Metallverarbeiter · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Ein Szenario für eine Maschine durchspielen, die eine Woche ausfällt, und sehen, welche Lieferungen sich verschieben",
+          "example": "Möbelhersteller · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "question": "Was zeigt die Seite Produktionshalle?",
+      "title": "Sehen, was hergestellt wird, von wem, auf welcher Maschine und wie es läuft",
+      "rule": "Wer ein Werk leitet, braucht den Stand der Halle, ohne durch sie zu gehen.",
+      "why": "Die Produktionshalle ist die Live-Ansicht des Werks: laufende und verspätete Arbeitsaufträge, laufende und stehende Maschinen, an einem Arbeitsgang angemeldete Menschen und Kennzahlen für ein Zeitfenster: gefertigte Einheiten, Produktionsrate, Ausschuss, Ausfallzeit und Effizienz (OEE, die Verfügbarkeit, Tempo und Qualität der Ausbringung zusammenfasst). Sie aktualisiert sich, sobald in der Halle etwas gemeldet wird.",
+      "steps": [
+        "Sie wählen das Zeitfenster: die letzten 8 Stunden, 24 Stunden, 3 Tage oder eine Woche.",
+        "Sie lesen „Jetzt“ für die laufende Arbeit und „Maschinen und Menschen“ für das, was läuft oder steht, und warum.",
+        "Sie öffnen „Stillstände“, um zu sehen, wo die Zeit geblieben ist, und klicken auf „Meine Arbeit“, um Ihre eigenen Aufträge zu öffnen.",
+        "Administratoren führen die Liste der Gründe für Stillstände, Pausen und Ausschuss unter „Gründe“."
+      ],
+      "forYou": {
+        "any": "Eine Seite zeigt einem Vorarbeiter, was verspätet ist, was steht und wer woran arbeitet, mit dem Grund für jeden Stillstand.",
+        "manufacturing": "Lesen Sie Ausschuss und Ausfallzeit für das Zeitfenster und die OEE mit ihren drei Teilen in Worten daneben, um zu sehen, welchen Teil Sie verbessern müssen.",
+        "wholesale": "Wenn Sie abpacken oder montieren, zeigt dieselbe Seite die Verpackungslinien und wer daran arbeitet."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Seite zu Schichtbeginn öffnen und sehen, welche Maschine steht und welcher Grund angegeben ist",
+          "example": "Abfüllbetrieb · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ausschuss und Ausfallzeit der letzten Woche vergleichen, um den Stillstandsgrund zu finden, der die meiste Zeit gekostet hat",
+          "example": "Kunststofffabrik · Mombasa"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Am Tagesende prüfen, dass niemand mehr an einem abgeschlossenen Arbeitsgang angemeldet ist",
+          "example": "Bekleidungsfabrik · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "question": "Wie nutzen Bediener „Meine Arbeit“?",
+      "title": "Einen Schritt auf dem Smartphone oder an einem Hallenbildschirm starten, melden und abschließen",
+      "rule": "Was hergestellt wurde, muss die Person erfassen, die es hergestellt hat, und zwar sofort.",
+      "why": "„Meine Arbeit“ listet die Ihnen zugeteilten Aufträge auf, laufende zuerst. Sie öffnen einen Arbeitsgang und sehen Mengen, Material, Anweisungen, Sicherheitshinweise, Zeichnungen und die Maschine. Sie starten ihn, melden Gutteile und Ausschuss, melden etwaige Probleme und schließen ihn ab. Mit jeder Meldung bewegen sich Bestand und Kosten. Die Seite arbeitet ohne Verbindung weiter und sendet Ihre Eingaben, sobald Sie wieder online sind.",
+      "steps": [
+        "Sie öffnen „Meine Arbeit“ oder scannen das Etikett eines Arbeitsauftrags und öffnen den Arbeitsgang.",
+        "Sie geben das Material aus, das in diesem Schritt entnommen wird. Was Sie nicht brauchen, geben Sie zurück, und Beschädigtes schreiben Sie ab.",
+        "Sie klicken auf „Starten“: Die Maschine wird als laufend angezeigt, und Ihre Zeit beginnt. Sie melden Gutteile und Ausschuss laufend, mit einem Grund für den Ausschuss.",
+        "Sie klicken auf „Abschließen“, wenn Sie fertig sind. Beim letzten Arbeitsgang werden Gutteile ins Lager übernommen. Haben Sie weniger als verlangt gefertigt, geben Sie den Grund an."
+      ],
+      "forYou": {
+        "any": "Bediener schreiben nichts auf Papier, und niemand tippt es später ab. Was sie melden, ist das, was das Werk erfasst.",
+        "manufacturing": "Melden Sie einen Stillstand oder Fehler am selben Bildschirm. Ein Stillstand pausiert den Arbeitsgang, setzt den Zustand der Maschine und zählt als Ausfallzeit, bis Sie melden, dass das Problem behoben ist.",
+        "restaurant": "Köche können die zubereitete Menge und den Ausschuss melden, sodass der Küchenbestand stimmt, ohne Inventur am Tagesende."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Das Etikett eines Arbeitsauftrags scannen, das Material ausgeben und auf „Starten“ klicken",
+          "example": "Bäckerei · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "3 Einheiten Ausschuss mit Grund melden, dann mit weniger als verlangt abschließen und den Grund nennen",
+          "example": "Elektronikmontage · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Bei einem Stromausfall pausieren und fortsetzen, wenn der Strom zurück ist, und dazwischen offline arbeiten",
+          "example": "Fertigungshalle · Kano"
+        },
+        {
+          "for": "any",
+          "text": "Bei einem bereits laufenden Arbeitsgang mitarbeiten, damit die Zeit eines zweiten Bedieners gezählt wird",
+          "example": "Schreinerei · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "question": "Was ist der Produktlebenszyklus?",
+      "title": "Ein neues Produkt von der Idee bis zur Freigabe führen, mit Stückliste und Arbeitsplan gemeinsam freigegeben",
+      "rule": "Was Sie herstellen, sollte freigegeben sein, bevor es hergestellt wird, und Änderungen sollten eine Spur hinterlassen.",
+      "why": "Der Produktlebenszyklus führt ein Produkt durch seine Stufen: Konzept, Konstruktion, Stückliste, Arbeitsplan, Freigabe und freigegeben. Ein abgelehnter Schritt zeigt den Grund. Stückliste und Arbeitsplan werden als Revision gebündelt und gemeinsam freigegeben. Ein Auftrag bleibt an die Versionen gebunden, mit denen er geplant wurde, sodass eine Änderung laufende Arbeit nicht überrascht.",
+      "steps": [
+        "Sie klicken auf „Produkt beginnen“ oder beginnen es auf der Seite eines Produkts im Konzept.",
+        "Sie führen es Stufe für Stufe weiter. Wird ein Schritt abgelehnt, steht der Grund daneben.",
+        "Sie klicken auf „Neue Revision“ und wählen die Entwurfsstückliste und, falls vorhanden, den Entwurfsarbeitsplan. Sie klicken auf „Prüfen“ und dann auf „Zur Freigabe einreichen“.",
+        "Mit einer Freigaberichtlinie wartet sie auf eine freigebende Person. Ohne Richtlinie wird sie sofort freigegeben."
+      ],
+      "forYou": {
+        "any": "Sie wissen, welche Version eines Produkts gilt, wer sie freigegeben hat und wann. Zeichnungen und Spezifikationen werden aus Ihrem Drive verknüpft und melden, wenn es eine neuere Version gibt.",
+        "manufacturing": "Nach der Freigabe können Ihre Einstellungen vor einer neuen Revision eine freigegebene technische Änderung verlangen.",
+        "construction": "Nutzen Sie ihn für Teile, die Sie wiederholt entwerfen und herstellen, etwa Standardtüren oder -paneele."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein neues Produkt vom Konzept bis zur Freigabe führen und Stückliste und Arbeitsplan als eine Revision einreichen",
+          "example": "Kosmetikmarke · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Zeichnung aus Drive verknüpfen und einen Hinweis sehen, wenn eine neuere Zeichnung vorliegt",
+          "example": "Metallbau · Pretoria"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Revision zur Freigabe einreichen und von der Konstruktionsleitung freigeben lassen",
+          "example": "Möbelhersteller · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "question": "Warum eine Stückliste führen?",
+      "title": "Erfassen, was in jedes Produkt eingeht, damit Kosten, Bestand und Planung stimmen",
+      "rule": "Für ein Produkt, das Sie nicht beschrieben haben, können Sie weder kalkulieren noch planen noch einkaufen.",
+      "why": "Eine Stückliste listet jede Komponente auf und wie viel davon das Produkt ergibt, mit einem etwaigen Anfangsausschuss und dem Arbeitsgang, in dem sie entnommen wird. Eine Phantomstückliste ist eine Baugruppe, die in die übergeordnete Stückliste aufgelöst und nie einzeln hergestellt wird. Kuppel- und Nebenprodukte sind das, was bei der Herstellung noch entsteht, mit dem Kostenanteil jedes Kuppelprodukts. Eine Stückliste wird ab einem Tag Ihrer Wahl freigegeben, und jede neue Version beendet die vorherige.",
+      "steps": [
+        "Sie klicken auf „Neue Stückliste“ und wählen das Produkt. Sie wählen „Gefertigt und gelagert“ oder „Phantom“.",
+        "Sie fügen für jede Komponente einen Artikel mit Menge und etwaigem Ausschuss hinzu.",
+        "Sie tragen Kuppel- und Nebenprodukte ein, falls bei der Herstellung noch etwas anderes entsteht. Sie klicken auf „Positionen speichern“ und dann auf „Prüfen“.",
+        "Sie klicken auf „Freigeben“ und wählen den Tag, ab dem sie gilt. Um eine freigegebene Stückliste zu ändern, wählen Sie eine neue Version, die als Kopie der letzten beginnt."
+      ],
+      "forYou": {
+        "any": "Klicken Sie auf „Berechnen“, um zu sehen, was eine Menge auf jeder Stufe braucht, zu den heutigen Lagerkosten.",
+        "manufacturing": "Phantomstücklisten halten eine gemeinsame Baugruppe an einer Stelle, sodass Sie sie einmal für alle Produkte ändern, die sie verwenden.",
+        "restaurant": "Die Stückliste ist Ihr Rezept: Zutaten, Mengen und Putzverlust. Nebenprodukte wie Fond aus Knochen können einen Teil der Kosten tragen.",
+        "farming": "Eine Mahlstückliste kann das Mehl als Produkt und die Kleie als Nebenprodukt mit ihrem Kostenanteil zeigen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Jede Komponente für ein neues Produkt erfassen und auf „Prüfen“ klicken, um vor der Freigabe einen fehlenden Artikel zu finden",
+          "example": "Bekleidungshersteller · Accra"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ein Rezept als Stückliste mit dem Putzverlust jeder Zutat anlegen und seine Kosten zu heutigen Preisen sehen",
+          "example": "Restaurantgruppe · Dubai"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine neue Version ab dem Ersten des nächsten Monats freigeben, damit laufende Aufträge die alte behalten",
+          "example": "Farbenfabrik · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Mehl als Produkt und Kleie als Nebenprodukt erfassen, das einen Teil der Kosten trägt",
+          "example": "Getreidemühle · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "question": "Was enthält ein Arbeitsplan?",
+      "title": "Jeden Schritt festlegen, wo er ausgeführt wird, wie lange er dauert und was er braucht",
+      "rule": "Zeit und Kapazität lassen sich nur für Schritte planen, die beschrieben sind.",
+      "why": "Ein Arbeitsplan ist die Liste der Arbeitsgänge, die ein Produkt durchläuft. Jeder Arbeitsgang hat einen Arbeitsplatz und Zeiten für Rüsten (einmal), Bearbeiten (pro Einheit), Liegen, Transport und Prüfen. Er kann die Besetzung, Arbeitsanweisungen, die nötigen Qualifikationen und Werkzeuge sowie die Maschine nennen. Ein Arbeitsgang kann an einen Lieferanten vergeben werden, mit einem Preis pro Einheit und der Zahl der Tage, die er außer Haus ist.",
+      "steps": [
+        "Sie klicken auf „Neuer Arbeitsplan“ und wählen das Produkt und seine Stückliste.",
+        "Sie fügen für jeden Schritt einen Arbeitsgang hinzu, nummeriert mit 10, 20 und so weiter, mit seinem Arbeitsplatz und seinen Minuten.",
+        "Sie tragen die nötigen Qualifikationen und Werkzeuge ein. Sie können auch die Maschine angeben.",
+        "Sie klicken auf „Arbeitsgänge speichern“, dann auf „Prüfen“, dann auf „Freigeben“ und „Diese Version freigeben“."
+      ],
+      "forYou": {
+        "any": "Unter „Benötigte Zeit“ zeigt „Berechnen“, wie lange eine Menge vom Anfang bis zum Ende braucht.",
+        "manufacturing": "Qualifikationen und Werkzeuge nutzt die Zeitplanung, sodass ein Schritt an jemanden geht, der ihn kann, und an ein Werkzeug mit gültiger Kalibrierung.",
+        "wholesale": "Eine Verpackungs- oder Etikettierlinie ist ebenfalls ein Arbeitsplan, sodass Sie ihre Stunden planen können."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Zuschneiden, Nähen und Veredeln als drei Arbeitsgänge erfassen und die Stunden für 200 Einheiten sehen",
+          "example": "Bekleidungshersteller · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Den Beschichtungsschritt an einen externen Lieferanten vergeben, mit einem Preis pro Einheit und drei Tagen außer Haus",
+          "example": "Metallbau · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Einem Arbeitsgang eine Qualifikation Schweißen und eine Schweißvorrichtung hinzufügen, damit nur ein qualifizierter Schweißer eingeplant wird",
+          "example": "Stahlbaubetrieb · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "question": "Warum technische Änderungen nutzen?",
+      "title": "Festhalten, was sich an einer Konstruktion ändern soll, warum und wer entschieden hat",
+      "rule": "Eine Änderung an dem, was Sie herstellen, sollte entschieden und festgehalten sein, bevor sie die Halle erreicht.",
+      "why": "Eine technische Änderung ist ein Antrag, die Konstruktion eines Produkts zu ändern: was sich ändert, warum, was davon betroffen ist, die Priorität und der Tag, ab dem sie gelten soll. Sie wird entschieden, über Ihre Freigaberichtlinie, falls Sie eine haben, und mit einer neuen Revision umgesetzt, die sie nennt. Eine Änderung nur an Zeichnungen wird direkt als erledigt markiert.",
+      "steps": [
+        "Sie klicken auf „Neuer Änderungsantrag“ und wählen das Produkt.",
+        "Sie geben an, was sich ändert, warum, was davon betroffen ist, die Priorität und den Tag, ab dem sie gelten soll. Der Grund lässt sich formatieren und kann eine Kollegin, einen Kollegen oder einen Datensatz erwähnen.",
+        "Sie klicken auf „Zur Entscheidung einreichen“. Sie wird freigegeben oder abgelehnt.",
+        "Sie setzen sie um: Eine Änderung nur an Zeichnungen wird als erledigt markiert, jede andere wird von der Revision umgesetzt, die sie nennt."
+      ],
+      "forYou": {
+        "any": "Wer sie beantragt hat oder ein Administrator kann sie zurückziehen. Entscheidung und Grund bleiben festgehalten.",
+        "manufacturing": "Ist ein Produkt freigegeben, können Ihre Einstellungen vor einer neuen Revision eine freigegebene Änderung verlangen, sodass niemand eine gültige Konstruktion ohne Nachweis bearbeitet.",
+        "construction": "Nutzen Sie sie, wenn ein Bauherr eine Spezifikation ändert und die gefertigten Teile folgen müssen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Änderung eines Materials in einem Produkt beantragen, weil der Lieferant es nicht mehr herstellt",
+          "example": "Farbenhersteller · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Korrektur nur an Zeichnungen ohne neue Revision als erledigt markieren",
+          "example": "Maschinenbaubetrieb · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Änderung ablehnen, weil ihre Auswirkung auf die Kosten fehlte, und sie neu anfordern",
+          "example": "Elektronikhersteller · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "question": "Was sind Fertigungsprojekte?",
+      "title": "Einen großen Auftrag mit Phasen, Liefergegenständen, Aufgaben, Budget und Freigabe durchführen",
+      "rule": "Ein großer Auftrag besteht aus vielen kleinen. Ohne Plan ist schwer zu sehen, welcher davon verspätet ist.",
+      "why": "Ein Fertigungsprojekt ist ein großer Auftrag mit Phasen, Meilensteinen, Liefergegenständen und Aufgaben. Es hat Art, Kunde, Projektleitung, Werk, Termine, Priorität und Budget. Es wird zur Freigabe gesendet und durchläuft dann eingeplant, in Produktion, Qualitätsprüfung, fertiggestellt und abgeschlossen. Fertigungsaufträge entstehen aus seinen Liefergegenständen, und jedes Projekt ist auch ein Wert in der Dimension „Projekt“ Ihres Hauptbuchs, sodass seine Kosten unter Finanzen gelesen werden können.",
+      "steps": [
+        "Sie klicken auf „Neues Projekt“ und geben Art, Kunde, Projektleitung, Werk, Termine, Priorität und Budget an.",
+        "Sie öffnen „Plan“ und klicken auf „Standardphasen hinzufügen“ oder „Phase hinzufügen“. Sie tragen Meilensteine und Liefergegenstände ein.",
+        "Sie fügen Aufgaben mit Terminen, Aufwand und Zuständigkeit hinzu und tragen Abhängigkeiten ein, damit eine Aufgabe auf das wartet, was vor ihr kommt.",
+        "Sie klicken auf „Zur Freigabe senden“. Sie legen aus seinen Liefergegenständen Fertigungsaufträge an und führen das Projekt mit dem Fortschritt der Arbeit weiter."
+      ],
+      "forYou": {
+        "any": "„Kritischer Pfad“ im Menü „Aktionen“ zeigt, welche Aufgaben den Endtermin aufhalten, und „Was bewirkt das?“ zeigt die Folgen einer Verzögerung.",
+        "manufacturing": "Nutzen Sie es für Auftragsfertigung, etwa eine Produktionslinie für einen Kunden oder eine Serie von Sonderanlagen.",
+        "construction": "Nutzen Sie es für Arbeit, die für ein Bauprojekt außerhalb der Baustelle gefertigt wird, mit den Terminen, zu denen die Baustelle sie braucht."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Einen Sonderauftrag für einen Kunden mit Phasen für Konstruktion, Bau und Test und einem Budget nach Kostenart planen",
+          "example": "Anlagenbauer · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Die Fertigung von 60 Stahlrahmen für eine Baustelle planen, mit einem Meilenstein für jede Lieferung",
+          "example": "Stahlbaubetrieb · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Den kritischen Pfad öffnen, um zu sehen, welche Aufgabe den Endtermin aufhält",
+          "example": "Schreinerei · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "question": "Wie funktionieren Projektaufgaben?",
+      "title": "Ein Projekt in Aufgaben mit Verantwortlichen, Terminen und Abhängigkeiten aufteilen",
+      "rule": "Der Termin eines Projekts ergibt sich aus seinen Aufgaben. Haben Aufgaben Verantwortliche und Termine, werden Verzögerungen sichtbar.",
+      "why": "Aufgaben sind die Schritte eines Fertigungsprojekts. Jede hat Termine, Aufwand, eine zuständige Person und einen Ort. Eine Unteraufgabe teilt eine Aufgabe auf, und die übergeordnete Aufgabe summiert sie. Eine Abhängigkeit lässt eine Aufgabe auf das warten, was vor ihr kommt. Diese Seite zeigt die Aufgaben all Ihrer Projekte.",
+      "steps": [
+        "Sie öffnen die Aufgaben eines Projekts und klicken auf „Aufgabe hinzufügen“.",
+        "Sie geben Termine, Aufwand, Zuständigkeit und Ort an.",
+        "Sie fügen Unteraufgaben hinzu, um sie aufzuteilen, und tragen Abhängigkeiten ein, damit sie auf das wartet, was vorher kommt.",
+        "Sie verfolgen die Aufgaben hier und öffnen den kritischen Pfad des Projekts über sein Menü „Aktionen“."
+      ],
+      "forYou": {
+        "any": "Sie sehen, wer wofür verantwortlich ist und welche Aufgabe den Endtermin aufhält.",
+        "manufacturing": "Aufgaben können im selben Projekt neben Fertigungsaufträgen stehen, sodass Konstruktion und Herstellung in einem Plan liegen.",
+        "construction": "Abhängigkeiten halten eine Montageaufgabe hinter der Fertigungsaufgabe, die sie braucht."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Jede Aufgabe einer Person mit Fälligkeitsdatum zuweisen und überfällige in einer Liste sehen",
+          "example": "Anlagenbauer · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Den Bau in drei Unteraufgaben aufteilen, damit die übergeordnete Aufgabe den Gesamtaufwand zeigt",
+          "example": "Maschinenbaubetrieb · Pretoria"
+        },
+        {
+          "for": "construction",
+          "text": "Eine Abhängigkeit hinzufügen, damit die Montage auf der Baustelle wartet, bis die Rahmen gefertigt sind",
+          "example": "Schreinerei · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "question": "Warum ein Risikoregister führen?",
+      "title": "Festhalten, was schiefgehen könnte, sichtbar für alle, bewertet und verfolgt",
+      "rule": "Ein aufgeschriebenes Risiko lässt sich verringern. Ein Risiko, an das sich nur eine Person erinnert, ist für die anderen eine Überraschung.",
+      "why": "Jedes Projektrisiko hat eine Art, eine Wahrscheinlichkeit und eine Auswirkung von 1 bis 5. Die Bewertung ist das Produkt aus beiden. Sie führen es im Register weiter: Minderung beginnen, akzeptieren, als eingetreten markieren oder schließen. Die Risikostufe des Projekts ist sein schwerstes offenes Risiko, Problem oder seine schwerste offene Abhängigkeit.",
+      "steps": [
+        "Sie klicken auf der Registerkarte „Risiken“ eines Projekts auf „Risiko erfassen“, mit Art, Wahrscheinlichkeit und Auswirkung.",
+        "Sie lesen die Bewertung und die Risikostufe des Projekts.",
+        "Sie führen es im Register weiter: „Minderung beginnen“, „Akzeptieren“, „Eingetreten“ oder „Schließen“.",
+        "Sie prüfen hier das Register über alle Projekte."
+      ],
+      "forYou": {
+        "any": "Alle sehen dieselbe Liste, sodass ein Risiko, das jemand bemerkt hat, nicht verloren geht, wenn diese Person geht.",
+        "manufacturing": "Fehlendes Material kann das Risiko eines Projekts von selbst erhöhen, wie die Automatisierung festhält.",
+        "construction": "Erfassen Sie Verzögerungen bei Lieferanten und Risiken beim Baustellenzugang neben den Aufgaben, die sie gefährden."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Risiko durch einen säumigen Lieferanten mit Wahrscheinlichkeit 4 und Auswirkung 5 erfassen und mit der Minderung beginnen",
+          "example": "Anlagenbauer · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ein Risiko schließen, sobald der zweite Lieferant bestätigt ist",
+          "example": "Maschinenbaubetrieb · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Ein Wetterrisiko akzeptieren und für die Projektbesprechung festhalten",
+          "example": "Stahlbaubetrieb · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "question": "Was sind Projektänderungen?",
+      "title": "Umfang, Kosten oder Termine eines Projekts nach der Freigabe ändern und die alte Version behalten",
+      "rule": "Hat ein Kunde zugestimmt, sollte eine Änderung beantragt und entschieden werden, nicht stillschweigend erfolgen.",
+      "why": "Eine Projektänderung verschiebt den Termin, das Budget oder die Menge eines Liefergegenstands. Sie beantragen sie, senden sie zur Entscheidung und wenden sie nach der Freigabe auf das Projekt an. Die Version des Projekts steigt, und die alte wird aufbewahrt. Diese Seite listet jede Änderung in Ihren Projekten auf und wo sie jeweils steht.",
+      "steps": [
+        "Sie klicken auf der Registerkarte „Änderungen“ eines Projekts auf „Änderung beantragen“ und geben an, was sie verschiebt.",
+        "Klicken Sie auf „Zur Entscheidung senden“.",
+        "Ist sie freigegeben, klicken Sie auf „Auf das Projekt anwenden“. Die Version steigt.",
+        "Auf dieser Seite sehen Sie alle Änderungen in einer Liste."
+      ],
+      "forYou": {
+        "any": "Sie können einem Kunden zeigen, was sich geändert hat, wann und wer es freigegeben hat.",
+        "manufacturing": "Nutzen Sie sie, wenn ein Kunde nach Auftragsbeginn die Menge erhöht oder den Liefertermin verschiebt.",
+        "construction": "Nutzen Sie sie für einen Nachtrag: einen geänderten Umfang, der Kosten und Termine verschiebt."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Verschiebung eines Projekttermins um zwei Wochen beantragen und anwenden, sobald die Projektleitung sie freigibt",
+          "example": "Anlagenbauer · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Die Menge eines Liefergegenstands von 80 auf 100 erhöhen und die freigegebene Änderung anwenden",
+          "example": "Möbelhersteller · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Budget für zusätzliche Beschläge eines Kunden hinzufügen und die frühere Version festhalten",
+          "example": "Schreinerei · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/quality",
+      "question": "Wie funktioniert die Qualität?",
+      "title": "Festlegen, was geprüft wird, das Ergebnis erfassen und entscheiden, was mit dem Durchgefallenen geschieht",
+      "rule": "Ein Fehler, der im Werk gefunden wird, kostet weit weniger als einer, den der Kunde findet.",
+      "why": "Qualität enthält Ihre Prüfpläne, die daraus angelegten Prüfungen, Abweichungsberichte und die Rückverfolgbarkeit. Ein Plan legt fest, was geprüft wird: Wareneingang, laufende Fertigung oder Endprodukt, wie viel einer Charge als Stichprobe geprüft wird und wie viele fehlerhafte Einheiten zulässig sind. Eine Prüfung besteht oder fällt nach ihren eigenen Regeln durch, mit Gründen. Eine nicht bestandene Prüfung legt einen Bericht an, in dem Sie entscheiden: unverändert annehmen, nacharbeiten oder reparieren, eine Menge verschrotten oder an den Lieferanten zurücksenden.",
+      "steps": [
+        "Sie öffnen „Pläne“ und klicken auf „Neuer Prüfplan“. Sie wählen Artikel, Art und Stichprobe und fügen dann jedes Prüfmerkmal hinzu. Sie markieren ein Merkmal als kritisch, wenn ein einziger Fehler die Charge durchfallen lassen soll.",
+        "Eine Prüfung wird angelegt, wenn ein Arbeitsgang abgeschlossen wird, oder Sie klicken bei Wareneingängen auf „Prüfen“. Sie klicken auf „Ergebnis erfassen“, mit einem Messwert für jedes Prüfmerkmal.",
+        "Eine nicht bestandene Prüfung legt einen Bericht an. Sie legen das Vorgehen fest und fügen dann Maßnahmen mit verantwortlicher Person und Fälligkeitsdatum hinzu.",
+        "Sie lassen jede Maßnahme von jemand anderem als der Person verifizieren, die sie erledigt hat, und schließen den Bericht."
+      ],
+      "forYou": {
+        "any": "Die Rückverfolgbarkeit zeigt, was in ein Produkt eingegangen ist oder wohin eine Charge ging. Das hilft, wenn ein Rückruf nötig wird.",
+        "manufacturing": "„Sonderfreigabe“ lässt eine Charge weiterlaufen, ohne dass sie bestanden hat; der Grund wird festgehalten. Nacharbeit wird erneut geprüft, und eine bestandene Prüfung gibt das Gesperrte frei.",
+        "restaurant": "Nutzen Sie Eingangsprüfungen für Lieferungen, etwa Temperatur und Zustand, und halten Sie die Charge fest, damit Sie nachverfolgen können, was serviert wurde.",
+        "farming": "Prüfen Sie angelieferte Erzeugnisse per Stichprobe gegen Ihre Güteklasse und erfassen Sie, was abgelehnt wurde."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Stichprobe von 8 Einheiten aus jeder Charge von 200 festlegen und einen Fehler zulassen",
+          "example": "Getränkeabfüller · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine durchgefallene Rohstoffcharge an den Lieferanten zurücksenden und die Charge gesperrt halten, bis die Rücksendung erfolgt ist",
+          "example": "Kunststofffabrik · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Charge Dichtstoff bis zu den Harzchargen zurückverfolgen, die hineingegangen sind",
+          "example": "Farbenhersteller · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Die Temperatur einer Kühlwarenlieferung erfassen und sie ablehnen, wenn sie durchfällt",
+          "example": "Zentralküche · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "question": "Was ist „Ausstehende Freigabe“?",
+      "title": "Fertigware zurückhalten, bis die Qualität sie freigibt, und dann freigeben oder ablehnen",
+      "rule": "Ware, die eine Prüfung nicht bestanden hat, sollte nicht verkauft werden.",
+      "why": "Wenn Ihre Einstellungen die Ausbringung zurückhalten, wartet die Fertigware hier, statt in den verkaufsfähigen Bestand zu gehen. Jede Zeile zeigt, was ein Arbeitsauftrag gefertigt hat und wie viel noch wartet. Sie geben einen Teil oder alles zum Verkauf frei oder lehnen ab und verschrotten, mit Grund.",
+      "steps": [
+        "Öffnen Sie „Ausstehende Freigabe“.",
+        "Sie wählen „Zum Verkauf freigeben“ und geben die Menge an. Die Einheiten gehen in den verkaufsfähigen Bestand, zu den Kosten, die sie tragen.",
+        "Oder Sie wählen „Ablehnen“, geben Menge und Grund an und klicken auf „Ablehnen und verschrotten“. Die Einheiten werden zu ihren Kosten verschrottet.",
+        "Der Rest wartet weiter."
+      ],
+      "forYou": {
+        "any": "Sie können einen Teil einer Charge jetzt freigeben und über den Rest später entscheiden.",
+        "manufacturing": "Eine durchgefallene Charge bleibt gesperrt, bis Sie entscheiden, sodass nichts in eine Sendung rutscht.",
+        "farming": "Halten Sie Erzeugnisse zurück, bis ihre Güteklasse geprüft ist, und geben Sie dann die bestandene Charge frei."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nach der Prüfung 180 von 200 Einheiten freigeben und 20 mit Grund ablehnen",
+          "example": "Kosmetikhersteller · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Charge zurückhalten, bis das Laborergebnis vorliegt, und sie dann zum Verkauf freigeben",
+          "example": "Farbenfabrik · Mombasa"
+        },
+        {
+          "for": "any",
+          "text": "Eine durchgefallene Charge ablehnen und verschrotten und die abgeschriebenen Kosten sehen",
+          "example": "Lebensmittelverarbeiter · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "question": "Was zeigt die Kostenrechnung?",
+      "title": "Sehen, was ein Auftrag tatsächlich gekostet und was er eingebracht hat",
+      "rule": "Einen Preis zu kennen ist nicht dasselbe, wie einen Gewinn zu kennen.",
+      "why": "Die Kostenrechnung vergleicht die Istkosten eines Arbeitsauftrags (Material, Arbeit, Maschinenzeit, Gemeinkosten und Fremdarbeit) mit den Sollkosten und zeigt den Gewinn nach Projekt, Produkt, Kunde, Auftrag, Abteilung oder Werk. Unfertige Erzeugnisse werden mit dem Fortschritt der Arbeit in der Buchhaltung geführt und beim Wareneingang ausgebucht.",
+      "steps": [
+        "Sie öffnen die Registerkarte „Kosten“ eines Arbeitsauftrags und lesen jede Kostenart im Vergleich zu ihrem Sollwert.",
+        "Sie klicken auf „Arbeits- und Maschinenzeit jetzt verbuchen“, wenn die Kosten aktualisiert werden sollen, bevor das von selbst geschieht.",
+        "Sie klicken unter „Erfasste Kosten“ auf „Kosten erfassen“, für Energie, Wartung, Nacharbeit und andere Kosten zu einem Arbeitsauftrag, Auftrag oder Projekt.",
+        "Sie öffnen „Abweichungen“ für die in einem Zeitraum abgeschlossenen Arbeitsaufträge, „Projekte“ für Budget im Vergleich zu Ist- und Prognosekosten und „Gewinn“, um nach Projekt, Produkt, Kunde oder Werk zu gruppieren."
+      ],
+      "forYou": {
+        "any": "Sie erkennen, welches Produkt Geld verdient und welches nur so aussieht.",
+        "manufacturing": "Abweichungen zeigen, wo ein Auftrag überzogen hat: beim Materialverbrauch, bei der Zeit oder bei einer Maschine, die langsamer lief als vorgesehen.",
+        "wholesale": "Fertigware wird zu ihren Herstellkosten ins Lager übernommen, sodass Ihre Marge beim Verkauf echt ist."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Abweichungsbericht des letzten Monats lesen und das Produkt finden, dessen Materialkosten den Standard am stärksten überschritten haben",
+          "example": "Möbelhersteller · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Die Kosten einer Energierechnung einem Fertigungsauftrag zuordnen",
+          "example": "Kunststofffabrik · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Den Gewinn nach Kunde vergleichen und einen finden, dessen Aufträge Verlust machen",
+          "example": "Anlagenbauer · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "question": "Wie richte ich Werke ein?",
+      "title": "Erfassen, wo Sie herstellen, mit seinen Linien und allem, was darin steht",
+      "rule": "Kapazität, Kosten und Menschen hängen alle an einem Ort. Legen Sie zuerst den Ort fest.",
+      "why": "Ein Werk ist einer der Standorte Ihrer Organisation, an dem hergestellt wird. Sie geben ihm ein Kürzel, eine Art (Werk, Lager oder Werkstatt) und eine verantwortliche Person. Darunter legen Sie Produktionslinien an, dann Arbeitsplätze, Maschinen und Werkzeuge, angezeigt als Baum. Werke, Linien, Arbeitsplätze, Maschinen und Werkzeuge werden deaktiviert, nie gelöscht, und ein Werk oder eine Linie lässt sich erst deaktivieren, wenn darin nichts Aktives mehr steht.",
+      "steps": [
+        "Sie öffnen die Seite Werke und suchen den Standort. Sie klicken auf „Einrichten“.",
+        "Sie geben ein Kürzel, eine Art und bei Bedarf eine verantwortliche Person an.",
+        "Sie öffnen das Werk und sehen seine Linien, Arbeitsplätze und Maschinen als Baum, mit seinen Werkzeugen.",
+        "Sie wählen für jede Linie im Menü „Aktionen“ „Produktionslinie hinzufügen“."
+      ],
+      "forYou": {
+        "any": "Rollen lassen sich auf Werke beschränken, sodass eine Person nur die Werke sieht, in denen sie arbeitet.",
+        "manufacturing": "Jedes Werk wird getrennt geplant, eingeplant und kalkuliert.",
+        "restaurant": "Ihre Zentralküche ist ein Werk, mit ihren Vorbereitungsstationen als Linien."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Das Hauptwerk mit zwei Produktionslinien und einer verantwortlichen Person einrichten",
+          "example": "Seifenhersteller · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine zweite Werkstatt in einer anderen Stadt als eigenes Werk anlegen",
+          "example": "Möbelhersteller · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Die Zentralküche als Werk mit einer warmen und einer kalten Linie einrichten",
+          "example": "Restaurantgruppe · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "question": "Was ist ein Arbeitsplatz?",
+      "title": "Festlegen, wo gearbeitet wird, wie viel gleichzeitig geht, was eine Stunde kostet und wann geöffnet ist",
+      "rule": "Die Planung kann nur so gut sein wie die Zeiten und Sätze, die sie erhält.",
+      "why": "Ein Arbeitsplatz ist ein Ort, an dem gearbeitet wird: eine Schneidbank, eine Verpackungslinie oder eine Ofenreihe. Er hat ein Kürzel, ein Werk und eine Linie, eine Zahl gleichzeitig möglicher Aufträge, eine Effizienz und Kostensätze pro Stunde für Arbeit, Maschine und Gemeinkosten. Sein Kalender enthält Arbeitszeiten, Schichten, Schließtage und Zusatzstunden. Ein Arbeitsplatz ohne eingetragene Zeiten gilt als Montag bis Freitag, acht Stunden am Tag, und die Planung weist darauf hin.",
+      "steps": [
+        "Sie klicken auf „Neuer Arbeitsplatz“ und geben Kürzel, Name, Werk, Linie, Kapazität, Effizienz und Kostensätze an.",
+        "Sie öffnen ihn und wechseln zu „Kalender“. Sie klicken für das Zeitfenster jedes Tages auf „Zeiten hinzufügen“, mit einer etwaigen Pause.",
+        "Sie wählen die Schichten, in denen er arbeitet, wenn Ihre Schichten unter Personal in der Zeiterfassung geführt werden.",
+        "Sie tragen Schließtage und Zusatzstunden ein. Die nächsten zwei Wochen werden berechnet, damit Sie sie prüfen können."
+      ],
+      "forYou": {
+        "any": "Die Bedarfsplanung und die Zeitplanung lesen diesen Kalender, um zu berechnen, wann gearbeitet werden kann.",
+        "manufacturing": "Feiertage schließen einen Arbeitsplatz, außer Sie legen fest, dass er an Feiertagen arbeitet. Zusatzstunden zählen trotzdem.",
+        "restaurant": "Legen Sie die Vorbereitungszeiten der Küche fest, damit Arbeit dann eingeplant wird, wenn das Team da ist."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Backofen der Bäckerei von 5 bis 13 Uhr mit einer Pause arbeiten lassen und die nächsten zwei Wochen sehen",
+          "example": "Bäckerei · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Stundensätze für Arbeit, Maschine und Gemeinkosten hinzufügen, damit die Kostenrechnung stimmt",
+          "example": "Kunststofffabrik · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Den Arbeitsplatz an einem betrieblichen freien Tag schließen und an einem Samstag Zusatzstunden eintragen",
+          "example": "Bekleidungsfabrik · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "question": "Warum Maschinen erfassen?",
+      "title": "Den Zustand jeder Maschine festhalten, damit der Zeitplan weiß, ob sie arbeiten kann",
+      "rule": "Ein Zeitplan, der nicht weiß, dass eine Maschine kaputt ist, ist nutzlos.",
+      "why": "Eine Maschine gehört zu einem Arbeitsplatz. Sie erfassen Hersteller, Modell, Seriennummer, Kapazität pro Stunde und Betriebskosten. Sie ändern ihren Zustand, wenn er sich ändert: läuft, Leerlauf, Rüsten, Wartung, Störung und so weiter, mit Grund. Ihre Seite zeigt Zustand, Verfügbarkeit und Auslastung der letzten Tage. Fällt eine Maschine aus, pausieren die Arbeitsgänge darauf, und die Aufträge, die auf sie warten, werden neu eingeplant.",
+      "steps": [
+        "Sie klicken auf „Neue Maschine“ und wählen ihren Arbeitsplatz. Sie geben Hersteller, Modell, Seriennummer, Kapazität und Kosten an.",
+        "Sie öffnen sie und sehen Zustand, Verfügbarkeit und Auslastung.",
+        "Sie klicken auf „Zustand ändern“, wenn er sich ändert, und geben den Grund an und, falls es früher war, seit wann.",
+        "Sie wählen im Menü „Aktionen“ „Außer Betrieb nehmen“, wenn sie eine Zeit lang nicht arbeiten wird. „Wieder in Betrieb nehmen“ macht sie wieder verfügbar."
+      ],
+      "forYou": {
+        "any": "Ausfallzeit braucht einen Grund, sofern Ihre Einstellungen nichts anderes vorsehen, sodass Sie erfahren, was Sie am meisten aufhält.",
+        "manufacturing": "Offene Wartung an einer Maschine und ihre Störungen nehmen ihre Zeit aus dem Zeitplan."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Störung mit Grund erfassen und sehen, wie die wartenden Aufträge neu eingeplant werden",
+          "example": "Abfüllbetrieb · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine alte Presse für einen Monat außer Betrieb nehmen und nach der Reparatur wieder in Betrieb nehmen",
+          "example": "Metallbau · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Die Auslastung von fünf Maschinen vergleichen und die finden, die im Leerlauf steht",
+          "example": "Kunststofffabrik · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "question": "Warum Werkzeuge führen?",
+      "title": "Werkzeuge und ihre Kalibrierung verfolgen, damit kein fälliges Werkzeug verwendet wird",
+      "rule": "Eine Lehre oder Vorrichtung, deren Kalibrierung abgelaufen ist, kann unbemerkt eine ganze Charge verderben.",
+      "why": "Werkzeuge sind die Vorrichtungen, Formen, Lehren und Instrumente, die ein Arbeitsgang braucht. Klicken Sie auf „Neues Werkzeug“, um eines hinzuzufügen, und nach jeder Kalibrierung auf „Kalibrierung erfassen“. Vor dem Termin wird ein Werkzeug als bald fällig oder überfällig angezeigt. Arbeitspläne nennen die Werkzeuge, die ein Arbeitsgang braucht.",
+      "steps": [
+        "Sie klicken auf „Neues Werkzeug“ und beschreiben es.",
+        "Sie klicken nach jeder Kalibrierung auf „Kalibrierung erfassen“.",
+        "Sie achten auf Werkzeuge, die als bald fällig oder überfällig angezeigt werden.",
+        "Sie nennen das Werkzeug im Arbeitsgang des Arbeitsplans, der es braucht."
+      ],
+      "forYou": {
+        "any": "Sie erfahren, dass eine Lehre fällig ist, bevor sie eine Prüfung scheitern lässt.",
+        "manufacturing": "Eine Form oder ein Werkzeug kann am Arbeitsgang genannt werden, sodass der Zeitplan weiß, dass es gebraucht wird.",
+        "healthcare": "Wenn Sie Artikel wie Verbandsmaterial oder Laborproben herstellen oder prüfen, hält ein kalibriertes Instrument Ihre Ergebnisse verlässlich."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Kalibrierung an einem Drehmomentschlüssel erfassen und den nächsten Fälligkeitstermin sehen",
+          "example": "Maschinenbaubetrieb · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ein Formwerkzeug mit überfälliger Wartung erkennen, bevor ein großer Auftrag beginnt",
+          "example": "Kunststofffabrik · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Messlehre zum Prüfschritt eines Arbeitsplans hinzufügen",
+          "example": "Elektronikmontage · Kapstadt"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/people",
+      "question": "Warum Menschen und Qualifikationen erfassen?",
+      "title": "Mitarbeitern ein Profil für die Produktionshalle und ihre Qualifikationen geben, damit Arbeit an die geht, die sie können",
+      "rule": "Wer einen Auftrag ohne passende Schulung erhält, gefährdet Sicherheit und Qualität.",
+      "why": "Menschen in der Produktionshalle sind Mitarbeiter unter Personal mit einer Rolle (Bediener, Ingenieur, Vorarbeiter, Prüfer oder Techniker), einem Stammarbeitsplatz, einem Kostensatz und Höchststunden pro Tag und pro Woche. Ihre Schichten, Feiertage und Abwesenheiten werden aus dem Bereich Personal gelesen. Sie fügen jede Qualifikation mit einer Stufe von 1 bis 10 hinzu. Zertifikate sowie Schichten und Abwesenheiten der nächsten zwei Wochen stehen auf derselben Seite.",
+      "steps": [
+        "Sie klicken auf „Person hinzufügen“ und wählen den Mitarbeiter.",
+        "Sie geben Rolle, Stammarbeitsplatz, Kostensatz und Stundengrenzen an.",
+        "Sie öffnen die Person und klicken für jede Qualifikation auf „Qualifikation hinzufügen“, mit einer Stufe von 1 bis 10.",
+        "Klicken Sie auf „Qualifikationen speichern“."
+      ],
+      "forYou": {
+        "any": "Die Zeitplanung gibt Arbeit an Menschen, die die Qualifikation haben und Schicht haben, nicht an Abwesende.",
+        "manufacturing": "Fügen Sie Qualifikationen wie Schweißen oder die Bedienung der Verpackungslinie hinzu, damit diese Arbeitsgänge nicht an Ungeschulte gehen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einem Schweißer die Qualifikationsstufe 8 geben und sehen, dass nur Schweißarbeiten bei ihm ankommen",
+          "example": "Stahlbaubetrieb · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Einen Prüfer mit Zertifikat hinzufügen und seine Schichten der nächsten zwei Wochen sehen",
+          "example": "Elektronikhersteller · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Für einen Bediener eine tägliche Stundengrenze festlegen, damit der Zeitplan ihn nicht überlastet",
+          "example": "Bekleidungsfabrik · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/automation",
+      "question": "Was macht die Automatisierung?",
+      "title": "Sehen, was das System selbst getan hat, als Material fehlte oder Arbeit in Verzug geriet",
+      "rule": "Probleme in der Halle brauchen sofort eine Reaktion. Es sollte nicht erst jemand sie bemerken müssen.",
+      "why": "Die Automatisierung hält fest, was das System selbst getan hat. Fehlt Material, entsteht eine Bedarfsanforderung und das Risiko des Projekts steigt. Gerät ein Arbeitsgang in Verzug, wird er neu eingeplant und die Prognose des Projekts verschiebt sich. Fällt eine Maschine aus, stoppen ihre Arbeitsgänge und ihre Aufträge werden neu eingeplant. Jedes Ereignis sagt, was getan wurde und was nicht und warum.",
+      "steps": [
+        "Sie öffnen die Seite Automatisierung und lesen die Liste der Ereignisse, mit Art und Auftrag.",
+        "Sie filtern nach Art: Materialmangel, Produktionsverzug oder Maschinenstörung, oder zeigen nur, was noch besteht.",
+        "Sie klicken auf „Jetzt nach Fehlmengen und Verzug suchen“, um ohne Warten zu prüfen.",
+        "Sie öffnen den Auftrag eines Ereignisses, um zu handeln."
+      ],
+      "forYou": {
+        "any": "Sie sehen, warum eine Bedarfsanforderung entstand oder ein Auftrag sich verschob, jedes Mal in einem klaren Satz."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Lesen, warum über Nacht eine Bedarfsanforderung für Harz erstellt wurde",
+          "example": "Kunststofffabrik · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Feststellen, dass eine Störung drei Aufträge neu einplanen ließ",
+          "example": "Metallbau · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Vor der Morgenbesprechung jetzt nach Fehlmengen suchen",
+          "example": "Möbelhersteller · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/audit",
+      "question": "Was zeigt der Prüfpfad?",
+      "title": "Sehen, wer in der Fertigung was geändert hat, von was zu was, wann und von wo",
+      "rule": "Bei Datensätzen, die bestimmen, was Sie herstellen und was es kostet, müssen Sie wissen, wer sie geändert hat.",
+      "why": "Jede wichtige Änderung in der Fertigung wird festgehalten: wer sie vorgenommen hat, was vorher war und was daraus wurde, wann und von wo. Sie filtern nach Art des Datensatzes, nach Aktion und nach Datum. Die neuesten stehen oben, und die Gesamtzahl wird angezeigt.",
+      "steps": [
+        "Sie öffnen den Prüfpfad.",
+        "Sie wählen die Art des Datensatzes, die Aktion und ein Datum.",
+        "Sie lesen jede Änderung, wer sie vorgenommen hat und von welcher Adresse und welchem Gerät sie kam.",
+        "Sie grenzen mit den Filtern auf einen Datensatz ein."
+      ],
+      "forYou": {
+        "any": "Wirkt eine Zahl falsch, sehen Sie die Änderung, die sie verursacht hat.",
+        "manufacturing": "Prüfen Sie Freigaben von Stücklisten und Arbeitsplänen und Zustandsänderungen von Maschinen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Herausfinden, wer eine Stückliste wann freigegeben hat",
+          "example": "Farbenhersteller · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Nach Zustandsänderungen einer Maschine am Wochenende filtern",
+          "example": "Kunststofffabrik · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Vor einem Streit mit einem Kunden prüfen, was sich an einem Fertigungsauftrag geändert hat",
+          "example": "Möbelhersteller · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/search",
+      "question": "Wie durchsuche ich die Fertigung?",
+      "title": "Jeden Auftrag, jedes Produkt, jede Maschine, Charge oder Person nach Name oder Nummer finden",
+      "rule": "Einen Datensatz schnell zu finden ist besser, als durch Listen zu scrollen.",
+      "why": "Die Suche umfasst Projekte, Aufgaben, Fertigungs- und Arbeitsaufträge, Produkte, Material, Maschinen, Menschen, Lieferanten, Kunden, Qualitätsdatensätze und Dokumente. Jede Art erscheint nur, wenn Sie sie lesen dürfen, und nur für die Werke, die Ihre Rolle abdeckt. Geben Sie mindestens zwei Buchstaben eines Namens, einer Nummer oder einer Charge ein.",
+      "steps": [
+        "Sie öffnen „Fertigung durchsuchen“ und geben einen Namen, eine Nummer oder eine Charge ein.",
+        "Sie lesen die Ergebnisse, nach Art gruppiert.",
+        "Sie öffnen das gewünschte Ergebnis."
+      ],
+      "forYou": {
+        "any": "Die Ergebnisse folgen Ihren Berechtigungen und Werken, sodass Sie nie sehen, was nicht für Sie bestimmt ist.",
+        "manufacturing": "Geben Sie eine Chargennummer ein, um den Arbeitsauftrag und die Qualitätsdatensätze zu finden, die sie betreffen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Namen eines Kunden eingeben und seine Aufträge und Projekte finden",
+          "example": "Möbelhersteller · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Nach einer Chargennummer suchen, um die Prüfung zu finden, die sie freigegeben hat",
+          "example": "Farbenhersteller · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine Maschine nach Seriennummer finden",
+          "example": "Metallbau · Durban"
+        }
+      ]
+    }
+  ]
+}

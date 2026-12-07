@@ -1,0 +1,217 @@
+{
+  "kind": "help-manual",
+  "module": "distribution",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/distribution/routes",
+      "purpose": "Transporter unterwegs, besuchte Stopps, Verkäufe gegenüber der Vorwoche und die Ladung jedes Transporters.",
+      "questions": [
+        {
+          "key": "van-routes-today",
+          "question": "Sehen, welche Transporter heute unterwegs sind und wie es bei ihnen läuft",
+          "answer": "Touren und Ladungen zeigt jeden Transporter auf einer Tour für den Tag: wie viele unterwegs sind, wie viele Halte erledigt sind und was verkauft wurde. Mit „Vortag“, „Heute“ und „Folgetag“ wechseln Sie den Tag.",
+          "words": [
+            "transporter",
+            "tour",
+            "fahrer",
+            "auslieferungstour",
+            "außendienst verkauf",
+            "halte",
+            "großhandel"
+          ]
+        },
+        {
+          "key": "van-route-stops-and-payments",
+          "question": "Halte, Ladung und Zahlungen eines Transporters sehen",
+          "answer": "Öffnen Sie eine Tour: „Halte in Reihenfolge“ zeigt „Geplant“, „Angefahren“ oder „Ausgelassen“; die Ladeliste zeigt, was geladen wurde und was übrig ist; Zahlungen sind als Bargeld, Überweisung, Karte oder Auf Rechnung aufgeführt.",
+          "words": [
+            "ladeliste",
+            "halte",
+            "angefahren",
+            "ausgelassen",
+            "verkauf ab transporter",
+            "bargeld kassiert",
+            "auf rechnung"
+          ]
+        },
+        {
+          "key": "van-route-load-and-empties",
+          "question": "Prüfen, was ein Transporter mitgenommen hat und was zurückkommen sollte",
+          "answer": "Eine Tour zeigt, was „Geladen“ und was „Verkauft“ wurde, und das erwartete Leergut. Ihre Ladung geht von „Unterwegs“ über „Zurück, abzurechnen“ zu „Abgerechnet“.",
+          "words": [
+            "leergut",
+            "flaschen",
+            "kisten",
+            "rückladung",
+            "transporter abrechnen",
+            "bestand im transporter",
+            "noch im transporter"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "distribution/van-loads/:id"
+      ],
+      "troubles": [
+        {
+          "key": "van-cannot-load",
+          "symptom": "Ich kann keine Ladung für einen Transporter beginnen",
+          "cause": "Ein Transporter hat eine Ladung pro Tag. Transporter und Tour müssen zum selben Lager gehören, und der Transporter muss zum Beladen frei sein; ist er es nicht, nennt die Meldung seinen Status.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Ladungen des Tages",
+              "rest": "und suchen Sie eine Ladung für diesen Transporter.",
+              "see": "Jede Ladung, die der Transporter an diesem Tag schon hat."
+            },
+            {
+              "lead": "Wählen Sie eine Tour im Lager des Transporters",
+              "rest": "oder einen anderen Transporter.",
+              "see": "Transporter und Tour gehören zum selben Lager."
+            },
+            {
+              "lead": "Klicken Sie auf „Ladung starten“.",
+              "rest": "",
+              "see": "Die Ladung öffnet sich."
+            }
+          ],
+          "words": [
+            "transporter hat schon ladung",
+            "verschiedene lager",
+            "transporterladung lässt sich nicht beginnen"
+          ]
+        },
+        {
+          "key": "stop-cannot-record",
+          "symptom": "Ich kann keinen Halt erfassen",
+          "cause": "Halte werden nur erfasst, solange der Transporter unterwegs ist, die Ladung muss also zuerst losgeschickt sein. An einem Halt kann nicht mehr verkauft werden, als der Transporter noch geladen hat, und nicht mehr kassiert werden, als dort verkauft wurde.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie, ob der Transporter als unterwegs angezeigt wird.",
+              "rest": "Klicken Sie auf „Losschicken“, wenn nicht.",
+              "see": "Der Transporter wird als unterwegs angezeigt."
+            },
+            {
+              "lead": "Verringern Sie die Menge",
+              "rest": "auf das, was noch im Transporter ist, laut Ladeliste.",
+              "see": "Die Menge liegt innerhalb dessen, was übrig ist."
+            },
+            {
+              "lead": "Erfassen Sie Zahlungen,",
+              "rest": "die zusammen nicht mehr als der Verkauf ergeben.",
+              "see": "Der Halt ist gespeichert."
+            }
+          ],
+          "words": [
+            "halt wird nicht gespeichert",
+            "mehr als im transporter",
+            "zahlung höher als verkauf"
+          ]
+        },
+        {
+          "key": "load-fixed",
+          "symptom": "Ich kann die Ladung eines Transporters nicht ändern",
+          "cause": "Beladen wird, solange der Transporter beladen wird. Ist er abgefahren, ist seine Ladung festgeschrieben, und eine Ladung hat eine Höchstzahl an Positionen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Ladung",
+              "rest": "und prüfen Sie ihren Status.",
+              "see": "Wird beladen oder unterwegs."
+            },
+            {
+              "lead": "Erfassen Sie, was sich geändert hat,",
+              "rest": "als Halt oder als fehlgeschlagene Lieferung.",
+              "see": "Die Ware bleibt im Transporter, oder der Verkauf ist erfasst."
+            }
+          ],
+          "words": [
+            "nach abfahrt zur ladung hinzufügen",
+            "ladung gesperrt",
+            "transporter ist abgefahren"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/settlement",
+      "purpose": "Rechnen Sie einen Transporter ab: Zahlungen, Bestand und Leergut gegenüber dem Verkauften.",
+      "covers": [
+        "distribution/settlement/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "settlement-difference",
+          "symptom": "Beim Abrechnen eines Transporters werden Differenzen angezeigt",
+          "cause": "Die gezählten Zahlungen, der Bestand und das Leergut werden gegen das Verkaufte und Geladene gestellt. Ein kleiner Kassenfehlbetrag innerhalb Ihrer Toleranz wird ausgeglichen. Jede andere Differenz geht zur Prüfung auf das Konto des Fahrers.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Ergebnis anzeigen“.",
+              "rest": "",
+              "see": "Jede Differenz mit ihrer Bedeutung."
+            },
+            {
+              "lead": "Zählen Sie",
+              "rest": "die abweichende Position neu, wenn sie falsch aussieht.",
+              "see": "Die Differenz ändert sich."
+            },
+            {
+              "lead": "Rechnen Sie den Transporter ab",
+              "rest": "und wählen Sie dann unter „Fahrerdifferenzen“ „Fahrer belasten“ oder „Abschreiben“.",
+              "see": "Jede Differenz ist geschlossen."
+            }
+          ],
+          "words": [
+            "kassenfehlbetrag",
+            "transporter fehlbetrag",
+            "bestandsdifferenz",
+            "fahrer belastet"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/empties",
+      "purpose": "Ausgegebene Kisten, gehaltenes Pfand, Kunden über ihrem Limit.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/distribution/storage",
+      "purpose": "Monatliche Lagergeldabrechnung für ein 3PL-Lager: Berechnung und Rechnungen.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "storage-cannot-invoice",
+          "symptom": "Ich kann die Lagergeldrechnungen nicht erstellen",
+          "cause": "Lagerung wird als Dienstleistung berechnet, die Sie in den Großhandelseinstellungen wählen, nach einer Preisliste für das Lager. Der Monat muss zuerst berechnet sein, und ein abgerechneter Monat ist festgeschrieben.",
+          "steps": [
+            {
+              "lead": "Wählen Sie die Dienstleistung,",
+              "rest": "als die Lagerung berechnet wird, in den Großhandelseinstellungen.",
+              "see": "Die Dienstleistung ist gewählt."
+            },
+            {
+              "lead": "Legen Sie eine Preisliste",
+              "rest": "für das Lager an.",
+              "see": "Die Preisliste ist aufgeführt."
+            },
+            {
+              "lead": "Berechnen Sie den Monat",
+              "rest": "und erstellen Sie dann die Rechnungen.",
+              "see": "Eine Rechnung für jeden Kunden."
+            }
+          ],
+          "words": [
+            "monat nicht berechnet",
+            "monat ist abgerechnet",
+            "preisliste fehlt",
+            "lagergeldabrechnung"
+          ]
+        }
+      ]
+    }
+  ]
+}

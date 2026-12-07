@@ -1,0 +1,443 @@
+{
+  "kind": "help-manual",
+  "module": "banking",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "purpose": "Ihre Bank-, Kassen- und Wallet-Konten und ihre Salden.",
+      "questions": [
+        {
+          "key": "cash-and-banks",
+          "question": "Ihre Kassen- und Bankbestände sehen",
+          "answer": "Finanzen › Banken › Finanzkonten: jedes Bank-, Kassen- und Mobile-Money-Konto, mit Buchsaldo, letztem Saldo der Bank und verfügbarem Betrag. Importieren Sie Kontoauszüge und stimmen Sie sie ab; „Umbuchungen“ bewegt Geld zwischen Ihren eigenen Konten. Auf dem Smartphone zeigt „Bargeld“ das verfügbare Geld, die Ein- und Ausgänge der letzten 7 Tage und wo es liegt.",
+          "words": [
+            "bargeld",
+            "bank",
+            "banken",
+            "saldo",
+            "kontostand",
+            "verfügbares geld",
+            "finanzkonto",
+            "kontoauszug",
+            "abstimmen",
+            "nicht abgeglichen",
+            "handkasse"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "available-below-book",
+          "symptom": "Der verfügbare Betrag ist niedriger als der Buchsaldo",
+          "cause": "Verfügbar ist der Buchsaldo abzüglich des gebundenen Betrags und dessen, was gerade abfließt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Kachel des Kontos",
+              "rest": "",
+              "see": "Sie zeigt den Buchsaldo, den gebundenen und den verfügbaren Betrag."
+            },
+            {
+              "lead": "Prüfen Sie, was gerade abfließt,",
+              "rest": "auf der Seite Umbuchungen.",
+              "see": "Gesendete, noch nicht angekommene Umbuchungen sind aufgeführt."
+            }
+          ],
+          "words": [
+            "saldo abweichend",
+            "verfügbarer saldo",
+            "gebundener betrag"
+          ]
+        },
+        {
+          "key": "account-change-reason",
+          "symptom": "Beim Ändern eines Kontos wird ein Grund verlangt",
+          "cause": "Ein geänderter gebundener Betrag oder Mindestsaldo braucht einen Grund, und er wird im Prüfpfad festgehalten.",
+          "steps": [
+            {
+              "lead": "Schreiben Sie den Grund",
+              "rest": "in das verlangte Feld.",
+              "see": "Der Grund steht im Formular."
+            },
+            {
+              "lead": "Speichern Sie erneut.",
+              "rest": "",
+              "see": "Die Änderung ist am Konto und im Prüfpfad zu sehen."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "mindestsaldo grund",
+            "gebundener betrag grund"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "purpose": "Ihre verbundenen Banken und ihre Auszüge.",
+      "covers": [
+        "finance/banks/connected",
+        "finance/banks/statements/:id"
+      ],
+      "questions": [
+        {
+          "key": "bring-in-bank-statement",
+          "question": "Einen Kontoauszug übernehmen",
+          "answer": "Finanzen › Banken › Banken: Öffnen Sie das Konto, wählen Sie „Auszug übernehmen“ und laden Sie die Datei der Bank hoch (CSV, Excel, OFX, MT940 oder CAMT.053) oder fügen Sie ihre Zeilen ein. Ordnen Sie die Spalten einmal zu, prüfen Sie die Zeilen (neu, bereits vorhanden, ähnlich, nicht lesbar) und übernehmen Sie dann die neuen; sie warten auf den Abgleich mit der Buchhaltung.",
+          "words": [
+            "kontoauszug",
+            "bankauszug",
+            "kontoauszug hochladen",
+            "kontoauszug importieren",
+            "csv",
+            "excel",
+            "ofx",
+            "mt940",
+            "camt"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "connect-account-first",
+          "symptom": "Es heißt, das Konto müsse zuerst mit seiner Bank verbunden werden",
+          "cause": "Der Auszug des Kontos soll von einer verbundenen Bank kommen, aber das Konto ist noch nicht mit seiner Bank verbunden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Auszugsquellen",
+              "rest": "unter Banken und öffnen Sie die Auszugsquelle des Kontos.",
+              "see": "Die Einstellungen der Auszugsquelle werden angezeigt."
+            },
+            {
+              "lead": "Wählen Sie „Die Bank, verbunden“",
+              "rest": "und erteilen Sie auf der Seite der Bank Ihre Einwilligung.",
+              "see": "Das Konto wird als verbunden angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Jetzt abrufen“",
+              "rest": "oder warten Sie auf den Zeitplan.",
+              "see": "Zeilen werden übernommen und warten auf den Abgleich."
+            }
+          ],
+          "words": [
+            "bank nicht verbunden",
+            "bankkonto verbinden",
+            "keine bankanbindung"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "purpose": "Geld, das zwischen Ihren eigenen Konten bewegt wurde.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "transfer-never-arrived",
+          "symptom": "Eine gesendete Umbuchung ist nie angekommen",
+          "cause": "Nur eine Umbuchung, die gesendet wurde und nicht angekommen ist, kann als fehlgeschlagen markiert werden. Dadurch ist das Geld wieder auf dem abgebenden Konto.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Umbuchung",
+              "rest": "auf der Seite Umbuchungen.",
+              "see": "Sie wird als gesendet angezeigt."
+            },
+            {
+              "lead": "Markieren Sie sie als fehlgeschlagen,",
+              "rest": "direkt in der Umbuchung.",
+              "see": "Die Umbuchung wird als fehlgeschlagen angezeigt, und das Geld ist wieder auf dem abgebenden Konto."
+            }
+          ],
+          "words": [
+            "umbuchung hängt unterwegs",
+            "geld unterwegs",
+            "umbuchung fehlgeschlagen"
+          ]
+        },
+        {
+          "key": "transfer-account-missing",
+          "symptom": "Ein Konto wird für eine Umbuchung nicht angeboten",
+          "cause": "Beide Konten einer Umbuchung müssen aktiv sein, daher wird ein deaktiviertes Konto nicht angeboten.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Finanzkonten",
+              "rest": "und suchen Sie das Konto.",
+              "see": "Es wird als aktiv oder deaktiviert angezeigt."
+            },
+            {
+              "lead": "Wählen Sie ein aktives Konto",
+              "rest": "für die Umbuchung.",
+              "see": "Die Umbuchung lässt sich speichern."
+            }
+          ],
+          "words": [
+            "konto für umbuchung nicht wählbar",
+            "deaktiviertes konto"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "purpose": "Geld, das Sie in den kommenden Wochen ein- und ausgehend erwarten.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/statements",
+      "purpose": "Importierte Kontoauszüge, die mit Ihrer Buchhaltung abgeglichen werden.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "lines-left-out",
+          "symptom": "Beim Import eines Kontoauszugs wurden Zeilen ausgelassen",
+          "cause": "Bereits übernommene Zeilen werden ausgelassen, daher kann eine Datei, die sich mit einer früheren überschneidet, unbedenklich importiert werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Vorschau",
+              "rest": "vor dem Import.",
+              "see": "Sie zeigt, welche Zeilen neu und welche bereits vorhanden sind."
+            },
+            {
+              "lead": "Klicken Sie auf „Zeilen importieren“",
+              "rest": "",
+              "see": "Nur die neuen Zeilen werden übernommen."
+            }
+          ],
+          "words": [
+            "doppelte zeilen",
+            "import zeilen übersprungen",
+            "überlappender kontoauszug"
+          ]
+        },
+        {
+          "key": "closing-balance-asked",
+          "symptom": "Der Import verlangt einen Endsaldo",
+          "cause": "Die Datei hat keinen Endsaldo, daher kann Clafina ohne ihn nicht prüfen, ob die Zeilen aufgehen.",
+          "steps": [
+            {
+              "lead": "Übernehmen Sie den Endsaldo",
+              "rest": "aus dem Kontoauszug der Bank in das angezeigte Feld.",
+              "see": "Die Vorschau zeigt, ob die Zeilen aufgehen."
+            },
+            {
+              "lead": "Klicken Sie auf „Zeilen importieren“",
+              "rest": "",
+              "see": "Die Zeilen sind übernommen."
+            }
+          ],
+          "words": [
+            "kontoauszug geht nicht auf",
+            "saldo fehlt"
+          ]
+        },
+        {
+          "key": "statement-columns-wrong",
+          "symptom": "Beträge oder Daten wurden falsch übernommen",
+          "cause": "Eine Tabellendatei braucht eine Spaltenzuordnung, die angibt, in welcher Spalte Datum, Beschreibung und Beträge stehen.",
+          "steps": [
+            {
+              "lead": "Starten Sie den Import erneut",
+              "rest": "und wählen Sie das Konto und die Datei.",
+              "see": "Die Vorschau zeigt die Zeilen."
+            },
+            {
+              "lead": "Wählen Sie ihre Spaltenzuordnung",
+              "rest": "oder klicken Sie auf „Spaltenzuordnung hinzufügen“ und geben Sie an, welche Spalte welche ist.",
+              "see": "Die Vorschau zeigt Daten und Beträge an der richtigen Stelle."
+            }
+          ],
+          "words": [
+            "csv spalten",
+            "importzuordnung",
+            "falsche beträge kontoauszug"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "purpose": "Woher der Auszug jedes Kontos kommt: ein Upload, eine Bank, ihre API oder das Wallet.",
+      "questions": [
+        {
+          "key": "connect-bank-statement-feed",
+          "question": "Den Auszug eines Bankkontos automatisch erhalten",
+          "answer": "Finanzen › Banken › Auszugsquellen: Öffnen Sie die Auszugsquelle des Kontos und wählen Sie, woher sein Auszug kommt: die verbundene Bank (Sie erteilen auf der Seite der Bank Ihre Einwilligung; abgerufen wird nach Zeitplan oder mit „Jetzt abrufen“), die Bank, die Zeilen an die API sendet, oder Uploads. Der Auszug eines Wallets kommt von selbst.",
+          "words": [
+            "open banking",
+            "bank verbinden",
+            "bankanbindung",
+            "auszugsquelle",
+            "automatischer kontoauszug",
+            "kontoauszug abrufen",
+            "bank synchronisieren"
+          ]
+        },
+        {
+          "key": "statement-api-key",
+          "question": "Eine Bank oder ein System Auszugszeilen an Clafina senden lassen",
+          "answer": "Finanzen › Banken › Auszugsquellen › API-Schlüssel für Auszüge: Erstellen Sie einen Schlüssel (er wird einmal angezeigt) für die Bank oder das System und stellen Sie die Quelle des Kontos auf „Die Bank sendet ihn (API)“. Jede Zeile wird anhand der Transaktions-ID der Bank nur einmal übernommen; mit einem Signaturgeheimnis verlangen Sie signierte Übermittlungen. Dort können Sie einen Schlüssel auch erneuern oder widerrufen.",
+          "words": [
+            "api-schlüssel",
+            "webhook",
+            "kontoauszug senden",
+            "auszugs-api",
+            "bank-api",
+            "schlüssel erneuern",
+            "schlüssel widerrufen"
+          ]
+        },
+        {
+          "key": "statement-feed-settings",
+          "question": "Festlegen, wie eingehende Auszugszeilen behandelt werden",
+          "answer": "Finanzen › Banken › Auszugsquellen: wie oft verbundene Konten abgerufen werden, was mit einer Zeile geschieht, die einer vorhandenen ähnelt (markieren, behalten, auslassen), ob Zeilen beim Eingang mit der Buchhaltung abgeglichen werden und wer benachrichtigt wird, wenn eine Quelle ausfällt. Ein Konto kann in seiner Quelle eine eigene Wahl treffen.",
+          "words": [
+            "duplikat",
+            "duplikate",
+            "automatischer abgleich",
+            "quelle ausgefallen",
+            "auszugseinstellungen",
+            "abrufintervall"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-new-lines",
+          "symptom": "Es kommen keine neuen Auszugszeilen an",
+          "cause": "Jedes Konto erhält seinen Auszug von einer Stelle: einem Upload, der verbundenen Bank, der Bank, die Zeilen über die API sendet, oder dem Wallet. Zeilen kommen nur auf dem gewählten Weg an.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Auszugsquellen",
+              "rest": "und lesen Sie, woher der Auszug des Kontos kommt und wann der letzte eingegangen ist.",
+              "see": "Das Konto zeigt seinen Eingangsweg und den letzten Eingang."
+            },
+            {
+              "lead": "Bei Uploads",
+              "rest": "verwenden Sie in den Aktionen „Auszug übernehmen“.",
+              "see": "Die Zeilen sind übernommen."
+            },
+            {
+              "lead": "Bei einer verbundenen Bank",
+              "rest": "öffnen Sie die Quelle und klicken auf „Jetzt abrufen“.",
+              "see": "Neue Zeilen werden abgerufen."
+            },
+            {
+              "lead": "Bei der API",
+              "rest": "prüfen Sie unter „API-Schlüssel für Auszüge“, ob der Schlüssel nicht widerrufen ist.",
+              "see": "Der Schlüssel zeigt, wann er zuletzt verwendet wurde."
+            }
+          ],
+          "words": [
+            "kontoauszug aktualisiert nicht",
+            "bankzeilen fehlen",
+            "auszugsquelle funktioniert nicht"
+          ]
+        },
+        {
+          "key": "api-key-lost",
+          "symptom": "Ich habe einen API-Schlüssel für Auszüge verloren",
+          "cause": "Ein Schlüssel wird einmal angezeigt, beim Erstellen, und kann nicht erneut angezeigt werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „API-Schlüssel für Auszüge“",
+              "rest": "oben auf der Seite Auszugsquellen.",
+              "see": "Die Schlüssel sind aufgeführt, jeweils mit ihrer letzten Verwendung."
+            },
+            {
+              "lead": "Wählen Sie „Erneuern“",
+              "rest": "im Menü „Aktionen“ des Schlüssels.",
+              "see": "Ein neuer Schlüssel wird einmal angezeigt."
+            },
+            {
+              "lead": "Kopieren Sie ihn",
+              "rest": "in die Einstellungen der Bank oder des Systems und klicken Sie auf „Fertig“.",
+              "see": "Der neue Schlüssel steht in der Liste."
+            }
+          ],
+          "words": [
+            "api-schlüssel vergessen",
+            "schlüssel nicht mehr angezeigt",
+            "schlüssel erneuern"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "purpose": "Gleichen Sie Ihre Buchhaltung Zeile für Zeile mit der Bank ab.",
+      "covers": [
+        "finance/reconciliation/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "reconciliation-cannot-approve",
+          "symptom": "Ich kann meine Abstimmung nicht freigeben",
+          "cause": "Eine Abstimmung gibt jemand anderes frei als die Person, die sie vorbereitet hat, und sie kann erst eingereicht werden, wenn die Differenz null ist.",
+          "steps": [
+            {
+              "lead": "Klären Sie, was übrig ist,",
+              "rest": "mit „Ausnahmen suchen“: Verbuchen Sie eine Korrektur, etwa für Bankgebühren, erfassen Sie Geld unter Ungeklärte Zahlungen, oder markieren Sie eine zeitliche Differenz oder „akzeptiert“.",
+              "see": "Die Differenz wird als null angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Zur Freigabe einreichen“.",
+              "rest": "",
+              "see": "Die Abstimmung wird als eingereicht angezeigt."
+            },
+            {
+              "lead": "Bitten Sie jemand anderen,",
+              "rest": "auf „Freigeben und sperren“ zu klicken.",
+              "see": "Das Konto ist bis einschließlich dieses Tages gesperrt."
+            }
+          ],
+          "words": [
+            "freigeben und sperren",
+            "differenz nicht null",
+            "abstimmung freigeben"
+          ]
+        },
+        {
+          "key": "reconciliation-locked",
+          "symptom": "Ich kann eine abgestimmte Zeile nicht ändern",
+          "cause": "Wird eine Abstimmung freigegeben, ist das Konto bis einschließlich ihres letzten Tages gesperrt. Wenn Sie sie mit Begründung wieder öffnen, wird die Sperre aufgehoben.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Abstimmung",
+              "rest": "auf der Seite Abstimmung.",
+              "see": "Sie wird als freigegeben und gesperrt angezeigt."
+            },
+            {
+              "lead": "Öffnen Sie sie wieder",
+              "rest": "und geben Sie einen Grund an.",
+              "see": "Die Sperre wird damit aufgehoben."
+            },
+            {
+              "lead": "Nehmen Sie die Änderung vor",
+              "rest": "und reichen Sie die Abstimmung erneut ein.",
+              "see": "Die Abstimmung wartet auf Freigabe."
+            }
+          ],
+          "words": [
+            "abstimmung wieder öffnen",
+            "gesperrte bankzeilen",
+            "abgleich aufheben"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "purpose": "Jede Geldbewegung, in zeitlicher Reihenfolge.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}
