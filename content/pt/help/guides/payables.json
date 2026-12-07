@@ -1,0 +1,312 @@
+{
+  "kind": "help-module",
+  "module": "payables",
+  "sources": [
+    "commerce-api/documentation/PROCUREMENT.md",
+    "commerce-api/documentation/FINANCE_MANAGEMENT.md",
+    "commerce-web/src/app/features/payables/presentation",
+    "commerce-web/src/app/features/schedules/presentation",
+    "commerce-api/src/modules/support/guide/guide-articles.ts"
+  ],
+  "intro": "O que você deve aos fornecedores e como isso é pago: as faturas deles, conferidas com o que você pediu e recebeu, o que vence e quando, e os pagamentos que as quitam. Nada é lançado na sua contabilidade até que uma fatura seja aprovada e contabilizada.",
+  "start": [
+    "Confira as condições de pagamento de cada fornecedor, para que as faturas vençam no dia certo.",
+    "Registre sua primeira fatura, ou clique em Faturar em um recebimento, depois envie e contabilize.",
+    "Abra Vencimentos toda semana e pague o que vence com Pagar fornecedores.",
+    "Olhe Faturas retidas de vez em quando, para que nada fique parado."
+  ],
+  "articles": [
+    {
+      "slug": "enter-a-supplier-bill",
+      "title": "Registrar uma fatura de fornecedor",
+      "summary": "Registre a fatura do fornecedor, deixe que ela seja conferida com o que você pediu e recebeu, e contabilize-a para que passe a ser devida.",
+      "page": "/payables/bills",
+      "steps": [
+        {
+          "lead": "Clique em Nova fatura",
+          "rest": "em Faturas de fornecedores, ou em Faturar no recebimento a que ela se refere. Preencher a partir de arquivo lê por você uma foto ou um arquivo da fatura.",
+          "see": "O formulário da fatura abre. Com Preencher a partir de arquivo, os campos são preenchidos com o arquivo para você conferir.",
+          "picture": "payables-enter-a-supplier-bill"
+        },
+        {
+          "lead": "Escolha o fornecedor",
+          "rest": "e informe o número da fatura dele, como está impresso na fatura.",
+          "see": "O fornecedor e o número da fatura dele aparecem no topo da fatura."
+        },
+        {
+          "lead": "Confira as datas.",
+          "rest": "A data de vencimento vem das condições do fornecedor.",
+          "see": "A data de vencimento aparece, contada a partir das condições de pagamento do fornecedor."
+        },
+        {
+          "lead": "Adicione o que está sendo faturado:",
+          "rest": "os itens ou serviços, a quantidade, o preço unitário e o imposto.",
+          "see": "Cada linha mostra seu valor e imposto, e o total da fatura é calculado para você."
+        },
+        {
+          "lead": "Clique em Salvar e enviar.",
+          "rest": "Nada é contabilizado até que seja enviada e aprovada. Com uma política de aprovação, clique em Aprovar ou espere o aprovador.",
+          "see": "A fatura aparece como enviada. Com uma política de aprovação, ela espera o aprovador."
+        },
+        {
+          "lead": "Clique em Contabilizar.",
+          "rest": "A fatura é conferida com o que foi recebido. Se bater, é contabilizada e passa a ser devida; se não, fica retida e aparece em Faturas retidas.",
+          "see": "A fatura aparece como contabilizada e devida, ou como retida, com o motivo em Faturas retidas."
+        }
+      ],
+      "after": "A fatura mostra a conferência em três vias linha por linha: o que foi pedido, recebido e faturado, e qualquer diferença de preço.",
+      "tips": [
+        "Quem contabiliza a fatura é outra pessoa que não a que a registrou ou enviou, a menos que uma política de aprovação cubra a contabilização.",
+        "O mesmo número de fatura do fornecedor não pode ser registrado duas vezes para um mesmo fornecedor.",
+        "Frete, imposto de importação ou despacho sobre mercadorias que você recebeu podem ser somados ao custo dessas mercadorias, em vez de lançados como despesa."
+      ],
+      "related": [
+        "sort-out-a-held-bill",
+        "pay-suppliers"
+      ]
+    },
+    {
+      "slug": "sort-out-a-held-bill",
+      "title": "Resolver uma fatura que não contabiliza",
+      "summary": "Faturas retidas lista as faturas que a conferência segura, por preço ou quantidade, e as que parecem duplicadas. Deixe cada uma seguir com um motivo, ou corrija-a.",
+      "page": "/payables/exceptions",
+      "steps": [
+        {
+          "lead": "Abra Faturas retidas.",
+          "rest": "As abas separam as faturas por tipo de retenção, com contagens.",
+          "see": "Faturas retidas lista as faturas retidas em abas por tipo de retenção, cada uma com uma contagem."
+        },
+        {
+          "lead": "Leia por que ela está retida:",
+          "rest": "preço acima do que as mercadorias foram recebidas, faturamento de mais do que chegou, ou outra fatura com o mesmo número, ou com a mesma data e o mesmo total.",
+          "see": "Cada linha diz por que a fatura está retida."
+        },
+        {
+          "lead": "Abra a fatura",
+          "rest": "para ver a conferência linha por linha, se precisar checar.",
+          "see": "A fatura abre com o que foi pedido, recebido e faturado, linha por linha."
+        },
+        {
+          "lead": "Escolha Aceitar o preço, Aceitar a quantidade ou Não é duplicata",
+          "rest": "no menu Ações da linha e dê um motivo de pelo menos cinco caracteres.",
+          "see": "A fatura deixa de estar retida."
+        },
+        {
+          "lead": "Contabilize a fatura.",
+          "rest": "Agora que a retenção foi liberada, ela segue.",
+          "see": "A fatura está contabilizada e devida."
+        }
+      ],
+      "tips": [
+        "Mostrar liberadas lista as faturas já liberadas e ainda não contabilizadas, com quem as liberou, quando e por quê.",
+        "Uma fatura cujo frete cai em um recebimento ainda não aprovado espera até que o recebimento seja aprovado."
+      ],
+      "related": [
+        "enter-a-supplier-bill"
+      ]
+    },
+    {
+      "slug": "pay-suppliers",
+      "title": "Pagar o que você deve aos fornecedores",
+      "summary": "Marque as faturas a pagar, no todo ou em parte, e faça um pagamento para cada fornecedor, enviado para aprovação.",
+      "page": "/payables/due",
+      "steps": [
+        {
+          "lead": "Abra Vencimentos.",
+          "rest": "Toda fatura ainda devida aparece com a data de vencimento, e as vencidas ficam marcadas.",
+          "see": "Vencimentos lista toda fatura ainda devida, com a data de vencimento e as vencidas marcadas."
+        },
+        {
+          "lead": "Clique em Pagar em uma fatura,",
+          "rest": "ou em Pagar fornecedores na Visão geral ou em Faturas de fornecedores para começar com todas as faturas devidas, já com as que vencem em até uma semana marcadas.",
+          "see": "O formulário de pagamento abre com as faturas a pagar."
+        },
+        {
+          "lead": "Escolha de onde sai o pagamento,",
+          "rest": "o dia e a forma de pagamento.",
+          "see": "A conta, o dia e a forma de pagamento aparecem no formulário."
+        },
+        {
+          "lead": "Marque as faturas a quitar.",
+          "rest": "Altere Pagar agora para um pagamento parcial e informe o desconto ou o imposto retido, se houver.",
+          "see": "O valor a pagar aparece ao lado de cada fatura marcada."
+        },
+        {
+          "lead": "Adicione a referência",
+          "rest": "da transferência bancária.",
+          "see": "A referência aparece no pagamento."
+        },
+        {
+          "lead": "Clique em Pagar fornecedor, ou em Pagar fornecedores se forem vários.",
+          "rest": "É feito um pagamento para cada fornecedor, enviado como diz a política de aprovação. Salvar rascunhos não envia nada.",
+          "see": "É feito um pagamento para cada fornecedor. Com Salvar rascunhos nada é enviado e os pagamentos ficam como rascunhos."
+        }
+      ],
+      "after": "Quando um pagamento é aprovado e contabilizado, cada fatura que ele quita aparece como parcialmente paga ou paga.",
+      "tips": [
+        "Só faturas contabilizadas com algo ainda a pagar podem ser pagas.",
+        "Para pagar uma fatura por meio de uma solicitação de pagamento, abra a fatura e use Pedir pagamento na seção Pagamento dela."
+      ],
+      "related": [
+        "post-a-supplier-payment",
+        "enter-a-supplier-bill"
+      ]
+    },
+    {
+      "slug": "post-a-supplier-payment",
+      "title": "Registrar e contabilizar um pagamento a um fornecedor",
+      "summary": "Diga quais faturas um pagamento quita, faça com que seja aprovado e contabilize-o para que as faturas e a sua contabilidade batam.",
+      "page": "/payables/payments",
+      "steps": [
+        {
+          "lead": "Clique em Pagar um fornecedor",
+          "rest": "em Pagamentos a fornecedores, ou em Pagar na fatura.",
+          "see": "O formulário de pagamento abre.",
+          "picture": "payables-post-a-supplier-payment"
+        },
+        {
+          "lead": "Escolha o fornecedor,",
+          "rest": "o dia, a forma como foi pago e a conta de onde saiu.",
+          "see": "O fornecedor, o dia, a forma de pagamento e a conta aparecem no formulário."
+        },
+        {
+          "lead": "Escolha as faturas que ele quita",
+          "rest": "e quanto de cada uma, com o desconto ou o imposto retido, se houver.",
+          "see": "Cada fatura mostra quanto dela este pagamento quita."
+        },
+        {
+          "lead": "Clique em Salvar e pagar.",
+          "rest": "Com uma política de aprovação, ele espera um aprovador.",
+          "see": "O pagamento é salvo. Com uma política de aprovação, ele espera um aprovador."
+        },
+        {
+          "lead": "Clique em Contabilizar",
+          "rest": "depois que ele for aprovado. O valor devido de cada fatura diminui.",
+          "see": "O pagamento aparece como contabilizado e o valor devido de cada fatura diminui."
+        }
+      ],
+      "tips": [
+        "Quem enviou um pagamento não o contabiliza. Aprovados — não contabilizados lista os pagamentos que esperam outra pessoa para contabilizá-los.",
+        "Um pagamento que não seja em dinheiro deve informar a conta de onde sai.",
+        "Estornar um pagamento contabilizado faz cada fatura que ele pagou voltar a ser devida."
+      ],
+      "related": [
+        "pay-suppliers"
+      ]
+    },
+    {
+      "slug": "set-up-a-recurring-bill",
+      "title": "Configurar uma fatura que se repete, como o aluguel",
+      "summary": "Uma programação gera a fatura do fornecedor em cada uma das datas, depois de aprovada.",
+      "page": "/payables/recurring-bills",
+      "steps": [
+        {
+          "lead": "Clique em Nova conta recorrente",
+          "rest": "em Contas recorrentes.",
+          "see": "O formulário de uma conta recorrente abre.",
+          "picture": "payables-set-up-a-recurring-bill"
+        },
+        {
+          "lead": "Escolha o fornecedor",
+          "rest": "e adicione as linhas. Palavras como {month} em uma linha são preenchidas em cada data.",
+          "see": "O fornecedor e as linhas aparecem na conta recorrente."
+        },
+        {
+          "lead": "Defina a frequência com que ela se repete,",
+          "rest": "a partir de quando e quando termina.",
+          "see": "A programação mostra a frequência, a partir de quando e até quando."
+        },
+        {
+          "lead": "Escolha o que acontece com cada fatura:",
+          "rest": "deixá-la como rascunho para conferir, enviá-la para aprovação, ou aprová-la e contabilizá-la.",
+          "see": "A conta recorrente mostra o que acontece com cada fatura quando ela é gerada."
+        },
+        {
+          "lead": "Clique em Mostrar as próximas datas",
+          "rest": "para conferi-las e depois em Salvar rascunho.",
+          "see": "As próximas datas aparecem na lista para você conferir. Salva como rascunho, ela ainda não gera nada."
+        },
+        {
+          "lead": "Clique em Enviar para aprovação.",
+          "rest": "Outra pessoa, e não você, a aprova. A partir daí ela gera uma fatura em cada data.",
+          "see": "Ela espera que outra pessoa a aprove. Depois de aprovada, gera uma fatura em cada data."
+        }
+      ],
+      "tips": [
+        "Mudar o valor, as datas ou o fornecedor faz ela voltar para aprovação. Ela não gera nada até ser aprovada de novo.",
+        "Você pode pausá-la, pular a próxima data ou encerrá-la."
+      ]
+    },
+    {
+      "slug": "check-a-supplier-statement",
+      "title": "Conferir o extrato de um fornecedor com a sua contabilidade",
+      "summary": "Envie o extrato dele e veja, linha por linha, o que bate, o que difere e o que só um dos lados tem.",
+      "page": "/payables/statement-checks",
+      "steps": [
+        {
+          "lead": "Clique em Conferir um extrato",
+          "rest": "em Extratos de fornecedores e escolha o fornecedor.",
+          "see": "A conferência abre com o fornecedor escolhido.",
+          "picture": "payables-check-a-supplier-statement"
+        },
+        {
+          "lead": "Adicione o extrato dele",
+          "rest": "como uma planilha salva em CSV, com uma linha para cada fatura, pagamento ou nota de crédito.",
+          "see": "As linhas dele aparecem na lista, uma para cada fatura, pagamento ou nota de crédito."
+        },
+        {
+          "lead": "Diga qual é cada coluna:",
+          "rest": "a data, a referência dele e os valores, e como as datas e os decimais são escritos.",
+          "see": "Cada coluna recebe um nome, para que as datas e os valores sejam lidos do jeito certo."
+        },
+        {
+          "lead": "Defina a Data-base",
+          "rest": "e clique em Conferir extrato.",
+          "see": "O extrato é conferido na data-base."
+        },
+        {
+          "lead": "Leia as linhas por resultado:",
+          "rest": "confere, valor diferente, só no extrato dele ou só na nossa contabilidade. Ainda sem explicação deve chegar a zero.",
+          "see": "As linhas são agrupadas por resultado: confere, valor diferente, só no extrato dele ou só na nossa contabilidade."
+        }
+      ],
+      "tips": [
+        "As linhas são conferidas primeiro pela referência e depois pelo mesmo valor dentro de uma semana."
+      ]
+    },
+    {
+      "slug": "see-goods-not-yet-billed",
+      "title": "Ver mercadorias recebidas que ainda não foram faturadas",
+      "summary": "Recebido não faturado lista as mercadorias que os fornecedores entregaram e não faturaram, por idade, e confere o total com o seu razão.",
+      "page": "/payables/received-not-billed",
+      "steps": [
+        {
+          "lead": "Abra Recebido não faturado",
+          "rest": "e escolha a Data-base.",
+          "see": "O relatório é calculado nessa data."
+        },
+        {
+          "lead": "Leia as idades:",
+          "rest": "o que chegou em até 30 dias, de 31 a 60, de 61 a 90 e mais de 90.",
+          "see": "As mercadorias ainda não faturadas são agrupadas por idade: até 30 dias, de 31 a 60, de 61 a 90 e mais de 90."
+        },
+        {
+          "lead": "Olhe Contra o razão.",
+          "rest": "A diferença entre o seu razão e os documentos aparece por tipo de lançamento.",
+          "see": "A diferença entre o razão e os documentos aparece por tipo de lançamento."
+        },
+        {
+          "lead": "Clique em Baixar como planilha",
+          "rest": "para a provisão do fim do mês.",
+          "see": "Uma planilha do relatório é baixada."
+        }
+      ],
+      "tips": [
+        "Linhas antigas costumam indicar uma fatura que nunca foi registrada. Pergunte ao fornecedor e depois registre-a no recebimento."
+      ],
+      "related": [
+        "enter-a-supplier-bill"
+      ]
+    }
+  ]
+}
