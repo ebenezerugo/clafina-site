@@ -19,6 +19,14 @@ const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'ligh
   pickers: { at: [66, 48], more: ['b', 'c'] },
   outgrowers: { at: [74, 54], more: ['b', 'c'] },
   trace: { at: [72, 40], fx: 'light', more: ['b', 'c'] },
+  costing: { at: [38, 40], more: ['b', 'c'] },
+  nofish: { at: [66, 38], more: ['b', 'c'] },
+  party: { at: [70, 48], more: ['b', 'c'] },
+  stations: { at: [30, 50], more: ['b', 'c'] },
+  low: { at: [62, 46], more: ['b', 'c'] },
+  takeaway: { at: [55, 50], more: ['b', 'c'] },
+  comp: { at: [50, 40], more: ['b', 'c'] },
+  tips: { at: [40, 48], more: ['b', 'c'] },
 };
 
 /**
