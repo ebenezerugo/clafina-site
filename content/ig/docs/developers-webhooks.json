@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Mara mgbe ihe mere na Clafina: ihe omume ị pụrụ ịhọrọ, otú e si etinye mbinye aka na nziga ọ bụla, otú ịnwaghachi si arụ ọrụ, na ndekọ nziga."
+  },
+  "hero": {
+    "eyebrow": "Ndị mmepụta",
+    "title": "Webhooks: nụ maka ya ka ọ na-eme.",
+    "lede": "Nye Clafina adreesị ma họrọ ihe omume. Oge ọ bụla otu n'ime ha mere, anyị na-ezipu ya ebe ahụ, ya na mbinye aka, anyị na-anwakwa ruo mgbe sistemụ gị zara."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Endpoints",
+      "paragraphs": [
+        "Endpoint bụ adreesị nke gị na-anata ihe omume. Tinye ọnụọgụ ọ bụla ịchọrọ, na Njikọta: aha, adreesị, ihe omume ọ chọrọ, na ma ọ na-arụ ọrụ ma ọ bụ kwụsịtụrụ.",
+        "Adreesị ahụ ga-abụ HTTPS n'ịntanetị ọha. A na-enyocha ya mgbe i chekwara ya na ọzọ n'oku ọ bụla, a naghị esokwa redirect. Ebe ọ bụ na adreesị na-ebukarị token, a na-ezochi ya ma gosi ya n'enweghị query ya.",
+        "Mgbe i tinyere endpoint, ị na-enweta ihe nzuzo mbinye aka ya. A na-egosi ya otu ugboro, ya mere debe ya ebe dị nchebe."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Ihe omume",
+      "paragraphs": [
+        "Ụdị ndekọ ọ bụla nwere ihe omume anọ: e mepụtara, e melitere, ọnọdụ gbanwere (mmelite gbanwere ọnọdụ ya) na e hichapụrụ. Họrọ ndị endpoint ọ bụla chọrọ.",
+        "Anyị ji ama ama mee ka ihe omume dị mkpirikpi. Nke ọ bụla na-ebu id ya, ụdị ya, mgbe o mere, ụlọ ọrụ gị, na ụdị ndekọ ahụ, id ya, ọnọdụ ya, ọnọdụ ya gara aga na ebe ọ dị. Sistemụ gị na-agụ ihe fọdụrụ site na API jiri igodo nke ya, ya mere webhook anaghị enye ihe karịrị ihe igodo ahụ pụrụ ịgụ."
+      ],
+      "list": [
+        "Nkọwa ọnụahịa, ọda ahịa, akwụkwọ ụgwọ, ịkwụ ụgwọ na akwụkwọ njem ngwaahịa",
+        "Ọda ịzụ ahịa, ngwaahịa a natara, akwụkwọ ụgwọ ndị na-eweta ngwaahịa na ụgwọ ndị na-eweta ngwaahịa",
+        "Ndị ahịa, ndị na-eweta ngwaahịa na ngwaahịa",
+        "Ohere ahịa na tiketi nkwado"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "Otú e si ezipu ihe omume",
+      "paragraphs": [
+        "A na-ezipu ihe omume naanị mgbe e chekwara mgbanwe ọ na-akọwa. Mgbanwe na-agaghị nke ọma anaghị ezipu ya.",
+        "Ihe omume ọ bụla na-aga otu ugboro n'endpoint ọ bụla chọrọ ya. Id ihe omume ahụ bụ otu maka endpoint niile na ịnwaghachi niile, ya mere ọ bụrụ na ịhụ otu id ugboro abụọ, i meelarị ya."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "Inyocha mbinye aka",
+      "paragraphs": [
+        "A na-eji ihe nzuzo endpoint ahụ tinye mbinye aka HMAC-SHA256 na nziga ọ bụla. Header mbinye aka na-ebu oge e zipụrụ ya, na sekọnd, na mbinye aka ahụ, n'ụdị t=<seconds>,v1=<hex>. Header ndị ọzọ na-ebu id ihe omume, ụdị ihe omume na id nziga.",
+        "Iji nyochaa nziga, were sekọnd ndị ahụ, akara “.” na body ahụ kpọmkwem otú e si nata ya, gbakọọ HMAC-SHA256 jiri ihe nzuzo gị, wee tụnyere ya na v1. Jụ nziga oge ya karịrị nkeji ise, ka a ghara iziteghachi ozi ochie."
+      ],
+      "list": [
+        "Jiri body ahụ otú ọ dị, tupu nhazi ọ bụla, ma ọ bụghị ya mbinye aka agaghị adaba.",
+        "Tụnyere mbinye aka n'oge na-adịgide adịgide (constant time).",
+        "Pịa “Ihe nzuzo ọhụrụ” iji gbanwee ya: site ugbu a, a ga-eji nke ọhụrụ tinye mbinye aka na nziga."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Ịnwaghachi na ịkwụsịtụ",
+      "paragraphs": [
+        "Zaa na ọnọdụ 2xx ozugbo i nwetara ihe omume ahụ. Ọ bụrụ na sistemụ gị emeghị ya, a ga-anwaghachi nziga ahụ, ruo nnwale asatọ n'ozuzu: otu nkeji n'etiti na mbụ, wee na-amụba okpukpu abụọ, n'ime ihe dị ka awa anọ.",
+        "Ọ bụrụ na endpoint daa ugboro 15 n'usoro, a ga-akwụsịtụ ya, gosikwa ihe kpatara ya. Malitegharịa ya mgbe sistemụ gị dị njikere. Mgbe endpoint kwụsịtụrụ ma ọ bụ e wepụrụ ya, a na-agafe nziga ya, a naghị echekwa ha maka emechaa."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "Ndekọ nziga",
+      "paragraphs": [
+        "Endpoint ọ bụla na-edebe ndekọ nziga ya kachasị ọhụrụ: ihe omume, ọnọdụ, nnwale ole, mgbe nke ọzọ ga-eme, na ihe sistemụ gị zara, gụnyere akụkụ mbụ nke azịza ya na njehie ọ bụla.",
+        "Site na ndekọ ahụ, ị pụrụ iziteghachi nziga ọ bụla, kpọmkwem otú ọ dị. “Nwalee” na-ezipu ping ma gosi azịza ozugbo. Iwepụ endpoint na-akwụsị ya kpamkpam ma debe ndekọ ya."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Ụlọ ahịa n'ịntanetị na platfọm njikọta",
+      "paragraphs": [
+        "Ụlọ ahịa n'ịntanetị a na-agba n'èzí Clafina pụrụ inwe webhook nke ya maka ụzọ ire ahịa ya, nke e tinyere mbinye aka ma na-anwaghachi n'otu ụzọ ahụ, ya na ndekọ nziga na nziteghachi nke ya.",
+        "Platfọm njikọta na-edebanye aha site n'igodo API: ha na-edepụta ụdị ihe omume, weta nlereanya nke ọ bụla, ma gbanye ma ọ bụ gbanyụọ ndebanye aha. Nke ọ bụla na-apụta dị ka endpoint nkịtị ndị nchịkwa gị pụrụ ịnwale, kwụsịtụ ma ọ bụ wepụ."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Ị dị njikere ijikọ?",
+    "body": "Debanye aha maka nnweta onye mmepụta, ma ọ bụ laghachi na nchịkọta API maka igodo na oke.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}
