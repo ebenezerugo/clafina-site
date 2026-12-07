@@ -1,0 +1,215 @@
+{
+  "kind": "help-use-cases",
+  "module": "products",
+  "sources": [
+    "content/en/help/guides/products.json (add an item, variants, import, change prices, price change requests, service items, units)",
+    "content/en/help/catalogue.json (descriptions of Categories and Brands)"
+  ],
+  "story": {
+    "question": "Por que listar os produtos aqui?",
+    "title": "Diga uma vez o que você vende e por quanto, e toda venda usa isso",
+    "rule": "Um preço ou um nome digitado de novo a cada venda acaba se desencontrando. O que você vende deve ser definido uma vez e usado em todo lugar.",
+    "why": "Produtos é o seu catálogo: tudo o que você vende ou mantém em estoque, e por quanto vende. Um produto é a família, como uma furadeira sem fio. Uma variante é o item em si, como a azul, com código, estoque e preço próprios em cada local. Os serviços que você cobra por tempo ou por serviço ficam separados, porque não têm prateleira.",
+    "steps": [
+      "Você adiciona um item com três respostas: o que é, por quanto vende e quantos você tem.",
+      "Se ele vem em tamanhos ou cores, você adiciona cada variante com código, estoque e preço próprios.",
+      "Orçamentos, faturas e o caixa passam a usar o item e o preço dele na hora.",
+      "Você muda os preços nas tabelas de preços e, se suas configurações pedem, a mudança espera aprovação."
+    ],
+    "forYou": {
+      "any": "{name} mantém um só catálogo para {places}, com preço e estoque próprios em cada local, em {currency}.",
+      "retail": "Adicione cada item com o código de barras e os tamanhos, importe o catálogo de uma planilha e mude os preços da temporada de uma só vez.",
+      "wholesale": "Dê a cada item um preço de varejo e um de atacado, e compre em caixas enquanto vende por unidade.",
+      "restaurant": "Liste os pratos e as bebidas que você vende e os ingredientes que compra, cada um com a unidade em que você conta.",
+      "hotel": "Liste o que o hotel vende além do quarto, como refeições, lavanderia e itens do frigobar, com um preço para cada um.",
+      "construction": "Liste os materiais com as unidades em que você compra, e a mão de obra e as visitas técnicas que você cobra como serviços.",
+      "healthcare": "Liste medicamentos e insumos com suas unidades, e consultas e procedimentos como serviços.",
+      "services": "Liste o trabalho que você cobra como serviços, cada um com uma tarifa por hora, dia, visita ou serviço.",
+      "manufacturing": "Liste os produtos que você fabrica e os materiais que compra, nas unidades em que cada um é contado.",
+      "farming": "Liste o que você cultiva e vende, nas unidades em que vende, como sacos, engradados ou quilos."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Adicione um item novo em três perguntas e venda-o no mesmo minuto.", "example": "Qualquer empresa · Lagos" },
+      { "for": "any", "text": "Importe um catálogo inteiro de uma planilha e corrija as linhas que foram recusadas.", "example": "Loja · Nairobi" },
+      { "for": "retail", "text": "Adicione uma camisa que vem em três tamanhos e quatro cores, cada uma com estoque próprio.", "example": "Loja de roupas · Accra" },
+      { "for": "wholesale", "text": "Defina um preço de atacado mais baixo para cada item, para que os compradores do comércio paguem o preço certo automaticamente.", "example": "Distribuidor · Onitsha" },
+      { "for": "services", "text": "Adicione uma taxa de visita técnica como um serviço, com tarifa por visita.", "example": "Empresa de reparos · Abuja" },
+      { "for": "restaurant", "text": "Compre farinha em sacos e conte-a em quilos definindo as duas unidades.", "example": "Padaria · Kampala" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/products",
+      "question": "Por que adicionar produtos aqui?",
+      "title": "Todo item que você vende é definido uma vez, aqui",
+      "rule": "Se o mesmo item tem nome e preço diferentes em três lugares, não dá para confiar no estoque nem nas vendas.",
+      "why": "Todos os produtos é o catálogo. Um item pode ser vendido assim que é salvo. Ele pede três coisas: o nome, o preço de venda e quantos você tem. Todo o resto, como a categoria, a unidade e o código, é decidido para você e pode ser mudado depois. Um item que vem em tamanhos ou cores tem variantes, cada uma com código, estoque e preço próprios.",
+      "steps": [
+        "Você clica em Adicionar um item e dá a ele um nome, um preço e o número que você tem agora.",
+        "Para algo que vem em tamanhos ou cores, você escolhe Formulário completo, ativa Clientes escolhem entre variantes e adiciona cada variante.",
+        "Ou você clica em Importar, escolhe o local, baixa o modelo, preenche e envia.",
+        "A gaveta diz o que foi decidido para você: onde o estoque fica, a categoria, a unidade e o código."
+      ],
+      "forYou": {
+        "any": "{name} pode começar a vender um item em um minuto e adicionar os detalhes quando houver tempo.",
+        "retail": "Adicione cada item com o código de barras e o ponto de reposição, e importe a prateleira inteira de uma planilha quando começar.",
+        "wholesale": "Informe um preço de venda e um de atacado em cada item, para que os clientes do comércio tenham o deles.",
+        "restaurant": "Adicione cada prato e bebida com o preço do seu cardápio.",
+        "manufacturing": "Adicione os produtos acabados e os materiais, cada um com a unidade em que é contado."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Adicione um item com nome, preço e estoque inicial e venda-o na hora.", "example": "Loja · Lagos" },
+        { "for": "any", "text": "Importe 400 itens de uma planilha, revise as linhas com problema e importe de novo.", "example": "Farmácia · Nairobi" },
+        { "for": "retail", "text": "Adicione um vestido nos tamanhos de oito a dezesseis, cada um com estoque e preço próprios.", "example": "Boutique de moda · Accra" },
+        { "for": "wholesale", "text": "Adicione uma bebida em caixas e em unidades, com um preço de atacado para cada uma.", "example": "Distribuidor de bebidas · Abuja" }
+      ]
+    },
+    {
+      "page": "/products/service-items",
+      "question": "Como vendo um serviço?",
+      "title": "Cobre pelo trabalho, não por mercadorias: por hora, por visita ou por serviço",
+      "rule": "O trabalho que você cobra não é estoque. Não tem prateleira nem nota de entrega, mas ainda precisa de um nome, uma tarifa e uma categoria de imposto.",
+      "why": "Um serviço é algo que você cobra por tempo ou por serviço, como entrega, mão de obra ou uma visita técnica. Não é estoque, então não há nada para contar nem para receber. Ele pode ser escolhido em orçamentos, faturas e requisições de compra.",
+      "steps": [
+        "Você clica em Adicionar um serviço e dá a ele um nome.",
+        "Você define a tarifa e por que unidade ela é cobrada: uma hora, um dia, uma visita ou o serviço inteiro.",
+        "Você dá a ele um código curto que não muda, como INSTALL, e uma categoria de imposto se ele não for de alíquota padrão.",
+        "Com Oferecido ativado, ele pode ser escolhido em novos orçamentos e faturas. Cada documento pode mudar a tarifa."
+      ],
+      "forYou": {
+        "any": "{name} cobra entrega, mão de obra e visitas técnicas com a mesma tarifa todas as vezes, a menos que um documento a mude.",
+        "construction": "Liste mão de obra e locação de equipamentos como serviços, com uma tarifa por dia ou por serviço.",
+        "services": "Liste cada tipo de trabalho que você vende com a tarifa dele, e fature por hora ou por serviço.",
+        "healthcare": "Liste consultas e procedimentos como serviços, cada um com o seu valor.",
+        "retail": "Liste entrega e instalação como serviços ao lado das mercadorias que você vende."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Adicione a entrega como um serviço cobrado por entrega e coloque-a nas faturas.", "example": "Loja de móveis · Lagos" },
+        { "for": "services", "text": "Adicione consultoria com uma tarifa por hora que cada orçamento pode mudar.", "example": "Consultoria · Nairobi" },
+        { "for": "construction", "text": "Adicione a locação de uma escavadeira como um serviço cobrado por dia.", "example": "Empreiteiro · Kumasi" },
+        { "for": "healthcare", "text": "Adicione uma consulta como um serviço com valor fixo.", "example": "Clínica · Kigali" }
+      ]
+    },
+    {
+      "page": "/products/categories",
+      "question": "Por que agrupar produtos em categorias?",
+      "title": "Mantenha o catálogo organizado para que as pessoas achem as coisas",
+      "rule": "Um catálogo que ninguém consegue percorrer é um catálogo em que ninguém confia.",
+      "why": "Categorias são grupos que mantêm seus produtos organizados, como bebidas, ferramentas ou papelaria. Cada produto pertence a uma, o que deixa as listas mais fáceis de ler e os números mais fáceis de comparar por grupo.",
+      "steps": [
+        "Você adiciona uma categoria com um nome.",
+        "Você escolhe a categoria ao adicionar ou editar um produto.",
+        "Listas e números passam a poder ser lidos por categoria."
+      ],
+      "forYou": {
+        "any": "{name} encontra o que precisa em um catálogo longo por grupo, e não de memória.",
+        "retail": "Agrupe sua loja por corredor ou departamento, como calçados, bolsas e acessórios.",
+        "restaurant": "Agrupe por entradas, pratos principais, bebidas e ingredientes.",
+        "wholesale": "Agrupe por linha de fornecedor ou família de produtos, para que os compradores achem um preço rápido."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Adicione categorias antes de uma importação, para que os itens novos caiam nos grupos certos.", "example": "Loja · Lagos" },
+        { "for": "retail", "text": "Agrupe por departamento e veja qual departamento mais vende.", "example": "Loja de departamentos · Johannesburg" },
+        { "for": "restaurant", "text": "Mantenha bebidas e comida em categorias separadas para o cardápio.", "example": "Restaurante · Accra" }
+      ]
+    },
+    {
+      "page": "/products/brands",
+      "question": "Por que registrar uma marca?",
+      "title": "Diga de quem é o produto",
+      "rule": "Os clientes costumam pedir um produto pela marca, e seus fornecedores costumam ordenar os deles do mesmo jeito.",
+      "why": "Marcas são os fabricantes dos produtos que você vende. Dar a um item a sua marca permite encontrar juntos todos os itens de uma marca e mostrar a marca que os clientes pedem.",
+      "steps": [
+        "Você adiciona uma marca com o nome dela.",
+        "Você escolhe a marca em um produto, em Mais detalhes.",
+        "Você encontra juntos os itens de uma marca."
+      ],
+      "forYou": {
+        "any": "{name} vê tudo o que mantém em estoque de um fabricante em uma só lista.",
+        "retail": "Os clientes pedem marcas pelo nome: mantenha-as no catálogo para que a equipe as ache rápido.",
+        "wholesale": "Agrupe as linhas que você distribui por marca, como fazem seus fornecedores.",
+        "healthcare": "Registre a marca de cada medicamento ou consumível que você mantém em estoque."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Adicione uma marca nova antes de importar os produtos dela.", "example": "Loja · Nairobi" },
+        { "for": "wholesale", "text": "Veja todos os itens que você distribui da marca de um fornecedor.", "example": "Distribuidor · Aba" },
+        { "for": "retail", "text": "Encontre toda a linha de uma marca de celular quando um cliente a pede pelo nome.", "example": "Loja de eletrônicos · Ikeja" }
+      ]
+    },
+    {
+      "page": "/products/units",
+      "question": "Por que definir unidades de medida?",
+      "title": "Compre em caixas e venda por unidade sem fazer as contas",
+      "rule": "O que você compra, o que guarda e o que vende costuma ser contado de formas diferentes. Se o sistema não sabe disso, os números do estoque ficam errados.",
+      "why": "Uma unidade de medida é como um item é contado, como unidade, engradado, caixa ou quilo. Você diz quantas de uma unidade outra comporta, como doze em uma caixa, para que o sistema converta entre elas para você.",
+      "steps": [
+        "Você adiciona uma unidade, como uma caixa.",
+        "Você diz quantas de outra unidade ela comporta, por exemplo doze unidades.",
+        "Você compra e recebe em caixas, e o estoque aparece em unidades.",
+        "Você vende em unidades, e o estoque diminui em unidades."
+      ],
+      "forYou": {
+        "any": "{name} conta um item na unidade que faz sentido em cada etapa, e o estoque continua fechando.",
+        "retail": "Compre caixas do fornecedor e venda unidades no caixa.",
+        "wholesale": "Venda em caixas para comerciantes e em unidades para lojas pequenas.",
+        "restaurant": "Compre arroz em sacos e use-o em quilos.",
+        "farming": "Conte a produção em engradados no campo e em sacos no mercado."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Defina uma caixa como doze unidades e receba uma entrega em caixas.", "example": "Loja · Lagos" },
+        { "for": "restaurant", "text": "Compre óleo em tambores e conte-o em litros.", "example": "Restaurante · Kampala" },
+        { "for": "farming", "text": "Registre uma colheita em engradados e venda-a por quilo.", "example": "Fazenda · Eldoret" }
+      ]
+    },
+    {
+      "page": "/products/price-books",
+      "question": "O que é uma tabela de preços?",
+      "title": "Veja e mude todos os preços em todos os locais em uma só tabela",
+      "rule": "Um preço deve ser mudado de propósito, onde você vê a margem que ele deixa.",
+      "why": "Uma tabela de preços é a lista de preços de um local. Cada linha é um item em um local, com o que ele custa para você, o preço de venda e de atacado e a margem, que é o que sobra depois do custo. Você pode mudar um preço onde ele está, ou alterar vários de uma vez por um valor ou uma porcentagem, e ver cada preço novo antes de salvar.",
+      "steps": [
+        "Você abre Tabelas de preços e encontra o item e o local.",
+        "Você clica em um preço para mudá-lo, informa o novo e clica em Salvar o preço.",
+        "Para mudar vários, você marca as linhas e clica em Alterar preços, escolhe venda ou atacado, um valor ou uma porcentagem, e como arredondar.",
+        "Você confere a coluna Depois e clica em Alterar preços. Nada é salvo até você fazer isso."
+      ],
+      "forYou": {
+        "any": "{name} pode definir um preço diferente em cada um dos {places} e ver a margem antes de confirmar.",
+        "retail": "Aumente os preços de um departamento inteiro para a temporada em um valor fixo e confira cada preço novo antes.",
+        "wholesale": "Mantenha o preço de atacado separado do preço de venda, para que os compradores do comércio mantenham o desconto.",
+        "restaurant": "Mude os preços do cardápio quando seus custos subirem e veja quanto cada prato ainda rende.",
+        "services": "Mantenha as tarifas em dia quando seus custos mudarem."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Aumente todos os preços de uma categoria em um valor fixo, depois de conferir os preços novos na tela.", "example": "Loja · Lagos" },
+        { "for": "retail", "text": "Defina um preço diferente na loja do aeroporto e na loja da cidade.", "example": "Varejista · Nairobi" },
+        { "for": "wholesale", "text": "Suba todos os preços de atacado depois que o fornecedor aumentar os dele, mantendo a mesma margem.", "example": "Distribuidor · Kano" },
+        { "for": "restaurant", "text": "Altere os preços da lista de bebidas quando os custos do fornecedor subirem.", "example": "Bar · Accra" }
+      ]
+    },
+    {
+      "page": "/products/price-changes",
+      "question": "Por que pedir antes de mudar um preço?",
+      "title": "Uma mudança de preço é aprovada e passa a valer no dia que você escolher",
+      "rule": "Um preço que qualquer um muda em um segundo convida a erros e coisa pior. Onde importa, uma segunda pessoa deve concordar.",
+      "why": "Se suas configurações pedem, uma mudança de preço é um pedido. Ele diz por quê e quando passa a valer, vai a um aprovador pela Caixa de entrada e vale no dia que você escolheu. Se ficar vazio, vale no dia em que for aprovado.",
+      "steps": [
+        "Você muda um preço em Tabelas de preços, ou clica em Alterar preço em uma variante.",
+        "Você diz por quê e quando a mudança deve passar a valer.",
+        "Você clica em Enviar o pedido, e ele vai para o aprovador.",
+        "Você o acompanha em Pedidos de alteração de preço: as abas mostram os que esperam aprovação, os que esperam o dia, os aplicados, os rejeitados e os cancelados."
+      ],
+      "forYou": {
+        "any": "Em {name}, um preço só muda quando a pessoa certa concordou, e o registro mostra quem e por quê.",
+        "retail": "Programe um preço novo para começar no dia em que uma promoção começa.",
+        "wholesale": "Peça que o diretor comercial concorde antes de os preços de atacado mudarem.",
+        "restaurant": "Peça que o dono aprove uma mudança de preço do cardápio antes que ela chegue ao caixa."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Peça um aumento de preço para começar no primeiro dia do mês que vem, com o motivo.", "example": "Loja · Lagos" },
+        { "for": "any", "text": "Cancele um pedido que não é mais desejado antes de o dia dele chegar.", "example": "Empresa comercial · Abuja" },
+        { "for": "wholesale", "text": "Espere a aprovação do diretor antes que os novos preços de atacado passem a valer.", "example": "Distribuidor · Onitsha" }
+      ]
+    }
+  ]
+}

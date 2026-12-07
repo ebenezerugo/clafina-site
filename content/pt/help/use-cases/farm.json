@@ -1,0 +1,665 @@
+{
+  "kind": "help-use-cases",
+  "module": "farm",
+  "sources": [
+    "content/en/help/guides/farm.json (every step on the pages: fields, crop plans, seasons, tasks, inputs, scouting, batches, harvest, outgrowers, costs)",
+    "commerce-web origin/master src/app/features/farm/presentation (animals, vaccinations, cooperatives, traceability, fields map, farm calendar, farm home, farm settings, providers: their titles and empty-state text)",
+    "content/en/help/catalogue.json (page descriptions)"
+  ],
+  "story": {
+    "question": "Por que usar Fazenda?",
+    "title": "Saiba quanto custou cada talhão, lote e colheita, e quanto rendeu",
+    "rule": "Uma fazenda só sabe se ganhou dinheiro quando cada custo é anotado onde aconteceu: a semente no talhão, a ração na baia, o trabalho do dia na tarefa.",
+    "why": "A Fazenda guarda um único registro da terra e do que é feito nela. Uma safra é uma cultura em um talhão. Um plano de cultivo é um modelo para uma cultura: as etapas de trabalho, os insumos e a produtividade esperada. Um lote é um grupo de aves, um tanque ou uma baia acompanhado dia a dia. Todo custo cai na safra ou no lote onde aconteceu, então o lucro por talhão ou por cultura é uma soma, não um palpite.",
+    "steps": [
+      "Você diz à Fazenda o que cada fazenda produz, depois adiciona os talhões e desenha o limite de cada um no mapa.",
+      "Você faz um plano de cultivo e inicia uma safra a partir dele em um talhão. As etapas do plano viram tarefas com datas, e os insumos dele viram o orçamento.",
+      "Conforme o trabalho é feito, você registra quem o fez, o que foi aplicado e o que foi pesado na entrada. Os insumos saem do seu depósito pelo custo.",
+      "A colheita vira lotes que você pode rastrear, e a contabilidade mostra o que cada talhão, cultura e hectare renderam depois de todos os custos."
+    ],
+    "forYou": {
+      "any": "{name} vê o que está planejado, o que está atrasado e quanto cada talhão custou até agora, em {places}, em {currency}.",
+      "farming": "Você cultiva lavouras, cria aves ou peixes, mantém gado ou compra de pequenos produtores. A Fazenda acompanha cada uma dessas atividades do jeito que você já trabalha, do talhão ou da baia até o comprador, e mostra para onde foi o dinheiro.",
+      "wholesale": "Se você compra produção de produtores e a revende, as páginas de produtores integrados pesam cada entrega, dão recibo na hora ao produtor e pagam o que a produção dele rendeu, menos os insumos que você adiantou.",
+      "restaurant": "Se você tem uma fazenda para a sua própria cozinha, o rastro de um lote mostra de onde a produção veio, para que você possa responder a um cliente ou a um fiscal."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Desenhar o limite de cada talhão uma única vez, para que a área e o custo por hectare estejam sempre certos.",
+        "example": "Fazenda mista · Ibadan"
+      },
+      {
+        "for": "farming",
+        "text": "Iniciar uma safra de milho a partir de um plano de cultivo e deixar as etapas de trabalho aparecerem como tarefas com datas.",
+        "example": "Fazenda de milho · Kaduna"
+      },
+      {
+        "for": "farming",
+        "text": "Alojar um lote de pintinhos de um dia, registrar a ração e as mortes de cada dia e ver o custo de cada ave vendida.",
+        "example": "Fazenda avícola · Abeokuta"
+      },
+      {
+        "for": "wholesale",
+        "text": "Pesar as entregas de pequenos produtores em um ponto de coleta e pagar cada produtor no fim do mês.",
+        "example": "Comprador de cacau · Kumasi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Mostrar a um cliente onde foram cultivados os tomates do prato dele, do lote ao talhão.",
+        "example": "Restaurante da fazenda à mesa · Nairobi"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/farm/fields",
+      "question": "Por que usar o mapa dos talhões?",
+      "title": "Veja todos os talhões em um mapa, coloridos pelo que você quer saber",
+      "why": "Um talhão é um pedaço de terra com um limite desenhado. O mapa mostra todos de uma vez e os colore por cultura, por fase de crescimento, por problema ou por vigor de satélite (quão verde e saudável a cultura parece vista de cima). Um talhão sem limite está na lista, mas não no mapa.",
+      "steps": [
+        "Você desenha o limite de cada talhão na página dele. A área é calculada para você.",
+        "Você abre o mapa e escolhe como colori-lo: cultura, fase, problema ou vigor de satélite.",
+        "Você abre um talhão para ver a cultura dele e o que está acontecendo ali. Um talhão sem safra aparece como pousio, isto é, descansando."
+      ],
+      "forYou": {
+        "any": "{name} pode olhar uma fazenda inteira de uma vez e ver quais talhões precisam de visita primeiro.",
+        "farming": "Colora por problema depois de uma semana ruim de chuva para achar os talhões que você deve percorrer primeiro. Colora por fase na época do plantio para ver quais talhões ainda estão vazios."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Colorir o mapa por problema para achar os talhões onde foram relatadas pragas ou doenças.",
+          "example": "Fazenda de hortaliças · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Colorir por cultura para ver quanta terra há em cada cultura nesta safra.",
+          "example": "Fazenda de grãos · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Colorir por vigor de satélite para achar uma mancha que vai pior que as vizinhas.",
+          "example": "Fazenda de arroz · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/farm/fields/list",
+      "question": "Por que registrar cada talhão?",
+      "title": "Cada talhão tem um limite, um solo e um histórico do que cresceu ali",
+      "rule": "Custos e produtividades só significam algo por hectare, e um hectare só está certo quando o talhão é medido, não estimado.",
+      "why": "A página de um talhão guarda o limite que você desenhou, a área medida ao lado da área da escritura, o solo, a irrigação e se a terra é própria, arrendada ou alugada. Uma análise de solo fica ao lado das metas e da do ano passado. Aposentar um talhão mantém todas as safras que ele teve.",
+      "steps": [
+        "Você clica em Novo talhão, dá um nome a ele e escolhe a fazenda, o solo e a posse. Para terra arrendada, você informa quanto custa e por qual unidade é cobrado.",
+        "Você desenha o limite canto a canto, ou importa um arquivo, ou usa pontos percorridos no talhão.",
+        "O Clafina calcula a área e avisa se o limite se sobrepõe a outro talhão.",
+        "Você adiciona análises de solo ao longo dos anos e as compara."
+      ],
+      "forYou": {
+        "any": "{name} tem um único registro de cada pedaço de terra, e o custo do arrendamento é cobrado das culturas que crescem nele.",
+        "farming": "Percorra o limite com um celular e importe os pontos. O seu custo por hectare passa a usar a área real, não a de um papel antigo."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Adicionar um talhão arrendado com o aluguel anual, para que o aluguel faça parte do que essa cultura custa.",
+          "example": "Fazenda · Eldoret"
+        },
+        {
+          "for": "farming",
+          "text": "Manter lado a lado as análises de solo do ano passado e deste ano antes de escolher um fertilizante.",
+          "example": "Fazenda de mandioca · Ogum"
+        },
+        {
+          "for": "farming",
+          "text": "Descobrir que dois talhões se sobrepõem no mapa e corrigir o limite antes de a área ser usada nos custos.",
+          "example": "Pequena propriedade · Morogoro"
+        }
+      ]
+    },
+    {
+      "page": "/farm/crop-plans",
+      "question": "Por que fazer um plano de cultivo?",
+      "title": "Um plano de cultivo é a receita de uma cultura, com o custo e a margem esperada",
+      "why": "Um plano de cultivo lista as etapas de trabalho de uma cultura (quando cada uma começa, em dias a partir do plantio, e quanto dura), os insumos que cada etapa usa, com o custo, e a produtividade e o preço que você espera. A partir dele o Clafina calcula o custo, a produtividade e a margem por hectare. Alterar um plano salva uma nova versão, e as safras já iniciadas mantêm a versão com que começaram.",
+      "steps": [
+        "Você escolhe a cultura e dá um nome ao plano, com a produtividade por hectare em toneladas e o preço de hoje por tonelada.",
+        "Você adiciona uma etapa para cada serviço e, em cada etapa, a semente, o fertilizante ou os defensivos que ela usa.",
+        "Você salva o plano e vê o custo, a produtividade e a margem por hectare.",
+        "Depois que você colher a cultura por algumas safras, a produtividade mostrada é a sua própria média."
+      ],
+      "forYou": {
+        "any": "{name} pode comparar a margem por hectare de cada cultura antes de escolher o que plantar.",
+        "farming": "Monte o plano uma vez para milho, tomate ou mandioca e depois inicie uma safra a partir dele em qualquer talhão. Todo talhão recebe as mesmas etapas, na ordem certa, com os insumos certos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Comparar a margem por hectare de duas culturas antes de decidir qual plantar em um talhão novo.",
+          "example": "Fazenda · Abuja"
+        },
+        {
+          "for": "farming",
+          "text": "Anotar o preparo do solo, o plantio, a capina e a colheita como etapas, cada uma com os seus dias e o seu custo.",
+          "example": "Fazenda de milho · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Subir o preço em um plano depois que o mercado mudou e ver como a margem muda para as safras novas.",
+          "example": "Fazenda de hortaliças · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/seasons",
+      "question": "O que é uma safra?",
+      "title": "Uma safra é uma cultura em um talhão, com tudo o que foi feito e gasto ali",
+      "rule": "Você não consegue saber o que uma cultura rendeu se cada custo não estiver ligado à cultura para a qual foi feito.",
+      "why": "Uma safra coloca um plano de cultivo em um talhão, para os hectares que você planta. Ela leva um orçamento por linha de custo, as tarefas, os insumos, a mão de obra e a colheita. Plano e realizado mostra, para cada linha de custo, o que você planejou, o que gastou e o que resta. Encerrar a safra depois da colheita fixa o valor dela.",
+      "steps": [
+        "Você escolhe o talhão, os hectares, o plano de cultivo e a variedade, e dá um nome à safra.",
+        "Você informa o dia do plantio, a colheita esperada e o responsável.",
+        "Você confere o orçamento e inicia a safra. As etapas do plano viram tarefas a partir do dia do plantio.",
+        "Você acompanha plano e realizado e pede os insumos que o depósito não cobre. Você pode mover o dia do plantio, e as tarefas se movem junto.",
+        "Você encerra a safra depois da colheita."
+      ],
+      "forYou": {
+        "any": "{name} vê, para cada cultura na terra, quanto foi gasto em relação ao orçamento e quanto resta.",
+        "farming": "Se as chuvas começarem tarde, mova o dia do plantio e todas as tarefas o acompanham. Se o depósito estiver sem fertilizante, você pode pedir o que falta em uma única requisição de compra em rascunho."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Iniciar uma safra a partir de um plano e ver o orçamento por linha de custo antes de gastar qualquer coisa.",
+          "example": "Fazenda · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Mover o dia do plantio em duas semanas quando as chuvas atrasam e deixar todas as tarefas se moverem junto.",
+          "example": "Fazenda de milho · Zaria"
+        },
+        {
+          "for": "farming",
+          "text": "Clicar em Pedir o que falta para gerar uma requisição de compra com a semente e o fertilizante que o depósito não tem.",
+          "example": "Fazenda de arroz · Mwea"
+        }
+      ]
+    },
+    {
+      "page": "/farm/tasks",
+      "question": "Por que registrar o trabalho e quem o fez?",
+      "title": "Registre quem trabalhou, quanto e o que ganhou, para que pagamento e custo coincidam",
+      "rule": "As pessoas são pagas pelo trabalho feito, e o custo de uma cultura deve incluir a mão de obra que entrou nela. Um único registro pode servir aos dois.",
+      "why": "Uma tarefa é um serviço em um talhão: o que deve ser feito, o tipo de trabalho e os dias. Ela é paga por dia, por hora ou por produção (a produção é aquilo em que você conta: um saco, um engradado ou uma fileira). Você registra os dias, as horas ou as peças de cada trabalhador, e uma pessoa aprova o trabalho. A mão de obra é então apropriada à safra uma única vez e fica pronta para a folha de pagamento.",
+      "steps": [
+        "As tarefas do plano de uma safra aparecem sozinhas. Para outro trabalho, você cria uma nova tarefa e escolhe como ela é paga.",
+        "No dia, você clica em Lançar trabalho e adiciona cada pessoa com os dias, as horas ou as peças que fez.",
+        "Cada linha é precificada pela tarifa da tarefa. Onde a aprovação está ativada, ela espera uma pessoa aprovar.",
+        "Na aprovação, a mão de obra é apropriada à safra e as linhas de pagamento são criadas para a folha de pagamento do mês."
+      ],
+      "forYou": {
+        "any": "{name} não paga mais por um caderno. As linhas de pagamento vêm do que foi registrado e aprovado.",
+        "farming": "Pague os colhedores por engradado e os capinadores por fileira. Um trabalhador temporário pode estar na equipe sem nunca entrar no sistema."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registrar o trabalho de um dia com as horas de cada pessoa e depois aprová-lo para que chegue à folha de pagamento.",
+          "example": "Fazenda · Ilorin"
+        },
+        {
+          "for": "farming",
+          "text": "Pagar os colhedores de chá por quilo colhido, a uma tarifa combinada, e ver o mês de cada pessoa em uma lista.",
+          "example": "Plantação de chá · Kericho"
+        },
+        {
+          "for": "farming",
+          "text": "Mudar uma tarifa para a semana que vem sabendo que nada já registrado se move.",
+          "example": "Fazenda de horticultura · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/calendar",
+      "question": "Por que usar o calendário da fazenda?",
+      "title": "Veja o que está planejado e o que está feito em cada talhão, dia a dia",
+      "why": "O calendário coloca o trabalho de todos os talhões em uma única página, por dia. As etapas das suas safras aparecem nele assim que uma safra começa, e as tarefas que você cria à mão também. Ele mostra o que está planejado e o que está concluído, então uma tarefa atrasada é fácil de ver.",
+      "steps": [
+        "Você inicia uma safra, e as etapas de trabalho dela caem no calendário a partir do dia do plantio.",
+        "Você adiciona qualquer tarefa extra, como um tratamento depois de um relato de vistoria.",
+        "Você olha uma semana ou um mês para ver o que cada talhão precisa e quem está nele."
+      ],
+      "forYou": {
+        "any": "{name} pode planejar o trabalho da semana e ver conflitos antes que aconteçam.",
+        "farming": "Um tratamento de um relato de vistoria entra no calendário como tarefa, então uma pulverização nunca fica em um caderno."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Olhar a semana que vem para ver quais talhões precisam de trabalho e quantas pessoas são necessárias.",
+          "example": "Fazenda · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Pôr uma pulverização no calendário depois de conferir o clima e os dias que faltam para a colheita.",
+          "example": "Fazenda de hortaliças · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Abrir um mês atrasado para ver quais etapas planejadas nunca foram feitas.",
+          "example": "Fazenda de grãos · Arusha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/scouting",
+      "question": "Por que relatar pragas e doenças?",
+      "title": "Relate o que você encontra no campo e trate com os fatos diante de você",
+      "rule": "Um tratamento em uma cultura deve levar em conta o clima, o estoque que você tem e os dias que faltam para a colheita. Conferir isso antes evita uma pulverização desperdiçada ou uma cultura que não pode ser vendida.",
+      "why": "Vistoria é percorrer os talhões à procura de pragas, doenças e danos. Um relato nomeia o talhão, o que é, a gravidade e quanto do talhão ele cobre, e leva uma foto. Os relatos aparecem no mapa. Quando você escolhe um produto, o Clafina confere o clima do dia, a carência em relação à colheita planejada, o estoque no depósito e o custo.",
+      "steps": [
+        "Você relata uma constatação em um talhão, com uma foto. Onde as suas configurações pedem fotos, um relato fica em rascunho até ter uma.",
+        "Você abre o relato, escolhe um produto sugerido, ou outro, e clica em Verificar.",
+        "Você vê o clima, a carência, o estoque e o custo e depois põe o tratamento no calendário.",
+        "Quando o tratamento é registrado, o relato aparece como tratado, e você o encerra com uma observação."
+      ],
+      "forYou": {
+        "any": "{name} tem um registro datado de cada problema encontrado e do que foi feito a respeito.",
+        "farming": "Carência é o número de dias que uma cultura deve esperar depois de uma pulverização para poder ser colhida. A verificação a mostra em relação à sua colheita planejada antes de você pulverizar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Fotografar uma praga na borda de um talhão e relatá-la pelo celular.",
+          "example": "Fazenda · Ogbomosho"
+        },
+        {
+          "for": "farming",
+          "text": "Conferir um fungicida com o clima de amanhã antes de pô-lo no calendário.",
+          "example": "Fazenda de tomate · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Ver no mapa quais talhões têm relatos abertos antes de o responsável começar a ronda.",
+          "example": "Fazenda de flores de corte · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/inputs-applied",
+      "question": "Por que registrar o que você aplica?",
+      "title": "Toda semente, fertilizante e pulverização aplicada em um talhão é anotada, com quem e quando",
+      "rule": "O que você aplica em uma cultura afeta a segurança dela, o custo e se um comprador a aceita. Um registro claro responde a um auditor ou a um comprador sem precisar procurar.",
+      "why": "Uma aplicação é o registro de um produto aplicado em um talhão: quanto, em quantos hectares, por qual método, por quem e quando. Ela sai do depósito da fazenda pelo custo e é cobrada da safra. O clima na hora fica guardado com ela. Um produto com carência segura a colheita dessa safra até o fim do prazo.",
+      "steps": [
+        "Você registra uma aplicação: a safra, o produto, a quantidade, os hectares e o método.",
+        "Você diz quem aplicou e marca o equipamento de proteção usado.",
+        "O produto sai do depósito pelo custo e é cobrado da safra.",
+        "Uma aplicação com equipamento faltando, aplicador sem treinamento, dose fora do rótulo ou cultura para a qual o produto não é aprovado aparece como Precisa de revisão. Ela continua no registro."
+      ],
+      "forYou": {
+        "any": "{name} pode exportar todas as aplicações para um auditor em uma planilha.",
+        "farming": "O seu comprador pergunta o que foi pulverizado em um lote. O registro responde pelo talhão, pela data e pelo produto, não de memória."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Exportar todas as aplicações da safra em uma planilha para um auditor.",
+          "example": "Fazenda exportadora · Mombasa"
+        },
+        {
+          "for": "farming",
+          "text": "Registrar uma adubação com os hectares cobertos e ver o custo dela cair na safra.",
+          "example": "Fazenda de milho · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Revisar as aplicações marcadas como Precisa de revisão e corrigir o treinamento ou o equipamento que falta.",
+          "example": "Fazenda de hortaliças · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/harvest",
+      "question": "Por que pesar a colheita em lotes?",
+      "title": "Cada colheita vira um lote que você pode rastrear do talhão ao comprador",
+      "rule": "Um comprador que encontra um problema precisa saber de qual talhão, de qual pulverização e de qual depósito um lote veio. Sem lotes, a colheita inteira fica sob suspeita.",
+      "why": "Um lote é a colheita de uma safra, um dia e uma classe, recebida em estoque sob um número próprio. Você pesa cada carga, anota a umidade e a classe, registra a perda na secagem, libera o lote para venda quando ele está seco o bastante e anota quem o comprou. O rastro de um lote mostra de onde ele veio e para onde foi.",
+      "steps": [
+        "Você registra cada carga pesada com a leitura da balança, a umidade e a classe. As cargas da mesma safra, dia e classe vão para um único lote.",
+        "Conforme o lote seca, você registra o peso atual ou a perda e a umidade.",
+        "Quando ele está seco o bastante, você o libera para venda. Um lote acima da umidade de liberação definida nas suas configurações ainda não pode ser liberado.",
+        "Quando é vendido, você registra o comprador e os quilos contra a fatura ou o pedido."
+      ],
+      "forYou": {
+        "any": "{name} sabe quanto de cada lote está em estoque, liberado e vendido.",
+        "farming": "Se um talhão foi pulverizado e a carência dele não terminou, a colheita avisa você, ou é recusada se as suas configurações mandarem. Seque o grão, libere-o e depois venda, e cada passo fica registrado.",
+        "wholesale": "Peça o número do lote ao seu fornecedor. O rastro dele mostra o talhão, a safra e o armazenamento."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pesar as cargas na porteira do talhão e vê-las somadas ao lote do dia.",
+          "example": "Fazenda · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Reter um lote de milho até secar abaixo da umidade que você definiu e depois liberá-lo para venda.",
+          "example": "Fazenda de milho · Makurdi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Registrar qual comprador levou qual lote, para que uma reclamação leve direto ao talhão.",
+          "example": "Comerciante de grãos · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/batches",
+      "question": "Por que acompanhar um lote dia a dia?",
+      "title": "Um lote de aves, um tanque ou uma baia é acompanhado todo dia, para você saber quanto custou criar",
+      "why": "Um lote é um grupo de aves, peixes ou animais alojados juntos a partir de um recebimento de mercadorias, em um galpão, tanque ou baia. Você registra a ração, a água, um peso de amostra e as mortes de cada dia, aplica as doses no calendário e, para poedeiras, classifica os ovos. Ração e remédio saem do depósito pelo custo e são cobrados do lote. No fim você o encerra ou o vende para o estoque, pelo custo até então.",
+      "steps": [
+        "Você aloja um lote a partir de um recebimento de mercadorias contabilizado: o tipo, a raça, quantos, o galpão, tanque ou baia e o dia.",
+        "Você escolhe um calendário de vacinação e a ração. As doses do calendário passam a vencer.",
+        "Todo dia você registra o dia: ração consumida, água, um peso de amostra e as mortes, com a causa.",
+        "Quando termina, você encerra o lote ou o vende. Um lote dentro do período de carência depois de um remédio não pode ser vendido."
+      ],
+      "forYou": {
+        "any": "{name} vê ração, remédio e perdas por lote, não misturados em um único total da fazenda.",
+        "farming": "Período de carência é o tempo depois de um remédio em que o animal ou os ovos dele não podem ser vendidos. O Clafina segura a venda até ele terminar. Os ovos de uma poedeira nesse tempo vão para um estoque que não é para venda."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Alojar um lote a partir do recebimento de mercadorias, para que o custo dos pintinhos seja o custo inicial do lote.",
+          "example": "Fazenda avícola · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Registrar a ração e as mortes de cada dia pelo celular e ver o custo de cada ave crescer.",
+          "example": "Fazenda de frangos de corte · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Classificar os ovos toda tarde e ver a produção das poedeiras em relação à ração que comeram.",
+          "example": "Fazenda de poedeiras · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Encerrar um tanque de peixes depois da despesca e ver quanto custou cada quilo.",
+          "example": "Fazenda de peixes · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/animals",
+      "question": "Por que cadastrar um animal?",
+      "title": "Cadastre os animais que importam um a um e deixe os lotes como lotes",
+      "why": "Um lote de aves não precisa de etiquetas, mas uma vaca, uma cabra ou um porco reprodutor importa por si só. Um animal aqui tem uma etiqueta, uma espécie, uma raça, um sexo, uma data de nascimento, o rebanho, os pais (pai e mãe) e observações. Você pode filtrar os animais por situação.",
+      "steps": [
+        "Você cadastra um animal com a etiqueta dele, por exemplo JOS-C-0041, e a espécie.",
+        "Você adiciona raça, sexo, data de nascimento, rebanho e o pai e a mãe, se os conhecer.",
+        "Você abre a página dele para ver as doses e as observações e filtra a lista por situação."
+      ],
+      "forYou": {
+        "any": "{name} guarda um único registro para cada animal que importa, e nenhum para os que não importam.",
+        "farming": "Registre o pai e a mãe quando um bezerro nasce, e uma linhagem fica no arquivo quando você vender ou comprar animais depois."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Cadastrar um touro e o rebanho dele com uma etiqueta e anotar cada bezerro com o pai e a mãe.",
+          "example": "Fazenda de gado · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Manter um registro de reprodução de cabras com datas de nascimento e pais.",
+          "example": "Fazenda de cabras · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Filtrar os animais por situação para ver quais ainda estão na fazenda.",
+          "example": "Fazenda de porcos · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/vaccinations",
+      "question": "Por que manter um calendário de vacinação?",
+      "title": "Toda dose está no calendário, e nenhum animal é vendido antes da hora",
+      "rule": "Um animal que recebeu um remédio não é seguro para vender por um número de dias definido. Um registro datado de cada dose é o que mantém carne, leite e ovos seguros para vender.",
+      "why": "Um calendário diz quais doses uma raça precisa e quando. Alojar um lote põe no calendário as doses da raça dele. A lista mostra cada dose, para que ela serve (um lote ou um animal), quando vence, se está vencida e a data até a qual a venda fica bloqueada, chamada período de carência. Você registra a data em que foi dada, com a quantidade tirada do depósito, se usou alguma.",
+      "steps": [
+        "Você faz o calendário de cada raça, com cada dose e o momento dela.",
+        "Alojar um lote ou cadastrar um animal põe as doses na lista como previstas.",
+        "Você aplica a dose e registra quando e quanto saiu do depósito. Ou a marca como pulada.",
+        "O período de carência aparece na coluna Venda, e a venda fica bloqueada até ele terminar."
+      ],
+      "forYou": {
+        "any": "{name} vê o que vence e o que está vencido, em ordem, em toda a fazenda.",
+        "farming": "Um lote de frangos de corte tem o seu próprio conjunto de doses nos seus próprios dias. As vencidas aparecem primeiro, para que nenhuma seja esquecida."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Abrir a lista das doses previstas para esta semana e aplicá-las em ordem.",
+          "example": "Fazenda avícola · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Registrar uma dose com a vacina tirada do depósito, para que o estoque e o custo fiquem certos.",
+          "example": "Fazenda leiteira · Nakuru"
+        },
+        {
+          "for": "farming",
+          "text": "Ver que um lote ainda está em período de carência e segurar a venda pelos dias que faltam.",
+          "example": "Fazenda de porcos · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/outgrowers",
+      "question": "Por que cadastrar produtores integrados?",
+      "title": "Pequenos produtores que cultivam para você, com o que prometeram e o que você adiantou",
+      "why": "Um produtor integrado é um pequeno produtor que cultiva uma cultura para você. Um programa os agrupa: cultura, preço por quilo, período e como são pagos. Você cadastra cada produtor com os quilos esperados. Se ele precisa de semente ou fertilizante, você fornece insumos a prazo, que depois são descontados do que ele ganha. Acima do limite dele, um adiantamento espera aprovação antes que qualquer coisa saia do depósito.",
+      "steps": [
+        "Você cria um programa e depois cadastra cada produtor nele: cultura, quilos esperados, preço por quilo e como é pago.",
+        "Se um produtor precisa de insumos, você os fornece a prazo. Um adiantamento acima do limite dele espera aprovação.",
+        "As entregas dele são pesadas em um ponto de coleta, e cada recibo vai para o registro dele.",
+        "No fim do período, um lote de pagamento paga a ele a produção menos os adiantamentos em aberto."
+      ],
+      "forYou": {
+        "any": "{name} sabe quanto cada produtor prometeu, entregou e deve.",
+        "farming": "Se você compra de pequenos produtores, dar semente a prazo a um produtor é normal. Aqui isso é controlado, então é descontado do pagamento dele, do mais antigo ao mais recente, e nunca é esquecido.",
+        "wholesale": "Trate cada programa como a sua base de fornecimento: quem vai entregar o quê, a que preço e quanto você já colocou neles."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Cadastrar um produtor com os quilos esperados e o preço combinado para a safra.",
+          "example": "Comprador de cacau · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Fornecer fertilizante a prazo a um produtor e vê-lo descontado do próximo pagamento dele.",
+          "example": "Processadora de mandioca · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Agrupar produtores em um programa com um preço por quilo e um período de entrega.",
+          "example": "Comerciante de gergelim · Gombe"
+        }
+      ]
+    },
+    {
+      "page": "/farm/collection-points",
+      "question": "Por que pesar em um ponto de coleta?",
+      "title": "Pese cada entrega onde os produtores a levam e entregue ao produtor um recibo na hora",
+      "rule": "Um produtor confia no comprador quando o peso é anotado na frente dele. Um recibo na hora evita a maioria das disputas antes de começarem.",
+      "why": "Um ponto de coleta é onde os produtores levam a produção. Para cada entrega você escolhe o produtor e o ponto, informa a leitura da balança e a classe e clica em Emitir recibo. O produtor recebe um recibo na hora. Uma entrega acima da umidade definida nas suas configurações é rejeitada e não vale nada.",
+      "steps": [
+        "Você adiciona um ponto de coleta e o escolhe quando a entrega chega.",
+        "Você escolhe o produtor, informa a leitura da balança e a classe e clica em Emitir recibo.",
+        "O produtor recebe um recibo, e o peso conta para o próximo lote de pagamento."
+      ],
+      "forYou": {
+        "any": "{name} tem toda entrega pesada registrada por produtor, local e dia.",
+        "farming": "Uma entrega úmida é rejeitada pela regra que você definiu, não pela opinião de quem está na balança."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pesar uma entrega e entregar o recibo antes de o produtor ir embora.",
+          "example": "Centro de compra · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Rejeitar uma entrega úmida demais e dizer isso com a leitura diante do produtor.",
+          "example": "Posto de compra de grãos · Kaduna"
+        },
+        {
+          "for": "wholesale",
+          "text": "Comparar o que cada ponto de coleta recebeu esta semana.",
+          "example": "Comprador de produtos agrícolas · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/payment-runs",
+      "question": "Por que pagar os produtores em um lote?",
+      "title": "Pague a cada produtor o que a produção dele rendeu, menos os insumos que você adiantou",
+      "why": "Um lote de pagamento calcula, para um programa e um período, o que se deve a cada produtor: as entregas dele ao preço combinado, menos os adiantamentos em aberto, do mais antigo ao mais recente. Você confere o lote e o aprova, e uma fatura em rascunho é criada em Contas a pagar (a parte do Clafina para o que você deve) para cada produtor pronto para receber.",
+      "steps": [
+        "Você gera um rascunho do lote: escolhe o programa e o período.",
+        "A produção de cada produtor menos os adiantamentos em aberto é calculada. Um produtor sem dados bancários aprovados fica retido, não é descartado.",
+        "Você confere o lote e clica em Aprovar o lote.",
+        "Uma fatura em rascunho é criada em Contas a pagar para cada produtor, pronta para pagar. Um produtor que deve mais do que entregou tem o restante levado para o próximo lote."
+      ],
+      "forYou": {
+        "any": "{name} paga muita gente pequena em um único lote conferido, em vez de uma lista em um caderno.",
+        "farming": "Os produtores veem o que ganharam e o que foi descontado pelos insumos. Uma safra curta não os deixa endividados para sempre: o saldo é levado adiante e mostrado."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gerar o rascunho do lote do mês e conferir o total de cada produtor antes de aprovar.",
+          "example": "Comprador de cacau · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Recuperar um adiantamento de semente na primeira entrega de um produtor, começando pelo adiantamento mais antigo.",
+          "example": "Processadora de mandioca · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Achar os produtores sem dados bancários, pedir a conta a eles e adicioná-la no favorecido deles.",
+          "example": "Comprador de caju · Ilorin"
+        }
+      ]
+    },
+    {
+      "page": "/farm/cooperatives",
+      "question": "Por que registrar uma cooperativa?",
+      "title": "Uma cooperativa vende em conjunto e reparte o dinheiro pelo que cada membro entregou",
+      "why": "Uma cooperativa reúne a produção dos membros em uma única venda e reparte o dinheiro pelo que cada um entregou. Uma venda conjunta é repartida pelos quilos que cada membro entregou, menos os insumos que cada um deve, e a página mostra a conta. Você pode definir uma taxa sobre a venda conjunta, uma parte que fica para a cooperativa, e ligar a cooperativa a um programa. O maquinário compartilhado é anotado na página dela.",
+      "steps": [
+        "Você cria a cooperativa: o nome, a fazenda, o programa e a taxa.",
+        "Você adiciona cada membro entre os seus produtores cadastrados.",
+        "Você registra uma venda conjunta. A página mostra a conta e quanto os membros recebem por quilo.",
+        "A cada membro é mostrado o que entregou e o que deve em insumos."
+      ],
+      "forYou": {
+        "any": "{name} pode mostrar a cada membro como a parte dele foi calculada.",
+        "farming": "Um grupo de pequenos produtores consegue um preço melhor vendendo em conjunto. Esta página torna a divisão justa e visível."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registrar uma venda conjunta e mostrar a cada membro a parte dele, calculada a partir das entregas.",
+          "example": "Cooperativa · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Definir a taxa sobre as vendas conjuntas que a cooperativa guarda para os seus custos.",
+          "example": "Grupo de agricultores · Kisumu"
+        },
+        {
+          "for": "wholesale",
+          "text": "Comprar uma vez de uma cooperativa em vez de comprar de quarenta agricultores.",
+          "example": "Comprador de produtos agrícolas · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/costs-profit",
+      "question": "Como a Fazenda mostra o lucro?",
+      "title": "Veja o que cada talhão, cultura, safra e hectare renderam depois de todos os custos",
+      "rule": "Uma fazenda só é lucrativa quando os custos são contados onde aconteceram, não espalhados por igual sobre tudo.",
+      "why": "Mão de obra, insumos, ração, remédios, máquinas e terra chegam cada um a uma safra ou lote uma só vez, onde acontecem. Esta página os soma. Você pode agrupar por talhão, cultura, safra, hectare ou fazenda, escolher um período e comparar com o ano anterior. Cada linha mostra área, toneladas, receita, custo, resultado e margem, e o custo por hectare e por tonelada. Uma safra ainda não colhida mostra uma previsão a partir da produtividade e do preço do plano, marcada como projeção.",
+      "steps": [
+        "Você escolhe como agrupar os números e o período.",
+        "Você pode marcar Comparar com o ano anterior.",
+        "Você lê as linhas e compara o custo por hectare e por tonelada.",
+        "Você pode exportar os números como um arquivo CSV (um arquivo de planilha)."
+      ],
+      "forYou": {
+        "any": "{name} vê qual cultura deu retorno e qual não deu, com todos os custos contados.",
+        "farming": "Compare o custo por tonelada da mesma cultura em dois talhões. A diferença aponta um custo que você pode mudar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Agrupar por cultura para descobrir qual cultura rendeu mais por hectare.",
+          "example": "Fazenda mista · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Comparar este ano com o passado para o mesmo talhão e ver qual linha de custo subiu.",
+          "example": "Fazenda de milho · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Exportar os números para mostrar a um banco ou a um sócio.",
+          "example": "Fazenda comercial · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/traceability",
+      "question": "Por que criar uma página de rastreio?",
+      "title": "Deixe um comprador ler um código e ver de onde veio a produção dele",
+      "rule": "Os compradores querem cada vez mais uma prova de onde o alimento veio. Uma página que eles mesmos podem abrir é mais fácil de acreditar do que uma afirmação.",
+      "why": "Rastreabilidade é o que um comprador vê ao ler o QR code (um código quadrado que um celular consegue ler) de um lote. Você escolhe quais partes da página são mostradas, adiciona as suas certificações, vê uma prévia da etiqueta e publica. Só as partes que você ativou são publicadas, e o limite de um talhão nunca é. Um lote pode ser retirado depois, e a página dele então diz que não é mais válida.",
+      "steps": [
+        "Você escolhe o que a página mostra e a salva.",
+        "Você confere a prévia da etiqueta em um lote. Uma colheita cria um lote para a prévia.",
+        "Você publica a página. Ela lista a versão e o dia em Publicado.",
+        "Para retirar a página de um lote, você abre o lote em Colheita e lotes."
+      ],
+      "forYou": {
+        "any": "{name} responde de onde um produto veio com uma única leitura e mostra só o que você escolheu mostrar.",
+        "farming": "Venda uma cultura premium com a sua história: talhão, safra e armazenamento. O comprador não precisa acreditar na sua palavra.",
+        "restaurant": "Ponha o rastro em um cardápio ou em um cartão de mesa para os pratos cultivados na sua própria fazenda."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Imprimir um QR code em cada saco para que um comprador veja o talhão de onde ele veio.",
+          "example": "Fazenda de arroz · Kigali"
+        },
+        {
+          "for": "farming",
+          "text": "Publicar o rastro de um lote de exportação para o comprador no exterior.",
+          "example": "Exportador de gergelim · Kano"
+        },
+        {
+          "for": "restaurant",
+          "text": "Mostrar aos clientes a fazenda por trás das verduras do cardápio de hoje.",
+          "example": "Restaurante · Nairobi"
+        }
+      ]
+    }
+  ]
+}

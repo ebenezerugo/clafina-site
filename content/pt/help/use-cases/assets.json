@@ -1,0 +1,1233 @@
+{
+  "kind": "help-use-cases",
+  "module": "assets",
+  "sources": [
+    "content/en/help/guides/assets.json (the articles for categories, places, register, import, assignment, transfers, maintenance, schedules, damage, warranties, put into service, depreciation, valuations, insurance, counts, returns, losses, disposals, construction, fleet)",
+    "commerce-web src/app/features/assets/presentation: bundles, budgets, replacement-plan, predictions, anomalies, telemetry-devices, utilisation, ask, documents, photo-checks, statuses, classes, reinstatements, floor-findings, assets-overview components"
+  ],
+  "story": {
+    "question": "Por que usar Ativos?",
+    "title": "Saiba o que você possui, quem está com cada coisa, onde está, em que estado se encontra e quanto vale",
+    "rule": "O que uma empresa possui deve ser anotado uma só vez, com um nome ao lado de cada item, ou se perde, fica sem manutenção ou é contado errado na contabilidade.",
+    "why": "Ativos é um único registro de tudo o que a empresa possui e mantém: veículos, máquinas, computadores, ferramentas, móveis. Cada ativo tem um responsável (a pessoa ou o local que está com ele), um local, um status, manutenção e um valor contábil (quanto ele vale nas suas contas depois da depreciação, que distribui o custo ao longo da vida útil). O registro o acompanha do dia em que entra em operação ao dia em que sai.",
+    "steps": [
+      "Você configura as categorias e as classes, que guardam a vida útil e o método de depreciação de que um ativo novo parte, e os locais onde os ativos ficam.",
+      "Você registra os ativos um a um ou a partir de um arquivo e imprime uma etiqueta com um código que qualquer pessoa pode ler.",
+      "Você atribui cada ativo a uma pessoa ou a um local, move quando for preciso e pede manutenção quando ele precisa de cuidado.",
+      "Todo mês, uma rodada de depreciação reduz o valor de cada ativo e lança um único lançamento no razão. As contagens conferem se os ativos estão onde o registro diz.",
+      "Quando um ativo sai, uma baixa, uma perda ou uma devolução registra isso e lança o ganho ou a perda."
+    ],
+    "forYou": {
+      "any": "{name} responde quem está com cada ativo, onde ele está, se está coberto e quanto vale, em {places}.",
+      "retail": "Caixas, leitores, prateleiras, vans de entrega e instalações da loja ficam em uma só lista com quem está com cada um, e um leitor perdido não passa despercebido.",
+      "wholesale": "Empilhadeiras, caminhões e estantes ganham programações de manutenção por horas ou quilômetros, e a manutenção é feita antes da quebra.",
+      "restaurant": "Fornos, geladeiras e móveis são acompanhados por cozinha ou unidade. Garantias e contratos de serviço ficam em um só lugar.",
+      "hotel": "Móveis, eletrodomésticos e veículos são acompanhados por quarto, andar e prédio e contados em datas marcadas.",
+      "construction": "Máquinas, veículos e ferramentas circulam entre obras. Atribua cada um a um projeto e peça para movê-lo quando ele for para outra.",
+      "healthcare": "Os equipamentos são acompanhados por sala, com o contrato de serviço, a garantia e os serviços de manutenção.",
+      "services": "Notebooks, celulares e ferramentas são entregues à equipe e recebidos de volta quando a pessoa sai.",
+      "manufacturing": "Máquinas, moldes e ferramentas têm programações de manutenção, medidores e garantias. As peças de reposição usadas nos reparos saem do estoque pelo que custaram.",
+      "farming": "Tratores, bombas e reboques são acompanhados com combustível, medidores e datas de revisão.",
+      "education": "Computadores, equipamentos de laboratório e móveis são contados por sala, com um responsável para cada um.",
+      "property": "Elevadores, geradores e equipamentos de cada prédio são acompanhados por local, com contratos de serviço e seguro.",
+      "events": "Palco, som e iluminação circulam entre locais de evento, com saída e devolução por pessoa."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Registrar cada veículo e cada máquina com número de série e uma etiqueta impressa para que o registro possa ser contado por leitura",
+        "example": "Empresa de logística · Lagos"
+      },
+      {
+        "for": "services",
+        "text": "Entregar um notebook e um celular a um novo contratado em um só passo e recebê-los de volta quando ele sair",
+        "example": "Consultoria · Nairobi"
+      },
+      {
+        "for": "construction",
+        "text": "Mover um gerador de uma obra para outra e fazer a obra de destino confirmar",
+        "example": "Construtora · Johannesburg"
+      },
+      {
+        "for": "hotel",
+        "text": "Contar os móveis e eletrodomésticos de cada andar a cada trimestre e resolver as diferenças",
+        "example": "Hotel · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/assets/register",
+      "question": "Por que manter um registro de ativos?",
+      "title": "Uma lista de tudo o que você possui, com quem está com cada coisa e quanto vale",
+      "rule": "O que não está anotado com uma identidade não pode ser encontrado, mantido, segurado nem contabilizado.",
+      "why": "O registro guarda cada ativo com categoria, número de série, código de barras ou etiqueta, fabricante e modelo, local, tipo de propriedade, custo, vida útil e status. Nenhum identificador pode ser usado por dois ativos. Você registra um a um ou importa um arquivo e imprime uma etiqueta com um QR code que abre a página do ativo. A etiqueta não traz nada sobre dinheiro nem sobre pessoas. Um ativo que é uma unidade de um produto mantém o produto e o número de série.",
+      "steps": [
+        "Clique em Registrar ativo e diga qual é o produto, se ele estiver no seu catálogo, e depois o nome e a categoria. A vida útil, o método e o valor residual vêm da classe ou da categoria.",
+        "Informe como você o identifica: número de série, código de barras, etiqueta RFID ou NFC, fabricante e modelo.",
+        "Informe onde ele está, de quem é e quanto custou e clique em Registrar ativo. Ele recebe o próximo número de ativo.",
+        "Escolha Mostrar etiqueta nas Ações dele e imprima, ou importe vários de um arquivo CSV ou Excel e confira cada linha antes de qualquer coisa ser salva."
+      ],
+      "forYou": {
+        "any": "Atribua, receba de volta, mova, informe dano ou peça manutenção nas Ações de um ativo. Toda atribuição fica guardada no histórico dele.",
+        "retail": "Registre cada caixa, leitor e van e atribua à unidade que está com ele.",
+        "services": "Atribua notebooks à equipe e veja em uma lista quem está com o quê.",
+        "construction": "Atribua equipamentos a um projeto ou a uma obra e veja onde cada máquina está."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Importar 300 ativos de uma planilha e corrigir as linhas que a conferência aponta como erradas",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Imprimir uma etiqueta para cada notebook e lê-la na contagem anual",
+          "example": "Agência · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Atribuir uma escavadeira a um projeto com a data em que ela deve voltar",
+          "example": "Construtora · Kigali"
+        },
+        {
+          "for": "retail",
+          "text": "Filtrar por produto para ver todos os caixas de um mesmo modelo",
+          "example": "Rede de lojas · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/places",
+      "question": "Por que adicionar locais?",
+      "title": "Monte uma árvore de prédios, andares e salas sob cada localidade",
+      "rule": "É mais fácil encontrar um ativo quando você sabe em que sala ou pátio ele está, e não só em que cidade.",
+      "why": "Um local fica sob uma de suas localidades. Pode ser um prédio, andar, sala, depósito, pátio ou terreno, e um local pode ficar dentro de outro: uma prateleira dentro de uma sala. Mover um local leva junto tudo o que está abaixo dele. Um local é desativado quando não há mais nada nele, nunca excluído.",
+      "steps": [
+        "Clique em Novo local e escolha a localidade dele.",
+        "Dê um nome e diga o que ele é: prédio, andar, sala, depósito, pátio ou terreno.",
+        "Escolha Incluir um local dentro de para colocar uma sala dentro de um andar.",
+        "Use esses locais ao registrar, mover e contar ativos."
+      ],
+      "forYou": {
+        "any": "Uma contagem pode ser planejada para um local, e cada equipe conta só a sua sala.",
+        "hotel": "Crie um andar e depois cada quarto, para encontrar móveis e eletrodomésticos por quarto.",
+        "education": "Crie blocos, salas de aula e laboratórios e conte os equipamentos por sala.",
+        "construction": "Crie cada obra e cada pátio como um local, para encontrar as máquinas pelo lugar onde trabalham."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Criar um prédio com três andares e um depósito em cada um",
+          "example": "Escritório · Lagos"
+        },
+        {
+          "for": "hotel",
+          "text": "Adicionar cada quarto como um local dentro do andar e registrar os eletrodomésticos ali",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Adicionar um pátio de equipamentos e duas obras como locais e mover um guindaste entre eles",
+          "example": "Construtora · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/bundles",
+      "question": "O que é um conjunto?",
+      "title": "Entregue um grupo de ativos junto, em um só passo",
+      "rule": "As pessoas recebem um notebook, um monitor e uma base juntos, então devem ser acompanhados e recebidos de volta juntos.",
+      "why": "Um conjunto é um grupo de ativos entregues juntos, como um kit de estação de trabalho. Você cria um conjunto, adiciona os ativos que andam juntos e atribui o conjunto todo em um só passo com Atribuir o conjunto todo.",
+      "steps": [
+        "Clique em Novo conjunto e dê um nome e uma descrição.",
+        "Adicione os ativos que andam juntos.",
+        "Atribua o conjunto todo, nas Ações do ativo, a uma pessoa ou a um local.",
+        "Receba-o de volta como um só quando a pessoa terminar."
+      ],
+      "forYou": {
+        "any": "Uma ação entrega o grupo e registra isso em cada ativo.",
+        "services": "Crie um conjunto para quem está começando, com notebook, celular e carregador.",
+        "education": "Crie um conjunto de estação de laboratório com um computador, um monitor e um fone."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Atribuir um conjunto de estação de trabalho a um novo funcionário em um só passo",
+          "example": "Consultoria · Johannesburg"
+        },
+        {
+          "for": "education",
+          "text": "Entregar a um professor um notebook e um projetor como um só conjunto",
+          "example": "Escola · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Desativar um conjunto que não é mais usado e manter o histórico dele",
+          "example": "Distribuidora · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/transfers",
+      "question": "Como funcionam as transferências?",
+      "title": "Peça para mover um ativo, faça com que seja aprovado, envie-o e receba-o do outro lado",
+      "rule": "Um ativo em trânsito não pertence a ninguém se a movimentação não for registrada nas duas pontas.",
+      "why": "Uma transferência é um pedido para mover um ativo para outro local. Com uma política de aprovação, ela espera por um aprovador. Depois de aprovada, você envia o ativo e alguém do destino o recebe. O local do ativo muda quando ele é recebido. Uma movimentação pode ser cancelada antes de sair. Se suas configurações movem os ativos em um só passo, o ativo é movido assim que é aprovado.",
+      "steps": [
+        "Clique em Pedir para mover um ativo e diga para onde ele vai e por quê.",
+        "Espere a aprovação, onde sua política exigir.",
+        "Escolha Enviar e depois Receber do outro lado. Só alguém do destino pode receber.",
+        "O local do ativo muda quando ele é recebido."
+      ],
+      "forYou": {
+        "any": "Você sabe onde um ativo está, inclusive quando ele está na estrada.",
+        "construction": "Use quando uma máquina vai de uma obra para a seguinte.",
+        "retail": "Use quando um equipamento vai de uma unidade para outra."
+      },
+      "scenarios": [
+        {
+          "for": "construction",
+          "text": "Enviar um compressor para uma obra nova e fazer o mestre de obras receber",
+          "example": "Construtora · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Mover uma impressora reserva da matriz para uma unidade",
+          "example": "Rede de lojas · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancelar uma movimentação antes de ela sair quando o plano muda",
+          "example": "Distribuidora · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/fleet",
+      "question": "O que há em Frota?",
+      "title": "Guarde os documentos, o combustível e as viagens de cada veículo junto com o ativo",
+      "rule": "Um veículo com licenciamento ou vistoria vencidos é um risco para o motorista e para a empresa.",
+      "why": "Um veículo é um ativo com placa, tipo de combustível, tanque, carga, assentos, motorista habitual e as datas em que vencem a vistoria e o licenciamento. Você registra o combustível com litros, custo e hodômetro. Os quilômetros por litro são calculados entre tanques cheios. Você pode conectar um rastreador para que as viagens e a posição apareçam no veículo. Frota mostra os documentos vencidos ou que vencem em breve.",
+      "steps": [
+        "Clique em Incluir veículo, ou em Transformar em veículo na página de um ativo.",
+        "Informe a placa, o tipo de combustível, o tanque, a carga, os assentos, o motorista habitual e as datas de vencimento.",
+        "Clique em Registrar abastecimento a cada abastecimento, com litros, custo, hodômetro e se você encheu o tanque.",
+        "Clique em Conectar rastreador com o id dele no fornecedor e o medidor que ele alimenta."
+      ],
+      "forYou": {
+        "any": "Você vê os documentos que vencem antes de vencerem e o consumo de combustível de cada veículo.",
+        "wholesale": "Os caminhões podem ter uma programação de manutenção por quilômetros.",
+        "farming": "Tratores e picapes são acompanhados por combustível e horas.",
+        "construction": "Caminhões e equipamentos são acompanhados com combustível e documentos e atribuídos a projetos."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Encontrar os três caminhões cujo licenciamento vence neste mês",
+          "example": "Distribuidora · Onitsha"
+        },
+        {
+          "for": "any",
+          "text": "Registrar o combustível a cada abastecimento e ver qual veículo gasta mais por quilômetro",
+          "example": "Transportadora de entregas · Nairobi"
+        },
+        {
+          "for": "farming",
+          "text": "Conectar um rastreador a uma picape e ver as viagens dela",
+          "example": "Fazenda · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/assets/telemetry",
+      "question": "O que são rastreadores e sensores?",
+      "title": "Conecte um dispositivo a um ativo e alimente o medidor dele",
+      "rule": "Leituras que chegam sozinhas são mais confiáveis do que leituras que alguém precisa lembrar de digitar.",
+      "why": "Esta página lista os dispositivos conectados aos ativos: em que cada um está, que medidor ele alimenta e o que disse por último. O gateway da sua organização entra como uma conta de serviço e envia o que os dispositivos dizem. Um dispositivo que não é mais usado é desativado, nunca excluído. As leituras dele podem fazer uma programação de manutenção vencer, e a verificação noturna aponta um rastreador que ficou mudo.",
+      "steps": [
+        "Conecte um rastreador a um veículo ou um sensor a uma máquina, informando o medidor que ele alimenta.",
+        "O gateway envia o que o dispositivo diz.",
+        "Veja aqui quando cada dispositivo falou pela última vez. Filtre por conectado ou desativado.",
+        "Desative-o quando não for mais usado."
+      ],
+      "forYou": {
+        "any": "Os medidores ficam em dia sem digitação, então a manutenção por medidor vence na hora certa.",
+        "wholesale": "Um rastreador em um caminhão alimenta os quilômetros na programação de revisão dele.",
+        "manufacturing": "Um sensor em uma máquina pode alimentar as horas de funcionamento dela."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Alimentar os quilômetros de um caminhão a partir do rastreador para que a revisão dele vença por distância",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Conectar um sensor de horas a uma prensa e ver a última leitura dela",
+          "example": "Fábrica de plásticos · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Desativar um rastreador depois que o veículo é vendido",
+          "example": "Transportadora de entregas · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/work-orders",
+      "question": "Como funcionam os serviços de manutenção?",
+      "title": "Abra um serviço de reparo ou de manutenção, acompanhe-o até o fim e registre quanto custou",
+      "rule": "Um reparo sem registro é pago duas vezes: uma para fazer e outra para descobrir o que foi feito.",
+      "why": "Um serviço de manutenção é um pedido para reparar ou cuidar de um ativo. Você diz o que é preciso, a prioridade e para quando. Você atribui seu técnico ou um prestador externo e agenda. O ativo aparece como em manutenção enquanto o trabalho é feito. Você inclui horas e peças: uma peça do estoque sai pelo que custou. Quando você conclui, o status do ativo volta ao que era. Sua organização pode pedir que o trabalho seja verificado e encerrado.",
+      "steps": [
+        "Clique em Pedir manutenção, nesta página ou nas Ações do ativo, e diga o que é preciso e a prioridade. Uma emergência é aprovada assim que é aberta.",
+        "Clique em Atribuir e escolha um técnico ou prestador. Agendar dá um dia ao serviço.",
+        "Clique em Iniciar o serviço e depois em Incluir horas e Incluir peça conforme o trabalho avança.",
+        "Clique em Concluir com o que foi feito e o estado do ativo. Depois Verificar e Encerrar, onde sua organização pedir."
+      ],
+      "forYou": {
+        "any": "Contabilizar o serviço decide se o trabalho concluído é uma despesa ou se é somado ao ativo como reforma, com os meses de vida que acrescenta.",
+        "wholesale": "Os reparos de caminhões e empilhadeiras são registrados com horas e peças, para você saber quanto custa manter cada um funcionando.",
+        "healthcare": "A manutenção dos equipamentos é registrada com o técnico e o estado depois.",
+        "manufacturing": "Trocar componente substitui uma peça que é um ativo por si mesma, mantendo os dois históricos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Abrir um serviço de emergência para um gerador que parou e atribuir a um prestador externo",
+          "example": "Hotel · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Incluir horas e uma peça do estoque em um reparo de caminhão e ver o custo",
+          "example": "Distribuidora · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Registrar uma reforma que acrescenta 12 meses à vida de uma prensa",
+          "example": "Fábrica de plásticos · Mombasa"
+        },
+        {
+          "for": "healthcare",
+          "text": "Concluir um serviço de manutenção e definir o estado do ativo depois",
+          "example": "Clínica · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/maintenance/schedules",
+      "question": "Por que definir programações de manutenção?",
+      "title": "Abra a manutenção por data ou por uso, antes que algo quebre",
+      "rule": "A manutenção regular custa menos do que uma quebra.",
+      "why": "Uma programação abre um serviço de manutenção a cada tantos dias, ou a cada tantas horas de uso ou quilômetros em um medidor. Você diz o que é feito, com quantos dias de antecedência abrir o serviço, a prioridade e quando foi feito pela última vez. Os serviços que vencem por data são abertos toda manhã. Uma leitura que faz uma programação por medidor vencer abre o serviço dela. Concluir o serviço leva a programação adiante. Você pode pausar, retomar ou encerrar uma programação.",
+      "steps": [
+        "Abra o ativo e clique em Nova programação na aba de manutenção dele.",
+        "Escolha Por data ou Por medidor e diga o que é feito.",
+        "Defina com quantos dias de antecedência abrir o serviço, a prioridade e quando foi feito pela última vez.",
+        "Registre as leituras do medidor com Registrar leitura do medidor. Abrir o serviço agora abre um serviço antes da data dele."
+      ],
+      "forYou": {
+        "any": "Em uma programação por medidor, o dia em que ela vence é calculado a partir das leituras dos últimos 30 dias.",
+        "wholesale": "Faça a revisão dos caminhões a cada 10.000 quilômetros, e não pelo calendário.",
+        "manufacturing": "Faça a revisão das máquinas pelas horas de funcionamento.",
+        "property": "Faça a revisão de elevadores e geradores por data."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Abrir uma revisão a cada 10.000 quilômetros para cada caminhão",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Abrir um serviço anual para cada elevador com 30 dias de antecedência",
+          "example": "Administradora de imóveis · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Fazer a revisão de uma prensa a cada 500 horas de funcionamento e registrar leituras todo dia",
+          "example": "Fábrica de plásticos · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/damage",
+      "question": "Como funciona o informe de danos?",
+      "title": "Diga o que há de errado com um ativo e decida o que fazer",
+      "rule": "Um dano que ninguém informa piora e nunca é reclamado.",
+      "why": "Qualquer pessoa que consiga ver um ativo pode informar um dano e dizer qual é a gravidade. Um dano alto ou crítico pode marcar o ativo e abrir um serviço de reparo, conforme suas configurações. Aqui você abre uma ordem de serviço para o reparo, marca como resolvido ou dispensa. Concluir o serviço de reparo resolve o informe.",
+      "steps": [
+        "Escolha Informar dano nas Ações do ativo e diga o que há de errado e qual é a gravidade.",
+        "Clique em Informar o dano.",
+        "Resolva em Danos: abra uma ordem de serviço, Marque como resolvido ou Dispense.",
+        "Concluir o serviço de reparo resolve o informe."
+      ],
+      "forYou": {
+        "any": "A equipe não precisa de acesso à manutenção para dizer que algo quebrou.",
+        "hotel": "A governança pode informar móveis e eletrodomésticos danificados quarto a quarto.",
+        "education": "Os professores podem informar equipamentos quebrados em uma sala de aula."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Informar uma cabeceira rachada em um quarto e abrir um serviço de reparo",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Informar um projetor quebrado e ver o serviço de reparo ser aberto automaticamente",
+          "example": "Escola · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Dispensar um informe feito por engano, com uma observação",
+          "example": "Escritório · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/warranties",
+      "question": "Por que acompanhar garantias?",
+      "title": "Veja o que está na garantia e o que está para terminar",
+      "rule": "Uma garantia é dinheiro que você pode reclamar, só se souber que ela existe e que não venceu.",
+      "why": "Uma garantia registra, para um ativo, o fornecedor, o que ela cobre e as datas. Esta página mostra a situação de cada uma, e você pode filtrar as que terminam em até 30 ou 90 dias. Os lembretes de garantias que terminam vêm das suas regras de notificação, trinta dias antes por padrão.",
+      "steps": [
+        "Escolha Incluir garantia nas Ações do ativo. Informe o fornecedor, o que ela cobre e as datas.",
+        "Clique em Incluir a garantia.",
+        "Abra Garantias para ver a situação de cada uma.",
+        "Filtre as que terminam em até 30 ou 90 dias."
+      ],
+      "forYou": {
+        "any": "Você descobre que uma garantia está terminando a tempo de reclamar um defeito.",
+        "retail": "Confira o equipamento de uma unidade antes de pagar um reparo.",
+        "healthcare": "Acompanhe as garantias dos equipamentos junto com os contratos de serviço."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Filtrar as garantias que terminam em 30 dias e reclamar antes os defeitos em aberto",
+          "example": "Clínica · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Conferir se um freezer quebrado ainda está na garantia antes de pagar o reparo",
+          "example": "Supermercado · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Incluir uma garantia de dois anos em um notebook no dia em que ele é recebido",
+          "example": "Agência · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/contracts",
+      "question": "Como funcionam os contratos de serviço?",
+      "title": "Registre quem faz a manutenção de quê e quando o contrato termina",
+      "rule": "Um contrato de serviço só vale o que cobre, então você precisa saber quais ativos estão nele.",
+      "why": "Um contrato de serviço é um acordo com um prestador para fazer a manutenção de ativos. Você clica em Novo contrato, abre-o e adiciona os ativos que ele cobre. Os lembretes de contratos que terminam vêm das suas regras de notificação.",
+      "steps": [
+        "Clique em Novo contrato em Contratos de serviço.",
+        "Abra-o e adicione os ativos que ele cobre.",
+        "Fique de olho nos contratos que terminam, para renovar a tempo.",
+        "Veja a página de um ativo para saber o que o cobre."
+      ],
+      "forYou": {
+        "any": "Você vê de uma vez se um ativo está em um contrato antes de abrir um reparo.",
+        "healthcare": "Os contratos de manutenção de equipamentos podem cobrir muitos ativos de uma sala.",
+        "property": "Elevadores, geradores e ar-condicionado estão em contratos que você pode renovar a tempo."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Adicionar todos os elevadores de um prédio a um só contrato de serviço",
+          "example": "Administradora de imóveis · Lagos"
+        },
+        {
+          "for": "healthcare",
+          "text": "Conferir se um aparelho de raio X está coberto antes de pedir um reparo",
+          "example": "Clínica · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Renovar um contrato antes da data de término, depois do lembrete",
+          "example": "Escritório · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/construction",
+      "question": "O que é Em construção?",
+      "title": "Reúna o custo de um ativo que você está construindo e depois comissione-o",
+      "rule": "Um ativo que você constrói tem um custo espalhado por muitas faturas e saídas de estoque. Você precisa de tudo.",
+      "why": "Um ativo em construção reúne o estoque, as faturas de fornecedores e o trabalho que entram nele. O estoque que sai para ele é tomado pelo que custou. Uma fatura de fornecedor lançada passa o valor dela das compras para o ativo. Pode-se adicionar um componente onde uma parte deve ter vida útil própria. Ele nunca é depreciado antes de ser comissionado. Os serviços de manutenção nele e o que uma ordem de produção fabrica para ele entram no custo.",
+      "steps": [
+        "Clique em Iniciar um ativo e diga o que está sendo construído, a categoria e onde.",
+        "Clique em Dar saída de estoque para ele para os materiais que ele usa.",
+        "Clique em Reunir uma fatura de fornecedor para uma fatura lançada que pertence a ele e em Incluir componente para cada parte com vida útil própria.",
+        "Clique em Comissionar com o dia em que ele entra em operação."
+      ],
+      "forYou": {
+        "any": "O custo final inclui tudo o que entrou, então a depreciação dele está certa desde o primeiro dia.",
+        "construction": "Use para um prédio, um pátio ou um equipamento que você constrói para si mesmo.",
+        "manufacturing": "Use para uma máquina ou linha que você mesmo constrói, com ordens de produção que fabricam peças para ela.",
+        "property": "Use para uma reforma ou instalação que você capitaliza."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Reunir cimento, faturas e mão de obra em um escritório de obra que você constrói para si mesmo e depois comissioná-lo",
+          "example": "Construtora · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Construir uma linha de embalagem, reunir as faturas de fornecedores e comissioná-la no dia em que ela começa a funcionar",
+          "example": "Processadora de alimentos · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Reunir o custo de uma instalação e adicionar o elevador como um componente com vida útil própria",
+          "example": "Proprietário de imóveis · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/acquisition",
+      "question": "Como coloco mercadorias em operação?",
+      "title": "Transforme mercadorias recebidas ou estoque em ativos pelo que custaram",
+      "rule": "O que você compra para usar deve estar na contabilidade como ativo, e não como estoque ou despesa.",
+      "why": "Entrada em operação lista as mercadorias recebidas que ainda faltam entrar em operação. Para cada linha você diz quantas unidades, e uma linha aparece para cada uma: número de série, etiqueta, local, responsável e estado. Cada unidade vira um ativo, com sua parte do custo, e o custo passa para o imobilizado na contabilidade. Você pode colocar três de dez em operação e deixar sete no estoque. Um ativo que custa menos que seu limite de capitalização é lançado como despesa: acompanhado, nunca depreciado.",
+      "steps": [
+        "Abra Entrada em operação e veja as mercadorias recebidas que ainda faltam entrar em operação.",
+        "Escolha Colocar em operação na linha do recebimento, ou Colocar estoque em operação para mercadorias que já estão na prateleira.",
+        "Diga quantas unidades e depois preencha o número de série, a etiqueta, o local, o responsável e o estado de cada uma.",
+        "Clique em Colocar em operação."
+      ],
+      "forYou": {
+        "any": "A página de um ativo pode rastreá-lo até o recebimento de mercadorias, o pedido, o fornecedor e a fatura.",
+        "retail": "Compre dez caixas e coloque cada um em operação com a sua unidade.",
+        "services": "Compre notebooks e coloque cada um em operação com a pessoa que o recebe.",
+        "manufacturing": "Compre máquinas e coloque-as em operação por linha."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Receber dez notebooks e colocar cada um em operação com o nome de uma pessoa e o número de série",
+          "example": "Agência · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Colocar três de dez cadeiras recebidas em operação e deixar sete no estoque",
+          "example": "Escritório · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Colocar leitores novos em operação em três unidades de uma só vez",
+          "example": "Rede de lojas · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/depreciation",
+      "question": "O que a depreciação faz?",
+      "title": "Calcule quanto cada ativo perdeu de valor neste mês e lance um único lançamento",
+      "rule": "Os equipamentos se desgastam. Sua contabilidade deve mostrá-los perdendo valor ao longo da vida útil.",
+      "why": "A depreciação distribui o custo de um ativo ao longo da vida útil dele. Uma rodada calcula a perda de cada ativo em um mês: o valor antes, o montante e o valor depois, como um rascunho com uma linha por ativo. Quem revisa é outra pessoa, que não a que gerou a rodada, se suas configurações pedirem. Lançar faz um lançamento equilibrado com a data do último dia do mês e reduz o valor de cada ativo. Os meses são gerados em ordem.",
+      "steps": [
+        "Clique em Gerar rodada, escolha o mês e clique em Gerar a rodada.",
+        "Espere o cálculo. A rodada vira um rascunho com uma linha por ativo.",
+        "Clique em Revisar.",
+        "Clique em Lançar no razão."
+      ],
+      "forYou": {
+        "any": "Se os ativos mudaram depois que a rodada foi gerada, ela é recusada. Clique em Cancelar a rodada e gere de novo. Suas configurações podem gerar a rodada sozinhas a cada mês.",
+        "manufacturing": "As máquinas seguem o método e a vida útil da classe delas, então cada linha é calculada pelas mesmas regras.",
+        "services": "Notebooks e celulares perdem valor na mesma rodada que o resto."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gerar a rodada do mês, revisar e lançar um único lançamento",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancelar uma rodada depois que um ativo novo é registrado e gerar de novo",
+          "example": "Agência · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Revisar um rascunho em que uma linha é muito maior que as outras e encontrar o ativo que foi reavaliado",
+          "example": "Fábrica de plásticos · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/valuations",
+      "question": "O que é uma avaliação?",
+      "title": "Registre que um ativo vale mais ou menos do que a contabilidade diz",
+      "rule": "Se um ativo vale menos do que sua contabilidade diz, ou mais, a contabilidade deve dizer isso, depois que alguém aprovar.",
+      "why": "Uma avaliação registra um novo valor para um ativo. O tipo pode ser reavaliação, perda de valor ou ajuste, com o motivo. Com uma política de aprovação, ela espera por um aprovador. Depois de aprovada, a diferença é lançada. A depreciação a partir do mês seguinte é calculada sobre o novo valor.",
+      "steps": [
+        "Clique em Reavaliar ou reduzir o valor de um ativo, ou use a aba de valor do ativo.",
+        "Escolha o tipo, informe o novo valor e o motivo. O motivo pode ser formatado e mencionar um colega.",
+        "Clique em Pedir a avaliação.",
+        "Ela é aprovada pelo aprovador, ou na hora quando não há política, e lançada."
+      ],
+      "forYou": {
+        "any": "O motivo fica guardado com a avaliação, então qualquer pessoa pode ver por que o valor mudou.",
+        "property": "Registre a reavaliação de um prédio.",
+        "manufacturing": "Registre uma perda de valor em uma máquina que não é mais usada."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Aumentar o valor de um prédio depois de uma avaliação independente e lançar a diferença",
+          "example": "Proprietário de imóveis · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Reduzir o valor de uma máquina danificada em um incêndio e lançar a perda",
+          "example": "Fábrica · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ajustar um valor que se mostrou errado depois de uma contagem",
+          "example": "Distribuidora · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/insurance",
+      "question": "Como funciona o seguro dos ativos?",
+      "title": "Registre uma apólice, inclua ativos nela e acompanhe um sinistro até o pagamento",
+      "rule": "Uma perda sem seguro sai do seu bolso. Um sinistro aberto sem registros é lento.",
+      "why": "Uma apólice registra a seguradora, o número da apólice, a cobertura, o prêmio, as datas e a franquia. Você inclui nela cada ativo que ela cobre. Um sinistro começa com o que aconteceu e quanto, e passa por enviado, em análise, aprovado, pago e encerrado. Você inclui o número do sinistro na seguradora na etapa de análise e o pagamento quando ele é pago. O dinheiro de um sinistro pago é registrado como um recibo em Finanças. Um lembrete é enviado trinta dias antes de uma apólice vencer.",
+      "steps": [
+        "Clique em Registrar apólice e informe os dados dela.",
+        "Abra a apólice e clique em Incluir um ativo nesta apólice para cada ativo que ela cobre.",
+        "Clique em Abrir sinistro quando algo acontecer, com o que foi e quanto.",
+        "Clique em Avançar conforme ele anda."
+      ],
+      "forYou": {
+        "any": "Um ativo perdido ou roubado pode citar um sinistro de seguro, e a papelada fica em um só lugar.",
+        "wholesale": "Inclua veículos e equipamentos de movimentação de estoque em uma apólice e reclame danos de acidente.",
+        "property": "Inclua elevadores, geradores e instalações em uma apólice do prédio."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Incluir todos os caminhões em uma apólice de frota e abrir um sinistro depois de um acidente",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Registrar uma apólice de um prédio com a franquia e a data de vencimento",
+          "example": "Administradora de imóveis · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Levar um sinistro até pago e registrar o pagamento",
+          "example": "Agência · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/budgets",
+      "question": "Por que definir orçamentos de capital?",
+      "title": "Decida o que pode ser gasto com ativos novos a cada ano, por categoria",
+      "rule": "Se você não define um limite para o que gasta com equipamentos, só descobre depois que o dinheiro acabou.",
+      "why": "Um orçamento de capital é o que pode ser gasto com ativos novos em um ano, por categoria. Esta página o mostra ao lado do que foi adquirido, do que resta, da parte usada, do que custaria substituir os ativos que chegam ao fim da vida útil e do orçamento próprio das finanças. Escolha o ano e clique em Definir orçamento.",
+      "steps": [
+        "Escolha o ano.",
+        "Clique em Definir orçamento e informe um valor para uma categoria.",
+        "Leia a tabela: Orçamento, Adquirido, Restante, Usado, A repor e Orçamento financeiro.",
+        "Volte a ela conforme os ativos entram em operação."
+      ],
+      "forYou": {
+        "any": "Você vê quanto do orçamento de equipamentos já foi usado e quanto a substituição dos ativos mais antigos acrescentaria.",
+        "wholesale": "Faça o orçamento de caminhões e equipamentos de movimentação por ano.",
+        "healthcare": "Faça o orçamento de equipamentos por categoria."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Definir o orçamento de equipamentos de TI do próximo ano e acompanhar enquanto ele se enche com a entrada dos notebooks em operação",
+          "example": "Agência · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Comparar o orçamento de veículos com o que custaria substituir os caminhões mais antigos",
+          "example": "Distribuidora · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Ver o que resta no orçamento de móveis antes de reformar um escritório",
+          "example": "Escritório · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/replacement",
+      "question": "O que é o plano de substituição?",
+      "title": "Veja quais ativos têm o argumento mais forte para serem substituídos e quanto isso custaria",
+      "rule": "Substituir um ativo tarde demais custa reparos e paradas. Substituir cedo demais desperdiça dinheiro.",
+      "why": "Cada ativo recebe uma nota de 0 a 100 pela idade em relação à vida útil, pelo que custou manter, pelo tempo fora de uso, pelo estado, pela garantia e pelo valor contábil. Os que estão no limite da sua organização ou acima dele são recomendados. A página mostra os motivos e o custo de substituí-los, por ano. Você pode mostrar todos os ativos avaliados.",
+      "steps": [
+        "Abra Plano de substituição e veja quantos são recomendados.",
+        "Leia a nota de cada ativo e o porquê.",
+        "Leia quanto custa substituí-los: os que já passaram da vida útil e depois ano a ano.",
+        "Marque Mostrar todos os ativos avaliados para ver o resto."
+      ],
+      "forYou": {
+        "any": "É um guia com motivos, não um veredito. Quem decide é você.",
+        "wholesale": "Encontre os caminhões que custam mais para manter funcionando do que valem.",
+        "manufacturing": "Encontre as máquinas que passam mais tempo fora de uso do que trabalhando."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Encontrar as vans com alto custo de reparo e planejar a substituição delas em dois anos",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ler os motivos por trás da nota de um ativo antes de aprovar uma compra",
+          "example": "Escritório · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ver quanto custaria substituir as prensas mais antigas ano a ano",
+          "example": "Fábrica de plásticos · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/verification",
+      "question": "Como funcionam as contagens?",
+      "title": "Confira se os ativos estão onde o registro diz, à mão ou lendo as etiquetas",
+      "rule": "Um registro que ninguém confere se afasta da realidade.",
+      "why": "Uma contagem é planejada para uma localidade, um local, uma categoria ou uma classe. Os ativos que o registro espera encontrar ali aparecem na lista. Você registra o que foi encontrado para cada ativo ou lê as etiquetas. O que é encontrado onde deveria estar fica verificado, e o que é encontrado em outro lugar é movido. Você marca o restante como desaparecido e resolve cada diferença: corrigir o registro, informar como desaparecido, informar dano ou aceitar. A contagem só encerra quando nada está pendente.",
+      "steps": [
+        "Clique em Planejar uma contagem e escolha o que contar.",
+        "Clique em Iniciar a contagem.",
+        "Registre o que foi encontrado ou leia as etiquetas.",
+        "Clique em Marcar o restante como desaparecido, resolva cada diferença e encerre a contagem."
+      ],
+      "forYou": {
+        "any": "Os achados do celular esperam em Achados em campo. Aceitar corrige o registro; Deixar de lado mantém como está.",
+        "hotel": "Conte cada andar separadamente.",
+        "education": "Conte cada sala de aula e cada laboratório.",
+        "retail": "Conte cada unidade."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Contar os móveis andar por andar na primeira segunda-feira do trimestre",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Ler todos os computadores de um laboratório e marcar o restante como desaparecido",
+          "example": "Escola · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Contar os equipamentos de cada unidade e informar dois leitores como desaparecidos",
+          "example": "Rede de lojas · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Encerrar uma contagem depois de resolver todas as diferenças",
+          "example": "Escritório · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/utilisation",
+      "question": "O que a utilização mostra?",
+      "title": "Veja quanto cada ativo foi usado em um medidor e quanto do tempo ele ficou fora de uso",
+      "rule": "Um ativo parado custa dinheiro. Um ativo usado demais se desgasta cedo.",
+      "why": "Utilização mostra o que cada ativo com medidor usou nos últimos 30, 90 ou 180 dias, a partir das leituras dele, e a parte do período em que esteve disponível. A última leitura e o tempo fora de uso aparecem.",
+      "steps": [
+        "Escolha o medidor e o período.",
+        "Leia o uso de cada ativo, a última leitura e o tempo fora de uso.",
+        "Registre leituras na página de um ativo se algumas estiverem faltando.",
+        "Use o que viu para decidir onde mover, reparar ou desativar."
+      ],
+      "forYou": {
+        "any": "Os ativos sem leituras nesse medidor não aparecem, então registre as leituras primeiro.",
+        "wholesale": "Compare os quilômetros de cada caminhão.",
+        "construction": "Compare as horas de máquina entre as obras."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Comparar os quilômetros rodados por cada caminhão em 90 dias e revezar o mais usado",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Encontrar uma escavadeira com poucas horas e movê-la para onde ela é necessária",
+          "example": "Construtora · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Encontrar um ativo fora de uso durante metade do período e decidir se vale manter",
+          "example": "Escritório · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/floor",
+      "question": "O que são achados em campo?",
+      "title": "Revise o que o celular enviou do campo",
+      "rule": "O registro nunca é alterado em silêncio. Quem conta com o celular envia achados, e alguém os aceita.",
+      "why": "Achados em campo são o que o aplicativo de celular enviou: confirmações, leituras e informes de dano. Uma confirmação que difere do registro espera aqui para ser aceita, o que corrige o registro, ou deixada de lado. Cada um mostra o ativo, o que foi enviado, quem enviou e quem decidiu.",
+      "steps": [
+        "Abra Achados em campo e filtre por status ou tipo.",
+        "Leia o que foi enviado em comparação com o registro.",
+        "Escolha Aceitar para corrigir o registro, ou Deixar de lado.",
+        "Veja quem decidiu."
+      ],
+      "forYou": {
+        "any": "O registro só muda quando uma pessoa diz que sim.",
+        "hotel": "A governança conta os quartos no celular e você revisa as diferenças.",
+        "construction": "A equipe da obra confirma as máquinas e informa as leituras."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Aceitar um achado de que uma cadeira está em outro quarto e deixar o registro movê-la",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Deixar de lado um achado enviado da obra errada",
+          "example": "Construtora · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Aceitar uma leitura de medidor enviada do celular",
+          "example": "Distribuidora · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/returns",
+      "question": "Como funcionam as devoluções de desligados?",
+      "title": "Liste tudo o que quem está saindo tem em mãos e receba cada item de volta",
+      "rule": "Quando alguém sai, a empresa não deveria ter de correr atrás da pessoa por causa de um notebook.",
+      "why": "Um checklist abre sozinho quando um funcionário que tem ativos é marcado como desligado em Pessoas. Você também pode abrir um à mão. Receba cada ativo conforme ele chega. Para um que não volta, informe como não devolvido ou escolha Não pedir de volta, com um motivo. Encerre o checklist quando nada mais estiver para voltar.",
+      "steps": [
+        "Um checklist abre quando um funcionário é marcado como desligado, ou clique em Abrir um checklist.",
+        "Clique em Receber de volta em cada ativo conforme ele volta.",
+        "Escolha Não devolvido: informar ou Não pedir de volta, com um motivo.",
+        "Clique em Encerrar o checklist."
+      ],
+      "forYou": {
+        "any": "Você sabe no último dia o que foi devolvido e o que não foi.",
+        "services": "Receba de volta notebooks, celulares e crachás de acesso.",
+        "retail": "Receba de volta as chaves do caixa e os coletores de dados."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Receber de volta um notebook, um celular e um carregador e encerrar o checklist",
+          "example": "Agência · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Informar um notebook não devolvido e deixar que ele seja baixado",
+          "example": "Escritório · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Receber de volta um leitor portátil de uma operadora de caixa que está saindo",
+          "example": "Rede de lojas · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/losses",
+      "question": "Como informo um ativo perdido?",
+      "title": "Marque um ativo como desaparecido, registre a apuração e encerre como encontrado ou baixado",
+      "rule": "Uma perda precisa de um registro: quando, onde e o que foi feito.",
+      "why": "Um informe diz quando aconteceu, onde o ativo foi visto pela última vez e o número do boletim de ocorrência, se houver. Você registra a apuração conforme souber mais. Você resolve como encontrado ou baixado. Uma perda baixada pode citar um sinistro de seguro. Retirar cancela um informe feito por engano.",
+      "steps": [
+        "Clique em Informar ativo perdido ou roubado e informe os dados.",
+        "Clique em Registrar a apuração conforme souber mais.",
+        "Clique em Resolver e escolha encontrado ou baixado.",
+        "Clique em Resolver o informe."
+      ],
+      "forYou": {
+        "any": "Um ativo baixado sai do registro com a perda anotada.",
+        "wholesale": "Informe uma empilhadeira roubada e anote o sinistro."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Informar um notebook roubado com o número do boletim de ocorrência",
+          "example": "Agência · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Resolver um paleteiro desaparecido como encontrado em outro depósito",
+          "example": "Distribuidora · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Retirar um informe feito no ativo errado",
+          "example": "Escritório · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/reinstatements",
+      "question": "O que é uma reintegração?",
+      "title": "Coloque um ativo desativado de volta em operação, com aprovação",
+      "rule": "Trazer algo de volta deve ser uma decisão, não uma edição.",
+      "why": "Um ativo desativado, ou aguardando descarte, volta a ser usado só por uma reintegração aprovada. Você pede na aba de valor do ativo e ela é aprovada. Um ativo que teve baixa ou foi baixado por perda não volta. Uma reintegração pode ser cancelada.",
+      "steps": [
+        "Abra a aba de valor do ativo e clique em Colocar de volta em operação.",
+        "Diga por quê e com qual status ele volta.",
+        "Espere o aprovador.",
+        "Veja aqui todos os pedidos."
+      ],
+      "forYou": {
+        "any": "O motivo e a decisão ficam no ativo.",
+        "manufacturing": "Traga de volta uma máquina guardada para uma temporada de muito movimento."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Colocar de volta em operação uma prensa guardada para um pedido grande",
+          "example": "Fábrica de plásticos · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancelar uma reintegração pedida para o ativo errado",
+          "example": "Escritório · Nairobi"
+        },
+        {
+          "for": "services",
+          "text": "Trazer de volta um notebook reserva depois de um reparo",
+          "example": "Agência · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/disposals",
+      "question": "Como funcionam as baixas?",
+      "title": "Venda, sucateie ou doe um ativo, com aprovação, e lance o ganho ou a perda",
+      "rule": "Vender um ativo por menos que o valor contábil é uma perda, e por mais é um ganho. A contabilidade deve mostrar qual.",
+      "why": "Uma baixa registra como e por que um ativo sai: venda, sucata, doação, devolução e assim por diante, e quanto você espera receber. O ativo aparece como aguardando descarte. Uma inspeção pode ser registrada antes, se suas configurações pedirem. Depois de aprovada, você a executa com o valor obtido, e o ganho ou a perda é lançado. Uma baixa pode ser cancelada antes de ser executada.",
+      "steps": [
+        "Clique em Dar baixa em um ativo, ou em Dar baixa na aba de valor do ativo.",
+        "Escolha como e por quê e diga quanto você espera receber.",
+        "Registre a inspeção se suas configurações pedirem.",
+        "Clique em Executar, com o valor obtido."
+      ],
+      "forYou": {
+        "any": "Um ativo também pode ser devolvido ao estoque como Usado, com um grau, para ser vendido de novo.",
+        "retail": "Venda equipamentos antigos e veja o ganho ou a perda.",
+        "wholesale": "Venda um caminhão desativado e registre o valor obtido."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Vender um caminhão desativado por menos que o valor contábil e lançar a perda",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Sucatear uma impressora quebrada e registrar que ela não rendeu nada",
+          "example": "Escritório · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Devolver uma furadeira usada ao estoque como Usado, grau B",
+          "example": "Construtora · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/ask",
+      "question": "Como funciona Perguntar ao registro?",
+      "title": "Faça uma pergunta com suas palavras e receba uma resposta do seu próprio registro",
+      "rule": "Nem todo mundo sabe qual relatório tem a resposta.",
+      "why": "Você digita uma pergunta, como quais garantias terminam nos próximos 60 dias. O provedor de IA da sua organização só escolhe qual pergunta o registro responde. Ele nunca vê seus ativos. A resposta é calculada como você, dentro do que você pode ver. Se nenhum provedor estiver configurado, um administrador escolhe um em Integrações.",
+      "steps": [
+        "Digite uma pergunta.",
+        "Leia a resposta.",
+        "Abra O que o registro encontrou para ver o detalhe.",
+        "Veja qual pergunta o registro respondeu."
+      ],
+      "forYou": {
+        "any": "Você recebe uma resposta dentro das suas próprias permissões e localidades.",
+        "healthcare": "Pergunte quais equipamentos não têm contrato de serviço."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Perguntar quais garantias terminam nos próximos 60 dias",
+          "example": "Clínica · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Perguntar quais ativos estão desaparecidos",
+          "example": "Escritório · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Perguntar quanto foi orçado para ativos novos e quanto já foi gasto",
+          "example": "Distribuidora · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/predictions",
+      "question": "O que as previsões mostram?",
+      "title": "Veja quais ativos têm mais chance de falhar em seguida e quando os serviços vencem",
+      "rule": "Planejar uma falha com antecedência custa menos do que reagir a ela.",
+      "why": "As previsões olham o que o registro já tem. Elas ordenam os ativos com mais chance de falhar em seguida, com os motivos e quando a próxima falha é esperada, mostram quando os serviços por medidor vencem no ritmo em que os medidores avançam e mostram quanto vai custar substituir ativos envelhecidos, ano a ano, em comparação com os orçamentos de capital. Cada uma é uma regra prática com seus motivos: uma data para planejar, nunca uma promessa.",
+      "steps": [
+        "Leia Mais prováveis de falhar, com os motivos e a data esperada.",
+        "Marque Mostrar também risco baixo para ver o resto.",
+        "Leia quando os serviços por medidor vencem.",
+        "Leia o custo de substituir os ativos envelhecidos, por ano."
+      ],
+      "forYou": {
+        "any": "Uma data para planejar, nunca uma promessa.",
+        "wholesale": "Planeje a revisão dos caminhões antes da temporada de muito movimento.",
+        "manufacturing": "Planeje a parada das máquinas antes de uma quebra."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Fazer a revisão dos caminhões com mais chance de falhar antes da temporada de muito movimento",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Planejar a parada de uma prensa que falha a cada 90 dias, mais ou menos",
+          "example": "Fábrica de plásticos · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Ver quando os serviços por medidor vão vencer no mês que vem",
+          "example": "Transportadora de entregas · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/anomalies",
+      "question": "O que são anomalias?",
+      "title": "Veja o que a verificação noturna encontrou que merece um olhar",
+      "rule": "Um problema percebido cedo custa menos do que um percebido tarde.",
+      "why": "Uma verificação noturna encontra coisas como um ativo movido com muita frequência, custos fora da curva, uma contagem que não bateu, um medidor que deu um salto, um rastreador que ficou mudo ou mais combustível do que cabe em um tanque. Um achado fica até alguém deixá-lo de lado (o registro está certo) ou resolvê-lo (algo foi feito). Você pode verificar agora.",
+      "steps": [
+        "Abra Anomalias e filtre por status ou tipo.",
+        "Leia o achado, a gravidade e o detalhe.",
+        "Escolha Registrar o que foi feito ou Deixar de lado: o registro está certo.",
+        "Clique em Verificar agora para rodar a verificação."
+      ],
+      "forYou": {
+        "any": "Você vê coisas estranhas que não teria procurado.",
+        "wholesale": "Um abastecimento maior do que o tanque é apontado.",
+        "construction": "Uma máquina movida muitas vezes é apontada."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Conferir um abastecimento apontado como maior do que o tanque comporta",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Olhar uma máquina movida quatro vezes em uma semana",
+          "example": "Construtora · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Deixar de lado um achado depois de conferir que o registro está certo",
+          "example": "Escritório · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/documents",
+      "question": "O que são documentos lidos?",
+      "title": "Faça uma fatura, uma garantia ou um certificado de seguro ser lido e virar campos",
+      "rule": "Digitar dados de um papel é lento e sujeito a erro.",
+      "why": "Uma fatura, uma garantia ou um certificado de seguro é lido e vira campos pelo provedor de IA da sua organização. O que foi lido é só uma proposta até alguém conferir e aceitar, ou rejeitar. Você cola o texto de um documento e vê o que ele diz.",
+      "steps": [
+        "Cole o texto de um documento.",
+        "Leia o que foi lido.",
+        "Escolha Revisar e aceitar ou Rejeitar.",
+        "Filtre por status ou tipo."
+      ],
+      "forYou": {
+        "any": "Nada é salvo até uma pessoa aceitar.",
+        "healthcare": "Leia o certificado de garantia de um equipamento e transforme em campos.",
+        "property": "Leia um certificado de seguro e transforme em uma apólice."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Colar uma garantia e aceitar o que foi lido",
+          "example": "Escritório · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Ler um certificado de seguro e corrigir a data de término antes de aceitar",
+          "example": "Administradora de imóveis · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Rejeitar um documento lido do fornecedor errado",
+          "example": "Distribuidora · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/photo-checks",
+      "question": "O que são fotos verificadas?",
+      "title": "Confira se uma foto de contagem é utilizável e não é uma cópia",
+      "rule": "Uma foto tirada em uma contagem só serve de prova se estiver nítida e pertencer àquele ativo.",
+      "why": "A página confere se uma imagem é grande o bastante, está em foco, não está escura demais nem desbotada e não é cópia de uma já enviada para outro ativo. Nada muda no ativo. As fotos enviadas do campo são conferidas no momento do envio, e as que precisam de um segundo olhar aparecem na lista.",
+      "steps": [
+        "Informe o número do ativo e escolha a foto.",
+        "Leia o veredito.",
+        "Se ela coincide com uma imagem enviada para outro ativo, você é avisado qual.",
+        "Filtre por veredito."
+      ],
+      "forYou": {
+        "any": "Os revisores olham só as imagens que precisam de um segundo olhar.",
+        "hotel": "Confira as fotos de quartos tiradas em uma contagem."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Conferir uma foto tirada em uma contagem e descobrir que ela coincide com a de outro ativo",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Revisar as imagens marcadas como precisando de um segundo olhar",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Confirmar que uma imagem nítida está boa",
+          "example": "Escritório · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/assets/categories",
+      "question": "Por que definir categorias?",
+      "title": "Agrupe os ativos e dê a cada grupo a vida útil, o método e as contas de que um ativo novo parte",
+      "rule": "Todo ativo de um tipo deve ser configurado do mesmo jeito, uma só vez.",
+      "why": "Uma categoria agrupa ativos, como equipamentos de TI, e pode ficar dentro de outra. Ela define a vida útil, o método de depreciação e o valor residual (o que sobra no fim da vida útil), e as contas contábeis de custo, depreciação acumulada e despesa de depreciação. Uma categoria sem valores usa os da categoria principal. Você pode exigir um número de série para todo ativo dela.",
+      "steps": [
+        "Adicione uma categoria com um código. Coloque-a dentro de outra, se for preciso.",
+        "Informe a vida útil, o método e o valor residual.",
+        "Escolha as contas contábeis dela, ou deixe com as contas de lançamento da organização.",
+        "Marque Todo ativo precisa de número de série se ela deve sempre ter um."
+      ],
+      "forYou": {
+        "any": "Os ativos novos são preenchidos a partir da categoria, então ninguém digita de novo.",
+        "retail": "TI, instalações e veículos são categorias típicas.",
+        "construction": "Equipamentos, veículos e ferramentas são categorias típicas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Criar Equipamentos de TI com Computadores dentro e dar aos computadores uma vida útil de três anos",
+          "example": "Agência · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Criar Veículos e Equipamentos com as contas contábeis deles",
+          "example": "Construtora · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Exigir número de série para eletrônicos",
+          "example": "Rede de lojas · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/classes",
+      "question": "O que é uma classe de ativos?",
+      "title": "Defina uma só vez as regras de um tipo de ativo, como notebooks",
+      "rule": "A vida útil e a depreciação de um notebook não mudam de um notebook para o outro.",
+      "why": "Uma classe guarda as regras de um tipo de ativo: vida útil, método, valor residual, o custo a partir do qual ele é capitalizado (abaixo disso o item é despesa) e com que frequência é contado. Os valores de uma classe prevalecem sobre os da categoria dela.",
+      "steps": [
+        "Adicione uma classe com um nome e um código.",
+        "Escolha a categoria dela.",
+        "Informe a vida útil, o método, o valor residual, o custo a partir do qual é capitalizada e a frequência de contagem.",
+        "Desative-a quando não for mais usada."
+      ],
+      "forYou": {
+        "any": "Os ativos dessa classe começam com a vida útil e o método certos.",
+        "services": "Crie notebooks, celulares e monitores.",
+        "wholesale": "Crie empilhadeiras e vans de entrega."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Criar uma classe Notebook contada a cada 12 meses",
+          "example": "Agência · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Criar uma classe Empilhadeira com vida útil maior que a de uma van",
+          "example": "Distribuidora · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Definir o custo abaixo do qual um item é despesa",
+          "example": "Escritório · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/statuses",
+      "question": "O que são status de ativos?",
+      "title": "Adicione sua própria palavra para o que está acontecendo com um ativo",
+      "rule": "Sua equipe tem palavras próprias para o estado de um ativo, e o registro deve usá-las sem quebrar suas regras.",
+      "why": "Existem status nativos, e você pode adicionar os seus, como Emprestado a um cliente. Cada um dos seus se comporta como um dos status nativos em uso, então as regras continuam valendo: um ativo que teve baixa nunca é atribuído, seja qual for o nome. Quais status nativos as pessoas podem escolher é definido em Configurações, Ativos.",
+      "steps": [
+        "Leia os status nativos.",
+        "Adicione um status com um nome.",
+        "Escolha com qual status nativo ele se comporta.",
+        "O registro e os relatórios dele o contam como esse."
+      ],
+      "forYou": {
+        "any": "Suas próprias palavras, sem perder as regras.",
+        "events": "Use No local ou Guardado."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Adicionar Emprestado a um cliente, que se comporta como atribuído",
+          "example": "Agência · Nairobi"
+        },
+        {
+          "for": "events",
+          "text": "Adicionar Guardado, que se comporta como disponível",
+          "example": "Empresa de eventos · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Adicionar Aguardando peças, que se comporta como em manutenção",
+          "example": "Distribuidora · Accra"
+        }
+      ]
+    }
+  ]
+}

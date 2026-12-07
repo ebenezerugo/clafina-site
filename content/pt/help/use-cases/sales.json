@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "Por que usar Vendas?",
+    "title": "Toda venda é uma promessa, depois uma dívida, depois dinheiro no banco",
+    "rule": "Um cliente só deve a você o que você consegue comprovar: o que ele pediu, o que você entregou e o que você cobrou. Sem esse registro documental, o dinheiro é difícil de cobrar e o fisco não tem motivo para acreditar nos seus números.",
+    "why": "Vendas guarda cada etapa de uma venda como um documento próprio, para que nada seja combinado de memória. Um preço que você ofereceu (um orçamento) vira um pedido, o pedido vira uma entrega e uma fatura, e a fatura é encerrada por um recibo quando o dinheiro entra.",
+    "steps": [
+      "Você oferece um preço com um orçamento, ou começa direto por um pedido de venda ou por uma fatura.",
+      "Cada documento começa como um rascunho que você pode alterar. Depois de contabilizado, você o cancela ou o estorna, para que o registro continue honesto.",
+      "Contabilizar uma fatura registra na hora, na sua contabilidade, o que o cliente deve a você e o imposto sobre isso.",
+      "Quando o dinheiro entra, um recibo paga a fatura, e o saldo do cliente diminui."
+    ],
+    "forYou": {
+      "any": "{name} vê, a qualquer momento, quem lhe deve dinheiro, referente a quê e desde quando, em {places}, em {currency}.",
+      "retail": "A maior parte das suas vendas acontece no caixa e é contabilizada automaticamente. Use Vendas para o que o caixa não cobre: pedidos para entrega, vendas a prazo para clientes frequentes e reembolsos.",
+      "wholesale": "Seus clientes são outras empresas que compram a prazo. Vendas transforma cada pedido em uma nota de entrega e uma fatura com o preço combinado para aquele cliente, e mostra quem está atrasado antes de você fornecer a ele de novo.",
+      "restaurant": "As vendas nas mesas e no balcão passam pelo caixa. Use Vendas para serviços de buffet, contas de empresas que pagam por mês e reservas de eventos que pedem um sinal antes.",
+      "hotel": "As diárias são cobradas na conta do hóspede. Vendas serve para reservas de grupo, contas de empresas e pacotes de congresso faturados a uma empresa.",
+      "construction": "Você fatura por etapas. Vendas guarda a pró-forma do adiantamento e, depois, uma fatura para cada etapa da obra, para que o cliente pague conforme o que foi combinado.",
+      "healthcare": "Os pacientes costumam pagar na recepção. Vendas serve para as contas enviadas a empresas e seguradoras que pagam depois, para você acompanhar cada uma.",
+      "services": "Você vende tempo e conhecimento. Faça o orçamento do trabalho, fature quando ele terminar ou todo mês com uma fatura recorrente, e veja quais clientes não pagaram.",
+      "manufacturing": "Os pedidos costumam vir antes de as mercadorias serem fabricadas. Um pedido de venda guarda a promessa do cliente enquanto a produção corre, e depois vira a entrega e a fatura."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Envie um orçamento por link e transforme-o em pedido com um clique quando o cliente disser sim.", "example": "Qualquer negócio · Lagos" },
+      { "for": "any", "text": "Configure uma fatura recorrente para uma mensalidade, para que ninguém precise lembrar de enviá-la.", "example": "Prestador de serviços · Abuja" },
+      { "for": "wholesale", "text": "Dê a cada cliente atacadista um limite de crédito e veja os pedidos que passariam dele antes de serem confirmados.", "example": "Distribuidora · Onitsha" },
+      { "for": "construction", "text": "Peça um adiantamento de mobilização em uma fatura pró-forma antes de o trabalho começar na obra.", "example": "Construtora · Port Harcourt" },
+      { "for": "restaurant", "text": "Fature a uma empresa, em uma única fatura, os almoços da equipe que ela pediu ao longo do mês.", "example": "Restaurante · Victoria Island" },
+      { "for": "retail", "text": "Receba por telefone um pedido para entrega e fature quando o entregador o passar ao cliente.", "example": "Loja de eletrônicos · Ikeja" },
+      { "for": "hotel", "text": "Fature um pacote de congresso à empresa que o reservou, com um sinal antes.", "example": "Hotel · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "Por que enviar faturas daqui?",
+      "title": "Uma fatura é o documento que diz o que um cliente deve e por quê",
+      "rule": "Um cliente só é obrigado a pagar o que foi combinado e cobrado, e o fisco espera que toda venda tributável tenha uma fatura que mostre o imposto.",
+      "why": "As faturas transformam uma venda em uma dívida que você pode cobrar. Cada uma indica o cliente, o que foi fornecido, o preço e o imposto, e recebe um número próprio que nunca se repete, para que nada se perca nem seja alterado em silêncio.",
+      "steps": [
+        "Você cria a fatura a partir de um pedido ou avulsa, como um rascunho que ainda pode alterar.",
+        "Você submete. Com uma política de aprovação, ela espera por um aprovador; sem ela, é aprovada na hora.",
+        "Você contabiliza. O cliente passa a dever o valor, e a sua contabilidade registra a venda e o imposto devido.",
+        "Você envia por e-mail ou como link, e o cliente pode pagar online quando você aceita pagamentos online.",
+        "Quando o dinheiro entra, um recibo paga a fatura, e ela aparece como paga."
+      ],
+      "forYou": {
+        "any": "{name} vê todas as faturas em aberto e há quanto tempo esperam, para você saber para quem ligar primeiro.",
+        "wholesale": "Os clientes atacadistas compram a prazo. As faturas feitas aqui trazem os preços e as condições de pagamento de cada cliente, e as atrasadas aparecem antes de você fornecer a esse cliente de novo.",
+        "construction": "Fature cada etapa da obra conforme ela é concluída, de acordo com o contrato, para que o cliente pague pelo andamento e você nunca fique com muito dinheiro a descoberto.",
+        "services": "Fature o trabalho quando ele terminar, ou todo mês com uma fatura recorrente, e veja quais clientes não pagaram.",
+        "healthcare": "Cobre das empresas e seguradoras que pagam o atendimento dos pacientes em uma fatura por mês, e acompanhe o que está em aberto.",
+        "hotel": "Fature aqui as contas de empresas e as reservas de grupo; a estadia de um hóspede é quitada na conta dele."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envie uma fatura como um link que o cliente abre no celular e paga na hora.", "example": "Qualquer negócio · Lagos" },
+        { "for": "any", "text": "Estorne uma fatura emitida por engano em vez de apagá-la, para que a numeração continue em ordem.", "example": "Loja · Kano" },
+        { "for": "wholesale", "text": "Fature uma rede de supermercados pelos preços de atacado combinados, com 30 dias para pagar.", "example": "Distribuidora · Aba" },
+        { "for": "construction", "text": "Cobre de um cliente cada andar concluído de um prédio, conforme o valor do contrato.", "example": "Construtora · Abuja" },
+        { "for": "services", "text": "Cobre uma mensalidade todo mês e as horas extras por cima.", "example": "Consultoria · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "Por que enviar um orçamento?",
+      "title": "Um orçamento fixa o preço antes de alguém se comprometer",
+      "why": "Os clientes comparam preços, e um preço dito por telefone é facilmente contestado depois. Um orçamento registra o que você ofereceu, por quanto tempo e em quais condições. Quando o cliente concorda, ele vira o pedido de venda com as mesmas linhas e os mesmos preços, e nada é digitado duas vezes.",
+      "steps": [
+        "Você cria o orçamento com o cliente, o local de onde vende e os itens. Os preços vêm da tabela de preços desse local.",
+        "Você submete; com uma política de aprovação, um desconto grande espera por um aprovador.",
+        "Você envia por e-mail, link ou PDF, e ele aparece como enviado.",
+        "Você marca o que o cliente respondeu. Um orçamento aceito vira um pedido de venda com um clique."
+      ],
+      "forYou": {
+        "any": "{name} guarda todos os preços que já ofereceu, e um cliente que volta meses depois recebe a mesma resposta de qualquer pessoa da equipe.",
+        "construction": "Faça o orçamento do trabalho a partir da sua planilha de quantitativos, para que o cliente concorde com um valor antes de os materiais serem comprados.",
+        "wholesale": "Passe preços de volume a um novo cliente atacadista e mantenha a oferta registrada para quando ele fizer o pedido.",
+        "manufacturing": "Faça o orçamento de um trabalho sob encomenda com o prazo de entrega, antes de a produção ser planejada.",
+        "events": "Faça o orçamento de um pacote completo de evento (salão, buffet, equipamentos) e transforme-o na reserva quando o cliente concordar."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envie três opções em três orçamentos e transforme a escolhida em pedido.", "example": "Qualquer negócio · Ibadan" },
+        { "for": "construction", "text": "Faça o orçamento de uma reforma, consiga a aceitação e depois emita a fatura do adiantamento a partir do pedido.", "example": "Construtora · Lekki" },
+        { "for": "wholesale", "text": "Passe o preço de um palete a um novo supermercado e mantenha-o válido por 14 dias.", "example": "Distribuidora · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "Por que registrar recibos?",
+      "title": "Um recibo diz que o dinheiro entrou e qual fatura ele paga",
+      "why": "O dinheiro que chega ao seu banco não diz para que serve. Um recibo liga cada pagamento ao cliente e às faturas que ele quita, para que os saldos fiquem certos e ninguém seja cobrado por dinheiro que já pagou.",
+      "steps": [
+        "Você registra um pagamento recebido, ou ele chega sozinho de um pagamento online.",
+        "Você aplica o valor às faturas em aberto do cliente, das mais antigas para as mais novas ou como o cliente pediu.",
+        "O que sobrar fica guardado como crédito do cliente, para usar em uma fatura futura.",
+        "Sua contabilidade mostra o dinheiro na conta em que ele foi depositado."
+      ],
+      "forYou": {
+        "any": "{name} nunca cobra um cliente por dinheiro que já foi pago, e vê o crédito que um cliente tem antes de ele comprar de novo.",
+        "wholesale": "Os clientes atacadistas costumam pagar várias faturas em uma só transferência. Distribua um recibo entre elas e guarde a sobra como crédito.",
+        "services": "Clientes que pagam uma parte agora e outra depois são fáceis de acompanhar: cada parte é um recibo na mesma fatura."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Aplique uma transferência bancária a três faturas e guarde o excedente como crédito.", "example": "Qualquer negócio · Lagos" },
+        { "for": "wholesale", "text": "Registre o dinheiro recolhido por um vendedor na rota, fatura por fatura.", "example": "Distribuidora · Onitsha" },
+        { "for": "services", "text": "Receba um sinal por um trabalho e aplique-o à fatura final.", "example": "Designer de interiores · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "Por que definir os impostos aqui?",
+      "title": "O imposto que você cobra pertence ao governo, então precisa ser cobrado certo",
+      "rule": "Quando uma empresa está registrada para o imposto sobre vendas ou o IVA, ela deve cobrá-lo nas vendas tributáveis, mostrá-lo na fatura e repassá-lo à autoridade tributária.",
+      "why": "Errar o imposto custa duas vezes: se for pouco, você paga a diferença do próprio bolso; se for demais, os clientes pagam a mais. Definir cada imposto uma vez aqui faz com que toda fatura, venda no caixa e pedido online o cobre da mesma forma.",
+      "steps": [
+        "Você define os impostos que cobra e como cada um é calculado.",
+        "Os itens e os clientes carregam o imposto que se aplica a eles, incluindo itens isentos e com alíquota zero.",
+        "Toda fatura e venda no caixa cobra o imposto sozinha e o mostra no documento.",
+        "Sua contabilidade guarda o que você deve ao fisco, pronto para a sua declaração."
+      ],
+      "forYou": {
+        "any": "{name} cobra o mesmo imposto sobre o mesmo item em todo lugar onde vende, e vê o que deve ao fisco em {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (antigo FIRS)", "role": "autoridade tributária da Nigéria", "status": "info", "says": "O IVA é cobrado sobre bens e serviços tributáveis por empresas registradas e repassado todo mês.", "forYou": "Defina aqui o IVA que você cobra na Nigéria; as faturas de {name} passam a mostrá-lo e a sua contabilidade guarda o que é devido a cada mês." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "autoridade tributária do Quênia", "status": "info", "says": "Vendedores registrados para o IVA cobram o imposto, e as empresas informam suas vendas pelo sistema eletrônico da autoridade.", "forYou": "Defina aqui o seu IVA e mapeie os itens em Códigos de itens dos seus caixas, para que cada venda chegue à autoridade com o tipo de imposto certo." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "autoridade tributária de Gana", "status": "info", "says": "Vendedores registrados para o IVA cobram o imposto junto com as taxas que a lei acrescenta a ele.", "forYou": "Defina aqui o IVA e cada taxa, para que as faturas os mostrem linha por linha, como a autoridade espera." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Marque alimentos básicos com alíquota zero, para que o caixa não cobre IVA sobre eles.", "example": "Supermercado · Nairobi" },
+        { "for": "any", "text": "Fature um cliente isento de imposto sem alterar o imposto do próprio item.", "example": "Fornecedor de uma embaixada · Abuja" },
+        { "for": "services", "text": "Defina o imposto dos serviços separadamente do das mercadorias quando forem diferentes.", "example": "Oficina de reparos · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "Por que mapear itens?",
+      "title": "Alguns países querem cada venda informada ao fisco no momento em que acontece",
+      "rule": "Em alguns países, um caixa precisa enviar cada venda à autoridade tributária em instantes, e o recibo precisa trazer a referência da própria autoridade. Isso se chama transmissão fiscal.",
+      "why": "A autoridade não lê os nomes dos seus produtos: para ela, “Jollof rice, large” não significa nada. Ela quer cada item sob o seu próprio código de classificação (um número da lista dela para aquele tipo de mercadoria) e um tipo de imposto (qual tratamento de IVA se aplica), para poder conferir o imposto de cada venda.",
+      "steps": [
+        "Você dá a um item, ou a uma categoria inteira de uma vez, o código e o tipo de imposto da autoridade nesta página. O mapeamento do próprio item vale mais que o da categoria.",
+        "Um item que você não mapeou usa os padrões das configurações fiscais do país.",
+        "Cada venda no caixa é enviada com esses códigos assim que é paga.",
+        "O recibo imprime o número de referência da autoridade e um QR code que o cliente pode ler para conferir."
+      ],
+      "forYou": {
+        "any": "Mapear uma vez, por categoria, cobre a maior parte do que {name} vende; só as exceções precisam de uma linha própria.",
+        "restaurant": "Mapeie o cardápio uma vez, por tipo de prato ou categoria, e mantenha as bebidas em um tipo de imposto próprio quando a lei as trata de forma diferente.",
+        "retail": "Mapeie por departamento: um mapeamento cobre uma prateleira inteira, e só os itens com tributação diferente precisam de um próprio.",
+        "wholesale": "Mapeie por linha de produtos e confira os tamanhos de embalagem: a autoridade também pergunta como o item é embalado e contado."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "autoridade tributária do Quênia", "status": "live", "says": "As empresas informam suas vendas pelo sistema eletrônico da autoridade, com os códigos de itens dela e os tipos de imposto de A a E.", "forYou": "Toda venda no caixa em {places} é enviada à autoridade com esses códigos. Um item sem nenhum código é recusado até ser mapeado, então mapeie antes de vendê-lo." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "autoridade tributária de Gana", "status": "live", "says": "As empresas registradas para o IVA que passaram para o sistema eletrônico da autoridade informam cada venda por ele; um item sem imposto precisa dizer se é isento ou com alíquota zero.", "forYou": "Toda venda no caixa em {places} é informada com o tipo de imposto. Diga, para cada item sem imposto, se ele é isento ou com alíquota zero." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, antigo FIRS)", "scheme": "fatura eletrônica", "role": "autoridade tributária da Nigéria", "status": "not-yet", "says": "A fatura eletrônica já vale para as grandes empresas e está sendo estendida às menores em etapas. A conexão do Clafina com ela está sendo preparada.", "forYou": "O Clafina ainda não envia as vendas do seu caixa à autoridade tributária. Se {name} é uma grande empresa, a fatura eletrônica já vale para você; mantenha seus itens mapeados, para que suas vendas levem os códigos certos desde o dia em que a conexão estiver pronta. As empresas menores estão sendo incluídas, em etapas. Uma unidade que você abrir no Quênia ou em Gana precisa informar desde a primeira venda." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Mapeie o cardápio inteiro uma vez, por tipo de prato, para que um prato novo só precise da categoria.", "example": "Rede de 3 restaurantes · Nairobi" },
+        { "for": "restaurant", "text": "Mantenha bebidas e comida em tipos de imposto diferentes, porque a autoridade as trata de forma diferente.", "example": "Bar e grelhados · Accra" },
+        { "for": "retail", "text": "Coloque os produtos básicos com alíquota zero em um tipo de imposto próprio e deixe o resto da loja no tipo padrão.", "example": "Supermercado · Mombasa" },
+        { "for": "any", "text": "Mapeie primeiro categorias inteiras e depois corrija os poucos itens que a autoridade recusar.", "example": "Qualquer negócio · Nairobi" }
+      ]
+    }
+  ]
+}
