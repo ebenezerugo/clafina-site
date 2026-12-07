@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/en/', '/ar/', '/ja/', '/en/does-not-exist/', '/']) {
+for (const path of ['/en/', '/ar/', '/fr/', '/ja/', '/en/does-not-exist/', '/']) {
   test(`no accessibility violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     // The home hero's cards fade from one moment to the next. Caught half-way through a fade, their text is paler
