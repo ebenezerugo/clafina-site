@@ -1,0 +1,665 @@
+{
+  "kind": "help-use-cases",
+  "module": "farm",
+  "sources": [
+    "content/en/help/guides/farm.json (every step on the pages: fields, crop plans, seasons, tasks, inputs, scouting, batches, harvest, outgrowers, costs)",
+    "commerce-web origin/master src/app/features/farm/presentation (animals, vaccinations, cooperatives, traceability, fields map, farm calendar, farm home, farm settings, providers: their titles and empty-state text)",
+    "content/en/help/catalogue.json (page descriptions)"
+  ],
+  "story": {
+    "question": "¿Por qué usar Granja?",
+    "title": "Sepa cuánto le cuesta cada parcela, cada parvada y cada cosecha, y cuánto ganó",
+    "rule": "Una granja solo sabe si ganó dinero cuando cada costo se anota donde ocurrió: la semilla en la parcela, el alimento en el corral, el trabajo del día en la tarea.",
+    "why": "Granja guarda un solo registro de la tierra y de lo que se hace en ella. Una temporada es un cultivo en una parcela. Un plan de cultivo es una plantilla para un cultivo: sus pasos de trabajo, insumos y rendimiento esperado. Un lote es una parvada, un estanque o un corral seguido día a día. Cada costo cae en la temporada o el lote donde ocurrió, así que la utilidad por parcela o cultivo es una suma, no una suposición.",
+    "steps": [
+      "Usted le dice a Granja qué produce cada granja, y luego agrega sus parcelas y dibuja cada límite en el mapa.",
+      "Usted hace un plan de cultivo y luego inicia una temporada a partir de él en una parcela. Los pasos del plan se vuelven tareas con fechas, y sus insumos se vuelven el presupuesto.",
+      "A medida que se hace el trabajo, usted registra quién lo hizo, qué se aplicó y qué se pesó. Los insumos salen de su almacén a costo.",
+      "La cosecha se vuelve lotes que se pueden rastrear, y la contabilidad muestra lo que ganó cada parcela, cada cultivo y cada hectárea después de todos los costos."
+    ],
+    "forYou": {
+      "any": "{name} ve qué está planificado, qué va atrasado y cuánto ha costado cada parcela hasta hoy, en {places}, en {currency}.",
+      "farming": "Usted cultiva, cría aves o peces, tiene ganado o compra a pequeños agricultores. Granja sigue cada una de esas actividades como usted ya trabaja, desde la parcela o el corral hasta el comprador, y le dice adónde fue el dinero.",
+      "wholesale": "Si compra producto a productores y lo revende, las páginas de productores bajo contrato pesan cada entrega, dan recibo al productor al instante y le pagan lo que ganó su producto menos los insumos que usted adelantó.",
+      "restaurant": "Si cultiva para su propia cocina, la trazabilidad de un lote muestra de dónde vino el producto, para que pueda responder a un comensal o a un inspector."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Dibuje el límite de cada parcela una sola vez, para que la superficie y el costo por hectárea siempre sean correctos.",
+        "example": "Granja mixta · Ibadan"
+      },
+      {
+        "for": "farming",
+        "text": "Inicie una temporada de maíz a partir de un plan de cultivo y deje que los pasos de trabajo aparezcan como tareas con fechas.",
+        "example": "Granja de maíz · Kaduna"
+      },
+      {
+        "for": "farming",
+        "text": "Coloque un lote de pollitos de un día, registre el alimento y las muertes de cada día, y vea el costo de cada ave vendida.",
+        "example": "Granja avícola · Abeokuta"
+      },
+      {
+        "for": "wholesale",
+        "text": "Pese las entregas de pequeños agricultores en un centro de acopio y pague a cada productor a fin de mes.",
+        "example": "Comprador de cacao · Kumasi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Muestre a un comensal dónde se cultivaron los tomates de su plato, del lote a la parcela.",
+        "example": "Restaurante de la granja a la mesa · Nairobi"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/farm/fields",
+      "question": "¿Por qué usar el mapa de parcelas?",
+      "title": "Vea todas las parcelas en un solo mapa, coloreadas según lo que quiera saber",
+      "why": "Una parcela es un terreno con un límite dibujado. El mapa las muestra todas a la vez y las colorea por cultivo, por etapa de crecimiento, por problema o por vigor satelital (qué tan verde y sano se ve el cultivo desde arriba). Una parcela sin límite está en la lista pero no en el mapa.",
+      "steps": [
+        "Usted dibuja el límite de cada parcela en su propia página. La superficie se calcula sola.",
+        "Usted abre el mapa y elige cómo colorearlo: cultivo, etapa, problema o vigor satelital.",
+        "Usted abre una parcela para ver su cultivo y lo que pasa allí. Una parcela sin temporada aparece en barbecho, es decir, en descanso."
+      ],
+      "forYou": {
+        "any": "{name} puede ver una granja entera de un vistazo y saber qué parcelas necesitan una visita primero.",
+        "farming": "Coloree por problema después de una mala semana de lluvia para saber qué parcelas recorrer primero. Coloree por etapa en la época de siembra para ver qué parcelas siguen vacías."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Coloree el mapa por problema para encontrar las parcelas donde se reportaron plagas o enfermedades.",
+          "example": "Granja de hortalizas · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Coloree por cultivo para ver cuánta tierra tiene cada cultivo esta temporada.",
+          "example": "Granja de cereales · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Coloree por vigor satelital para detectar un foco que va peor que los vecinos.",
+          "example": "Granja de arroz · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/farm/fields/list",
+      "question": "¿Por qué registrar cada parcela?",
+      "title": "Cada parcela tiene un límite, un suelo y un historial de lo que se cultivó allí",
+      "rule": "Los costos y rendimientos solo significan algo por hectárea, y una hectárea solo es correcta cuando la parcela se mide, no se adivina.",
+      "why": "La página de una parcela guarda el límite que usted dibujó, la superficie medida junto a la superficie del título, el suelo, el riego y si la tierra es propia, arrendada o alquilada. Un análisis de suelo se ve frente a sus metas y a las del año pasado. Dar de baja una parcela conserva todas las temporadas que tuvo.",
+      "steps": [
+        "Usted pulsa Nueva parcela, le pone nombre y elige su granja, su suelo y su propiedad. Para tierra arrendada, ingresa lo que cuesta y por qué unidad se cobra.",
+        "Usted dibuja el límite esquina por esquina, o importa un archivo, o usa puntos recorridos en la parcela.",
+        "Clafina calcula la superficie y le avisa si el límite se superpone con otra parcela.",
+        "Usted agrega análisis de suelo a lo largo de los años y los compara."
+      ],
+      "forYou": {
+        "any": "{name} tiene un solo registro de cada terreno, y su costo de arrendamiento se carga a los cultivos que crecen en él.",
+        "farming": "Recorra el límite con un celular e importe los puntos. Su costo por hectárea usará entonces la superficie real, no la de un papel antiguo."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Agregue una parcela arrendada con su alquiler anual, para que forme parte de lo que cuesta ese cultivo.",
+          "example": "Granja · Eldoret"
+        },
+        {
+          "for": "farming",
+          "text": "Tenga lado a lado los análisis de suelo del año pasado y de este año antes de elegir un fertilizante.",
+          "example": "Granja de yuca · Ogun"
+        },
+        {
+          "for": "farming",
+          "text": "Descubra que dos parcelas se superponen en el mapa y corrija el límite antes de que la superficie se use en los costos.",
+          "example": "Parcela pequeña · Morogoro"
+        }
+      ]
+    },
+    {
+      "page": "/farm/crop-plans",
+      "question": "¿Por qué hacer un plan de cultivo?",
+      "title": "Un plan de cultivo es la receta de un cultivo, con su costo y su margen esperado",
+      "why": "Un plan de cultivo lista los pasos de trabajo de un cultivo (cuándo empieza cada uno en días desde la siembra, cuánto dura), los insumos que usa cada paso con su costo, y el rendimiento y el precio que espera. A partir de él Clafina calcula el costo, el rendimiento y el margen por hectárea. Cambiar un plan guarda una versión nueva, y las temporadas ya iniciadas conservan la versión con la que empezaron.",
+      "steps": [
+        "Usted elige el cultivo y le pone nombre al plan, con el rendimiento por hectárea en toneladas y el precio de hoy por tonelada.",
+        "Usted agrega un paso por cada trabajo y, en cada paso, la semilla, el fertilizante o los químicos que usa.",
+        "Usted guarda el plan y ve su costo, rendimiento y margen por hectárea.",
+        "Cuando ya ha cosechado el cultivo durante algunas temporadas, el rendimiento que se muestra es su promedio propio."
+      ],
+      "forYou": {
+        "any": "{name} puede comparar el margen por hectárea de cada cultivo antes de elegir qué sembrar.",
+        "farming": "Arme el plan una vez para maíz, tomates o yuca y luego inicie una temporada a partir de él en cualquier parcela. Cada parcela recibe los mismos pasos, en el orden correcto, con los insumos correctos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Compare el margen por hectárea de dos cultivos antes de decidir cuál sembrar en una parcela nueva.",
+          "example": "Granja · Abuja"
+        },
+        {
+          "for": "farming",
+          "text": "Anote la preparación del terreno, la siembra, el deshierbe y la cosecha como pasos, cada uno con sus días y su costo.",
+          "example": "Granja de maíz · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Suba el precio de un plan cuando se mueva el mercado y vea cómo cambia el margen en las temporadas nuevas.",
+          "example": "Granja de hortalizas · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/seasons",
+      "question": "¿Qué es una temporada?",
+      "title": "Una temporada es un cultivo en una parcela, con todo lo hecho y gastado allí",
+      "rule": "No se puede saber qué ganó un cultivo si cada costo no está ligado al cultivo para el que fue.",
+      "why": "Una temporada pone un plan de cultivo en una parcela por las hectáreas que usted siembra. Lleva un presupuesto por línea de costo, las tareas, los insumos, la mano de obra y la cosecha. Plan frente a real muestra, por cada línea de costo, lo que planificó, lo que ha gastado y lo que queda. Cerrar la temporada una vez cosechada fija su valor.",
+      "steps": [
+        "Usted elige la parcela, las hectáreas, el plan de cultivo y la variedad, y le pone nombre a la temporada.",
+        "Usted ingresa el día de siembra, la cosecha esperada y el supervisor.",
+        "Usted revisa el presupuesto e inicia la temporada. Los pasos del plan se vuelven tareas a partir del día de siembra.",
+        "Usted sigue el plan frente a lo real y solicita los insumos que el almacén no cubre. Puede mover el día de siembra y sus tareas se mueven con él.",
+        "Usted cierra la temporada después de la cosecha."
+      ],
+      "forYou": {
+        "any": "{name} ve, de cada cultivo en la tierra, cuánto se ha gastado frente al presupuesto y cuánto queda.",
+        "farming": "Si las lluvias empiezan tarde, mueva el día de siembra y cada tarea lo sigue. Si al almacén le falta fertilizante, puede pedir lo que falta en una sola solicitud de compra en borrador."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Inicie una temporada a partir de un plan y vea el presupuesto por línea de costo antes de gastar nada.",
+          "example": "Granja · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Mueva el día de siembra dos semanas cuando las lluvias se retrasen, y deje que cada tarea se mueva con él.",
+          "example": "Granja de maíz · Zaria"
+        },
+        {
+          "for": "farming",
+          "text": "Pulse Solicitar lo que falta para preparar una solicitud de compra de la semilla y el fertilizante que el almacén no tiene.",
+          "example": "Granja de arroz · Mwea"
+        }
+      ]
+    },
+    {
+      "page": "/farm/tasks",
+      "question": "¿Por qué registrar el trabajo y quién lo hizo?",
+      "title": "Registre quién trabajó, cuánto y qué ganó, para que el pago y el costo coincidan",
+      "rule": "A las personas se les paga por el trabajo hecho, y el costo de un cultivo debe incluir la mano de obra que se le dedicó. Un solo registro puede servir para ambas cosas.",
+      "why": "Una tarea es un trabajo en una parcela: qué hay que hacer, el tipo de trabajo y los días. Se paga por día, por hora o por pieza (una pieza es lo que se cuenta: un saco, una caja o un surco). Usted registra los días, horas o piezas de cada trabajador, y una persona aprueba el trabajo. La mano de obra se costea entonces a la temporada una sola vez y queda lista para la nómina.",
+      "steps": [
+        "Las tareas del plan de una temporada aparecen solas. Para otro trabajo, usted crea una tarea nueva y elige cómo se paga.",
+        "El día mismo, usted pulsa Trabajar en y agrega a cada persona con los días, horas o piezas que hizo.",
+        "Cada línea se calcula a la tarifa de la tarea. Si la aprobación está activa, espera a que una persona la apruebe.",
+        "Al aprobarlo, la mano de obra se costea a la temporada y se crean las líneas de pago para el proceso de nómina del mes."
+      ],
+      "forYou": {
+        "any": "{name} ya no paga desde un cuaderno. Las líneas de pago salen de lo que se registró y se aprobó.",
+        "farming": "Pague a los recolectores por caja y a los deshierbadores por surco. Un trabajador ocasional puede estar en la lista de personal sin iniciar sesión nunca."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre el trabajo de un día con las horas de cada persona y luego apruébelo para que llegue a la nómina.",
+          "example": "Granja · Ilorin"
+        },
+        {
+          "for": "farming",
+          "text": "Pague a los recolectores de té por kilo cosechado a una tarifa acordada y vea el mes de cada persona en una sola lista.",
+          "example": "Plantación de té · Kericho"
+        },
+        {
+          "for": "farming",
+          "text": "Cambie una tarifa para la próxima semana sabiendo que nada de lo ya registrado se mueve.",
+          "example": "Granja de horticultura · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/calendar",
+      "question": "¿Por qué usar el calendario de la granja?",
+      "title": "Vea qué está planificado y qué está hecho en cada parcela, día a día",
+      "why": "El calendario pone el trabajo de cada parcela en una sola página por día. Los pasos de sus temporadas aparecen en él en cuanto empieza una temporada, y también las tareas que usted crea a mano. Muestra lo planificado y lo terminado, así que una tarea atrasada se ve fácil.",
+      "steps": [
+        "Usted inicia una temporada, y sus pasos de trabajo caen en el calendario desde el día de siembra.",
+        "Usted agrega cualquier tarea extra, como un tratamiento después de un reporte de monitoreo.",
+        "Usted mira una semana o un mes para ver qué necesita cada parcela y quién está en ella."
+      ],
+      "forYou": {
+        "any": "{name} puede planificar el trabajo de la semana y ver los choques antes de que ocurran.",
+        "farming": "Un tratamiento de un reporte de monitoreo pasa al calendario como tarea, así que una aspersión nunca queda en un cuaderno."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Mire la próxima semana para ver qué parcelas necesitan trabajo y cuántas personas hacen falta.",
+          "example": "Granja · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Ponga una aspersión en el calendario después de revisar el clima y los días que quedan antes de la cosecha.",
+          "example": "Granja de hortalizas · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Abra un mes atrasado para ver qué pasos planificados nunca se hicieron.",
+          "example": "Granja de cereales · Arusha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/scouting",
+      "question": "¿Por qué reportar plagas y enfermedades?",
+      "title": "Reporte lo que encuentra en la parcela y trátelo con los hechos a la vista",
+      "rule": "Un tratamiento en un cultivo debe ajustarse al clima, al inventario que tiene y a los días que quedan antes de la cosecha. Revisar esto primero evita una aspersión perdida o un cultivo que no se puede vender.",
+      "why": "El monitoreo es recorrer las parcelas buscando plagas, enfermedades y daños. Un reporte nombra la parcela, qué es, qué tan grave es y qué parte de la parcela cubre, y lleva una foto. Los reportes aparecen en el mapa. Cuando usted elige un producto, Clafina revisa el clima de ese día, el periodo de espera frente a la cosecha prevista, el inventario del almacén y el costo.",
+      "steps": [
+        "Usted reporta un hallazgo en una parcela, con una foto. Donde su configuración pide fotos, un reporte sigue como borrador hasta que tenga una.",
+        "Usted abre el reporte, elige un producto sugerido u otro, y pulsa Verificarlo.",
+        "Usted ve el clima, el periodo de espera, el inventario y el costo, y luego pone el tratamiento en el calendario.",
+        "Cuando se registra el tratamiento, el reporte aparece como tratado, y usted lo cierra con una nota."
+      ],
+      "forYou": {
+        "any": "{name} tiene un registro con fecha de cada problema encontrado y de lo que se hizo al respecto.",
+        "farming": "Un periodo de espera son los días que un cultivo debe esperar después de una aspersión antes de poder cosecharse. La verificación lo muestra frente a su cosecha planificada antes de asperjar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Fotografíe una plaga en el borde de una parcela y repórtela desde su celular.",
+          "example": "Granja · Ogbomosho"
+        },
+        {
+          "for": "farming",
+          "text": "Compare un fungicida con el clima de mañana antes de ponerlo en el calendario.",
+          "example": "Granja de tomates · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Vea en el mapa qué parcelas tienen reportes abiertos antes de que el supervisor empiece su ronda.",
+          "example": "Granja de flores de corte · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/inputs-applied",
+      "question": "¿Por qué registrar lo que se aplica?",
+      "title": "Cada semilla, fertilizante y aspersión puesto en una parcela se anota, con quién y cuándo",
+      "rule": "Lo que se pone en un cultivo afecta su inocuidad, su costo y si un comprador lo acepta. Un registro claro responde a un auditor o a un comprador sin tener que buscar.",
+      "why": "Una aplicación es el registro de un producto puesto en una parcela: cuánto, en cuántas hectáreas, con qué método, por quién y cuándo. Sale del almacén de la granja a costo y se carga a la temporada. El clima del momento se guarda con ella. Un producto con periodo de espera retiene la cosecha de esa temporada hasta que el periodo termina.",
+      "steps": [
+        "Usted registra una aplicación: la temporada, el producto, la cantidad, las hectáreas y el método.",
+        "Usted indica quién la aplicó y marca el equipo de protección usado.",
+        "El producto sale del almacén a costo y se carga a la temporada.",
+        "Una aplicación a la que le falta equipo, con un aplicador sin capacitación, con una dosis fuera de la etiqueta o en un cultivo para el que el producto no está autorizado aparece como Por revisar. Sigue en el registro."
+      ],
+      "forYou": {
+        "any": "{name} puede exportar cada aplicación para un auditor como una hoja de cálculo.",
+        "farming": "Su comprador pregunta qué se asperjó en un lote. El registro responde con la parcela, la fecha y el producto, no de memoria."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Exporte cada aplicación de la temporada como una hoja de cálculo para un auditor.",
+          "example": "Granja exportadora · Mombasa"
+        },
+        {
+          "for": "farming",
+          "text": "Registre una aplicación de fertilizante con las hectáreas cubiertas y vea su costo caer en la temporada.",
+          "example": "Granja de maíz · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Revise las aplicaciones marcadas como Por revisar y corrija la capacitación o el equipo que falta.",
+          "example": "Granja de hortalizas · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/harvest",
+      "question": "¿Por qué pesar la cosecha en lotes?",
+      "title": "Cada cosecha se vuelve un lote que se puede rastrear de la parcela al comprador",
+      "rule": "Un comprador que encuentra un problema necesita saber de qué parcela, de qué aspersión y de qué almacén vino un lote. Sin lotes, toda la cosecha queda bajo sospecha.",
+      "why": "Un lote es la cosecha de una temporada, un día y una categoría, recibida en el inventario con su propio número. Usted pesa cada carga, anota su humedad y categoría, registra la pérdida por secado, libera el lote para la venta cuando está suficientemente seco y anota quién lo compró. La trazabilidad de un lote muestra de dónde vino y adónde fue.",
+      "steps": [
+        "Usted registra cada carga pesada con la lectura de la báscula, la humedad y la categoría. Las cargas de la misma temporada, día y categoría van a un solo lote.",
+        "A medida que el lote se seca, usted registra el peso actual o la pérdida, y la humedad.",
+        "Cuando está suficientemente seco, usted lo libera para la venta. Un lote con más humedad que la humedad de liberación de su configuración todavía no se puede liberar.",
+        "Cuando se vende, usted registra el comprador y los kilos contra la factura o la orden."
+      ],
+      "forYou": {
+        "any": "{name} sabe cuánto de cada lote está en almacén, liberado y vendido.",
+        "farming": "Si una parcela se asperjó y su periodo de espera no ha terminado, cosechar le avisa, o se rechaza si su configuración lo indica. Seque el grano, libérelo y luego véndalo, y cada paso queda registrado.",
+        "wholesale": "Pida a su proveedor el número de lote. Su trazabilidad muestra la parcela, la temporada y el almacenamiento."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pese las cargas en la entrada de la parcela y vea cómo se suman al lote del día.",
+          "example": "Granja · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Retenga un lote de maíz hasta que se seque por debajo de la humedad que fijó, y luego libérelo para la venta.",
+          "example": "Granja de maíz · Makurdi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Registre qué comprador se llevó qué lote, para que un reclamo lleve directo a la parcela.",
+          "example": "Comerciante de granos · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/batches",
+      "question": "¿Por qué seguir un lote día a día?",
+      "title": "Una parvada, un estanque o un corral se sigue cada día, para saber cuánto costó criarlo",
+      "why": "Un lote es un grupo de aves, peces o animales colocados juntos a partir de una recepción de mercancía, en un galpón, estanque o corral. Usted registra el alimento, el agua, un peso de muestra y las muertes de cada día, aplica las vacunas a tiempo y, en las ponedoras, clasifica los huevos. El alimento y los medicamentos salen del almacén a costo y se cargan al lote. Al final usted lo cierra o lo vende al inventario, a su costo a la fecha.",
+      "steps": [
+        "Usted coloca un lote a partir de una recepción de mercancía contabilizada: el tipo, la raza, cuántos, el galpón, el estanque o el corral y el día.",
+        "Usted elige un calendario de vacunación y el alimento. Las vacunas del calendario quedan por vencer.",
+        "Cada día usted registra el día: alimento consumido, agua, un peso de muestra y las muertes con su causa.",
+        "Cuando termina, usted cierra el lote o lo vende. Un lote dentro de un periodo de retiro tras un medicamento no se puede vender."
+      ],
+      "forYou": {
+        "any": "{name} ve el alimento, los medicamentos y las pérdidas de cada lote, no mezclados en un solo total de la granja.",
+        "farming": "Un periodo de retiro es el tiempo después de un medicamento en que el animal o sus huevos no deben venderse. Clafina retiene la venta hasta que termina. Los huevos de una ponedora en ese tiempo van a un inventario que no es para la venta."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Coloque un lote a partir de la recepción de mercancía, para que el costo de los pollitos sea el costo inicial del lote.",
+          "example": "Granja avícola · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Registre desde su celular el alimento y las muertes de cada día, y vea cómo crece el costo de cada ave.",
+          "example": "Granja de pollos de engorde · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Clasifique los huevos cada tarde y vea la producción de las ponedoras frente al alimento que comieron.",
+          "example": "Granja de ponedoras · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Cierre un estanque de peces después de la cosecha y vea cuánto costó cada kilo.",
+          "example": "Piscifactoría · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/animals",
+      "question": "¿Por qué registrar un animal?",
+      "title": "Registre uno por uno los animales que importan y deje las parvadas como lotes",
+      "why": "Una parvada no necesita etiquetas, pero una vaca, una cabra o un cerdo reproductor importa por sí solo. Un animal aquí tiene etiqueta, especie, raza, sexo, fecha de nacimiento, su hato, sus padres (semental y madre) y notas. Puede filtrar los animales por estado.",
+      "steps": [
+        "Usted registra un animal con su etiqueta, por ejemplo JOS-C-0041, y su especie.",
+        "Usted agrega raza, sexo, fecha de nacimiento, hato y su semental y madre si los conoce.",
+        "Usted abre su página para ver sus vacunas y notas, y filtra la lista por estado."
+      ],
+      "forYou": {
+        "any": "{name} guarda un solo registro por cada animal que importa, y ninguno de los que no.",
+        "farming": "Registre el semental y la madre cuando nace un ternero, y habrá una línea de cría archivada cuando venda o compre animales más adelante."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre un toro y su hato con una etiqueta, y anote a cada ternero con su semental y su madre.",
+          "example": "Rancho de ganado · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Lleve un registro de cría de cabras con fechas de nacimiento y padres.",
+          "example": "Granja de cabras · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Filtre los animales por estado para ver cuáles siguen en la granja.",
+          "example": "Granja porcina · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/vaccinations",
+      "question": "¿Por qué llevar un calendario de vacunación?",
+      "title": "Cada vacuna está en el calendario, y ningún animal se vende antes de lo debido",
+      "rule": "Un animal que recibió un medicamento no es seguro para vender durante un número fijo de días. Un registro con fecha de cada vacuna es lo que mantiene la carne, la leche y los huevos seguros para vender.",
+      "why": "Un calendario dice qué vacunas necesita una raza y cuándo. Al colocar un lote, las vacunas de su raza pasan al calendario. La lista muestra cada vacuna, para qué es (un lote o un animal), cuándo vence, si está atrasada y la fecha hasta la cual se bloquea la venta, llamada periodo de retiro. Usted registra la fecha en que se aplicó, con la cantidad del almacén si usó alguna.",
+      "steps": [
+        "Usted hace el calendario de cada raza, con cada vacuna y su momento.",
+        "Al colocar un lote o registrar un animal, las vacunas pasan a la lista como por vencer.",
+        "Usted aplica la vacuna y registra cuándo y cuánto salió del almacén. O la marca como omitida.",
+        "El periodo de retiro aparece en la columna Venta, y la venta queda bloqueada hasta que termina."
+      ],
+      "forYou": {
+        "any": "{name} ve qué vence y qué está atrasado, en orden, en toda la granja.",
+        "farming": "Una parvada de pollos de engorde tiene su propio conjunto de vacunas en sus propios días. Las atrasadas aparecen primero, para que no se olvide ninguna."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Abra la lista de vacunas por vencer esta semana y aplíquelas en orden.",
+          "example": "Granja avícola · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Registre una vacuna con la dosis tomada del almacén, para que el inventario y el costo sigan correctos.",
+          "example": "Granja lechera · Nakuru"
+        },
+        {
+          "for": "farming",
+          "text": "Vea que un lote sigue en periodo de retiro y retenga la venta durante los días que quedan.",
+          "example": "Granja porcina · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/outgrowers",
+      "question": "¿Por qué registrar productores bajo contrato?",
+      "title": "Pequeños agricultores que cultivan para usted, con lo que prometieron y lo que usted adelantó",
+      "why": "Un productor bajo contrato es un pequeño agricultor que cultiva un producto para usted. Un esquema los agrupa: cultivo, precio por kilo, ventana y cómo se les paga. Usted registra a cada productor con los kilos esperados. Si necesitan semilla o fertilizante, usted entrega insumos a cuenta, que luego se descuentan de lo que ganan. Si pasa de su límite, un anticipo espera aprobación antes de que salga algo del almacén.",
+      "steps": [
+        "Usted crea un esquema y luego registra a cada productor en él: cultivo, kilos esperados, precio por kilo y cómo se le paga.",
+        "Si un productor necesita insumos, usted se los entrega a cuenta. Un anticipo que pasa de su límite espera aprobación.",
+        "Sus entregas se pesan en un centro de acopio, y cada recibo queda en su registro.",
+        "Al final del periodo, una corrida de pagos les paga su producto menos los anticipos abiertos."
+      ],
+      "forYou": {
+        "any": "{name} sabe cuánto ha prometido, entregado y debe cada productor.",
+        "farming": "Si compra a pequeños agricultores, dar semilla a cuenta a un productor es normal. Aquí se lleva el control, así que se descuenta de su pago, los más antiguos primero, y nunca se olvida.",
+        "wholesale": "Trate cada esquema como su base de abastecimiento: quién entregará qué, a qué precio y cuánto ha puesto usted ya en ellos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre a un productor con los kilos esperados y el precio acordado para la temporada.",
+          "example": "Comprador de cacao · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Entregue fertilizante a cuenta a un productor y vea cómo se descuenta de su próximo pago.",
+          "example": "Procesador de yuca · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Agrupe productores en un esquema con un precio por kilo y una ventana de entrega.",
+          "example": "Comerciante de ajonjolí · Gombe"
+        }
+      ]
+    },
+    {
+      "page": "/farm/collection-points",
+      "question": "¿Por qué pesar en un centro de acopio?",
+      "title": "Pese cada entrega donde los productores la traen y entregue al productor un recibo al instante",
+      "rule": "Un productor confía en el comprador cuando el peso se anota frente a él. Un recibo en el momento acaba con la mayoría de las disputas antes de que empiecen.",
+      "why": "Un centro de acopio es donde los productores traen su producto. En cada entrega usted elige al productor y el centro, ingresa la lectura de la báscula y la categoría, y pulsa Emitir recibo. El productor recibe un recibo al instante. Una entrega con más humedad que la de su configuración se rechaza y no vale nada.",
+      "steps": [
+        "Usted agrega un centro de acopio y lo elige cuando llega la entrega.",
+        "Usted elige al productor, ingresa la lectura de la báscula y la categoría, y pulsa Emitir recibo.",
+        "El productor recibe un recibo, y el peso cuenta para la siguiente corrida de pagos."
+      ],
+      "forYou": {
+        "any": "{name} tiene cada entrega pesada registrada por productor, lugar y día.",
+        "farming": "Una entrega húmeda se rechaza por la regla que usted fijó, no por la opinión de quien esté en la báscula."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pese una entrega y entregue el recibo antes de que el productor se vaya.",
+          "example": "Centro de compra · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Rechace una entrega demasiado húmeda y dígalo con la lectura frente al productor.",
+          "example": "Puesto de compra de granos · Kaduna"
+        },
+        {
+          "for": "wholesale",
+          "text": "Compare lo que recibió cada centro de acopio esta semana.",
+          "example": "Comprador de productos agrícolas · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/payment-runs",
+      "question": "¿Por qué pagar a los productores en una corrida?",
+      "title": "Pague a cada productor lo que ganó su producto, menos los insumos que usted adelantó",
+      "why": "Una corrida de pagos calcula, para un esquema y un periodo, lo que se le debe a cada productor: sus entregas al precio, menos sus anticipos abiertos, los más antiguos primero. Usted revisa la corrida y la aprueba, y se crea una factura en borrador en Cuentas por pagar (la parte de Clafina para lo que usted debe) por cada productor listo para cobrar.",
+      "steps": [
+        "Usted prepara una corrida: elige el esquema y el periodo.",
+        "Se calcula el producto de cada productor menos los anticipos abiertos. Un productor sin datos bancarios aprobados queda retenido, no se omite.",
+        "Usted revisa la corrida y pulsa Aprobar la corrida.",
+        "Se crea una factura en borrador en Cuentas por pagar por cada productor, lista para pagar. Si un productor debe más de lo que entregó, el resto pasa a la siguiente corrida."
+      ],
+      "forYou": {
+        "any": "{name} paga a muchas personas pequeñas desde una sola corrida revisada, en lugar de una lista en un cuaderno.",
+        "farming": "Los productores ven lo que ganaron y lo que se descontó por insumos. Una temporada corta no los deja endeudados para siempre: el saldo se traslada y se muestra."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Prepare la corrida del mes y revise el total de cada productor antes de aprobar.",
+          "example": "Comprador de cacao · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Recupere un anticipo de semilla de la primera entrega de un productor, el anticipo más antiguo primero.",
+          "example": "Procesador de yuca · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Encuentre a los productores sin datos bancarios, pídales su cuenta y agréguela en su beneficiario.",
+          "example": "Comprador de marañón · Ilorin"
+        }
+      ]
+    },
+    {
+      "page": "/farm/cooperatives",
+      "question": "¿Por qué registrar una cooperativa?",
+      "title": "Una cooperativa vende en conjunto y reparte el dinero según lo que entregó cada miembro",
+      "why": "Una cooperativa junta el producto de sus miembros en una sola venta y reparte el dinero según lo que entregó cada uno. Una venta en conjunto se reparte según los kilos que entregó cada miembro, menos los insumos que cada uno debe, y la página muestra la aritmética. Puede fijar una cuota sobre la venta en conjunto, una parte que se queda la cooperativa, y vincular la cooperativa a un esquema. La maquinaria compartida se anota en su página.",
+      "steps": [
+        "Usted crea la cooperativa: su nombre, granja, esquema y cuota.",
+        "Usted agrega a cada miembro de entre sus productores registrados.",
+        "Usted registra una venta en conjunto. La página muestra la aritmética y lo que reciben los miembros por kilo.",
+        "A cada miembro se le muestra lo que entregó y lo que debe en insumos."
+      ],
+      "forYou": {
+        "any": "{name} puede mostrar a cada miembro cómo se calculó su parte.",
+        "farming": "Un grupo de pequeños agricultores obtiene un mejor precio vendiendo en conjunto. Esta página hace el reparto justo y visible."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre una venta en conjunto y muestre a cada miembro su parte, calculada a partir de sus entregas.",
+          "example": "Cooperativa · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Fije la cuota sobre las ventas en conjunto que la cooperativa se queda para sus costos.",
+          "example": "Grupo de agricultores · Kisumu"
+        },
+        {
+          "for": "wholesale",
+          "text": "Compre una sola vez a una cooperativa en lugar de a cuarenta agricultores.",
+          "example": "Comprador de productos agrícolas · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/costs-profit",
+      "question": "¿Cómo muestra Granja la utilidad?",
+      "title": "Vea qué ganó cada parcela, cultivo, temporada y hectárea después de todos los costos",
+      "rule": "Una granja solo es rentable cuando sus costos se cuentan donde ocurrieron, no repartidos por igual entre todo.",
+      "why": "La mano de obra, los insumos, el alimento, los medicamentos, la maquinaria y la tierra llegan cada uno una sola vez a una temporada o a un lote, donde ocurren. Esta página los suma. Puede agrupar por parcela, cultivo, temporada, hectárea o granja, elegir un periodo y comparar con el año anterior. Cada fila muestra superficie, toneladas, ingresos, costo, resultado y margen, y el costo por hectárea y por tonelada. Una temporada aún sin cosechar muestra un pronóstico a partir del rendimiento y el precio del plan, marcado como proyección.",
+      "steps": [
+        "Usted elige cómo agrupar las cifras y el periodo.",
+        "Puede marcar Comparar con el año anterior.",
+        "Usted lee las filas y compara el costo por hectárea y por tonelada.",
+        "Puede exportar las cifras como un archivo CSV (un archivo de hoja de cálculo)."
+      ],
+      "forYou": {
+        "any": "{name} ve qué cultivo rindió y cuál no, con cada costo contado.",
+        "farming": "Compare el costo por tonelada del mismo cultivo en dos parcelas. La diferencia señala un costo que usted puede cambiar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Agrupe por cultivo para saber qué cultivo ganó más por hectárea.",
+          "example": "Granja mixta · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Compare este año con el pasado en la misma parcela y vea qué línea de costo subió.",
+          "example": "Granja de maíz · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Exporte las cifras para mostrarlas a un prestamista o a un socio.",
+          "example": "Granja comercial · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/traceability",
+      "question": "¿Por qué hacer una página de trazabilidad?",
+      "title": "Deje que un comprador escanee un código y vea de dónde vino su producto",
+      "rule": "Los compradores quieren cada vez más pruebas de dónde vino la comida. Una página que pueden abrir ellos mismos inspira más confianza que una afirmación.",
+      "why": "La trazabilidad es lo que ve un comprador cuando escanea el código QR (un código cuadrado que un celular puede escanear) de un lote. Usted elige qué partes de la página se muestran, agrega sus certificaciones, ve una vista previa de la etiqueta y publica. Solo se publican las partes que usted activó, y el límite de una parcela nunca. Un lote se puede retirar más tarde, y su página entonces dice que ya no es válida.",
+      "steps": [
+        "Usted elige qué muestra la página y la guarda.",
+        "Usted revisa la vista previa de la etiqueta de un lote. Una cosecha crea un lote para la vista previa.",
+        "Usted publica la página. Lista la versión y el día en Publicado.",
+        "Para retirar la página de un lote, usted abre el lote en Cosecha y lotes."
+      ],
+      "forYou": {
+        "any": "{name} responde de dónde vino un producto con un solo escaneo, y muestra solo lo que usted eligió mostrar.",
+        "farming": "Venda un cultivo premium con su historia: parcela, temporada y almacenamiento. El comprador no tiene que creerle sin pruebas.",
+        "restaurant": "Ponga la trazabilidad en un menú o en una tarjeta de mesa para los platos que se cultivan en su propia granja."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Imprima un código QR en cada saco para que un comprador vea la parcela de la que vino.",
+          "example": "Granja de arroz · Kigali"
+        },
+        {
+          "for": "farming",
+          "text": "Publique la trazabilidad de un lote de exportación para el comprador en el extranjero.",
+          "example": "Exportador de ajonjolí · Kano"
+        },
+        {
+          "for": "restaurant",
+          "text": "Muestre a los comensales la granja detrás de las verduras del menú de hoy.",
+          "example": "Restaurante · Nairobi"
+        }
+      ]
+    }
+  ]
+}

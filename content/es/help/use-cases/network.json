@@ -1,0 +1,612 @@
+{
+  "kind": "help-use-cases",
+  "module": "network",
+  "sources": [
+    "content/en/help/guides/network.json (connect, item maps, received documents, statements, disputes, payment advice, netting, catalogues, quote requests, from links)",
+    "commerce-web origin/master src/app/features/network/presentation/pages: group.component.ts, einvoicing-setup.component.ts, network-reports.component.ts, network-home.component.ts",
+    "content/en/help/catalogue.json (Network pages; returns, sent and shared documents described from their catalogue lines)"
+  ],
+  "story": {
+    "question": "¿Por qué usar la Red?",
+    "title": "Opere con socios sin volver a teclear los papeles de cada uno",
+    "why": "La Red conecta su negocio con los negocios a los que compra y a los que vende. Los pedidos, las notas de entrega, las facturas y los avisos de pago viajan entre su contabilidad y la de ellos, así que nadie captura un documento dos veces. Un socio es un negocio con el que usted está conectado; ambas partes están de acuerdo antes de que circule algo.",
+    "steps": [
+      "Encuentre un negocio verificado y pida conectarse. La conexión queda activa cuando aceptan.",
+      "Elija qué envía y qué acepta.",
+      "Los documentos llegan como borradores en su contabilidad, asociados a sus productos mediante equivalencias.",
+      "Salden cuentas con estados de cuenta, compensaciones, disputas y devoluciones, y avísense de los pagos."
+    ],
+    "forYou": {
+      "any": "{name} dedica menos tiempo a volver a teclear pedidos y a perseguir quién debe qué, y puede mostrar a un socio exactamente de dónde viene una diferencia.",
+      "wholesale": "Sus clientes envían pedidos que llegan como órdenes de venta en borrador con sus propios artículos en las líneas.",
+      "retail": "Las facturas de sus proveedores llegan a sus cuentas por pagar, asociadas a lo que usted pidió.",
+      "manufacturing": "Los proveedores de piezas y los distribuidores intercambian pedidos, notas de entrega y facturas sin capturarlos otra vez.",
+      "construction": "Los proveedores envían notas de entrega y facturas que coinciden con las órdenes de compra de cada proyecto.",
+      "farming": "El pedido de un comprador le llega como borrador, y usted lo responde desde el documento.",
+      "restaurant": "Sus proveedores habituales envían facturas que coinciden con sus pedidos, y usted les avisa cuando ha pagado."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Conéctese con sus tres proveedores más grandes para que sus facturas lleguen a su contabilidad.",
+        "example": "Distribuidor · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Concilie un estado de cuenta con un cliente que dice que debe menos.",
+        "example": "Fabricante · Johannesburg"
+      },
+      {
+        "for": "wholesale",
+        "text": "Publique una lista de precios para clientes elegidos y deje que pidan desde ella.",
+        "example": "Distribuidor · Onitsha"
+      },
+      {
+        "for": "retail",
+        "text": "Compense lo que usted debe a un proveedor con lo que él le debe por devoluciones.",
+        "example": "Grupo minorista · Nairobi"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/network/overview",
+      "question": "¿Qué muestra el resumen?",
+      "title": "Con quién opera, qué le espera y qué circuló esta semana",
+      "why": "El resumen es la página principal de la Red. Muestra quién está conectado, qué documentos le esperan y qué circuló esta semana.",
+      "steps": [
+        "Abra Resumen y lea lo que le espera.",
+        "Abra Documentos recibidos o Conexiones desde los links.",
+        "Vea a sus socios y lo que ha circulado entre ustedes."
+      ],
+      "forYou": {
+        "any": "{name} ve de un vistazo qué espera un socio.",
+        "wholesale": "Vea qué clientes enviaron un pedido hoy."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Revise qué espera su respuesta a primera hora de la mañana.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Vea qué socios tuvieron más movimiento esta semana.",
+          "example": "Fabricante · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Abra los pedidos que llegaron durante la noche.",
+          "example": "Distribuidor · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/network/connections",
+      "question": "¿Cómo me conecto con un socio?",
+      "title": "Ambas partes están de acuerdo antes de que circulen documentos",
+      "why": "Una conexión une su negocio con un negocio verificado al que compra o vende. Lo encuentra por su ID de red o su número de registro. Debe aceptar antes de que circule algo.",
+      "steps": [
+        "Pulse Conectar e indique si es el comprador, el vendedor o ambos.",
+        "Encuentre el negocio y pulse Pedir a … que se conecte, con una nota si quiere.",
+        "Cuando aceptan, la conexión queda activa.",
+        "Abra la conexión y elija qué envía y qué acepta, en Qué circula."
+      ],
+      "forYou": {
+        "any": "{name} opera solo con negocios que están verificados y aceptan conectarse.",
+        "wholesale": "Conecte a cada cliente mayorista para que sus pedidos lleguen solos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pida a un proveedor que se conecte y envíe una nota con la solicitud.",
+          "example": "Minorista · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Conecte a una cadena de supermercados como cliente.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Elija aceptar pedidos pero no cotizaciones de un socio.",
+          "example": "Fabricante · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/network/group",
+      "question": "¿Por qué conectar las empresas del grupo?",
+      "title": "Las empresas que usted posee operan entre sí como si fueran socios",
+      "why": "Un grupo son las empresas que usted posee. Se conectan sin el trámite habitual, así que los pedidos, las entregas, las facturas y los pagos entre ellas circulan como cualquier operación. Después concilia el grupo, para comprobar que lo que una empresa dice que le deben coincide con lo que otra dice que debe.",
+      "steps": [
+        "Abra Empresas del grupo y forme un grupo.",
+        "Agregue las empresas que posee.",
+        "Opere entre ellas como lo haría con cualquier socio.",
+        "Pulse Conciliar el grupo para ver dónde difieren las cuentas."
+      ],
+      "forYou": {
+        "any": "{name} ve lo que sus propias empresas se deben entre sí sin una hoja de cálculo.",
+        "manufacturing": "Una fábrica vende a la empresa de ventas del grupo con documentos en regla.",
+        "property": "Una empresa controladora factura a sus empresas inmobiliarias los costos compartidos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Forme un grupo con tres empresas que usted posee.",
+          "example": "Empresa controladora · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Venda de la fábrica a la empresa de ventas con factura.",
+          "example": "Fabricante · Johannesburg"
+        },
+        {
+          "for": "property",
+          "text": "Concilie lo que cada empresa inmobiliaria debe a la controladora.",
+          "example": "Grupo inmobiliario · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/catalogues",
+      "question": "¿Por qué compartir un catálogo?",
+      "title": "Los clientes ven sus productos y precios, y piden desde ellos",
+      "why": "Un catálogo son sus productos y precios, publicados para los clientes que usted elige. Cada versión nueva reemplaza a la anterior. Una lista de precios funciona igual para los cambios de precio.",
+      "steps": [
+        "Pulse Nuevo catálogo y póngale un nombre y un tipo.",
+        "Agregue productos, o agregue todos los productos en venta con precio.",
+        "Elija para quién es.",
+        "Pulse Revisar antes de publicar, y luego Publicar."
+      ],
+      "forYou": {
+        "any": "{name} deja de enviar listas de precios por correo, y los clientes siempre ven la más reciente.",
+        "wholesale": "Cada cliente mayorista ve su propia lista de precios.",
+        "farming": "Los compradores ven los productos y precios de la temporada."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Publique una lista de precios mayorista para diez clientes.",
+          "example": "Distribuidor · Onitsha"
+        },
+        {
+          "for": "farming",
+          "text": "Comparta con sus compradores la lista de precios de la cosecha.",
+          "example": "Granja · Eldoret"
+        },
+        {
+          "for": "any",
+          "text": "Publique una versión nueva cuando cambian los precios.",
+          "example": "Fabricante · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/network/item-maps",
+      "question": "¿Por qué asignar los códigos de los socios?",
+      "title": "Su código significa su producto",
+      "why": "Cada negocio nombra sus productos con sus propios códigos. Una equivalencia dice a cuál de sus productos corresponde el código de un socio, para que sus pedidos lleguen con sus artículos.",
+      "steps": [
+        "Pulse Agregar una equivalencia y elija al socio.",
+        "Elija si su código es un código de artículo o un código de barras.",
+        "Escriba su código y elija su producto.",
+        "Pulse Guardar la equivalencia."
+      ],
+      "forYou": {
+        "any": "{name} deja de relacionar líneas a mano cada vez que un socio hace un pedido.",
+        "wholesale": "El código que una cadena usa para cada producto se asocia al suyo una sola vez.",
+        "retail": "El código de barras de un proveedor se asocia a su artículo."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Asocie los códigos de un supermercado a sus productos antes de su primer pedido.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Asocie los códigos de barras de un proveedor a sus artículos de inventario.",
+          "example": "Minorista · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Corrija una equivalencia cuando un socio cambia un código.",
+          "example": "Fabricante · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/received",
+      "question": "¿Cómo atiendo los documentos recibidos?",
+      "title": "El documento de un socio llega como borrador en su propia contabilidad",
+      "why": "Un documento de un socio, como una orden de compra, llega como borrador en su contabilidad, con sus líneas asociadas a sus productos. Usted lo revisa y lo responde, y ellos ven su respuesta.",
+      "steps": [
+        "Abra la pestaña Requiere atención.",
+        "Abra el documento y revise las líneas, sobre todo las que no coinciden con ninguno de sus productos.",
+        "Responda el pedido, comparta un estado o envíe la nota de entrega."
+      ],
+      "forYou": {
+        "any": "{name} teclea menos y envía respuestas más rápido.",
+        "wholesale": "El pedido de un cliente se convierte en su orden de venta en borrador.",
+        "farming": "El pedido de un comprador llega como un borrador que usted puede confirmar."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Abra un pedido de la noche y envíe la nota de entrega.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Marque una línea que no coincide con ninguno de sus productos.",
+          "example": "Fabricante · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Responda un pedido con la cantidad que puede suministrar.",
+          "example": "Granja · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/network/sent",
+      "question": "¿Por qué ver los documentos enviados?",
+      "title": "Sepa qué envió y si llegó",
+      "why": "Documentos enviados enumera lo que usted envió a sus socios y en qué estado está cada uno, con su registro de entrega.",
+      "steps": [
+        "Abra Documentos enviados.",
+        "Encuentre el documento.",
+        "Lea en qué estado está."
+      ],
+      "forYou": {
+        "any": "{name} puede responder a un socio que dice que nunca lo recibió.",
+        "retail": "Compruebe que su pedido llegó al proveedor."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Compruebe que una factura llegó a un cliente.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Vea qué órdenes de compra ha visto un proveedor.",
+          "example": "Minorista · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Abra el registro de entrega de un documento.",
+          "example": "Fabricante · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/network/documents",
+      "question": "¿Qué son los documentos compartidos?",
+      "title": "Documentos que usted y un socio mantienen al día",
+      "why": "Un documento compartido es uno que usted y un socio tienen ambos y mantienen al día, de modo que un cambio de un lado aparece en el otro.",
+      "steps": [
+        "Abra Documentos compartidos.",
+        "Abra el documento para ver en qué estado está.",
+        "Actúe sobre lo que está esperando."
+      ],
+      "forYou": {
+        "any": "{name} y su socio trabajan sobre la misma copia, no sobre dos que se van separando.",
+        "construction": "Una orden de compra se mantiene igual en ambos lados mientras cambia la entrega."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Abra un pedido compartido y lea su registro de entrega.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Confirme el cambio de fecha de entrega en una orden de compra.",
+          "example": "Contratista · Abuja"
+        },
+        {
+          "for": "any",
+          "text": "Vea en qué estado está un documento para un socio.",
+          "example": "Minorista · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/quote-requests",
+      "question": "¿Cómo respondo una solicitud de cotización?",
+      "title": "Ponga precio a lo que pide un cliente, y devuélvaselo",
+      "why": "Una solicitud de cotización es un cliente que le pide un precio. Usted relaciona lo que pide con sus productos, les pone precio según su lista de precios y devuelve la cotización.",
+      "steps": [
+        "Abra la solicitud.",
+        "Pulse Asociarla en cada línea sin asociar y agréguela a la cotización.",
+        "Indique en cuánto tiempo entrega, si quiere.",
+        "Pulse Enviar la cotización."
+      ],
+      "forYou": {
+        "any": "{name} responde rápido y con el precio correcto.",
+        "construction": "Pida cotización a varios proveedores y compare.",
+        "wholesale": "Responda en minutos la cotización por volumen de un cliente."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Cotice la lista de cincuenta artículos de un cliente con su lista de precios.",
+          "example": "Distribuidor · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Pida a tres proveedores que coticen cemento y compare.",
+          "example": "Contratista · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Diga que puede entregar en cinco días.",
+          "example": "Minorista · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/network/from-links",
+      "question": "¿Qué es Desde sus links?",
+      "title": "Incorpore documentos que le enviaron por link",
+      "why": "Antes de que usted se uniera, los socios pueden haber enviado pedidos, cotizaciones y facturas a su dirección por link. Desde sus links los enumera y le permite pasarlos a su contabilidad como borradores.",
+      "steps": [
+        "Abra Desde sus links.",
+        "Pulse Ver para leer un documento.",
+        "Pulse Tomar como borrador. Pasa a ser un borrador en su contabilidad para que usted lo revise."
+      ],
+      "forYou": {
+        "any": "{name} no pierde nada de lo enviado antes de unirse.",
+        "retail": "Incorpore las facturas de proveedores que llegaron por link."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pase a su contabilidad un pedido antiguo enviado por link.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Tome como borrador la factura de un proveedor.",
+          "example": "Tienda · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Lea el historial de los documentos cerrados.",
+          "example": "Empresa · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/statements",
+      "question": "¿Por qué conciliar un estado de cuenta?",
+      "title": "Acuerde lo que se debe, y nombre cada diferencia",
+      "why": "Un estado de cuenta es la versión de cada parte sobre lo que se debe. Usted envía el suyo de un periodo y pide el de ellos. Los dos se ponen lado a lado, y cada diferencia queda nombrada.",
+      "steps": [
+        "Pulse Conciliar un estado de cuenta y elija al socio.",
+        "Elija cuál estado de cuenta, y el primer y el último día.",
+        "Pulse Enviar mi libro mayor y pedir el de ellos.",
+        "Lea cada partida: conciliada, difiere, solo de un lado, en tránsito o en disputa."
+      ],
+      "forYou": {
+        "any": "{name} termina las discusiones sobre saldos con hechos.",
+        "wholesale": "Salde cuentas con un cliente antes de decidir su crédito."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Concilie la cuenta de un cliente del trimestre.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Encuentre una factura que solo tiene una de las partes.",
+          "example": "Mayorista · Kumasi"
+        },
+        {
+          "for": "any",
+          "text": "Salde el saldo de un proveedor al cierre del año.",
+          "example": "Fabricante · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/network/remittances",
+      "question": "¿Por qué enviar un aviso de pago?",
+      "title": "Diga a un socio a qué facturas corresponde un pago",
+      "why": "El aviso de pago acompaña a un pago y dice qué facturas paga. El proveedor sabe qué cancelar sin preguntar. Los avisos de sus clientes también aparecen aquí.",
+      "steps": [
+        "Abra el pago al proveedor conectado.",
+        "Pulse Avisar al proveedor de este pago.",
+        "Indique qué facturas paga y pulse Enviar el aviso de pago."
+      ],
+      "forYou": {
+        "any": "{name} deja de responder qué facturas cubre un pago.",
+        "wholesale": "Aplique el pago de un cliente a sus facturas a partir de su aviso."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Envíe un aviso con un pago que cubre cinco facturas.",
+          "example": "Minorista · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Aplique el pago de un cliente a partir de su aviso.",
+          "example": "Distribuidor · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Revise los avisos enviados la semana pasada.",
+          "example": "Fabricante · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/nettings",
+      "question": "¿Por qué compensar lo que se deben?",
+      "title": "Cancele facturas contra facturas y pague solo la diferencia",
+      "why": "Cuando ambos se deben algo, la compensación pone una deuda contra la otra para que solo se pague la diferencia. Usted la propone, y el socio acepta, contrapropone o rechaza.",
+      "steps": [
+        "Pulse Proponer una compensación y elija al socio.",
+        "Elija la fecha y las monedas, y marque lo que se incluye.",
+        "Pulse Proponer. Ellos aceptan, contraproponen o rechazan.",
+        "Cuando ambos estén de acuerdo, pulse Contabilizar mis asientos de compensación."
+      ],
+      "forYou": {
+        "any": "{name} hace menos pagos y reduce las comisiones bancarias.",
+        "manufacturing": "Un fabricante que compra a un cliente compensa ambas cuentas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Compense un mes de operaciones con un proveedor que también es cliente.",
+          "example": "Fabricante · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Pague solo la diferencia después de compensar.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Compense las devoluciones de un cliente contra sus facturas.",
+          "example": "Mayorista · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/disputes",
+      "question": "¿Cómo disputo una factura?",
+      "title": "Diga a un socio qué está mal, y resuélvanlo",
+      "why": "Una disputa es una diferencia con un socio, como un precio incorrecto en una factura. Usted le dice qué está mal con palabras sencillas y el monto en disputa, y aparece como abierta hasta que se resuelva o se retire.",
+      "steps": [
+        "Abra la factura en sus cuentas por pagar.",
+        "Pulse Disputar esta factura y elija qué está mal.",
+        "Indique el monto si no es toda la factura.",
+        "Pulse Enviar la disputa."
+      ],
+      "forYou": {
+        "any": "{name} mantiene las diferencias por escrito, donde ambos pueden verlas.",
+        "retail": "Dispute la factura de un proveedor que cobra mercancía no entregada."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Dispute una factura por mercancía que no recibió.",
+          "example": "Minorista · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Dispute solo una parte de una factura.",
+          "example": "Distribuidor · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Retire una disputa cuando llegue la nota de crédito.",
+          "example": "Tienda · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/returns",
+      "question": "¿Por qué manejar aquí las devoluciones?",
+      "title": "Mercancía devuelta, con el socio al tanto",
+      "why": "Una devolución es mercancía que se devuelve a un socio, o que le devuelven a usted. Ambas partes la ven, así que los créditos y el inventario coinciden.",
+      "steps": [
+        "Abra Devoluciones.",
+        "Abra la devolución para ver qué se devolvió y por qué.",
+        "Sígala hasta que quede resuelta."
+      ],
+      "forYou": {
+        "any": "{name} acuerda las devoluciones con un socio antes de que empiecen las discusiones.",
+        "retail": "Devuelva mercancía dañada a un proveedor.",
+        "wholesale": "Un cliente devuelve mercancía."
+      },
+      "scenarios": [
+        {
+          "for": "retail",
+          "text": "Devuelva mercancía dañada a un proveedor.",
+          "example": "Minorista · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Acepte la mercancía que un cliente devolvió.",
+          "example": "Distribuidor · Onitsha"
+        },
+        {
+          "for": "any",
+          "text": "Revise qué devoluciones siguen abiertas.",
+          "example": "Fabricante · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/network/einvoicing",
+      "question": "¿Qué es la facturación electrónica aquí?",
+      "title": "Cómo llegan las facturas a los socios y a las autoridades fiscales por medios electrónicos",
+      "why": "Algunos socios y autoridades fiscales reciben las facturas en un formato electrónico establecido. Esta área contiene el interruptor para enviar y recibir esos documentos, sus identificadores, sus socios y los mensajes. Cuando el interruptor está apagado, no se envía nada y lo que llega se guarda sin leer.",
+      "steps": [
+        "Abra la configuración y encienda el interruptor.",
+        "Ingrese sus datos e identificadores.",
+        "Agregue a los socios que reciben facturas de esta manera.",
+        "Lea los mensajes para ver qué se envió y qué volvió."
+      ],
+      "forYou": {
+        "any": "{name} llega a los socios que exigen facturas electrónicas sin un sistema aparte.",
+        "wholesale": "Un comprador grande puede aceptar facturas solo en este formato."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Actívelo primero para un socio y revise los mensajes.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Envíe facturas a un comprador que solo recibe el formato electrónico.",
+          "example": "Mayorista · Dubai"
+        },
+        {
+          "for": "any",
+          "text": "Deje el interruptor apagado hasta que sus datos estén listos.",
+          "example": "Fabricante · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/network/reports",
+      "question": "¿Qué muestran los reportes de la red?",
+      "title": "Su comercio con sus socios, en cifras",
+      "why": "Los reportes de la red muestran lo que usted comercia, qué tan rápido paga y le pagan, con qué frecuencia algo sale mal y si los documentos llegan. Enumeran a sus socios más grandes por volumen de operaciones, una ficha de desempeño de cada uno y cómo salieron las compensaciones.",
+      "steps": [
+        "Abra los reportes y elija un periodo.",
+        "Lea las cifras de un vistazo.",
+        "Abra la ficha de un socio para ver el detalle."
+      ],
+      "forYou": {
+        "any": "{name} ve qué socios son fáciles y cuáles son lentos.",
+        "wholesale": "Detecte a los clientes que pagan tarde antes de volver a suministrarles."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Encuentre a sus tres socios más grandes por volumen de operaciones.",
+          "example": "Distribuidor · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Vea qué clientes pagan más despacio.",
+          "example": "Mayorista · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Revise con qué frecuencia ocurren disputas.",
+          "example": "Fabricante · Nairobi"
+        }
+      ]
+    }
+  ]
+}
