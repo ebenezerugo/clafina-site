@@ -611,13 +611,13 @@
     },
     {
       "page": "/inventory/value",
-      "purpose": "What your stock is worth, now or at the end of a day, whether that agrees with the books, and every write-down, cost correction and landed cost.",
+      "purpose": "What your stock is worth, now or at the end of a day, how each line is valued, whether that agrees with the books, and every write-down, cost correction and landed cost.",
       "covers": [
         "inventory/value/books",
         "inventory/value/write-downs",
         "inventory/value/landed-costs"
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "write-down-refused",
@@ -699,13 +699,62 @@
             "inventory reconciliation",
             "stock account difference"
           ]
+        },
+        {
+          "key": "market-value-not-moved",
+          "symptom": "Stock valued at market did not change at period close",
+          "cause": "Stock valued at market is revalued from the item's latest market price when a period closes. Nothing moves when the books' accounting framework keeps stock at cost, when the item has no market price on or before the last day of the period, or when it was already revalued for that day.",
+          "steps": [
+            {
+              "lead": "Open Books and posting",
+              "rest": "and look at the accounting framework.",
+              "see": "Whether it lets stock be valued at market."
+            },
+            {
+              "lead": "Open the item and its Market prices,",
+              "rest": "and add the price for the last day of the period, with what selling one costs.",
+              "see": "The price is listed with what one is worth."
+            },
+            {
+              "lead": "Close the period again,",
+              "rest": "or reopen it and close it.",
+              "see": "Stock value shows the new value, and the books carry its entry."
+            }
+          ],
+          "words": [
+            "market revaluation",
+            "fair value not updated",
+            "harvest value not changed"
+          ]
+        },
+        {
+          "key": "market-price-refused",
+          "symptom": "My market price is refused",
+          "cause": "A market price needs a day, a price of at least zero and a role that may correct stock value. Its currency is the books' own unless another is given.",
+          "steps": [
+            {
+              "lead": "Give the day and the price of one unit,",
+              "rest": "and what selling one costs, if anything.",
+              "see": "The drawer says what one is worth."
+            },
+            {
+              "lead": "Press Add the price.",
+              "rest": "",
+              "see": "The price is listed, newest first."
+            }
+          ],
+          "words": [
+            "cannot add market price",
+            "market price not saved",
+            "price for valuation"
+          ]
         }
       ]
     },
     {
       "page": "/inventory/types",
-      "purpose": "Kinds of stock, such as sellable, damaged or held for production.",
-      "lastChecked": "2026-12-02",
+      "purpose": "Kinds of stock, such as sellable, damaged or held for production, and how each kind is valued: at cost, at market when harvested, at market less the costs to sell, or held for others and left out of your value.",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "type-cannot-change",
@@ -748,6 +797,33 @@
           "words": [
             "type hidden",
             "nothing new goes into it"
+          ]
+        },
+        {
+          "key": "held-for-others-left-out",
+          "symptom": "Stock I hold for others is not in my stock value",
+          "cause": "Stock whose kind, or whose own stock record, is valued as held for others belongs to someone else: it is counted on the shelf but left out of your stock value and out of the check against the books.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and look at how the kind is valued.",
+              "see": "Held for others, or another way."
+            },
+            {
+              "lead": "Open the item, then the stock record at the place,",
+              "rest": "and look at Valued at under Value.",
+              "see": "Whether the record follows its kind or has its own."
+            },
+            {
+              "lead": "Choose the right one and save.",
+              "rest": "",
+              "see": "Stock value counts it again when it is yours."
+            }
+          ],
+          "words": [
+            "consignment stock",
+            "stock held for customers",
+            "stock missing from value"
           ]
         }
       ]
