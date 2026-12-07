@@ -1,0 +1,954 @@
+{
+  "kind": "help-use-cases",
+  "module": "manufacturing",
+  "sources": [
+    "content/en/help/guides/manufacturing.json (the articles on plants, work centres, machines, people, bills, routings, lifecycle, changes, production orders, planning, scheduling, shop floor, quality, held output, projects, risks and costing)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/production/work-orders.component.ts and work-order-detail.component.ts (statuses, material filters, actions)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/shopfloor/shop-floor.component.ts (windows, tabs, OEE parts)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/automation, audit and search components"
+  ],
+  "story": {
+    "question": "Me ya sa za a yi amfani da Ƙere-ƙere?",
+    "title": "Ku san abin da za ku iya ƙerawa, abin da yake buƙata da kuɗin da ya ci, kafin da bayan an yi aikin",
+    "rule": "Alƙawarin kawo kaya yana da kyau ne kawai gwargwadon saninku game da kayan haɗi, injuna, mutane da lokacin da ke bayansa.",
+    "why": "Ƙere-ƙere yana riƙe duk abin da ke tsakanin yanke shawarar abin da za a ƙera da isar kayan da aka gama zuwa cikin kaya. Jerin kayan haɗi shi ne jerin abin da ke shiga cikin haja. Hanyar ƙerawa ita ce jerin matakan da take bi. Odar ƙerawa tana faɗin guda nawa za a ƙera da zuwa yaushe. Tsarawa yana mayar da ita odar aiki (ayyukan wurin ƙerawa), yana riƙe kayan haɗi, kuma yana faɗa muku da wuri idan ranar tana cikin haɗari.",
+    "steps": [
+      "Kuna bayyana kowace haja sau ɗaya: jerin kayan haɗinta da hanyar ƙerawarta, waɗanda aka saki daga ranar da kuka zaɓa.",
+      "Kuna saita masanaʼantu, cibiyoyin aiki (wuraren da ake aiki), injuna, kayan aiki da mutane, tare da awoyin aikinsu da ƙwarewarsu.",
+      "Kuna yin odar ƙerawa. Tsarawa yana lissafa odar aiki, kayan haɗi da ranaku. Kuna sake ta zuwa wurin ƙerawa.",
+      "Maʼaikatan inji suna farawa, suna kawo rahoto kuma suna kammala kowane mataki daga wayarsu ko allon wurin ƙerawa. Kaya suna motsawa kuma kuɗin aiki yana taruwa yayin da suke kawo rahoto.",
+      "Ana rubuta binciken inganci, tsayawa da guda da suka lalace yayin da suke faruwa, kuma kuna karanta kuɗin da aikin ya ci idan aka kwatanta da abin da ya kamata ya ci."
+    ],
+    "forYou": {
+      "any": "{name} zai iya faɗa wa abokin ciniki eh ko aʼa game da ranar kawowa tare da dalilai, kuma ya ga a cikin {places} abin da ke aiki, abin da ya tsaya da abin da ya makara.",
+      "manufacturing": "Wannan shi ne dukkan layin ƙerawarku a kan bayani ɗaya: ƙira, jadawali, wurin ƙerawa, inganci da kuɗin aiki. Ana sakin canji ga jerin kayan haɗi ko hanyar ƙerawa a matsayin sabuwar siga, don odar da ke gudana ta riƙe sigar da aka tsara ta da ita.",
+      "wholesale": "Idan kuna ƙunshewa, haɗawa ko harhaɗa abin da kuke sayarwa, ku ƙera shi a nan. Kayan da aka gama suna shiga cikin kaya, a shirye don odar sayarwa, bisa kuɗin da aka ƙera su da shi.",
+      "restaurant": "Babban ɗakin girki masanaʼanta ne. Girke-girke shi ne jerin kayan haɗi, matakan shiryawa su ne hanyar ƙerawa, kuma kowane rukuni odar ƙerawa ne da ke cika kayan rassanku.",
+      "construction": "Ana iya ƙera ɓangarorin da aka yi don wani aiki, kamar firam, allunan gini ko kayan haɗawa, a matsayin shirin ƙere-ƙere mai ɗawainiyarsa, haɗarinsa da kasafin kuɗinsa.",
+      "farming": "Ana iya gudanar da sarrafa abin da kuke nomawa, kamar matse mai, niƙa ko ƙunshewa, a matsayin odar ƙerawa tare da rubuta abin da aka samu da abin da ya ɓata."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Duba ko za a iya kawo sabuwar oda kafin ranar abokin ciniki, kuma ku ga wane kayan haɗi ko inji ke jan ta baya",
+        "example": "Mai ƙera kayan daki · Lagos"
+      },
+      {
+        "for": "manufacturing",
+        "text": "Saki jerin kayan haɗi da hanyar ƙerawa ga sabuwar haja, sannan a yi odar ƙerawa ta farko daga gare su",
+        "example": "Masanaʼantar roba · Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Yi miya da gasa-gasan kowace rana a matsayin odar ƙerawa, don a ƙirga kayan kowane reshe kuma a san kuɗinsa",
+        "example": "Babban ɗakin girki · Accra"
+      },
+      {
+        "for": "farming",
+        "text": "Rubuta rukunin rogon da aka niƙa ya zama gari, tare da guda da suka lalace da kuɗin aikin",
+        "example": "Mai sarrafa amfanin gona · Ibadan"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "question": "Me ya sa za a yi odar ƙerawa?",
+      "title": "Odar ƙerawa tana faɗin abin da za a ƙera, guda nawa da zuwa yaushe, kuma tana mayar da shi aiki",
+      "rule": "Dole a rubuta alƙawarin ƙera wani abu kafin a yi amfani da kayan haɗi. Odar ƙerawa ita ce wannan alƙawari.",
+      "why": "Odar ƙerawa umarninku ne na ƙera wani yawan haja kafin wata rana. Tsarawa yana mayar da ita odar aiki (ɗaya don hajar da ɗaya don kowane ɓangarenta da kaya ba za su iya rufewa ba), yana riƙe kayan da ke akwai da take buƙata kuma yana lissafa ranakun. Kuna gani nan take idan za ta ƙare a makare ko idan kayan haɗi sun yi ƙaranci.",
+      "steps": [
+        "Kuna danna “Sabuwar odar ƙerawa” kuma kuna zaɓar hajar, yawan, ranar da ake buƙata da masanaʼantar. Tana iya kasancewa don abin da shirin aiki zai kawo, layin odar sayarwa, ko ba wani abu na musamman ba.",
+        "Tana farawa a matsayin daftari. Kuna danna “Tsara ta” kuma kuna karanta “Game da tsarin”, wanda ke faɗin ko za ta ƙare a makare ko kayan haɗi sun yi ƙaranci.",
+        "Idan kayan haɗi sun yi ƙaranci, kuna neman abin da ya yi ƙaranci daga “Umarni” kuma ana yin daftarin buƙatar saye a kansu.",
+        "Kuna danna “Saki zuwa wurin ƙerawa” kuma odar aikinta suna nunawa ga mutanen da ke yin aikin."
+      ],
+      "forYou": {
+        "any": "Kuna alƙawarin rana ne kawai bayan tsarawa ya nuna muku kayan haɗi da lokacin da ke bayanta.",
+        "manufacturing": "Ku yi oda ɗaya ga kowane aikin abokin ciniki ko kowane rukuni. Canza yawa, rana ko masanaʼantar odar da aka tsara yana sake tsara ta, don alƙaluman kada su taɓa tsufa.",
+        "wholesale": "Ku haɗa odar da layin odar sayarwa, don yawan abokin ciniki da ranarsa su cika da kansu kuma kayan da aka gama su dawo a kan wannan sayarwa.",
+        "construction": "Ku haɗa odar da abin da shirin aiki zai kawo, don a ƙirga abin da kuke ƙerawa don wani aiki a kan wannan aikin.",
+        "restaurant": "Ku yi amfani da oda ɗaya ga kowane rukunin shiryawa na rana ko na taro, don a riƙe kayan girki kafin ɗakin girki ya fara."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tsara odar guda 500 kuma a ga cewa kayan haɗi biyu sun yi ƙaranci, sannan a yi buƙatar saye daga shafi ɗaya",
+          "example": "Mai yin sabulu · Kumasi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Yi oda daga layin odar sayarwa ta abokin ciniki don a ɗaure kayan da aka gama da wannan sayarwa",
+          "example": "Mai rarraba abincin da aka ƙunshe · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Yi oda don abin da shirin aiki zai kawo, kamar firam ɗin taga 40, don kuɗinta ya faɗa kan shirin",
+          "example": "Bitar kafinta · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Sake tsara odar bayan an saki sabon jerin kayan haɗi, don ta ɗauki sabuwar sigar",
+          "example": "Masanaʼantar tufafi · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "question": "Menene odar aiki?",
+      "title": "Odar aiki aiki ɗaya ne na wurin ƙerawa: abin da za a ƙera, guda nawa, a ina da zuwa yaushe",
+      "rule": "Mutanen da ke wurin ƙerawa suna buƙatar aiki ɗaya bayyananne a lokaci ɗaya, tare da kayan haɗi da matakai a gefensa.",
+      "why": "Ana yin odar aiki idan aka tsara odar ƙerawa. Tana riƙe hajar ko ɓangarenta, ayyukan da aka kwafo daga hanyar ƙerawarta, kayan haɗi da matsayin kowanne a cikin kaya, da wanda ke yin ta. Kuna amfani da wannan shafi don ganin ayyukan da ke jira, waɗanda ake yi, waɗanda aka dakatar ko aka kammala, da waɗanda kayan haɗinsu suka yi ƙaranci.",
+      "steps": [
+        "Ku buɗe “Odar aiki” kuma ku tace bisa matsayi, ko bisa kayan haɗin da ke akwai, waɗanda wani ɓangare ke akwai ko waɗanda suka yi ƙaranci.",
+        "Ku buɗe odar aiki don ganin ayyukanta, kayan haɗinta da ɓangarorin da ke ƙarƙashinta.",
+        "Daga “Umarni” nata kuna riƙe abin da ke akwai, kuna neman abin da ya yi ƙaranci, kuna yin odar aikin da aka tura ga mai kawo kaya, ko kuna mayar da kayan da aka riƙe.",
+        "Ku zaɓi maʼaikacin inji, sannan ku kammala odar aiki idan an gama. Kuna iya kuma buga lakabinta don wurin ƙerawa."
+      ],
+      "forYou": {
+        "any": "Jeri ɗaya yana nuna abin da ke buɗe, mai jira, ana yi, an dakatar da an kammala, don kada wani abu ya zauna ba a lura da shi ba.",
+        "manufacturing": "Ku tace bisa kayan haɗin da suka yi ƙaranci don ganin ayyukan da ba za su iya farawa ba, sannan ku nemi abin da ya yi ƙaranci a mataki ɗaya.",
+        "wholesale": "Ku buga lakabin don masu ƙunshewa su duba odar aiki da naʼura kuma su buɗe ta a allon wurin ƙerawa.",
+        "restaurant": "Aikin shiryawa na abincin da ke cikin menu odar aiki ne, kuma mai girki yana ganin kayan girkin da zai ɗauka."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tace odar aiki masu ƙarancin kayan haɗi a safiyar Litinin kuma a nemi abin da babu kafin kowa ya fara",
+          "example": "Gidan burodi · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Yi odar aikin da aka tura ga mai kawo kaya mai shafa fenti don odar aiki ɗaya yayin da sauran ke cikin gida",
+          "example": "Masanaʼantar ƙarfe · Durban"
+        },
+        {
+          "for": "any",
+          "text": "Janye odar aiki don odar abokin cinikin da aka soke kuma a mayar da kayan da aka riƙe",
+          "example": "Mai ƙera kayan daki · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "question": "Ta yaya zan duba ranar isar da kaya?",
+      "title": "Ku amsa wa abokin ciniki eh ko aʼa game da wata rana, kuma ku san dalili, ba tare da ɗaukar wani alƙawari ba",
+      "rule": "Kada ku yi alƙawarin ranar da ba za ku iya cikawa ba.",
+      "why": "Tsarawa yana tambaya ko za a iya ƙera wani yawa kafin wata rana, ba tare da riƙe wani kaya ko ɗaukar wani lokaci ba. Kuna samun eh ko aʼa, ranar da za a gama da ranar ƙarshe da dole a fara aiki. Yana nuna abin da ke jan ranar baya: kayan haɗi, masu kawo kaya, ƙarfin aiki, gyara, maʼaikata da hanyoyin ƙerawa. Yana kuma jera ƙarancin kayan haɗi, abin da za a ƙera saboda kaya sun kai matakin sake oda ko ƙasa da shi, da nauyin aiki na kowane mako a kowace cibiyar aiki.",
+      "steps": [
+        "Ku buɗe “Tsarawa” kuma ku je “Za mu iya kawowa?”, sannan ku zaɓi hajar, yawan da ranar, da masanaʼanta idan kuna so.",
+        "Ku danna “Duba ranar” kuma ku karanta amsar, ranar gamawa da ranar ƙarshe ta farawa.",
+        "Ku karanta abubuwan da ke yanke hukunci: kowanne yana faɗin abin da ke jan ranar baya.",
+        "Ku buɗe “Ƙarancin kaya” kuma ku yi buƙatun saye ga abin da odar aiki masu gudana har yanzu ba su da shi, ko ku buɗe “Abin da za a ƙera” don fara odar ƙerawa ga kayan da ke a matakin sake oda ko ƙasa da shi."
+      ],
+      "forYou": {
+        "any": "Kuna amsa wa abokin ciniki cikin mintuna, tare da dalilai, kuma ba a ajiye komai ba sai kun yanke shawara.",
+        "manufacturing": "Ku yi amfani da “Ƙarfin aiki” don ganin wace cibiyar aiki ke da aikin da ke jira fiye da abin da za ta iya yi a mako, kafin ku karɓi wata oda.",
+        "wholesale": "“Abin da za a ƙera” yana nuna kayan da ke a matakin sake oda ko ƙasa da shi, don ku ƙera kaya kafin abokin ciniki ya tambaya.",
+        "farming": "Ku duba ko za a iya gudanar da sarrafa yawan da mai saye ke so kafin lokacin girbi ya wuce."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Faɗa wa mai saye eh, kafin 14 ga wata, da ranar ƙarshe ta farawa, daga amsar da ke kan allo",
+          "example": "Kamfanin bugu · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Karanta kallon “Ƙarfin aiki” kuma a ga cewa cibiyar walda ta cika fiye da kima a mako na 3, sannan a matsar da aiki",
+          "example": "Bitar ƙirar ƙarfe · Johannesburg"
+        },
+        {
+          "for": "wholesale",
+          "text": "Fara odar ƙerawa daga jerin “Abin da za a ƙera” ga kayan da suka faɗi zuwa matakin sake oda",
+          "example": "Mai ƙera kayan kwalliya · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "question": "Ta yaya tsara jadawali ke aiki?",
+      "title": "Ku sa kowane aiki a kan inji da lokaci, kuma ku motsa shi ta hanyar jan sa",
+      "rule": "Injuna da mutane suna iya yin abu ɗaya ne kawai a lokaci ɗaya. Jadawalin da bai kula da hakan ba fata ce kawai.",
+      "why": "“Jadawali” yana sa kowane aiki a kan inji kuma yana ba shi mutane, wanda ya fi gaggawa a farko, ta amfani da awoyin aiki, ƙwarewa, matsayin inji da zangon aikin da kuka saita. Ana ƙin motsin da ya karya ƙaʼida tare da dalili. Kuna iya ganin sakamakon bisa inji, cibiyar aiki, mutum, layi ko oda, a matsayin layin lokaci, kalanda ko allo.",
+      "steps": [
+        "Ku danna “Gudanar da mai tsara jadawali”. Ana sa kowane aiki a kan inji, wanda ya fi gaggawa a farko. “Gwada mai tsara jadawali” yana nuna sakamakon ba tare da ajiye shi ba.",
+        "Ku duba allon bisa inji, cibiyar aiki, mutum, layi ko oda.",
+        "Ku ja sanda zuwa sabon lokaci. Idan ba za ta iya zuwa can ba, za a faɗa muku dalili, kuma kuna iya zaɓar ku matsar da ita kuma a tsara sauran a kewayenta.",
+        "Ku buɗe “Yana buƙatar kulawa” don abin da ba a sa a jadawali ba tukuna, da “Wuraren cunkoso” don cibiyoyin aikin da ke da aiki fiye da abin da za su iya yi."
+      ],
+      "forYou": {
+        "any": "Aikin da aka motsa yana tsayawa inda kuka sa shi idan mai tsara jadawali ya sake gudana, don a adana shawarwarinku.",
+        "manufacturing": "Idan inji ya lalace, ayyukansa suna tsayawa kuma ana sake sa odar da ke jiransa a jadawali. Ku yi amfani da “Hasashen yanayi” don yin tambayoyin “idan haka ne” a kan kwafin tsarin.",
+        "construction": "Ana iya ganin aikin bita na shiri bisa oda, don ku faɗa wa ƙungiyar wurin gini lokacin da ɓangarori za su shirya."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gwada mai tsara jadawali a kan kwafi da farko, duba sakamakon, sannan a ajiye shi",
+          "example": "Masanaʼantar kayan ƙunshewa · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ja odar gaggawa gaban sauran kuma a karɓi dalilin ƙin idan injin a rufe yake a wannan rana",
+          "example": "Masanaʼantar ƙera kayan roba · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Buɗe “Wuraren cunkoso” kuma a ga cibiya ɗaya da ke jan oda uku baya, sannan a ƙara zangon aiki",
+          "example": "Mai ƙirar ƙarfe · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Gudanar da hasashen yanayi na inji da ya tsaya mako ɗaya kuma a ga waɗanne kawowa za su motsa",
+          "example": "Mai ƙera kayan daki · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "question": "Me shafin “Wurin ƙerawa” yake nunawa?",
+      "title": "Ku ga abin da ake ƙerawa, wa ke ƙerawa, a kan wane inji, da yadda yake tafiya",
+      "rule": "Wanda ke gudanar da masanaʼanta yana buƙatar matsayin wurin ƙerawa ba tare da ya zagaya shi ba.",
+      "why": "“Wurin ƙerawa” shi ne kallon masanaʼanta kai tsaye: odar aiki a hannu da waɗanda suka makara, injunan da ke aiki da waɗanda suka tsaya, mutanen da suka shiga wani aiki, da alƙaluman wani lokaci: guda da aka ƙera, saurin ƙerawa, kayan banza, lokacin tsayawa da ingancin aiki (OEE, wanda ke haɗa yadda injuna suka samu, saurinsu da kyawun abin da aka ƙera). Yana sabuntawa idan aka kawo rahoton kowane abu a wurin ƙerawa.",
+      "steps": [
+        "Ku zaɓi lokacin: awa 8 da suka wuce, awa 24, kwana 3 ko mako ɗaya.",
+        "Ku karanta “Yanzu” don aikin da ke hannu, da “Injuna da mutane” don abin da ke aiki ko ya tsaya da dalili.",
+        "Ku buɗe “Tsayawa” don ganin inda lokaci ya tafi, kuma ku danna “Aikina” don buɗe ayyukanku.",
+        "Masu gudanarwa suna riƙe jerin dalilan tsayawa, dakatawa da kayan banza a ƙarƙashin “Dalilai”."
+      ],
+      "forYou": {
+        "any": "Shafi ɗaya yana faɗa wa mai sa ido abin da ya makara, abin da ya tsaya da wanda ke kan me, tare da dalilin kowace tsayawa.",
+        "manufacturing": "Ku karanta kayan banza da lokacin tsayawa na lokacin, da OEE tare da sassansa uku a rubuce a gefensa, don ganin wane sashe za a gyara.",
+        "wholesale": "Idan kuna ƙunshewa ko harhaɗawa, shafi ɗaya yana nuna layukan ƙunshewa da waɗanda ke kansu."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Buɗe shafin a farkon zangon aiki kuma a ga wane inji ya tsaya da dalilin da aka bayar",
+          "example": "Masanaʼantar cika kwalabe · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kwatanta kayan banza da lokacin tsayawa na makon da ya gabata don gano wane dalilin tsayawa ya fi cin lokaci",
+          "example": "Masanaʼantar roba · Mombasa"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Duba cewa babu wanda ya shiga aikin da aka gama a ƙarshen rana",
+          "example": "Masanaʼantar tufafi · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "question": "Ta yaya maʼaikatan inji ke amfani da “Aikina”?",
+      "title": "Ku fara, ku kawo rahoto kuma ku kammala mataki daga wayarku ko allon wurin ƙerawa",
+      "rule": "Dole rubutun abin da aka ƙera ya fito daga wanda ya ƙera shi, a lokacin.",
+      "why": "“Aikina” yana jera ayyukan da aka ba ku, masu gudana a farko. Kuna buɗe aiki kuma kuna ganin yawa, kayan haɗi, umarni, bayanan kariya, zane-zane da injin. Kuna fara shi, kuna kawo rahoton guda masu kyau da waɗanda suka lalace, kuna kawo rahoton duk wata matsala, kuma kuna kammala shi. Kaya da kuɗin aiki suna motsawa yayin da kuke kawo rahoto. Yana ci gaba da aiki ba tare da intanet ba kuma yana aika abin da kuka yi idan kun dawo kan intanet.",
+      "steps": [
+        "Ku buɗe “Aikina”, ko ku duba lakabin odar aiki da naʼura, kuma ku buɗe aikin.",
+        "Ku fitar da kayan haɗin da ake ɗauka a wannan mataki. Ku mayar da abin da ba ku yi amfani da shi ba, kuma ku rubuta asarar abin da ya lalace.",
+        "Ku danna “Fara”: injin yana nuna yana aiki kuma lokacinku yana farawa. Ku kawo rahoton guda masu kyau da waɗanda suka lalace yayin da kuke tafiya, tare da dalili ga waɗanda suka lalace.",
+        "Ku danna “Kammala” idan kun gama. A aiki na ƙarshe, ana shigar da guda masu kyau cikin kaya. Idan kun ƙera ƙasa da abin da aka nema, ku faɗi dalili."
+      ],
+      "forYou": {
+        "any": "Maʼaikatan inji ba sa rubutu a takarda kuma babu wanda ke sake rubuta shi daga baya. Abin da suka kawo rahotonsa shi ne abin da masanaʼantar ke rubutawa.",
+        "manufacturing": "Ku kawo rahoton tsayawa ko lahani daga allo ɗaya. Tsayawa tana dakatar da aikin, tana saita matsayin injin kuma tana ƙirguwa a matsayin lokacin tsayawa har sai kun danna cewa matsalar ta ƙare.",
+        "restaurant": "Masu girki suna iya kawo rahoton yawan da aka shirya da abin da ya lalace, don kayan ɗakin girki su yi daidai ba tare da ƙirga a ƙarshen rana ba."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Duba lakabin odar aiki da naʼura, fitar da kayan haɗi kuma a danna “Fara”",
+          "example": "Gidan burodi · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kawo rahoton guda 3 da suka lalace tare da dalili, sannan a kammala da ƙasa da abin da aka nema kuma a bayyana dalili",
+          "example": "Harhaɗa kayan lantarki · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Dakatar saboda ɗaukewar wuta kuma a ci gaba idan ta dawo, ana aiki ba tare da intanet ba a tsakani",
+          "example": "Wurin ƙerawa na masanaʼanta · Kano"
+        },
+        {
+          "for": "any",
+          "text": "Shiga aikin da ke gudana tuni don a ƙirga lokacin maʼaikacin inji na biyu",
+          "example": "Bitar kafinta · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "question": "Menene rayuwar haja?",
+      "title": "Ku kai sabuwar haja daga tunani zuwa saki, tare da sakin jerin kayan haɗinta da hanyar ƙerawarta tare",
+      "rule": "Ya kamata a amince da abin da kuke ƙerawa kafin a ƙera shi, kuma canje-canje su bar rubutu.",
+      "why": "“Rayuwar haja” tana kai haja ta cikin matakanta: tunani, ƙira, jerin kayan haɗi, hanyar ƙerawa, amincewa da an saki. Motsin da aka ƙi yana nuna dalili. Ana haɗa jerin kayan haɗinta da hanyar ƙerawarta a matsayin gyaran ƙira kuma ana sakin su tare. Oda tana nan a ɗaure da sigogin da aka tsara ta da su, don kada canji ya ba aikin da ke gudana mamaki.",
+      "steps": [
+        "Ku danna “Fara haja”, ko ku fara ta a matakin tunani a shafin haja.",
+        "Ku motsa ta mataki ɗaya bayan ɗaya. Idan aka ƙi motsi, dalilin yana nunawa a gefensa.",
+        "Ku danna “Sabon gyaran ƙira” kuma ku zaɓi daftarin jerin kayan haɗi da, idan kuna da ita, daftarin hanyar ƙerawa. Ku danna “Duba”, sannan “Gabatar don saki”.",
+        "Idan akwai manufar amincewa, yana jiran mai amincewa. Idan babu, ana sakin sa nan take."
+      ],
+      "forYou": {
+        "any": "Kun san wace sigar haja ke aiki, wa ya sake ta da yaushe. Ana haɗa zane-zane da bayanan ƙayyadewa daga Drive ɗinku kuma suna sanar da ku idan sabuwar siga ta fito.",
+        "manufacturing": "Bayan saki, saitunanku na iya buƙatar canjin ƙira da aka amince da shi kafin sabon gyaran ƙira.",
+        "construction": "Ku yi amfani da shi ga kayan da kuke ƙirƙira kuma kuke ƙerawa akai-akai, kamar ƙofofi ko allunan gini na yau da kullum."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Kai sabuwar haja daga tunani zuwa saki kuma a gabatar da jerin kayan haɗi da hanyar ƙerawa a matsayin gyaran ƙira ɗaya",
+          "example": "Kamfanin kayan kwalliya · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Haɗa zane daga Drive kuma a ga gargaɗi idan sabon zane ya fito",
+          "example": "Masanaʼantar ƙarfe · Pretoria"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Gabatar da gyaran ƙira don amincewa kuma a bar shugaban ƙira ya sake shi",
+          "example": "Mai ƙera kayan daki · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "question": "Me ya sa za a riƙe jerin kayan haɗi?",
+      "title": "Ku jera abin da ke shiga cikin kowace haja, don kuɗin aiki, kaya da tsarawa su yi daidai",
+      "rule": "Ba za ku iya lissafa kuɗi, tsarawa ko saya don hajar da ba ku rubuta ba.",
+      "why": "Jerin kayan haɗi (BOM) yana jera kowane kayan haɗi da yawan da ke ƙera hajar, tare da kayan banzan da yake farawa da su da aikin da ake ɗauko shi a cikinsa. Jerin na ɗan lokaci ɓangaren haɗi ne da ake karanta shi cikin jerin da ke samansa, ba a taɓa ƙera shi shi kaɗai ba. Hajojin haɗin gwiwa da ragowar ƙerawa su ne sauran abin da ƙerawar ke ba ku, tare da kason kuɗin aiki na kowace hajar haɗin gwiwa. Ana sakin jeri daga ranar da kuka zaɓa, kuma kowace sabuwar siga tana kawo ƙarshen ta baya.",
+      "steps": [
+        "Ku danna “Sabon jerin kayan haɗi” kuma ku zaɓi hajar. Ku zaɓi “Ana ƙera kuma ana ajiyewa”, ko “Na ɗan lokaci”.",
+        "Ku ƙara kaya ga kowane kayan haɗi tare da yawansa da kayan banzansa idan akwai.",
+        "Ku ƙara hajojin haɗin gwiwa da ragowar ƙerawa idan ƙera ta yana ba ku wani abu kuma. Ku danna “Ajiye layuka”, sannan “Duba”.",
+        "Ku danna “Saki” kuma ku zaɓi ranar da zai fara aiki. Don canza jerin da aka saki, ku zaɓi sabuwar siga, wadda ke farawa a matsayin kwafin ta ƙarshe."
+      ],
+      "forYou": {
+        "any": "Ku danna “Lissafa shi” don ganin abin da wani yawa ke buƙata a kowane mataki, bisa kuɗin kaya na yau.",
+        "manufacturing": "Jerin na ɗan lokaci yana riƙe ɓangaren haɗin da ake amfani da shi tare a wuri ɗaya, don ku canza shi sau ɗaya ga kowace hajar da ke amfani da shi.",
+        "restaurant": "Jerin shi ne girke-girkenku: kayan girki, yawansu da abin da ake yankewa a jefar. Ragowar ƙerawa kamar romon ƙashi na iya ɗaukar wani ɓangare na kuɗin aiki.",
+        "farming": "Jerin niƙa zai iya nuna gari a matsayin haja da dusa a matsayin ragowar ƙerawa tare da kasonta na kuɗin aiki."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ƙara kowane kayan haɗi ga sabuwar haja kuma a danna “Duba” don gano kayan da babu kafin saki",
+          "example": "Mai ɗinkin tufafi · Accra"
+        },
+        {
+          "for": "restaurant",
+          "text": "Rubuta girke-girke a matsayin jeri tare da abin da ake yankewa a kowane kayan girki kuma a ga kuɗinsa bisa farashin yau",
+          "example": "Rukunin gidajen abinci · Dubai"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Saki sabuwar siga daga farkon wata mai zuwa don odar da ke gudana su riƙe tsohuwar",
+          "example": "Masanaʼantar fenti · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Rubuta gari a matsayin haja da dusa a matsayin ragowar ƙerawa da ke ɗaukar kason kuɗin aiki",
+          "example": "Kamfanin niƙan hatsi · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "question": "Me hanyar ƙerawa take riƙewa?",
+      "title": "Ku shimfiɗa kowane mataki, inda ake yinsa, tsawon lokacin da yake ɗauka da abin da yake buƙata",
+      "rule": "Ana iya tsara lokaci da ƙarfin aiki ne kawai ga matakan da aka rubuta.",
+      "why": "Hanyar ƙerawa ita ce jerin ayyukan da haja ke bi. Kowane aiki yana da cibiyar aiki da lokutan shiryawa (sau ɗaya), gudana (kan kowane guda), jira, motsawa da bincike. Tana iya faɗin yawan maʼaikata, umarnin aiki, ƙwarewa da kayan aikin da ake buƙata da injin. Ana iya tura aiki ga mai kawo kaya tare da caji a kan kowane guda da kwanakin da zai yi a waje.",
+      "steps": [
+        "Ku danna “Sabuwar hanyar ƙerawa” kuma ku zaɓi hajar da jerin kayan haɗinta.",
+        "Ku ƙara aiki ga kowane mataki, da lamba 10, 20 da sauransu, tare da cibiyar aikinsa da mintunansa.",
+        "Ku ƙara ƙwarewa da kayan aikin da yake buƙata. Kuna iya kuma faɗin injin.",
+        "Ku danna “Ajiye ayyuka”, sannan “Duba”, sannan “Saki” da “Saki wannan siga”."
+      ],
+      "forYou": {
+        "any": "A ƙarƙashin “Lokacin da ake buƙata”, “Lissafa shi” yana nuna tsawon lokacin da wani yawa ke ɗauka daga farko zuwa ƙarshe.",
+        "manufacturing": "Mai tsara jadawali yana amfani da ƙwarewa da kayan aiki, don mataki ya je ga wanda zai iya yinsa da kayan aikin da daidaita maʼauninsa bai wuce lokaci ba.",
+        "wholesale": "Layin ƙunshewa ko na lakabi ma hanyar ƙerawa ne, don ku tsara awoyinsa."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Jera yanka, ɗinki da gamawa a matsayin ayyuka uku kuma a ga awoyin guda 200",
+          "example": "Mai ɗinkin tufafi · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tura matakin shafa fenti ga mai kawo kaya na waje tare da caji a kan kowane guda da kwana uku a waje",
+          "example": "Masanaʼantar ƙarfe · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ƙara ƙwarewar walda da jig a kan aiki don mai walda mai ƙwarewa kaɗai a sa a jadawali",
+          "example": "Mai ƙirar ƙarfe · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "question": "Me ya sa za a yi amfani da canje-canjen ƙira?",
+      "title": "Ku rubuta abin da ya kamata ya canza a ƙira, dalili da wanda ya yanke shawara",
+      "rule": "Ya kamata a yanke shawara kuma a rubuta canji ga abin da kuke ƙerawa kafin ya kai wurin ƙerawa.",
+      "why": "Canjin ƙira buƙata ce ta canza ƙirar haja: abin da ke canzawa, dalili, abin da ya shafa, fifiko da ranar da ake so ya fara. Ana yanke shawara a kai, ta manufar amincewarku idan kuna da ita, kuma ana aiwatar da shi ta sabon gyaran ƙira da ya ambace shi. Ana alamta canjin zane-zane kawai an gama kai tsaye.",
+      "steps": [
+        "Ku danna “Sabuwar buƙatar canji” kuma ku zaɓi hajar.",
+        "Ku faɗi abin da ke canzawa, dalili, abin da ya shafa, fifikonsa da ranar da ake so ya fara. Ana iya tsara dalilin kuma ana iya ambaton abokin aiki ko wani bayani a cikinsa.",
+        "Ku danna “Gabatar don yanke shawara”. Ana amince da shi ko a ƙi shi.",
+        "Ku aiwatar da shi: ana alamta canjin zane-zane kawai an gama, kuma ana aiwatar da kowane sauran ta gyaran ƙirar da ya ambace shi."
+      ],
+      "forYou": {
+        "any": "Duk wanda ya nema, ko mai gudanarwa, zai iya janye shi. Shawarar da dalilin suna nan a rubuce.",
+        "manufacturing": "Bayan an saki haja, saitunanku na iya buƙatar canjin da aka amince da shi kafin sabon gyaran ƙira, don kada kowa ya gyara ƙirar da ke aiki ba tare da rubutu ba.",
+        "construction": "Ku yi amfani da shi idan abokin ciniki ya canza bayanan ƙayyadewa kuma dole ɓangarorin da ake ƙerawa su bi."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nemi a canza kayan haɗi a cikin haja saboda mai kawo kaya ya daina ƙera shi",
+          "example": "Mai yin fenti · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Alamta gyaran zane-zane kawai an gama ba tare da sabon gyaran ƙira ba",
+          "example": "Bitar injuna · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ƙi canji saboda ba a nuna tasirinsa a kan kuɗi ba, kuma a sake neman sa",
+          "example": "Mai ƙera kayan lantarki · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "question": "Menene shirye-shiryen ƙere-ƙere?",
+      "title": "Ku gudanar da babban aiki tare da matakai, abubuwan da za a kawo, ɗawainiya, kasafin kuɗi da amincewa",
+      "rule": "Babban aiki ƙananan ayyuka ne da yawa. Ba tare da tsari ba yana da wuya a ga wanda ya makara.",
+      "why": "Shirin ƙere-ƙere babban aiki ne mai matakai, muhimman matakai, abubuwan da za a kawo da ɗawainiya. Yana da nauʼi, abokin ciniki, manaja, masanaʼanta, ranaku, fifiko da kasafin kuɗi. Ana aika shi don amincewa, sannan yana motsawa daga an sa a jadawali zuwa ana ƙerawa, binciken inganci, an kammala da an rufe. Ana yin odar ƙerawa daga abubuwan da za a kawo nasa, kuma kowane shiri kuma ƙima ne a fannin “Shirin aiki” na kundin lissafinku, don a iya karanta kuɗaɗensa a “Kuɗi”.",
+      "steps": [
+        "Ku danna “Sabon shirin aiki” kuma ku ba shi nauʼinsa, abokin ciniki, manaja, masanaʼanta, ranaku, fifiko da kasafin kuɗi.",
+        "Ku buɗe “Shiri” kuma ku danna “Ƙara matakai na asali”, ko “Ƙara mataki”. Ku ƙara muhimman matakai da abubuwan da za a kawo.",
+        "Ku ƙara ɗawainiya tare da ranaku, aikin da take buƙata da wanda zai yi ta, kuma ku ƙara dogaro don ɗawainiya ta jira abin da ke gabanta.",
+        "Ku danna “Aika don amincewa”. Ku yi odar ƙerawa daga abubuwan da za a kawo nasa, sannan ku motsa shirin gaba yayin da aikin ke tafiya."
+      ],
+      "forYou": {
+        "any": "“Hanya mafi muhimmanci”, daga “Umarni”, yana nuna ɗawainiyar da ke jan ranar ƙarshe, kuma “Me hakan zai haifar?” yana nuna tasirin jinkiri.",
+        "manufacturing": "Ku yi amfani da shi ga ayyukan da ake yi bisa oda, kamar layin ƙerawa don abokin ciniki ko rukunin kayan aiki na musamman.",
+        "construction": "Ku yi amfani da shi ga aikin da ake yi a wajen wurin gini don shirin gini, tare da ranakun da wurin gini ke buƙatar sa."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Tsara oda ta musamman don abokin ciniki tare da matakan ƙira, ginawa da gwaji, da kasafi bisa nauʼin kuɗi",
+          "example": "Mai ƙera kayan aiki · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Tsara ƙirar firam na ƙarfe 60 don wurin gini, tare da muhimmin mataki ga kowane kawowa",
+          "example": "Mai ƙirar ƙarfe · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Buɗe hanya mafi muhimmanci don ganin wace ɗawainiya ke jan ranar ƙarshe",
+          "example": "Bitar kafinta · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "question": "Ta yaya ɗawainiyar shiri ke aiki?",
+      "title": "Ku raba shiri zuwa ɗawainiya tare da masu kula, ranaku da dogaro",
+      "rule": "Ranar shiri jimlar ɗawainiyarsa ce. Idan ɗawainiya na da masu kula da ranaku, jinkiri yana bayyana.",
+      "why": "Ɗawainiya su ne matakan shirin ƙere-ƙere. Kowacce tana da ranaku, aikin da take buƙata, wanda zai yi ta da wuri. Ƙaramar ɗawainiya tana raba ɗawainiya, kuma babbar ɗawainiyar tana haɗa jimlarsu. Dogaro yana sa ɗawainiya ta jira abin da ke gabanta. Wannan shafi yana nuna ɗawainiyar da ke cikin shirye-shiryenku.",
+      "steps": [
+        "Ku buɗe “Ɗawainiya” na shiri kuma ku danna “Ƙara ɗawainiya”.",
+        "Ku faɗi ranakunta, aikin da take buƙata, wanda zai yi ta da inda za a yi ta.",
+        "Ku ƙara ƙaramar ɗawainiya don raba ta, kuma ku ƙara dogaro don ta jira abin da ke gabanta.",
+        "Ku bi ɗawainiyar a nan, kuma ku buɗe hanya mafi muhimmanci ta shirin daga “Umarni” nasa."
+      ],
+      "forYou": {
+        "any": "Kuna ganin wanda ke kula da me, da wace ɗawainiya ke jan ranar ƙarshe baya.",
+        "manufacturing": "Ɗawainiya za ta iya kasancewa a gefen odar ƙerawa a shiri ɗaya, don aikin ƙira da ƙerawa su kasance a tsari ɗaya.",
+        "construction": "Dogaro yana riƙe ɗawainiyar kafawa a bayan ɗawainiyar ƙirar da take buƙata."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ba kowace ɗawainiya ga mutum tare da waʼadi kuma a ga waɗanda suka wuce waʼadi a jeri ɗaya",
+          "example": "Mai ƙera kayan aiki · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Raba ginawa zuwa ƙananan ɗawainiya uku don babbar ɗawainiyar ta nuna jimlar aikin",
+          "example": "Bitar injuna · Pretoria"
+        },
+        {
+          "for": "construction",
+          "text": "Ƙara dogaro don kafawa a wurin gini ta jira a ƙera firam ɗin",
+          "example": "Bitar kafinta · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "question": "Me ya sa za a riƙe kundin haɗari?",
+      "title": "Ku ajiye abin da zai iya lalacewa inda kowa zai gani, da maki kuma ana bin sa",
+      "rule": "Haɗarin da aka rubuta ana iya rage shi. Haɗarin da mutum ɗaya ke tunawa abin mamaki ne ga sauran.",
+      "why": "Kowane haɗarin shiri yana da nauʼi, yiwuwa da tasiri daga 1 zuwa 5. Makin shi ne su biyun da aka ninka. Kuna motsa shi gaba daga kundin: fara ragewa, karɓe shi, alamta cewa ya faru, ko rufe shi. Matakin haɗarin shiri shi ne mafi muni daga cikin haɗari, matsala ko dogaro da ke aiki.",
+      "steps": [
+        "A shafin “Haɗari” na shiri, ku danna “Rubuta ɗaya”, tare da nauʼinsa, yiwuwarsa da tasirinsa.",
+        "Ku karanta makin da matakin haɗarin shirin.",
+        "Ku motsa shi gaba daga kundin: “Fara ragewa”, “Karɓe shi”, “Ya faru”, ko “Rufe”.",
+        "Ku duba kundin a cikin shirye-shirye a nan."
+      ],
+      "forYou": {
+        "any": "Kowa yana ganin jeri ɗaya, don haɗarin da wani ya lura da shi kada ya ɓace idan ya tafi.",
+        "manufacturing": "Kayan haɗin da aka gano sun yi ƙaranci na iya ɗaga haɗarin shiri da kansa, kamar yadda “Aiki da kansa” ke rubutawa.",
+        "construction": "Ku rubuta jinkirin masu kawo kaya da haɗarin shiga wurin gini a gefen ɗawainiyar da suke barazana gare ta."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rubuta haɗarin jinkirin mai kawo kaya mai yiwuwa 4 da tasiri 5, kuma a fara rage shi",
+          "example": "Mai ƙera kayan aiki · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Rufe haɗari da zarar an tabbatar da mai kawo kaya na biyu",
+          "example": "Bitar injuna · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Karɓi haɗarin yanayi kuma a ajiye shi a rubuce don bitar shirin",
+          "example": "Mai ƙirar ƙarfe · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "question": "Menene canje-canjen shiri?",
+      "title": "Ku canza girman shiri, kuɗinsa ko ranakunsa bayan an amince da shi, kuma ku adana tsohuwar siga",
+      "rule": "Bayan abokin ciniki ya yarda, ya kamata a nemi canji kuma a yanke shawara a kai, ba a yi shi a ɓoye ba.",
+      "why": "Canjin shiri yana motsa ranar, kasafin kuɗi ko yawan abin da za a kawo. Kuna neman sa, kuna aika shi don yanke shawara kuma, da zarar an amince, kuna aiwatar da shi a kan shirin. Sigar shirin tana hawa, kuma ana adana tsohuwar. Wannan shafi yana jera kowane canji a cikin shirye-shiryenku da matsayin kowanne.",
+      "steps": [
+        "A shafin “Canje-canje” na shiri, ku danna “Nemi canji” kuma ku faɗi abin da yake motsawa.",
+        "Ku danna “Aika don yanke shawara”.",
+        "Da zarar an amince da shi, ku danna “Aiwatar a kan shirin”. Sigar tana hawa.",
+        "Ku yi amfani da wannan shafi don ganin dukkan canje-canje a jeri ɗaya."
+      ],
+      "forYou": {
+        "any": "Kuna iya nuna wa abokin ciniki abin da ya canza, yaushe da wanda ya amince da shi.",
+        "manufacturing": "Ku yi amfani da shi idan abokin ciniki ya ɗaga yawa ko ya motsa ranar kawowa bayan an fara odar.",
+        "construction": "Ku yi amfani da shi ga canjin kwangila: canjin girman aiki da ke motsa kuɗi da ranaku."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nemi jinkirin mako biyu a ranar shiri kuma a aiwatar da shi da zarar manaja ya amince",
+          "example": "Mai ƙera kayan aiki · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ɗaga yawan abin da za a kawo daga 80 zuwa 100 kuma a aiwatar da canjin da aka amince da shi",
+          "example": "Mai ƙera kayan daki · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Ƙara kasafi don ƙarin kayan haɗawa na abokin ciniki kuma a ajiye sigar farko a rubuce",
+          "example": "Bitar kafinta · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/quality",
+      "question": "Ta yaya inganci ke aiki?",
+      "title": "Ku faɗi abin da ake bincika, ku rubuta sakamakon, kuma ku yanke shawarar abin da zai faru da abin da ya faɗi",
+      "rule": "Lahanin da aka gano a masanaʼanta yana da arha sosai fiye da wanda abokin ciniki ya gano.",
+      "why": "“Inganci” yana riƙe tsare-tsaren bincikenku, binciken da aka buɗe daga gare su, rahotannin rashin cika ƙaʼida da bin diddigi. Tsari yana faɗin abin da ake bincika: kayan da ke shigowa, aikin da ke gudana ko abin da aka ƙera na ƙarshe, yawan da ake ɗauka daga rukunin kaya da guda nawa masu lahani aka yarda da su. Bincike yana ci ko yana faɗuwa bisa ƙaʼidojinsa, tare da dalilai. Wanda ya faɗi yana buɗe rahoto inda kuke yanke shawara: a karɓe shi yadda yake, a sake aiki a kansa ko a gyara shi, a mayar da wani yawa kayan banza, ko a mayar da shi ga mai kawo kaya.",
+      "steps": [
+        "Ku buɗe “Tsare-tsaren bincike” kuma ku danna “Sabon tsari”. Ku zaɓi kayan, nauʼin da yawan da ake ɗauka, sannan ku ƙara kowane gwaji. Ku alamta gwaji a matsayin mai tsanani idan faɗuwa ɗaya ya kamata ta kayar da rukunin kayan.",
+        "Ana buɗe bincike idan aiki ya kammala, ko ku danna “Bincika” ga kayan da aka karɓa. Ku danna “Rubuta sakamako” tare da awo ga kowane gwaji.",
+        "Binciken da ya faɗi yana buɗe rahoto. Ku yanke shawarar abin da za a yi, sannan ku ƙara matakai tare da mai kula da waʼadi.",
+        "Ku tabbatar da kowane mataki, ta wani daban ba wanda ya yi shi ba, kuma ku rufe rahoton."
+      ],
+      "forYou": {
+        "any": "“Bin diddigi” yana nuna abin da ya shiga cikin haja, ko inda rukunin kaya ya tafi. Hakan yana taimakawa idan ana buƙatar janye kaya daga kasuwa.",
+        "manufacturing": "“Bari ya ci gaba” (yafewa) yana barin rukunin kaya ya ci gaba ba tare da ya ci ba, tare da adana dalilin. Ana sake bincikar abin da aka sake aiki a kansa, kuma cin bincike yana sakin abin da aka riƙe.",
+        "restaurant": "Ku yi amfani da binciken kayan da ke shigowa ga kayan da aka kawo, kamar zafin jiki da yanayi, kuma ku riƙe rukunin kayan don ku bi diddigin abin da aka bayar.",
+        "farming": "Ku bincika amfanin gonar da ke shigowa ta hanyar ɗaukar samfuri bisa matakin ingancinku, kuma ku rubuta abin da aka ƙi."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Saita samfurin guda 8 daga kowane rukunin kaya na 200 kuma a yarda da guda ɗaya mai lahani",
+          "example": "Kamfanin cika abubuwan sha · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Mayar da rukunin ɗanyen kaya da ya faɗi ga mai kawo kaya kuma a riƙe rukunin har sai an mayar da shi",
+          "example": "Masanaʼantar roba · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Bi diddigin rukunin manne har zuwa rukunin resin da suka shiga cikinsa",
+          "example": "Mai yin fenti · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Rubuta zafin jiki a kan kayan sanyi da aka kawo kuma a ƙi su idan sun faɗi",
+          "example": "Babban ɗakin girki · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "question": "Menene kayan da ke jiran sakewa?",
+      "title": "Ku riƙe kayan da aka gama har sai sashen inganci ya amince da su, sannan ku sake su ko ku ƙi su",
+      "rule": "Bai kamata a sayar da kayan da ba su ci bincike ba.",
+      "why": "Idan saitunanku suna riƙe kayan da aka ƙera, kayan da aka gama suna jira a nan maimakon zuwa cikin kayan sayarwa. Kowane layi shi ne abin da odar aiki ta ƙera da yawan da har yanzu ke jira. Kuna sakin wasu ko duka don sayarwa, ko ku ƙi su ku mayar da su kayan banza, tare da dalili.",
+      "steps": [
+        "Ku buɗe “Kayan da ke jiran sakewa”.",
+        "Ku zaɓi “Saki don sayarwa” kuma ku faɗi guda nawa. Suna shiga cikin kayan da za ku iya sayarwa, bisa kuɗin da suke ɗauke da shi.",
+        "Ko ku zaɓi “Ƙi”, ku faɗi guda nawa da dalili, kuma ku danna “Ƙi, a mayar kayan banza”. Ana mayar da su kayan banza bisa kuɗin da suka ci.",
+        "Sauran suna ci gaba da jira."
+      ],
+      "forYou": {
+        "any": "Kuna iya sakin wani ɓangare na rukunin kaya yanzu kuma ku yanke shawara kan sauran daga baya.",
+        "manufacturing": "Rukunin kayan da ya faɗi yana nan a riƙe har sai kun yanke shawara, don kada wani abu ya shige cikin kayan da za a aika.",
+        "farming": "Ku riƙe amfanin gona har sai an duba matakin ingancinsa, sannan ku saki rukunin da ya ci."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Saki guda 180 cikin 200 bayan bincike kuma a ƙi 20 tare da dalili",
+          "example": "Mai ƙera kayan kwalliya · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Riƙe rukuni har sai sakamakon ɗakin gwaji ya zo, sannan a sake shi don sayarwa",
+          "example": "Masanaʼantar fenti · Mombasa"
+        },
+        {
+          "for": "any",
+          "text": "Ƙi kuma a mayar da rukunin da ya faɗi kayan banza, kuma a ga kuɗin da aka rubuta a matsayin asara",
+          "example": "Mai sarrafa abinci · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "question": "Me lissafin kuɗin aiki yake nunawa?",
+      "title": "Ku ga kuɗin da aiki ya ci daga abin da ya faru a zahiri, da abin da ya kawo",
+      "rule": "Sanin farashi ba ɗaya yake da sanin riba ba.",
+      "why": "Lissafin kuɗin aiki yana kwatanta ainihin kuɗin odar aiki (kayan haɗi, aikin hannu, lokacin inji, kuɗaɗen gudanarwa da aikin da aka tura waje) da abin da ya kamata ta ci, kuma yana nuna riba bisa shiri, haja, abokin ciniki, oda, sashe ko masanaʼanta. Ana adana aikin da ke gudana a cikin lissafin kuɗi yayin da aikin ke tafiya, kuma ana share shi idan an karɓi kayan.",
+      "steps": [
+        "Ku buɗe shafin “Kuɗin aiki” na odar aiki kuma ku karanta kowane nauʼin kuɗi idan aka kwatanta da adadin da ake tsammani.",
+        "Ku danna “Ɗora aikin hannu da lokacin inji yanzu” idan kuna so a sabunta kuɗin kafin ya faru da kansa.",
+        "Ku danna “Rubuta kuɗi” a ƙarƙashin “Kuɗaɗen da aka rubuta” don makamashi, gyara, sake aiki da sauran kuɗaɗe a kan odar aiki, oda ko shiri.",
+        "Ku buɗe “Bambance-bambance” don odar aikin da aka gama a wani lokaci, “Shirye-shirye” don kasafin kuɗi idan aka kwatanta da ainihin kuɗi da hasashe, da “Riba” don haɗawa bisa shiri, haja, abokin ciniki ko masanaʼanta."
+      ],
+      "forYou": {
+        "any": "Kuna iya gane wace haja ke kawo kuɗi da wadda kawai take kama da tana kawowa.",
+        "manufacturing": "“Bambance-bambance” yana nuna inda aiki ya wuce kima: kayan haɗin da aka yi amfani da su, lokacin da aka ɗauka ko injin da ya yi a hankali fiye da yadda aka ƙiyasta.",
+        "wholesale": "Ana shigar da kayan da aka gama cikin kaya bisa kuɗin da aka ƙera su da shi, don ribarku a kan sayar da su ta zama ta gaske."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Karanta rahoton bambance-bambance na watan da ya gabata kuma a gano hajar da kuɗin kayan haɗinta ya fi wuce maʼauni",
+          "example": "Mai ƙera kayan daki · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Rubuta kuɗin lissafin wutar lantarki a kan odar ƙerawa",
+          "example": "Masanaʼantar roba · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kwatanta riba bisa abokin ciniki kuma a gano wanda odarsa ke kawo asara",
+          "example": "Mai ƙera kayan aiki · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "question": "Ta yaya zan saita masanaʼantu?",
+      "title": "Ku yi rajistar inda kuke ƙera abubuwa, layukansa da abin da ke cikinsa",
+      "rule": "Ƙarfin aiki, kuɗin aiki da mutane duk a ɗaure suke da wuri. Ku fara saita wurin.",
+      "why": "Masanaʼanta ɗaya ce daga cikin wuraren ƙungiyarku da ake amfani da ita don ƙera abubuwa. Kuna ba ta gajeriyar lamba, nauʼi (masanaʼanta, rumbu ko bita) da manaja. A ƙarƙashinta kuna ƙara layukan ƙerawa, sannan cibiyoyin aiki, injuna da kayan aiki, waɗanda ake nunawa a matsayin bishiya. Ana daina amfani da masanaʼantu, layuka, cibiyoyin aiki, injuna da kayan aiki, ba a taɓa goge su ba, kuma ana iya daina amfani da masanaʼanta ko layi ne kawai idan babu wani abu mai aiki a cikinsa.",
+      "steps": [
+        "Ku buɗe “Masanaʼantu” kuma ku nemo wurin. Ku danna “Saita”.",
+        "Ku ba ta gajeriyar lamba, nauʼi da manaja idan kuna so.",
+        "Ku buɗe masanaʼantar don ganin layukanta, cibiyoyin aiki da injunanta a matsayin bishiya, tare da kayan aikinta.",
+        "Ku zaɓi “Ƙara layin ƙerawa” daga “Umarni” ga kowane layi."
+      ],
+      "forYou": {
+        "any": "Ana iya taƙaita matsayi zuwa wasu masanaʼantu, don mutum ya ga masanaʼantun da yake aiki a cikinsu kawai.",
+        "manufacturing": "Ana tsarawa, ana sa a jadawali kuma ana lissafa kuɗin kowace masanaʼanta daban.",
+        "restaurant": "Babban ɗakin girkinku masanaʼanta ne, tare da wuraren shiryawarsa a matsayin layuka."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Saita babbar masanaʼanta tare da layukan ƙerawa biyu da manaja",
+          "example": "Mai yin sabulu · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ƙara bita ta biyu a wani birni a matsayin masanaʼantarta ta kanta",
+          "example": "Mai ƙera kayan daki · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Saita babban ɗakin girki a matsayin masanaʼanta tare da layin abinci mai zafi da layin abinci mai sanyi",
+          "example": "Rukunin gidajen abinci · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "question": "Menene cibiyar aiki?",
+      "title": "Ku faɗi inda ake aiki, nawa take ɗauka a lokaci ɗaya, nawa awa ɗaya take ci da lokacin da take buɗe",
+      "rule": "Tsarawa yana da kyau ne kawai gwargwadon awoyi da farashin da aka ba shi.",
+      "why": "Cibiyar aiki wuri ne da ake aiki: teburin yanka, layin ƙunshewa ko jerin tanderu. Tana da lamba, masanaʼanta da layi, ayyuka nawa za ta iya yi a lokaci ɗaya, ingancin aikinta da kuɗinta na kowace awa na aikin hannu, inji da kuɗaɗen gudanarwa. Kalandarta tana riƙe awoyin aiki, zangon aiki, ranakun rufewa da ƙarin awoyi. Cibiyar aikin da ba a saita mata awoyi ba ana ɗaukar ta daga Litinin zuwa Jumaʼa, awa takwas a rana, kuma tsarin yana faɗin haka.",
+      "steps": [
+        "Ku danna “Sabuwar cibiyar aiki” kuma ku ba ta lamba, suna, masanaʼanta, layi, ƙarfin aiki, ingancin aiki da kuɗinta na kowace awa.",
+        "Ku buɗe ta kuma ku je “Kalanda”. Ku danna “Ƙara awoyi” ga lokacin aikin kowace rana tare da hutu idan akwai.",
+        "Ku zaɓi zangon aikin da take aiki a kai, idan ana adana zangon aikinku a “Mutane”, cikin “Halartar aiki”.",
+        "Ku ƙara ranakun rufewa da ƙarin awoyi. Ana lissafa makonni biyu masu zuwa don ku duba su."
+      ],
+      "forYou": {
+        "any": "Tsarawa da mai tsara jadawali suna karanta wannan kalanda don gano lokacin da za a iya yin aiki.",
+        "manufacturing": "Ranakun hutu na ƙasa suna rufe cibiyar aiki sai dai idan kun ce tana aiki a ranakun hutu. Ƙarin awoyi har yanzu suna ƙirguwa.",
+        "restaurant": "Ku saita awoyin shiryawar ɗakin girki don a tsara aiki a lokacin da ƙungiyar take nan."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Saita tanderun gidan burodi ya yi aiki daga ƙarfe 5 na asuba zuwa ƙarfe 1 na rana tare da hutu kuma a ga makonni biyu masu zuwa",
+          "example": "Gidan burodi · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ƙara kuɗin aikin hannu, inji da kuɗaɗen gudanarwa na kowace awa don lissafin kuɗin aiki ya yi daidai",
+          "example": "Masanaʼantar roba · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Rufe cibiyar a ranar hutun kamfani kuma a ƙara ƙarin awoyi a ranar Asabar",
+          "example": "Masanaʼantar tufafi · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "question": "Me ya sa za a yi rajistar injuna?",
+      "title": "Ku riƙa sabunta matsayin kowane inji, don jadawali ya san ko zai iya aiki",
+      "rule": "Jadawalin da bai san cewa inji ya lalace ba ba shi da amfani.",
+      "why": "Inji yana cikin cibiyar aiki. Kuna rubuta kamfanin da ya ƙera shi, samfurinsa, lambar shaidarsa, ƙarfin aikinsa a kowace awa da kuɗin gudanar da shi. Kuna canza matsayinsa idan ya canza: yana aiki, ba aiki, shiryawa, gyara, lalacewa da sauransu, tare da dalili. Shafinsa yana nuna matsayinsa, samuwarsa da yadda aka yi amfani da shi a kwanakin baya-bayan nan. Idan inji ya lalace, ayyukan da ke gudana a kansa suna dakatawa kuma ana sake sa odar da ke jiransa a jadawali.",
+      "steps": [
+        "Ku danna “Sabon inji” kuma ku zaɓi cibiyar aikinsa. Ku ƙara kamfanin da ya ƙera shi, samfurinsa, lambar shaidarsa, ƙarfin aikinsa da kuɗinsa.",
+        "Ku buɗe shi don ganin matsayinsa, samuwarsa da yadda aka yi amfani da shi.",
+        "Ku danna “Canza matsayi” idan ya canza, kuma ku faɗi dalili, da tun yaushe idan tun kafin yanzu ne.",
+        "Ku zaɓi “Cire daga aiki” daga “Umarni” idan ba zai yi aiki ba na ɗan lokaci. “Dawo da shi aiki” yana sake samar da shi."
+      ],
+      "forYou": {
+        "any": "Lokacin tsayawa yana buƙatar dalili sai dai idan saitunanku sun ce akasin haka, don ku gane abin da ya fi tsayar da ku.",
+        "manufacturing": "Gyaran da ke buɗe a kan inji da lalacewarsa suna cire lokacinsa daga jadawali."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rubuta lalacewa tare da dalilinta kuma a ga ana sake sa odar da ke jira a jadawali",
+          "example": "Masanaʼantar cika kwalabe · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Cire tsohon injin matsewa daga aiki na wata ɗaya kuma a dawo da shi bayan gyara",
+          "example": "Masanaʼantar ƙarfe · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kwatanta yadda aka yi amfani da injuna biyar kuma a gano wanda ke zaune babu aiki",
+          "example": "Masanaʼantar roba · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "question": "Me ya sa za a riƙe kayan aiki?",
+      "title": "Ku bi diddigin kayan aiki da daidaita maʼauninsu, don kada a yi amfani da kayan aikin da lokacinsa ya yi",
+      "rule": "Maʼauni ko jig da lokacinsa ya wuce na iya lalata rukunin kaya ba tare da kowa ya lura ba.",
+      "why": "Kayan aiki su ne jig, molɗi, maʼaunai da naʼurorin da aiki ke buƙata. Ku danna “Sabon kayan aiki” don ƙara ɗaya, da “Rubuta daidaitawar da aka yi” bayan kowace daidaita maʼauni. Kayan aiki yana nuna cewa lokacinsa ya kusa ko ya wuce waʼadi kafin ranar. Hanyoyin ƙerawa suna faɗin kayan aikin da aiki ke buƙata.",
+      "steps": [
+        "Ku danna “Sabon kayan aiki” kuma ku bayyana shi.",
+        "Ku rubuta daidaitawar da aka yi bayan kowace daidaita maʼauni.",
+        "Ku lura da kayan aikin da ke nuna lokacinsu ya kusa ko sun wuce waʼadi.",
+        "Ku faɗi kayan aikin a kan aikin hanyar ƙerawa da ke buƙatar sa."
+      ],
+      "forYou": {
+        "any": "Kuna gano cewa lokacin maʼauni ya yi kafin ya kayar da bincike.",
+        "manufacturing": "Ana iya faɗin molɗi ko mazubi a kan aiki, don jadawali ya san ana buƙatar sa.",
+        "healthcare": "Idan kuna ƙera ko gwada abubuwa kamar bandeji ko samfuran ɗakin gwaji, naʼurar da aka daidaita maʼauninta tana sa sakamakonku ya zama abin dogaro."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rubuta daidaitawar da aka yi a kan sufanar ƙarfin murɗawa kuma a ga ranar waʼadi ta gaba",
+          "example": "Bitar injuna · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Gano molɗin da gyaransa ya wuce waʼadi kafin babbar oda ta fara",
+          "example": "Masanaʼantar roba · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ƙara maʼaunin awo a matakin bincike na hanyar ƙerawa",
+          "example": "Harhaɗa kayan lantarki · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/people",
+      "question": "Me ya sa za a ƙara mutane da ƙwarewa?",
+      "title": "Ku ba maʼaikata bayanan wurin ƙerawa da ƙwarewar da suke da ita, don aiki ya je ga wanda zai iya yinsa",
+      "rule": "Ba da aiki ga wanda ba a horar da shi a kai ba yana jefa tsaro da inganci cikin haɗari.",
+      "why": "Mutanen wurin ƙerawa maʼaikata ne a “Mutane” masu matsayi (maʼaikacin inji, injiniya, mai sa ido, mai bincike ko maʼaikacin gyara), cibiyar aiki ta asali, kuɗin kowace awa da mafi yawan awoyin da suke aiki a rana da a mako. Ana karanta zangon aikinsu, ranakun hutu da hutunsu daga “Mutane”. Kuna ƙara kowace ƙwarewa tare da mataki daga 1 zuwa 10. Takardun shaida da zangon aiki da hutu na makonni biyu masu zuwa suna nunawa a shafi ɗaya.",
+      "steps": [
+        "Ku danna “Ƙara mutum” kuma ku zaɓi maʼaikacin.",
+        "Ku faɗi matsayinsa, cibiyar aikinsa ta asali, kuɗinsa na kowace awa da iyakar awoyinsa.",
+        "Ku buɗe mutumin kuma ku danna “Ƙara ƙwarewa” ga kowace ƙwarewa da yake da ita, tare da mataki daga 1 zuwa 10.",
+        "Ku danna “Ajiye ƙwarewa”."
+      ],
+      "forYou": {
+        "any": "Mai tsara jadawali yana ba da aiki ga mutanen da ke da ƙwarewar kuma suke cikin zangon aiki, ba waɗanda ke hutu ba.",
+        "manufacturing": "Ku ƙara ƙwarewa kamar walda ko sarrafa layin ƙunshewa, don kada waɗannan ayyuka su je ga wanda ba a horar ba."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ba mai walda ƙwarewa mataki na 8 kuma a ga ayyukan walda kawai suna zuwa gare shi",
+          "example": "Mai ƙirar ƙarfe · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ƙara mai bincike mai takardar shaida kuma a ga zangon aikinsa na makonni biyu masu zuwa",
+          "example": "Mai ƙera kayan lantarki · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Saita iyakar awoyin rana ga maʼaikacin inji don kada jadawali ya ɗora masa aiki fiye da kima",
+          "example": "Masanaʼantar tufafi · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/automation",
+      "question": "Me “Aiki da kansa” yake yi?",
+      "title": "Ku ga abin da tsarin ya yi da kansa lokacin da kayan haɗi suka yi ƙaranci ko aiki ya ja baya",
+      "rule": "Matsalolin wurin ƙerawa suna buƙatar amsa nan take. Bai kamata sai wani ya fara lura da su ba.",
+      "why": "“Aiki da kansa” yana rubuta abin da tsarin ya yi da kansa. Kayan haɗin da aka gano sun yi ƙaranci yana yin buƙatar saye kuma yana ɗaga haɗarin shiri. Aikin da ya ja baya ana sake sa shi a jadawali kuma hasashen shirin yana motsawa. Injin da ya lalace yana tsayar da ayyukansa kuma ana sake sa odarsa a jadawali. Kowane abin da ya faru yana faɗin abin da aka yi, da abin da aka bari da dalili.",
+      "steps": [
+        "Ku buɗe “Aiki da kansa” kuma ku karanta jerin abubuwan da suka faru, tare da nauʼi da odar da kowanne ya shafa.",
+        "Ku tace bisa nauʼi: ƙarancin kayan haɗi, jinkirin ƙerawa ko lalacewar inji, ko ku nuna abin da har yanzu yake haka kawai.",
+        "Ku danna “Nemi ƙaranci da jinkiri yanzu” don bincika ba tare da jira ba.",
+        "Ku buɗe odar da abin da ya faru ya shafa don ɗaukar mataki a kai."
+      ],
+      "forYou": {
+        "any": "Kuna iya ganin dalilin da ya sa buƙatar saye ta bayyana ko oda ta motsa, tare da jumla mai sauƙi kowane lokaci."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Karanta dalilin da ya sa aka yi buƙatar sayen resin cikin dare",
+          "example": "Masanaʼantar roba · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Gano cewa lalacewa ta sa aka sake sa oda uku a jadawali",
+          "example": "Masanaʼantar ƙarfe · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Bincika ƙaranci yanzu kafin taron safe",
+          "example": "Mai ƙera kayan daki · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/audit",
+      "question": "Me tarihin canje-canje yake nunawa?",
+      "title": "Ku ga wanda ya canza me a ƙere-ƙere, daga me zuwa me, yaushe da daga ina",
+      "rule": "Ga bayanan da ke yanke abin da kuke ƙerawa da kuɗin da yake ci, kuna buƙatar sanin wanda ya canza su.",
+      "why": "Ana rubuta kowane muhimmin canji a ƙere-ƙere: wanda ya yi shi, abin da yake da abin da ya zama, yaushe, da daga ina. Kuna tacewa bisa nauʼin bayani, bisa abin da aka yi da bisa rana. Yana jera sabo a farko kuma yana nuna jimlar.",
+      "steps": [
+        "Ku buɗe “Tarihin canje-canje”.",
+        "Ku zaɓi nauʼin bayani da abin da aka yi, da rana.",
+        "Ku karanta kowane canji, wanda ya yi shi da adireshi da naʼurar da ya fito daga gare su.",
+        "Ku yi amfani da matatun don taƙaitawa zuwa bayani ɗaya."
+      ],
+      "forYou": {
+        "any": "Idan wani adadi ya yi kamar ba daidai ba, kuna iya ganin canjin da ya sa ya zama haka.",
+        "manufacturing": "Ku duba sakin jerin kayan haɗi da hanyoyin ƙerawa, da canje-canjen matsayin inji."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gano wanda ya saki jerin kayan haɗi da yaushe",
+          "example": "Mai yin fenti · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tace canje-canjen matsayi a kan inji a ƙarshen mako",
+          "example": "Masanaʼantar roba · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Duba abin da ya canza a kan odar ƙerawa kafin jayayya da abokin ciniki",
+          "example": "Mai ƙera kayan daki · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/search",
+      "question": "Ta yaya zan bincika ƙere-ƙere?",
+      "title": "Ku nemo kowace oda, haja, inji, rukunin kaya ko mutum bisa suna ko lamba",
+      "rule": "Nemo bayani da sauri ya fi gungurawa cikin jeri-jeri.",
+      "why": "Bincike yana rufe shirye-shirye, ɗawainiya, odar ƙerawa da odar aiki, hajoji, kayan haɗi, injuna, mutane, masu kawo kaya, abokan ciniki, bayanan inganci da takardu. Kowane nauʼi yana nunawa ne kawai idan an ba ku damar karanta shi, kuma a masanaʼantun da matsayinku ya rufe kawai. Ku yi amfani da haruffa biyu ko fiye na suna, lamba ko rukunin kaya.",
+      "steps": [
+        "Ku buɗe “Bincika ƙere-ƙere” kuma ku rubuta suna, lamba ko rukunin kaya.",
+        "Ku karanta sakamakon a haɗe bisa nauʼi.",
+        "Ku buɗe wanda kuke so."
+      ],
+      "forYou": {
+        "any": "Sakamako yana bin izininku da masanaʼantunku, don kada ku taɓa ganin abin da ba a nufa ku gani ba.",
+        "manufacturing": "Ku rubuta lambar rukunin kaya don nemo odar aiki da bayanan inganci da suka shafe shi."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rubuta sunan abokin ciniki kuma a nemo odarsa da shirye-shiryensa",
+          "example": "Mai ƙera kayan daki · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Bincika lambar rukunin kaya don nemo binciken da ya amince da shi",
+          "example": "Mai yin fenti · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Nemo inji bisa lambar shaida",
+          "example": "Masanaʼantar ƙarfe · Durban"
+        }
+      ]
+    }
+  ]
+}
