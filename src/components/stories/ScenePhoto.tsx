@@ -11,14 +11,14 @@ import './scene-photo.css';
  * and <scene>-c) dissolves through them in turn, so the people in it move.
  */
 const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'light'; more?: ('b' | 'c')[] }> = {
-  dawn: { at: [72, 42], fx: 'sun' },
-  scout: { at: [56, 72] },
-  rain: { at: [78, 24], fx: 'rain' },
+  dawn: { at: [72, 42], fx: 'sun', more: ['b', 'c'] },
+  scout: { at: [56, 72], more: ['b', 'c'] },
+  rain: { at: [78, 24], fx: 'rain', more: ['b', 'c'] },
   harvest: { at: [30, 38], more: ['b', 'c'] },
-  broilers: { at: [46, 46] },
-  pickers: { at: [66, 48] },
-  outgrowers: { at: [74, 54] },
-  trace: { at: [72, 40], fx: 'light' },
+  broilers: { at: [46, 46], more: ['b', 'c'] },
+  pickers: { at: [66, 48], more: ['b', 'c'] },
+  outgrowers: { at: [74, 54], more: ['b', 'c'] },
+  trace: { at: [72, 40], fx: 'light', more: ['b', 'c'] },
 };
 
 /**
