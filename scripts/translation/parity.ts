@@ -42,15 +42,17 @@ const wordForms = (word: string) => {
 const approvedPattern = (approved: string) => new RegExp(fold(approved).trim().split(/\s+/).map(wordForms).join(String.raw`\p{L}*\s+`), 'u');
 
 /** `stem` is the first English word without a final y: text without it cannot have the term, so the pattern is skipped. */
-interface Term { english: string; approved: string; stem: string; en: RegExp; tr: RegExp }
+interface Term { english: string; forms: string[]; stem: string; en: RegExp; tr: RegExp[] }
 /** Each term list compiled once, longest English first. */
 const compiled = new WeakMap<Record<string, string>, Term[]>();
 function compile(terms: Record<string, string>): Term[] {
   let list = compiled.get(terms);
   if (!list) {
-    list = Object.entries(terms).sort(([a], [b]) => b.length - a.length).map(([english, approved]) => ({
-      english, approved, stem: english.toLowerCase().split(/\s+/)[0]!.replace(/y$/, ''), en: termPattern(english), tr: approvedPattern(approved),
-    }));
+    list = Object.entries(terms).sort(([a], [b]) => b.length - a.length).map(([english, approved]) => {
+      // "فاتورة|فواتير": any one of the forms will do.
+      const forms = approved.split('|').map((f) => f.trim()).filter(Boolean);
+      return { english, forms, stem: english.toLowerCase().split(/\s+/)[0]!.replace(/y$/, ''), en: termPattern(english), tr: forms.map(approvedPattern) };
+    });
     compiled.set(terms, list);
   }
   return list;
@@ -62,6 +64,9 @@ function compile(terms: Record<string, string>): Term[] {
  */
 const nairaFigures = (text: string) =>
   [...text.matchAll(NAIRA)].map((m) => `${m[1] ? '-' : ''}₦${m[2]!.replace(/,+$/, '')}${(m[3] ?? '').toLowerCase()}`).sort();
+
+/** A token followed directly by a letter, or by an apostrophe and a letter (⟦n:hotel⟧'de, ⟦n:hotel⟧da). */
+const ENDING_ON_TOKEN = new RegExp(String.raw`${TOKEN.source}['’]?\p{L}`, 'u');
 
 /** A whole value that is one identifier (industry-retail, sales.order:open): it holds no terms. */
 const IDENTIFIER = /^[a-z0-9]+(?:[-_.:/][a-z0-9]+)+$/;
@@ -79,14 +84,14 @@ function missingTerms(en: string, tr: string, terms: Record<string, string>): Te
   for (const term of compile(terms)) {
     if (!lower.includes(term.stem) || rest.search(term.en) === -1) continue;
     rest = rest.replace(term.en, (m) => ' '.repeat(m.length));
-    if (!term.tr.test(folded)) out.push(term);
+    if (!term.tr.some((re) => re.test(folded))) out.push(term);
   }
   return out;
 }
 
 /** Compare a translated tree with its English tree. */
 export function parity(en: unknown, tr: unknown, where: string, neverTranslate: readonly string[],
-  opts: { terms?: Record<string, string>; fixed?: FixedRule } = {}): Parity {
+  opts: { terms?: Record<string, string>; fixed?: FixedRule; locale?: string } = {}): Parity {
   const fixed = opts.fixed ?? isFixed;
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -111,7 +116,9 @@ export function parity(en: unknown, tr: unknown, where: string, neverTranslate: 
         if (count(t, term) < count(e, term)) (STRICT.has(term) ? errors : warnings).push(at(path, `drops "${term}"`));
       }
       // A warning, never an error: inflection and rephrasing make the check inexact.
-      for (const { english, approved } of missingTerms(e, t, opts.terms ?? {})) warnings.push(at(path, `has "${english}" but not "${approved}"`));
+      for (const { english, forms } of missingTerms(e, t, opts.terms ?? {})) warnings.push(at(path, `has "${english}" but not "${forms.join('" or "')}"`));
+      // Turkish suffixes cannot sit on a token: the browser fills it in, so the ending would attach to the wrong word.
+      if (opts.locale === 'tr' && ENDING_ON_TOKEN.test(t)) warnings.push(at(path, 'puts an ending on ⟦…⟧'));
       if (t === e && e.trim().split(/\s+/).length >= 4) warnings.push(at(path, 'is still English'));
     } else if (Array.isArray(e)) {
       if (!Array.isArray(t)) { errors.push(at(path, t === undefined ? 'is missing' : `must stay ${JSON.stringify(e)}`)); return; }

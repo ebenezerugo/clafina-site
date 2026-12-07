@@ -192,3 +192,39 @@ describe('the approved terms in content/protected-terms.json', () => {
     }
   });
 });
+
+describe('alternative term forms', () => {
+  const run = (e: string, t: string, terms: Record<string, string>) => parity({ a: e }, { a: t }, 'ar/x.json', nt, { terms }).warnings;
+  const ar = { invoice: 'فاتورة|فواتير' };
+  it('accepts any of the forms, such as an Arabic broken plural', () => {
+    expect(run('Send the invoices.', 'أرسل الفواتير اليوم.', ar)).toEqual([]);
+    expect(run('Send the invoice.', 'أرسل فاتورة اليوم.', ar)).toEqual([]);
+  });
+  it('accepts plural endings on each form', () => {
+    expect(run('Send the accounts.', 'Senden Sie die Konten.', { account: 'Konto|Konten' })).toEqual([]);
+  });
+  it('lists the forms joined by "or" in the warning', () => {
+    expect(run('Send the invoice.', 'أرسل الوثيقة.', ar)).toEqual(['ar/x.json a has "invoice" but not "فاتورة" or "فواتير"']);
+  });
+  it('leaves a value without | as it was', () => {
+    expect(run('Send the invoice.', 'Envoyez la note.', { invoice: 'facture' })).toEqual(['ar/x.json a has "invoice" but not "facture"']);
+  });
+});
+
+describe('endings on tokens in Turkish', () => {
+  const run = (locale: string, t: string, e = 'Stay at ⟦n:hotel⟧ today.') =>
+    parity({ a: e }, { a: t }, `${locale}/x.json`, nt, { locale }).warnings;
+  it('warns when a letter or an apostrophe and letter follows a token directly', () => {
+    expect(run('tr', "⟦n:hotel⟧'de kalın.")).toEqual(["tr/x.json a puts an ending on ⟦…⟧"]);
+    expect(run('tr', '⟦n:hotel⟧ da kalın ⟦n:hotel⟧da.')).toEqual(['tr/x.json a puts an ending on ⟦…⟧']);
+    expect(run('tr', '⟦n:hotel⟧’de kalın.')).toEqual(['tr/x.json a puts an ending on ⟦…⟧']);
+  });
+  it('accepts a space, punctuation or the end after a token', () => {
+    expect(run('tr', 'Bugün ⟦n:hotel⟧ içinde kalın.')).toEqual([]);
+    expect(run('tr', 'Bugün ⟦n:hotel⟧, kalın.')).toEqual([]);
+    expect(run('tr', 'Bugün kalın: ⟦n:hotel⟧')).toEqual([]);
+  });
+  it('checks Turkish only', () => {
+    expect(run('de', "⟦n:hotel⟧'de kalın.")).toEqual([]);
+  });
+});

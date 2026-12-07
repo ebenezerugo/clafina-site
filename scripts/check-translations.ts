@@ -46,7 +46,7 @@ export function translationReport(opts: Partial<Roots> & { locales?: Locale[]; s
       r.translated++;
       if (tr === INVALID) { r.errors.push(`${locale}/${file} is not valid JSON`); return; }
       const fixed = file === MESSAGES ? isFixedInMessages : isFixed;
-      const p = parity(en, tr, `${locale}/${file}`, names, { terms, fixed });
+      const p = parity(en, tr, `${locale}/${file}`, names, { terms, fixed, locale });
       r.errors.push(...p.errors);
       if (locale === 'fr') r.errors.push(...frenchSpacingProblems(en, tr, `${locale}/${file}`, fixed));
       r.warnings.push(...p.warnings);

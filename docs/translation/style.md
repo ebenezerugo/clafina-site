@@ -108,6 +108,8 @@ label to translate, not an identifier.
 - Use the approved word from `terms` every time the English uses the term. When the check warns
   `has "invoice" but not "facture"`, use the approved word, or leave the sentence as it is if the
   English means something else there (a *tip* that is advice, not money left for staff).
+- An approved term may list several forms separated by `|` (`"invoice": "فاتورة|فواتير"`). The check
+  accepts any of them; use the first form unless your language's grammar calls for another.
 - Words quoted from the app's own screens, such as `Settings › Industry packs` or
   `Sell › Quotations › New quotation`, are translated, and identically everywhere: section and module
   names from `terms` and from the table below, page names from your language's translated
