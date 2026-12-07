@@ -1,0 +1,491 @@
+{
+  "kind": "help-module",
+  "module": "configurator",
+  "sources": [
+    "commerce-api/documentation/CONFIGURATOR.md",
+    "commerce-api/documentation/INDUSTRY_PACKS.md",
+    "commerce-web/src/app/features/configurator/presentation"
+  ],
+  "intro": "Le Configurateur sert aux produits que le client compose sur commande : un système solaire, une armoire sur mesure, un burger avec des suppléments. Vous décrivez le produit une seule fois sous forme de questions (les options), de réponses (les valeurs) et de règles entre elles. Le Configurateur calcule ensuite, pour chaque combinaison, le prix, le coût, la marge, les pièces et le délai. L'organisation définit les variantes. Le Configurateur répond à la demande du client : c'est le client qui choisit. Activez le pack dans Organisation › Entreprise › Packs métier.",
+  "start": [
+    "Activez le pack du configurateur de produits dans Organisation › Entreprise › Packs métier.",
+    "Ouvrez Produits, choisissez un produit vendu comme un seul article, et ouvrez son onglet Configurer.",
+    "Parcourez la barre des étapes : Options, Règles, Tarifs, Essayer, Publier. La liste Ce qui manque vous dit ce qui reste à faire.",
+    "Appuyez sur Publier, puis configurez le produit sur un devis, une commande client, la boutique en ligne ou une caisse."
+  ],
+  "articles": [
+    {
+      "slug": "configurator-or-variants",
+      "title": "Quand utiliser le Configurateur et quand utiliser des variantes",
+      "summary": "Les variantes sont une liste fixe que vous définissez. Le Configurateur laisse le client choisir parmi des questions que vous définissez. Un produit relève de l'un ou de l'autre, jamais des deux.",
+      "page": "/configurator/products",
+      "before": [
+        "Une variante est une version fixe d'un produit que vous listez vous-même, comme le ventilateur marron, rose et blanc. Chacune a son propre code et son propre stock. Utilisez des variantes quand le nombre de versions est petit et que vous stockez chacune.",
+        "Un produit configurable est décrit une seule fois sous forme d'options (les questions auxquelles le client répond, comme Onduleur), de valeurs (les réponses, comme 5 kVA) et de règles (ce qui peut et ne peut pas aller ensemble). Le prix, le coût, les pièces et le délai sont calculés pour la combinaison choisie par le client, si bien que vous ne listez jamais chaque combinaison. Utilisez-le quand il y a trop de combinaisons pour les lister, ou que chacune est fabriquée après la commande.",
+        "En bref : l'organisation définit les variantes. Le Configurateur répond à la demande du client : c'est le client qui choisit. Un produit est soit vendu en variantes, soit configuré, jamais les deux."
+      ],
+      "steps": [
+        {
+          "lead": "Ouvrez Produits",
+          "rest": "et choisissez le produit que vous voulez faire configurer par les clients.",
+          "see": "Le produit s'ouvre sur sa propre page."
+        },
+        {
+          "lead": "Vérifiez qu'il est vendu comme un seul article.",
+          "rest": "Seul un produit vendu comme un seul article peut être configuré. Si vous ouvrez une variante, l'onglet Configurer la refuse et propose le produit de base, que vous pouvez ouvrir depuis le message.",
+          "see": "Un produit vendu comme un seul article peut être configuré. Une variante est refusée, et le message propose le produit de base."
+        },
+        {
+          "lead": "Ouvrez l'onglet Configurer.",
+          "rest": "Un produit est vendu en variantes ou configuré, jamais les deux, donc décidez lequel avant de commencer.",
+          "see": "L'onglet Configurer s'ouvre avec ses choix de mise en place."
+        }
+      ],
+      "tips": [
+        "Un produit sur commande a un seul prix de base, pris dans sa grille tarifaire, et chaque réponse le modifie. Vous ne créez pas un produit par combinaison."
+      ],
+      "related": [
+        "set-up-a-made-to-order-product",
+        "quick-food-product"
+      ]
+    },
+    {
+      "slug": "set-up-a-made-to-order-product",
+      "title": "Mettre en place un produit sur commande (un système solaire domestique)",
+      "summary": "Ouvrez l'onglet Configurer du produit, ajoutez chaque option avec ses réponses dans un seul volet, et videz la liste Ce qui manque. Illustré avec un système solaire domestique.",
+      "page": "/configurator/products",
+      "before": [
+        "L'exemple est un système solaire domestique. Son prix de base est de ₦850,000, pris dans la grille tarifaire du produit. Son coût est de ₦610,000, pris dans la même grille tarifaire. Son délai de base est de 3 jours ouvrés (le temps de le fabriquer avant que toute option en ajoute). Les pièces viennent de la nomenclature de Fabrication, c'est-à-dire la liste des pièces et des quantités dont le produit est fait.",
+        "L'onglet Configurer affiche le prix, le coût et les pièces en lecture seule, avec un lien vers l'endroit où chacun se modifie. Vous modifiez le prix dans la grille tarifaire et les pièces dans Fabrication, pas ici."
+      ],
+      "steps": [
+        {
+          "lead": "Ouvrez Produits, puis le produit,",
+          "rest": "puis son onglet Configurer. Choisissez Sur commande, qui donne un devis, un délai, une date de disponibilité et une liste de pièces.",
+          "see": "L'onglet Configurer affiche Sur commande, avec ses étapes dans la barre des étapes."
+        },
+        {
+          "lead": "Sous Options, appuyez sur Ajouter une option.",
+          "rest": "Un volet s'ouvre. Donnez un nom à l'option, comme Onduleur, et choisissez un modèle de départ : Choix en pastilles, Taille, Nombre ou Oui ou non.",
+          "see": "Un volet s'ouvre avec les modèles de départ."
+        },
+        {
+          "lead": "Remplissez les réponses sous forme de lignes dans le volet.",
+          "rest": "Chaque ligne a un nom, une variation de prix, des jours de délai, une image et des pièces. Pour Onduleur, ajoutez 3,5 kVA à +₦450,000, 5 kVA à +₦750,000 et 10 kVA à +₦1,600,000. Cochez Obligatoire, pour que le client doive choisir. Une option obligatoire ne peut pas être enregistrée sans réponses.",
+          "see": "L'option est listée avec ses réponses et ses variations de prix. Une option obligatoire ne peut pas être enregistrée sans réponses."
+        },
+        {
+          "lead": "Ajoutez Batterie (obligatoire) :",
+          "rest": "2×220 Ah tubulaire +₦780,000, 5 kWh lithium +₦1,350,000, 10 kWh lithium +₦2,600,000.",
+          "see": "Batterie est listée comme option obligatoire."
+        },
+        {
+          "lead": "Ajoutez Nombre de panneaux (obligatoire) :",
+          "rest": "6 à +₦990,000, 8 à +₦1,320,000, 12 à +₦1,980,000 et 16 à +₦2,640,000. Sur chaque ligne, sous pièces, ajoutez autant de panneaux de 450 W et deux fois moins de rails de fixation, pour que la liste des pièces suive le choix.",
+          "see": "Chaque ligne de réponse affiche ses pièces, et la liste des pièces suit le choix."
+        },
+        {
+          "lead": "Ajoutez Fixation :",
+          "rest": "Toiture sans changement, et Structure au sol à +₦280,000, qui ajoute la structure comme pièce et 3 jours de délai.",
+          "see": "Fixation est listée, et Structure au sol affiche son prix et ses jours."
+        },
+        {
+          "lead": "Ajoutez Installation comme option Oui ou non.",
+          "rest": "Oui est à +₦250,000 et ajoute 2 jours.",
+          "see": "Installation s'affiche comme option Oui ou non."
+        },
+        {
+          "lead": "Ouvrez Ce qui manque",
+          "rest": "dans la barre des étapes. Elle nomme chaque problème en mots simples et chaque élément renvoie à la correction. Quand elle est vide, le produit est prêt à être essayé et publié.",
+          "see": "Ce qui manque nomme chaque problème, et chaque élément renvoie à la correction. Quand elle est vide, le produit est prêt à être essayé et publié."
+        }
+      ],
+      "tips": [
+        "Une option peut accepter plusieurs réponses à la fois. Suppléments, jusqu'à 3 permet au client d'en choisir jusqu'à trois.",
+        "Une image sur une réponse s'affiche pour le client dans la boutique en ligne. Le coût, la marge et les pièces ne sont jamais montrés aux clients.",
+        "Modifiez le prix ou les jours d'une réponse dans la même ligne du volet. Vous n'ouvrez pas chaque réponse séparément."
+      ],
+      "related": [
+        "rules-in-sentences",
+        "try-it-and-publish"
+      ]
+    },
+    {
+      "slug": "rules-in-sentences",
+      "title": "Ajouter des règles pour que seuls des choix raisonnables soient possibles",
+      "summary": "Une règle se lit comme une phrase construite avec des sélecteurs. Il y en a quatre sortes : interdit, exige, ajoute et délai.",
+      "page": "/configurator/products",
+      "before": [
+        "Une règle est une phrase de la forme : Si [option] est [réponse], alors quelque chose s'ensuit. Vous la construisez avec des sélecteurs, donc vous choisissez l'option et la réponse dans des listes sans jamais les saisir. L'étape Règles de la barre des étapes liste chaque règle comme une phrase, et vous pouvez en désactiver une et la réactiver sans la supprimer."
+      ],
+      "steps": [
+        {
+          "lead": "Choisissez Règles",
+          "rest": "dans la barre des étapes et appuyez sur Ajouter une règle.",
+          "see": "Le formulaire de règle s'ouvre."
+        },
+        {
+          "lead": "Choisissez Exige",
+          "rest": "quand une réponse en impose une autre. « Si Onduleur est 10 kVA, Batterie doit être 10 kWh lithium. » Un onduleur de 10 kVA exige la batterie au lithium de 10 kWh.",
+          "see": "La règle se lit comme une phrase."
+        },
+        {
+          "lead": "Choisissez Interdit",
+          "rest": "quand deux réponses ne peuvent pas aller ensemble. « Si Onduleur est 3,5 kVA, Nombre de panneaux ne peut pas être 16. » L'onduleur de 3,5 kVA ne peut pas porter 16 panneaux.",
+          "see": "La règle se lit comme une phrase."
+        },
+        {
+          "lead": "Choisissez Ajoute",
+          "rest": "quand une réponse exige une autre pièce, et indiquez son prix. « Si Onduleur est 10 kVA, ajouter un second régulateur de charge, +₦180,000. » La pièce va sur la liste des pièces et le prix sur le total.",
+          "see": "La règle affiche la pièce et son prix."
+        },
+        {
+          "lead": "Choisissez Délai",
+          "rest": "quand une réponse prend plus de temps. « Si Batterie est 10 kWh lithium, ajouter 7 jours. » Les jours s'ajoutent au délai.",
+          "see": "La règle affiche les jours qu'elle ajoute."
+        },
+        {
+          "lead": "Appuyez sur Ajouter la règle.",
+          "rest": "Elle apparaît comme une phrase. Vérifiez-la dans Essayer, qui se trouve à côté de l'éditeur.",
+          "see": "La règle apparaît comme une phrase dans la liste, et Essayer vous permet de la vérifier."
+        }
+      ],
+      "tips": [
+        "Une combinaison bloquée affiche la phrase qui la bloque. Un onduleur de 10 kVA avec des batteries tubulaires 2×220 Ah est refusé : « un onduleur de 10 kVA exige la batterie au lithium de 10 kWh ».",
+        "Si une règle exclut une réponse que le client avait déjà choisie, la première réponse autorisée est utilisée et on lui dit pourquoi."
+      ],
+      "related": [
+        "try-it-and-publish",
+        "common-problems"
+      ]
+    },
+    {
+      "slug": "try-it-and-publish",
+      "title": "Essayer, publier, et comment fonctionnent les versions",
+      "summary": "Essayer calcule le prix et le délai pendant que vous modifiez. Publier rend le produit disponible ; les changements suivants créent une nouvelle version.",
+      "page": "/configurator/products",
+      "before": [
+        "Essayer est un panneau placé à côté de l'éditeur (un panneau latéral sur un grand écran, une feuille sur un écran étroit). Il se met à jour quand vous changez des réponses, des règles ou les tarifs, si bien que vous voyez l'effet aussitôt. Rien de ce que vous essayez n'est enregistré.",
+        "Exemple : choisissez 5 kVA, 5 kWh lithium, 8 panneaux, fixation en toiture et installation. Le prix est de ₦4,520,000 (850 000 + 750 000 + 1 350 000 + 1 320 000 + 250 000). Le délai est de 5 jours ouvrés : les 3 jours de base plus 2 pour l'installation. Essayer affiche aussi le coût, la marge et la liste des pièces, que vous seul voyez."
+      ],
+      "steps": [
+        {
+          "lead": "Ouvrez Essayer",
+          "rest": "et choisissez des réponses comme le ferait un client. Le prix, le coût, la marge, les pièces et le délai se mettent à jour à mesure que vous choisissez.",
+          "see": "Le prix, le coût, la marge, les pièces et le délai se mettent à jour à mesure que vous choisissez."
+        },
+        {
+          "lead": "Essayez une combinaison qu'une règle devrait refuser,",
+          "rest": "comme un onduleur de 10 kVA avec des batteries tubulaires. Le panneau nomme la règle qui l'arrête.",
+          "see": "Le panneau nomme la règle qui arrête la combinaison."
+        },
+        {
+          "lead": "Vérifiez Tarifs dans la barre des étapes.",
+          "rest": "Le prix de base et le coût sont en lecture seule, avec un lien vers la grille tarifaire où chacun se modifie.",
+          "see": "Le prix de base et le coût sont en lecture seule, avec un lien vers la grille tarifaire."
+        },
+        {
+          "lead": "Vérifiez que Ce qui manque est vide.",
+          "rest": "Publier est un bouton visible dans la barre des étapes. Il reste désactivé, avec la raison à côté, tant que la liste n'est pas vide.",
+          "see": "Publier est désactivé, avec la raison à côté, tant que la liste n'est pas vide."
+        },
+        {
+          "lead": "Appuyez sur Publier.",
+          "rest": "Le produit peut désormais être configuré sur un devis, une commande client, la boutique en ligne et une caisse.",
+          "see": "Le produit peut être configuré sur un devis, une commande client, la boutique en ligne et une caisse."
+        }
+      ],
+      "tips": [
+        "Les changements suivants créent une nouvelle version, que vous publiez quand vous êtes prêt. La version en service continue de fonctionner jusque-là.",
+        "Une configuration enregistrée garde la version sur laquelle elle a été faite, si bien que son prix ne change pas sous les yeux du client quand vous modifiez le produit.",
+        "Une marge inférieure à votre minimum est signalée dans Essayer et sur le devis."
+      ],
+      "related": [
+        "configure-on-a-quotation-line",
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "quick-food-product",
+      "title": "Mettre en place un plat vendu en caisse (un burger)",
+      "summary": "Marquez le produit Rapide : pas de devis ni de délai. Chaque réponse peut quand même utiliser du stock, comme un steak en plus qui utilise un steak.",
+      "page": "/configurator/products",
+      "before": [
+        "Un produit est soit Sur commande, soit Rapide. Sur commande a un devis, un délai, une date de disponibilité et une liste de pièces. Rapide, c'est de la restauration en caisse : pas de devis ni de délai, et le client paie à la commande. Chaque réponse peut quand même utiliser du stock, si bien qu'un steak en plus prend un steak de bœuf au stock.",
+        "Pour la restauration, le volet propose d'autres modèles de départ : Suppléments (jusqu'à N), Retraits, Accompagnement (un au choix) et Cuisson souhaitée."
+      ],
+      "steps": [
+        {
+          "lead": "Ouvrez l'onglet Configurer du produit",
+          "rest": "et choisissez Rapide. Le prix de base du burger est de ₦4,000, pris dans sa grille tarifaire.",
+          "see": "Le prix de base du burger s'affiche, pris dans sa grille tarifaire."
+        },
+        {
+          "lead": "Ajoutez Taille (obligatoire).",
+          "rest": "Normal sans changement, et Grand à +₦1,000.",
+          "see": "Taille est listée comme option obligatoire."
+        },
+        {
+          "lead": "Ajoutez Suppléments, jusqu'à 3, avec le modèle Suppléments.",
+          "rest": "Fromage en plus +₦500, Steak en plus +₦1,500 (sur sa ligne, sous pièces, ajoutez un steak de bœuf pour que le stock baisse), Bacon +₦800 et Œuf au plat +₦400.",
+          "see": "Les suppléments sont listés, et le steak fait baisser le stock à la vente."
+        },
+        {
+          "lead": "Ajoutez Retirer avec le modèle Retraits.",
+          "rest": "Sans oignons et Sans cornichons. Les retraits sont gratuits et le client peut en choisir plusieurs.",
+          "see": "Les retraits sont listés comme gratuits, et plusieurs peuvent être choisis."
+        },
+        {
+          "lead": "Ajoutez Accompagnement avec le modèle Accompagnement (un au choix), obligatoire.",
+          "rest": "Frites, ou Salade.",
+          "see": "Accompagnement est listé comme obligatoire."
+        },
+        {
+          "lead": "Ajoutez Cuisson avec le modèle Cuisson souhaitée :",
+          "rest": "À point, ou Bien cuit.",
+          "see": "Cuisson est listée avec ses deux réponses."
+        },
+        {
+          "lead": "Vérifiez dans Essayer, puis appuyez sur Publier.",
+          "rest": "Grand avec fromage et steak en plus, sans oignons, frites et bien cuit donne ₦7,000 : 4 000 + 1 000 + 500 + 1 500.",
+          "see": "Essayer affiche le prix des choix que vous avez faits, et le produit est publié."
+        }
+      ],
+      "tips": [
+        "Un second exemple : une assiette de riz. Son choix Protéine est obligatoire (poulet, bœuf ou poisson, chacun avec sa propre variation de prix). Accompagnements permet au client d'en choisir jusqu'à deux. Piment est un choix entre Doux, Moyen et Fort sans changement.",
+        "Le ticket de cuisine du burger se lit : « Grand · Fromage en plus, Steak en plus · Sans oignons · Frites · Bien cuit »."
+      ],
+      "related": [
+        "sell-at-a-till-and-the-kitchen"
+      ]
+    },
+    {
+      "slug": "configure-on-a-quotation-line",
+      "title": "Configurer sur une ligne de devis ou de commande client",
+      "summary": "Choisissez un produit configurable sur une ligne et le configurateur s'ouvre dans un volet. La ligne reprend le prix, le délai et les réponses.",
+      "page": "/configurator/configurations",
+      "steps": [
+        {
+          "lead": "Ajoutez une ligne",
+          "rest": "sur le devis ou la commande client et choisissez un produit configurable.",
+          "see": "La ligne ouvre le configurateur du produit."
+        },
+        {
+          "lead": "Le configurateur s'ouvre dans un volet.",
+          "rest": "Choisissez les réponses. Tout ce qui n'est pas autorisé dit pourquoi, et le prix et le délai se mettent à jour au fur et à mesure.",
+          "see": "Le configurateur s'ouvre dans un volet. Tout ce qui n'est pas autorisé dit pourquoi, et le prix et le délai se mettent à jour."
+        },
+        {
+          "lead": "Appuyez sur le bouton pour le mettre sur la ligne.",
+          "rest": "La ligne reprend le prix, le délai et les réponses, qui s'affichent sous la ligne.",
+          "see": "La ligne affiche le prix, le délai et les réponses."
+        },
+        {
+          "lead": "Rouvrez la ligne",
+          "rest": "pour changer une réponse. Le prix et le délai de la ligne suivent.",
+          "see": "Le prix et le délai de la ligne suivent le changement."
+        }
+      ],
+      "tips": [
+        "Les grilles tarifaires, les remises et les plafonds d'approbation s'appliquent à la ligne après le prix configuré.",
+        "La page Configurer et chiffrer (Configurateur › Configurer et chiffrer) reste disponible, pour configurer un produit pour un client sans démarrer un devis."
+      ],
+      "related": [
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "configure-and-quote",
+      "title": "Configurer un produit pour un client sans devis",
+      "summary": "Choisissez les réponses sur la page Configurer et chiffrer et voyez aussitôt le prix, la marge, les pièces, le stock et le délai, puis enregistrez-le ou mettez-le en devis.",
+      "page": "/configurator/products",
+      "steps": [
+        {
+          "lead": "Ouvrez Configurer et chiffrer",
+          "rest": "et choisissez le produit et le client.",
+          "see": "Le produit et le client s'affichent sur la page."
+        },
+        {
+          "lead": "Faites les choix",
+          "rest": "et indiquez la quantité. Tout ce qui n'est pas autorisé dit pourquoi.",
+          "see": "Tout ce qui n'est pas autorisé dit pourquoi."
+        },
+        {
+          "lead": "Vérifiez les chiffres :",
+          "rest": "le prix, le coût, la marge et le délai, et les pièces avec ce qui est en stock et ce qui manque.",
+          "see": "Le prix, le coût, la marge et le délai s'affichent, et chaque pièce indique ce qui est en stock et ce qui manque."
+        },
+        {
+          "lead": "Ajoutez des notes pour l'atelier,",
+          "rest": "s'il doit savoir quelque chose.",
+          "see": "Les notes s'affichent pour l'atelier."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer et mettre en devis.",
+          "rest": "Le devis reçoit une ligne pour la configuration à son prix configuré. Ou appuyez sur Enregistrer la configuration pour la garder en brouillon.",
+          "see": "Le devis reçoit une ligne au prix configuré, ou la configuration est gardée en brouillon."
+        }
+      ],
+      "tips": [
+        "Une configuration ne peut pas être enregistrée tant que quelque chose la bloque, comme une option obligatoire laissée vide. La page dit ce que c'est."
+      ],
+      "related": [
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "configurations-and-work-orders",
+      "title": "Les configurations et leurs ordres de travail",
+      "summary": "Une configuration, ce sont les réponses d'un client et ce qu'elles représentent. Une fois mise en devis, elle peut créer son ordre de travail de fabrication avec exactement ses pièces.",
+      "page": "/configurator/configurations",
+      "before": [
+        "Une configuration, comme CFG-0001, ce sont les réponses d'un client et ce qu'elles représentent : le prix, le coût, la marge, le délai et les pièces. Un ordre de travail est la tâche à l'atelier pour fabriquer l'article. Comme la configuration contient ses pièces, l'ordre de travail est créé avec exactement ces pièces et non avec la liste habituelle du produit."
+      ],
+      "steps": [
+        {
+          "lead": "Ouvrez Configurations",
+          "rest": "depuis le menu du Configurateur.",
+          "see": "La liste des configurations s'affiche."
+        },
+        {
+          "lead": "Ouvrez une configuration.",
+          "rest": "Elle affiche les réponses, les chiffres et la version du produit sur laquelle elle a été faite.",
+          "see": "Les réponses, les chiffres et la version du produit s'affichent."
+        },
+        {
+          "lead": "Une fois qu'elle est en devis, choisissez Créer l'ordre de travail",
+          "rest": "dans Actions. L'ordre de travail est créé avec exactement les pièces de cette configuration.",
+          "see": "L'ordre de travail est créé avec exactement les pièces de cette configuration."
+        },
+        {
+          "lead": "Suivez-le dans Fabrication.",
+          "rest": "L'ordre de travail reprend les réponses, si bien que l'atelier fabrique ce que le client a choisi.",
+          "see": "L'ordre de travail reprend les réponses."
+        }
+      ],
+      "tips": [
+        "Dans Configurations, un brouillon peut être modifié ou annulé depuis Actions, et une configuration en devis renvoie à son devis.",
+        "Une configuration garde la version sur laquelle elle a été faite, même après que le produit a été modifié et publié de nouveau."
+      ],
+      "related": [
+        "configure-on-a-quotation-line"
+      ]
+    },
+    {
+      "slug": "sell-on-the-online-shop",
+      "title": "Vendre un produit configurable sur la boutique en ligne",
+      "summary": "Les clients choisissent sur la boutique et voient le prix, le délai et les images. Le panier et la ligne de commande reprennent leurs réponses.",
+      "page": "/configurator/products",
+      "steps": [
+        {
+          "lead": "Publiez le produit",
+          "rest": "et vérifiez qu'il est dans le catalogue de la boutique en ligne.",
+          "see": "Le produit s'affiche sur la boutique."
+        },
+        {
+          "lead": "Le client choisit sur la boutique.",
+          "rest": "Il voit le prix, le délai et les images. Il ne voit jamais le coût, la marge ni les pièces.",
+          "see": "Le client voit le prix, le délai et les images, jamais le coût, la marge ni les pièces."
+        },
+        {
+          "lead": "Le produit configuré va dans le panier.",
+          "rest": "Il affiche les réponses que le client a choisies.",
+          "see": "Le panier affiche les réponses que le client a choisies."
+        },
+        {
+          "lead": "À la validation, il devient une ligne de commande",
+          "rest": "qui reprend les réponses, le prix et le délai.",
+          "see": "La ligne de commande reprend les réponses, le prix et le délai."
+        }
+      ],
+      "tips": [
+        "Le serveur revérifie le prix quand la commande est passée, si bien qu'un prix modifié dans le navigateur est ignoré.",
+        "Une combinaison interdite par une règle ne peut pas être choisie sur la boutique."
+      ],
+      "related": [
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "sell-at-a-till-and-the-kitchen",
+      "title": "Vendre en caisse et imprimer le ticket de cuisine",
+      "summary": "Un produit configurable en caisse ouvre ses choix. La ligne de vente reprend les réponses et le prix, et les réponses s'impriment sur le ticket de cuisine.",
+      "page": "/configurator/products",
+      "steps": [
+        {
+          "lead": "Appuyez sur le produit en caisse.",
+          "rest": "Ses choix s'ouvrent : taille, suppléments, retraits, accompagnement et cuisson.",
+          "see": "Les choix s'ouvrent : taille, suppléments, retraits, accompagnement et cuisson."
+        },
+        {
+          "lead": "Choisissez les réponses",
+          "rest": "et ajoutez-le à la vente. La ligne de vente reprend les réponses et le prix.",
+          "see": "La ligne de vente affiche les réponses et le prix."
+        },
+        {
+          "lead": "Envoyez la commande.",
+          "rest": "Les réponses s'impriment sur le ticket de cuisine et s'affichent sur l'écran de la cuisine.",
+          "see": "Les réponses s'impriment sur le ticket de cuisine et s'affichent sur l'écran de la cuisine."
+        },
+        {
+          "lead": "Regardez l'écran de la cuisine.",
+          "rest": "Chaque ligne se lit en entier, par exemple : Grand · Fromage en plus, Steak en plus · Sans oignons · Frites · Bien cuit.",
+          "see": "Chaque ligne se lit en entier, comme Grand · Fromage en plus, Steak en plus · Sans oignons · Frites · Bien cuit."
+        }
+      ],
+      "tips": [
+        "Une réponse qui utilise du stock, comme un steak en plus, le prend au stock quand la vente est faite.",
+        "Un produit Rapide n'a ni devis ni délai, donc la caisse ne demande ni l'un ni l'autre."
+      ],
+      "related": [
+        "quick-food-product"
+      ]
+    },
+    {
+      "slug": "common-problems",
+      "title": "Problèmes courants et leurs solutions",
+      "summary": "Chaque message de la liste Ce qui manque, ce qu'il signifie, et comment le corriger.",
+      "page": "/configurator/products",
+      "before": [
+        "La liste Ce qui manque nomme chaque problème en mots simples, et chaque élément renvoie à la correction. Publier reste désactivé tant que la liste n'est pas vide."
+      ],
+      "steps": [
+        {
+          "lead": "« Rose n'a pas encore de réponses » :",
+          "rest": "une option n'a aucune valeur. Ouvrez l'option et ajoutez au moins une ligne de réponse, ou supprimez l'option."
+        },
+        {
+          "lead": "« Nombre de panneaux est obligatoire mais n'a pas de réponses » :",
+          "rest": "une option obligatoire ne peut pas être demandée sans rien à choisir. Ajoutez des réponses, ou décochez Obligatoire."
+        },
+        {
+          "lead": "Une variante est refusée dans l'onglet Configurer.",
+          "rest": "Seul un produit vendu comme un seul article peut être configuré. Utilisez le produit de base que propose le message."
+        },
+        {
+          "lead": "Publier est désactivé.",
+          "rest": "Lisez la raison à côté. Elle renvoie à la liste Ce qui manque, donc videz-la d'abord."
+        },
+        {
+          "lead": "Le prix semble faux.",
+          "rest": "Le prix de base et le coût viennent de la grille tarifaire du produit et sont en lecture seule. Suivez le lien dans Tarifs pour les modifier là."
+        },
+        {
+          "lead": "La liste des pièces semble fausse.",
+          "rest": "Les pièces viennent de la nomenclature de Fabrication et des pièces de chaque réponse. Vérifiez les deux."
+        },
+        {
+          "lead": "Un client ne peut pas choisir une combinaison.",
+          "rest": "Une règle la bloque. Essayer affiche la phrase. Modifiez ou désactivez la règle dans l'étape Règles."
+        }
+      ],
+      "tips": [
+        "Vérifiez chaque correction dans Essayer avant de publier de nouveau."
+      ],
+      "related": [
+        "rules-in-sentences",
+        "try-it-and-publish"
+      ]
+    }
+  ]
+}
