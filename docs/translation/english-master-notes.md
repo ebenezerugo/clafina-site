@@ -156,14 +156,14 @@ the catalogue path.
   `studio.storefront.settings.update`); "Organization owner permission" (entry 763) is American
   spelling and has no verb; curly and straight apostrophes are mixed in PPL-006 and PPL-008; the
   placeholder in the "Ask … to connect" button has a name token.
-- 12 FIN and STK codes in `errors.json` are flagged by `check:content` as not given by the app.
+- 12 codes in `errors.json` (`FRAMEWORK_*`, `LIFO_*` and `LANDED_COST_*`) were flagged by
+  `check:content` as not given by the app; `main` fixed them in fadaca4 by adding them to the
+  inventory.
   `permissions.json` entries 29, 87 and 326 mention "service account" and "statement API key" in
   prose; entry 689 "Non-Stocked" has no confirmed label.
-- `check:content` already reports 14 problems in `en/help/errors.json` and `en/help/permissions.json`
-  on `main`.
-- `use-cases/communication.json` and `use-cases/farm.json` have no trailing newline. A few
-  English files have CRLF endings (guides and manual for events, memberships, pay, sales, wallets;
-  `use-cases/wallets`).
+- `check:content` reported 14 problems in `en/help/errors.json` and `en/help/permissions.json`;
+  fadaca4 on `main` fixed them.
+- `use-cases/communication.json` and `use-cases/farm.json` have no trailing newline.
 - "Offered" (property listings) and "Offered a place" (classes) are the same word for different
   things.
 

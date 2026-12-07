@@ -44,6 +44,11 @@ list for your language before you start and keep it open while you work.
   as they are: never translated, added or dropped.
 - Money already written in naira (`₦235,125`, `₦1.2m`, `₦842,000`) is copied byte for byte. The
   browser converts it to the visitor's currency and reads only that form, so `1,2 M₦` would break it.
+  The check fails a string whose naira figures differ from the English (`changes the naira figures`).
+- Use cases write the reader's business as `{name}`, `{places}`, `{currency}` and `{country}`. They
+  are kept like any ICU argument. On the site they read as the words in `help.json`
+  `useCases.general` ("your business" and its kin, in the language), with a capital when the string
+  starts with one.
 - `content/en/help/inventory/**` is never translated. The check does not list it.
 
 ### Keys that mix identifiers and copy
@@ -398,15 +403,16 @@ translated, none is stale, and no error is reported. It is not yet reviewed. A r
 - Changes to words, as the sentence in the language, the file and the JSON path (`help/manual/sales.json
   pages[2].questions[0].answer`), or the screen id and the label.
 - A decision on each item in the list above for their language, even if it is only "keep".
-- Approved words they want changed. A word in `terms` changes in all three languages at once, so say
-  which files the change reaches.
+- Approved words they want changed. `terms` is one list per language (`terms.fr`, `terms.es`,
+  `terms.pt`), so a change reaches that language's files only. The check only warns where a file
+  lacks the approved word; it changes nothing, so say which files should change with it.
 - Anything in the English that is wrong. Those go to `docs/translation/english-master-notes.md`.
 
 Reviewers do not edit `content/protected-terms.json`, the lock files or the English by hand.
 
 ### Marking a language reviewed
 
-When a named native speaker has read the language and the changes are in, one line changes in
+When a named native speaker has read the language and the changes are in, its line changes in
 `src/config/locales.ts`:
 
 ```ts
@@ -414,8 +420,10 @@ draft('fr', 'Français', 'French', 'latin', { status: 'reviewed', reviewer: '<na
 ```
 
 From then on the language is indexed and enters the sitemaps (unless its switch in
-`SWITCHES.languages` is off), and a missing file fails the production build. `reviewedProblems` fails a language marked reviewed without a reviewer and a date. Run
-`npm run check:translations` and the full suite before the commit.
+`SWITCHES.languages` is off), and a missing file fails the production build. `reviewedProblems` fails a language marked reviewed without a reviewer and a date.
+`e2e/translations.spec.ts` asserts that French, Spanish and Portuguese are noindexed drafts, so change
+that test in the same commit: a reviewed language is indexed. Run `npm run check:translations` and the
+full suite before the commit.
 
 The help centre is released separately. A language's help pages are published, linked and listed in
 the sitemaps only when its code is in `HELP_LOCALES` in `src/lib/paths.ts`. Add the code there once
@@ -425,9 +433,10 @@ this.
 
 A unit test, `test/content/translations-complete.test.ts`, holds every translated language to the
 English site: it fails when an English file has no translation, when an English string has changed
-since it was translated, or when a translation is broken. So a change to the English site passes
+since it was translated, when a translation is broken or has no English file left, and when a
+language whose help is published is no longer translated. So a change to the English site passes
 `npm test` only once French, Spanish and Portuguese (and any language started later) are updated
-and locked again.
+and, after translating, locked again file by file: `npm run translations:lock -- <locale> <file>`.
 
 ### Known gaps in the build
 
@@ -472,9 +481,11 @@ the rest. For each file:
    `npm run translations:lock -- fr product/assets.json`. For the interface strings the name is
    `@messages`: `npm run translations:lock -- fr @messages`. Locking records the English each string
    was translated from, so a later change to the English shows as `… changed in English` until the
-   string is translated again and the file locked again. Lock only the files you have checked;
-   `npm run translations:lock -- <locale>` with no file locks every translated file, including any
-   you have not finished.
+   string is translated again and the file locked again. Lock only the files you have translated and
+   checked. `npm run translations:lock -- <locale>` with no file locks every translated file, and it
+   refuses while any file of the language has a `changed in English` line or an error: locking would
+   mark strings nobody retranslated as up to date. `--all` overrides that, for the rare case where
+   every changed English string still reads right in the translation as it is.
 7. Run the check again: your file now has no error and no stale line.
 
 Split a file over 60 KB into passes by top-level array (`pages`, `moments`, `faq`), but write it

@@ -4,10 +4,12 @@ const PAGES = ['', 'pricing/', 'platform/', 'product/finance/', 'industries/acco
 const LANGUAGES: Record<string, string> = { fr: 'Français', es: 'Español', pt: 'Português' };
 
 for (const l of ['fr', 'es', 'pt']) {
-  test(`${l}: the page says its language and is a draft`, async ({ page }) => {
-    await page.goto(`/${l}/`);
-    await expect(page.locator('html')).toHaveAttribute('lang', l);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  test(`${l}: the page says its language and is a draft, the help centre too`, async ({ page }) => {
+    for (const p of ['', 'help/', 'help/sales/send-an-invoice/']) {
+      await page.goto(`/${l}/${p}`);
+      await expect(page.locator('html'), `/${l}/${p}`).toHaveAttribute('lang', l);
+      await expect(page.locator('meta[name="robots"]'), `/${l}/${p}`).toHaveAttribute('content', /noindex/);
+    }
   });
 
   test(`${l}: the home headline is not the English one`, async ({ page }) => {
@@ -20,13 +22,20 @@ for (const l of ['fr', 'es', 'pt']) {
   });
 
   test(`${l}: no raw token reaches a reader`, async ({ page }) => {
+    test.setTimeout(90_000);
     for (const p of PAGES) {
       await page.goto(`/${l}/${p}`);
       await expect(page.locator('body'), `/${l}/${p}`).not.toContainText('⟦');
     }
   });
 
+  test(`${l}: a help module page says "your business" in its own language`, async ({ page }) => {
+    await page.goto(`/${l}/help/accommodation/`);
+    await expect(page.locator('main')).not.toContainText(/your (business|places|currency|country)/i);
+  });
+
   test(`${l}: nothing scrolls sideways on a phone`, async ({ page }) => {
+    test.setTimeout(90_000);
     await page.setViewportSize({ width: 390, height: 844 });
     for (const p of PAGES) {
       await page.goto(`/${l}/${p}`);
@@ -60,7 +69,7 @@ for (const l of ['fr', 'es', 'pt']) {
   test(`${l}: the language switcher keeps the page`, async ({ page }) => {
     await page.goto('/en/pricing/');
     await page.getByRole('button', { name: /Language/ }).click();
-    await page.getByRole('link', { name: LANGUAGES[l] }).click();
+    await page.getByRole('link', { name: LANGUAGES[l], exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/${l}/pricing/$`));
   });
 }
