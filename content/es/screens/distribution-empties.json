@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Las cajas y botellas que tiene cada cliente, el depósito que las acompaña y quién está sobre su límite.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Almacén de Ikeja" },
+  "nav": [
+    { "label": "Distribución", "items": [{ "label": "Rutas y cargas" }, { "label": "Liquidar camioneta", "badge": "1" }, { "label": "Envases y depósitos", "active": true }, { "label": "Facturación de almacenaje" }] },
+    { "label": "Clientes", "items": [{ "label": "Todos", "badge": "312" }, { "label": "Sobre el límite", "badge": "9" }, { "label": "Sin devolver en 60 días", "badge": "21" }, { "label": "Cuadrados", "badge": "190" }] }
+  ],
+  "search": "Buscar un cliente",
+  "title": "Envases y depósitos",
+  "subtitle": "Leído del registro de envases, primero la caja más antigua. Contado en cajas de 24 × 60 cl; las botellas y los barriles tienen sus propias líneas.",
+  "actions": [{ "label": "Registrar envases devueltos", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Cajas afuera", "value": "14,820", "note": "Con 312 clientes" },
+      { "icon": "money", "label": "Depósitos retenidos", "value": { "money": 148200000 }, "note": "₦10,000 por caja" },
+      { "icon": "alert", "label": "Sobre su límite", "value": "9", "change": { "tone": "bad", "text": "Próxima entrega retenida" } },
+      { "icon": "up", "label": "Recogidas hoy", "value": "812", "note": "Por 6 camionetas hasta ahora" }
+    ] },
+    { "type": "table", "columns": [{ "label": "Cliente" }, { "label": "Zona y ruta" }, { "label": "Afuera", "numeric": true }, { "label": "Depósito retenido", "numeric": true }, { "label": "Límite", "numeric": true }, { "label": "Estado" }, { "label": "Caja más antigua" }], "rows": [
+      ["Mama Tola Stores", "Ikeja · R1", "184", { "money": 1840000 }, "200", { "pill": "good", "text": "Dentro del límite" }, "34 días"],
+      ["Okechukwu Bar", "Agege · R1", "420", { "money": 4200000 }, "400", { "pill": "bad", "text": "Excede por 20" }, "71 días"],
+      ["Ajibola Supermarket", "Surulere · R2", "96", { "money": 960000 }, "150", { "pill": "good", "text": "Dentro del límite" }, "12 días"],
+      ["Mushin Cash and Carry", "Mushin · R6", "612", { "money": 6120000 }, "600", { "pill": "bad", "text": "Excede por 12" }, "58 días"],
+      ["Alade Wholesale", "Mushin · R6", "380", { "money": 3800000 }, "500", { "pill": "warn", "text": "Cajas viejas" }, "88 días"],
+      ["Ikorodu Bakeries", "Ikorodu · R4", "210", { "money": 2100000 }, "250", { "pill": "good", "text": "Dentro del límite" }, "22 días"]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Okechukwu Bar · movimientos, el más reciente primero", "columns": [{ "label": "Fecha" }, { "label": "Movimiento" }, { "label": "Cajas", "numeric": true }, { "label": "Afuera después", "numeric": true }], "rows": [
+        ["17 oct", "Entregado, carga VLD-1015", "+ 40", "420"],
+        ["15 oct", "Recogido por Segun", "− 36", "380"],
+        ["12 oct", "Entregado, carga VLD-1004", "+ 60", "416"],
+        ["10 oct", "Recogido por Segun", "− 24", "356"]
+      ] },
+      { "type": "attention", "title": "Okechukwu Bar · plazo 14 días · límite 400", "items": [
+        { "tone": "bad", "icon": "alert", "title": "La próxima entrega está retenida", "body": "Está 20 cajas sobre su límite. El pedido de hoy suma 30, así que el chofer puede entregar si en la parada vuelven 50 envases.", "action": "Abrir el cliente" }
+      ] }
+    ] }
+  ]
+}

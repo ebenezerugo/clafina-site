@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Liquidación de una camioneta al terminar su ruta. Los pagos, el inventario y los envases se comparan con lo que se contó, y cada diferencia queda explicada.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Almacén de Ikeja" },
+  "nav": [
+    { "label": "Distribución", "items": [{ "label": "Rutas y cargas" }, { "label": "Liquidar camioneta", "active": true, "badge": "1" }, { "label": "Envases y depósitos" }, { "label": "Facturación de almacenaje" }] }
+  ],
+  "title": "Liquidar camioneta LND-551",
+  "subtitle": "Chika Obi · ruta R5, Ajah · salió 06:30, regresó 16:12 · 12 paradas · cargada por Aisha Bello",
+  "actions": [{ "label": "Guardar y liquidar después" }, { "label": "Liquidar la camioneta", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Pagos, frente a ventas", "columns": [{ "label": "Método" }, { "label": "Vendido", "numeric": true }, { "label": "Contado", "numeric": true }, { "label": "Diferencia", "numeric": true }], "rows": [
+        ["Efectivo", { "money": 1200000 }, { "money": 1196500 }, { "money": -3500 }],
+        ["Transferencia bancaria", { "money": 2100000 }, { "money": 2100000 }, { "money": 0 }],
+        ["Tarjeta", { "money": 900000 }, { "money": 900000 }, { "money": 0 }],
+        ["A cuenta", { "money": 420000 }, { "money": 420000 }, { "money": 0 }],
+        [{ "strong": "Total" }, { "money": 4620000 }, { "money": 4616500 }, { "money": -3500 }]
+      ] },
+      { "type": "table", "title": "Inventario: cargado menos vendido, frente a lo contado", "columns": [{ "label": "Artículo" }, { "label": "Cargado", "numeric": true }, { "label": "Vendido", "numeric": true }, { "label": "Debería haber", "numeric": true }, { "label": "Contado", "numeric": true }, { "label": "Faltante", "numeric": true }], "rows": [
+        ["Cerveza lager 60 cl", "80", "72", "8", "8", "0"],
+        ["Cola premium 50 cl", "60", "51", "9", "9", "0"],
+        ["Bebida de malta 33 cl", "70", "64", "6", "4", "2"],
+        ["Agua embotellada 75 cl", "40", "36", "4", "4", "0"]
+      ] }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "Envases recogidos", "items": [
+        { "label": "Esperados según las paradas", "value": "64 cajas" },
+        { "label": "Contados", "value": "61 cajas" },
+        { "label": "Faltante", "value": { "pill": "warn", "text": "3 cajas" } },
+        { "label": "Dónde", "value": "La parada 7 dice recogido, pero las cajas no están aquí" }
+      ] },
+      { "type": "attention", "title": "Qué significan las diferencias", "items": [
+        { "tone": "good", "icon": "check", "title": "El faltante de efectivo de ₦3,500 se salda", "body": "Está por debajo de la tolerancia de ₦5,000." },
+        { "tone": "warn", "icon": "box", "title": "Falta inventario: 2 cajas de malta, ₦20,500", "body": "Pasa a la cuenta de Chika Obi para que lo revise un gerente." },
+        { "tone": "warn", "icon": "alert", "title": "Faltan envases: 3 cajas, ₦30,000 de depósito", "body": "Pasa a la cuenta de Chika Obi para que lo revise un gerente." },
+        { "tone": "info", "icon": "users", "title": "₦50,500 por revisar", "body": "Un gerente lo salda, se lo cobra al chofer o lo da de baja.", "action": "Abrir la cuenta del chofer" }
+      ] }
+    ] }
+  ]
+}

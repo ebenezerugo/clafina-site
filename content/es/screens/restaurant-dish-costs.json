@@ -1,0 +1,51 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Costos de platos de un restaurante, con lo que cuesta una porción según la receta al costo de inventario de hoy, el precio sin impuesto y el margen, y dos platos marcados por salir dos veces del inventario.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RT", "name": "Juniper Kitchen", "place": "Old Town" },
+  "nav": [
+    { "label": "Restaurante", "items": [{ "label": "Salón" }, { "label": "Menús" }, { "label": "Opciones" }, { "label": "Agotados" }, { "label": "Cocina" }, { "label": "Recetas" }, { "label": "Costo de platos", "active": true, "badge": "2" }, { "label": "Mermas" }, { "label": "Precios" }, { "label": "Propinas" }] }
+  ],
+  "title": "Recetas y costo de platos",
+  "subtitle": "De qué está hecho un plato, cuánto cuesta una porción y cuánto deja. El precio es el de la lista de precios, sin el 7.5% de IVA.",
+  "actions": [{ "label": "Nueva receta", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "attention", "title": "Para revisar", "items": [
+      { "tone": "warn", "icon": "box", "title": "2 platos tienen receta y además se cuentan en inventario", "body": "Cada venta descontaría Puff puff y Chin chin del inventario dos veces. Un plato con receta debería ser bajo pedido.", "action": "Corregir tipo" }
+    ] },
+    { "type": "table", "title": "Platos", "columns": [{ "label": "Plato" }, { "label": "Costo por porción", "numeric": true }, { "label": "Precio", "numeric": true }, { "label": "Ganancia sin IVA", "numeric": true }, { "label": "Margen", "numeric": true }, { "label": "Inventario" }], "rows": [
+      ["Bowl de pollo a la parrilla", { "money": 2410 }, { "money": 6500 }, { "money": 3637 }, "60%", "46 porciones"],
+      ["Estofado de res con puré", { "money": 2960 }, { "money": 7800 }, { "money": 4296 }, "59%", { "pill": "warn", "text": "Falta: estofado de res" }],
+      ["Brochetas de res", { "money": 3180 }, { "money": 8500 }, { "money": 4727 }, "60%", { "pill": "warn", "text": "Bajo: res, 9 porciones" }],
+      ["Risotto de hongos", { "money": 3350 }, { "money": 7200 }, { "money": 3348 }, "50%", "22 porciones"],
+      ["Sopa de tomate, cabra", { "money": 2240 }, { "money": 5500 }, { "money": 2876 }, "56%", "31 porciones"],
+      ["Lubina a la parrilla", { "money": 5120 }, { "money": 9800 }, { "money": 3996 }, "44%", "14 porciones"],
+      ["Puff puff (6)", { "money": 410 }, { "money": 2000 }, { "money": 1450 }, "78%", { "pill": "bad", "text": "Sale dos veces" }],
+      ["Chin chin, bolsa", { "money": 300 }, { "money": 1500 }, { "money": 1095 }, "78%", { "pill": "bad", "text": "Sale dos veces" }]
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "table", "title": "Receta: Bowl de pollo a la parrilla · 1 porción", "columns": [{ "label": "Ingrediente" }, { "label": "Cantidad" }, { "label": "Merma" }, { "label": "Costo", "numeric": true }], "rows": [
+        ["Arroz de grano largo precocido", "180 g", "0%", { "money": 462 }],
+        ["Muslos de pollo, con hueso", "320 g", "12%", { "money": 1046 }],
+        ["Pasta de tomate", "40 g", "0%", { "money": 120 }],
+        ["Tomates frescos", "120 g", "8%", { "money": 96 }],
+        ["Pimiento rojo (tatashe)", "60 g", "10%", { "money": 84 }],
+        ["Cebolla", "50 g", "12%", { "money": 55 }],
+        ["Aceite vegetal", "35 ml", "0%", { "money": 127 }],
+        ["Plátano macho frito", "120 g", "25%", { "money": 144 }],
+        ["Condimentos, tomillo y curry", "15 g", "0%", { "money": 276 }],
+        [{ "strong": "Una porción" }, "", "", { "money": 2410 }]
+      ] },
+      { "type": "kv", "title": "Cómo se calcula", "items": [
+        { "label": "Precio en la lista de precios", "value": { "money": 6500 } },
+        { "label": "Precio sin IVA", "value": { "money": 6047 } },
+        { "label": "Costo por porción", "value": { "money": 2410 } },
+        { "label": "Ganancia", "value": { "money": 3637 } },
+        { "label": "Margen", "value": "60% de ₦6,047" },
+        { "label": "Los ingredientes salen del inventario", "value": "Cuando la cocina empieza el plato" }
+      ] }
+    ] }
+  ]
+}

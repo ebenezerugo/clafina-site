@@ -1,0 +1,36 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Las órdenes de producción de una fábrica de alimentos, con lo que produce cada una, si sus materiales están reservados y cuándo terminará.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Planta principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar órdenes, productos, máquinas…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "6" }] },
+    { "label": "Producción", "items": [{ "label": "Órdenes de producción", "active": true }, { "label": "Órdenes de trabajo" }, { "label": "Programación" }, { "label": "Planta" }, { "label": "Listas de materiales" }, { "label": "Rutas de producción" }, { "label": "Calidad" }] }
+  ],
+  "title": "Órdenes de producción",
+  "subtitle": "Qué se va a producir, para quién y para cuándo, y qué tan planificada está cada orden.",
+  "actions": [{ "label": "¿Podemos entregar para…?" }, { "label": "Nueva orden de producción", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Órdenes abiertas", "value": "12", "note": "2 por planificar" },
+      { "icon": "check", "label": "Planificadas, por liberar", "value": "3", "note": "Esperan pasar a planta" },
+      { "icon": "box", "label": "Sin materiales", "value": "3", "change": { "tone": "bad", "text": "No pueden iniciar" } },
+      { "icon": "clock", "label": "Tardías o por estarlo", "value": "3", "change": { "tone": "warn", "text": "En riesgo" } }
+    ] },
+    { "type": "table", "columns": [{ "label": "Orden" }, { "label": "Estado" }, { "label": "Materiales" }, { "label": "Necesaria para" }, { "label": "Fin proyectado" }, { "label": "Hecho hasta ahora", "numeric": true }, { "label": "Origen" }], "rows": [
+      ["PRO-2026-0061 · Aceite de maní 1 L", { "pill": "info", "text": "En producción" }, { "pill": "good", "text": "Reservados" }, "23 oct", "24 oct", "1,560 de 2,400", "SO-2026-0152"],
+      ["PRO-2026-0058 · Mezcla de pimienta 200 g", { "pill": "info", "text": "En producción" }, { "pill": "good", "text": "Reservados" }, "16 oct", { "pill": "bad", "text": "20 oct" }, "3,900 de 5,000", "A mano"],
+      ["PRO-2026-0063 · Agua de mesa 50 cl, bolsa de 20", { "pill": "info", "text": "En producción" }, { "pill": "warn", "text": "Reserva parcial" }, "21 oct", "21 oct", "420 de 800", "SO-2026-0149"],
+      ["PRO-2026-0062 · Mezcla de pimienta 200 g", { "pill": "neutral", "text": "Liberada" }, { "pill": "warn", "text": "Reserva parcial" }, "26 oct", "24 oct", "0 de 5,000", "Plan"],
+      ["PRO-2026-0064 · Pasta de tomate 400 g", { "pill": "neutral", "text": "Planificada" }, { "pill": "bad", "text": "Faltan" }, "30 oct", "Requiere materiales", "0 de 3,000", "SO-2026-0155"],
+      ["PRO-2026-0065 · Aceite de maní 4 L", { "pill": "neutral", "text": "Borrador" }, { "pill": "neutral", "text": "Sin verificar" }, "2 nov", "Sin planificar", "0 de 600", "A mano"]
+    ] },
+    { "type": "attention", "title": "Cada orden genera sus propias órdenes de trabajo", "items": [
+      { "tone": "info", "icon": "check", "title": "Una para el producto, una por cada subensamble", "body": "La planificación reserva los materiales que necesita cada orden de trabajo, y lo que falta genera una solicitud de compra.", "action": "Ver qué falta" }
+    ] }
+  ]
+}

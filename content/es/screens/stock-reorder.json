@@ -1,0 +1,37 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Puntos de reorden de cada artículo en cada ubicación, los peores primero, con cuánto durará el inventario y cuánto pedir.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Tienda principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar productos, ubicaciones, conteos…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "9" }] },
+    { "label": "Inventario", "items": [{ "label": "Existencias" }, { "label": "Transferencias" }, { "label": "Puntos de reorden", "badge": "6", "active": true }, { "label": "Conteos" }, { "label": "Productos" }, { "label": "Unidades de medida" }] }
+  ],
+  "title": "Puntos de reorden",
+  "subtitle": "Hasta dónde se mantiene cada artículo en cada ubicación, cómo está y qué pedir.",
+  "actions": [{ "label": "Exportar" }, { "label": "Pedir lo necesario", "primary": true, "icon": "cart" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "alert", "label": "Requieren atención", "value": "6", "change": { "tone": "bad", "text": "1 agotado" } },
+      { "icon": "down", "label": "Bajo el mínimo o el nivel de seguridad", "value": "2" },
+      { "icon": "cart", "label": "En el punto de reorden", "value": "3" },
+      { "icon": "check", "label": "En orden", "value": "168", "note": "4 artículos sin niveles definidos" }
+    ] },
+    { "type": "table", "title": "Los peores primero. Cada artículo tiene un nivel en cada ubicación.", "columns": [{ "label": "Artículo y ubicación" }, { "label": "Existencia", "numeric": true }, { "label": "Niveles" }, { "label": "Situación" }, { "label": "Cobertura" }, { "label": "Pedir", "numeric": true }], "rows": [
+      ["Aceite vegetal 1 L · Tienda Market Road · clase B", "0", "mín 10 · seguridad 20 · reorden 30", { "pill": "bad", "text": "Agotado" }, "Agotado", "60"],
+      ["Jabón de baño 150 g · Tienda principal · clase B", "9", "mín 10 · seguridad 12 · reorden 15", { "pill": "bad", "text": "Bajo el mínimo" }, "3 días", "42"],
+      ["Aceite vegetal 5 L · Tienda principal · clase B", "14", "mín 10 · seguridad 15 · reorden 20", { "pill": "warn", "text": "Bajo el nivel de seguridad" }, "7 días", "56"],
+      ["Sémola 1 kg · Tienda principal · clase B", "18", "mín 10 · seguridad 15 · reorden 20", { "pill": "warn", "text": "En el punto de reorden" }, "4 días", "52"],
+      ["Azúcar granulada 50 kg · Tienda principal · clase A", "22", "mín 10 · seguridad 18 · reorden 25", { "pill": "warn", "text": "En el punto de reorden" }, "5 días", "40"],
+      ["Leche en polvo 400 g · Tienda principal · clase A", "38 (+60 en camino)", "mín 20 · seguridad 30 · reorden 40", { "pill": "warn", "text": "En el punto de reorden" }, "3 días", "142"],
+      ["Bebida de chocolate 400 g · Tienda principal · clase A", "44", "mín 15 · seguridad 22 · reorden 30", { "pill": "good", "text": "En orden" }, "9 días", "No hace falta"]
+    ] },
+    { "type": "attention", "title": "Cómo se cuenta", "items": [
+      { "tone": "info", "icon": "clock", "title": "El inventario en camino se cuenta, pero no está disponible", "body": "El inventario que se mueve entre ubicaciones aparece frente a sus niveles, pero no se puede vender hasta que llegue.", "action": "Ver transferencias" }
+    ] }
+  ]
+}

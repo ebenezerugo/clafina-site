@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "La contabilidad y la configuración de contabilización, con el destino de cada tipo de documento y las contabilizaciones rechazadas porque un tipo aún no tiene cuenta.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Tienda principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar clientes, facturas, productos…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "3" }] },
+    { "label": "Finanzas", "items": [{ "label": "Resumen" }, { "label": "Plan de cuentas" }, { "label": "Asientos contables" }, { "label": "Contabilización", "active": true }, { "label": "Banco" }, { "label": "Reportes" }] }
+  ],
+  "title": "Contabilización",
+  "subtitle": "A dónde va el asiento de cada documento, y lo que no ha llegado al libro mayor.",
+  "actions": [{ "label": "Ingresar saldos iniciales", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Cuentas de contabilización", "value": "62 tipos", "change": { "tone": "warn", "text": "3 sin cuenta" } },
+      { "icon": "alert", "label": "Fuera del libro mayor", "value": "2", "change": { "tone": "bad", "text": "Rechazadas por la contabilidad" } },
+      { "icon": "check", "label": "Antes de la contabilidad", "value": "No falta nada" },
+      { "icon": "bank", "label": "Saldos iniciales", "value": "1 ingresado" }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "La contabilidad", "items": [
+        { "label": "Estado", "value": { "pill": "good", "text": "Abierta · oct 2026" } },
+        { "label": "Moneda base", "value": "Naira (NGN)" },
+        { "label": "El ejercicio inicia en", "value": "Enero · 12 periodos y un ajuste" },
+        { "label": "Normas contables", "value": "NIIF para PYMES" },
+        { "label": "Inventario valuado por", "value": "Promedio móvil" },
+        { "label": "Plan", "value": "Estructura NIIF para PYMES · 94 cuentas" }
+      ] },
+      { "type": "table", "title": "Los documentos se contabilizan por tipo, como cuentas por cobrar o ingresos, nunca a una cuenta por su nombre", "columns": [{ "label": "Tipo de contabilización" }, { "label": "Cuenta" }, { "label": "Más específica, si difiere" }], "rows": [
+        ["Comisiones de marketplace", { "pill": "bad", "text": "Sin cuenta: se rechazan las contabilizaciones" }, "Agregar una específica"],
+        ["Cargos de marketplace", { "pill": "bad", "text": "Sin cuenta: se rechazan las contabilizaciones" }, "Agregar una específica"],
+        ["Propinas que retiene el negocio", { "pill": "bad", "text": "Sin cuenta: se rechazan las contabilizaciones" }, "Agregar una específica"],
+        ["Efectivo", "1110 Efectivo disponible", "Cuenta corriente ••6789 → 1120"],
+        ["Cuentas por cobrar", "1200 Cuentas por cobrar comerciales", "La misma cuenta"],
+        ["IVA de ventas", "2200 IVA de ventas por pagar", "La misma cuenta"]
+      ] }
+    ] },
+    { "type": "attention", "title": "Falta una cuenta", "items": [
+      { "tone": "bad", "icon": "alert", "title": "3 tipos de contabilización no tienen cuenta", "body": "Las contabilizaciones de estos tipos esperan en la lista de pendientes. Elija una cuenta y se reintentan solas.", "action": "Elegir cuentas" }
+    ] }
+  ]
+}

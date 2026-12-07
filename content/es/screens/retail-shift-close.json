@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Cierre de un turno de caja en una tienda de artículos para el hogar. El cajón se cuenta por billete, se muestra la diferencia con lo esperado y el reporte Z está listo para imprimir.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AH", "name": "Maple & Co. Home", "place": "Mill Road · Caja 2 · Lily" },
+  "nav": [
+    { "label": "Caja", "items": [{ "label": "Vender" }, { "label": "Pedidos" }, { "label": "Clientes" }, { "label": "Devoluciones" }, { "label": "Efectivo", "active": true }, { "label": "Reportes" }] }
+  ],
+  "title": "Cerrar turno · abierto a las 08:30",
+  "subtitle": "Cuente el cajón por billete. La caja lo compara con lo que espera.",
+  "actions": [{ "label": "Imprimir reporte X" }, { "label": "Cerrar e imprimir reporte Z", "primary": true, "icon": "receipt" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "sales", "label": "Ventas del turno", "value": { "money": 1284500 }, "note": "62 ventas" },
+      { "icon": "money", "label": "Efectivo esperado", "value": { "money": 412300 }, "note": "Incluye fondo de ₦20,000" },
+      { "icon": "check", "label": "Efectivo contado", "value": { "money": 411800 } },
+      { "icon": "alert", "label": "Diferencia", "value": { "money": -500 }, "change": { "tone": "warn", "text": "Faltante" } }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "El conteo", "columns": [{ "label": "Billete" }, { "label": "Cantidad", "numeric": true }, { "label": "Valor", "numeric": true }], "rows": [
+        ["₦1,000", "312", { "money": 312000 }],
+        ["₦500", "164", { "money": 82000 }],
+        ["₦200", "71", { "money": 14200 }],
+        ["₦100", "28", { "money": 2800 }],
+        ["Monedas", "8", { "money": 800 }],
+        [{ "strong": "Contado" }, "", { "money": 411800 }]
+      ] },
+      { "type": "kv", "title": "Resumen del turno", "items": [
+        { "label": "Tarjeta", "value": { "money": 538700 } },
+        { "label": "Transferencia bancaria", "value": { "money": 214000 } },
+        { "label": "Puntos y saldo a favor", "value": { "money": 49500 } },
+        { "label": "Ingresos y retiros", "value": "1 retiro de caja · ₦300,000" },
+        { "label": "Devoluciones", "value": "1 · ₦18,500 a la tarjeta" },
+        { "label": "Aprobaciones del supervisor", "value": "2 descuentos" }
+      ] }
+    ] }
+  ]
+}

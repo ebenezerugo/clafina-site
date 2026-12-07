@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Una factura de proveedor retenida por la conciliación de tres vías, con una línea facturada antes de recibirse y otra con precio superior al del pedido.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Tienda principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar proveedores, órdenes, facturas…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "9" }] },
+    { "label": "Comprar", "items": [{ "label": "Compras" }, { "label": "Órdenes de compra" }, { "label": "Recepción de mercancía" }, { "label": "Facturas de proveedor", "badge": "3", "active": true }, { "label": "Pagar a proveedores" }, { "label": "Proveedores" }] }
+  ],
+  "title": "Factura de proveedor BILL-2026-0219",
+  "subtitle": "De Lantern Household Goods · su LH/7782 · vence 15 nov (neto 30) · para la tienda de Market Road",
+  "actions": [{ "label": "Rechazar" }, { "label": "Aprobar", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Recibida", "Conciliada", "Aprobada", "Contabilizada", "Pagada"], "current": 1 },
+    { "type": "attention", "title": "Esta factura aún no se puede contabilizar. Dos líneas no coinciden.", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Antiséptico líquido 500 ml: 12 facturadas, ninguna recibida", "body": "Su configuración permite facturar solo lo recibido. Reciba primero las 12 cajas o pida una factura corregida.", "action": "Recibir" },
+      { "tone": "warn", "icon": "money", "title": "Jabón de baño 150 g: ₦440 por caja sobre la orden", "body": "Son ₦10,560 en total. Las diferencias de precio van a variación de precio de compra al contabilizar la factura.", "action": "Escribir al proveedor" }
+    ] },
+    { "type": "table", "title": "Pedido, luego recibido, luego facturado", "columns": [{ "label": "Artículo" }, { "label": "Pedido, PO-0141" }, { "label": "Recibido, GRN-0186" }, { "label": "En esta factura" }, { "label": "Conciliación" }], "rows": [
+      ["Jabón de baño 150 g", "40 cajas a ₦11,000", "24 cajas", "24 cajas a ₦11,440", { "pill": "warn", "text": "Precio +4%" }],
+      ["Antiséptico líquido 500 ml", "30 cajas a ₦24,500", "Nada aún", "12 cajas a ₦24,500", { "pill": "bad", "text": "12 facturadas de más" }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "La factura", "items": [
+        { "label": "Sin impuesto", "value": { "money": 568560 } },
+        { "label": "IVA 7.5%", "value": { "money": 42642 } },
+        { "label": "Total", "value": { "money": 611202 } }
+      ] },
+      { "type": "kv", "title": "Reglas vigentes", "items": [
+        { "label": "Facturar solo lo recibido", "value": "Activa, 0% de exceso" },
+        { "label": "Las diferencias de precio van a", "value": "Variación de precio" },
+        { "label": "Aprobar facturas de más de", "value": { "money": 500000 } }
+      ] }
+    ] }
+  ]
+}

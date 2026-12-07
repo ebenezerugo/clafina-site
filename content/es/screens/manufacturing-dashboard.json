@@ -1,0 +1,49 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "El panel de producción de una planta de alimentos, con el OEE y sus tres partes, el volumen de producción, la merma, lo que está trabado y dónde se perdió el tiempo.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Planta de Ikeja" },
+  "goTo": "Ir a página…",
+  "search": "Buscar órdenes, productos, máquinas…",
+  "nav": [
+    { "items": [{ "label": "Panel", "active": true }, { "label": "Bandeja de entrada", "badge": "6" }] },
+    { "label": "Producción", "items": [{ "label": "Órdenes de producción" }, { "label": "Órdenes de trabajo" }, { "label": "Materiales" }, { "label": "Programación" }, { "label": "Planta" }, { "label": "Máquinas" }, { "label": "Calidad" }] }
+  ],
+  "title": "Panel de producción",
+  "subtitle": "Cómo marcha la producción: qué tan bien se usan las líneas, qué va tarde y qué falta. Últimos 30 días, frente a los 30 anteriores.",
+  "actions": [{ "label": "Nueva orden de producción", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "Disponibilidad", "value": "91%", "change": { "tone": "good", "text": "2 pts mejor", "dir": "up" }, "note": "Tiempo en marcha ÷ (tiempo en marcha + paros no planificados)" },
+      { "icon": "chart", "label": "Rendimiento", "value": "92%", "change": { "tone": "good", "text": "1 pt mejor", "dir": "up" }, "note": "Minutos estándar de unidades hechas ÷ tiempo en marcha" },
+      { "icon": "check", "label": "Tasa de unidades buenas", "value": "98%", "change": { "tone": "good", "text": "0.4 pts mejor", "dir": "up" }, "note": "Unidades buenas ÷ (buenas + merma)" },
+      { "icon": "up", "label": "OEE", "value": "82%", "change": { "tone": "good", "text": "3 pts mejor", "dir": "up" }, "note": "91% × 92% × 98%" }
+    ] },
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Unidades producidas", "value": "18,420 buenas", "change": { "tone": "good", "text": "8% más", "dir": "up" } },
+      { "icon": "down", "label": "Tasa de merma", "value": "2.0%", "change": { "tone": "good", "text": "0.4 puntos menos", "dir": "down" }, "note": "380 en merma ÷ 18,800 hechas" },
+      { "icon": "alert", "label": "Órdenes fuera de fecha", "value": "3", "change": { "tone": "bad", "text": "Atrasadas" }, "note": "De 12 órdenes en curso" },
+      { "icon": "table", "label": "Máquinas fuera de uso", "value": "2", "note": "1 averiada, 1 en mantenimiento" }
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "attention", "title": "Dónde está trabada la producción ahora", "items": [
+        { "tone": "bad", "icon": "alert", "title": "La llenadora FL-01 se averió a las 07:40", "body": "El aceite de maní de 1 L en la línea de llenado 1 está detenido. WO-2026-0148 depende de ella, y PRO-2026-0061 podría terminar un día después del 23 oct.", "action": "Abrir la máquina" },
+        { "tone": "warn", "icon": "box", "title": "3 órdenes de producción tienen faltantes de materiales", "body": "La pasta de tomate necesita 3,000 latas; no hay ninguna reservada ni pedida.", "action": "Ver qué falta" },
+        { "tone": "warn", "icon": "clock", "title": "PRO-2026-0058 Mezcla de pimienta 200 g va 3 días tarde", "body": "Debía estar el 16 oct. Ahora se espera que termine el 20 oct.", "action": "Abrir la orden" }
+      ] },
+      { "type": "table", "title": "Dónde se perdió el tiempo: 25.5 h detenido, 18.5 h no planificado", "columns": [{ "label": "Motivo" }, { "label": "Horas", "numeric": true }, { "label": "Tipo" }], "rows": [
+        ["Averías", "11 h", { "pill": "bad", "text": "No planificado" }],
+        ["Cambios entre productos", "7 h", { "pill": "neutral", "text": "Planificado" }],
+        ["Espera de material", "5 h", { "pill": "bad", "text": "No planificado" }],
+        ["Sin operario", "2.5 h", { "pill": "bad", "text": "No planificado" }]
+      ] }
+    ] },
+    { "type": "kv", "title": "En la planta", "items": [
+      { "label": "Órdenes en curso", "value": "12, sin completar" },
+      { "label": "Órdenes de trabajo en marcha", "value": "7" },
+      { "label": "Liberadas, sin que un operario empiece", "value": "4" }
+    ] }
+  ]
+}

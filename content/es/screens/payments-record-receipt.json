@@ -1,0 +1,48 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Registro de una transferencia bancaria de un cliente y su aplicación primero a las facturas más antiguas, con lo que ocurre al contabilizarla.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Tienda principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar clientes, facturas, productos…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "9" }] },
+    { "label": "Vender", "items": [{ "label": "Ventas" }, { "label": "Facturas", "badge": "7" }, { "label": "Recibos", "active": true }] },
+    { "label": "Finanzas", "items": [{ "label": "Links de pago" }, { "label": "Billeteras" }, { "label": "Por pagar" }] }
+  ],
+  "title": "Registrar un pago",
+  "subtitle": "Dinero que un cliente le pagó. Salda sus facturas. Aún sin guardar.",
+  "actions": [{ "label": "Guardar borrador" }, { "label": "Guardar y contabilizar", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Quién pagó y cómo", "items": [
+        { "label": "Cliente", "value": { "avatar": "KM", "text": "Kite Market Co." } },
+        { "label": "Debe", "value": "₦1,236,000 en 3 facturas" },
+        { "label": "Monto", "value": { "money": 520000 } },
+        { "label": "Método", "value": "Transferencia bancaria" },
+        { "label": "Depositado en", "value": "Cuenta corriente ••6789" },
+        { "label": "Recibido en", "value": "Tienda principal" },
+        { "label": "Retenido por el banco", "value": { "money": 0 } }
+      ] },
+      { "type": "kv", "title": "Totales", "items": [
+        { "label": "Dinero recibido", "value": { "money": 520000 } },
+        { "label": "Paga facturas, las más antiguas primero", "value": { "money": 520000 } },
+        { "label": "Impuesto retenido", "value": { "money": 0 } },
+        { "label": "Dado de baja", "value": { "money": 0 } },
+        { "label": "Saldo a favor", "value": { "money": 0 } },
+        { "label": "Saldado", "value": { "strong": "₦520,000" } }
+      ] }
+    ] },
+    { "type": "table", "title": "¿Qué paga? Lo que sobre queda en su cuenta como saldo a favor.", "columns": [{ "label": "Factura" }, { "label": "Vence" }, { "label": "Pendiente", "numeric": true }, { "label": "Paga", "numeric": true }], "rows": [
+      ["INV-2026-0361", { "pill": "bad", "text": "10 sep · 39 días de atraso" }, { "money": 330000 }, { "money": 330000 }],
+      ["INV-2026-0388", { "pill": "bad", "text": "7 oct · 12 días de atraso" }, { "money": 190000 }, { "money": 190000 }],
+      ["INV-2026-0415", { "pill": "neutral", "text": "30 oct" }, { "money": 716000 }, { "money": 0 }]
+    ] },
+    { "type": "attention", "title": "Qué ocurre después", "items": [
+      { "tone": "info", "icon": "receipt", "title": "Numerado RCT-2026-0292 y guardado como borrador hasta que lo contabilice", "body": "Nada cuenta como pagado hasta que lo contabilice." },
+      { "tone": "good", "icon": "check", "title": "Al contabilizar, INV-2026-0361 e INV-2026-0388 quedan pagadas", "body": "La cuenta corriente ••6789 sube ₦520,000 en su contabilidad. Kite Market Co. deberá entonces ₦716,000, aún sin vencer." }
+    ] }
+  ]
+}

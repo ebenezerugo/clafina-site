@@ -1,0 +1,48 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "El reporte de la declaración de IVA de septiembre, calculado desde el libro mayor y verificado contra las cuentas de IVA, dos días antes de su vencimiento.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Tienda principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar clientes, facturas, productos…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "3" }] },
+    { "label": "Finanzas", "items": [{ "label": "Resumen" }, { "label": "Asientos contables" }, { "label": "Reportes", "active": true }] },
+    { "label": "Configuración", "items": [{ "label": "Impuestos" }, { "label": "Configuración de documentos" }] }
+  ],
+  "title": "Declaración de IVA",
+  "subtitle": "1 sep – 30 sep 2026 · vence el 21 de octubre: faltan 2 días",
+  "actions": [{ "label": "Programar", "icon": "clock" }, { "label": "Descargar", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "sales", "label": "IVA de ventas: lo que cobró", "value": { "money": 412300 } },
+      { "icon": "cart", "label": "IVA de compras: lo que puede recuperar", "value": { "money": 396000 } },
+      { "icon": "receipt", "label": "IVA por pagar de septiembre", "value": { "money": 16300 }, "change": { "tone": "warn", "text": "Vence en 2 días" }, "note": "Pertenece a la autoridad fiscal, no a usted." }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Ventas: lo que cobró a los clientes en septiembre", "columns": [{ "label": "Línea" }, { "label": "Monto", "numeric": true }], "rows": [
+        ["Ventas con tasa general (7.5%)", { "money": 5497333 }],
+        ["Ventas con tasa cero o exentas", { "money": 12142667 }],
+        ["Ajustes (notas de crédito)", { "money": 0 }],
+        [{ "strong": "IVA de ventas" }, { "money": 412300 }]
+      ] },
+      { "type": "table", "title": "Compras: IVA que le cobraron sus proveedores", "columns": [{ "label": "Línea" }, { "label": "Monto", "numeric": true }], "rows": [
+        ["Compras con IVA recuperable", { "money": 5280000 }],
+        ["Créditos por retención", { "money": 0 }],
+        ["Reclamado en meses anteriores", { "money": 0 }],
+        [{ "strong": "IVA de compras" }, { "money": 396000 }]
+      ] }
+    ] },
+    { "type": "attention", "title": "Verificado contra la contabilidad", "items": [
+      { "tone": "good", "icon": "check", "title": "La declaración coincide con el libro mayor", "body": "Cuenta 2200 IVA de ventas ₦412,300 · cuenta 1400 IVA de compras ₦396,000. Si alguna vez difieren, se contabilizó un documento sin su IVA. Ambas se comparan cada vez que lo ejecuta." }
+    ] },
+    { "type": "steps", "items": ["Descargar el detalle", "Presentar en el portal fiscal", "Pagar antes del 21 de octubre"], "current": 0 },
+    { "type": "kv", "title": "Qué ocurre después", "items": [
+      { "label": "1. Descargar el detalle", "value": "PDF para sus archivos, hoja de cálculo para su contador" },
+      { "label": "2. Presentar en el portal fiscal", "value": "Clafina no presenta por usted. Use estas cifras." },
+      { "label": "3. Pagar antes del 21 de octubre", "value": "Registre el pago; los ₦16,300 saldan el IVA de ventas" }
+    ] }
+  ]
+}
