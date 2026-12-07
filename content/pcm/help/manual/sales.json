@@ -1,0 +1,2079 @@
+{
+  "kind": "help-manual",
+  "module": "sales",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/sales/home",
+      "purpose": "Evritin wey happen from wen customer ask for price reach wen di moni land for your bank.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/sales/quotations",
+      "purpose": "Price wey you give customer, wey go turn sales order wen dem accept am.",
+      "covers": [
+        "sales/quotations/:id",
+        "sales/quotations/:id/edit",
+        "sales/quotations/new"
+      ],
+      "questions": [
+        {
+          "key": "send-quotation",
+          "question": "Send quotation and turn am to order",
+          "answer": "Sell › Quotations › New quotation: pick di customer, add di lines and valid-until date, den submit am; discount wey pass your limit go wait for manager. Send di link, record di answer, den make sales order. Di phone fit do di same tin, but to save, e need connection.",
+          "words": [
+            "quotation",
+            "quotations",
+            "quote",
+            "estimate",
+            "price offer",
+            "valid until",
+            "expiry",
+            "counter offer",
+            "convert to order",
+            "sales order"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quotation-cannot-send",
+          "symptom": "I no fit send my quotation",
+          "cause": "Na only quotation wey dem don approve you fit send. You must first submit draft, and if approval policy cover am, e go wait for approver.",
+          "steps": [
+            {
+              "lead": "Open di quotation",
+              "rest": "and look im status.",
+              "see": "Draft, dey wait for approval or approved."
+            },
+            {
+              "lead": "Press Submit",
+              "rest": "if e still be draft.",
+              "see": "E go dey approved at once, or e go wait for approver."
+            },
+            {
+              "lead": "Ask di approver make e decide am",
+              "rest": "for di approvals inbox, if e dey wait.",
+              "see": "Di quotation dey show as approved, and you fit send am."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "quote stuck in draft",
+            "quotation waiting for approval",
+            "cannot send quote"
+          ]
+        },
+        {
+          "key": "quotation-no-order",
+          "symptom": "I no fit turn my quotation to sales order",
+          "cause": "Na only quotation wey dem accept dey turn order, and na only quotation wey you don send you fit mark as accepted. Quotation wey no get lines no get anytin to order, and di one wey don already turn order no fit turn again.",
+          "steps": [
+            {
+              "lead": "Open di quotation",
+              "rest": "and check say e dey show as sent and e get lines.",
+              "see": "Im status and im lines."
+            },
+            {
+              "lead": "Mark wetin di customer tok:",
+              "rest": "accepted or declined.",
+              "see": "Di quotation dey show as accepted."
+            },
+            {
+              "lead": "Press Make sales order.",
+              "rest": "",
+              "see": "Di order go open, wit di same lines and prices."
+            }
+          ],
+          "words": [
+            "make a sales order is missing",
+            "quotation not accepted",
+            "convert quotation"
+          ]
+        },
+        {
+          "key": "quotation-cannot-edit",
+          "symptom": "I no fit change my quotation",
+          "cause": "You fit edit quotation only wen e still be draft. Once you submit am, e go stay as e be, so wetin you offer di customer go stay for record.",
+          "steps": [
+            {
+              "lead": "Open di quotation",
+              "rest": "and look im status.",
+              "see": "Anytin wey no be draft don fix."
+            },
+            {
+              "lead": "Send am back to draft",
+              "rest": "if dem don approve am and you neva send am. If no be so, cancel am and make new quotation wit di change.",
+              "see": "Draft wey you fit edit."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "edit quote",
+            "quotation locked",
+            "cannot edit sent quotation"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/proformas",
+      "purpose": "Collect payment bifor you supply, wit invoice wey you fit send now.",
+      "covers": [
+        "sales/proformas/:id",
+        "sales/proformas/:id/edit",
+        "sales/proformas/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "proforma-cannot-change",
+          "symptom": "I no fit change my proforma invoice",
+          "cause": "You no dey change proforma wey you don send or wey dem don pay on top. Once dem pay moni against am, you go cancel am or convert am, so wetin di customer pay for no go change for dia back.",
+          "steps": [
+            {
+              "lead": "Open di proforma",
+              "rest": "and look im status and wetin dem don pay.",
+              "see": "Im status, and di amount wey dem pay."
+            },
+            {
+              "lead": "Revise am",
+              "rest": "if dem neva pay anytin on top am.",
+              "see": "You fit change di proforma again."
+            },
+            {
+              "lead": "Cancel am or convert am",
+              "rest": "if dem don pay moni.",
+              "see": "Di proforma dey show as cancelled, or e don turn di order or di invoice."
+            }
+          ],
+          "words": [
+            "edit proforma",
+            "proforma locked",
+            "proforma already paid"
+          ]
+        },
+        {
+          "key": "proforma-already-asks",
+          "symptom": "E tok say one proforma don already ask for payment for dis quotation or order",
+          "cause": "Na only one proforma at a time fit ask for payment for di same quotation or order.",
+          "steps": [
+            {
+              "lead": "Open di proforma wey di message name.",
+              "rest": "",
+              "see": "Di proforma wey don already ask for payment."
+            },
+            {
+              "lead": "Cancel am",
+              "rest": "if you want make anoda one, or use am as e dey.",
+              "see": "Di proforma dey show as cancelled and you fit make new one."
+            }
+          ],
+          "words": [
+            "duplicate proforma",
+            "cannot make another proforma"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/orders",
+      "purpose": "Wetin customer don agree to buy, bifor dem deliver am and invoice am.",
+      "covers": [
+        "sales/orders/:id",
+        "sales/orders/:id/edit",
+        "sales/orders/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-not-for-sale",
+          "symptom": "Dem refuse one item say e no dey for sale wen I add am to order",
+          "cause": "Dem keep di item as kain stock wey no dey for sale, like equipment or supplies wey you keep to use. Sales order dey take only goods wey dia kain stock dey for sale. Di message go name di item and di kain.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and find di kain wey di message name.",
+              "see": "Every kain, and weda e dey for sale."
+            },
+            {
+              "lead": "Choose anoda kain for di item,",
+              "rest": "or add your own kain wey dey for sale. You no fit change kain wey dem build in.",
+              "see": "Di item don dey as kain wey dey for sale."
+            },
+            {
+              "lead": "Add di item to di order again.",
+              "rest": "",
+              "see": "Di line don enter."
+            }
+          ],
+          "words": [
+            "cannot go on an order",
+            "item not sellable",
+            "not for sale so it cannot go on an order"
+          ]
+        },
+        {
+          "key": "order-cannot-fulfil",
+          "symptom": "I no fit fulfil my sales order",
+          "cause": "Na only order wey dem don confirm you fit fulfil, and you must first submit draft and dem must approve am.",
+          "steps": [
+            {
+              "lead": "Open di order",
+              "rest": "and look im status.",
+              "see": "Draft, dey wait for approval, approved or confirmed."
+            },
+            {
+              "lead": "Submit am",
+              "rest": "if e be draft, and ask di approver make e decide if e dey wait.",
+              "see": "Di order dey show as approved."
+            },
+            {
+              "lead": "Press Confirm,",
+              "rest": "den Fulfil.",
+              "see": "Di order dey show as fulfilled."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "order stuck",
+            "fulfil button missing",
+            "order waiting for approval"
+          ]
+        },
+        {
+          "key": "order-no-invoice",
+          "symptom": "I no fit invoice my sales order",
+          "cause": "You go invoice order once e don fulfil, and e need lines and location, becos dem dey number and post invoice for one place. Order wey you don already invoice no dey get invoice two times.",
+          "steps": [
+            {
+              "lead": "Open di order",
+              "rest": "and check say e dey show as fulfilled and e get lines.",
+              "see": "Im status and im lines."
+            },
+            {
+              "lead": "Set di location",
+              "rest": "for di order if e no get any.",
+              "see": "Di location dey show for di order."
+            },
+            {
+              "lead": "Press Invoice am.",
+              "rest": "",
+              "see": "Draft invoice go open wit di order prices."
+            }
+          ],
+          "words": [
+            "invoice it missing",
+            "order already invoiced",
+            "no location on order"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/waybills",
+      "purpose": "Di delivery notes: wetin dey go out, who dey carry am, and weda e don reach.",
+      "covers": [
+        "sales/waybills/:id",
+        "sales/waybills/:id/edit",
+        "sales/waybills/new"
+      ],
+      "questions": [
+        {
+          "key": "waybill-make-and-dispatch",
+          "question": "Make waybill for goods wey you dey send out",
+          "answer": "Waybills › New waybill: e dey start as Draft. Send for approval, or Dispatch am wen dem no ask for approval. Wen you dispatch am, im stock go comot from di location.",
+          "words": [
+            "delivery note",
+            "dispatch",
+            "goods out",
+            "send goods",
+            "driver",
+            "delivery",
+            "way bill"
+          ]
+        },
+        {
+          "key": "waybill-follow-delivery",
+          "question": "Follow delivery and record say e don reach",
+          "answer": "Open di waybill: Update position while e dey E dey road, Mark delivered wen e reach, den Record di receipt once dem don sign for am. Delivery note (PDF) go give you di paper copy.",
+          "words": [
+            "delivered",
+            "signed for",
+            "proof of delivery",
+            "on the way",
+            "delivery note pdf",
+            "receipt of goods"
+          ]
+        },
+        {
+          "key": "waybill-disputed-delivery",
+          "question": "Handle delivery wey di customer dispute",
+          "answer": "Open di waybill and press Dispute (den im status go show Disputed), and Settle di dispute wen you and di customer don settle di matter. To find waybill, use Find waybill wit im number, customer, order or driver.",
+          "words": [
+            "dispute",
+            "wrong goods",
+            "short delivery",
+            "damaged",
+            "complaint",
+            "find waybill",
+            "cancel waybill"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waybill-cannot-dispatch",
+          "symptom": "I no fit dispatch my waybill",
+          "cause": "Your Document settings fit ask for some tins bifor waybill comot: im approval, di location wey e dey comot from, im vehicle and driver, or di carrier. Di message go name wetin dey miss.",
+          "steps": [
+            {
+              "lead": "Open di waybill",
+              "rest": "and read di message to see wetin dey miss.",
+              "see": "Di message go name am, like di vehicle or di driver."
+            },
+            {
+              "lead": "Fill am in",
+              "rest": "for di waybill, or send am for approval if na dat one dem ask for.",
+              "see": "Di waybill dey show wetin you add."
+            },
+            {
+              "lead": "Press Dispatch",
+              "rest": "again.",
+              "see": "Di waybill dey show as in transit."
+            }
+          ],
+          "words": [
+            "waybill will not dispatch",
+            "vehicle and driver required",
+            "waybill needs approval"
+          ]
+        },
+        {
+          "key": "waybill-too-many",
+          "symptom": "My waybill tok say e pass wetin remain for di order",
+          "cause": "Your Document settings fit stop you to deliver pass wetin dem order. Di message go name di item and how much remain for di sales order.",
+          "steps": [
+            {
+              "lead": "Read di message",
+              "rest": "for di item and di quantity wey remain.",
+              "see": "Di item, and wetin remain to deliver."
+            },
+            {
+              "lead": "Reduce di quantity",
+              "rest": "for dat line of di waybill.",
+              "see": "Di line no pass wetin remain."
+            },
+            {
+              "lead": "Save di waybill.",
+              "rest": "",
+              "see": "Di waybill don save."
+            }
+          ],
+          "words": [
+            "more than ordered",
+            "over delivery",
+            "quantity beyond order"
+          ]
+        },
+        {
+          "key": "waybill-cannot-deliver",
+          "symptom": "I no fit mark my waybill delivered",
+          "cause": "Na only waybill wey dey road fit dey delivered, and your settings fit ask for di name of di pesin wey receive am.",
+          "steps": [
+            {
+              "lead": "Check say di waybill dey show as in transit.",
+              "rest": "Dispatch am first if e no dey show am.",
+              "see": "Di waybill dey show as in transit."
+            },
+            {
+              "lead": "Mark am delivered",
+              "rest": "and write di name of who sign for am.",
+              "see": "Di waybill dey show as delivered."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "waybill delivered missing",
+            "who received it"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/invoices",
+      "purpose": "Invoices wey you don send to customers, and weda dem don pay. Drafts dey here too; your customer no fit see draft.",
+      "covers": [
+        "d/:token",
+        "sales/invoices/:id",
+        "sales/invoices/:id/edit",
+        "sales/invoices/new"
+      ],
+      "words": [
+        {
+          "word": "Draft",
+          "meaning": "You don save am but you neva send am. Your customer no fit see am, and nobody dey owe am yet."
+        },
+        {
+          "word": "Overdue",
+          "meaning": "Di due date don pass and dem neva pay am finish."
+        },
+        {
+          "word": "Still owed",
+          "meaning": "Wetin remain to pay for invoice afta di payments wey you don record against am."
+        },
+        {
+          "word": "Payment section",
+          "meaning": "For every invoice: wetin dey due, wetin dem don pay and wetin remain, every payment, and every way wey di customer fit take pay am."
+        },
+        {
+          "word": "E dey road",
+          "meaning": "Payment wey don start but e neva settle: checkout wey dem dey pay, or payment request wey dem neva pay."
+        },
+        {
+          "word": "VAT",
+          "meaning": "Value added tax, wey you dey collect for wetin you sell. Na di tax office own am, no be you."
+        }
+      ],
+      "numbers": [
+        {
+          "name": "Sent",
+          "how": "Invoices wey you don send wey dey wait for payment and neva late, and how much dem be altogeda."
+        },
+        {
+          "name": "Overdue",
+          "how": "Invoices wey dia due date don pass and dem still dey owe sometin, and wetin dem owe for dem."
+        },
+        {
+          "name": "Paid this month",
+          "how": "Payments wey you receive dis calendar month for invoices wey you send."
+        }
+      ],
+      "questions": [
+        {
+          "key": "send-invoice",
+          "question": "Send invoice and collect your moni",
+          "answer": "Make di invoice, press Send: di customer go get di PDF and pay link, and you go see wen dem open am and pay am.",
+          "words": [
+            "bill customer",
+            "invoice",
+            "pay link",
+            "email invoice",
+            "send"
+          ]
+        },
+        {
+          "key": "invoice-payment-section",
+          "question": "See wetin dem don pay for invoice, and how di customer fit pay",
+          "answer": "Open di invoice: im Payment section dey show wetin dey due, wetin dem don pay and wetin remain, every receipt, and every way to pay — online, payment link wey you fit copy, your bank accounts, dia own account number — and e dey allow you record payment.",
+          "words": [
+            "payment status",
+            "balance",
+            "amount due",
+            "partly paid",
+            "payment link",
+            "copy link",
+            "virtual account",
+            "account number",
+            "bank details",
+            "how to pay"
+          ]
+        },
+        {
+          "key": "get-paid-after-sending",
+          "question": "Collect your moni afta you send invoice from di phone",
+          "answer": "Afta you send invoice, di Collect moni sheet go show di ways wey dey open now: Payment link and QR, Account number for dis customer, Bank details, or Record cash or transfer. Na only di ways wey your business don set up go show.",
+          "words": [
+            "get paid",
+            "payment link",
+            "qr code",
+            "customer pays",
+            "collect money",
+            "after sending invoice",
+            "how to pay"
+          ]
+        },
+        {
+          "key": "get-paid-share-bank-details",
+          "question": "Share your bank details so dat customer fit pay by transfer",
+          "answer": "For di Collect moni sheet choose Bank details and press Share to send your account to di customer for transfer.",
+          "words": [
+            "bank details",
+            "account number",
+            "send account",
+            "transfer",
+            "share"
+          ]
+        },
+        {
+          "key": "get-paid-only-record-open",
+          "question": "Collect moni dey show only Record cash or transfer",
+          "answer": "If na only to record payment dey open now, e mean say you neva set up any online way. Press Set up more ways to be paid. Record cash or transfer na for moni wey you don already receive for dis invoice.",
+          "words": [
+            "no payment link",
+            "link missing",
+            "only record",
+            "set up more ways",
+            "record cash",
+            "no qr"
+          ]
+        },
+        {
+          "key": "send-an-invoice",
+          "question": "Send invoice",
+          "answer": "Press New invoice for di top right.",
+          "steps": [
+            {
+              "lead": "Press New invoice",
+              "rest": "for di top right."
+            },
+            {
+              "lead": "Choose customer.",
+              "rest": "Dia email and terms go fill by demsef."
+            },
+            {
+              "lead": "Add wetin you sell.",
+              "rest": "Dem go calculate di VAT for you."
+            },
+            {
+              "lead": "Press Send invoice.",
+              "rest": "Dem go get PDF and pay link."
+            }
+          ]
+        },
+        {
+          "key": "record-a-payment",
+          "question": "Record payment",
+          "answer": "Open di invoice from di list.",
+          "steps": [
+            {
+              "lead": "Open di invoice",
+              "rest": "from di list."
+            },
+            {
+              "lead": "Press Record payment.",
+              "rest": "Enter di amount and how e take enter."
+            },
+            {
+              "lead": "Press Save.",
+              "rest": "Still owed go come down; wen e reach zero, di invoice go dey Paid."
+            }
+          ]
+        },
+        {
+          "key": "get-paid-through-a-payment-link",
+          "question": "Collect your moni thru payment link",
+          "answer": "Open di invoice and go im Payment section.",
+          "steps": [
+            {
+              "lead": "Open di invoice",
+              "rest": "and go im Payment section."
+            },
+            {
+              "lead": "Press Get payment link.",
+              "rest": "E don copy: paste am for message to di customer."
+            },
+            {
+              "lead": "Watch di section.",
+              "rest": "Every payment go show as e land, and di balance go come down."
+            }
+          ]
+        },
+        {
+          "key": "remind-a-customer",
+          "question": "Remind customer",
+          "answer": "Open di Overdue tab.",
+          "steps": [
+            {
+              "lead": "Open di Overdue tab.",
+              "rest": ""
+            },
+            {
+              "lead": "Open Actions for di invoice",
+              "rest": "and press Send reminder."
+            },
+            {
+              "lead": "Check di message and send am.",
+              "rest": "Di reminder dey noted for di invoice."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "invoice-not-received",
+          "symptom": "My customer no get di invoice",
+          "cause": "Di customer go get email only wen you press Send invoice, and di invoice must first post. If di customer no get email address, no place dey to send am.",
+          "steps": [
+            {
+              "lead": "Open di customer",
+              "rest": "and check say dem get email address.",
+              "see": "Dia email for di customer page."
+            },
+            {
+              "lead": "Open di invoice",
+              "rest": "and check say e don post. Submit and post am if e neva post.",
+              "see": "Di invoice dey show as posted."
+            },
+            {
+              "lead": "Press Send invoice.",
+              "rest": "Or copy im pay link and share am yoursef.",
+              "see": "Dem go get PDF and pay link."
+            }
+          ],
+          "codes": [
+            "NO_EMAIL_TO_SEND"
+          ],
+          "words": [
+            "customer says no invoice",
+            "invoice email not arriving",
+            "invoice not sent"
+          ]
+        },
+        {
+          "key": "invoice-no-price",
+          "symptom": "One line for my invoice no get price",
+          "cause": "Invoice dey take di price from di price book of di place wia dem sell am, in di invoice currency. If price no dey dia, di line go dey refused and di message go name di item.",
+          "steps": [
+            {
+              "lead": "Open Price books",
+              "rest": "and open di price book for dat place.",
+              "see": "Di items wey e get price for, wit dia prices."
+            },
+            {
+              "lead": "Add di item",
+              "rest": "wit im price in di invoice currency, and save.",
+              "see": "Di item dey for di list wit im price."
+            },
+            {
+              "lead": "Add di line to di invoice again.",
+              "rest": "",
+              "see": "Di line dey show im price."
+            }
+          ],
+          "words": [
+            "price missing on invoice",
+            "no price at this place",
+            "set it in the price book"
+          ]
+        },
+        {
+          "key": "invoice-not-for-sale",
+          "symptom": "My invoice tok say one item no dey for sale, so e no fit dey invoiced",
+          "cause": "Dem keep di item as kain stock wey no dey for sale. Invoice, like order, dey take only goods wey dia kain stock dey for sale.",
+          "steps": [
+            {
+              "lead": "Open Inventory types",
+              "rest": "and find di kain wey di message name.",
+              "see": "Every kain, and weda e dey for sale."
+            },
+            {
+              "lead": "Choose kain wey dey for sale for di item,",
+              "rest": "or add your own. You no fit change kain wey dem build in.",
+              "see": "Di item don dey as kain wey dey for sale."
+            },
+            {
+              "lead": "Add di line again.",
+              "rest": "",
+              "see": "Di line don enter."
+            }
+          ],
+          "words": [
+            "cannot be invoiced",
+            "item not sellable invoice"
+          ]
+        },
+        {
+          "key": "invoice-cannot-change",
+          "symptom": "I no fit change or delete my invoice",
+          "cause": "You fit edit or delete draft. Once you don submit am or post am, e don join di books, so you go cancel am if e neva post, or void am if e don post.",
+          "steps": [
+            {
+              "lead": "Open di invoice",
+              "rest": "and look im status.",
+              "see": "Draft, approved, posted, partly paid or paid."
+            },
+            {
+              "lead": "Cancel am",
+              "rest": "if e neva post. Void am if e don post. If invoice wey don post get payments on top, you must first void dose receipts.",
+              "see": "Di invoice dey show as cancelled or void."
+            },
+            {
+              "lead": "Make new invoice",
+              "rest": "wit di correct figures.",
+              "see": "Draft wey you fit edit."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT",
+            "ALREADY_POSTED"
+          ],
+          "words": [
+            "edit posted invoice",
+            "delete invoice",
+            "invoice locked"
+          ]
+        },
+        {
+          "key": "invoice-tax-wrong",
+          "symptom": "Di tax for my invoice no be wetin I expect",
+          "cause": "Tax dey follow di tax rules of di customer, di item and di place. Tax category for di item, rule for di customer or exemption fit all change am.",
+          "steps": [
+            {
+              "lead": "Open Tax",
+              "rest": "and check di tax category for di item.",
+              "see": "Di category and di tax wey e dey charge."
+            },
+            {
+              "lead": "Check di rules",
+              "rest": "for di customer and di place, and any exemption wey di customer get.",
+              "see": "Di rule wey apply."
+            },
+            {
+              "lead": "Open di invoice",
+              "rest": "again and check di tax for di line.",
+              "see": "Di tax match di rule."
+            }
+          ],
+          "words": [
+            "vat wrong",
+            "tax not charged",
+            "tax amount different"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/recurring-invoices",
+      "purpose": "Invoices wey dey repeat on schedule, like every month.",
+      "covers": [
+        "sales/recurring-invoices/:id",
+        "sales/recurring-invoices/:id/edit",
+        "sales/recurring-invoices/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-not-raising",
+          "symptom": "My recurring invoice no raise invoice",
+          "cause": "Recurring invoice dey raise invoices only wen dem don approve am, and di one wey you pause go stop until you start am again. If approval policy cover am, e go wait for approver.",
+          "steps": [
+            {
+              "lead": "Open di recurring invoice",
+              "rest": "and look im status.",
+              "see": "Dey wait for approval, active or paused."
+            },
+            {
+              "lead": "Ask di approver make e decide am,",
+              "rest": "or start am again if you don pause am.",
+              "see": "E dey show as active, wit im next date."
+            },
+            {
+              "lead": "Check im next date",
+              "rest": "against di schedule.",
+              "see": "Di invoice go raise for dat date."
+            }
+          ],
+          "words": [
+            "recurring invoice paused",
+            "not generating",
+            "monthly invoice missing"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "purpose": "Moni wey customers pay: e go enter dia invoices, or e go stay as credit.",
+      "covers": [
+        "sales/receipts/:id",
+        "sales/receipts/new"
+      ],
+      "questions": [
+        {
+          "key": "record-payment",
+          "question": "Record payment wey customer make",
+          "answer": "Open Sell › Receipts, choose who pay and di invoice wey e dey for; part payment dey fine and di invoice go show wetin dem still owe.",
+          "words": [
+            "receipt",
+            "paid",
+            "payment",
+            "part payment",
+            "transfer received"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receipt-more-than-owed",
+          "symptom": "My receipt tok say e pass wetin dem owe",
+          "cause": "Receipt no dey ever apply pass di moni wey e bring, and e no dey ever pass wetin dem still owe for one invoice. Na only invoices wey don post and wey dem neva pay dey take payments.",
+          "steps": [
+            {
+              "lead": "Open di invoice",
+              "rest": "and read wetin dem still owe.",
+              "see": "Di amount wey dem still owe."
+            },
+            {
+              "lead": "Record di payment",
+              "rest": "for dat amount or less.",
+              "see": "Di payment don save."
+            },
+            {
+              "lead": "Keep di rest as credit",
+              "rest": "for di customer account if your settings allow am.",
+              "see": "Di rest dey show as credit for di customer."
+            }
+          ],
+          "words": [
+            "allocation exceeds",
+            "overpayment",
+            "receipt too big"
+          ]
+        },
+        {
+          "key": "receipt-cannot-void",
+          "symptom": "I no fit cancel receipt wey I enter by mistake",
+          "cause": "Na only draft receipt you fit delete. Receipt wey don post, you go void am. If dem don refund part of am, e go stay as e dey, and you go record wetin no correct wit credit note.",
+          "steps": [
+            {
+              "lead": "Open di receipt",
+              "rest": "and look im status.",
+              "see": "Draft or posted."
+            },
+            {
+              "lead": "Void am",
+              "rest": "if e don post and dem neva refund anytin.",
+              "see": "Di receipt dey show as void."
+            },
+            {
+              "lead": "Use credit note",
+              "rest": "if dem don refund part of am.",
+              "see": "Di credit note go record di correction."
+            }
+          ],
+          "words": [
+            "void receipt",
+            "delete receipt",
+            "wrong payment recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/refunds",
+      "purpose": "Moni wey you return give customer, wit di reason.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "refund-over-limit",
+          "symptom": "Dem refuse my refund becos e pass di limit",
+          "cause": "Your Document settings, under Customer refunds, fit set di highest amount wey refund wey you make by hand fit be, and e fit ask for reason for each one.",
+          "steps": [
+            {
+              "lead": "Open Document settings",
+              "rest": "and look Customer refunds.",
+              "see": "Di highest amount wey refund by hand fit be, and weda dem dey ask for reason."
+            },
+            {
+              "lead": "Write di reason",
+              "rest": "for di refund if dem ask for one.",
+              "see": "Di reason dey show for di refund."
+            },
+            {
+              "lead": "Reduce di amount,",
+              "rest": "or ask pesin wey fit change di limit for Document settings.",
+              "see": "Di refund don post."
+            }
+          ],
+          "words": [
+            "refund maximum",
+            "refund amount too large",
+            "say why the customer is paid back"
+          ]
+        },
+        {
+          "key": "refund-no-credit",
+          "symptom": "I no fit choose credit to refund",
+          "cause": "Na only di credit of receipt wey don post or credit note wey don post you fit pay back, and e must be di customer own. Credit wey dem don already use for invoices no get anytin wey remain to pay back.",
+          "steps": [
+            {
+              "lead": "Open di customer",
+              "rest": "and look dia receipts and credit notes.",
+              "see": "Wetin remain for each one as credit."
+            },
+            {
+              "lead": "Post di receipt or credit note",
+              "rest": "if e still be draft.",
+              "see": "E dey show as posted."
+            },
+            {
+              "lead": "Make di refund again.",
+              "rest": "",
+              "see": "Di credit don dey di list for you to choose."
+            }
+          ],
+          "words": [
+            "no credit to refund",
+            "refund missing credit",
+            "credit note not posted"
+          ]
+        },
+        {
+          "key": "refund-no-account",
+          "symptom": "E tok say di account no get ledger account",
+          "cause": "Di refund dey comot from one account, and di books need make dem set up dat account wit ledger account.",
+          "steps": [
+            {
+              "lead": "Choose anoda active account",
+              "rest": "wey di refund go comot from.",
+              "see": "Di account don enter."
+            },
+            {
+              "lead": "Open Moni",
+              "rest": "and set up di ledger account for di account if you want use dis one.",
+              "see": "Di account dey show im ledger account."
+            }
+          ],
+          "words": [
+            "refund account missing",
+            "choose an active account"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards",
+      "purpose": "Wetin di cards still hold na wetin di shop owe.",
+      "covers": [
+        "sales/gift-cards/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-cannot-spend",
+          "symptom": "Dem refuse gift card wen I dey take payment",
+          "cause": "You no fit spend card if dem don block am, if e don expire, if wetin e hold small pass di sale, or if e dey anoda currency wey no be di sale own. Di message go name which one.",
+          "steps": [
+            {
+              "lead": "Open di card",
+              "rest": "and check im status, expiry and balance.",
+              "see": "Active, blocked or expired, wit wetin e hold."
+            },
+            {
+              "lead": "Unblock am",
+              "rest": "if dem block am by mistake, or take di rest of di payment anoda way.",
+              "see": "Di card dey show as active."
+            },
+            {
+              "lead": "Take di payment again.",
+              "rest": "",
+              "see": "Di sale don take di card."
+            }
+          ],
+          "words": [
+            "gift card declined",
+            "gift card blocked",
+            "card expired at till"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards/expired",
+      "purpose": "Gift card balances wey don expire, and wetin to do wit dem.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-expired-balance",
+          "symptom": "Customer tok say dia gift card don expire",
+          "cause": "You no fit spend card afta im expiry date. Im balance go move go di expired list, and di new expiry must be today or any day afta for di card to fit spend again.",
+          "steps": [
+            {
+              "lead": "Find di card",
+              "rest": "for di expired list.",
+              "see": "Im balance and wen e expire."
+            },
+            {
+              "lead": "Give am new expiry",
+              "rest": "today or any day afta, if you choose to honour am.",
+              "see": "You fit spend di card again."
+            }
+          ],
+          "words": [
+            "expired gift card",
+            "extend gift card",
+            "gift card breakage"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/channels",
+      "purpose": "Wia you dey sell, shop, till or marketplace, wey dia orders dey come back as sales orders.",
+      "covers": [
+        "sales/channels/:id"
+      ],
+      "questions": [
+        {
+          "key": "shop-start-online-store",
+          "question": "Open online store from your phone",
+          "answer": "Online store › Start your online store: six short steps (Name and address, Look, Pages, Products, Ways to pay and Delivery). You fit stop and come back. E need connection.",
+          "words": [
+            "online shop",
+            "ecommerce",
+            "website",
+            "sell online",
+            "web shop",
+            "storefront",
+            "channel"
+          ]
+        },
+        {
+          "key": "shop-go-live",
+          "question": "Put your online store live, or pause am",
+          "answer": "Online store › Go live, once di checklist tok Evritin don set. Im status go read Draft, Live or Paused; Pause and Resume dey off am and on am again.",
+          "words": [
+            "go live",
+            "publish shop",
+            "pause shop",
+            "shop closed",
+            "launch",
+            "not connected",
+            "reconnect"
+          ]
+        },
+        {
+          "key": "shop-payment-and-delivery",
+          "question": "Choose how shoppers go pay and get dia goods",
+          "answer": "For di store setup, Ways customers can pay go let you on each way: dem go take am for checkout, by transfer, pay on delivery or on account. Card need payment provider wey dey work for your currency. Delivery na Customers collect or One flat price.",
+          "words": [
+            "checkout",
+            "card payment",
+            "pay on delivery",
+            "collect",
+            "shipping price",
+            "flat rate",
+            "delivery fee"
+          ]
+        },
+        {
+          "key": "till-kind",
+          "question": "Make till shop counter or restaurant till",
+          "answer": "Every till dey tok wetin e be. Shop counter dey sell, take payment and keep im shift; restaurant till still get di floor, tabs, kitchen and menus. For di till channel, open Tills: di Kind column dey show each one. To change am, open di till Actions and choose Make am shop counter or Make am restaurant till; di till go follow inside one minute. New till dey take di kain wey you pick wen you register am, or, if you leave am for Decided by im place, e go be restaurant wia di place dey serve tables and shop counter for oda places. To change am, you need di right to choose di kain of till.",
+          "words": [
+            "till kind",
+            "shop counter",
+            "restaurant till",
+            "tables on the till",
+            "floor on the till",
+            "kitchen on the till",
+            "till type",
+            "retail till"
+          ]
+        },
+        {
+          "key": "till-calculator",
+          "question": "Use di calculator for di till",
+          "answer": "For di sell screen, tap Calculator, or press F9 for keyboard. Do di sum; di last sums go show on top am. Den tap Use as quantity to put di result for di line wey you choose, Use as price to set im price, or, for di pay screen, Use as cash received. Price wey you set dis way still dey follow your own limits: if e dey under di list price, e go count as discount, and if e pass your limit, supervisor go enter dia PIN. If dem no allow you change prices, Use as price no go show. E dey work witout connection. Esc or F9 dey close am.",
+          "words": [
+            "calculator",
+            "calc",
+            "work out",
+            "sum",
+            "multiply",
+            "quantity",
+            "price by weight",
+            "cash received",
+            "F9"
+          ]
+        },
+        {
+          "key": "till-saved-sales",
+          "question": "Save sale and serve di next customer",
+          "answer": "For di sell screen, tap Save sale. Di sale go stay as Sale 1, Sale 2 and so on, wit di customer name if di sale get one, and new sale go start. Every till for di same place go see am: open Saved sales from di menu, wia your till sales dey come first and di oda ones dey under On oda tills here. Tap Pick up to continue wit am, for dis till or any oda one for di place; once one till pick am up, e go comot from every list, and till wey try am afta go hear which till get am. Discard dey throw saved sale away. To save, and to pick up your own till sales, dey work witout connection; dem go show Not sent yet until di till come back online. To pick up anoda till sale, you need connection.",
+          "words": [
+            "save sale",
+            "hold",
+            "held sale",
+            "park",
+            "parked sale",
+            "recall",
+            "pick up",
+            "next customer",
+            "another till",
+            "saved sales"
+          ]
+        },
+        {
+          "key": "till-scale",
+          "question": "Weigh item for di till wit scale",
+          "answer": "Choose di scale once under Devices (computer or Android till) or Settings, Scale (web till). Den add item wey dem dey sell by weight, by tapping am or scanning am: di till go read di scale and put di weight for di sale. Na only steady weight dem dey use. If di platter still dey move, di till go tok Di weight still dey move, e no go add anytin, and you go try again small time later. If you neva choose scale, or for item wey dem dey sell in litres or metres, di till go ask you to type di weight.",
+          "words": [
+            "scale",
+            "weigh",
+            "weight",
+            "weighing",
+            "sold by weight",
+            "kilograms",
+            "kg",
+            "platter",
+            "still moving",
+            "type the weight"
+          ]
+        },
+        {
+          "key": "till-scale-connect",
+          "question": "Connect scale to di till",
+          "answer": "Plug di scale enter di till wit im serial or USB cable. For computer or Android till, open Devices, Scale, choose di company wey make your scale (Mettler-Toledo, CAS, Toledo or Dibal), type di port (for example /dev/ttyUSB0 or COM3 for computer, usb for Android) and choose di speed wey dem set di scale to, usually 9600. Press Read di scale: e go show di weight, or tok why e no fit. For di web till, open Settings, Scale, choose di maker, Choose port and allow am for di browser (Chrome or Edge). Test scale dey read steady 0.500 kg witout cable, for practice.",
+          "words": [
+            "connect scale",
+            "serial",
+            "usb",
+            "port",
+            "COM",
+            "baud",
+            "speed",
+            "Mettler",
+            "CAS",
+            "Toledo",
+            "Dibal",
+            "read the scale",
+            "test scale"
+          ]
+        },
+        {
+          "key": "till-weighed-labels",
+          "question": "Sell wit di labels wey carry price and weight",
+          "answer": "Labels wey shop scale dey print for loose goods dey carry di item and di weight, or di price, inside dia barcode (13 digits wey start from 20 to 29). Scan one and di till go put di item for di sale wit dat weight, or wit di quantity wey dat price fit buy for di item price. Dem dey find di item by im barcode or SKU. Label for item wey dem no dey sell by weight go dey refused. To change di layout wey di labels dey follow, open Devices, Scale, Weighed labels, and type di kain, di number of item digits, value digits and decimals, and di first and last prefix; off dey off label reading.",
+          "words": [
+            "weighed label",
+            "price label",
+            "weight barcode",
+            "scale label",
+            "20 prefix",
+            "in-store barcode",
+            "EAN-13",
+            "loose goods",
+            "deli",
+            "butcher",
+            "market"
+          ]
+        },
+        {
+          "key": "till-card-terminal-network",
+          "question": "Connect card machine to di till thru di network",
+          "answer": "Open Devices, Card terminal and choose Network terminal: nexo Retailer, or Network terminal: ZVT, di one wey your machine dey speak (your card provider go tell you, and dem fit need on di cash register connection). Type di machine address, for example 192.168.1.60, and for di first kain, im terminal id. For ZVT, type di machine password once; dem go keep am for di device secure store and dem no go ever show am. Di status line go tok weda di machine dey answer. Test terminal for each kain go let you practise: amount wey end wit .01 go dey declined, .02 no go get answer.",
+          "words": [
+            "card machine",
+            "card terminal",
+            "pos terminal",
+            "nexo",
+            "ZVT",
+            "network",
+            "address",
+            "ip",
+            "password",
+            "connect",
+            "practice terminal"
+          ]
+        },
+        {
+          "key": "till-card-terminal-says-no",
+          "question": "Di card machine decline, cancel or e no answer",
+          "answer": "Di till go show di machine own words if e give any, for example Declined by di issuer. Payment wey dem decline or cancel no dey add anytin to di sale: take di payment anoda way or try again. If di machine no answer on time, di till go ask am make e stop and e go tok am: check say e dey on, say e dey di same network, and say e dey di address wey dey Devices, den press Check di devices. Payment wey di machine approve but di till no hear about, you must check am for di machine own report bifor you take am again.",
+          "words": [
+            "declined",
+            "cancelled",
+            "no answer",
+            "timed out",
+            "card machine offline",
+            "refused",
+            "terminal says",
+            "try again"
+          ]
+        },
+        {
+          "key": "till-label-printer",
+          "question": "Print labels for price and for shelf",
+          "answer": "Open Devices, Label printer, choose Network label printer (ZPL), di kain wey Zebra printers dey use, type im address (for example 192.168.1.70, dem dey use port 9100) and di size of your labels in millimetres, for example 50x30. Press Print test label. Shelf labels dey show di name, di price for big letters and di price per unit; price tags dey show di name and price; weighed labels dey show di weight, di price per kilogram, di total and barcode wey di till fit read back for di counter. Di status line go tell you wen labels don finish for di printer, wen e dey paused or wen e dey open.",
+          "words": [
+            "label printer",
+            "shelf label",
+            "price tag",
+            "Zebra",
+            "ZPL",
+            "labels",
+            "barcode label",
+            "9100",
+            "label size"
+          ]
+        },
+        {
+          "key": "till-customer-display",
+          "question": "Show di sale to di customer for second screen",
+          "answer": "For di web till open Settings, Customer display, Open di customer display, and drag di new window go di customer screen. E dey show every item as you add am, di total, and di change afta cash payment, and Welcome wen no sale dey open. For Android till wey get second screen, e dey show by imsef; Devices, Customer display get test sale. If di browser block di window, allow pop-ups for di till page.",
+          "words": [
+            "customer display",
+            "second screen",
+            "pole display",
+            "customer facing",
+            "change",
+            "total on screen",
+            "pop-up"
+          ]
+        },
+        {
+          "key": "till-web-devices",
+          "question": "Use scale, receipt printer and cash drawer for di web till",
+          "answer": "Di web till dey use di browser own access to devices, for Chrome or Edge thru secure connection. For Settings choose di receipt printer (USB, or serial and Bluetooth serial) and di scale port: di browser go ask you once to allow each one. Di cash drawer dey open thru di receipt printer. If browser no fit do dis, Settings go tok am for one line: use Chrome or Edge, or print thru di print dialog and type weights by hand. Card machine for di network need di computer or Android till.",
+          "words": [
+            "web till",
+            "browser",
+            "Chrome",
+            "Edge",
+            "web serial",
+            "usb printer",
+            "cash drawer",
+            "allow",
+            "permission"
+          ]
+        },
+        {
+          "key": "till-sale-discount",
+          "question": "Give discount for di whole sale",
+          "answer": "For di sell screen, tap Discount di sale. Choose Percent or Amount, enter am, write why for Reason, and tap Apply. Di till go share di discount across di lines, according to wetin each one be afta im own discount, so every line and di receipt go show dia part. Your limit still dey: dem go check di discount of di whole sale and di own discount of each line against di highest wey you fit give, and if e pass am, supervisor go enter dia PIN. To change am, tap Change di discount; Remove discount go put back di own discount of each line. Saved sale dey keep im discount.",
+          "words": [
+            "discount",
+            "whole sale",
+            "sale discount",
+            "percent off",
+            "money off",
+            "reduce the total",
+            "staff discount"
+          ]
+        },
+        {
+          "key": "till-gift-receipt",
+          "question": "Print gift receipt",
+          "answer": "Afta sale, tap Print gift receipt. E dey list di items, di quantities, di receipt number and di date, and e no dey show any price, di total or di payments, so di customer fit give am wit di gift. Di same choice dey dia wen you dey send di receipt.",
+          "words": [
+            "gift receipt",
+            "no prices",
+            "present",
+            "gift"
+          ]
+        },
+        {
+          "key": "till-send-receipt",
+          "question": "Send di receipt by email, chat app or text message",
+          "answer": "Afta sale, tap Send receipt. Choose email, chat app or text message; di customer email or phone go fill by imsef if di sale get customer, or type am. On Gift receipt to send di copy wey no get prices, den tap Send. E go show Sent once e don dey road. Witout connection, or bifor di sale reach Clafina, e go show E go send wen e dey online and e go go out by imsef as soon as e fit.",
+          "words": [
+            "send receipt",
+            "email receipt",
+            "sms receipt",
+            "text receipt",
+            "e-receipt",
+            "digital receipt",
+            "chat app receipt"
+          ]
+        },
+        {
+          "key": "till-open-price",
+          "question": "Sell item wey you go type im price for di till",
+          "answer": "Some items no get fixed price, like cake wey dem make special or repair work. Mark dem Price typed at di till for di product (see Add product to sell). Wen you add one for di till, e go ask Wetin be di price?: enter am and di item go enter di sale for dat price. Price of zero go dey refused. Dis na di item own price, no be change of price, so you no need supervisor, and you fit change di line later from Edit.",
+          "words": [
+            "open price",
+            "no price",
+            "price on the day",
+            "custom price",
+            "enter price",
+            "variable price"
+          ]
+        },
+        {
+          "key": "till-age-check",
+          "question": "Check customer age for one item",
+          "answer": "Item wey get Minimum age for im product go ask Customer is 18 or over? (or any age wey e get) wen you add am. Tap ID seen wen you don check dia ID, or Date of birth to enter am as day, month and year; di till go calculate di age and refuse di item if di customer too young. Not old enough dey remove di item from di sale. Dem go ask you once for every sale: any item wey come afta wit di same age or lower age don dey covered. Di sale go record say dem check di age, how, and who check am; dem no dey ever keep or send date of birth.",
+          "words": [
+            "age check",
+            "age",
+            "ID",
+            "proof of age",
+            "alcohol",
+            "tobacco",
+            "over 18",
+            "minimum age",
+            "challenge 25"
+          ]
+        },
+        {
+          "key": "till-ask-for-it",
+          "question": "Ask for item wey di till no fit sell",
+          "answer": "Wen item show No stock or No price under im name, tap Ask for am. Di till go name di place wey get am and ask dem for stock, or ask for price, for your place: tap Send. Di till go show di transfer or price request number, and you go fit sell di item for every till for di place as soon as di stock or price land. If dem allow you make items sellable here, di sheet go still show Sell dis here: e go show wia di stock dey come from and di price, den Make am sellable here, or Send for approval wen manager must agree. To ask, you need connection.",
+          "words": [
+            "ask for it",
+            "no stock",
+            "no price",
+            "don finish",
+            "another place",
+            "transfer",
+            "price request",
+            "sell this here",
+            "make it sellable"
+          ]
+        },
+        {
+          "key": "till-exchange",
+          "question": "Exchange items for di till",
+          "answer": "For di Returns screen find di sale by im receipt number, tick wetin dey come back and tap Exchange. Di items wey dem return go show for di top of di sale as Returned lines wit minus amount. Add di new items. Di total go read Difference: if di customer owe moni, dem go pay am as usual, if na dem you owe, di till go give am back di way dem take pay for di sale, and if e be zero, tap Complete. One receipt wey get Exchange as heading go show both parts. Exchange dey work offline wen di sale dey di till own copy.",
+          "words": [
+            "exchange",
+            "swap",
+            "return and sell",
+            "returned",
+            "difference",
+            "exchange credit"
+          ]
+        },
+        {
+          "key": "till-return-without-receipt",
+          "question": "Collect sometin back witout receipt",
+          "answer": "For di Returns screen tap No receipt (e dey show only wen your place allow am). Search or scan each item, set di quantity, and di price: e dey start from today price and you fit reduce am but you no fit increase am. Give reason. Di moni go go back as store credit to customer wey you choose, or enter gift card, new one or di one wey dey already, and as cash only wen your place allow cash. Cashier wey dem no allow do dis, or amount wey pass di place limit, go ask for supervisor PIN.",
+          "words": [
+            "no receipt",
+            "return without receipt",
+            "lost receipt",
+            "store credit",
+            "gift card",
+            "reason"
+          ]
+        },
+        {
+          "key": "till-quick-keys",
+          "question": "Use quick keys for di till",
+          "answer": "Wen di search box empty, di sell screen dey show di quick-key pages of your place: tab for each page and coloured button for each item. Tap button to add di item exactly as e dey happen wen you tap im card. If your place no get quick-key pages, di favourites go show as bifor. Item wey no dey di till catalogue again no go show. For restaurant till, di menu dey show di same pages on top im sections, wit only di keys wey dia item na dish for dat menu; if you tap one, e go order di dish, and dish wey get choices go still ask for dem.",
+          "words": [
+            "quick keys",
+            "buttons",
+            "pages",
+            "tabs",
+            "favourites",
+            "colours"
+          ]
+        },
+        {
+          "key": "till-coupons",
+          "question": "Add coupon to sale",
+          "answer": "For di sale tap Add coupon, den type or scan di code and tap Apply. If di code apply, di sale go show Coupon row wit im amount and each line go carry im share; if e no apply, di sheet go tok why, for example say di coupon don expire or dem don use am finish. Tap Remove coupon to remove am. Na one coupon for one sale. Coupon need connection: wen you dey offline, di button go tok Coupons need connection. Di share of coupon no dey count against your discount limit. Saved sale dey keep im coupon and e go check am again wen you open am.",
+          "words": [
+            "coupon",
+            "promo code",
+            "discount code",
+            "remove coupon",
+            "used up",
+            "expired"
+          ]
+        },
+        {
+          "key": "till-layby",
+          "question": "Put goods on lay-by for di till",
+          "answer": "Wia your business don on lay-by, sale wey get customer and no payment yet go get Lay-by button beside Charge. Tap am, check di due date, set di deposit (e no fit dey less than your minimum, and deposit wey pay evritin na sale), den take di deposit like any payment. Dem go keep di goods aside so nobody else fit sell dem, and di receipt wey get Lay-by as heading go show di number, wetin dem don pay and wetin remain. Gift cards, items wey get open price, items made to order and services no fit go on lay-by. E dey work offline: di till go send di lay-by wen e come back online, and di ERP go keep di goods aside dat time.",
+          "words": [
+            "lay-by",
+            "layby",
+            "layaway",
+            "deposit",
+            "put aside",
+            "pay in parts",
+            "hold goods"
+          ]
+        },
+        {
+          "key": "till-layby-pay",
+          "question": "Take lay-by payment or hand over di goods",
+          "answer": "Open More, den Lay-bys, and find di customer by name or di lay-by by im number (LB, di till code and one number). Tap Pay, type amount wey no pass wetin remain and take am thru di payment screen; di receipt go get Lay-by payment as heading. Wen notin remain, tap Hand over: di till go make di sale of dose goods, wey di lay-by don pay for, and print receipt wey get Lay-by collected as heading. Di goods go comot from stock for hand-over, no be bifor. Lay-by wey di till already know fit take payment offline.",
+          "words": [
+            "lay-by payment",
+            "instalment",
+            "pay the rest",
+            "hand over",
+            "collect goods",
+            "pick up goods"
+          ]
+        },
+        {
+          "key": "till-layby-cancel",
+          "question": "Cancel lay-by",
+          "answer": "Open di lay-by for More, den Lay-bys, and tap Cancel. Supervisor go type dia PIN. Di till go show wetin dem don pay, di cancellation fee wey your business dey keep, and wetin go back to di customer and how: as store credit, or back di way dem take make each payment, as your business don set am. Di goods go go back for di shelf and di receipt go get Lay-by cancelled as heading. Manager fit still cancel from Sales, den Lay-bys.",
+          "words": [
+            "cancel lay-by",
+            "cancellation fee",
+            "refund lay-by",
+            "customer changed their mind"
+          ]
+        },
+        {
+          "key": "till-layby-setup",
+          "question": "Set up lay-by for till",
+          "answer": "Open Sales channels, choose di channel, den im Point of sale settings, and on Lay-by. Set di smallest deposit as percent, di longest lay-by in days, di cancellation fee as percent of wetin dem don pay, weda moni go go back as store credit or di way e take come, and how many days bifor di due date dem go remind di customer (by email or di chat app, once). Di Start lay-bys limit of each cashier dey decide who fit start one. Managers dey see every lay-by under Sales, den Lay-bys, wia dem fit cancel one or move im due date.",
+          "words": [
+            "lay-by settings",
+            "turn on lay-by",
+            "deposit percent",
+            "reminder",
+            "lay-by limits"
+          ]
+        },
+        {
+          "key": "till-layby-credit",
+          "question": "Why customer lay-by moni no be store credit",
+          "answer": "Moni wey customer pay for lay-by dey hold for dat lay-by. For di customer page e dey show as Lay-by credit, separate from Store credit, and di till no fit spend am for oda sales. Wen dem hand over di goods, e go pay for dem. Wen dem cancel di lay-by or e pass im due date, wetin remain afta di fee go turn normal store credit, or e go go back di way e take come.",
+          "words": [
+            "lay-by credit",
+            "earmarked money",
+            "store credit",
+            "customer advance"
+          ]
+        },
+        {
+          "key": "till-offers",
+          "question": "How automatic offers dey work for di till",
+          "answer": "Offers wey your business set up, like percentage off, buy some and get more free or cheaper, bundle for one price, or spend one amount and save, dey apply for di till by demsef wen di sale match, witout any code to type. Every line wey offer touch dey show Offer and im amount under am, and di totals dey show row for each offer by im name. Offer dey run only for im days and hours and between im dates, by di till own clock, and e dey work offline. Cashier own discount, price wey dem change or open price go remove dat line from offers. Di share of offer no dey count against your discount limit, and coupon dey apply only to lines wey no offer touch. Di ERP go calculate every offer again wen dem send di sale.",
+          "words": [
+            "offer",
+            "automatic discount",
+            "buy one get one",
+            "bundle",
+            "happy hour",
+            "spend and save"
+          ]
+        },
+        {
+          "key": "till-who-served",
+          "question": "Tok who serve customer",
+          "answer": "Wia your place ask for am, di sale go get Who served? button on top Save sale. Tap am and choose di pesin; di till go remember your choice for di next sale. Wen anoda pesin serve one item, tap Edit for dat line, den Anoda pesin serve dis, and choose dem; Same as di sale dey take am back. If your place need name, Charge go tok Choose who served until every item get somebody. Na from Who served dem dey calculate commission.",
+          "words": [
+            "who served",
+            "served by",
+            "salesperson",
+            "commission",
+            "staff",
+            "attendant"
+          ]
+        },
+        {
+          "key": "till-clock-in",
+          "question": "Clock in and out for di till",
+          "answer": "Wia your place dey use clocking, di sign-in screen get Clock in or out. Tap am, choose your name, type your PIN and tap Clock in, or Clock out wen you don already clock in. Once you don sign in, open More and tap Clock in or out. If your place ask you to clock in bifor you sell, di till go tok Clock in first until you do am, and again afta you clock out. Clocking dey work offline: di till go keep di time wey you tap and send am wen e come back online, and your attendance for di ERP go show di till time.",
+          "words": [
+            "clock in",
+            "clock out",
+            "attendance",
+            "time sheet",
+            "start of shift",
+            "punch in"
+          ]
+        },
+        {
+          "key": "till-quick-keys-setup",
+          "question": "Set up quick keys for till",
+          "answer": "Open Sales channels, open di till channel, den POS and Quick keys. Add pages (reach 12), give each one name, and add buttons (reach 48 for one page): choose di item, short label if you want and colour, and drag di buttons enter di order wey you want. One place fit get im own pages; place wey no get any go use di channel own. You need di right to manage quick keys. Tills go pick up di change di next time wey dem refresh.",
+          "words": [
+            "quick keys",
+            "pages",
+            "buttons",
+            "colour",
+            "label",
+            "drag",
+            "place"
+          ]
+        },
+        {
+          "key": "till-no-receipt-setup",
+          "question": "Allow returns witout receipt",
+          "answer": "Open Sales channels, open di till channel, den POS settings, beside Return window. On Returns witout receipt, choose weda dem allow cash refunds, and if you want, set di biggest amount wey till fit take back witout supervisor. Den open each cashier for Pipo and tick May return witout receipt for di ones wey fit do am. E dey off by default.",
+          "words": [
+            "returns without receipt",
+            "no receipt",
+            "cash refund",
+            "limit",
+            "cashier right",
+            "supervisor"
+          ]
+        },
+        {
+          "key": "till-coupon-limits",
+          "question": "Limit how many times pipo fit use one coupon",
+          "answer": "Open Pricing, open di promotion, and set Maximum uses and Maximum uses per customer; leave dem empty if you no want limit. Di promotion go show Used N times. Code wey dem don use finish go dey refused for di till wit short reason, and sale wey use code wey di office no dey accept again go stay, but dem go list am for manager to look am. If you return sale, e no dey give back one use.",
+          "words": [
+            "coupon",
+            "promotion",
+            "maximum uses",
+            "per customer",
+            "used up",
+            "redemptions"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "till-not-for-sale",
+          "symptom": "Items dey show \"Not for sale\" for di till",
+          "cause": "Di till channel dey sell only wetin im assortment rules take in. Item wey no rule take in no dey for sale dia, even if e dey stock.",
+          "steps": [
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open di till channel.",
+              "see": "Di channel page, wit im tabs for di side."
+            },
+            {
+              "lead": "Open Assortment",
+              "rest": "and add rule wey go take di item in: im type and category, tag, or di item imsef.",
+              "see": "Under di rules, di item dey for di list wit di price wey dem go sell am."
+            },
+            {
+              "lead": "Open di till again",
+              "rest": "",
+              "see": "Di item dey for sale, or e dey show di next tin wey e need: price or stock."
+            }
+          ],
+          "words": [
+            "not for sale on till",
+            "item not available on pos",
+            "can't sell item",
+            "item greyed out on till"
+          ]
+        },
+        {
+          "key": "till-no-price",
+          "symptom": "Items dey show \"No price\" for di till",
+          "cause": "Di till dey sell wit di price book of im place. Item wey no get price dia no fit sell, so di till go show No price.",
+          "steps": [
+            {
+              "lead": "Open Price books",
+              "rest": "and open di price book for di till place.",
+              "see": "Di items wey e get price for, wit dia prices."
+            },
+            {
+              "lead": "Add di item",
+              "rest": "wit im price, and save.",
+              "see": "Di item dey for di list wit im price."
+            },
+            {
+              "lead": "Open di till again",
+              "rest": "",
+              "see": "Di item dey show im price."
+            }
+          ],
+          "words": [
+            "no price on till",
+            "price missing pos",
+            "item has no price"
+          ]
+        },
+        {
+          "key": "till-sold-out",
+          "symptom": "Items dey show \"Don finish\" for di till",
+          "cause": "Till dey sell only wetin im place get, from di kain stock wey im channel dey sell from, minus any safety stock and up to di channel share. If notin dey dia, di item go show Don finish, even if anoda place get am.",
+          "steps": [
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open di till channel, den Availability.",
+              "see": "Each item wey e dey sell, wit wetin im places get and wetin di channel fit sell now."
+            },
+            {
+              "lead": "Bring stock come dat place:",
+              "rest": "receive goods dia, or move stock come from anoda place wit transfer.",
+              "see": "Di place stock go go up as soon as di receipt or transfer don finish."
+            },
+            {
+              "lead": "Check di channel settings",
+              "rest": "if stock dey dia but e still no dey show for sale: di kain stock wey e dey sell from, di safety stock and im share.",
+              "see": "Availability dey show say you fit sell di item."
+            }
+          ],
+          "words": [
+            "sold out on till",
+            "items don finish pos",
+            "out of stock on till but have stock",
+            "evritin don finish"
+          ]
+        },
+        {
+          "key": "till-shows-restaurant",
+          "symptom": "Shop till dey show tables, tabs or kitchen",
+          "cause": "Di till na restaurant till. Bifor till kinds come, any till for place wey di restaurant pack dey on dey show di floor.",
+          "steps": [
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open di till channel, den Tills.",
+              "see": "Each till wit im Kind: Shop counter or Restaurant."
+            },
+            {
+              "lead": "Open di till Actions",
+              "rest": "and choose Make am shop counter.",
+              "see": "Di Kind go read Shop counter; inside one minute di till no go show floor, tabs or kitchen again."
+            }
+          ]
+        },
+        {
+          "key": "till-restaurant-not-set-up",
+          "symptom": "Restaurant till dey tok \"No restaurant set up\"",
+          "cause": "Di till na restaurant till, but im place neva get floor or menu, or di restaurant pack dey off for dia.",
+          "steps": [
+            {
+              "lead": "Choose Draw di floor",
+              "rest": "beside di message, and draw di place tables, or add menu for di place.",
+              "see": "Di message go comot once di place get floor or menu."
+            },
+            {
+              "lead": "Or, if di till dey sell only over counter,",
+              "rest": "open im Actions and choose Make am shop counter.",
+              "see": "Di Kind go read Shop counter and di message go comot."
+            }
+          ]
+        },
+        {
+          "key": "till-saved-sale-not-on-other-till",
+          "symptom": "Saved sale no dey for anoda till",
+          "cause": "Di oda till dey different place, or di till wey save am dey offline, so dem neva share di sale yet.",
+          "steps": [
+            {
+              "lead": "For di till wey save am, open Saved sales",
+              "rest": "from di menu.",
+              "see": "Di sale dey show Not sent yet while dat till dey offline; dem go share am as soon as di till come back online."
+            },
+            {
+              "lead": "Open Sales channels",
+              "rest": "and open di channel, den Tills.",
+              "see": "Each till wit im place. Dem dey share saved sales only between tills for di same place."
+            }
+          ]
+        },
+        {
+          "key": "till-layby-not-held",
+          "symptom": "Lay-by dey but dem no keep im goods aside",
+          "cause": "Dem make di lay-by offline, or di shelf no get reach wetin di customer choose by di time e reach di ERP. Di agreement and di deposit still dey; dem no hold di goods.",
+          "steps": [
+            {
+              "lead": "Open di sync problems",
+              "rest": "for di channel and find di Lay-by stock not held entry.",
+              "see": "E dey name di lay-by and how much of each item dem fit hold."
+            },
+            {
+              "lead": "Count di stock",
+              "rest": "for di place, or move di goods go dia.",
+              "see": "Di shelf dey show say e reach for di lay-by."
+            },
+            {
+              "lead": "Mark di entry accepted",
+              "rest": "once di goods dey safe for di customer.",
+              "see": "Di entry go comot from di open list."
+            }
+          ],
+          "words": [
+            "lay-by goods not held",
+            "layby stock",
+            "goods sold from lay-by"
+          ]
+        },
+        {
+          "key": "till-ask-for-it-refused",
+          "symptom": "Ask for am dey grey or dem refuse am for di till",
+          "cause": "Di till dey offline, di till no get place, or di cashier no get sign-in or e get role wey no fit ask.",
+          "steps": [
+            {
+              "lead": "Check say di till dey online",
+              "rest": "for di top of di sell screen.",
+              "see": "Ask for am go work again once di till come back online."
+            },
+            {
+              "lead": "Open Sales channels",
+              "rest": "den di channel Tills, and give di till place.",
+              "see": "Di till dey show di name of im place."
+            },
+            {
+              "lead": "Open di cashier for Pipo",
+              "rest": "and make sure say dem fit sign in and dem get role for di place wey fit ask for stock or prices.",
+              "see": "Ask for am dey send, and e dey show di request number."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "page": "/pricing",
+      "purpose": "Who go pay wetin, and wen: di rules wey dey set price.",
+      "covers": [
+        "pricing/agreements",
+        "pricing/agreements/:id",
+        "pricing/books",
+        "pricing/check",
+        "pricing/commitments",
+        "pricing/offers",
+        "pricing/overview",
+        "pricing/promotions",
+        "pricing/rebates",
+        "pricing/reports",
+        "pricing/tiers",
+        "pricing/tiers/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-not-what-expected",
+          "symptom": "Di price for one document no be di one wey I expect",
+          "cause": "Price dey come from di price book of di document place, den rules like tiers, promotions and agreements for dat customer dey change am. Di first rule wey apply dey win.",
+          "steps": [
+            {
+              "lead": "Open Pricing",
+              "rest": "and use di price check for di customer, item and place.",
+              "see": "Di price, and di rule wey give am."
+            },
+            {
+              "lead": "Open di rule wey e name",
+              "rest": "and change im dates, customer or amount if e no correct.",
+              "see": "Di rule dey show your change."
+            },
+            {
+              "lead": "Open di document again",
+              "rest": "and price di line again.",
+              "see": "Di line dey show di price wey di check give."
+            }
+          ],
+          "words": [
+            "wrong price",
+            "price different",
+            "promotion not applied",
+            "customer price not used"
+          ]
+        },
+        {
+          "key": "price-book-no-rules",
+          "symptom": "My price book no dey give price for anytin",
+          "cause": "Price book wey no get rules no dey give price for anytin, and di one wey dey in force need at least one rule. Book wey dey in force dey keep im currency, and dem no dey ever convert prices.",
+          "steps": [
+            {
+              "lead": "Open di price book",
+              "rest": "and add rule.",
+              "see": "Di rule dey di list."
+            },
+            {
+              "lead": "Put am in force",
+              "rest": "wen e get rule and im dates correct.",
+              "see": "Di book dey show as in force."
+            },
+            {
+              "lead": "Copy am enter new book",
+              "rest": "if you need anoda currency.",
+              "see": "New book for dat currency."
+            }
+          ],
+          "words": [
+            "price book empty",
+            "price book not in force",
+            "book ended"
+          ]
+        },
+        {
+          "key": "agreement-approval",
+          "symptom": "Customer agreement still dey wait and e no dey move",
+          "cause": "Pesin wey no be di one wey draft, send or own di agreement must approve am, and di owner no fit be di approver. Dem dey decide am for di approvals inbox, wia im policy dey tok who.",
+          "steps": [
+            {
+              "lead": "Open di agreement",
+              "rest": "and read im status and di approver wey dem name.",
+              "see": "Dey wait for approval, wit who go decide."
+            },
+            {
+              "lead": "Ask dat pesin",
+              "rest": "make e decide am for di approvals inbox.",
+              "see": "Di agreement dey show as in force, or dem turn am back wit reason."
+            }
+          ],
+          "words": [
+            "agreement pending",
+            "rebate waiting approval",
+            "true-up waiting"
+          ]
+        },
+        {
+          "key": "offer-not-applied",
+          "symptom": "One till no dey apply my offer",
+          "cause": "Offer dey apply only wen e dey on, inside im dates, days and hours, for di places and tills wey e name, and to di items or categories wey e name. Wen two offers fit di same line, di one wey get higher priority dey win.",
+          "steps": [
+            {
+              "lead": "Open Pricing › Offers",
+              "rest": "and open di offer.",
+              "see": "E dey show On, im dates, days, places and tills."
+            },
+            {
+              "lead": "Check wetin e dey apply to",
+              "rest": "and add di item or im category if e no dey.",
+              "see": "Di item dey di list under Applies to."
+            },
+            {
+              "lead": "Wait make di till update",
+              "rest": "or sign out and sign in again for di till.",
+              "see": "Di next sale of dat item dey show di offer."
+            }
+          ],
+          "words": [
+            "offer not working",
+            "discount not applied",
+            "promotion missing at till"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "make-an-offer",
+          "question": "Make offer wey di tills go apply by demsef",
+          "answer": "Pricing › Offers › New offer: give am name, choose wetin e go do (percent off, amount off, buy some and get more, bundle price, or spend and save), di items or categories wey e go apply to, di days and hours, di places and tills, and im priority. Save am and on am. Di tills go take am for dia next update and apply am to every sale wey qualify; di cart go show di offer under di line and for di totals. Turn off dey stop am witout losing am.",
+          "words": [
+            "offer",
+            "offers",
+            "automatic discount",
+            "buy one get one",
+            "bundle",
+            "happy hour",
+            "spend and save",
+            "promotion at the till"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/tax",
+      "purpose": "Di taxes wey you dey charge and how dem dey calculate each one.",
+      "covers": [
+        "tax/categories",
+        "tax/certificates",
+        "tax/changes",
+        "tax/filings",
+        "tax/groups",
+        "tax/locations",
+        "tax/parties",
+        "tax/presets",
+        "tax/registrations",
+        "tax/return",
+        "tax/rules",
+        "tax/taxes",
+        "tax/test",
+        "tax/withholding"
+      ],
+      "questions": [
+        {
+          "key": "vat-setup",
+          "question": "Set up VAT and oda taxes",
+          "answer": "Tax: choose di taxes and rates of your kontri; each line fit carry more than one tax, and dem go calculate di VAT return for you.",
+          "words": [
+            "vat",
+            "tax",
+            "withholding",
+            "rate",
+            "7.5"
+          ]
+        },
+        {
+          "key": "business-settings-tax-question",
+          "question": "Tell Clafina weda you dey charge tax",
+          "answer": "Business settings › Tax: answer You dey charge tax for wetin you sell? If you choose Yes, choose How tax works for you, add Tax number if you get one and press Set up tax; den e go list wetin change. If you choose No, notin go change and you fit set am up later.",
+          "words": [
+            "vat",
+            "tax number",
+            "do i charge tax",
+            "tax codes",
+            "tax rules",
+            "set up tax",
+            "tin"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-not-charged",
+          "symptom": "Dem no charge tax for one sale, or di amount no correct",
+          "cause": "Each item get tax category, and di tax rules dey decide di tax group by customer, item and place. Customer wey get exemption, or item wey no get category, fit change wetin dem charge.",
+          "steps": [
+            {
+              "lead": "Open di item",
+              "rest": "and check im tax category.",
+              "see": "Di category."
+            },
+            {
+              "lead": "Open Tax rules",
+              "rest": "and check di rule for di customer and di place.",
+              "see": "Di tax group wey dat rule dey charge."
+            },
+            {
+              "lead": "Open di customer",
+              "rest": "and check if exemption dey.",
+              "see": "Any exemption and im dates."
+            }
+          ],
+          "words": [
+            "vat missing",
+            "no tax on invoice",
+            "wrong tax rate"
+          ]
+        },
+        {
+          "key": "tax-override-approval",
+          "symptom": "To remove tax from one line dey ask for approval",
+          "cause": "To remove tax from line wey di rules dey charge am on need di permission to exempt, and your settings fit ask for approval for each change. One approval dey cover one change, for one customer, item and tax, and you fit use am only once.",
+          "steps": [
+            {
+              "lead": "Ask for di approval",
+              "rest": "for dis change, and name di item.",
+              "see": "Di request dey wait for approver."
+            },
+            {
+              "lead": "Wait make dem approve am,",
+              "rest": "den save di line wit di change.",
+              "see": "Di line don save witout di tax."
+            },
+            {
+              "lead": "Ask again",
+              "rest": "if di message tok say di approval na for different change or dem don already use am.",
+              "see": "New request for dis change."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "exempt a line",
+            "remove tax from line",
+            "tax warning"
+          ]
+        },
+        {
+          "key": "tax-rule-preset",
+          "symptom": "I no fit change tax rule wey come wit my kontri",
+          "cause": "Rule wey come from kontri preset, you fit off am or give am anoda priority, but you no fit rewrite am. To change am, first make your own copy.",
+          "steps": [
+            {
+              "lead": "Open di rule",
+              "rest": "and choose to customise am.",
+              "see": "Copy wey na your own to edit."
+            },
+            {
+              "lead": "Change di copy",
+              "rest": "and off di original.",
+              "see": "Na only your rule dey apply."
+            }
+          ],
+          "words": [
+            "preset rule locked",
+            "edit tax rule"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/discount-policies",
+      "purpose": "How far discount fit go, and wen approver go decide.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "discount-over-limit",
+          "symptom": "One discount pass my limit, or di document dey wait for approval",
+          "cause": "Discount wey pass di policy limit go wait for di approver wey di policy name. If no approval policy cover am, dem go refuse di document wit message say make you add one.",
+          "steps": [
+            {
+              "lead": "Open Discount policies",
+              "rest": "and read di limit and who dey approve wetin pass am.",
+              "see": "Di limit and di approver."
+            },
+            {
+              "lead": "Ask di approver make e decide",
+              "rest": "for di approvals inbox, or reduce di discount.",
+              "see": "Di document dey approved, or di discount no pass di limit."
+            },
+            {
+              "lead": "Open Approvals and im policies",
+              "rest": "to add policy if di message tok say none cover am.",
+              "see": "Di policy dey di list."
+            }
+          ],
+          "words": [
+            "discount needs approval",
+            "discount too high",
+            "discount refused"
+          ]
+        },
+        {
+          "key": "discount-policy-wrong",
+          "symptom": "My discount policy no gree save",
+          "cause": "Policy need limit or point wey pass am approver go decide. Limit no fit pass di full price, approval point wey dey above di limit no dey ever apply, and di quantities must run from small to big.",
+          "steps": [
+            {
+              "lead": "Read di message",
+              "rest": "for di rule wey no correct.",
+              "see": "Dem name di rule."
+            },
+            {
+              "lead": "Correct di limit,",
+              "rest": "di approval point or di quantities.",
+              "see": "Di rule don correct."
+            },
+            {
+              "lead": "Save am.",
+              "rest": "",
+              "see": "Di policy don save."
+            }
+          ],
+          "words": [
+            "cannot save discount policy",
+            "approval above never applies"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/laybys",
+      "purpose": "Goods wey you keep aside while di customer dey pay small small: who, which goods, wetin dem don pay and wen di rest dey due.",
+      "covers": [
+        "sales/laybys/:id"
+      ],
+      "questions": [
+        {
+          "key": "office-layby",
+          "question": "Follow lay-by from di back office",
+          "answer": "Sell › Sales › Lay-bys dey list every lay-by wey di tills make, wit im customer, place, wetin dem don pay and wen di rest dey due; filter by status or find one by im number. Open one to see im goods and each payment. If you get di right to manage lay-bys, you fit move im due day or cancel am: di page go show di fee and wetin go back to di customer, and di goods go go back for di shelf.",
+          "words": [
+            "lay-by",
+            "layby",
+            "layaway",
+            "lay-by list",
+            "due date",
+            "cancel lay-by",
+            "extend lay-by"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    }
+  ]
+}

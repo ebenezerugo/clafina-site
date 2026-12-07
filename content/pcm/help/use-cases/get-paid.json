@@ -1,0 +1,307 @@
+{
+  "kind": "help-use-cases",
+  "module": "get-paid",
+  "sources": [
+    "content/en/help/guides/get-paid.json (identify money, tips on classify and return)",
+    "commerce-web src/app/features/receive/presentation/*.component.ts (receipts register, unidentified, virtual accounts, other receipts: descriptions)",
+    "commerce-web src/app/features/payments/presentation/payment-links.component.ts, payments-overview.component.ts"
+  ],
+  "story": {
+    "question": "Why you go use Collect moni?",
+    "title": "Collect moni dey make sure say every payment wey land dey tie to one customer and one invoice",
+    "rule": "Moni wey you no fit match to customer na risk: you fit dey chase pesin wey don pay, or miss pesin wey neva pay.",
+    "why": "Many times moni dey land bifor anybody know who get am: transfer wit short narration, part payment, payment for two invoices at once. Collect moni dey record each payment, match am to di invoices wey e settle and keep di rest as credit for di customer account, so you no go ever chase pesin wey don pay.",
+    "steps": [
+      "Moni dey land by card, link, transfer or di customer own account number.",
+      "Clafina dey record am as receipt. If you know di pesin wey pay, e go settle im oldest invoices first.",
+      "If you no know di pesin wey pay, di moni go wait for Moni wey neva match until somebody match am.",
+      "Anytin wey remain go stay as credit for di customer account."
+    ],
+    "forYou": {
+      "any": "{name} dey see wetin dem don pay, wetin dem still owe and wetin land witout name, for {currency}.",
+      "retail": "Customers wey pay by transfer afta dem buy go match to dia orders, no be guess.",
+      "wholesale": "One trade customer pay one transfer for four invoices. Collect moni go share am across dem, oldest first.",
+      "restaurant": "Company accounts wey dey pay every month go match to dia invoice, and Clafina go keep part payments.",
+      "hotel": "Company deposits and balances dey land by transfer and dem dey tie to di booking wey dem belong to.",
+      "construction": "Clients dey pay stage invoices late and in parts. Each part go record against di correct stage.",
+      "healthcare": "Insurers dey pay many claims for one transfer. Collect moni go share am across di invoices of di patients.",
+      "services": "Clients dey pay retainer and extra hours for one transfer. Each part go land for im own invoice.",
+      "property": "Tenants dey pay by transfer wit dia own references. Moni wey no get reference go wait make dem identify am.",
+      "events": "Clients dey pay deposit, den balance. Di two dey tie to di same booking."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Send customer link for di exact amount wey e owe, make e pay from im phone.",
+        "example": "Any business · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Match transfer wey no get name to di customer wey send am, wit di amount and reference.",
+        "example": "Shop · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Share one big transfer across di invoices of one customer, oldest first.",
+        "example": "Distributor · Onitsha"
+      },
+      {
+        "for": "property",
+        "text": "Give each tenant im own account number so rent go find di correct lease.",
+        "example": "Landlord · Nairobi"
+      },
+      {
+        "for": "services",
+        "text": "Take part payment now and leave di rest of di invoice open.",
+        "example": "Consultancy · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/receive/receipts",
+      "question": "Why you go check receipts?",
+      "title": "Receipt na di proof say customer pay, and for which invoices",
+      "why": "Receipt dey record one payment wey enter and wetin e settle. E dey show weda dem apply di moni to invoices, keep am as credit, reconcile am wit di bank, refund am or dispute am. So you fit answer customer wey tok 'I don pay' for few seconds.",
+      "steps": [
+        "Moni land and Clafina make receipt, from card, link, transfer or by hand.",
+        "Clafina apply di receipt to di customer invoices, oldest first, unless you choose oda ones.",
+        "Anytin wey remain go stay as credit for di customer account.",
+        "Later, Clafina go match di receipt to di bank statement, and dem fit refund am or dispute am."
+      ],
+      "forYou": {
+        "any": "{name} fit open any receipt and see who pay, how much, which invoices e clear and weda di bank get am.",
+        "retail": "Settle di account balance of one customer from one receipt wen e pay for counter for orders wey e don take bifor.",
+        "wholesale": "See which invoices each payment clear wen customer dispute im statement.",
+        "services": "Show client di receipt for di retainer wey e tok say e don pay."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Find di receipt wey customer dey ask about and send am again.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Refund payment wey you take two times, and keep di receipt as di record.",
+          "example": "Shop · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Check which invoices one lump-sum payment settle bifor you answer question about statement.",
+          "example": "Distributor · Aba"
+        },
+        {
+          "for": "services",
+          "text": "Keep overpayment as credit and use am against di invoice for next month.",
+          "example": "Agency · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/unidentified",
+      "question": "Why you go identify moni?",
+      "title": "Moni wey you no fit place yet go dey safe until somebody match am",
+      "why": "Bank transfers dey often land wit short narration or no narration at all. Until you know who send di moni, e no fit settle any invoice. Moni wey neva match dey keep each of dis payments for one list, dey show who e fit be from, di surest first, wit di reasons, and dey record who handle am.",
+      "steps": [
+        "Moni land and e no fit match to any customer, so e dey dis list.",
+        "You open am and see di customers wey fit get am, di surest first, wit di reasons.",
+        "You choose one, tok which invoices e settle, and add any tax wey dem withhold, small write-off or bank charge.",
+        "Anytin wey remain go become credit for di customer account. If e no be customer own, you classify am or return am to di pesin wey pay."
+      ],
+      "forYou": {
+        "any": "{name} no dey leave moni wey no get explanation for bank. Each payment get owner wey go follow am up and note of wetin dem don try.",
+        "retail": "Customer pay transfer for one order and di narration na only im first name. Match am by amount and date.",
+        "wholesale": "Trade customers dey pay for many invoices for one transfer. Match am one time and di oldest invoices go clear.",
+        "property": "Tenants dey pay rent witout unit number. Di suggestions dey point to di tenant wey dey usually pay dat amount.",
+        "healthcare": "Insurer pay one batch wit only im own reference. Identify am and clear di claims wey e cover."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Match transfer wey no get sender name to di customer wey im invoice get di same amount.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Return moni wey dem send by mistake to di pesin wey pay, wit di reference of di transfer wey send am back.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Give payment wey hard to place to anoda staff wey know di customer, wit note.",
+          "example": "Distributor · Kano"
+        },
+        {
+          "for": "property",
+          "text": "Record rent wey land witout reference against di correct tenant.",
+          "example": "Landlord · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/virtual-accounts",
+      "question": "Why you go give customers account number?",
+      "title": "Give each customer im own account number so dia payments go find you",
+      "why": "Virtual account na bank account number wey belong to one customer, but e dey under your name. Wen di customer send moni to am, Clafina know who pay witout anybody reading narration. Di payment go become im receipt and e go pay im invoices.",
+      "steps": [
+        "You open Give customer account and choose di customer.",
+        "Di customer go get im own account number.",
+        "You share am for im invoices or you tell am straight.",
+        "Moni wey dem send to am go record as im receipt and e go settle im invoices."
+      ],
+      "forYou": {
+        "any": "{name} no go match transfers by hand again. Di account number dey tok who pay.",
+        "wholesale": "Each trade customer dey pay to im own number, and im invoices dey clear witout phone call.",
+        "property": "Each tenant get account number, so rent dey match to di correct lease di same day.",
+        "education": "Each parent dey pay fees to account number wey link to dia child, so fees dey match witout clerk.",
+        "services": "Retainer clients dey pay into dia own number every month."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Print di account number of di customer for every invoice so payments go match demsef.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Give every tenant account number and match rent witout reading narrations.",
+          "example": "Landlord · Lekki"
+        },
+        {
+          "for": "education",
+          "text": "Give each parent account number for term fees.",
+          "example": "School · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Give big customer im own number and stop to dey chase proof of payment.",
+          "example": "Distributor · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/other",
+      "question": "Wen moni no be sale?",
+      "title": "No be all moni wey enter na sale, and you no suppose ever count am as one",
+      "why": "Loan, capital from owner, grant, refund from supplier and oda income na real moni, but dem no be revenue from customers. If dem enter as sales, your profit go look better pass how e be. Oda receipts dey record each one to im own account, so dem no go ever count financing as revenue.",
+      "steps": [
+        "You press Record and tok wetin di moni be: loan, capital, grant, supplier refund or oda income.",
+        "You choose di account wey e belong to and wia e land.",
+        "You post am. E go show for di books under im own heading.",
+        "Later, Clafina go match am to di bank statement, like any oda receipt."
+      ],
+      "forYou": {
+        "any": "{name} profit go remain honest. Loan dey raise your cash and your debt, no be your sales.",
+        "farming": "Record grant or input subsidy as grant, no be as income from produce sales.",
+        "education": "Record donations and grants separate from fees.",
+        "construction": "Record refund from supplier for material wey you return against costs, no be as sale.",
+        "events": "Record sponsorship moni separate from ticket sales."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record bank loan wey land, so e go show as debt and no be as revenue.",
+          "example": "Shop · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Record owner wey put more of im own moni inside di business.",
+          "example": "Founder · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Record grant from development programme under im own heading.",
+          "example": "Farm cooperative · Kaduna"
+        },
+        {
+          "for": "construction",
+          "text": "Record refund from supplier for cement wey you return against di cost wey e come from.",
+          "example": "Contractor · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payment-links",
+      "question": "Why you go send payment link?",
+      "title": "Payment link dey allow anybody pay you from dia phone, witout account to log in",
+      "why": "Payment link na web address wey dey open payment page for amount wey you set. E dey work for pesin wey neva be customer, or wey dey far. You fit choose fixed amount, amount wey di payer go choose, or link wey tie to one invoice.",
+      "steps": [
+        "You make link and choose di amount: fixed, di one wey di payer choose, or di balance of one invoice.",
+        "You send am by email, chat or text, or print am for invoice.",
+        "Di payer go open am and pay by card or transfer.",
+        "Clafina go record di payment wit im fee and status, and e go settle di invoice wey dem make am for."
+      ],
+      "forYou": {
+        "any": "{name} fit ask for moni for one message, witout anybody reading bank details for phone.",
+        "retail": "Collect payment for phone order bifor di rider comot.",
+        "restaurant": "Collect deposit for table or catering booking.",
+        "services": "Send link wit di invoice so clients go pay di same day.",
+        "events": "Share link wit guests for ticket or deposit payments.",
+        "education": "Send parents link for fees or for trip."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Send link for di exact amount of one invoice and watch am settle once dem pay.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Share link wey di payer go choose di amount, for donations or part payments.",
+          "example": "Church · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Collect deposit for wedding catering order.",
+          "example": "Caterer · Port Harcourt"
+        },
+        {
+          "for": "events",
+          "text": "Send link to guests for ticket and see who don pay.",
+          "example": "Event organiser · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payments",
+      "question": "Why you go dey watch Payments?",
+      "title": "Payments dey show every card and transfer attempt, separate from di ones wey work",
+      "why": "No be every attempt dey succeed: dem dey decline cards, transfers dey expire, customers dey close di page. Payments dey count moni wey you receive separate from attempts, and moni wey you receive separate from wetin you refund and wetin don settle. You go see di fee wey each payment cost and im status, so your books go match wetin your payment provider pay out.",
+      "steps": [
+        "Payer try to pay by card or transfer, from link or from invoice.",
+        "Each attempt dey di list wit im amount, fee and status.",
+        "Di one wey succeed go become receipt for di customer invoice.",
+        "You fit follow refund, dispute or wetin don settle to your account."
+      ],
+      "forYou": {
+        "any": "{name} fit know di difference between moni wey enter and attempt wey fail, and see wetin each one cost for fees.",
+        "retail": "Check why customer tok say e don pay but di order still dey show unpaid.",
+        "restaurant": "See which online orders dem pay and which attempts dem abandon.",
+        "services": "See card fees for client payments for di month."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Check payment wey customer tok say e don go thru but di invoice still dey show unpaid.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Compare di fees wey you pay dis month wit wetin you collect.",
+          "example": "Shop · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Refund card payment for order wey dem return and see am settle.",
+          "example": "Electronics shop · Ikeja"
+        },
+        {
+          "for": "services",
+          "text": "Follow card payment wey dem dispute until e settle.",
+          "example": "Agency · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

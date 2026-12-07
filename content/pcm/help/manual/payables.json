@@ -1,0 +1,516 @@
+{
+  "kind": "help-manual",
+  "module": "payables",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/payables/overview",
+      "purpose": "Wetin you owe suppliers, wetin dey due and which bills to pay first.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/payables/bills",
+      "purpose": "Bills from suppliers, and weda you don pay dem.",
+      "covers": [
+        "payables/bills/:id",
+        "payables/bills/:id/edit",
+        "payables/bills/new"
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Pay supplier bill, all of am or part",
+          "answer": "Open di bill: for im Payment section, Ask to pay (or Pay from wallet, or Pay by provider) dey make payment request for approval. Once e don pay, e go settle di bill; di section go show say e dey road, den say e don pay.",
+          "words": [
+            "pay supplier",
+            "pay bill",
+            "part payment",
+            "wallet",
+            "pay from wallet",
+            "payment request",
+            "approval",
+            "transfer"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-held",
+          "symptom": "My bill no gree post: e dey hold",
+          "cause": "Wen you post, Clafina dey match di bill against wetin you receive. E go hold if one line price pass wetin you receive di goods at by more than your settings allow, if e bill for more pass wetin come, or if anoda bill get di same supplier invoice number or di same date and total.",
+          "steps": [
+            {
+              "lead": "Open Held bills",
+              "rest": "under Payables.",
+              "see": "Di held bills dey di list for tabs by di kain hold, each one wit count."
+            },
+            {
+              "lead": "Read why e hold",
+              "rest": "for di row of di bill, and open di bill if you need to check di match line by line.",
+              "see": "Di bill dey show wetin you order, wetin you receive and wetin dem bill."
+            },
+            {
+              "lead": "Choose Accept di price, Accept di quantity or Not duplicate",
+              "rest": "from di Actions menu of di row, and give reason wey get at least five characters.",
+              "see": "Di bill no dey hold again."
+            },
+            {
+              "lead": "Post di bill",
+              "rest": "again.",
+              "see": "Di bill don post and you owe am."
+            }
+          ],
+          "words": [
+            "bill on hold",
+            "cannot post bill",
+            "three way match",
+            "price difference bill",
+            "bill billed more than received"
+          ]
+        },
+        {
+          "key": "bill-same-person",
+          "symptom": "I no fit post bill wey I enter",
+          "cause": "If no approval policy dey for posting bills, Document settings fit ask make di pesin wey enter or submit one bill no post am, so dat second pesin go put am for di books. If approval policy dey, na im go decide instead.",
+          "steps": [
+            {
+              "lead": "Ask anoda pesin",
+              "rest": "wey fit post supplier bills to open di bill and press Post.",
+              "see": "Di bill dey show as posted and owed."
+            },
+            {
+              "lead": "Check di setting",
+              "rest": "wey dem call Pesin wey enter bill no go post am, under Document settings, if na only one pesin dey your organisation and nobody else fit post.",
+              "see": "Di setting dey show on or off."
+            }
+          ],
+          "words": [
+            "cannot post own bill",
+            "post button missing bill",
+            "bill needs second person"
+          ]
+        },
+        {
+          "key": "bill-number-used",
+          "symptom": "E dey tok say di supplier invoice number don already dey used",
+          "cause": "Your settings fit allow one supplier invoice number to enter only one time. If one bill get di same number as anoda bill of dat supplier wey no be void, Clafina go refuse am, no matter di spaces, capitals or punctuation, so dat you no go ever pay one invoice two times.",
+          "steps": [
+            {
+              "lead": "Open Supplier bills",
+              "rest": "and look for di earlier bill from dat supplier.",
+              "see": "Di earlier bill dey di list wit im number."
+            },
+            {
+              "lead": "If na di same invoice,",
+              "rest": "use dat bill and no enter am again.",
+              "see": "Di bill dey show wia e reach and wetin you owe."
+            },
+            {
+              "lead": "If na different invoice,",
+              "rest": "check di number wey dey print for am and enter dat number as dia invoice number.",
+              "see": "Di bill don save."
+            }
+          ],
+          "words": [
+            "duplicate invoice number",
+            "invoice already entered",
+            "same supplier invoice twice"
+          ]
+        },
+        {
+          "key": "bill-no-posting-account",
+          "symptom": "Posting dey tok say no account dey set",
+          "cause": "One document dey post each kain amount to di account wey dem set for dat role for Posting accounts. Wen one role no get account, posting go stop and di message go name di role.",
+          "steps": [
+            {
+              "lead": "Read di message",
+              "rest": "and note di role wey e name, like goods received not invoiced.",
+              "see": "Di message dey name di role wey no get account."
+            },
+            {
+              "lead": "Open Books and posting",
+              "rest": "under Moni and find Posting accounts.",
+              "see": "Each role dey di list wit di account wey e dey post to."
+            },
+            {
+              "lead": "Choose account",
+              "rest": "for di role wey di message name, and save.",
+              "see": "Di role dey show im account."
+            },
+            {
+              "lead": "Post di document again",
+              "rest": "",
+              "see": "E don post, and di amount don land for di account wey you choose."
+            }
+          ],
+          "words": [
+            "no account set",
+            "posting account missing",
+            "cannot post no ledger account"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/recurring-bills",
+      "purpose": "Bills wey dey repeat on schedule, like rent.",
+      "covers": [
+        "payables/recurring-bills/:id",
+        "payables/recurring-bills/:id/edit",
+        "payables/recurring-bills/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-raises-nothing",
+          "symptom": "My recurring bill no raise any bill",
+          "cause": "Recurring bill dey raise bill only afta somebody wey no be you don approve am. If you change di amount, di dates or di supplier, e go go back for approval, and e no go raise anytin until dem approve am again. Recurring bill wey dem pause or end no dey raise anytin too.",
+          "steps": [
+            {
+              "lead": "Open di recurring bill",
+              "rest": "from Recurring bills.",
+              "see": "Wia e reach dey show: draft, waiting for approval, active, paused or ended."
+            },
+            {
+              "lead": "Press Submit for approval",
+              "rest": "if e be draft or you don change am, and ask anoda pesin to approve am.",
+              "see": "E dey show as approved, wit di dates wey e go raise bills."
+            },
+            {
+              "lead": "Press Resume",
+              "rest": "if dem pause am.",
+              "see": "Di next date dey show again."
+            }
+          ],
+          "words": [
+            "recurring bill not created",
+            "rent bill not raised",
+            "schedule not running",
+            "bill did not appear"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/due",
+      "purpose": "Wetin you must pay soon, and wetin don already late.",
+      "questions": [
+        {
+          "key": "pay-bills",
+          "question": "Pay wetin you owe suppliers",
+          "answer": "Payables › Wetin don due: see wetin don due and pay am alone or togeda wit oda ones; di bill dey show wetin you still owe.",
+          "words": [
+            "bill",
+            "payable",
+            "pay supplier",
+            "owe",
+            "batch payment"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-not-offered",
+          "symptom": "One bill wey I owe no dey show for payment",
+          "cause": "Na only bills wey don post and still get balance to pay you fit pay. Bill wey be draft, wey dey wait for approval, wey dey hold, or wey you don pay finish no go show.",
+          "steps": [
+            {
+              "lead": "Open di bill",
+              "rest": "from Supplier bills and look wia e reach.",
+              "see": "Di bill dey show as draft, submitted, held, posted or paid."
+            },
+            {
+              "lead": "Finish di step wey e dey wait for:",
+              "rest": "submit am, wait for im approver, release di hold for Held bills, den press Post.",
+              "see": "Di bill dey show as posted and owed."
+            },
+            {
+              "lead": "Open Wetin don due",
+              "rest": "again.",
+              "see": "Di bill dey di list wit wen e go fall due."
+            }
+          ],
+          "words": [
+            "cannot pay bill",
+            "bill missing from pay list",
+            "pay supplier not available"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/exceptions",
+      "purpose": "Bills wey di match no go post yet, and bills wey be like say dem double.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "hold-reason-needed",
+          "symptom": "E no gree release bill wey dey hold",
+          "cause": "To release hold, you need reason wey get at least five characters. Na pesin wey fit approve supplier invoices dey release price hold, so di option no go show for oda pipo.",
+          "steps": [
+            {
+              "lead": "Open di Actions menu of di row",
+              "rest": "for Held bills.",
+              "see": "Accept di price, Accept di quantity or Not duplicate dey di list, for di kain hold wey di bill get."
+            },
+            {
+              "lead": "Write reason",
+              "rest": "wey get at least five characters, den confirm.",
+              "see": "Di bill no dey hold again."
+            },
+            {
+              "lead": "Ask somebody wey fit approve supplier invoices",
+              "rest": "if di option no dey your menu.",
+              "see": "Dem go release am, and you fit post di bill."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "release held bill",
+            "accept price",
+            "hold reason",
+            "cannot release hold"
+          ]
+        },
+        {
+          "key": "possible-duplicate",
+          "symptom": "Clafina mark one bill say e fit be duplicate",
+          "cause": "Anoda bill get di same supplier invoice number, or di same date and total, so Clafina dey hold dis one until pesin tok weda na di same invoice.",
+          "steps": [
+            {
+              "lead": "Open di two bills",
+              "rest": "from Held bills and compare di supplier, di date and di total.",
+              "see": "Each bill dey show im supplier, date and total."
+            },
+            {
+              "lead": "If na di same invoice,",
+              "rest": "no post di new one.",
+              "see": "You owe di invoice only one time."
+            },
+            {
+              "lead": "If dem different,",
+              "rest": "choose Not duplicate from di Actions menu of di row and give reason.",
+              "see": "Di bill no dey hold again."
+            }
+          ],
+          "words": [
+            "duplicate bill",
+            "same bill twice",
+            "double invoice"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/received-not-billed",
+      "purpose": "Goods wey suppliers don deliver but dem neva bill, by age, against di ledger.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-billed-old",
+          "symptom": "Goods dey show as not billed for over 90 days",
+          "cause": "Goods don come in and nobody enter bill against dem. Old lines dey usually mean supplier bill wey nobody ever enter.",
+          "steps": [
+            {
+              "lead": "Open Don receive, neva bill",
+              "rest": "and choose di As at date.",
+              "see": "Di ages dey show: inside 30 days, 31 to 60, 61 to 90 and over 90."
+            },
+            {
+              "lead": "Ask di supplier",
+              "rest": "for di bill wey dem suppose send you for dose goods.",
+              "see": "You don get dia invoice."
+            },
+            {
+              "lead": "Press Bill am",
+              "rest": "for di receipt and enter di supplier bill against am.",
+              "see": "Di goods go comot from Don receive, neva bill once dem bill am."
+            }
+          ],
+          "words": [
+            "goods received not invoiced",
+            "grni",
+            "accrual",
+            "unbilled receipts"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/statement-checks",
+      "purpose": "Supplier statement wey you check line by line against your books.",
+      "covers": [
+        "payables/statement-checks/:supplierId/:id",
+        "payables/statement-checks/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "statement-line-only-theirs",
+          "symptom": "Some lines dey show as only on dia statement",
+          "cause": "Clafina dey match lines by reference first, den by di same amount inside one week. Line wey no match any of di two dey show as only on dia statement: maybe nobody enter di bill, or dem enter am under anoda reference.",
+          "steps": [
+            {
+              "lead": "Open di statement check",
+              "rest": "and read di lines under only on dia statement.",
+              "see": "Each line dey show dia reference, date and amount."
+            },
+            {
+              "lead": "Look for di bill",
+              "rest": "for Supplier bills, by amount and date.",
+              "see": "You go find am, or find say nobody ever enter am."
+            },
+            {
+              "lead": "Enter di bill wey miss",
+              "rest": "or correct im reference, den check di statement again.",
+              "see": "Di line don move to agrees."
+            }
+          ],
+          "words": [
+            "statement does not match",
+            "supplier statement differs",
+            "missing invoice on statement"
+          ]
+        },
+        {
+          "key": "statement-file-unread",
+          "symptom": "My supplier statement no gree check",
+          "cause": "Di statement must be spreadsheet wey you save as CSV, one line for each invoice, payment or credit note, and you must tell Clafina which column be which and how dem dey write dates and decimals.",
+          "steps": [
+            {
+              "lead": "Save di spreadsheet as CSV",
+              "rest": "wit one line for each invoice, payment or credit note.",
+              "see": "Di file get heading row and one line for each one."
+            },
+            {
+              "lead": "Tok which column be which:",
+              "rest": "di date, dia reference and di amounts, and how dem dey write dates and decimals.",
+              "see": "Each column get name."
+            },
+            {
+              "lead": "Set di As at date",
+              "rest": "and press Check statement.",
+              "see": "Di lines dey group by result."
+            }
+          ],
+          "words": [
+            "csv statement",
+            "cannot upload supplier statement",
+            "columns wrong"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/payments",
+      "purpose": "Moni wey you don pay to suppliers.",
+      "covers": [
+        "payables/payments/:id",
+        "payables/payments/:id/edit",
+        "payables/payments/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payment-not-posted",
+          "symptom": "My payment don get approval but e neva post",
+          "cause": "Di pesin wey submit one payment no dey post am, and na only payment wey get approval you fit post. E dey wait for anoda pesin.",
+          "steps": [
+            {
+              "lead": "Open Approved, not posted",
+              "rest": "for Supplier payments.",
+              "see": "Di payments wey dey wait make anoda pesin post dem dey di list."
+            },
+            {
+              "lead": "Ask anoda pesin",
+              "rest": "wey fit post payments to open di payment and press Post.",
+              "see": "Di payment dey show as posted."
+            },
+            {
+              "lead": "Open di bill",
+              "rest": "wey e dey settle.",
+              "see": "Di amount wey you owe for am don come down."
+            }
+          ],
+          "words": [
+            "cannot post payment",
+            "payment stuck",
+            "approved not posted"
+          ]
+        },
+        {
+          "key": "payment-needs-account",
+          "symptom": "One payment dey ask which account di moni comot from",
+          "cause": "Any payment wey no be cash must name di account wey di moni comot from, so dat di books go know wia di moni go.",
+          "steps": [
+            {
+              "lead": "Open di payment",
+              "rest": "and choose di account wey di moni comot from.",
+              "see": "Di account dey show for di payment."
+            },
+            {
+              "lead": "Press Save and pay",
+              "rest": "again.",
+              "see": "Di payment don save. If approval policy dey, e go wait for approver."
+            }
+          ],
+          "words": [
+            "no bank account on payment",
+            "account required payment"
+          ]
+        },
+        {
+          "key": "payment-approval-missing",
+          "symptom": "Di payment dey tok say dem no fit find im approval request",
+          "cause": "Di payment dey wait for approval, but im approval request no dey, dem don withdraw am, or e belong to anoda pesin.",
+          "steps": [
+            {
+              "lead": "Open di payment",
+              "rest": "under Supplier payments and look im status.",
+              "see": "Di status dey show."
+            },
+            {
+              "lead": "Send am for approval again",
+              "rest": "if e still dey wait and no request dey.",
+              "see": "New request don dey, and e dey di list for Approvals."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "approval request not found",
+            "payment waiting no approver"
+          ]
+        },
+        {
+          "key": "bill-owed-again",
+          "symptom": "Bill wey I don pay dey show say I still owe am",
+          "cause": "If you void payment wey don post, you go owe each bill wey e pay again.",
+          "steps": [
+            {
+              "lead": "Open di payment",
+              "rest": "and look im status.",
+              "see": "E go show as void if dem don void am."
+            },
+            {
+              "lead": "Pay di bill again",
+              "rest": "wit new payment if you still owe di bill.",
+              "see": "Di bill dey show as part paid or paid."
+            }
+          ],
+          "words": [
+            "payment voided",
+            "bill unpaid again"
+          ]
+        }
+      ]
+    }
+  ]
+}
