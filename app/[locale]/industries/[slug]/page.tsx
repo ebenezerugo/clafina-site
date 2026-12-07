@@ -5,7 +5,7 @@ import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { ROUTES, routeById } from '@/config/routes';
 import { localeEnabled, mentionable, pageAvailable } from '@/config/switches';
 import { LazyScene } from '@/components/stories/LazyScene';
-import { ScenePhoto } from '@/components/stories/ScenePhoto';
+import { SceneCard, ScenePhoto } from '@/components/stories/ScenePhoto';
 import { frameUrl } from '@/illustrations/frames';
 import { Tk } from '@/profiles/Tk';
 import { resolveText } from '@/profiles/tokens';
@@ -75,7 +75,40 @@ export default async function IndustryPage({ params }: Props) {
 
       <Section id="day" title={<Tk text={c.dayTitle} />} intro={<Tk text={`${c.business.name}, ${c.business.place}. ${c.business.about}`} />} tone="surface">
         <ol className="mt-10 grid gap-14">
-          {moments.map((m, i) => (
+          {moments.map((m, i) => c.photos && c.story && m.scene && m.card ? (
+            /* A moment with a picture: the picture takes a little over half the width and the words stand beside it, with
+               the product's card under them. The picture changes side from one moment to the next, so the day reads as a
+               rhythm and not as a stack. Nothing lies on the picture. On a narrow page: heading, picture, words, card. */
+            <li key={m.time} data-prelaunch={m.prelaunch} className="grid gap-6 lg:grid-cols-12 lg:content-center lg:gap-x-14 lg:gap-y-5">
+              <div className={`min-w-0 lg:col-span-5 lg:row-start-1 lg:self-end ${i % 2 ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
+                <p className="flex flex-wrap items-center gap-3">
+                  <time className="text-2xl font-extrabold tabular-nums">{m.time}</time>
+                  <span className="rounded-full border border-line bg-raised px-3 py-0.5 text-sm font-semibold">{t(`surfaces.${m.surface}`)}</span>
+                </p>
+                <h3 className="mt-2 text-2xl font-bold lg:text-3xl"><Tk text={m.title} /></h3>
+              </div>
+              <div className={`min-w-0 lg:col-span-7 lg:row-span-3 lg:row-start-1 lg:self-center ${i % 2 ? 'lg:col-start-6' : 'lg:col-start-1'}`}>
+                <ScenePhoto set={c.photos} scene={m.scene} label={resolveText(`${m.time}. ${m.title}`)} n={i} />
+                {m.screen && (
+                  <details className="group mt-4">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-line bg-raised px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">{t('industry.seeScreen')}<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg></summary>
+                    <div className={`mt-4 ${isPhoneScreen(m.screen) ? 'mx-auto w-full max-w-[300px]' : ''}`}><Screen id={m.screen} locale={locale} /></div>
+                  </details>
+                )}
+              </div>
+              <div className={`grid min-w-0 gap-4 lg:col-span-5 lg:row-start-2 ${i % 2 ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
+                <div>
+                  <p className="text-[13px] font-semibold text-muted">{t('industry.moment')}</p>
+                  <p className="mt-1 text-lg"><Tk text={m.problem} /></p>
+                </div>
+                <div>
+                  <p className="text-[13px] font-semibold text-muted">{t('industry.handles')}</p>
+                  <p className="mt-1 text-muted"><Tk text={m.handles} /></p>
+                </div>
+              </div>
+              <SceneCard card={m.card} className={`lg:col-span-5 lg:row-start-3 lg:self-start ${i % 2 ? 'lg:col-start-1' : 'lg:col-start-8'}`} />
+            </li>
+          ) : (
             <li key={m.time} data-prelaunch={m.prelaunch} className={`grid gap-6 border-s-2 border-line ps-6 ${m.scene && c.story ? 'lg:grid-cols-[1fr_1.4fr]' : m.screen ? (isPhoneScreen(m.screen) ? 'lg:grid-cols-[1fr_300px]' : 'lg:grid-cols-[1fr_1.4fr]') : ''} lg:gap-10`}>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-3">
@@ -90,7 +123,7 @@ export default async function IndustryPage({ params }: Props) {
               </div>
               {m.scene && c.story ? (
                 <div className="min-w-0">
-                  {c.photos ? <ScenePhoto set={c.photos} scene={m.scene} label={resolveText(`${m.time}. ${m.title}`)} n={i} card={m.card} /> : <LazyScene src={`${frameUrl(c.story)}/${m.scene}.svgf`} label={resolveText(`${m.time}. ${m.title}`)} />}
+                  {c.photos ? <ScenePhoto set={c.photos} scene={m.scene} label={resolveText(`${m.time}. ${m.title}`)} n={i} /> : <LazyScene src={`${frameUrl(c.story)}/${m.scene}.svgf`} label={resolveText(`${m.time}. ${m.title}`)} />}
                   {m.screen && (
                     <details className="group mt-4">
                       <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-line bg-raised px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">{t('industry.seeScreen')}<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg></summary>
