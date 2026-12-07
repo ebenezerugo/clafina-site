@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Pata taarifa jambo linapotokea katika Clafina: matukio unayoweza kuchagua, jinsi kila uwasilishaji unavyotiwa saini, majaribio mapya na kumbukumbu ya uwasilishaji."
+  },
+  "hero": {
+    "eyebrow": "Wasanidi",
+    "title": "Webhooks: pata habari papo hapo jambo linapotokea.",
+    "lede": "Ipe Clafina anwani na uchague matukio. Kila tukio linapotokea, tunalituma huko likiwa limetiwa saini, na tunaendelea kujaribu hadi mfumo wako ujibu."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Endpoints",
+      "paragraphs": [
+        "Endpoint ni anwani yako inayopokea matukio. Ongeza nyingi kadiri unavyotaka, katika Huduma zilizounganishwa: jina, anwani, matukio inayoyataka, na kama iko hai au imesitishwa.",
+        "Anwani lazima iwe ya HTTPS kwenye mtandao wa umma. Hukaguliwa unapoihifadhi na tena kila inapoitwa, na uelekezaji upya haufuatwi. Kwa kuwa mara nyingi anwani hubeba tokeni, huhifadhiwa kwa usimbaji fiche na huonyeshwa bila sehemu yake ya query.",
+        "Unapoongeza endpoint unapata siri yake ya kutia saini. Huonyeshwa mara moja tu, kwa hivyo ihifadhi mahali salama."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Matukio",
+      "paragraphs": [
+        "Kila aina ya rekodi ina matukio manne: imeundwa, imesasishwa, hali imebadilika (sasisho lililobadilisha hali yake) na imefutwa. Chagua yale ambayo kila endpoint inahitaji.",
+        "Matukio hubeba taarifa chache kwa makusudi. Kila tukio hubeba kitambulisho chake, aina yake, wakati lilipotokea, shirika lako, na aina ya rekodi, kitambulisho chake, hali yake, hali yake ya awali na eneo lake. Mfumo wako husoma yaliyobaki kupitia API kwa ufunguo wake wenyewe, kwa hivyo webhook haitoi kamwe zaidi ya kile ufunguo huo unaruhusiwa kusoma."
+      ],
+      "list": [
+        "Nukuu, maagizo ya mauzo, ankara, malipo na hati za usafirishaji",
+        "Maagizo ya ununuzi, hati za bidhaa zilizopokelewa, bili za wasambazaji na malipo kwa wasambazaji",
+        "Wateja, wasambazaji na bidhaa",
+        "Fursa na tiketi za msaada"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "Jinsi matukio yanavyotumwa",
+      "paragraphs": [
+        "Tukio hutumwa tu baada ya badiliko linalolieleza kuhifadhiwa. Badiliko linaloshindwa halitumi tukio lolote.",
+        "Kila tukio huenda mara moja kwa kila endpoint inayolitaka. Kitambulisho cha tukio ni kile kile kwa kila endpoint na kila jaribio jipya, kwa hivyo ukiona kitambulisho kimoja mara mbili, tayari umelishughulikia."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "Kukagua saini",
+      "paragraphs": [
+        "Kila uwasilishaji hutiwa saini kwa HMAC-SHA256 kwa kutumia siri ya endpoint. Kichwa cha saini hubeba wakati ulipotumwa, kwa sekunde, na saini yenyewe, katika muundo t=<seconds>,v1=<hex>. Vichwa vingine hubeba kitambulisho cha tukio, aina ya tukio na kitambulisho cha uwasilishaji.",
+        "Ili kukagua uwasilishaji, chukua sekunde, nukta na mwili ghafi (raw body) kama ulivyopokelewa, kokotoa HMAC-SHA256 kwa siri yako, na ulinganishe na v1. Kataa uwasilishaji ambao wakati wake umepita zaidi ya dakika tano, ili ujumbe wa zamani usiweze kutumwa tena."
+      ],
+      "list": [
+        "Tumia mwili ghafi, kabla ya kuuchanganua kwa namna yoyote, la sivyo saini haitalingana.",
+        "Linganisha saini kwa muda usiobadilika (constant time).",
+        "Bonyeza Siri mpya ili kuibadilisha: kuanzia hapo uwasilishaji hutiwa saini kwa siri mpya."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Majaribio mapya na kusitisha",
+      "paragraphs": [
+        "Jibu kwa hali ya 2xx mara tu unapopokea tukio. Mfumo wako usipofanya hivyo, uwasilishaji hujaribiwa tena, hadi majaribio manane kwa jumla: kwa tofauti ya dakika moja mwanzoni, kisha muda huongezeka maradufu, katika takriban saa nne.",
+        "Endpoint ikishindwa mara 15 mfululizo, husitishwa, na sababu huonyeshwa. Iwashe tena mfumo wako unapokuwa tayari. Endpoint ikiwa imesitishwa au imeondolewa, uwasilishaji wake hurukwa, hauhifadhiwi kwa ajili ya baadaye."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "Kumbukumbu ya uwasilishaji",
+      "paragraphs": [
+        "Kila endpoint huweka kumbukumbu ya uwasilishaji wake wa karibuni: tukio, hali, idadi ya majaribio, lini jaribio linalofuata litafanyika, na kile mfumo wako ulichojibu, ikiwemo sehemu ya kwanza ya jibu lake na hitilafu yoyote.",
+        "Kutoka kwenye kumbukumbu unaweza kutuma uwasilishaji wowote tena, kama ulivyokuwa hasa. Jaribu hutuma ping na huonyesha jibu papo hapo. Kuondoa endpoint huistaafisha na kuhifadhi kumbukumbu yake."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Maduka ya mtandaoni na majukwaa ya miunganisho",
+      "paragraphs": [
+        "Duka la mtandaoni linaloendeshwa nje ya Clafina linaweza kuwa na webhook yake inayohusu njia ya mauzo ya duka hilo, inayotiwa saini na kujaribiwa tena kwa namna ile ile, ikiwa na kumbukumbu yake ya uwasilishaji na uwezo wa kutuma tena.",
+        "Majukwaa ya miunganisho hujisajili kwa ufunguo wa API: huorodhesha aina za matukio, huchukua mfano wa kila moja, na huwasha au kuzima usajili. Kila moja huonekana kama endpoint ya kawaida ambayo wasimamizi wako wanaweza kujaribu, kusitisha au kuondoa."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Uko tayari kuunganisha?",
+    "body": "Jisajili kupata ufikiaji wa wasanidi, au rudi kwenye muhtasari wa API kwa funguo na vikomo.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}
