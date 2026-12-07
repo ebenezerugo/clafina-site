@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES, LOCALE_CODES, isLocale, type Locale, type LocaleInfo } from '../src/config/locales';
 import { frenchSpacingProblems, respaceJson } from './translation/french-spacing';
 import { isFixed, isFixedInMessages } from './translation/leaves';
-import { lockFiles, MESSAGES, pair, sourceFiles, stale, translatedFiles } from './translation/lock';
+import { lockFiles, MESSAGES, orphans, pair, sourceFiles, stale, translatedFiles } from './translation/lock';
 import { parity } from './translation/parity';
 
 export interface LocaleReport { locale: Locale; total: number; translated: number; missing: string[]; errors: string[]; stale: string[]; warnings: string[] }
@@ -14,28 +14,33 @@ interface Roots { contentRoot: string; messagesRoot: string; lockDir: string }
 const DEFAULT_ROOTS: Roots = { contentRoot: 'content', messagesRoot: 'messages', lockDir: 'translations' };
 
 const INVALID = Symbol('invalid JSON');
-/** A JSON file, `{}` when absent, INVALID when it does not parse. */
-function readJson(file: string): unknown {
-  if (!existsSync(file)) return {};
+/** JSON text parsed, INVALID when it does not parse. */
+function readJsonText(text: string): unknown {
   try {
-    return JSON.parse(readFileSync(file, 'utf8'));
+    return JSON.parse(text);
   } catch {
     return INVALID;
   }
 }
+/** A JSON file, `{}` when absent, INVALID when it does not parse. */
+const readJson = (file: string): unknown => (existsSync(file) ? readJsonText(readFileSync(file, 'utf8')) : {});
 const isEmpty = (j: unknown) => !!j && typeof j === 'object' && Object.keys(j).length === 0;
 
 interface Protected { neverTranslate?: string[]; terms?: Partial<Record<Locale, Record<string, string>>> }
 const protectedTerms = (contentRoot: string) => readJson(join(contentRoot, 'protected-terms.json')) as Protected;
 
-/** Each language against English: which files are translated, which are broken, which English has moved on from. */
-export function translationReport(opts: Partial<Roots> & { locales?: Locale[]; sources?: string[] } = {}): LocaleReport[] {
+/**
+ * Each language against English: which files are translated, which are broken, which English has moved on from.
+ * `termWarnings: false` skips the approved-term check, about half the time of the report, for callers that only want
+ * the problems (the build gate).
+ */
+export function translationReport(opts: Partial<Roots> & { locales?: Locale[]; sources?: string[]; termWarnings?: boolean } = {}): LocaleReport[] {
   const roots = { ...DEFAULT_ROOTS, ...opts };
   const { contentRoot, messagesRoot } = roots;
   const sources = opts.sources ?? sourceFiles(contentRoot);
   const { neverTranslate: names = [], terms: allTerms = {} } = protectedTerms(contentRoot);
   return (opts.locales ?? LOCALE_CODES.filter((c) => c !== 'en')).map((locale) => {
-    const terms = allTerms[locale] ?? {};
+    const terms = opts.termWarnings === false ? {} : allTerms[locale] ?? {};
     const r: LocaleReport = { locale, total: sources.length + 1, translated: 0, missing: [], errors: [], stale: [], warnings: [] };
     const compare = (file: string, en: unknown, tr: unknown) => {
       r.translated++;
@@ -54,6 +59,7 @@ export function translationReport(opts: Partial<Roots> & { locales?: Locale[]; s
     const messages = readJson(join(messagesRoot, `${locale}.json`));
     if (isEmpty(messages)) r.missing.push(MESSAGES);
     else compare(MESSAGES, readJson(join(messagesRoot, 'en.json')), messages);
+    r.errors.push(...orphans({ ...roots, locale, sources }));
     if (r.translated) r.stale = stale({ ...roots, locale, sources });
     return r;
   });
@@ -79,7 +85,7 @@ export function reportLines(r: LocaleReport, showMissing: boolean): string[] {
 }
 
 export type Command =
-  | { lock: true; locale: Locale; files: string[] }
+  | { lock: true; locale: Locale; files: string[]; all?: true }
   | { typography: true; locale: Locale; files: string[] }
   | { lock: false; locales: Locale[]; missing: boolean };
 
@@ -87,8 +93,10 @@ const translatedLocale = (w: string): w is Locale => isLocale(w) && w !== 'en';
 
 /** The command line, or an Error whose message names the argument that is wrong. */
 export function parseArgs(args: string[]): Command | Error {
-  const unknown = args.find((a) => a.startsWith('--') && !['--lock', '--typography', '--missing'].includes(a));
+  const unknown = args.find((a) => a.startsWith('--') && !['--lock', '--typography', '--missing', '--all'].includes(a));
   if (unknown) return new Error(`Unknown option: ${unknown}`);
+  const all = args.includes('--all');
+  if (all && !args.includes('--lock')) return new Error('--all goes with --lock');
   const words = args.filter((a) => !a.startsWith('--'));
   if (args.includes('--typography')) {
     const [locale, ...files] = words;
@@ -98,9 +106,10 @@ export function parseArgs(args: string[]): Command | Error {
   }
   if (args.includes('--lock')) {
     const [locale, ...files] = words;
-    if (!locale) return new Error('Usage: npm run translations:lock -- <language> [files...]');
+    if (!locale) return new Error('Usage: npm run translations:lock -- <language> <files...>  (or <language> --all)');
     if (!translatedLocale(locale)) return new Error(`Not a translated language: ${locale}`);
-    return { lock: true, locale, files };
+    if (all && files.length) return new Error('--all locks every file: name no files with it');
+    return all ? { lock: true, locale, files, all: true } : { lock: true, locale, files };
   }
   const wrong = words.filter((w) => !translatedLocale(w));
   if (wrong.length) return new Error(`Not a translated language: ${wrong.join(', ')}`);
@@ -120,11 +129,13 @@ function typography(locale: Locale, named: string[], roots: Roots, out: (l: stri
   const files = named.length ? named.map((f) => f.replaceAll('\\', '/')) : translated;
   const wrong = files.find((f) => !translated.includes(f));
   if (wrong) { err(`Cannot respace ${locale}/${wrong}: no such translated file`); return 1; }
+  // Every file is read and parsed before any is written, so a broken one stops the run with nothing half done.
+  const texts = files.map((file) => ({ file, p: pair(o, file)!, raw: readFileSync(pair(o, file)!.tr, 'utf8') }));
+  const broken = texts.find(({ raw }) => readJsonText(raw) === INVALID);
+  if (broken) { err(`Cannot respace ${locale}/${broken.file}: it is not valid JSON`); return 1; }
   let strings = 0;
   let changedFiles = 0;
-  for (const file of files) {
-    const p = pair(o, file)!;
-    const raw = readFileSync(p.tr, 'utf8');
+  for (const { file, p, raw } of texts) {
     const r = respaceJson(raw, readJson(p.en), file === MESSAGES ? isFixedInMessages : isFixed);
     if (!r.changed) continue;
     writeFileSync(p.tr, r.text);
@@ -141,6 +152,19 @@ export function main(args: string[], roots: Roots = DEFAULT_ROOTS, out = console
   if (cmd instanceof Error) { err(cmd.message); return 1; }
   if ('typography' in cmd) return typography(cmd.locale, cmd.files, roots, out, err);
   if (cmd.lock) {
+    // Locking says "this translation is made from today's English". Locking a whole language at once would say it of
+    // strings nobody has retranslated, so it waits until nothing is stale or broken, unless --all says they still fit.
+    if (!cmd.files.length && !cmd.all) {
+      const [r] = translationReport({ ...roots, locales: [cmd.locale], termWarnings: false });
+      const open = [...r!.errors, ...r!.stale.filter((l) => l.endsWith(' changed in English'))];
+      if (open.length) {
+        err(`Not locking every ${cmd.locale} file: ${open.length === 1 ? '1 string changed in English or is broken' : `${open.length} strings changed in English or are broken`}. Translate or fix ${open.length === 1 ? 'it' : 'them'}, then lock the files you`);
+        err(`translated (npm run translations:lock -- ${cmd.locale} <file>), or lock every file with --all if the translations still fit.`);
+        for (const l of open.slice(0, 20)) err(`  ${l}`);
+        if (open.length > 20) err(`  … and ${open.length - 20} more (npm run check:translations -- ${cmd.locale})`);
+        return 1;
+      }
+    }
     let locked: string[];
     try {
       locked = lockFiles({ ...roots, locale: cmd.locale, files: cmd.files.length ? cmd.files : undefined });

@@ -26,7 +26,7 @@ describe('leaves', () => {
     }
   });
   it('reads a visible label under an identifier key as copy, at the paths COPY_PATHS names', () => {
-    expect(COPY_PATHS).toEqual(['useCases.kind']);
+    expect(COPY_PATHS).toEqual(['useCases.kind', 'useCases.general.currency']);
     // help.json: the column heading of the use-cases table.
     expect(isFixed({ path: 'useCases.kind', key: 'kind', value: 'Kind of business' })).toBe(false);
     expect(isFixed({ path: 'kind', key: 'kind', value: 'product' })).toBe(true);
@@ -50,6 +50,18 @@ describe('parity', () => {
     expect(bad((c) => { c.jobs[0]!.body = 'Clafina comptabilise ⟦m:story.montant⟧.'; })).toEqual(['fr/p.json jobs.0.body tokens differ from English']);
     expect(bad((c) => { c.jobs[0]!.title = 'À ⟦k:hotel⟧, une journée'; })).toEqual([]);
   });
+  it('fails on a stray token bracket beside the right tokens', () => {
+    expect(bad((c) => { c.jobs[0]!.body = 'Clafina comptabilise ⟦m:story.total⟧ chaque mois ⟦n:hotel.'; })).toEqual(['fr/p.json jobs.0.body has a broken token']);
+    expect(bad((c) => { c.jobs[0]!.body = 'Clafina comptabilise ⟦m:story.total⟧⟧ chaque mois.'; })).toEqual(['fr/p.json jobs.0.body has a broken token']);
+  });
+  it('keeps the naira figures a visitor’s money is worked out from', () => {
+    const p = (e: string, t: string) => parity({ a: e }, { a: t }, 'es/p.json', nt).errors;
+    expect(p('₦380,000 more than in September', '₦380,000 más que en septiembre')).toEqual([]);
+    expect(p('Sales of ₦1.2m', 'Ventas de ₦1.2m')).toEqual([]);
+    expect(p('Above ₦200,000 the owners decide', 'Acima de ₦200,000, os proprietários decidem')).toEqual([]);
+    expect(p('Sales of ₦1.2m', 'Ventas de 1,2 M₦')).toEqual(['es/p.json a changes the naira figures (English: ₦1.2m)']);
+    expect(p('Paid ₦380,000', 'Pagó ₦38,000')).toEqual(['es/p.json a changes the naira figures (English: ₦380,000)']);
+  });
   it('keeps Clafina', () => {
     expect(bad((c) => { c.jobs[0]!.body = 'Le logiciel comptabilise ⟦m:story.total⟧.'; })).toEqual(['fr/p.json jobs.0.body drops "Clafina"']);
   });
@@ -63,6 +75,7 @@ describe('parity', () => {
     expect(bad((c) => { delete (c.hero as Partial<typeof c.hero>).title; })).toEqual(['fr/p.json hero.title is missing']);
     expect(bad((c) => { c.jobs.push(c.jobs[0]!); })).toEqual(['fr/p.json jobs has 2 items, English has 1']);
     expect(bad((c) => { (c as Record<string, unknown>).extra = 'x'; })).toEqual(['fr/p.json extra is not in the English file']);
+    expect(bad((c) => { (c as Record<string, unknown>)['constructor'] = 'x'; })).toEqual(['fr/p.json constructor is not in the English file']);
   });
   it('warns about ordinary words and untranslated copy', () => {
     const w = parity({ a: 'Meet your Capture team now' }, { a: 'Rencontrez votre équipe' }, 'fr/p.json', nt).warnings;

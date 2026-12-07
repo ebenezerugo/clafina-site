@@ -44,4 +44,10 @@ describe('screens follow the visitor', () => {
     expect(localiseText('₦842,000 at Greenvale', 'ng')).toBe('₦842,000 at Zaria');
     expect(localiseText('Samuelson paid ₦100', 'global')).toBe('Samuelson paid $0.10');
   });
+  it('reads a word after an amount as a word, whatever its letters (Spanish "más" is not "m" for million)', async () => {
+    const { convertNaira } = await import('../../src/profiles/tokens');
+    expect(convertNaira('₦380,000 más que en septiembre', 'global')).toBe('$380.00 más que en septiembre');
+    expect(convertNaira('₦380,000 more than in September', 'global')).toBe('$380.00 more than in September');
+    expect(convertNaira('₦1.2m más', 'global')).toBe(convertNaira('₦1.2m', 'global') + ' más');
+  });
 });

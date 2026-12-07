@@ -56,6 +56,18 @@ export function pair(o: Roots, file: string): { en: string; tr: string } | null 
   return p;
 }
 
+/**
+ * Translated files no English file with copy stands behind: their English was removed, renamed or left with nothing to
+ * translate. Nothing would ever mark them stale, so each is an error. help/inventory/ is not translated and not read.
+ */
+export function orphans(o: Roots): string[] {
+  const dir = path.join(o.contentRoot, o.locale);
+  if (!fs.existsSync(dir)) return [];
+  const sources = new Set(o.sources ?? sourceFiles(o.contentRoot));
+  return walk(dir).filter((f) => !f.startsWith('help/inventory/') && !sources.has(f)).sort().map((f) =>
+    fs.existsSync(path.join(o.contentRoot, 'en', f)) ? `${o.locale}/${f} has no copy in English to translate` : `${o.locale}/${f} has no English file`);
+}
+
 /** Lock file names of the language's translated files, messages last. */
 export const translatedFiles = (o: Roots) => [...(o.sources ?? sourceFiles(o.contentRoot)), MESSAGES].filter((f) => pair(o, f));
 

@@ -84,7 +84,7 @@ export const StoryContent = z.object({
   didLabel: z.string().min(1),
   controls: z.object({ list: z.string().min(1), play: z.string().min(1), pause: z.string().min(1), prev: z.string().min(1), next: z.string().min(1), chapter: z.string().includes('{n}') }),
   chapters: z.array(z.object({
-    frame: z.string().regex(/^[a-z-]+$/), time: z.string().regex(/\d{2}:\d{2}/, 'time must hold a clock time (HH:MM)'), place: z.string().min(1), short: z.string().min(1),
+    frame: z.string().regex(/^[a-z-]+$/), time: z.string().regex(/^\S.* \d{2}:\d{2}$/, 'time must be a day, a space and a clock time (Mon 09:02, lun. 09:02)'), place: z.string().min(1), short: z.string().min(1),
     paper: StoryPaper, done: z.array(StoryPaper), title: z.string().min(1), text: z.string().min(1),
     did: z.array(z.object({ kind: z.enum(['record', 'books', 'stock', 'people']), text: z.string().min(1) })).min(1),
     /** Where the paperwork card sits on the picture: left, top and width, in percent. */

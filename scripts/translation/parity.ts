@@ -1,5 +1,5 @@
-import { TOKEN } from '../../src/profiles/tokens';
-import { type FixedRule, isFixed, tokens } from './leaves';
+import { NAIRA, TOKEN } from '../../src/profiles/tokens';
+import { type FixedRule, isFixed, tokens, tokensWellFormed } from './leaves';
 
 export interface Parity { errors: string[]; warnings: string[] }
 
@@ -56,6 +56,13 @@ function compile(terms: Record<string, string>): Term[] {
   return list;
 }
 
+/**
+ * The naira amounts in a string as the browser reads them for conversion (sign, figure, scale), sorted. A comma that
+ * ends a clause after the figure ("₦200,000, the") is punctuation, not part of the amount.
+ */
+const nairaFigures = (text: string) =>
+  [...text.matchAll(NAIRA)].map((m) => `${m[1] ? '-' : ''}₦${m[2]!.replace(/,+$/, '')}${(m[3] ?? '').toLowerCase()}`).sort();
+
 /** A whole value that is one identifier (industry-retail, sales.order:open): it holds no terms. */
 const IDENTIFIER = /^[a-z0-9]+(?:[-_.:/][a-z0-9]+)+$/;
 
@@ -96,6 +103,10 @@ export function parity(en: unknown, tr: unknown, where: string, neverTranslate: 
         return;
       }
       if (tokens(e).join('\n') !== tokens(t).join('\n')) errors.push(at(path, 'tokens differ from English'));
+      else if (!tokensWellFormed(t)) errors.push(at(path, 'has a broken token'));
+      // The browser converts these into the visitor's money, so they must read exactly as the English writes them.
+      const naira = nairaFigures(e);
+      if (naira.join(' ') !== nairaFigures(t).join(' ')) errors.push(at(path, `changes the naira figures (English: ${naira.join(', ')})`));
       for (const term of neverTranslate) {
         if (count(t, term) < count(e, term)) (STRICT.has(term) ? errors : warnings).push(at(path, `drops "${term}"`));
       }
@@ -109,7 +120,7 @@ export function parity(en: unknown, tr: unknown, where: string, neverTranslate: 
     } else if (isObject(e)) {
       if (!isObject(t)) { errors.push(at(path, t === undefined ? 'is missing' : `must stay ${JSON.stringify(e)}`)); return; }
       for (const [k, v] of Object.entries(e)) compare(v, t[k], path ? `${path}.${k}` : k, k);
-      for (const k of Object.keys(t)) if (!(k in e)) errors.push(at(path ? `${path}.${k}` : k, 'is not in the English file'));
+      for (const k of Object.keys(t)) if (!Object.hasOwn(e, k)) errors.push(at(path ? `${path}.${k}` : k, 'is not in the English file'));
     } else if (t !== e) {
       errors.push(at(path, t === undefined ? 'is missing' : `must stay "${String(e)}"`));
     }

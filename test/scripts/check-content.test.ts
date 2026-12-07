@@ -22,7 +22,8 @@ describe('checkContent', () => {
   it('catches the dropped taglines', () => {
     expect(checkContent('test/fixtures/content-taglines', 'preview')).toEqual(['en/tagline.json hero.title uses a dropped tagline']);
   });
-  it('passes the real content', () => {
+  // The whole translation report runs on every language: far longer than the default 5 s.
+  it('passes the real content', { timeout: 120_000 }, () => {
     expect(checkContent('content', 'preview')).toEqual([]);
   });
   it('fails on keys a translation is missing, in every build mode', () => {

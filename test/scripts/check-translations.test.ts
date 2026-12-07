@@ -66,6 +66,7 @@ describe('translationReport', () => {
     const [fr] = report();
     expect(fr!.errors).toEqual([]);
     expect(fr!.warnings).toEqual(['fr/product/assets.json hero.lede has "asset" but not "immobilisation"', 'fr/@messages nav.industries has "industry" but not "secteur"']);
+    expect(translationReport({ ...roots, locales: ['fr'], termWarnings: false })[0]!.warnings).toEqual([]);
   });
   it('holds French, and only French, to French spacing, in content and in messages', () => {
     edit('fr/home.json', (j) => { j.hero.title = 'Pourquoi gérer seul?'; });
@@ -103,11 +104,30 @@ describe('the build gate', () => {
   });
 });
 
+describe('orphans', () => {
+  it('fails on a translated file that has no English file', () => {
+    write('content/fr/gone.json', { kind: 'home', hero: { title: 'Parti' } });
+    fs.mkdirSync(path.join(roots.contentRoot, 'fr', 'old'));
+    write('content/fr/old/page.json', { title: 'Ancien' });
+    expect(translationProblems(report())).toEqual(['fr/gone.json has no English file', 'fr/old/page.json has no English file']);
+  });
+  it('fails on a translated file whose English file has no copy left', () => {
+    write('content/fr/ids-only.json', JSON.parse(fs.readFileSync(path.join(roots.contentRoot, 'en', 'ids-only.json'), 'utf8')));
+    expect(translationProblems(report())).toEqual(['fr/ids-only.json has no copy in English to translate']);
+  });
+});
+
 describe('broken files', () => {
   it('names a translated file that is not valid JSON and carries on', () => {
     fs.writeFileSync(path.join(roots.contentRoot, 'fr', 'home.json'), '{ "kind": "home",');
     fs.writeFileSync(path.join(roots.messagesRoot, 'fr.json'), '{ nav: }');
     expect(translationProblems(report())).toEqual(['fr/home.json is not valid JSON', 'fr/@messages is not valid JSON', 'fr/@messages is not locked']);
+  });
+  it('names them in the content check too, once each, instead of throwing', () => {
+    fs.writeFileSync(path.join(roots.contentRoot, 'fr', 'home.json'), '{ "kind": "home",');
+    fs.writeFileSync(path.join(roots.contentRoot, 'fr', 'product', 'assets.json'), '{');
+    const problems = checkContent(roots.contentRoot, 'preview');
+    expect(problems.filter((p) => p.includes('valid JSON'))).toEqual(['fr/home.json is not valid JSON', 'fr/product/assets.json is not valid JSON']);
   });
 });
 
@@ -164,6 +184,10 @@ describe('the command', () => {
     expect(run('--typography', 'fr')).toEqual({ code: 0, out: ['Nothing to respace for fr.'] });
     expect(run('--typography', 'fr', 'nope.json')).toEqual({ code: 1, out: ['Cannot respace fr/nope.json: no such translated file'] });
   });
+  it('names a translated file that is not valid JSON instead of crashing on it', () => {
+    fs.writeFileSync(path.join(roots.contentRoot, 'fr', 'home.json'), '{ "kind": "home",');
+    expect(run('--typography', 'fr')).toEqual({ code: 1, out: ['Cannot respace fr/home.json: it is not valid JSON'] });
+  });
   it('has no typography rules for other languages', () => {
     expect(run('--typography', 'es')).toEqual({ code: 0, out: ['No typography rules for es.'] });
   });
@@ -177,5 +201,26 @@ describe('the command', () => {
     expect(run('fr').code).toBe(1);
     expect(run('--lock', 'fr', 'home.json')).toEqual({ code: 0, out: ['Locked 1 file for fr.'] });
     expect(run('fr').code).toBe(0);
+  });
+  it('refuses to lock a whole language while English has moved on or a file is broken, unless told --all', () => {
+    expect(parseArgs(['--lock', 'fr', '--all'])).toEqual({ lock: true, locale: 'fr', files: [], all: true });
+    expect(parseArgs(['--lock', 'fr', 'home.json', '--all'])).toEqual(new Error('--all locks every file: name no files with it'));
+    expect(parseArgs(['fr', '--all'])).toEqual(new Error('--all goes with --lock'));
+    edit('en/home.json', (j) => { j.hero.cta = 'Start now'; });
+    const before = fs.readFileSync(path.join(roots.lockDir, 'fr.lock.json'), 'utf8');
+    const refused = run('--lock', 'fr');
+    expect(refused.code).toBe(1);
+    expect(refused.out).toEqual([
+      'Not locking every fr file: 1 string changed in English or is broken. Translate or fix it, then lock the files you',
+      'translated (npm run translations:lock -- fr <file>), or lock every file with --all if the translations still fit.',
+      '  fr/home.json hero.cta changed in English',
+    ]);
+    expect(fs.readFileSync(path.join(roots.lockDir, 'fr.lock.json'), 'utf8')).toBe(before);
+    edit('fr/product/assets.json', (j) => { delete j.hero.lede; });
+    expect(run('--lock', 'fr').out[2]).toBe('  fr/product/assets.json hero.lede is missing');
+    edit('fr/product/assets.json', (j) => { j.hero.lede = 'Sachez ce que vous possédez.'; });
+    expect(run('--lock', 'fr', '--all')).toEqual({ code: 0, out: ['Locked 2 files for fr.'] });
+    expect(run('fr').code).toBe(0);
+    expect(run('--lock', 'fr')).toEqual({ code: 0, out: ['Locked 2 files for fr.'] });
   });
 });
