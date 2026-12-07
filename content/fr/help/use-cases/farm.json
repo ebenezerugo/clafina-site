@@ -1,0 +1,665 @@
+{
+  "kind": "help-use-cases",
+  "module": "farm",
+  "sources": [
+    "content/en/help/guides/farm.json (every step on the pages: fields, crop plans, seasons, tasks, inputs, scouting, batches, harvest, outgrowers, costs)",
+    "commerce-web origin/master src/app/features/farm/presentation (animals, vaccinations, cooperatives, traceability, fields map, farm calendar, farm home, farm settings, providers: their titles and empty-state text)",
+    "content/en/help/catalogue.json (page descriptions)"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Ferme ?",
+    "title": "Savoir ce que chaque parcelle, chaque troupeau et chaque récolte vous ont coûté, et ce qu'ils ont rapporté",
+    "rule": "Une ferme ne sait si elle gagne de l'argent que lorsque chaque coût est noté là où il est né : la semence sur la parcelle, l'aliment dans l'enclos, la journée de travail sur la tâche.",
+    "why": "Ferme tient un seul registre de la terre et de ce qui s'y fait. Une campagne est une culture sur une parcelle. Un plan de culture est un modèle pour une culture : ses étapes de travail, ses intrants et son rendement attendu. Une bande est un troupeau, un bassin ou un enclos suivi jour après jour. Chaque coût arrive sur la campagne ou la bande où il est né, si bien que le bénéfice par parcelle ou par culture est une somme, pas une estimation.",
+    "steps": [
+      "Vous indiquez à Ferme ce que chaque ferme produit, puis vous ajoutez vos parcelles et vous dessinez la limite de chacune sur la carte.",
+      "Vous créez un plan de culture, puis vous démarrez une campagne à partir de ce plan sur une parcelle. Les étapes du plan deviennent des tâches datées, et ses intrants deviennent le budget.",
+      "À mesure que le travail se fait, vous saisissez qui l'a fait, ce qui a été appliqué et ce qui a été pesé. Les intrants sortent de votre magasin au coût.",
+      "La récolte devient des lots que vous pouvez tracer, et la comptabilité montre ce que chaque parcelle, culture et hectare a rapporté après tous les coûts."
+    ],
+    "forYou": {
+      "any": "{name} voit ce qui est prévu, ce qui est en retard et ce que chaque parcelle a coûté à ce jour, sur {places}, en {currency}.",
+      "farming": "Vous cultivez, vous élevez des volailles ou des poissons, vous gardez du bétail, ou vous achetez à des petits exploitants. Ferme suit chacune de ces activités comme vous travaillez déjà, de la parcelle ou de l'enclos jusqu'à l'acheteur, et vous dit où l'argent est passé.",
+      "wholesale": "Si vous achetez la production de producteurs pour la revendre, les pages des producteurs sous contrat pèsent chaque livraison, remettent aussitôt un reçu au producteur et lui paient ce que sa production a rapporté, moins les intrants que vous avez avancés.",
+      "restaurant": "Si vous cultivez pour votre propre cuisine, la traçabilité d'un lot montre d'où venait la production, pour que vous puissiez répondre à un client ou à un inspecteur."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Dessiner une fois la limite de chaque parcelle, pour que la surface et le coût à l'hectare soient toujours justes.",
+        "example": "Ferme mixte · Ibadan"
+      },
+      {
+        "for": "farming",
+        "text": "Démarrer une campagne de maïs à partir d'un plan de culture et laisser les étapes de travail apparaître comme des tâches datées.",
+        "example": "Ferme de maïs · Kaduna"
+      },
+      {
+        "for": "farming",
+        "text": "Placer une bande de poussins d'un jour, saisir chaque jour l'aliment et les morts, et voir le coût de chaque oiseau vendu.",
+        "example": "Élevage de volailles · Abeokuta"
+      },
+      {
+        "for": "wholesale",
+        "text": "Peser les livraisons des petits exploitants à un point de collecte et payer chaque producteur en fin de mois.",
+        "example": "Acheteur de cacao · Kumasi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Montrer à un client où ont poussé les tomates de son assiette, du lot à la parcelle.",
+        "example": "Restaurant de la ferme à la table · Nairobi"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/farm/fields",
+      "question": "Pourquoi utiliser la carte des parcelles ?",
+      "title": "Voir chaque parcelle sur une seule carte, colorée selon ce que vous voulez savoir",
+      "why": "Une parcelle est un morceau de terre avec une limite dessinée. La carte les montre toutes à la fois et les colore par culture, par stade de croissance, par problème ou par vigueur satellite (à quel point la culture paraît verte et saine vue d'en haut). Une parcelle sans limite est dans la liste mais pas sur la carte.",
+      "steps": [
+        "Vous dessinez la limite de chaque parcelle sur sa propre page. La surface est calculée pour vous.",
+        "Vous ouvrez la carte et choisissez comment la colorer : culture, stade, problème ou vigueur satellite.",
+        "Vous ouvrez une parcelle pour voir sa culture et ce qui s'y passe. Une parcelle sans campagne s'affiche en jachère, c'est-à-dire au repos."
+      ],
+      "forYou": {
+        "any": "{name} peut embrasser toute une ferme d'un coup d'œil et voir quelles parcelles demandent une visite en premier.",
+        "farming": "Colorez par problème après une semaine de mauvaise pluie pour trouver les parcelles à parcourir d'abord. Colorez par stade à la plantation pour voir lesquelles sont encore nues."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Colorer la carte par problème pour trouver les parcelles où des ravageurs ou des maladies ont été signalés.",
+          "example": "Ferme maraîchère · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Colorer par culture pour voir combien de terre est sous chaque culture cette campagne.",
+          "example": "Ferme céréalière · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Colorer par vigueur satellite pour repérer une zone qui va moins bien que ses voisines.",
+          "example": "Ferme de riz · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/farm/fields/list",
+      "question": "Pourquoi enregistrer chaque parcelle ?",
+      "title": "Chaque parcelle a une limite, un sol et un historique de ce qui y a poussé",
+      "rule": "Les coûts et les rendements n'ont de sens qu'à l'hectare, et un hectare n'est juste que si la parcelle est mesurée, pas devinée.",
+      "why": "La page d'une parcelle contient la limite que vous avez dessinée, la surface mesurée à côté de celle du titre foncier, le sol, l'irrigation et le statut de la terre : en propriété, en bail ou en location. Une analyse de sol se compare à ses objectifs et à celle de l'an dernier. Retirer une parcelle conserve toutes les campagnes qu'elle a portées.",
+      "steps": [
+        "Vous appuyez sur Nouvelle parcelle, vous la nommez et vous choisissez sa ferme, son sol et son statut. Pour une terre en bail, vous saisissez ce qu'elle coûte et l'unité sur laquelle c'est facturé.",
+        "Vous dessinez la limite angle par angle, ou vous importez un fichier, ou vous utilisez des points relevés à pied sur la parcelle.",
+        "Clafina calcule la surface et vous dit si la limite en chevauche une autre.",
+        "Vous ajoutez des analyses de sol au fil des ans et vous les comparez."
+      ],
+      "forYou": {
+        "any": "{name} a une seule fiche par morceau de terre, et le coût de son bail est imputé aux cultures qui y poussent.",
+        "farming": "Parcourez la limite avec un téléphone et importez les points. Votre coût à l'hectare utilise alors la vraie surface, pas celle d'un vieux papier."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ajouter une parcelle en bail avec son loyer annuel, pour que le loyer entre dans le coût de cette culture.",
+          "example": "Ferme · Eldoret"
+        },
+        {
+          "for": "farming",
+          "text": "Garder côte à côte les analyses de sol de l'an dernier et de cette année avant de choisir un engrais.",
+          "example": "Ferme de manioc · Ogun"
+        },
+        {
+          "for": "farming",
+          "text": "Constater que deux parcelles se chevauchent sur la carte et corriger la limite avant que la surface serve aux coûts.",
+          "example": "Petite exploitation · Morogoro"
+        }
+      ]
+    },
+    {
+      "page": "/farm/crop-plans",
+      "question": "Pourquoi créer un plan de culture ?",
+      "title": "Un plan de culture est la recette d'une culture, avec son coût et sa marge attendue",
+      "why": "Un plan de culture liste les étapes de travail d'une culture (quand chacune commence en jours après la plantation, combien de temps elle dure), les intrants que chaque étape utilise avec leur coût, et le rendement et le prix que vous attendez. À partir de là, Clafina calcule le coût, le rendement et la marge à l'hectare. Modifier un plan enregistre une nouvelle version, et les campagnes déjà démarrées gardent la version avec laquelle elles ont commencé.",
+      "steps": [
+        "Vous choisissez la culture et vous nommez le plan, avec le rendement à l'hectare en tonnes et le prix actuel à la tonne.",
+        "Vous ajoutez une étape pour chaque travail et, sur chaque étape, les semences, l'engrais ou les produits chimiques qu'elle utilise.",
+        "Vous enregistrez le plan et vous voyez son coût, son rendement et sa marge à l'hectare.",
+        "Une fois la culture récoltée sur quelques campagnes, le rendement affiché est votre propre moyenne."
+      ],
+      "forYou": {
+        "any": "{name} peut comparer la marge à l'hectare de chaque culture avant de choisir ce qu'il plante.",
+        "farming": "Créez le plan une fois pour le maïs, les tomates ou le manioc, puis démarrez une campagne à partir de lui sur n'importe quelle parcelle. Chaque parcelle reçoit les mêmes étapes, dans le bon ordre, avec les bons intrants."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Comparer la marge à l'hectare de deux cultures avant de décider laquelle planter sur une nouvelle parcelle.",
+          "example": "Ferme · Abuja"
+        },
+        {
+          "for": "farming",
+          "text": "Noter la préparation du sol, la plantation, le désherbage et la récolte comme des étapes, chacune avec ses jours et son coût.",
+          "example": "Ferme de maïs · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Augmenter le prix dans un plan quand le marché bouge, et voir comment la marge change pour les nouvelles campagnes.",
+          "example": "Ferme maraîchère · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/seasons",
+      "question": "Qu'est-ce qu'une campagne ?",
+      "title": "Une campagne est une culture sur une parcelle, avec tout ce qui y est fait et dépensé",
+      "rule": "On ne peut pas savoir ce qu'une culture a rapporté si chaque coût n'est pas rattaché à la culture à laquelle il était destiné.",
+      "why": "Une campagne applique un plan de culture à une parcelle pour les hectares que vous plantez. Elle porte un budget par ligne de coût, les tâches, les intrants, la main-d'œuvre et la récolte. Prévu et réel montre, pour chaque ligne de coût, ce que vous aviez prévu, ce que vous avez dépensé et ce qui reste. Clôturer la campagne une fois la récolte faite fige sa valeur.",
+      "steps": [
+        "Vous choisissez la parcelle, les hectares, le plan de culture et la variété, et vous nommez la campagne.",
+        "Vous saisissez le jour de plantation, la récolte attendue et le responsable.",
+        "Vous vérifiez le budget et vous démarrez la campagne. Les étapes du plan deviennent des tâches à partir du jour de plantation.",
+        "Vous suivez le prévu et le réel, et vous demandez les intrants que le magasin ne couvre pas. Vous pouvez décaler le jour de plantation et ses tâches suivent.",
+        "Vous clôturez la campagne après la récolte."
+      ],
+      "forYou": {
+        "any": "{name} voit, pour chaque culture en terre, combien a été dépensé par rapport au budget et combien il reste.",
+        "farming": "Si les pluies commencent tard, décalez le jour de plantation et chaque tâche suit. Si le magasin manque d'engrais, vous pouvez demander ce qui manque dans une seule demande d'achat en brouillon."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Démarrer une campagne à partir d'un plan et voir le budget par ligne de coût avant de dépenser quoi que ce soit.",
+          "example": "Ferme · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Décaler de deux semaines le jour de plantation quand les pluies sont en retard, et laisser chaque tâche suivre.",
+          "example": "Ferme de maïs · Zaria"
+        },
+        {
+          "for": "farming",
+          "text": "Appuyer sur Demander ce qui manque pour préparer une demande d'achat des semences et de l'engrais que le magasin n'a pas.",
+          "example": "Ferme de riz · Mwea"
+        }
+      ]
+    },
+    {
+      "page": "/farm/tasks",
+      "question": "Pourquoi saisir le travail et qui l'a fait ?",
+      "title": "Saisir qui a travaillé, combien, et ce qu'ils ont gagné, pour que la paie et le coût concordent",
+      "rule": "Les gens sont payés pour le travail fait, et le coût d'une culture doit inclure la main-d'œuvre qui y est entrée. Un seul enregistrement peut servir aux deux.",
+      "why": "Une tâche est un travail sur une parcelle : ce qui doit être fait, le type de travail et les jours. Elle est payée à la journée, à l'heure ou à la pièce (une pièce est ce que vous comptez : un sac, un casier ou un rang). Vous saisissez les jours, les heures ou les pièces de chaque ouvrier, et une personne valide le travail. La main-d'œuvre est alors imputée une fois à la campagne et prête pour la paie.",
+      "steps": [
+        "Les tâches issues du plan d'une campagne apparaissent d'elles-mêmes. Pour un autre travail, vous créez une nouvelle tâche et vous choisissez comment elle est payée.",
+        "Le jour même, vous appuyez sur Travailler sur et vous ajoutez chaque personne avec les jours, les heures ou les pièces qu'elle a faits.",
+        "Chaque ligne est chiffrée au tarif de la tâche. Si la validation est activée, elle attend l'approbation d'une personne.",
+        "À la validation, la main-d'œuvre est imputée à la campagne et des lignes de paie sont créées pour le cycle de paie mensuel."
+      ],
+      "forYou": {
+        "any": "{name} ne paie plus depuis un cahier. Les lignes de paie viennent de ce qui a été saisi et validé.",
+        "farming": "Payez les cueilleurs au casier et les désherbeurs au rang. Un ouvrier journalier peut figurer dans la liste du personnel sans jamais se connecter."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Saisir le travail d'une journée avec les heures de chacun, puis le valider pour qu'il arrive à la paie.",
+          "example": "Ferme · Ilorin"
+        },
+        {
+          "for": "farming",
+          "text": "Payer les cueilleurs de thé au kilo cueilli à un tarif convenu, et voir le mois de chacun sur une seule liste.",
+          "example": "Plantation de thé · Kericho"
+        },
+        {
+          "for": "farming",
+          "text": "Changer un tarif pour la semaine prochaine en sachant que rien de ce qui est déjà saisi ne bouge.",
+          "example": "Ferme horticole · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/calendar",
+      "question": "Pourquoi utiliser le calendrier de la ferme ?",
+      "title": "Voir ce qui est prévu et ce qui est fait sur chaque parcelle, jour après jour",
+      "why": "Le calendrier réunit sur une seule page, jour par jour, le travail de chaque parcelle. Les étapes de vos campagnes y apparaissent dès qu'une campagne démarre, ainsi que les tâches que vous créez à la main. Il montre ce qui est prévu et ce qui est terminé, si bien qu'une tâche en retard se repère facilement.",
+      "steps": [
+        "Vous démarrez une campagne, et ses étapes de travail arrivent dans le calendrier à partir du jour de plantation.",
+        "Vous ajoutez toute tâche supplémentaire, comme un traitement après un rapport de dépistage.",
+        "Vous regardez une semaine ou un mois pour voir ce dont chaque parcelle a besoin et qui y travaille."
+      ],
+      "forYou": {
+        "any": "{name} peut planifier le travail de la semaine et voir les conflits avant qu'ils arrivent.",
+        "farming": "Un traitement issu d'un rapport de dépistage entre au calendrier comme une tâche, si bien qu'un traitement ne reste jamais dans un cahier."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Regarder la semaine prochaine pour voir quelles parcelles demandent du travail et combien de personnes il faut.",
+          "example": "Ferme · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Mettre un traitement au calendrier après avoir vérifié la météo et les jours restant avant la récolte.",
+          "example": "Ferme maraîchère · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Ouvrir un mois en retard pour voir quelles étapes prévues n'ont jamais été faites.",
+          "example": "Ferme céréalière · Arusha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/scouting",
+      "question": "Pourquoi signaler les ravageurs et les maladies ?",
+      "title": "Signaler ce que vous trouvez sur la parcelle, et le traiter en connaissance de cause",
+      "rule": "Un traitement sur une culture doit tenir compte de la météo, du stock que vous avez et des jours restant avant la récolte. Les vérifier d'abord évite un traitement gâché ou une culture invendable.",
+      "why": "Le dépistage, c'est parcourir les parcelles pour chercher des ravageurs, des maladies et des dégâts. Un rapport nomme la parcelle, ce que c'est, la gravité et la part de la parcelle touchée, et y joint une photo. Les rapports s'affichent sur la carte. Quand vous choisissez un produit, Clafina vérifie la météo du jour, le délai d'attente par rapport à la récolte prévue, le stock du magasin et le coût.",
+      "steps": [
+        "Vous signalez un constat sur une parcelle, avec une photo. Là où vos paramètres exigent des photos, un rapport reste en brouillon tant qu'il n'en a pas.",
+        "Vous ouvrez le rapport, vous choisissez un produit suggéré, ou un autre, et vous appuyez sur Vérifier.",
+        "Vous voyez la météo, le délai d'attente, le stock et le coût, puis vous mettez le traitement au calendrier.",
+        "Quand le traitement est saisi, le rapport s'affiche comme traité, et vous le clôturez avec une note."
+      ],
+      "forYou": {
+        "any": "{name} a une trace datée de chaque problème trouvé et de ce qui a été fait.",
+        "farming": "Un délai d'attente est le nombre de jours qu'une culture doit attendre après un traitement avant d'être récoltée. La vérification le montre par rapport à votre récolte prévue avant que vous traitiez."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Photographier un ravageur au bord d'une parcelle et le signaler depuis votre téléphone.",
+          "example": "Ferme · Ogbomosho"
+        },
+        {
+          "for": "farming",
+          "text": "Vérifier un fongicide par rapport à la météo de demain avant de le mettre au calendrier.",
+          "example": "Ferme de tomates · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Voir sur la carte quelles parcelles ont des rapports ouverts avant que le responsable commence sa tournée.",
+          "example": "Ferme de fleurs coupées · Naivasha"
+        }
+      ]
+    },
+    {
+      "page": "/farm/inputs-applied",
+      "question": "Pourquoi noter ce que vous appliquez ?",
+      "title": "Chaque semence, engrais et traitement mis sur une parcelle est noté, avec qui et quand",
+      "rule": "Ce que vous mettez sur une culture influe sur sa sécurité, son coût et sur le fait qu'un acheteur la prenne ou non. Un registre clair répond à un auditeur ou à un acheteur sans recherche.",
+      "why": "Une application est l'enregistrement d'un produit mis sur une parcelle : en quelle quantité, sur combien d'hectares, par quelle méthode, par qui et quand. Elle sort du magasin de la ferme au coût et est imputée à la campagne. La météo du moment est conservée avec. Un produit avec un délai d'attente bloque la récolte de cette campagne jusqu'à la fin du délai.",
+      "steps": [
+        "Vous saisissez une application : la campagne, le produit, la quantité, les hectares et la méthode.",
+        "Vous indiquez qui l'a appliquée et vous cochez l'équipement de protection porté.",
+        "Le produit sort du magasin au coût et est imputé à la campagne.",
+        "Une application avec un équipement manquant, un applicateur non formé, une dose hors étiquette ou une culture pour laquelle le produit n'est pas homologué s'affiche comme À vérifier. Elle reste dans le registre."
+      ],
+      "forYou": {
+        "any": "{name} peut exporter chaque application pour un auditeur dans un fichier de tableur.",
+        "farming": "Votre acheteur demande ce qui a été traité sur un lot. Le registre répond d'après la parcelle, la date et le produit, pas de mémoire."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Exporter chaque application de la campagne dans un fichier de tableur pour un auditeur.",
+          "example": "Ferme d'export · Mombasa"
+        },
+        {
+          "for": "farming",
+          "text": "Saisir un épandage d'engrais avec les hectares couverts et voir son coût arriver sur la campagne.",
+          "example": "Ferme de maïs · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Passer en revue les applications marquées À vérifier, et corriger la formation ou l'équipement manquant.",
+          "example": "Ferme maraîchère · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/harvest",
+      "question": "Pourquoi peser la récolte en lots ?",
+      "title": "Chaque récolte devient un lot que vous pouvez tracer de la parcelle à l'acheteur",
+      "rule": "Un acheteur qui trouve un problème doit savoir de quelle parcelle, de quel traitement et de quel magasin vient un lot. Sans lots, toute la récolte est sous suspicion.",
+      "why": "Un lot est la récolte d'une campagne, d'un jour et d'une catégorie, reçue en stock sous son propre numéro. Vous pesez chaque chargement, vous notez son humidité et sa catégorie, vous saisissez la perte au séchage, vous libérez le lot pour la vente une fois qu'il est assez sec, et vous notez qui l'a acheté. La traçabilité d'un lot montre d'où il vient et où il est allé.",
+      "steps": [
+        "Vous saisissez chaque chargement pesé avec la lecture de la balance, l'humidité et la catégorie. Les chargements de la même campagne, du même jour et de la même catégorie vont dans un seul lot.",
+        "Pendant que le lot sèche, vous saisissez le poids actuel ou la perte, et l'humidité.",
+        "Quand il est assez sec, vous le libérez pour la vente. Un lot dont l'humidité dépasse celle de libération fixée dans vos paramètres ne peut pas encore être libéré.",
+        "Quand il est vendu, vous saisissez l'acheteur et les kilos sur la facture ou la commande."
+      ],
+      "forYou": {
+        "any": "{name} sait quelle part de chaque lot est en stock, libérée et vendue.",
+        "farming": "Si une parcelle a été traitée et que son délai d'attente n'est pas fini, récolter vous avertit, ou est refusé si vos paramètres l'imposent. Séchez le grain, libérez-le, puis vendez-le, et chaque étape est au registre.",
+        "wholesale": "Demandez le numéro de lot à votre fournisseur. Sa traçabilité montre la parcelle, la campagne et le stockage."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Peser des chargements à l'entrée de la parcelle et les voir ajoutés au lot du jour.",
+          "example": "Ferme · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Garder un lot de maïs jusqu'à ce qu'il sèche sous l'humidité que vous avez fixée, puis le libérer pour la vente.",
+          "example": "Ferme de maïs · Makurdi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Noter quel acheteur a pris quel lot, pour qu'une réclamation mène droit à la parcelle.",
+          "example": "Négociant en céréales · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/batches",
+      "question": "Pourquoi suivre une bande jour après jour ?",
+      "title": "Un troupeau, un bassin ou un enclos est suivi chaque jour, pour savoir ce que son élevage a coûté",
+      "why": "Une bande est un groupe d'oiseaux, de poissons ou d'animaux placés ensemble à partir d'une réception de marchandises, dans un même bâtiment, bassin ou enclos. Vous saisissez chaque jour l'aliment, l'eau, le poids d'un échantillon et les morts éventuelles, vous administrez les doses selon le calendrier, et pour les pondeuses vous classez les œufs. L'aliment et les médicaments sortent du magasin au coût et sont imputés à la bande. À la fin, vous la clôturez ou vous la vendez en stock, à son coût à ce jour.",
+      "steps": [
+        "Vous placez une bande à partir d'une réception de marchandises comptabilisée : le type, la race, le nombre, le bâtiment, le bassin ou l'enclos et le jour.",
+        "Vous choisissez un calendrier de vaccination et l'aliment. Les doses du calendrier arrivent à échéance.",
+        "Chaque jour, vous saisissez le relevé : aliment consommé, eau, poids d'un échantillon et morts éventuelles avec leur cause.",
+        "À la fin, vous clôturez la bande ou vous la vendez. Une bande dans un délai d'attente après un médicament ne peut pas être vendue."
+      ],
+      "forYou": {
+        "any": "{name} voit l'aliment, les médicaments et les pertes par bande, et non mélangés dans un seul total de la ferme.",
+        "farming": "Un délai d'attente est le temps après un médicament pendant lequel l'animal ou ses œufs ne doivent pas être vendus. Clafina bloque la vente jusqu'à sa fin. Les œufs d'une pondeuse pendant ce temps vont dans un stock qui n'est pas destiné à la vente."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Placer une bande à partir de la réception de marchandises, pour que le coût des poussins soit le coût de départ de la bande.",
+          "example": "Élevage de volailles · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Saisir depuis votre téléphone l'aliment et les morts de chaque jour, et voir le coût de chaque oiseau se construire.",
+          "example": "Élevage de poulets de chair · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Classer les œufs chaque soir, et voir la production des pondeuses par rapport à l'aliment consommé.",
+          "example": "Élevage de pondeuses · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Clôturer un bassin de poissons après la récolte et voir ce qu'il a coûté au kilo.",
+          "example": "Pisciculture · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/animals",
+      "question": "Pourquoi enregistrer un animal ?",
+      "title": "Enregistrer un à un les animaux qui comptent, et laisser les troupeaux en bandes",
+      "why": "Un troupeau n'a pas besoin de boucles, mais une vache, une chèvre ou un porc reproducteur compte à lui seul. Un animal a ici une boucle, une espèce, une race, un sexe, une date de naissance, son troupeau, ses parents (père et mère) et des notes. Vous pouvez filtrer les animaux par statut.",
+      "steps": [
+        "Vous enregistrez un animal avec sa boucle, par exemple JOS-C-0041, et son espèce.",
+        "Vous ajoutez la race, le sexe, la date de naissance, le troupeau, et son père et sa mère si vous les connaissez.",
+        "Vous ouvrez sa page pour voir ses doses et ses notes, et vous filtrez la liste par statut."
+      ],
+      "forYou": {
+        "any": "{name} tient une fiche pour chaque animal qui compte, et aucune pour ceux qui ne comptent pas.",
+        "farming": "Notez le père et la mère à la naissance d'un veau, et une lignée est au dossier quand vous vendez ou achetez des animaux plus tard."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Enregistrer un taureau et son troupeau avec une boucle, et noter chaque veau avec son père et sa mère.",
+          "example": "Ranch bovin · Jos"
+        },
+        {
+          "for": "farming",
+          "text": "Tenir un registre de reproduction des chèvres avec les dates de naissance et les parents.",
+          "example": "Élevage de chèvres · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Filtrer les animaux par statut pour voir lesquels sont encore à la ferme.",
+          "example": "Élevage de porcs · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/vaccinations",
+      "question": "Pourquoi tenir un calendrier de vaccination ?",
+      "title": "Chaque dose est au calendrier, et aucun animal n'est vendu avant l'heure",
+      "rule": "Un animal qui a reçu un médicament ne peut pas être vendu sans risque pendant un nombre de jours précis. Une trace datée de chaque dose est ce qui garde la viande, le lait et les œufs sûrs à la vente.",
+      "why": "Un calendrier dit quelles doses une race exige et quand. Placer une bande met au calendrier les doses de sa race. La liste montre chaque dose, à quoi elle sert (une bande ou un animal), quand elle est due, si elle est en retard et la date jusqu'à laquelle la vente est bloquée, appelée délai d'attente. Vous saisissez la date d'administration, avec la quantité prélevée au magasin si vous en avez utilisé.",
+      "steps": [
+        "Vous créez le calendrier de chaque race, avec chaque dose et son échéance.",
+        "Placer une bande ou enregistrer un animal met les doses dans la liste comme dues.",
+        "Vous administrez la dose et vous saisissez quand, et la quantité prélevée au magasin. Ou vous la marquez comme sautée.",
+        "Le délai d'attente s'affiche dans la colonne Vente, et la vente est bloquée jusqu'à sa fin."
+      ],
+      "forYou": {
+        "any": "{name} voit ce qui est dû et ce qui est en retard, dans l'ordre, sur toute la ferme.",
+        "farming": "Un troupeau de poulets de chair a son propre jeu de doses à ses propres jours. Les doses en retard s'affichent en premier, si bien qu'aucune n'est oubliée."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ouvrir la liste des doses dues cette semaine et les administrer dans l'ordre.",
+          "example": "Élevage de volailles · Abeokuta"
+        },
+        {
+          "for": "farming",
+          "text": "Saisir une dose avec le vaccin pris au magasin, pour que le stock et le coût restent justes.",
+          "example": "Ferme laitière · Nakuru"
+        },
+        {
+          "for": "farming",
+          "text": "Constater qu'une bande est encore dans un délai d'attente, et retenir la vente pour les jours restants.",
+          "example": "Élevage de porcs · Ibadan"
+        }
+      ]
+    },
+    {
+      "page": "/farm/outgrowers",
+      "question": "Pourquoi enregistrer les producteurs sous contrat ?",
+      "title": "Les petits exploitants qui produisent pour vous, avec ce qu'ils ont promis et ce que vous avez avancé",
+      "why": "Un producteur sous contrat est un petit exploitant qui cultive pour vous. Un programme les regroupe : culture, prix au kilo, période et mode de paiement. Vous enregistrez chaque producteur avec les kilos attendus. S'il a besoin de semences ou d'engrais, vous lui avancez des intrants, qui seront ensuite déduits de ses gains. Au-delà de sa limite, une avance attend une approbation avant que quoi que ce soit sorte du magasin.",
+      "steps": [
+        "Vous créez un programme, puis vous y enregistrez chaque producteur : culture, kilos attendus, prix au kilo et mode de paiement.",
+        "Si un producteur a besoin d'intrants, vous les lui avancez. Une avance au-delà de sa limite attend une approbation.",
+        "Ses livraisons sont pesées à un point de collecte, et chaque reçu va à son dossier.",
+        "À la fin de la période, un lot de paiements lui verse sa production moins les avances ouvertes."
+      ],
+      "forYou": {
+        "any": "{name} sait combien chaque producteur a promis, livré et doit.",
+        "farming": "Si vous achetez à des petits exploitants, avancer des semences à un producteur est normal. Ici c'est suivi, donc déduit de son paiement, des plus anciennes aux plus récentes, et jamais oublié.",
+        "wholesale": "Voyez chaque programme comme votre base d'approvisionnement : qui livrera quoi, à quel prix, et combien vous avez déjà investi en eux."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Enregistrer un producteur avec les kilos attendus et le prix convenu pour la campagne.",
+          "example": "Acheteur de cacao · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Avancer de l'engrais à un producteur et le voir déduit de son prochain paiement.",
+          "example": "Transformateur de manioc · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Regrouper des producteurs dans un programme avec un seul prix au kilo et une seule période de livraison.",
+          "example": "Négociant en sésame · Gombe"
+        }
+      ]
+    },
+    {
+      "page": "/farm/collection-points",
+      "question": "Pourquoi peser à un point de collecte ?",
+      "title": "Peser chaque livraison là où les producteurs l'apportent, et remettre aussitôt un reçu au producteur",
+      "rule": "Un producteur fait confiance à l'acheteur quand le poids est noté devant lui. Un reçu sur place met fin à la plupart des litiges avant qu'ils naissent.",
+      "why": "Un point de collecte est l'endroit où les producteurs apportent leur production. Pour chaque livraison, vous choisissez le producteur et le point, vous saisissez la lecture de la balance et la catégorie, et vous appuyez sur Établir le reçu. Le producteur reçoit un reçu aussitôt. Une livraison au-dessus de l'humidité fixée dans vos paramètres est refusée et ne vaut rien.",
+      "steps": [
+        "Vous ajoutez un point de collecte et vous le choisissez à l'arrivée de la livraison.",
+        "Vous choisissez le producteur, vous saisissez la lecture de la balance et la catégorie, et vous appuyez sur Établir le reçu.",
+        "Le producteur reçoit un reçu, et le poids compte pour le prochain lot de paiements."
+      ],
+      "forYou": {
+        "any": "{name} a chaque livraison pesée au registre, par producteur, lieu et jour.",
+        "farming": "Une livraison trop humide est refusée par la règle que vous avez fixée, pas selon l'avis de celui qui est à la balance."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Peser une livraison et remettre le reçu avant que le producteur reparte.",
+          "example": "Centre d'achat · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Refuser une livraison trop humide et le dire, la lecture sous les yeux du producteur.",
+          "example": "Poste d'achat de céréales · Kaduna"
+        },
+        {
+          "for": "wholesale",
+          "text": "Comparer ce que chaque point de collecte a reçu cette semaine.",
+          "example": "Acheteur de produits agricoles · Kisumu"
+        }
+      ]
+    },
+    {
+      "page": "/farm/payment-runs",
+      "question": "Pourquoi payer les producteurs par lot ?",
+      "title": "Payer chaque producteur ce que sa production a rapporté, moins les intrants que vous avez avancés",
+      "why": "Un lot de paiements calcule, pour un programme et une période, ce qui est dû à chaque producteur : ses livraisons au prix convenu, moins ses avances ouvertes, des plus anciennes aux plus récentes. Vous vérifiez le lot et vous l'approuvez, et une facture en brouillon est créée dans Dettes fournisseurs (la partie de Clafina pour ce que vous devez) pour chaque producteur prêt à être payé.",
+      "steps": [
+        "Vous préparez un lot : vous choisissez le programme et la période.",
+        "La production de chaque producteur moins ses avances ouvertes est calculée. Un producteur sans coordonnées bancaires approuvées est retenu, pas écarté.",
+        "Vous vérifiez le lot et vous appuyez sur Approuver le lot.",
+        "Une facture en brouillon est créée dans Dettes fournisseurs pour chaque producteur, prête à payer. Si un producteur doit plus qu'il n'a livré, le reste est reporté sur le lot suivant."
+      ],
+      "forYou": {
+        "any": "{name} paie beaucoup de petits producteurs à partir d'un seul lot vérifié au lieu d'une liste dans un cahier.",
+        "farming": "Les producteurs voient ce qu'ils ont gagné et ce qui a été retenu pour les intrants. Une campagne courte ne les laisse pas endettés pour toujours : le solde est reporté et affiché."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Préparer le lot du mois et vérifier le total de chaque producteur avant d'approuver.",
+          "example": "Acheteur de cacao · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Reprendre une avance de semences sur la première livraison d'un producteur, la plus ancienne avance d'abord.",
+          "example": "Transformateur de manioc · Ibadan"
+        },
+        {
+          "for": "wholesale",
+          "text": "Trouver les producteurs sans coordonnées bancaires, leur demander leur compte et l'ajouter sur leur bénéficiaire.",
+          "example": "Acheteur de noix de cajou · Ilorin"
+        }
+      ]
+    },
+    {
+      "page": "/farm/cooperatives",
+      "question": "Pourquoi enregistrer une coopérative ?",
+      "title": "Une coopérative vend ensemble et partage l'argent selon ce que chaque membre a livré",
+      "why": "Une coopérative regroupe la production de ses membres en une seule vente et partage l'argent selon ce que chacun a livré. Une vente groupée est partagée selon les kilos livrés par chaque membre, moins les intrants que chacun doit, et la page montre le calcul. Vous pouvez fixer un prélèvement sur la vente groupée, une part gardée pour la coopérative, et lier la coopérative à un programme. Le matériel partagé est noté sur sa page.",
+      "steps": [
+        "Vous créez la coopérative : son nom, sa ferme, son programme et son prélèvement.",
+        "Vous ajoutez chaque membre parmi vos producteurs enregistrés.",
+        "Vous saisissez une vente groupée. La page montre le calcul et ce que les membres reçoivent au kilo.",
+        "Chaque membre voit ce qu'il a livré et ce qu'il doit en intrants."
+      ],
+      "forYou": {
+        "any": "{name} peut montrer à chaque membre comment sa part a été calculée.",
+        "farming": "Un groupe de petits exploitants obtient un meilleur prix en vendant ensemble. Cette page rend le partage équitable et visible."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Saisir une vente groupée et montrer à chaque membre sa part, calculée d'après ses livraisons.",
+          "example": "Coopérative · Kumasi"
+        },
+        {
+          "for": "farming",
+          "text": "Fixer le prélèvement sur les ventes groupées que la coopérative garde pour ses frais.",
+          "example": "Groupement d'agriculteurs · Kisumu"
+        },
+        {
+          "for": "wholesale",
+          "text": "Acheter une seule fois à une coopérative plutôt qu'à quarante agriculteurs.",
+          "example": "Acheteur de produits agricoles · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/costs-profit",
+      "question": "Comment Ferme montre-t-elle le bénéfice ?",
+      "title": "Voir ce que chaque parcelle, culture, campagne et hectare a rapporté après tous les coûts",
+      "rule": "Une ferme n'est rentable que si ses coûts sont comptés là où ils sont nés, et non répartis également sur tout.",
+      "why": "La main-d'œuvre, les intrants, l'aliment, les médicaments, les machines et la terre atteignent chacun une campagne ou une bande une seule fois, là où ils sont engagés. Cette page les additionne. Vous pouvez regrouper par parcelle, culture, campagne, hectare ou ferme, choisir une période et comparer avec l'année précédente. Chaque ligne affiche la surface, les tonnes, le chiffre d'affaires, le coût, le résultat et la marge, et le coût par hectare et par tonne. Une campagne pas encore récoltée affiche une prévision à partir du rendement et du prix du plan, marquée comme projection.",
+      "steps": [
+        "Vous choisissez comment regrouper les chiffres et la période.",
+        "Vous pouvez cocher Comparer avec l'année précédente.",
+        "Vous lisez les lignes et vous comparez le coût par hectare et par tonne.",
+        "Vous pouvez exporter les chiffres dans un fichier CSV (un fichier de tableur)."
+      ],
+      "forYou": {
+        "any": "{name} voit quelle culture a payé et laquelle non, avec chaque coût compté.",
+        "farming": "Comparez le coût à la tonne de la même culture sur deux parcelles. L'écart désigne un coût sur lequel vous pouvez agir."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Regrouper par culture pour savoir quelle culture a rapporté le plus à l'hectare.",
+          "example": "Ferme mixte · Ibadan"
+        },
+        {
+          "for": "farming",
+          "text": "Comparer cette année avec la précédente pour la même parcelle, et voir quelle ligne de coût a augmenté.",
+          "example": "Ferme de maïs · Kaduna"
+        },
+        {
+          "for": "farming",
+          "text": "Exporter les chiffres pour les montrer à un prêteur ou à un associé.",
+          "example": "Exploitation commerciale · Nakuru"
+        }
+      ]
+    },
+    {
+      "page": "/farm/traceability",
+      "question": "Pourquoi créer une page de traçabilité ?",
+      "title": "Laisser un acheteur scanner un code et voir d'où vient sa production",
+      "rule": "Les acheteurs veulent de plus en plus une preuve de l'origine des aliments. Une page qu'ils ouvrent eux-mêmes inspire plus confiance qu'une affirmation.",
+      "why": "La traçabilité est ce que voit un acheteur quand il scanne le code QR (un code carré qu'un téléphone peut scanner) d'un lot. Vous choisissez les parties de la page qui sont montrées, vous ajoutez vos certifications, vous voyez un aperçu de l'étiquette et vous publiez. Seules les parties que vous avez activées sont publiées, et la limite d'une parcelle ne l'est jamais. Un lot peut être retiré plus tard, et sa page indique alors qu'il n'est plus valable.",
+      "steps": [
+        "Vous choisissez ce que la page montre et vous l'enregistrez.",
+        "Vous vérifiez l'aperçu de l'étiquette sur un lot. Une récolte crée un lot à prévisualiser.",
+        "Vous publiez la page. Elle indique la version et le jour sous Publié.",
+        "Pour retirer la page d'un lot, vous ouvrez le lot dans Récolte et lots."
+      ],
+      "forYou": {
+        "any": "{name} répond à la question de l'origine d'un produit par un seul scan, et ne montre que ce que vous avez choisi de montrer.",
+        "farming": "Vendez une culture haut de gamme avec son histoire : parcelle, campagne et stockage. L'acheteur n'a pas à vous croire sur parole.",
+        "restaurant": "Mettez la traçabilité sur un menu ou un chevalet de table pour les plats cultivés sur votre propre ferme."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Imprimer un code QR sur chaque sac pour qu'un acheteur voie la parcelle d'où il vient.",
+          "example": "Ferme de riz · Kigali"
+        },
+        {
+          "for": "farming",
+          "text": "Publier la traçabilité d'un lot d'exportation pour l'acheteur à l'étranger.",
+          "example": "Exportateur de sésame · Kano"
+        },
+        {
+          "for": "restaurant",
+          "text": "Montrer aux clients la ferme derrière les légumes du menu du jour.",
+          "example": "Restaurant · Nairobi"
+        }
+      ]
+    }
+  ]
+}

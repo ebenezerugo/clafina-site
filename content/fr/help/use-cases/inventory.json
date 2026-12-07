@@ -1,0 +1,240 @@
+{
+  "kind": "help-use-cases",
+  "module": "inventory",
+  "sources": [
+    "content/en/help/guides/inventory.json (see stock, reorder levels, transfers, counts, corrections, type transfers, stock classes)",
+    "content/en/help/catalogue.json (description of Inventory types)"
+  ],
+  "story": {
+    "question": "Pourquoi suivre le stock ici ?",
+    "title": "Savoir ce que vous avez, où c'est et pourquoi cela a changé",
+    "rule": "Le stock, c'est de l'argent posé sur une étagère. Une quantité que n'importe qui peut écraser sans raison est une quantité en laquelle personne ne peut avoir confiance.",
+    "why": "Le stock montre ce que détient chacun de vos emplacements et toutes les façons dont il change. Une quantité n'est jamais écrasée à la main. Chaque changement est un mouvement, avec le document qui l'a provoqué : une vente, une réception, un transfert, un inventaire ou une correction. Ainsi, quand un chiffre paraît faux, vous pouvez remonter jusqu'à la cause.",
+    "steps": [
+      "Vous ouvrez Niveaux de stock, choisissez un emplacement et voyez ce qui est en stock face au seuil de réapprovisionnement.",
+      "Le stock ne change que par des documents : les réceptions l'augmentent, les ventes le diminuent, les transferts le déplacent entre emplacements.",
+      "Vous comptez le rayon de temps en temps. Approuver un inventaire comptabilise une correction pour chaque ligne qui diffère, avec le motif que vous avez donné.",
+      "Quand le stock tombe à son seuil de commande, Clafina peut préparer les demandes d'achat pour que vous les relisiez."
+    ],
+    "forYou": {
+      "any": "{name} voit le stock de chacun des {places} et peut remonter de n'importe quel chiffre jusqu'au document qui l'explique.",
+      "retail": "Gardez les rayons de chaque magasin exacts, déplacez du stock de l'entrepôt vers les magasins, et soyez prévenu avant qu'un produit phare ne s'épuise.",
+      "wholesale": "Gardez l'entrepôt et les camionnettes inventoriés, et déplacez le stock de l'un à l'autre avec la trace de qui a envoyé et de qui a reçu.",
+      "restaurant": "Comptez la cuisine et le bar, et voyez quels ingrédients s'épuisent avant le service.",
+      "hotel": "Comptez les minibars, le linge et les réserves de cuisine, et voyez ce que chaque étage ou chaque réserve a consommé.",
+      "construction": "Déplacez les matériaux du dépôt vers chaque chantier, et comptez ce qui reste sur chacun.",
+      "healthcare": "Comptez les médicaments et les fournitures, et gardez ce qui est mis de côté ou abîmé à part de ce qui peut être délivré.",
+      "manufacturing": "Gardez à part les matières premières, les en-cours et les produits finis, et déplacez le stock de l'un à l'autre pour un motif.",
+      "farming": "Comptez ce qui est au magasin et en chambre froide, et envoyez la production au marché avec une trace."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Ouvrez l'historique d'un article pour voir chaque changement de son stock dans un emplacement, et le document derrière chacun.", "example": "Toute entreprise · Lagos" },
+      { "for": "any", "text": "Comptez un rayon en fin de mois, saisissez ce que vous trouvez et approuvez, pour que la comptabilité corresponde au rayon.", "example": "Magasin · Nairobi" },
+      { "for": "retail", "text": "Envoyez du stock de l'entrepôt vers un magasin, et réceptionnez-le sur place avec la quantité arrivée.", "example": "Détaillant · Accra" },
+      { "for": "wholesale", "text": "Définissez un seuil de réapprovisionnement pour chaque article et créez en une fois les demandes d'achat de tous ceux qui sont passés en dessous.", "example": "Distributeur · Onitsha" },
+      { "for": "restaurant", "text": "Passez en perte le stock avarié avec un motif, pour que le gaspillage apparaisse dans les chiffres.", "example": "Restaurant · Johannesburg" },
+      { "for": "healthcare", "text": "Sortez les marchandises abîmées du stock vendable, pour qu'elles ne soient jamais délivrées par erreur.", "example": "Pharmacie · Kigali" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/inventory/stock",
+      "question": "Comment voir mon stock ?",
+      "title": "Voir ce que détient chaque emplacement et comment il y est arrivé",
+      "rule": "On ne peut pas vendre, acheter ou compter ce qu'on ne voit pas.",
+      "why": "Niveaux de stock liste ce que détient chaque emplacement. Chaque ligne montre ce qui est en stock, le seuil de réapprovisionnement et le prix à cet endroit. Choisissez Historique sur une ligne pour voir chaque changement du stock de cet article dans cet emplacement, et le document qui l'a provoqué.",
+      "steps": [
+        "Vous ouvrez Niveaux de stock et choisissez l'emplacement.",
+        "Vous cherchez un article par nom ou par SKU, le code qui l'identifie.",
+        "Vous lisez ce qui est en stock face au seuil de réapprovisionnement.",
+        "Vous choisissez Historique sur une ligne pour voir chaque mouvement, et le document derrière."
+      ],
+      "forYou": {
+        "any": "{name} peut répondre combien il en a et où, sans parcourir les rayons.",
+        "retail": "Vérifiez le stock d'un magasin avant de promettre un article à un client.",
+        "wholesale": "Vérifiez l'entrepôt avant de confirmer une grosse commande.",
+        "restaurant": "Vérifiez ce qu'il y a en cuisine avant que le fournisseur appelle.",
+        "construction": "Vérifiez ce qu'il y a au dépôt avant d'envoyer un camion sur le chantier."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Cherchez un article et voyez ce que détient chaque emplacement.", "example": "Magasin · Lagos" },
+        { "for": "any", "text": "Ouvrez l'Historique pour comprendre pourquoi une quantité a baissé un jour dont personne ne se souvient.", "example": "Société de négoce · Abuja" },
+        { "for": "retail", "text": "Dites à un client en caisse si l'autre magasin a sa pointure.", "example": "Magasin de chaussures · Nairobi" }
+      ]
+    },
+    {
+      "page": "/inventory/levels",
+      "question": "À quoi servent les seuils de réapprovisionnement ?",
+      "title": "Être prévenu quand racheter, et préparer la commande",
+      "rule": "Une rupture fait perdre des ventes. Acheter trop tôt immobilise de l'argent.",
+      "why": "Un seuil de réapprovisionnement est la quantité à laquelle vous voulez racheter. Pour chaque article dans chaque emplacement, vous définissez un minimum, un niveau de sécurité, un seuil de commande et une quantité à commander. Chaque ligne indique alors où elle en est : en rupture de stock, sous le minimum, sous le niveau de sécurité, au seuil de commande ou correcte.",
+      "steps": [
+        "Vous ouvrez Seuils de réapprovisionnement. Les fiches de stock sont listées face à leurs seuils, les pires d'abord.",
+        "Vous cochez des articles et appuyez sur Définir les seuils, puis vous saisissez les quatre chiffres, chacun au moins aussi élevé que le précédent.",
+        "Vous appuyez sur Commander ce qui manque. Vous voyez ce qui serait commandé pour chaque emplacement et à peu près ce que cela coûte.",
+        "Vous appuyez sur Créer, et une demande d'achat en brouillon est créée pour chaque emplacement. Rien ne part chez un fournisseur : un acheteur la relit et la transmet."
+      ],
+      "forYou": {
+        "any": "{name} cesse de découvrir qu'un article est épuisé quand un client le demande.",
+        "retail": "Fixez des seuils plus hauts pour les articles qui partent vite, et laissez le système préparer la commande de la semaine.",
+        "wholesale": "Fixez des seuils pour chaque article à l'entrepôt, pour que les achats démarrent avant qu'un client soit refusé.",
+        "restaurant": "Fixez des seuils pour les produits de base comme l'huile et le riz, pour que la cuisine ne s'arrête jamais faute de ceux-ci.",
+        "healthcare": "Fixez des seuils pour les médicaments essentiels, pour voir tôt une pénurie."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Définissez un seuil de réapprovisionnement sur chaque article qui se vend chaque semaine, puis créez les demandes d'achat d'une seule pression.", "example": "Magasin · Lagos" },
+        { "for": "wholesale", "text": "Triez les pires d'abord et achetez ce qui est épuisé avant tout le reste.", "example": "Distributeur · Aba" },
+        { "for": "healthcare", "text": "Définissez un niveau de sécurité sur les médicaments essentiels pour avoir le temps de recommander.", "example": "Pharmacie · Nairobi" },
+        { "for": "restaurant", "text": "Créez chaque jeudi une demande d'achat pour les articles bas du bar.", "example": "Bar · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/transfers",
+      "question": "Pourquoi utiliser des transferts entre emplacements ?",
+      "title": "Déplacer du stock d'un emplacement à un autre, avec une trace aux deux bouts",
+      "rule": "Du stock qui quitte un emplacement doit arriver dans un autre, ou quelqu'un doit dire où il est passé.",
+      "why": "Un transfert envoie du stock d'un de vos emplacements vers un autre. Pendant le trajet, il est compté, mais il ne peut pas être vendu : personne ne vend donc ce qui est en route. À l'autre bout, quelqu'un le réceptionne et dit combien est arrivé. Ce qui manque est soit laissé en route pour l'instant, soit passé en perte comme perdu en transit.",
+      "steps": [
+        "Vous appuyez sur Nouveau transfert et choisissez d'où il part et où il va, et le jour où il est attendu.",
+        "Vous ajoutez ce qui est envoyé et la quantité de chaque article.",
+        "Vous appuyez sur Enregistrer et envoyer. Si vos paramètres demandent une approbation, il attend, et vous appuyez sur Envoyer une fois qu'il est approuvé.",
+        "À l'autre bout, quelqu'un appuie sur Réceptionner et dit qui a compté et combien de chaque article est arrivé.",
+        "Vous dites ce qu'il advient de ce qui manque."
+      ],
+      "forYou": {
+        "any": "{name} voit le stock en transit, donc il n'est ni compté deux fois ni vendu par erreur.",
+        "retail": "Réapprovisionnez chaque magasin depuis l'entrepôt, et sachez le jour même si un carton n'est pas arrivé.",
+        "wholesale": "Chargez les camionnettes depuis l'entrepôt avec une trace de ce que chacune transporte.",
+        "construction": "Déplacez les matériaux du dépôt vers un chantier, et notez ce qui y est arrivé.",
+        "restaurant": "Déplacez du stock de la cuisine centrale vers chaque succursale."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envoyez vingt cartons à une autre succursale et réceptionnez-les sur place avec la quantité arrivée.", "example": "Société de négoce · Lagos" },
+        { "for": "retail", "text": "Enregistrez deux cartons manquants dans un magasin et passez-les en perte comme perdus en transit.", "example": "Détaillant · Nairobi" },
+        { "for": "construction", "text": "Déplacez du ciment du dépôt vers un chantier en notant le transporteur et le véhicule.", "example": "Entrepreneur · Kumasi" },
+        { "for": "restaurant", "text": "Réapprovisionnez trois succursales depuis la cuisine centrale chaque matin.", "example": "Chaîne de restaurants · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/counts",
+      "question": "Pourquoi faire des inventaires ?",
+      "title": "Compter le rayon et remettre la comptabilité d'équerre",
+      "rule": "Dans toute entreprise, du stock se perd, s'abîme et se compte mal. Un inventaire est la façon dont la comptabilité rattrape le rayon.",
+      "why": "Un inventaire compare ce que dit la comptabilité avec ce qu'il y a vraiment en rayon. Vous le commencez devant le rayon, donc le chiffre de la comptabilité est figé à ce moment-là. Vous saisissez ce que vous comptez. Quand vous approuvez l'inventaire, une correction est comptabilisée pour chaque ligne qui diffère, avec le motif que vous avez donné. On ne peut pas l'annuler.",
+      "steps": [
+        "Vous appuyez sur Lancer un inventaire, et choisissez où, ce qu'il faut compter et pourquoi, par exemple un inventaire de fin de mois.",
+        "Vous appuyez sur Commencer le comptage quand vous êtes devant le rayon.",
+        "Vous saisissez ce que vous comptez sur chaque ligne, ou vous utilisez Compter sur un téléphone pour passer d'un article à l'autre.",
+        "Vous enregistrez vos comptages, puis vous appuyez sur Approuver. Une correction est comptabilisée pour chaque ligne qui diffère."
+      ],
+      "forYou": {
+        "any": "{name} peut trouver où le stock disparaît, et remettre sa comptabilité d'équerre.",
+        "retail": "Comptez un magasin après la fermeture et voyez quels articles ont disparu.",
+        "wholesale": "Comptez l'entrepôt allée par allée en fin de mois.",
+        "restaurant": "Comptez le bar et le magasin sec avant la clôture du mois.",
+        "healthcare": "Comptez les médicaments et voyez les écarts avant une inspection."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Faites un inventaire de fin de mois et approuvez-le pour que chaque correction porte son motif.", "example": "Magasin · Lagos" },
+        { "for": "retail", "text": "Comptez sur un téléphone en parcourant les rayons, puis approuvez au bureau.", "example": "Supermarché · Nairobi" },
+        { "for": "wholesale", "text": "Comptez une zone de l'entrepôt par semaine au lieu de fermer une journée.", "example": "Distributeur · Onitsha" }
+      ]
+    },
+    {
+      "page": "/inventory/adjustment-requests",
+      "question": "Pourquoi demander avant de corriger le stock ?",
+      "title": "Une correction à la main demande un motif, et parfois une deuxième personne",
+      "rule": "Changer un chiffre de stock à la main est la façon dont on cache les erreurs et les vols. Cela doit laisser une trace.",
+      "why": "Vous pouvez corriger une quantité en disant quelle elle est, ou combien ajouter ou retirer, avec un motif. Le volet montre ce que le système détient et ce qu'il détiendra après. Si vos paramètres l'exigent, la correction attend les approbateurs, et la quantité ne change que lorsqu'ils sont d'accord.",
+      "steps": [
+        "Dans Niveaux de stock, vous choisissez Ajuster la quantité sur la ligne de l'article.",
+        "Vous dites que la quantité est, ou ajoutez ou retirez, et vous choisissez un motif.",
+        "Vous appuyez sur Enregistrer la correction, ou sur Demander la correction quand il faut d'abord la demander.",
+        "Vous suivez la demande dans Demandes d'ajustement."
+      ],
+      "forYou": {
+        "any": "Chez {name}, chaque changement de stock à la main a un motif à côté et, si besoin, l'accord d'une deuxième personne.",
+        "retail": "Passez en perte un article abîmé avec le motif, pour que la démarque apparaisse dans les chiffres.",
+        "restaurant": "Passez en perte chaque soir la nourriture avariée avec un motif.",
+        "healthcare": "Passez en perte un médicament périmé avec son motif.",
+        "wholesale": "Corrigez une erreur de comptage, avec l'approbation d'un responsable."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Retirez deux unités cassées avec le motif abîmé.", "example": "Magasin · Lagos" },
+        { "for": "any", "text": "Attendez que le responsable approuve une grosse correction avant que la quantité change.", "example": "Entrepôt · Abuja" },
+        { "for": "restaurant", "text": "Passez en perte un casier de tomates avariées en fin de journée.", "example": "Restaurant · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/type-transfers",
+      "question": "Qu'est-ce qu'un transfert entre types ?",
+      "title": "Faire passer des marchandises d'un type de stock à un autre sans changer leur valeur",
+      "rule": "Tout le stock d'un rayon ne peut pas être vendu. Des marchandises en attente de libération, abîmées ou gardées pour la production ne doivent pas être comptées comme vendables.",
+      "why": "Un type de stock est une sorte de stock, par exemple vendable, endommagé ou réservé à la production. Un transfert entre types fait passer des marchandises d'un emplacement d'un type à un autre, par exemple de en attente de libération à vendable, pour un motif que vous choisissez. Leur valeur ne change pas.",
+      "steps": [
+        "Vous appuyez sur Nouveau transfert entre types et choisissez l'emplacement, et le type d'où partent les marchandises et dans lequel elles sont reçues.",
+        "Vous ajoutez les articles et la quantité de chacun, avec le motif.",
+        "Vous appuyez sur Enregistrer en brouillon, puis sur Déplacer le stock.",
+        "Si vos paramètres demandent une approbation, le bouton indique Envoyer pour approbation et le transfert attend."
+      ],
+      "forYou": {
+        "any": "{name} ne vend que ce qui peut vraiment être vendu, et sait quand même ce qu'il détient dans les autres types.",
+        "retail": "Passez les articles retournés en endommagé jusqu'à leur inspection.",
+        "manufacturing": "Passez les matières dans le type réservé à la production.",
+        "healthcare": "Passez en vendable les marchandises en cours d'inspection une fois qu'elles sont validées.",
+        "wholesale": "Passez en vendable les marchandises arrivées en attente quand elles sont conformes."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Passez une livraison de en attente de libération à vendable après l'avoir vérifiée.", "example": "Magasin · Lagos" },
+        { "for": "retail", "text": "Passez un article retourné en endommagé pour qu'il ne soit pas vendu.", "example": "Détaillant · Nairobi" },
+        { "for": "manufacturing", "text": "Passez des matières en réservé à la production quand un travail commence.", "example": "Usine · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/types",
+      "question": "Que sont les types de stock ?",
+      "title": "Garder le stock vendable à part du stock qui ne peut pas être vendu",
+      "rule": "Un chiffre qui mélange bon et mauvais stock est un chiffre qui trompe.",
+      "why": "Les types de stock sont des sortes de stock, par exemple vendable, endommagé ou réservé à la production. Ils vous permettent de garder des marchandises dans vos emplacements sans les compter comme disponibles à la vente.",
+      "steps": [
+        "Vous voyez les types que votre entreprise utilise.",
+        "Le stock se trouve dans un seul type à chaque emplacement.",
+        "Vous utilisez un transfert entre types pour faire passer des marchandises d'un type à un autre."
+      ],
+      "forYou": {
+        "any": "{name} peut garder des marchandises abîmées ou en attente sans qu'elles soient proposées aux clients.",
+        "retail": "Gardez les retours abîmés à part de ce qui est en rayon.",
+        "manufacturing": "Gardez les matières destinées à la production à part des produits finis.",
+        "healthcare": "Gardez les marchandises bloquées à part de ce qui peut être délivré."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Gardez une livraison en attente de libération jusqu'à ce qu'elle soit vérifiée.", "example": "Magasin · Lagos" },
+        { "for": "retail", "text": "Gardez les retours en endommagé jusqu'à ce qu'une décision soit prise.", "example": "Détaillant · Nairobi" },
+        { "for": "manufacturing", "text": "Gardez les matières en réservé à la production.", "example": "Usine · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/classes",
+      "question": "Pourquoi compter plus souvent les articles de valeur ?",
+      "title": "Compter le plus souvent ce qui compte le plus",
+      "rule": "Une petite part des articles détient souvent l'essentiel de la valeur. Ces articles méritent plus d'attention que les autres.",
+      "why": "Les classes de stock classent les articles selon la valeur qui sort du stock, et indiquent lesquels doivent être comptés. Les articles qui comptent le plus sont comptés plus souvent, et les autres moins, pour que le temps de comptage aille là où est l'argent.",
+      "steps": [
+        "Vous ouvrez Classes de stock et voyez les articles classés selon la valeur qui sort du stock.",
+        "Vous voyez lesquels doivent être comptés.",
+        "Vous les comptez dans Inventaires."
+      ],
+      "forYou": {
+        "any": "{name} consacre son temps de comptage là où les pertes feraient le plus mal.",
+        "retail": "Comptez les articles chers chaque semaine et les articles bon marché chaque trimestre.",
+        "wholesale": "Comptez les lignes rapides et de grande valeur plus souvent que les lentes et bon marché.",
+        "manufacturing": "Comptez plus souvent les matières coûteuses."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Comptez chaque semaine les articles du haut du classement et laissez les plus lents pour la fin du trimestre.", "example": "Société de négoce · Lagos" },
+        { "for": "retail", "text": "Comptez les téléphones et les tablettes chaque semaine et les accessoires chaque mois.", "example": "Magasin d'électronique · Nairobi" },
+        { "for": "wholesale", "text": "Comptez d'abord, dans l'entrepôt, les lignes qui se vendent le mieux.", "example": "Distributeur · Aba" }
+      ]
+    }
+  ]
+}

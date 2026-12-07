@@ -1,0 +1,331 @@
+{
+  "kind": "help-use-cases",
+  "module": "accommodation",
+  "sources": [
+    "content/en/help/guides/accommodation.json (front desk, folios, room rack, housekeeping, rates, night audit, groups)",
+    "content/en/help/catalogue.json (accommodation pages and their descriptions, including Channels)"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Hébergement ?",
+    "title": "Le séjour d'un client, de l'arrivée au dernier débit, tenu au même endroit",
+    "rule": "Un client doit savoir ce qu'il doit, et un hôtel doit savoir qui est dans quelle chambre ce soir.",
+    "why": "Le pack hébergement s'adresse aux hôtels, aux maisons d'hôtes et aux locations courte durée. Il donne à la réception une liste de ceux qui arrivent et partent, un planning qui montre chaque chambre nuit par nuit, un ménage qui sait quelles chambres sont prêtes, et une seule note (un folio) pour chaque client, qui rassemble tous les débits. Les chambres et les séjours eux-mêmes se trouvent dans Réservations.",
+    "steps": [
+      "La réception liste les arrivées du jour et indique si chaque chambre est prête.",
+      "Vous enregistrez l'arrivée du client, et son folio s'ouvre.",
+      "Les débits du restaurant, du bar ou de la chambre arrivent sur le folio pendant son séjour.",
+      "Au départ, vous encaissez le paiement et vous soldez le folio, et l'audit de nuit clôture chaque journée."
+    ],
+    "forYou": {
+      "any": "{name} voit, sur {places}, qui est dans quelle chambre, ce que doit chaque client et quelles chambres sont prêtes.",
+      "hotel": "Votre journée se déroule à la réception. Les arrivées, les chambres encore à nettoyer, les notes ouvertes et la clôture de la nuit sont toutes réunies dans un seul pack.",
+      "property": "Une maison d'hôtes ou une location courte durée de quelques unités utilise le même planning des chambres et les mêmes folios, sans les services d'un grand hôtel.",
+      "events": "Un lieu avec des chambres pour ses invités peut réserver d'un coup toutes les chambres d'un groupe et facturer l'entreprise."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Enregistrez l'arrivée d'un client qui a une réservation et ouvrez son folio.",
+        "example": "Hôtel · Victoria Island, Lagos"
+      },
+      {
+        "for": "hotel",
+        "text": "Imputez un repas au restaurant à la chambre d'un client, par son numéro.",
+        "example": "Hôtel · Accra"
+      },
+      {
+        "for": "hotel",
+        "text": "Clôturez la journée avec l'audit de nuit et voyez quels folios doivent encore de l'argent.",
+        "example": "Hôtel · Nairobi"
+      },
+      {
+        "for": "property",
+        "text": "Déplacez un client de location courte durée vers un autre appartement quand le premier a une fuite.",
+        "example": "Location courte durée · Kigali"
+      },
+      {
+        "for": "events",
+        "text": "Réservez les chambres d'un groupe de conférence à partir d'une seule liste et facturez l'entreprise.",
+        "example": "Hôtel de conférences · Abuja"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/accommodation/front-desk",
+      "question": "Pourquoi utiliser la réception ?",
+      "title": "La réception montre qui arrive, qui est dans l'hôtel et qui part aujourd'hui",
+      "why": "Une réception a besoin d'une seule liste pour la journée. Cette page montre les arrivées du jour, les clients présents et ceux qui partent, avec une action pour chacun, pour que personne n'ait à consulter trois écrans pour trouver un client.",
+      "steps": [
+        "Vous ouvrez la réception et voyez les arrivées du jour, avec l'état de leur chambre.",
+        "Vous enregistrez l'arrivée d'un client et son folio s'ouvre.",
+        "Pour quelqu'un qui se présente sans réservation, vous appuyez sur Sans réservation et la nouvelle réservation commence aujourd'hui.",
+        "Pour une réservation un autre jour, vous appuyez sur Nouvelle réservation."
+      ],
+      "forYou": {
+        "any": "{name} commence chaque journée en sachant qui arrive, qui reste et qui part.",
+        "hotel": "Donnez d'abord la chambre au client dont la chambre est prête, et envoyez un message aux autres pendant que le ménage termine.",
+        "property": "Un hôte avec quelques unités voit les arrivées et les départs du jour dans une seule liste."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Enregistrez l'arrivée d'un client et voyez si sa chambre est prête.",
+          "example": "Hôtel · Westlands, Nairobi"
+        },
+        {
+          "for": "hotel",
+          "text": "Accueillez un client sans réservation qui demande une chambre pour ce soir.",
+          "example": "Maison d'hôtes · Kumasi"
+        },
+        {
+          "for": "property",
+          "text": "Voyez qui part ce matin, pour que le nettoyage puisse commencer.",
+          "example": "Location courte durée · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/room-rack",
+      "question": "Pourquoi utiliser le planning des chambres ?",
+      "title": "Le planning des chambres montre chaque chambre nuit par nuit, avec une barre pour chaque séjour",
+      "why": "Un planning est un tableau avec les chambres sur le côté et les nuits en haut. Chaque séjour est une barre sur ses nuits, et chaque date indique votre taux de remplissage. On voit d'un coup quelles chambres sont libres et où un séjour peut être déplacé.",
+      "steps": [
+        "Vous ouvrez le planning et parcourez les nuits.",
+        "Chaque séjour est une barre sur sa chambre ; le taux d'occupation s'affiche sous chaque date.",
+        "Vous déplacez un séjour vers une chambre libre en quelques clics.",
+        "Un déplacement est refusé quand un autre séjour occupe cette chambre ces nuits-là, et rien ne change. Les séjours sans chambre sont listés sous le planning."
+      ],
+      "forYou": {
+        "any": "{name} voit quelles chambres sont libres quelles nuits avant d'en promettre une.",
+        "hotel": "Déplacez un client vers une autre chambre quand la première a un défaut, sans surréservation.",
+        "property": "Voyez vos appartements nuit par nuit, pour combler facilement un creux entre deux séjours."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Trouvez une chambre libre pour deux nuits de plus pour un client qui veut rester plus longtemps.",
+          "example": "Hôtel · Lagos"
+        },
+        {
+          "for": "hotel",
+          "text": "Déplacez un séjour vers une autre chambre quand la climatisation tombe en panne.",
+          "example": "Hôtel · Accra"
+        },
+        {
+          "for": "property",
+          "text": "Donnez une chambre à un séjour qui n'en avait pas encore.",
+          "example": "Maison d'hôtes · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/housekeeping",
+      "question": "Pourquoi utiliser le ménage ?",
+      "title": "Le ménage dit à la réception quelles chambres sont prêtes pour le client suivant",
+      "why": "Une chambre ne peut pas être donnée à un client avant d'être nettoyée. Cette page montre chaque chambre comme sale, propre, contrôlée ou hors service, avec les nettoyages demandés et qui les fait, pour que la réception et le personnel de ménage travaillent avec la même liste.",
+      "steps": [
+        "Vous ouvrez la page et voyez chaque chambre avec son état.",
+        "Les nettoyages sont demandés et confiés à une personne.",
+        "Quand une chambre est nettoyée, son état change ; chaque changement est conservé avec son auteur.",
+        "Une chambre hors service demande un motif, et revient sale quand vous appuyez sur Remettre en service."
+      ],
+      "forYou": {
+        "any": "{name} cesse de téléphoner au personnel de ménage pour savoir si une chambre est prête.",
+        "hotel": "La réception voit une chambre passer à propre dès que c'est fait, et peut enregistrer l'arrivée du client qui attend.",
+        "property": "Un hôte qui a une femme de ménage pour plusieurs unités voit lesquelles sont prêtes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Voyez quelles chambres sont sales après les départs du matin.",
+          "example": "Hôtel · Abuja"
+        },
+        {
+          "for": "hotel",
+          "text": "Mettez une chambre hors service pour un robinet qui fuit, avec le motif.",
+          "example": "Hôtel · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Demandez un nettoyage dans une unité avant l'arrivée du client suivant.",
+          "example": "Location courte durée · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/folios",
+      "question": "Pourquoi tenir un folio pour chaque client ?",
+      "title": "Un folio est la note du client : chaque débit, chaque paiement et ce qui reste à régler",
+      "why": "Un folio est la note qui suit un client pendant son séjour. Il contient les nuitées, les débits des caisses et tout ce que vous ajoutez. Une ligne comptabilisée ne change jamais : une correction ajoute une ligne qui la contrepasse, pour que la note montre toujours ce qui s'est passé.",
+      "steps": [
+        "Le folio s'ouvre à l'arrivée du client.",
+        "Les nuitées, les débits de toute caisse qui impute à la chambre et les articles en plus s'y additionnent.",
+        "Le service et la taxe sont calculés sur chaque débit et affichés, jamais cachés dans le tarif.",
+        "Au départ, vous encaissez le paiement et vous le soldez."
+      ],
+      "forYou": {
+        "any": "{name} sait ce que doit chaque client avant qu'il arrive à la réception pour partir.",
+        "hotel": "Un dîner au restaurant est imputé à la chambre et arrive sur son folio. Une entreprise peut payer les nuitées pendant que le client paie le reste.",
+        "events": "Pour une entreprise qui paie le séjour d'un client, la part de l'entreprise devient une seule facture quand vous soldez."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Soldez un folio au départ et encaissez le paiement de ce qui reste à régler.",
+          "example": "Hôtel · Lagos"
+        },
+        {
+          "for": "hotel",
+          "text": "Corrigez un débit de minibar mal comptabilisé avec une ligne qui le contrepasse.",
+          "example": "Hôtel · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Facturez à une entreprise les nuitées d'un client pendant que le client paie le reste.",
+          "example": "Hôtel · Nairobi"
+        },
+        {
+          "for": "events",
+          "text": "Invalidez un folio sans ligne, avec un motif, quand une réservation est annulée.",
+          "example": "Lieu d'accueil · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/groups",
+      "question": "Pourquoi réserver des groupes ensemble ?",
+      "title": "Un groupe détient des chambres pour une entreprise ou un groupe de personnes et réserve chaque nom d'un seul coup",
+      "why": "Un groupe est un bloc de chambres détenu pour une entreprise, un mariage ou une équipe. Au lieu de faire chaque réservation à la main, vous saisissez la liste d'hébergement (les noms et les dates) et vous réservez toute la liste d'un coup, à partir des chambres que détient le bloc. Vous indiquez aussi ce que paie l'entreprise.",
+      "steps": [
+        "Vous créez le groupe et les chambres qu'il détient.",
+        "Vous ajoutez chaque nom à la liste d'hébergement ; une ligne dont vous ne voulez pas a une croix pour la retirer avant de réserver.",
+        "Vous réservez la liste. Toute la liste est réservée, ou rien.",
+        "Vous indiquez ce que paie l'entreprise : rien, les nuitées, ou tout sur la note de chaque client."
+      ],
+      "forYou": {
+        "any": "{name} réserve un groupe d'un seul coup et facture le bon payeur.",
+        "hotel": "Bloquez vingt chambres pour une conférence, ajoutez les noms à mesure que vous les recevez, et facturez à l'entreprise les nuitées seulement.",
+        "events": "Pour un mariage ou un voyage d'équipe, le groupe détient les chambres et chaque client a quand même sa propre note pour les extras."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Réservez d'un coup une liste d'hébergement de vingt noms.",
+          "example": "Hôtel · Abuja"
+        },
+        {
+          "for": "hotel",
+          "text": "Réglez une conférence pour que l'entreprise paie les nuitées et que les participants paient leurs extras.",
+          "example": "Hôtel · Nairobi"
+        },
+        {
+          "for": "events",
+          "text": "Réglez un groupe de mariage pour que chaque client paie sa propre note.",
+          "example": "Hôtel · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/rates",
+      "question": "Pourquoi régler les tarifs ici ?",
+      "title": "Un plan tarifaire fixe le prix de chaque type de chambre, puis les saisons et les dates spéciales le modifient",
+      "why": "Un tarif est ce que vous facturez pour une chambre pour une nuit. Un plan tarifaire fixe un tarif de base pour un type de chambre, puis les saisons, les week-ends et les dates spéciales le modifient. Un outil de simulation de prix montre chaque étape, pour que vous voyiez pourquoi une nuit coûte ce qu'elle coûte.",
+      "steps": [
+        "Vous fixez le tarif de base d'un type de chambre.",
+        "Vous ajoutez des saisons qui se répètent chaque année, même à cheval sur le nouvel an ; elles ne peuvent pas se chevaucher.",
+        "Vous ajoutez des variations de week-end et des dates spéciales ; une date spéciale avec un prix remplace tout ce qui précède pour cette nuit.",
+        "Vous simulez un prix pour une date et voyez chaque étape."
+      ],
+      "forYou": {
+        "any": "{name} peut expliquer pourquoi une nuit coûte ce qu'elle coûte.",
+        "hotel": "Facturez plus pendant la saison de décembre et pour un grand événement en ville, et moins pendant un mois creux.",
+        "property": "Une location courte durée fixe des prix de week-end et de jours fériés sans modifier chaque nuit."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ajoutez une haute saison qui se répète chaque décembre.",
+          "example": "Hôtel · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Fixez un prix pour la nuit d'un grand match dans la ville.",
+          "example": "Hôtel · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Simulez un prix pour un samedi d'août et voyez comment il a été calculé.",
+          "example": "Location courte durée · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/channels",
+      "question": "Pourquoi surveiller les canaux de réservation ?",
+      "title": "Les canaux montrent quelles plateformes de réservation vendent vos chambres et si chacune est à jour",
+      "why": "Un canal est une plateforme de réservation où vous vendez des chambres. Cette page les liste, montre ce que chacune a reçu comme information sur vos chambres et vos tarifs, et si elle est à jour par rapport à ce que vous détenez. Si une plateforme n'est pas à jour, vous le voyez avant qu'un client arrive dans une chambre vendue deux fois.",
+      "steps": [
+        "Vous ouvrez la page et voyez chaque canal sur lequel vous vendez.",
+        "Chacun montre ce qu'il a reçu en dernier et si cela correspond.",
+        "Vous regardez tout canal qui n'est pas à jour et vous le corrigez."
+      ],
+      "forYou": {
+        "any": "{name} sait que les chambres et les prix qu'une plateforme de réservation affiche sont ceux que vous détenez.",
+        "hotel": "Vérifiez après un changement de tarifs que chaque plateforme de réservation a le nouveau prix.",
+        "property": "Une location courte durée présente sur plusieurs sites voit si chacun a les mêmes nuits ouvertes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Vérifiez qu'une plateforme de réservation affiche les chambres que vous avez libres ce soir.",
+          "example": "Hôtel · Nairobi"
+        },
+        {
+          "for": "hotel",
+          "text": "Voyez qu'un changement de tarif est arrivé sur tous les sites.",
+          "example": "Hôtel · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Repérez un site qui n'est pas à jour avant qu'un client réserve deux fois la même nuit.",
+          "example": "Maison d'hôtes · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/night-audit",
+      "question": "Pourquoi lancer l'audit de nuit ?",
+      "title": "L'audit de nuit clôture une journée d'activité et remet les notes en ordre",
+      "why": "Un audit de nuit est le contrôle de fin de journée que fait tout hôtel. Il comptabilise une nuitée pour chaque client présent, marque les clients qui ne sont pas venus (les no-shows), et compte les folios qui doivent encore de l'argent. Une journée n'est clôturée qu'une fois, et une nuitée n'est jamais comptabilisée deux fois sur le même folio.",
+      "steps": [
+        "Vous ouvrez l'audit de nuit pour la journée.",
+        "Il comptabilise une nuitée pour chaque client présent.",
+        "Il marque les no-shows et compte les folios encore à régler.",
+        "Vous clôturez la journée."
+      ],
+      "forYou": {
+        "any": "{name} commence chaque matin avec les notes de la veille justes et la journée clôturée.",
+        "hotel": "Lancez l'audit après l'arrivée des derniers clients, pour que le jour suivant s'ouvre proprement.",
+        "property": "Un hôte avec plusieurs unités comptabilise la nuit de chaque séjour en une seule étape."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Clôturez la journée et comptabilisez les nuitées de tous les clients présents.",
+          "example": "Hôtel · Abuja"
+        },
+        {
+          "for": "hotel",
+          "text": "Marquez les no-shows en fin de nuit et voyez quels folios doivent encore de l'argent.",
+          "example": "Hôtel · Accra"
+        },
+        {
+          "for": "property",
+          "text": "Clôturez la journée pour un bloc d'appartements en une seule étape.",
+          "example": "Appartements meublés · Dubai"
+        }
+      ]
+    }
+  ]
+}

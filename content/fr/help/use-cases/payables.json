@@ -1,0 +1,240 @@
+{
+  "kind": "help-use-cases",
+  "module": "payables",
+  "sources": [
+    "content/en/help/guides/payables.json (enter a bill, held bills, pay suppliers, post a payment, recurring bills, supplier statements, received not billed)",
+    "content/en/help/catalogue.json (descriptions of Payables overview and What is due)"
+  ],
+  "story": {
+    "question": "Pourquoi gérer les factures fournisseurs ici ?",
+    "title": "Payer ce que vous devez, une seule fois, au bon fournisseur, pour des marchandises réellement reçues",
+    "rule": "Une facture ne doit être payée que si elle est réelle, juste et pas déjà payée. Le rapprochement entre ce que vous avez commandé, ce qui est arrivé et ce qui a été facturé empêche l'argent de partir par erreur.",
+    "why": "Dettes fournisseurs, c'est ce que vous devez aux fournisseurs et comment c'est payé. La facture d'un fournisseur est contrôlée par rapport à ce que vous avez commandé et à ce que vous avez reçu, ce qu'on appelle un rapprochement à trois voies. Si les trois concordent, la facture est comptabilisée et due. Sinon, elle est bloquée jusqu'à ce que quelqu'un décide. Rien n'arrive dans votre comptabilité tant qu'une facture n'est pas approuvée et comptabilisée.",
+    "steps": [
+      "Vous saisissez la facture du fournisseur, à partir d'un document ou de la réception de marchandises concernée.",
+      "Vous la soumettez. Avec une politique d'approbation, un approbateur donne d'abord son accord.",
+      "Vous la comptabilisez. Elle est rapprochée de la commande et de la réception : si elle concorde, elle est due ; sinon, elle est bloquée.",
+      "Vous voyez ce qui arrive à échéance et vous payez les factures, en totalité ou en partie. Les paiements partent en approbation comme votre politique le prévoit.",
+      "Chaque facture apparaît comme partiellement payée ou payée une fois le paiement comptabilisé."
+    ],
+    "forYou": {
+      "any": "{name} sait ce qu'il doit, à qui et pour quand, en {currency}, et ne paie que des factures contrôlées.",
+      "retail": "Payez le fournisseur de chaque marque selon ses conditions, et soyez sûr de payer du stock qui est bien arrivé.",
+      "wholesale": "Payez de nombreux fournisseurs en un seul lot, avec les factures dues cette semaine déjà cochées.",
+      "restaurant": "Payez les fournisseurs de produits frais le jour où chaque facture arrive à échéance, et configurez le loyer comme une facture qui se répète.",
+      "hotel": "Payez les fournisseurs de nourriture, de blanchisserie et de maintenance, avec des factures récurrentes pour les charges fixes.",
+      "construction": "Payez les fournisseurs de matériaux et les sous-traitants selon ce qui a été livré, avec un blocage sur toute facture qui ne concorde pas.",
+      "healthcare": "Payez les fournisseurs de médicaments selon leurs conditions, après contrôle par rapport à ce qui a été reçu.",
+      "manufacturing": "Payez les fournisseurs de matières premières selon ce qui a été reçu, et voyez les marchandises arrivées mais pas encore facturées.",
+      "education": "Payez les fournisseurs pour les achats de chaque trimestre, avec des factures récurrentes pour les coûts fixes."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Saisir la facture d'un fournisseur et la laisser se rapprocher de la commande et de la réception avant qu'elle soit comptabilisée.", "example": "Entreprise · Lagos" },
+      { "for": "any", "text": "Configurer le loyer mensuel comme une facture récurrente qui s'émet d'elle-même pour approbation.", "example": "Boutique · Nairobi" },
+      { "for": "wholesale", "text": "Cocher toutes les factures dues cette semaine et payer plusieurs fournisseurs à la fois, un paiement chacun.", "example": "Distributeur · Onitsha" },
+      { "for": "construction", "text": "Bloquer une facture qui compte plus de ciment que ce qui est arrivé, et régler l'écart avec le fournisseur.", "example": "Entrepreneur · Abuja" },
+      { "for": "restaurant", "text": "Comparer le relevé d'un fournisseur à votre comptabilité avant la fin du mois.", "example": "Restaurant · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/payables/overview",
+      "question": "Que montre la vue d'ensemble des dettes fournisseurs ?",
+      "title": "Voir ce que vous devez, ce qui arrive à échéance et les factures à payer en premier",
+      "rule": "Une entreprise qui ne sait pas ce qu'elle doit paiera en retard, ou paiera deux fois.",
+      "why": "La vue d'ensemble montre ce que vous devez aux fournisseurs, ce qui arrive à échéance et les factures à payer en premier. Vous pouvez en partir pour payer les fournisseurs, avec les factures dues dans la semaine déjà cochées.",
+      "steps": [
+        "Vous ouvrez la vue d'ensemble et vous lisez ce qui est dû et ce qui est en retard.",
+        "Vous appuyez sur Payer les fournisseurs pour partir de toutes les factures dues.",
+        "Vous ouvrez n'importe quel chiffre pour voir les factures qui le composent."
+      ],
+      "forYou": {
+        "any": "{name} voit ses dettes envers les fournisseurs avant de planifier la trésorerie de la semaine.",
+        "wholesale": "Voyez quels fournisseurs doivent être payés cette semaine pour que l'approvisionnement continue.",
+        "restaurant": "Voyez ce qui arrive à échéance avant la prochaine grosse livraison.",
+        "construction": "Voyez ce qui est dû aux fournisseurs avant que le prochain acompte soit dû par le client."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Commencer le lundi par la vue d'ensemble pour voir ce qui arrive à échéance cette semaine.", "example": "Société de négoce · Lagos" },
+        { "for": "wholesale", "text": "Voir les factures en retard les plus anciennes et payer d'abord ces fournisseurs.", "example": "Distributeur · Onitsha" },
+        { "for": "construction", "text": "Planifier les paiements de la semaine par rapport à la trésorerie qui va rentrer.", "example": "Entrepreneur · Nairobi" }
+      ]
+    },
+    {
+      "page": "/payables/bills",
+      "question": "Pourquoi saisir les factures ici ?",
+      "title": "La facture d'un fournisseur devient une dette que vous pouvez voir, contrôler et payer",
+      "rule": "La facture d'un fournisseur est une créance sur votre argent. Vous devez la comparer à ce que vous avez commandé et reçu avant de l'accepter.",
+      "why": "Une facture fournisseur enregistre ce que le fournisseur dit que vous lui devez. Elle montre le rapprochement à trois voies ligne par ligne : ce qui a été commandé, reçu et facturé, et tout écart de prix. Si elle concorde, elle est comptabilisée et due. Sinon, elle est bloquée. Remplir depuis un fichier peut lire pour vous une photo ou un fichier de la facture.",
+      "steps": [
+        "Vous appuyez sur Nouvelle facture fournisseur, ou sur Facturer sur la réception de marchandises concernée.",
+        "Vous choisissez le fournisseur et vous saisissez son numéro de facture tel qu'il est imprimé sur sa facture.",
+        "Vous vérifiez les dates. L'échéance vient des conditions du fournisseur.",
+        "Vous ajoutez ce qui est facturé : articles ou prestations, quantité, prix unitaire et taxe.",
+        "Vous appuyez sur Enregistrer et soumettre. Puis, avec une politique d'approbation, elle est approuvée. Vous appuyez sur Comptabiliser, et elle est rapprochée et due."
+      ],
+      "forYou": {
+        "any": "Chez {name}, une facture qui ne concorde pas avec la commande et la réception est bloquée, et n'est donc pas payée à l'aveugle.",
+        "retail": "Facturez depuis la réception de marchandises de chaque livraison, pour que la facture soit déjà rapprochée de ce qui est arrivé.",
+        "wholesale": "Comptabilisez de nombreuses factures par jour, le rapprochement étant fait pour vous.",
+        "restaurant": "Saisissez la facture de chaque livraison et voyez les variations de prix par rapport à vos commandes.",
+        "construction": "Rapprochez chaque facture de matériaux du bon de livraison compté sur le chantier."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Photographier la facture d'un fournisseur et utiliser Remplir depuis un fichier pour démarrer la saisie.", "example": "Boutique · Nairobi" },
+        { "for": "any", "text": "Facturer une livraison depuis sa réception de marchandises, pour que les quantités et les prix viennent de la commande.", "example": "Société de négoce · Lagos" },
+        { "for": "wholesale", "text": "Voir un écart de prix sur la ligne de rapprochement, et le contester auprès du fournisseur avant de comptabiliser.", "example": "Distributeur · Aba" },
+        { "for": "restaurant", "text": "Saisir la facture hebdomadaire des produits frais et la comparer à ce qui a été reçu.", "example": "Restaurant · Accra" }
+      ]
+    },
+    {
+      "page": "/payables/recurring-bills",
+      "question": "En quoi les factures récurrentes aident-elles ?",
+      "title": "Une facture qui arrive tous les mois s'émet toute seule",
+      "rule": "Des factures comme le loyer arrivent le même jour à chaque période. Personne ne devrait avoir à se souvenir de les saisir.",
+      "why": "Une facture récurrente est un échéancier qui émet la facture d'un fournisseur à chacune de ses dates. Une fois approuvée, elle continue. Vous choisissez ce qui arrive à chaque facture : la laisser en brouillon pour la vérifier, la soumettre pour approbation, ou l'approuver et la comptabiliser. Des mots comme le mois dans une ligne sont remplacés à chaque date.",
+      "steps": [
+        "Vous appuyez sur Nouvelle facture fournisseur récurrente, vous choisissez le fournisseur et vous ajoutez les lignes.",
+        "Vous fixez la fréquence, la date de départ et la date de fin.",
+        "Vous choisissez ce qui arrive à chaque facture : brouillon, soumise pour approbation, ou approuvée et comptabilisée.",
+        "Vous appuyez sur Afficher les prochaines dates pour les vérifier, puis sur Enregistrer en brouillon.",
+        "Vous appuyez sur Soumettre pour approbation. Une autre personne que vous l'approuve. À partir de là, elle émet une facture à chaque date."
+      ],
+      "forYou": {
+        "any": "{name} ne manque jamais une facture permanente, et ne saisit jamais deux fois la même.",
+        "retail": "Configurez le loyer de chaque magasin comme une facture récurrente.",
+        "restaurant": "Configurez le loyer, internet et la location d'équipement pour qu'ils se répètent chaque mois.",
+        "hotel": "Configurez les factures fournisseurs régulières qui se répètent.",
+        "property": "Configurez les loyers et les contrats de maintenance qui se répètent."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Configurer le loyer du bureau pour qu'il émette une facture le premier de chaque mois et parte en approbation.", "example": "Société · Lagos" },
+        { "for": "retail", "text": "Configurer le loyer de chacune de trois boutiques comme des factures récurrentes distinctes.", "example": "Détaillant · Nairobi" },
+        { "for": "restaurant", "text": "Faire émettre en brouillon, pour vérification, la facture mensuelle de location d'équipement.", "example": "Restaurant · Accra" }
+      ]
+    },
+    {
+      "page": "/payables/due",
+      "question": "Pourquoi surveiller ce qui est à payer ?",
+      "title": "Payer le jour dit, ni avant ni après",
+      "rule": "Payer en retard abîme la confiance d'un fournisseur. Payer trop tôt prend une trésorerie dont vous pourriez avoir besoin.",
+      "why": "À payer liste chaque facture encore due avec son échéance, et celles qui sont en retard. Vous y payez les factures en totalité ou en partie. Un paiement est fait pour chaque fournisseur et envoyé comme votre politique d'approbation le prévoit.",
+      "steps": [
+        "Vous ouvrez À payer et vous voyez chaque facture encore due.",
+        "Vous appuyez sur Payer sur une facture, ou sur Payer les fournisseurs pour partir des factures dues dans la semaine, cochées.",
+        "Vous choisissez d'où payer, le jour et le moyen de paiement.",
+        "Vous cochez les factures à solder. Vous pouvez modifier la colonne À payer pour un paiement partiel, et saisir toute remise ou taxe retenue.",
+        "Vous ajoutez la référence et vous appuyez sur Payer le fournisseur. Enregistrer en brouillons n'envoie rien."
+      ],
+      "forYou": {
+        "any": "{name} paie ses fournisseurs selon un plan, pas dans la panique.",
+        "wholesale": "Payez de nombreux fournisseurs à la fois le jour du paiement.",
+        "restaurant": "Payez les fournisseurs dont les factures arrivent à échéance cette semaine, et reportez les autres.",
+        "construction": "Payez un fournisseur en partie maintenant et le reste quand le client paie."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Payer une facture en partie maintenant et le reste le mois prochain.", "example": "Société de négoce · Lagos" },
+        { "for": "wholesale", "text": "Faire un paiement du vendredi avec toutes les factures dues dans la semaine cochées.", "example": "Distributeur · Onitsha" },
+        { "for": "any", "text": "Enregistrer des paiements en brouillons pour les revoir avec le propriétaire avant que rien ne soit envoyé.", "example": "Boutique · Nairobi" }
+      ]
+    },
+    {
+      "page": "/payables/exceptions",
+      "question": "Pourquoi certaines factures sont-elles bloquées ?",
+      "title": "Une facture qui ne concorde pas attend qu'une personne décide",
+      "rule": "Une facture pour plus que ce que vous avez reçu, à un prix plus élevé, ou en double, doit être arrêtée avant qu'elle vous coûte de l'argent.",
+      "why": "Factures bloquées liste les factures que le rapprochement retient. Une facture est bloquée si son prix dépasse celui auquel les marchandises ont été reçues, si elle facture plus que ce qui est arrivé, ou si une autre facture a le même numéro, ou la même date et le même total. Vous ouvrez la facture pour voir le rapprochement ligne par ligne, puis vous l'acceptez avec une raison d'au moins cinq caractères, ou vous la corrigez.",
+      "steps": [
+        "Vous ouvrez Factures bloquées. Des onglets les classent par type de blocage, avec les nombres.",
+        "Vous lisez pourquoi une facture est bloquée.",
+        "Vous ouvrez la facture pour voir le rapprochement ligne par ligne, si vous avez besoin de vérifier.",
+        "Vous choisissez Accepter le prix, Accepter la quantité ou Pas un doublon, et vous donnez une raison.",
+        "Vous comptabilisez la facture. Elle passe maintenant que le blocage est levé."
+      ],
+      "forYou": {
+        "any": "Chez {name}, personne ne peut payer une facture qui ne concorde pas sans écrire pourquoi.",
+        "wholesale": "Repérez les hausses de prix des fournisseurs qui n'ont pas été convenues.",
+        "construction": "Repérez les factures pour plus de matériaux que ce que le chantier a reçu.",
+        "restaurant": "Repérez une facture saisie deux fois pour la même livraison."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Constater qu'une facture a le même numéro qu'une facture déjà comptabilisée, et la marquer comme doublon.", "example": "Société de négoce · Lagos" },
+        { "for": "wholesale", "text": "Accepter un prix plus élevé après confirmation du nouveau tarif par le fournisseur, la raison étant notée.", "example": "Distributeur · Aba" },
+        { "for": "construction", "text": "Refuser une facture de quarante sacs de ciment quand trente sont arrivés.", "example": "Entrepreneur · Nairobi" }
+      ]
+    },
+    {
+      "page": "/payables/received-not-billed",
+      "question": "Qu'est-ce que le reçu non facturé ?",
+      "title": "Des marchandises que vous avez et que le fournisseur n'a pas encore facturées",
+      "rule": "Les marchandises dans votre réserve sont une dette avant même que la facture arrive. Si vous les omettez, vous croirez devoir moins que ce que vous devez.",
+      "why": "Reçu non facturé liste les marchandises que les fournisseurs ont livrées et pas facturées, par ancienneté, et compare le total à votre grand livre. Il vous dit pour quoi vous serez bientôt facturé, et quels fournisseurs tardent à envoyer leurs factures.",
+      "steps": [
+        "Vous ouvrez Reçu non facturé et vous voyez les marchandises arrivées sans facture.",
+        "Vous les lisez par ancienneté, pour voir lesquelles sont les plus anciennes.",
+        "Vous comparez le total à votre grand livre.",
+        "Vous demandez au fournisseur de facturer, ou vous saisissez la facture quand elle arrive."
+      ],
+      "forYou": {
+        "any": "{name} connaît ses vraies dettes, y compris ce que les fournisseurs n'ont pas encore facturé.",
+        "wholesale": "Voyez quels fournisseurs ont livré sans facturer, et relancez-les.",
+        "manufacturing": "Sachez quelles matières vous détenez pour lesquelles vous ne devez pas encore de facture.",
+        "construction": "Sachez ce qui est arrivé sur les chantiers avant que la facture du fournisseur arrive."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Regarder les plus anciennes marchandises reçues et téléphoner au fournisseur pour sa facture.", "example": "Société de négoce · Lagos" },
+        { "for": "any", "text": "Comparer le total au grand livre en fin de mois.", "example": "Boutique · Nairobi" },
+        { "for": "wholesale", "text": "Voir les livraisons de tout un mois qui ne sont toujours pas facturées.", "example": "Distributeur · Onitsha" }
+      ]
+    },
+    {
+      "page": "/payables/statement-checks",
+      "question": "Pourquoi vérifier les relevés des fournisseurs ?",
+      "title": "Rapprocher la version du fournisseur de ce que vous devez de la vôtre",
+      "rule": "Deux comptabilités devraient concorder. Quand ce n'est pas le cas, quelqu'un s'est trompé, et mieux vaut le trouver avant de payer.",
+      "why": "Le relevé d'un fournisseur est sa liste de factures, de paiements et d'avoirs. Vous le téléversez sous forme de tableur enregistré en CSV et la page montre, ligne par ligne, ce qui concorde, ce qui diffère et ce que l'un des deux seulement a.",
+      "steps": [
+        "Vous appuyez sur Vérifier un relevé et vous choisissez le fournisseur.",
+        "Vous ajoutez son relevé sous forme de fichier CSV, une ligne par facture, paiement ou avoir.",
+        "Vous dites quelle colonne est quoi.",
+        "Vous lisez ce qui concorde, ce qui diffère et ce que l'un des deux seulement a."
+      ],
+      "forYou": {
+        "any": "{name} trouve les factures manquantes et les paiements non enregistrés avant de payer le solde.",
+        "wholesale": "Vérifiez vos principaux fournisseurs en fin de mois, avant de les payer.",
+        "restaurant": "Comparez le relevé d'un fournisseur de produits frais à vos livraisons.",
+        "construction": "Comparez le relevé d'un fournisseur de matériaux à ce que chaque chantier a reçu."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Téléverser le relevé d'un fournisseur et trouver un paiement qu'il n'a pas enregistré.", "example": "Société de négoce · Lagos" },
+        { "for": "wholesale", "text": "Trouver une facture que le fournisseur liste et que vous n'avez jamais reçue.", "example": "Distributeur · Onitsha" },
+        { "for": "restaurant", "text": "Trouver un avoir que vous n'aviez pas encore saisi.", "example": "Restaurant · Accra" }
+      ]
+    },
+    {
+      "page": "/payables/payments",
+      "question": "Comment enregistrer un paiement à un fournisseur ?",
+      "title": "Dire quelles factures un paiement solde, pour que la comptabilité et le fournisseur concordent",
+      "rule": "Un paiement doit être rattaché aux factures qu'il solde, sinon personne ne peut dire ce qui reste dû.",
+      "why": "Un paiement fournisseur enregistre l'argent versé à un fournisseur et les factures qu'il solde, la part de chacune, avec toute remise ou taxe retenue. Avec une politique d'approbation, il attend un approbateur. Une fois approuvé, vous le comptabilisez, et le montant dû de chaque facture baisse.",
+      "steps": [
+        "Vous appuyez sur Payer un fournisseur, ou sur Payer sur la facture.",
+        "Vous choisissez le fournisseur, le jour, le moyen de paiement et le compte d'où l'argent est parti.",
+        "Vous choisissez les factures qu'il solde et la part de chacune.",
+        "Vous appuyez sur Enregistrer et payer. Avec une politique d'approbation, il attend un approbateur.",
+        "Vous appuyez sur Comptabiliser une fois qu'il est approuvé. Le montant dû de chaque facture baisse."
+      ],
+      "forYou": {
+        "any": "{name} peut dire, pour chaque paiement, quelles factures il a soldées et qui l'a approuvé.",
+        "wholesale": "Soldez plusieurs factures en un seul paiement à un fournisseur.",
+        "restaurant": "Enregistrez les paiements en espèces ou par virement aux fournisseurs le jour où ils sont faits.",
+        "construction": "Enregistrez les paiements partiels sur une facture jusqu'à ce qu'elle soit soldée."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Payer trois factures à un fournisseur par un seul virement et l'enregistrer une seule fois.", "example": "Société de négoce · Lagos" },
+        { "for": "any", "text": "Attendre l'approbation du propriétaire avant qu'un paiement important puisse être comptabilisé.", "example": "Boutique · Nairobi" },
+        { "for": "construction", "text": "Enregistrer un paiement partiel et voir la facture apparaître comme partiellement payée.", "example": "Entrepreneur · Abuja" }
+      ]
+    }
+  ]
+}

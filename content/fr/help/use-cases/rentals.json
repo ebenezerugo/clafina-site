@@ -1,0 +1,185 @@
+{
+  "kind": "help-use-cases",
+  "module": "rentals",
+  "sources": [
+    "content/en/help/guides/rentals.json (hire items, reserve and hand out, return and settle, driver runs)",
+    "content/en/help/catalogue.json (rentals pages and their descriptions)"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Locations ?",
+    "title": "Louer du matériel, c'est savoir ce qui est sorti, quand cela doit revenir et combien facturer",
+    "rule": "Ce que vous prêtez doit revenir, et celui qui le garde plus longtemps ou l'abîme doit payer.",
+    "why": "Le pack locations s'adresse à la location de matériel, d'articles de fête, de voitures et d'outils. Vous listez ce que vous louez avec ses tarifs et son dépôt, vous créez un contrat pour chaque location, de la remise au retour, et vous voyez ce qui doit revenir. Chaque unité est une immobilisation avec une étiquette que vous scannez à la remise et au retour.",
+    "steps": [
+      "Vous ajoutez l'article à louer, avec ses tarifs, son dépôt et ses unités.",
+      "Vous réservez les unités pour les dates du client et vous les remettez en scannant chaque étiquette, avec la signature du client et le dépôt.",
+      "Au retour, vous scannez chaque unité et notez les dommages éventuels.",
+      "Vous soldez : le loyer, les frais de retard et les dommages forment une seule facture, que le dépôt règle en premier."
+    ],
+    "forYou": {
+      "any": "{name} sait quelles unités sont sorties, lesquelles sont libres et lesquelles sont en retard.",
+      "events": "Location pour fêtes et événements : tentes, chaises, sonorisation, éclairage. Réservez-les pour la date et voyez ce qui doit revenir.",
+      "construction": "Louez engins, échafaudages et outils, avec un dépôt, et voyez les frais de retard s'accumuler tant qu'ils sont dehors.",
+      "services": "Les loueurs de voitures, de vélos et de matériel utilisent le même contrat, la même étiquette, le même dépôt et le même retour."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Réserver deux groupes électrogènes pour le week-end d'un client et prendre un dépôt à la remise.",
+        "example": "Location de matériel · Lagos"
+      },
+      {
+        "for": "events",
+        "text": "Livrer des chaises et des tentes sur un lieu et les récupérer le lendemain matin.",
+        "example": "Location pour fêtes · Accra"
+      },
+      {
+        "for": "construction",
+        "text": "Voir quels outils sont en retard et quels sont les frais de retard à ce jour.",
+        "example": "Location d'outils · Nairobi"
+      },
+      {
+        "for": "services",
+        "text": "Facturer une rayure constatée au retour et la faire régler par le dépôt.",
+        "example": "Location de voitures · Kigali"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/rentals/items",
+      "question": "Pourquoi lister les articles à louer ?",
+      "title": "Un article à louer a ses propres tarifs, son dépôt et des unités que vous pouvez scanner",
+      "why": "Un article à louer part d'un produit du catalogue, qui fournit son nom, sa photo et sa taxe. Vous fixez ses tarifs et son dépôt pour chaque emplacement, puis vous ajoutez ses unités : chacune est une immobilisation avec une étiquette que vous scannez à la remise et au retour. La page montre quelles unités sont sorties et lesquelles sont libres.",
+      "steps": [
+        "Vous choisissez un produit du catalogue et vous en faites un article à louer.",
+        "Vous fixez ses tarifs et son dépôt pour chaque emplacement.",
+        "Vous ajoutez ses unités ; chacune est une immobilisation avec sa propre étiquette.",
+        "Une unité sort du calendrier tant que son immobilisation est retirée ou qu'un ordre de maintenance est ouvert."
+      ],
+      "forYou": {
+        "any": "{name} sait combien il possède de chaque article et combien sont libres.",
+        "events": "Vingt chaises identiques font vingt unités, chacune avec sa propre étiquette.",
+        "construction": "Une bétonnière en réparation sort du calendrier : on ne peut donc pas la promettre."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ajouter une tente comme article à louer, avec un tarif journalier et un dépôt.",
+          "example": "Location pour fêtes · Lagos"
+        },
+        {
+          "for": "events",
+          "text": "Ajouter quarante chaises comme unités, chacune avec son étiquette.",
+          "example": "Location pour fêtes · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Envoyer une bétonnière en réparation pour qu'on ne puisse pas la promettre.",
+          "example": "Location d'outils · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/rentals/agreements",
+      "question": "Pourquoi utiliser les contrats de location ?",
+      "title": "Un contrat enregistre qui a quoi, pour combien de temps, et avec quel dépôt",
+      "why": "Un contrat de location couvre une location de la réservation au règlement. Vous réservez les unités pour les dates du client, puis vous les remettez en scannant chaque étiquette, avec la signature du client et le dépôt. Une unité n'est jamais retenue par deux locations à la fois.",
+      "steps": [
+        "Vous réservez les unités pour les dates du client.",
+        "À la remise, vous scannez chaque étiquette, vous prenez la signature du client et le dépôt.",
+        "S'il garde l'article plus longtemps, vous appuyez sur Prolonger et vous donnez une nouvelle heure de retour, avec le motif.",
+        "Quand il le rend, vous soldez."
+      ],
+      "forYou": {
+        "any": "{name} a une trace signée de ce que chaque client a emporté.",
+        "events": "Un client qui réserve des chaises pour samedi ne peut pas entrer en conflit avec un autre qui les a réservées aussi.",
+        "construction": "Un maçon loue un brise-béton pour une semaine et le prolonge de deux jours."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Réserver un groupe électrogène pour les dates d'un client.",
+          "example": "Location de matériel · Lagos"
+        },
+        {
+          "for": "events",
+          "text": "Prolonger une location d'une journée, avec un motif.",
+          "example": "Location pour fêtes · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Remettre des outils en scannant chaque étiquette et en prenant le dépôt.",
+          "example": "Location d'outils · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/rentals/returns-due",
+      "question": "Pourquoi suivre les retours attendus ?",
+      "title": "Retours attendus liste ce qui est en retard, dû aujourd'hui et dû plus tard, avec les frais à ce jour",
+      "why": "C'est la liste de travail de chaque matin : ce qui est en retard, ce qui est dû aujourd'hui et ce qui est dû plus tard. Pour tout ce qui est en retard, elle affiche les frais de retard à ce jour comme une estimation, jusqu'au retour de l'article.",
+      "steps": [
+        "Vous ouvrez la liste le matin.",
+        "Les articles en retard affichent les frais de retard à ce jour, comme une estimation.",
+        "Vous appelez le client ou vous envoyez un chauffeur.",
+        "Quand les articles reviennent, vous les scannez et vous soldez."
+      ],
+      "forYou": {
+        "any": "{name} relance les retards le jour même.",
+        "events": "Si une location pour fête n'est pas revenue lundi matin, vous le savez avant que la prochaine réservation en ait besoin.",
+        "construction": "Les frais de retard sur une bétonnière sont visibles pour vous et pour le client."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Appeler les clients dont les articles sont en retard.",
+          "example": "Location de matériel · Lagos"
+        },
+        {
+          "for": "events",
+          "text": "Voir ce qui doit revenir aujourd'hui avant de prendre une nouvelle réservation.",
+          "example": "Location pour fêtes · Kampala"
+        },
+        {
+          "for": "construction",
+          "text": "Vérifier les frais de retard d'un outil resté dehors tout le week-end.",
+          "example": "Location d'outils · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/rentals/driver-runs",
+      "question": "Pourquoi planifier les tournées du chauffeur ?",
+      "title": "Tournées du chauffeur liste chaque livraison et chaque récupération du jour, avec l'adresse",
+      "why": "Si votre propre chauffeur livre les articles loués et les récupère, cette page montre chaque livraison et chaque récupération d'une journée, par heure, avec l'adresse. Une tournée sans chauffeur indique Personne pour l'instant. Seules les locations que votre propre chauffeur livre ou récupère apparaissent ici.",
+      "steps": [
+        "Vous ouvrez le jour.",
+        "Chaque livraison et chaque récupération s'affiche par ordre d'heure, avec son adresse.",
+        "Une tournée sans chauffeur indique Personne pour l'instant, et vous lui en donnez un."
+      ],
+      "forYou": {
+        "any": "{name} donne au chauffeur une seule liste pour la journée.",
+        "events": "Un chauffeur de location pour fêtes livre les tentes le matin et les récupère le lendemain.",
+        "construction": "Le loueur d'engins récupère sur un chantier ce qui y a été livré."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Donner au chauffeur les livraisons et récupérations du jour par ordre d'heure.",
+          "example": "Location de matériel · Lagos"
+        },
+        {
+          "for": "events",
+          "text": "Trouver une tournée qui n'a pas encore de chauffeur et lui en affecter un.",
+          "example": "Location pour fêtes · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Récupérer une bétonnière louée sur un chantier à cinq heures.",
+          "example": "Location d'engins · Nairobi"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "kind": "help-use-cases",
+  "module": "projects",
+  "sources": [
+    "content/en/help/guides/projects.json (start a project, approve timesheets, bill a project)",
+    "commerce-api/documentation/PROJECTS.md, as named by that guide",
+    "commerce-web src/app/features/projects/presentation/pages/projects-overview.component.ts and projects-settings.component.ts (overview headings: needs your attention, hours used against the plan, billable utilisation; settings hold the cost an hour and bill rate)",
+    "No country rule is stated."
+  ],
+  "story": {
+    "question": "Pourquoi gérer le travail en projets ?",
+    "title": "Le travail vendu au temps passé ou à la tâche demande un budget, une équipe et une façon d'être facturé",
+    "rule": "Si vous vendez le temps de vos équipes, vous ne gagnez que ce que vous pouvez montrer comme travaillé et convenu, et vous perdez de l'argent sans bruit quand les heures dépassent le budget.",
+    "why": "Un projet rassemble un travail pour un client : l'équipe, les tâches sur un tableau, un budget en heures et en argent, et la façon dont il est facturé. Les membres de l'équipe saisissent leurs heures dans des feuilles de temps, un approbateur les vérifie, et le temps approuvé devient une facture. Vous voyez ce que chaque projet rapporte et coûte pendant qu'il avance.",
+    "steps": [
+      "Vous fixez dans Paramètres des projets ce que coûte chaque personne et le taux horaire auquel elle est facturée.",
+      "Vous créez le projet avec son client, ses dates, son budget et son mode de facturation, puis vous ajoutez l'équipe, les jalons et les tâches.",
+      "L'équipe saisit son temps chaque semaine et envoie sa feuille de temps, et un approbateur l'approuve ou la renvoie.",
+      "Le temps facturable approuvé devient une facture en brouillon, donc il n'est facturé qu'une fois.",
+      "Vous suivez les heures utilisées par rapport au plan et ce qui est en attente de facturation."
+    ],
+    "forYou": {
+      "any": "{name} sait si chaque projet est dans le budget avant qu'il soit fini, et facture le temps qui lui était dû.",
+      "services": "Suivez les heures des consultants par rapport au budget de chaque client, et facturez chaque mois ou par jalons.",
+      "construction": "Traitez chaque chantier comme un projet avec des jalons que le client accepte, et facturez par étape.",
+      "manufacturing": "Gérez les travaux ponctuels, comme une commande sur mesure ou une installation, et chiffrez le temps qui y est passé.",
+      "events": "Planifiez chaque événement comme un projet avec des tâches et une équipe, et facturez au client un acompte puis le solde.",
+      "education": "Gérez un programme financé ou la construction d'une école comme un projet avec son propre budget et ses jalons.",
+      "property": "Gérez la rénovation d'un bâtiment comme un projet avec des tâches, un budget et une équipe d'entreprises."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Voyez quels projets demandent votre attention et lesquels ont utilisé la plupart de leurs heures.", "example": "Toute entreprise · Lagos" },
+      { "for": "any", "text": "Enregistrez comme modèle un projet que vous répétez et démarrez le suivant à partir de lui.", "example": "Agence · Nairobi" },
+      { "for": "services", "text": "Facturez chaque mois un client à partir des heures approuvées de trois consultants.", "example": "Cabinet de conseil · Accra" },
+      { "for": "construction", "text": "Facturez un client à chaque jalon une fois qu'il l'accepte, pour chaque étage terminé.", "example": "Entrepreneur · Abuja" },
+      { "for": "events", "text": "Planifiez une conférence comme un projet, avec des tâches pour le lieu, la restauration et les intervenants, et facturez d'abord un acompte.", "example": "Société événementielle · Kigali" },
+      { "for": "manufacturing", "text": "Gérez un chantier d'installation comme un projet et voyez son coût par rapport à la valeur du contrat.", "example": "Installateur solaire · Johannesburg" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/projects",
+      "question": "Que montre la vue d'ensemble ?",
+      "title": "Voir quels projets demandent votre attention avant qu'ils dérapent",
+      "why": "Un dirigeant qui a beaucoup de projets ne peut pas ouvrir chacun d'eux. La vue d'ensemble rassemble ce qui demande votre attention, les heures utilisées par rapport au plan et la part du temps de l'équipe qui est facturable, pour que vous sachiez où regarder d'abord.",
+      "steps": [
+        "Vous ouvrez la vue d'ensemble. À traiter liste les projets où quelque chose attend.",
+        "Heures utilisées par rapport au plan montre quelle part du temps budgété est passée.",
+        "Taux d'occupation facturable montre quelle part du temps de l'équipe est facturable.",
+        "Vous ouvrez Tous les projets pour aller au projet lui-même."
+      ],
+      "forYou": {
+        "any": "{name} voit tous les projets d'un coup, et va droit à celui qui glisse.",
+        "services": "Vérifiez si le temps des consultants est facturé, ou perdu dans un travail que personne ne paie.",
+        "construction": "Repérez le chantier qui a utilisé la plupart de ses heures avant que le travail soit à moitié fait."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Commencez le lundi en ouvrant les projets qui demandent votre attention.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Regardez le taux d'occupation facturable pour voir si l'équipe est occupée sur du travail payé.", "example": "Agence · Nairobi" },
+        { "for": "services", "text": "Remarquez un projet client qui a utilisé la plupart de ses heures et parlez au client d'un périmètre supplémentaire.", "example": "Cabinet de conseil · Accra" },
+        { "for": "construction", "text": "Voyez quels chantiers ont utilisé leurs heures plus vite que prévu.", "example": "Entrepreneur · Port Harcourt" }
+      ]
+    },
+    {
+      "page": "/projects/all",
+      "question": "Comment créer un projet ?",
+      "title": "Un projet commence par le client, le budget et la façon dont il sera facturé",
+      "rule": "Convenez de la façon dont vous serez payé avant que le travail commence : prix fixe, régie, jalons, ou pas de facturation du tout.",
+      "why": "Un projet écrit au départ, avec son budget en heures et en argent, la valeur de son contrat et son taux de facturation habituel, vous dit la marge s'il reste dans le budget. Rien n'est partagé tant que vous ne le passez pas en planification, et l'équipe ne peut saisir du temps qu'une fois que vous démarrez le travail.",
+      "steps": [
+        "Vous appuyez sur Nouveau projet et lui donnez un nom, un type, le client et un chef de projet. Vous pouvez partir d'un modèle.",
+        "Vous fixez les dates et la priorité, et choisissez comment il est facturé.",
+        "Vous saisissez le budget en heures et en argent, la valeur du contrat et le taux de facturation habituel à l'heure.",
+        "Vous ajoutez l'équipe et les jalons, puis les tâches avec leurs estimations et les personnes qui en sont chargées.",
+        "Vous appuyez sur Démarrer le travail. Plus tard, vous terminez le projet et le clôturez. Le mettre en pause ou l'annuler demande un motif."
+      ],
+      "forYou": {
+        "any": "{name} voit la marge d'un projet avant qu'il commence, et peut le facturer depuis son onglet Facturation.",
+        "services": "Choisissez la régie pour un conseil sans limite, et le prix fixe pour un livrable précis.",
+        "construction": "Choisissez les jalons, pour que chaque étape soit facturée quand le client l'accepte.",
+        "events": "Partez d'un modèle pour le type d'événement que vous organisez le plus souvent.",
+        "manufacturing": "Utilisez un prix fixe pour un travail sur mesure et suivez les heures par rapport à lui."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Enregistrez un projet comme modèle quand il s'est bien passé, et démarrez le suivant à partir de lui.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Mettez un projet en pause avec un motif quand un client suspend le travail.", "example": "Agence · Accra" },
+        { "for": "services", "text": "Créez un projet de conseil de six mois en régie à un taux horaire convenu.", "example": "Cabinet de conseil · Nairobi" },
+        { "for": "construction", "text": "Créez un projet avec un jalon par étage, facturé quand le client l'accepte.", "example": "Entrepreneur · Abuja" },
+        { "for": "events", "text": "Démarrez un projet de mariage à partir d'un modèle, avec des tâches pour le lieu, le repas et la décoration.", "example": "Organisatrice d'événements · Lekki" }
+      ]
+    },
+    {
+      "page": "/projects/approvals",
+      "question": "Pourquoi approuver les feuilles de temps ?",
+      "title": "Les heures ne sont facturées et chiffrées qu'une fois que quelqu'un d'autre les a vérifiées",
+      "rule": "Personne ne devrait approuver sa propre semaine. Un deuxième regard garde honnêtes à la fois la facture du client et vos coûts.",
+      "why": "Chaque personne remplit sa semaine et l'envoie. L'approbateur voit les heures par jour et ce qui est facturable, puis l'approuve ou la renvoie avec ce qu'il faut corriger. Approuver chiffre les heures au taux de chaque personne et rend les heures facturables prêtes à facturer.",
+      "steps": [
+        "Chaque personne remplit sa feuille de temps et appuie sur Envoyer la semaine. Elle est verrouillée jusqu'à ce qu'une décision soit prise.",
+        "L'approbateur ouvre Approbation des feuilles de temps et choisit une semaine à gauche.",
+        "Il lit les heures par jour et ce qui est facturable.",
+        "Il appuie sur Approuver cette semaine, ou dit ce qu'il faut corriger et appuie sur Renvoyer.",
+        "Les heures facturables approuvées sont prêtes à facturer. Une semaine approuvée pas encore facturée peut être rouverte, avec un motif."
+      ],
+      "forYou": {
+        "any": "{name} ne facture que du temps que quelqu'un a vérifié, et sait ce que chaque heure a coûté.",
+        "services": "Approuvez les semaines des consultants avant la facture de fin de mois, pour que le client ne voie que des heures vérifiées.",
+        "construction": "Approuvez les heures des équipes de chantier par projet, pour que le coût de main-d'œuvre tombe sur le bon chantier.",
+        "manufacturing": "Approuvez les heures passées sur les travaux sur mesure, pour que chacun soit chiffré équitablement."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Renvoyez une semaine avec une note, parce que des heures sont allées sur le mauvais projet.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Approuvez toutes les semaines le lundi matin pour que la facturation soit prête à midi.", "example": "Agence · Nairobi" },
+        { "for": "services", "text": "Approuvez la semaine d'un consultant avant le départ de la facture de fin de mois.", "example": "Cabinet de conseil · Johannesburg" },
+        { "for": "construction", "text": "Vérifiez la semaine d'un chef de chantier et approuvez les heures sur le travail.", "example": "Entrepreneur · Port Harcourt" }
+      ]
+    },
+    {
+      "page": "/projects/settings",
+      "question": "Que décident les paramètres des projets ?",
+      "title": "Fixez les règles et les taux une fois, et chaque projet les suit",
+      "why": "Sans taux convenus, les heures ne peuvent être ni chiffrées ni facturées. Paramètres des projets contient vos règles et votre grille de taux : ce que coûte chaque personne à l'heure et à quel taux horaire elle est facturée. Les règles décident de ce qu'un projet exige avant chaque étape, par exemple un chef de projet avant la planification, ou toutes les tâches terminées avant de le terminer.",
+      "steps": [
+        "Vous fixez le coût horaire de chaque personne, c'est-à-dire ce que son temps vous coûte.",
+        "Vous fixez le taux de facturation de chaque personne, c'est-à-dire ce que le client paie à l'heure.",
+        "Vous choisissez les règles qu'un projet doit respecter avant de passer à la suite.",
+        "Les nouveaux projets les suivent. Un projet peut garder son propre taux de facturation habituel."
+      ],
+      "forYou": {
+        "any": "{name} chiffre chaque heure de la même façon dans tous les projets, pour que les marges soient comparables.",
+        "services": "Donnez des taux de facturation différents au personnel senior et junior, pour qu'un prix fixe puisse être comparé aux coûts réels.",
+        "construction": "Fixez des taux pour les équipes et les chefs de chantier pour que la main-d'œuvre soit chiffrée sur chaque travail."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Augmentez le taux de facturation d'une personne à partir du nouveau trimestre et laissez les anciennes entrées telles quelles.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Exigez un chef de projet avant qu'un projet puisse passer en planification.", "example": "Agence · Accra" },
+        { "for": "services", "text": "Fixez trois taux de facturation pour l'associé, le manager et le consultant junior.", "example": "Cabinet de conseil · Nairobi" },
+        { "for": "construction", "text": "Fixez un coût horaire pour chaque corps de métier pour que chaque chantier montre son coût de main-d'œuvre.", "example": "Entrepreneur · Abuja" }
+      ]
+    }
+  ]
+}
