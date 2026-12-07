@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "Kí ló dé tí ẹ ó fi lo Títà?",
+    "title": "Títà kọ̀ọ̀kan jẹ́ ìlérí, lẹ́yìn náà gbèsè, lẹ́yìn náà owó ní báǹkì",
+    "rule": "Oníbàárà jẹ yín ní ohun tí ẹ lè fi hàn nìkan: ohun tí wọ́n béèrè, ohun tí ẹ fi jíṣẹ́ àti iye tí ẹ gbà lọ́wọ́ wọn. Láìsí ìtọpasẹ̀ ìwé yẹn, owó máa ń ṣòro láti gbà, ọ́fíìsì owó orí kò sì ní ìdí láti gba iye yín gbọ́.",
+    "why": "Títà ń pa ìgbésẹ̀ kọ̀ọ̀kan nínú títà mọ́ bí ìwé tirẹ̀, kí ohunkóhun má bàa jẹ́ àdéhùn ẹnu lásán. Iye owó tí ẹ fi lọ̀ (ìdíyelé) di àṣẹ, àṣẹ di ìfijíṣẹ́ àti ìwé owó, ìwé ìgbowó sì ń pa ìwé owó dé nígbà tí owó bá wọlé.",
+    "steps": [
+      "Ẹ ń fi iye owó lọ̀ pẹ̀lú ìdíyelé, tàbí kí ẹ bẹ̀rẹ̀ tààrà láti àṣẹ títà tàbí ìwé owó.",
+      "Gbogbo ìwé ń bẹ̀rẹ̀ bí àkọ̀pamọ́ tí ẹ lè yí padà. Nígbà tí ó bá ti wọ àkáǹtì, ẹ ó fagilé e tàbí kí ẹ sọ ọ́ di asán dípò rẹ̀, kí àkọsílẹ̀ lè jẹ́ òtítọ́.",
+      "Ìfisínú àkáǹtì ìwé owó ń ṣàkọsílẹ̀ ohun tí oníbàárà jẹ yín àti owó orí rẹ̀ sínú ìṣirò owó yín lẹ́sẹ̀kẹsẹ̀.",
+      "Nígbà tí owó bá wọlé, ìwé ìgbowó ń san ìwé owó náà, gbèsè oníbàárà sì ń dín kù."
+    ],
+    "forYou": {
+      "any": "{name} lè rí, nígbàkígbà, ẹni tó jẹ ẹ́ lówó, fún kí ni àti láti ìgbà wo, káàkiri {places}, ní {currency}.",
+      "retail": "Ọ̀pọ̀ títà yín ń ṣẹlẹ̀ ní àpótí owó, wọ́n sì ń wọ àkáǹtì fúnra wọn. Ẹ lo Títà fún ohun tí àpótí owó kò bójú tó: àṣẹ fún ìfijíṣẹ́, títà láwìn fún oníbàárà déédéé, àti ìdápadà owó.",
+      "wholesale": "Oníbàárà yín jẹ́ òwò mìíràn tí wọ́n ń rà láwìn. Títà ń sọ àṣẹ kọ̀ọ̀kan di ìwé ìfijíṣẹ́ àti ìwé owó pẹ̀lú iye owó tí ẹ fohùn ṣọ̀kan lé lórí fún oníbàárà náà, ó sì ń fi ẹni tó ń pẹ́ láti sanwó hàn kí ẹ tó tún pèsè ọjà fún wọn.",
+      "restaurant": "Títà ní tábìlì àti ní kántà ń gba àpótí owó kọjá. Ẹ lo Títà fún iṣẹ́ ìpèsè oúnjẹ níta, àkáǹtì ilé iṣẹ́ tó ń sanwó lóṣooṣù, àti ìfipamọ́ àyè ayẹyẹ tó nílò owó ìdógò ṣáájú.",
+      "hotel": "Owó yàrá ń kó jọ sórí ìwé owó àlejò. Títà wà fún ìfipamọ́ àyè ẹgbẹ́, àkáǹtì ilé iṣẹ́ àti àkójọ ìpàdé àpérò tí a ṣe ìwé owó rẹ̀ fún òwò kan.",
+      "construction": "Ẹ ń béèrè owó ní ìpele-ìpele. Títà ń pa ìwé owó ṣáájú mọ́ fún ìsanwó àsansílẹ̀, lẹ́yìn náà ìwé owó fún ìpele iṣẹ́ kọ̀ọ̀kan, kí oníbàárà lè sanwó gẹ́gẹ́ bí ohun tí a fohùn ṣọ̀kan lé lórí.",
+      "healthcare": "Ọ̀pọ̀ aláìsàn ń sanwó ní tábìlì ìgbàlejò. Títà wà fún ìwé owó tí a fi ránṣẹ́ sí ilé iṣẹ́ àti ilé iṣẹ́ ìbánigbófò tó ń sanwó lẹ́yìn náà, kí ẹ lè máa tẹ̀lé ọ̀kọ̀ọ̀kan.",
+      "services": "Ẹ ń ta àkókò àti ọgbọ́n. Ẹ ṣe ìdíyelé iṣẹ́ náà, ẹ ṣe ìwé owó nígbà tí ó bá parí tàbí lóṣooṣù lórí ìwé owó àtúnwá, kí ẹ sì rí àwọn oníbàárà tí kò tíì sanwó.",
+      "manufacturing": "Àṣẹ sábà máa ń dé kí a tó ṣe ọjà. Àṣẹ títà ń pa ìlérí oníbàárà mọ́ nígbà tí ìṣẹ̀dá ń lọ lọ́wọ́, lẹ́yìn náà ó di ìfijíṣẹ́ àti ìwé owó."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Ẹ fi ìdíyelé ránṣẹ́ bí líǹkì, lẹ́yìn náà ẹ sọ ọ́ di àṣẹ pẹ̀lú títẹ̀ kan nígbà tí oníbàárà bá gbà.", "example": "Òwò èyíkéyìí · Lagos" },
+      { "for": "any", "text": "Ẹ ṣètò ìwé owó àtúnwá fún owó oṣooṣù, kí ẹnikẹ́ni má bàa ní láti rántí láti fi ránṣẹ́.", "example": "Òwò ìpèsè iṣẹ́ · Abuja" },
+      { "for": "wholesale", "text": "Ẹ fún oníbàárà òwò kọ̀ọ̀kan ní ààlà kírẹ́díìtì, kí ẹ sì rí àwọn àṣẹ tí yóò kọjá rẹ̀ kí a tó jẹ́rìí sí wọn.", "example": "Olùpínkiri ọjà · Onitsha" },
+      { "for": "construction", "text": "Ẹ béèrè owó ìbẹ̀rẹ̀ iṣẹ́ lórí ìwé owó ṣáájú kí iṣẹ́ tó bẹ̀rẹ̀ ní ibi iṣẹ́.", "example": "Agbaṣẹ́ ìkọ́lé · Port Harcourt" },
+      { "for": "restaurant", "text": "Ẹ ṣe ìwé owó kan ṣoṣo fún ilé iṣẹ́ kan fún oúnjẹ ọ̀sán òṣìṣẹ́ tí ó pè jálẹ̀ oṣù.", "example": "Ilé oúnjẹ · Victoria Island" },
+      { "for": "retail", "text": "Ẹ gba àṣẹ fún ìfijíṣẹ́ lórí fóònù, kí ẹ sì ṣe ìwé owó rẹ̀ nígbà tí ọlọ́kadà bá fi ọjà lé oníbàárà lọ́wọ́.", "example": "Ilé ìtajà ẹ̀rọ abánáṣiṣẹ́ · Ikeja" },
+      { "for": "hotel", "text": "Ẹ ṣe ìwé owó àkójọ ìpàdé àpérò fún ilé iṣẹ́ tó fi àyè pamọ́, pẹ̀lú owó ìdógò ṣáájú.", "example": "Ilé ìtura · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "Kí ló dé tí ẹ ó fi fi ìwé owó ránṣẹ́ láti ibí?",
+      "title": "Ìwé owó ni ìwé tó sọ ohun tí oníbàárà jẹ àti ìdí rẹ̀",
+      "rule": "Ohun tí a fohùn ṣọ̀kan lé lórí tí a sì béèrè nìkan ni oníbàárà ní ọ̀ranyàn láti san, ọ́fíìsì owó orí sì ń retí pé kí ìwé owó tó fi owó orí hàn wà lẹ́yìn gbogbo títà tí owó orí wà lórí rẹ̀.",
+      "why": "Ìwé owó ń sọ títà di gbèsè tí ẹ lè gbà. Ọ̀kọ̀ọ̀kan ń dárúkọ oníbàárà, ohun tí a pèsè, iye owó àti owó orí, ó sì ní nọ́ńbà tirẹ̀ tí kì í tún ṣẹlẹ̀ mọ́, kí ohunkóhun má bàa sọnù tàbí kí a yí i padà ní bòókẹ́lẹ́.",
+      "steps": [
+        "Ẹ ń ṣe ìwé owó láti inú àṣẹ tàbí fúnra rẹ̀, bí àkọ̀pamọ́ tí ẹ ṣì lè yí padà.",
+        "Ẹ ń fi í sílẹ̀. Tí ìlànà ìfọwọ́sí bá wà, ó ń dúró de olùfọwọ́sí; tí kò bá sí, a fọwọ́ sí i lẹ́sẹ̀kẹsẹ̀.",
+        "Ẹ ń fi í sínú àkáǹtì. Oníbàárà jẹ owó rẹ̀ báyìí, ìṣirò owó yín sì ṣàkọsílẹ̀ títà náà àti owó orí tó yẹ.",
+        "Ẹ ń fi ránṣẹ́ nípasẹ̀ ímeèlì tàbí bí líǹkì, oníbàárà sì lè sanwó lórí ayélujára níbi tí ẹ ti ń gba ìsanwó orí ayélujára.",
+        "Nígbà tí owó bá wọlé, ìwé ìgbowó ń san án, ìwé owó náà sì hàn bí èyí tí a ti san."
+      ],
+      "forYou": {
+        "any": "{name} ń rí gbogbo ìwé owó tí a kò tíì san pẹ̀lú bí ó ti pẹ́ tó tí ó ti ń dúró, kí ẹ lè mọ ẹni tí ẹ ó kọ́kọ́ pè.",
+        "wholesale": "Oníbàárà òwò ń rà láwìn. Ìwé owó láti ibí ń gbé iye owó àti òfin ìsanwó oníbàárà kọ̀ọ̀kan, àwọn tó ti pẹ́ sì ń hàn kí ẹ tó tún pèsè ọjà fún oníbàárà náà.",
+        "construction": "Ẹ ṣe ìwé owó fún ìpele iṣẹ́ kọ̀ọ̀kan bí ó ti ń parí, gẹ́gẹ́ bí àdéhùn, kí oníbàárà lè sanwó fún ìlọsíwájú iṣẹ́, kí ẹ má sì jìnnà sí owó yín rárá.",
+        "services": "Ẹ ṣe ìwé owó iṣẹ́ náà nígbà tí ó bá parí, tàbí lóṣooṣù lórí ìwé owó àtúnwá, kí ẹ sì rí àwọn oníbàárà tí kò tíì sanwó.",
+        "healthcare": "Ẹ ṣe ìwé owó kan lóṣù fún àwọn ilé iṣẹ́ àti ilé iṣẹ́ ìbánigbófò tó ń sanwó ìtọ́jú aláìsàn, kí ẹ sì tẹ̀lé ohun tí wọn kò tíì san.",
+        "hotel": "Ẹ ṣe ìwé owó fún àkáǹtì ilé iṣẹ́ àti ìfipamọ́ àyè ẹgbẹ́ níbí; ìdúró àlejò fúnra rẹ̀ ni a ń yanjú lórí ìwé owó àlejò rẹ̀."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Ẹ fi ìwé owó ránṣẹ́ bí líǹkì tí oníbàárà ń ṣí lórí fóònù rẹ̀, tí ó sì ń san lẹ́sẹ̀kẹsẹ̀.", "example": "Òwò èyíkéyìí · Lagos" },
+        { "for": "any", "text": "Ẹ sọ ìwé owó tí a ṣe ní àṣìṣe di asán dípò pípa á rẹ́, kí àwọn nọ́ńbà ṣì tẹ̀lé ara wọn lẹ́sẹẹsẹ.", "example": "Ilé ìtajà · Kano" },
+        { "for": "wholesale", "text": "Ẹ ṣe ìwé owó fún ẹ̀wọ̀n ilé ìtajà ńlá kan ní iye owó òwò tí ẹ fohùn ṣọ̀kan lé lórí, pẹ̀lú ọjọ́ 30 láti san.", "example": "Olùpínkiri ọjà · Aba" },
+        { "for": "construction", "text": "Ẹ béèrè owó lọ́wọ́ oníbàárà fún àjà ilé kọ̀ọ̀kan tí ẹ parí, gẹ́gẹ́ bí iye owó àdéhùn.", "example": "Agbaṣẹ́ ìkọ́lé · Abuja" },
+        { "for": "services", "text": "Ẹ béèrè owó àdéhùn oṣooṣù lóṣù kọ̀ọ̀kan, pẹ̀lú àwọn wákàtí àfikún lórí rẹ̀.", "example": "Ilé iṣẹ́ agbaninímọ̀ràn · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "Kí ló dé tí ẹ ó fi fi ìdíyelé ránṣẹ́?",
+      "title": "Ìdíyelé ń fi iye owó múlẹ̀ kí ẹnikẹ́ni tó ṣe ìpinnu",
+      "why": "Oníbàárà ń fi iye owó wéra, iye owó tí a sọ lórí fóònù sì rọrùn láti jiyàn lé lórí lẹ́yìn náà. Ìdíyelé ń kọ ohun tí ẹ fi lọ̀ sílẹ̀, fún ìgbà tí yóò fi wà, àti lórí òfin wo. Nígbà tí oníbàárà bá gbà, ó di àṣẹ títà pẹ̀lú àwọn ìlà àti iye owó kan náà, kí a má bàa tẹ ohunkóhun lẹ́ẹ̀mejì.",
+      "steps": [
+        "Ẹ ń ṣe ìdíyelé pẹ̀lú oníbàárà, ibi tí ẹ ti ń tà àti àwọn ọjà. Iye owó ń wá láti inú ìwé iye owó ibùdó náà.",
+        "Ẹ ń fi í sílẹ̀; tí ìlànà ìfọwọ́sí bá wà, ẹ̀dínwó ńlá ń dúró de olùfọwọ́sí.",
+        "Ẹ ń fi ránṣẹ́ nípasẹ̀ ímeèlì, líǹkì tàbí PDF, yóò sì hàn bí èyí tí a ti fi ránṣẹ́.",
+        "Ẹ ń sàmì sí ohun tí oníbàárà sọ. Ìdíyelé tí wọ́n gbà ń di àṣẹ títà pẹ̀lú títẹ̀ kan."
+      ],
+      "forYou": {
+        "any": "{name} ń pa gbogbo iye owó tí ó ti fi lọ̀ mọ́, kí oníbàárà tó padà wá lẹ́yìn oṣù mélòó kan lè gba ìdáhùn kan náà lọ́wọ́ ẹnikẹ́ni nínú ẹgbẹ́.",
+        "construction": "Ẹ ṣe ìdíyelé iṣẹ́ náà láti inú àtòjọ iye ohun èlò yín, kí oníbàárà lè gba iye kan kí a tó ra èròjà.",
+        "wholesale": "Ẹ ṣe ìdíyelé iye owó títà lọ́pọ̀ fún oníbàárà òwò tuntun, kí ẹ sì pa ìfilọ̀ náà mọ́ nígbà tí wọ́n bá pàṣẹ.",
+        "manufacturing": "Ẹ ṣe ìdíyelé iṣẹ́ ṣíṣe gẹ́gẹ́ bí àṣẹ pẹ̀lú àkókò ìpèsè rẹ̀, kí a tó ṣètò ìṣẹ̀dá.",
+        "events": "Ẹ ṣe ìdíyelé àkójọ ayẹyẹ kíkún (gbọ̀ngàn, oúnjẹ, ohun èlò), kí ẹ sì sọ ọ́ di ìfipamọ́ àyè nígbà tí oníbàárà bá gbà."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Ẹ fi àṣàyàn mẹ́ta ránṣẹ́ bí ìdíyelé mẹ́ta, kí ẹ sì sọ èyí tí wọ́n yàn di àṣẹ.", "example": "Òwò èyíkéyìí · Ibadan" },
+        { "for": "construction", "text": "Ẹ ṣe ìdíyelé àtúnṣe ilé, ẹ jẹ́ kí wọ́n gbà á, lẹ́yìn náà ẹ ṣe ìwé owó àsansílẹ̀ láti inú àṣẹ náà.", "example": "Agbaṣẹ́ ìkọ́lé · Lekki" },
+        { "for": "wholesale", "text": "Ẹ ṣe ìdíyelé iye owó pálẹ́ẹ̀tì kan fún ilé ìtajà ńlá tuntun, kí ẹ sì jẹ́ kí ó wúlò fún ọjọ́ 14.", "example": "Olùpínkiri ọjà · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "Kí ló dé tí ẹ ó fi ṣàkọsílẹ̀ ìwé ìgbowó?",
+      "title": "Ìwé ìgbowó ń sọ pé owó ti wọlé, àti ìwé owó tí ó ń san",
+      "why": "Owó tó wọ báǹkì yín kò sọ ohun tí ó wà fún. Ìwé ìgbowó ń so ìsanwó kọ̀ọ̀kan mọ́ oníbàárà àti mọ́ ìwé owó tí ó ń san, kí iye tó kù lè tọ́, kí a má sì lépa ẹnikẹ́ni fún owó tí ó ti san.",
+      "steps": [
+        "Ẹ ń ṣàkọsílẹ̀ ìsanwó tí ẹ gbà, tàbí kí ó dé fúnra rẹ̀ láti ìsanwó orí ayélujára.",
+        "Ẹ ń lò ó lórí ìwé owó oníbàárà tí kò tíì san tán, èyí tó pẹ́ jù ní àkọ́kọ́ tàbí bí oníbàárà ṣe béèrè.",
+        "Ohunkóhun tó bá ṣẹ́ kù ni a ó pa mọ́ bí kírẹ́díìtì oníbàárà, láti lò lórí ìwé owó mìíràn lẹ́yìn náà.",
+        "Ìṣirò owó yín ń fi owó náà hàn nínú àkáǹtì tí a san án sí."
+      ],
+      "forYou": {
+        "any": "{name} kì í lépa oníbàárà fún owó tí ó ti san, ó sì ń rí kírẹ́díìtì tí oníbàárà ní kí ó tó tún rà.",
+        "wholesale": "Oníbàárà òwò sábà máa ń san ìwé owó púpọ̀ nínú ìfowóránṣẹ́ kan. Ẹ pín ìwé ìgbowó kan sórí wọn, kí ẹ sì pa ìyókù mọ́ bí kírẹ́díìtì.",
+        "services": "Oníbàárà tó ń san apá kan báyìí àti apá kan lẹ́yìn náà rọrùn láti tẹ̀lé: apá kọ̀ọ̀kan jẹ́ ìwé ìgbowó lórí ìwé owó kan náà."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Ẹ lo ìfowóránṣẹ́ báǹkì kan lórí ìwé owó mẹ́ta, kí ẹ sì pa èyí tó lé mọ́ bí kírẹ́díìtì.", "example": "Òwò èyíkéyìí · Lagos" },
+        { "for": "wholesale", "text": "Ẹ ṣàkọsílẹ̀ owó ọwọ́ tí aṣojú títà gbà nígbà ìrìn rẹ̀, ìwé owó kan lẹ́yìn èkejì.", "example": "Olùpínkiri ọjà · Onitsha" },
+        { "for": "services", "text": "Ẹ gba owó ìdógò lórí iṣẹ́ kan, kí ẹ sì lò ó lórí ìwé owó ìkẹyìn.", "example": "Olùṣọ̀ṣọ́ inú ilé · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "Kí ló dé tí ẹ ó fi ṣètò owó orí níbí?",
+      "title": "Owó orí tí ẹ ń gbà jẹ́ ti ìjọba, nítorí náà ó gbọ́dọ̀ jẹ́ gbígbà bó ṣe tọ́",
+      "rule": "Níbi tí òwò bá ti forúkọ sílẹ̀ fún owó orí títà tàbí VAT, ó gbọ́dọ̀ gbà á lórí títà tí owó orí wà lórí rẹ̀, fi í hàn lórí ìwé owó, kí ó sì san án fún àjọ owó orí.",
+      "why": "Àṣìṣe nínú owó orí ń ná yín lẹ́ẹ̀mejì: tí ó bá kéré jù, ẹ ó san ìyàtọ̀ náà fúnra yín; tí ó bá pọ̀ jù, oníbàárà yóò san ju bó ṣe yẹ lọ. Ṣíṣètò owó orí kọ̀ọ̀kan lẹ́ẹ̀kan níbí túmọ̀ sí pé gbogbo ìwé owó, títà ní àpótí owó àti àṣẹ orí ayélujára yóò gbà á lọ́nà kan náà.",
+      "steps": [
+        "Ẹ ń ṣètò owó orí tí ẹ ń gbà àti bí a ṣe ń ṣírò ọ̀kọ̀ọ̀kan.",
+        "Ọjà àti oníbàárà ń gbé owó orí tó kàn wọ́n, pẹ̀lú ọjà tí a yọ̀ǹda kúrò nínú owó orí àti ọjà tí owó orí wọn jẹ́ òdo.",
+        "Gbogbo ìwé owó àti títà ní àpótí owó ń gba owó orí fúnra wọn, wọ́n sì ń fi í hàn lórí ìwé náà.",
+        "Ìṣirò owó yín ń pa ohun tí ẹ jẹ ọ́fíìsì owó orí mọ́, tó ṣetán fún ìjábọ̀ owó orí yín."
+      ],
+      "forYou": {
+        "any": "{name} ń gba owó orí kan náà lórí ọjà kan náà níbi gbogbo tí ó ti ń tà, ó sì ń rí ohun tí ó jẹ ọ́fíìsì owó orí ní {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (formerly FIRS)", "role": "Àjọ owó orí Nàìjíríà", "status": "info", "says": "Òwò tó ti forúkọ sílẹ̀ ń gba VAT lórí ọjà àti iṣẹ́ tí owó orí wà lórí wọn, wọ́n sì ń san án lóṣooṣù.", "forYou": "Ẹ ṣètò VAT tí ẹ ń gbà ní Nàìjíríà níbí; ìwé owó {name} yóò sì fi í hàn, ìṣirò owó yín yóò sì pa ohun tó yẹ ní san lóṣù kọ̀ọ̀kan mọ́." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "Àjọ owó orí Kẹ́ńyà", "status": "info", "says": "Olùtajà tó forúkọ sílẹ̀ fún VAT ń gba VAT, òwò sì ń jábọ̀ títà wọn nípasẹ̀ ètò ẹ̀rọ abánáṣiṣẹ́ àjọ náà.", "forYou": "Ẹ ṣètò VAT yín níbí, kí ẹ sì so àwọn ọjà mọ́ kóòdù lórí “Kóòdù ọjà” àwọn àpótí owó yín, kí títà kọ̀ọ̀kan lè dé ọ̀dọ̀ àjọ náà pẹ̀lú irú owó orí tó tọ́." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "Àjọ owó orí Gánà", "status": "info", "says": "Olùtajà tó forúkọ sílẹ̀ fún VAT ń gba VAT pẹ̀lú àwọn owó-ìgbàsílẹ̀ tí òfin fi kún un.", "forYou": "Ẹ ṣètò VAT àti owó-ìgbàsílẹ̀ kọ̀ọ̀kan níbí, kí ìwé owó lè fi wọ́n hàn ní ìlà-ìlà, bí àjọ náà ṣe ń retí." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Ẹ sàmì sí oúnjẹ pàtàkì pé owó orí wọn jẹ́ òdo, kí àpótí owó má bàa gba VAT lórí wọn.", "example": "Ilé ìtajà ńlá · Nairobi" },
+        { "for": "any", "text": "Ẹ gba owó lọ́wọ́ oníbàárà tí a yọ̀ǹda kúrò nínú owó orí láìyí owó orí ọjà náà fúnra rẹ̀ padà.", "example": "Olùpèsè fún ilé aṣojú ìjọba · Abuja" },
+        { "for": "services", "text": "Ẹ ṣètò owó orí fún iṣẹ́ lọ́tọ̀ sí ti ọjà nígbà tí wọ́n bá yàtọ̀.", "example": "Ilé àtúnṣe ẹ̀rọ · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "Kí ló dé tí ẹ ó fi so àwọn ọjà mọ́ kóòdù?",
+      "title": "Àwọn orílẹ̀-èdè kan fẹ́ kí a jábọ̀ gbogbo títà fún ọ́fíìsì owó orí bí ó ti ń ṣẹlẹ̀",
+      "rule": "Ní àwọn orílẹ̀-èdè kan, àpótí owó gbọ́dọ̀ fi títà kọ̀ọ̀kan ránṣẹ́ sí àjọ owó orí láàrin ìṣẹ́jú-àáyá díẹ̀, ìwé ìgbowó sì gbọ́dọ̀ gbé nọ́ńbà ìtọ́kasí àjọ náà fúnra rẹ̀. Èyí ni à ń pè ní ìjábọ̀ owó orí.",
+      "why": "Àjọ náà kì í ka orúkọ ọjà yín: lójú rẹ̀, “Jollof rice, large” kò túmọ̀ sí nǹkan kan. Ó fẹ́ kí ọjà kọ̀ọ̀kan wà lábẹ́ kóòdù ìsọ̀rí tirẹ̀ (nọ́ńbà kan láti inú àtòjọ rẹ̀ fún irú ọjà náà) àti irú owó orí (ọ̀nà VAT tó kàn án), kí ó lè ṣàyẹ̀wò owó orí lórí títà kọ̀ọ̀kan.",
+      "steps": [
+        "Ẹ ń fún ọjà kan, tàbí gbogbo ìsọ̀rí kan lẹ́ẹ̀kan, ní kóòdù àjọ náà àti irú owó orí lórí ojú-ìwé yìí. Kóòdù tí a so mọ́ ọjà fúnra rẹ̀ ló borí ti ìsọ̀rí rẹ̀.",
+        "Ọjà tí ẹ kò tíì so mọ́ kóòdù ń lo ètò àkọ́kọ́ inú ètò owó orí orílẹ̀-èdè náà.",
+        "A ń fi gbogbo títà ní àpótí owó ránṣẹ́ pẹ̀lú àwọn kóòdù yẹn bí a ti ń san án.",
+        "Ìwé ìgbowó ń tẹ nọ́ńbà ìtọ́kasí àjọ náà jáde àti kóòdù QR tí oníbàárà lè sìkánì láti ṣàyẹ̀wò rẹ̀."
+      ],
+      "forYou": {
+        "any": "Síso mọ́ kóòdù lẹ́ẹ̀kan, gẹ́gẹ́ bí ìsọ̀rí, ń bo ọ̀pọ̀ ohun tí {name} ń tà; àwọn tó yàtọ̀ nìkan ló nílò ìlà tiwọn.",
+        "restaurant": "Ẹ so mẹ́nù mọ́ kóòdù gẹ́gẹ́ bí ìpele oúnjẹ tàbí ìsọ̀rí lẹ́ẹ̀kan, kí ẹ sì fi ohun mímu sí irú owó orí tiwọn níbi tí òfin ti ń ṣe wọ́n lọ́tọ̀.",
+        "retail": "Ẹ so mọ́ kóòdù gẹ́gẹ́ bí ẹ̀ka ilé ìtajà: ìsopọ̀ kan ń bo gbogbo pẹpẹ kan, àwọn ọjà tí owó orí wọn yàtọ̀ nìkan ló nílò tiwọn.",
+        "wholesale": "Ẹ so mọ́ kóòdù gẹ́gẹ́ bí oríṣi ọjà, kí ẹ sì ṣàyẹ̀wò ìtóbi àkójọ: àjọ náà tún ń béèrè bí a ṣe di ọjà kan àti bí a ṣe ń kà á."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "Àjọ owó orí Kẹ́ńyà", "status": "live", "says": "Òwò ń jábọ̀ títà wọn nípasẹ̀ ètò ẹ̀rọ abánáṣiṣẹ́ àjọ náà, pẹ̀lú kóòdù ọjà rẹ̀ àti irú owó orí A dé E.", "forYou": "A ń fi gbogbo títà ní àpótí owó ní {places} ránṣẹ́ sí àjọ náà pẹ̀lú àwọn kóòdù wọ̀nyí. Ọjà tí kò ní kóòdù rárá ni a ó kọ̀ títí a ó fi so ó mọ́ kóòdù, nítorí náà ẹ so ó mọ́ kóòdù kí ẹ tó tà á." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "Àjọ owó orí Gánà", "status": "live", "says": "Òwò tó forúkọ sílẹ̀ fún VAT tí a ti mú wọ inú ètò ẹ̀rọ abánáṣiṣẹ́ àjọ náà ń jábọ̀ títà kọ̀ọ̀kan nípasẹ̀ rẹ̀; ọjà tí kò ní owó orí gbọ́dọ̀ sọ bóyá a yọ̀ǹda rẹ̀ kúrò nínú owó orí tàbí owó orí rẹ̀ jẹ́ òdo.", "forYou": "A ń jábọ̀ gbogbo títà ní àpótí owó ní {places} pẹ̀lú irú owó orí rẹ̀. Ẹ sọ fún ọjà kọ̀ọ̀kan tí kò ní owó orí bóyá a yọ̀ǹda rẹ̀ kúrò nínú owó orí tàbí owó orí rẹ̀ jẹ́ òdo." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, formerly FIRS)", "scheme": "e-invoicing", "role": "Àjọ owó orí Nàìjíríà", "status": "not-yet", "says": "Ìwé owó orí ayélujára kan òwò ńlá báyìí, a sì ń fà á gùn dé òwò kékeré ní ìpele-ìpele. A ń múra ìsopọ̀ Clafina sí i sílẹ̀.", "forYou": "Clafina kò tíì máa fi títà àpótí owó yín ránṣẹ́ sí àjọ owó orí. Tí {name} bá jẹ́ òwò ńlá, ìwé owó orí ayélujára ti kàn yín; ẹ máa so àwọn ọjà yín mọ́ kóòdù, kí títà yín lè gbé kóòdù tó tọ́ láti ọjọ́ tí ìsopọ̀ náà bá ṣetán. A ń mú òwò kékeré wọlé ní ìpele-ìpele. Ẹ̀ka tí ẹ bá ṣí ní Kẹ́ńyà tàbí Gánà gbọ́dọ̀ jábọ̀ láti títà àkọ́kọ́ rẹ̀." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Ẹ so gbogbo mẹ́nù mọ́ kóòdù lẹ́ẹ̀kan gẹ́gẹ́ bí ìpele oúnjẹ, kí oúnjẹ tuntun lè nílò ìsọ̀rí rẹ̀ nìkan.", "example": "Ilé oúnjẹ ẹlẹ́ka 3 · Nairobi" },
+        { "for": "restaurant", "text": "Ẹ fi ohun mímu àti oúnjẹ sí irú owó orí ọ̀tọ̀ọ̀tọ̀, nítorí àjọ náà ń ṣe wọ́n lọ́tọ̀.", "example": "Ilé ohun mímu àti ẹran yíyan · Accra" },
+        { "for": "retail", "text": "Ẹ fi oúnjẹ pàtàkì tí owó orí wọn jẹ́ òdo sí irú owó orí tiwọn, kí ẹ sì fi ìyókù ilé ìtajà sí ti gbogbogbò.", "example": "Ilé ìtajà ńlá · Mombasa" },
+        { "for": "any", "text": "Ẹ kọ́kọ́ so gbogbo ìsọ̀rí mọ́ kóòdù, lẹ́yìn náà ẹ ṣàtúnṣe àwọn ọjà díẹ̀ tí àjọ náà kọ̀.", "example": "Òwò èyíkéyìí · Nairobi" }
+      ]
+    }
+  ]
+}
