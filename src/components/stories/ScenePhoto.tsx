@@ -7,13 +7,14 @@ import './scene-photo.css';
 /**
  * Where each picture's eye is drawn, as a point across and down it in percent, and any weather laid over it. The
  * camera eases towards that point and back, so a still picture has the slow life of a film shot. A scene not listed
- * moves towards its middle.
+ * moves towards its middle. A scene with more frames (the same picture redrawn a moment later, saved as <scene>-b
+ * and <scene>-c) dissolves through them in turn, so the people in it move.
  */
-const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'light' }> = {
+const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'light'; more?: ('b' | 'c')[] }> = {
   dawn: { at: [72, 42], fx: 'sun' },
   scout: { at: [56, 72] },
   rain: { at: [78, 24], fx: 'rain' },
-  harvest: { at: [30, 38] },
+  harvest: { at: [30, 38], more: ['b', 'c'] },
   broilers: { at: [46, 46] },
   pickers: { at: [66, 48] },
   outgrowers: { at: [74, 54] },
@@ -28,12 +29,15 @@ const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'ligh
  * and none of it moves for a visitor who has asked for less motion.
  */
 export function ScenePhoto({ set, scene, label, n = 0, card }: { set: string; scene: string; label: string; n?: number; card?: MomentCard }) {
-  const d = DIRECT[scene] ?? { at: [50, 50] as [number, number] };
+  const d: (typeof DIRECT)[string] = DIRECT[scene] ?? { at: [50, 50] };
   const src = `/stories/${set}/${scene}`;
   return (
     <div className="sp-wrap">
       <div className="sp" style={{ '--sp-x': `${d.at[0]}%`, '--sp-y': `${d.at[1]}%`, '--sp-late': `${-(n % 4) * 3.5}s` } as CSSProperties}>
         <img className="sp-img" src={`${src}-1280.avif`} srcSet={`${src}-640.avif 640w, ${src}-1280.avif 1280w`} sizes="(min-width: 1024px) 55vw, 100vw" width={1280} height={720} alt={label} loading="lazy" decoding="async" />
+        {d.more?.map((f, i) => (
+          <img key={f} aria-hidden="true" className={`sp-img sp-more sp-more-${i + 1}`} src={`${src}-${f}-1280.avif`} srcSet={`${src}-${f}-640.avif 640w, ${src}-${f}-1280.avif 1280w`} sizes="(min-width: 1024px) 55vw, 100vw" width={1280} height={720} alt="" loading="lazy" decoding="async" />
+        ))}
         {d.fx && <span aria-hidden="true" className={`sp-fx sp-${d.fx}`} />}
       </div>
       {card && (

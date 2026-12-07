@@ -1,6 +1,8 @@
 /* A picture from an industry's day. The frame holds still; the picture inside it moves like a slow film shot. */
 .sp { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 1rem; border: 1px solid var(--c-line); box-shadow: 0 24px 48px -32px rgb(11 16 32 / .55); isolation: isolate; }
 .sp-img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: var(--sp-x, 50%) var(--sp-y, 50%); }
+/* Later frames of the same picture lie over the first, unseen until their turn. */
+.sp-more { position: absolute; inset: 0; opacity: 0; }
 .sp-fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
 
 /* The product's window on the moment. It hangs from the picture's bottom far corner at reading size, lapping only a
@@ -36,6 +38,10 @@
 /* The camera eases in on the point of the scene and back out. Each picture starts at a different place in the move
    (--sp-late), so a page of them never breathes in step. */
 @keyframes sp-cam { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+/* A scene drawn in three frames plays them as three beats of 4.5 seconds: the second frame dissolves in over the
+   first, the third over the second, then both clear together and the first is seen again. */
+@keyframes sp-more-1 { 0%, 31% { opacity: 0; } 37%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sp-more-2 { 0%, 63% { opacity: 0; } 69%, 94% { opacity: 1; } 100% { opacity: 0; } }
 /* The picture rises into place as the visitor scrolls to it. */
 @keyframes sp-rise { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: none; } }
 /* Dawn: the low sun swells and fades, and a band of mist slides across the fields. */
@@ -47,6 +53,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .sp-img { animation: sp-cam 16s ease-in-out var(--sp-late, 0s) infinite alternate; will-change: transform; }
+  .sp-more-1 { animation-name: sp-cam, sp-more-1; animation-duration: 16s, 13.5s; animation-timing-function: ease-in-out; animation-delay: var(--sp-late, 0s), 0s; animation-iteration-count: infinite; animation-direction: alternate, normal; }
+  .sp-more-2 { animation-name: sp-cam, sp-more-2; animation-duration: 16s, 13.5s; animation-timing-function: ease-in-out; animation-delay: var(--sp-late, 0s), 0s; animation-iteration-count: infinite; animation-direction: alternate, normal; }
   .sp-sun { opacity: 1; background: radial-gradient(circle at 92% 31%, rgb(255 214 140 / .75) 0, rgb(255 190 120 / .28) 12%, transparent 30%); transform-origin: 92% 31%; mix-blend-mode: screen; animation: sp-sun 5s ease-in-out infinite alternate; }
   .sp-rain { opacity: .4; inset: -10% 0 35% 40%; -webkit-mask-image: linear-gradient(to left, #000 35%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent);
     background-image: repeating-linear-gradient(108deg, transparent 0 9px, rgb(225 235 255 / .5) 9px 10px, transparent 10px 23px), repeating-linear-gradient(108deg, transparent 0 15px, rgb(225 235 255 / .32) 15px 16px, transparent 16px 37px);
