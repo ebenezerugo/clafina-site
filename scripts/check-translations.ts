@@ -24,22 +24,22 @@ function readJson(file: string): unknown {
 }
 const isEmpty = (j: unknown) => !!j && typeof j === 'object' && Object.keys(j).length === 0;
 
-function neverTranslate(contentRoot: string): string[] {
-  return (readJson(join(contentRoot, 'protected-terms.json')) as { neverTranslate?: string[] }).neverTranslate ?? [];
-}
+interface Protected { neverTranslate?: string[]; terms?: Partial<Record<Locale, Record<string, string>>> }
+const protectedTerms = (contentRoot: string) => readJson(join(contentRoot, 'protected-terms.json')) as Protected;
 
 /** Each language against English: which files are translated, which are broken, which English has moved on from. */
 export function translationReport(opts: Partial<Roots> & { locales?: Locale[]; sources?: string[] } = {}): LocaleReport[] {
   const roots = { ...DEFAULT_ROOTS, ...opts };
   const { contentRoot, messagesRoot } = roots;
   const sources = opts.sources ?? sourceFiles(contentRoot);
-  const names = neverTranslate(contentRoot);
+  const { neverTranslate: names = [], terms: allTerms = {} } = protectedTerms(contentRoot);
   return (opts.locales ?? LOCALE_CODES.filter((c) => c !== 'en')).map((locale) => {
+    const terms = allTerms[locale] ?? {};
     const r: LocaleReport = { locale, total: sources.length + 1, translated: 0, missing: [], errors: [], stale: [], warnings: [] };
     const compare = (file: string, en: unknown, tr: unknown) => {
       r.translated++;
       if (tr === INVALID) { r.errors.push(`${locale}/${file} is not valid JSON`); return; }
-      const p = parity(en, tr, `${locale}/${file}`, names, file === MESSAGES ? { fixed: isFixedInMessages } : {});
+      const p = parity(en, tr, `${locale}/${file}`, names, file === MESSAGES ? { terms, fixed: isFixedInMessages } : { terms });
       r.errors.push(...p.errors);
       r.warnings.push(...p.warnings);
     };

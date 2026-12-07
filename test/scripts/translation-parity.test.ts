@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isFixed, isFixedInMessages, leaves, tokens } from '../../scripts/translation/leaves';
 import { parity } from '../../scripts/translation/parity';
@@ -63,6 +64,40 @@ describe('parity', () => {
   });
 });
 
+describe('approved terms', () => {
+  const terms = { invoice: 'facture', 'credit note': 'avoir' };
+  const w = (e: string, t: string) => parity({ a: e }, { a: t }, 'fr/x.json', nt, { terms }).warnings;
+  it('warns when a term in the English is not carried by its approved word', () => {
+    expect(parity({ a: 'Send the invoice today.' }, { a: 'Envoyez la note aujourd’hui.' }, 'fr/x.json', nt, { terms: { invoice: 'facture' } }).warnings)
+      .toEqual(['fr/x.json a has "invoice" but not "facture"']);
+    expect(w('Issue a Credit Note.', 'Émettez une note.')).toEqual(['fr/x.json a has "credit note" but not "avoir"']);
+  });
+  it('accepts plurals and capitals on either side', () => {
+    expect(parity({ a: 'Send the invoices.' }, { a: 'Envoyez les factures.' }, 'fr/x.json', nt, { terms: { invoice: 'facture' } }).warnings).toEqual([]);
+    expect(w('Invoices', 'Factures')).toEqual([]);
+    expect(w('Send the invoices.', 'Envoyez les notes.')).toEqual(['fr/x.json a has "invoice" but not "facture"']);
+  });
+  it('ignores accents and lets each word of a phrase take an ending', () => {
+    const es = (e: string, t: string, terms: Record<string, string>) => parity({ a: e }, { a: t }, 'es/x.json', nt, { terms }).warnings;
+    expect(es('Send the quotations.', 'Envíe las cotizaciones.', { quotation: 'cotización' })).toEqual([]);
+    expect(es('Two purchase orders.', 'Dos órdenes de compra.', { 'purchase order': 'orden de compra' })).toEqual([]);
+    expect(es('Bills of materials.', 'Listas de materiales.', { 'bill of materials': 'lista de materiales' })).toEqual([]);
+    expect(es('A requisition.', 'Une demande d’achat.', { requisition: "demande d'achat" })).toEqual([]);
+    expect(es('Two purchase orders.', 'Dos pedidos.', { 'purchase order': 'orden de compra' })).toEqual(['es/x.json a has "purchase order" but not "orden de compra"']);
+  });
+  it('checks the longest term first, so a phrase with its own approved word does not also need the shorter one', () => {
+    const t = { transfer: 'transfert', 'bank transfer': 'virement' };
+    expect(parity({ a: 'Pay by bank transfer.' }, { a: 'Payez par virement.' }, 'fr/x.json', nt, { terms: t }).warnings).toEqual([]);
+    expect(parity({ a: 'A bank transfer, then a stock transfer.' }, { a: 'Un virement, puis un mouvement.' }, 'fr/x.json', nt, { terms: t }).warnings)
+      .toEqual(['fr/x.json a has "transfer" but not "transfert"']);
+  });
+  it('matches whole words only, and leaves identifiers and errors alone', () => {
+    expect(w('Invoicing runs nightly.', 'La facturation tourne la nuit.')).toEqual([]);
+    expect(parity({ screen: 'invoice-list' }, { screen: 'invoice-list' }, 'fr/x.json', nt, { terms }).warnings).toEqual([]);
+    expect(parity({ a: 'Send the invoice.' }, { a: 'Envoyez la note.' }, 'fr/x.json', nt, { terms }).errors).toEqual([]);
+  });
+});
+
 describe('interface strings', () => {
   const leaf = { path: 'nav.industries', key: 'industries', value: 'Industries' };
   it('treats a label key as copy, but still fixes values that are not words', () => {
@@ -75,5 +110,23 @@ describe('interface strings', () => {
     const tr = { industries: 'Secteurs' };
     expect(parity(en, tr, 'fr', nt, { fixed: isFixedInMessages }).errors).toEqual([]);
     expect(parity(en, tr, 'fr', nt).errors).toEqual(['fr industries must stay "Industries"']);
+  });
+});
+
+describe('the approved terms in content/protected-terms.json', () => {
+  const { terms } = JSON.parse(readFileSync('content/protected-terms.json', 'utf8')) as { terms: Record<string, Record<string, string>> };
+  const english = Object.keys(terms.fr ?? {});
+  it('list the same English terms, in lower case, for French, Spanish and Portuguese', () => {
+    expect(english.length).toBeGreaterThan(150);
+    for (const locale of ['es', 'pt']) expect(Object.keys(terms[locale] ?? {})).toEqual(english);
+    for (const t of english) expect(t).toBe(t.toLowerCase());
+  });
+  it('each pass their own check', () => {
+    for (const locale of ['fr', 'es', 'pt']) {
+      for (const [en, approved] of Object.entries(terms[locale]!)) {
+        expect(approved.trim(), `${locale} ${en}`).not.toBe('');
+        expect(parity({ a: en }, { a: approved }, locale, nt, { terms: terms[locale] }).warnings).toEqual([]);
+      }
+    }
   });
 });

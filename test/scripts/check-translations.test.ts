@@ -59,6 +59,14 @@ describe('translationReport', () => {
     lockFiles({ ...roots, locale: 'fr' });
     expect(translationProblems(report())).toEqual(['fr/home.json hero.title drops "Clafina"']);
   });
+  it('warns with the approved terms of the language, in content and in messages', () => {
+    write('content/protected-terms.json', { neverTranslate: [], terms: { fr: { asset: 'immobilisation', industry: 'secteur' }, es: { asset: 'activo' } } });
+    write('messages/fr.json', { nav: { home: 'Accueil', industries: 'Industries' } });
+    lockFiles({ ...roots, locale: 'fr' });
+    const [fr] = report();
+    expect(fr!.errors).toEqual([]);
+    expect(fr!.warnings).toEqual(['fr/product/assets.json hero.lede has "asset" but not "immobilisation"', 'fr/@messages nav.industries has "industry" but not "secteur"']);
+  });
   it('prints a line per language, then the problems', () => {
     edit('fr/product/assets.json', (j) => { delete j.hero.lede; });
     const [fr] = report();
