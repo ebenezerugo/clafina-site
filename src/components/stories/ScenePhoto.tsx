@@ -35,6 +35,14 @@ const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'ligh
   company: { at: [52, 50], more: ['b', 'c'] },
   weekend: { at: [45, 48], more: ['b', 'c'] },
   move: { at: [55, 45], more: ['b', 'c'] },
+  breakdown: { at: [36, 40], more: ['b', 'c'] },
+  held: { at: [45, 45], more: ['b', 'c'] },
+  promise: { at: [50, 45], more: ['b', 'c'] },
+  tins: { at: [40, 45], more: ['b', 'c'] },
+  floor: { at: [38, 45], more: ['b', 'c'] },
+  caps: { at: [50, 40], more: ['b', 'c'] },
+  release: { at: [45, 45], more: ['b', 'c'] },
+  costs: { at: [45, 42], more: ['b', 'c'] },
 };
 
 /**
