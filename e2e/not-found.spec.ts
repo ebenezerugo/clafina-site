@@ -7,8 +7,9 @@ test('an unknown language shows the 404 page', async ({ page }) => {
 });
 
 test('a missing page in a language shows that language’s 404 page', async ({ page }) => {
-  const response = await page.goto('/fr/does-not-exist/');
+  // Swahili is not translated yet, so its 404 page still reads English while it carries the language.
+  const response = await page.goto('/sw/does-not-exist/');
   expect(response?.status()).toBe(404);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/fr/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'sw');
+  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/sw/');
 });

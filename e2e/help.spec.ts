@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 type Catalogue = { sections: { modules: { slug: string; groups: { pages: unknown[] }[] }[] }[] };
@@ -58,10 +58,20 @@ test.describe('help centre', () => {
   });
 });
 
-test('other languages read the English guide until it is translated', async ({ page, request }) => {
-  expect((await request.get('/fr/help/')).status()).toBe(404);
-  await page.goto('/fr/');
-  const links = await page.locator('a[href*="/help/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+const helpLinks = (page: Page) => page.locator('a[href*="/help/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+
+test('a language not yet started reads the English guide', async ({ page, request }) => {
+  expect((await request.get('/sw/help/')).status()).toBe(404);
+  await page.goto('/sw/');
+  const links = await helpLinks(page);
   expect(links.length).toBeGreaterThan(0);
   expect(links.every((h) => h!.startsWith('/en/help/'))).toBe(true);
+});
+
+test('a translated language has its own guide and links to it', async ({ page, request }) => {
+  expect((await request.get('/fr/help/')).status()).toBe(200);
+  await page.goto('/fr/');
+  const links = await helpLinks(page);
+  expect(links.length).toBeGreaterThan(0);
+  expect(links.every((h) => h!.startsWith('/fr/help/'))).toBe(true);
 });
