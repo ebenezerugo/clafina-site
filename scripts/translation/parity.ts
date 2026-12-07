@@ -17,8 +17,28 @@ const termPattern = (term: string) => new RegExp(String.raw`(?<![\p{L}\p{N}_])${
   .map((w) => (w.endsWith('y') ? `${escape(w.slice(0, -1))}(?:y|ies)` : `${escape(w)}(?:s|es)?`)).join(String.raw`(?:\s+|-)`)}(?![\p{L}\p{N}_])`, 'giu');
 /** Lower case, without accents, one kind of apostrophe. */
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’ʼ]/g, "'").toLocaleLowerCase();
-/** The approved word as a pattern for folded text, each of its words free to take an ending (factures, bons de commande). */
-const approvedPattern = (approved: string) => new RegExp(fold(approved).trim().split(/\s+/).map(escape).join(String.raw`\p{L}*\s+`), 'u');
+/**
+ * Regular plurals that change the end of a word, on folded text: [singular ending, plural ending].
+ * Plurals that only add letters (-r → -res, -z → -zes, -s → -ses, -ción → -ciones, -eau → -eaux, +s, +es)
+ * need no entry: the pattern already lets a word take an ending.
+ */
+const PLURAL_ENDINGS: readonly (readonly [string, string])[] = [
+  ['ao', 'oes'], // pt solução → soluções, aprovação → aprovações
+  ['el', 'eis'], // pt imóvel → imóveis
+  ['al', 'ais'], // pt canal → canais
+  ['al', 'aux'], // fr journal → journaux
+  ['il', 'is'], // pt perfil → perfis
+  ['m', 'ns'], // pt item → itens
+  ['z', 'ces'], // es luz → luces
+];
+/** One folded word as a pattern: the word itself, or its plural where the plural changes the ending. */
+const wordForms = (word: string) => {
+  const plurals = PLURAL_ENDINGS.filter(([one]) => word.length > one.length && word.endsWith(one))
+    .map(([one, many]) => escape(word.slice(0, -one.length) + many));
+  return plurals.length ? `(?:${[escape(word), ...plurals].join('|')})` : escape(word);
+};
+/** The approved word as a pattern for folded text, each of its words free to take an ending (factures, bons de commande, soluções). */
+const approvedPattern = (approved: string) => new RegExp(fold(approved).trim().split(/\s+/).map(wordForms).join(String.raw`\p{L}*\s+`), 'u');
 
 /** `stem` is the first English word without a final y: text without it cannot have the term, so the pattern is skipped. */
 interface Term { english: string; approved: string; stem: string; en: RegExp; tr: RegExp }

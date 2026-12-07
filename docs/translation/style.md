@@ -183,6 +183,8 @@ Words that need care, and are not in `terms`:
 - **delivery note and proof of delivery** (Portuguese): the document sent with the goods is the
   *nota de entrega* (the approved word); the signed proof that they arrived is the *comprovante de
   entrega*.
+- **Global** (an option in the country switcher, meaning no particular country): *International*,
+  *Internacional*, *Internacional*.
 - **expiry** (Spanish): *caducidad*, and an expiry date is *fecha de caducidad*, so that it never
   collides with a due date, *fecha de vencimiento*.
 
@@ -200,6 +202,8 @@ Words that need care, and are not in `terms`:
 - Treat Clafina as masculine where a word must agree with it (*le logiciel*): `Clafina est prêt`.
 - Use the imperative with `vous` for actions (`Envoyez le devis`), the infinitive on buttons and
   on the site's calls to action (`Envoyer`, `Réserver une démo`, `Commencer gratuitement`).
+  Navigation and interface controls (menu toggles, skip links, "open", "close", "go to") take the
+  infinitive too, with the article: `Ouvrir le menu`, `Aller au contenu`.
 
 ## Spanish
 
@@ -214,6 +218,9 @@ Words that need care, and are not in `terms`:
   No article in front of the name.
 - Use the imperative with `usted` for actions (`Envíe la cotización`), the infinitive on buttons and
   on the site's calls to action (`Enviar`, `Agendar una demo`, `Comenzar gratis`).
+  Navigation and interface controls (menu toggles, skip links, "open", "close", "go to") take the
+  infinitive and drop the article before their object: `Abrir menú`, `Cerrar menú`, `Ver en
+  Clafina`. A place after a preposition keeps it: `Ir al contenido`.
 
 ## Portuguese
 
@@ -228,7 +235,10 @@ Words that need care, and are not in `terms`:
 - Use the imperative with `você` for actions (`Envie o orçamento`), the infinitive on buttons in
   the app (`Enviar`). The site's calls to action use the imperative, as Brazilian sites do:
   `Comece grátis`, `Agende uma demo`, `Fale com vendas`, `Compare os planos`, `Baixe os
-  aplicativos`, `Seja um parceiro`. `Entrar` (sign in) stays as Brazilian sites write it.
+  aplicativos`, `Seja um parceiro`, `Leia a história`. `Entrar` (sign in) stays as Brazilian sites
+  write it. Navigation and interface controls (menu toggles, skip links, "open", "close", "go to")
+  are not calls to action: they take the infinitive, `Abrir menu`, `Fechar menu`, `Ir para o
+  conteúdo`.
 - `fatura` is the invoice. Do not write `nota fiscal`: that is the Brazilian tax document, and
   claiming Clafina issues one is a compliance claim the site does not make.
 

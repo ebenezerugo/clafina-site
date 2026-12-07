@@ -85,6 +85,29 @@ describe('approved terms', () => {
     expect(es('A requisition.', 'Une demande d’achat.', { requisition: "demande d'achat" })).toEqual([]);
     expect(es('Two purchase orders.', 'Dos pedidos.', { 'purchase order': 'orden de compra' })).toEqual(['es/x.json a has "purchase order" but not "orden de compra"']);
   });
+  it('accepts the regular plurals that change the end of a word', () => {
+    const tw = (loc: string, e: string, t: string, terms: Record<string, string>) => parity({ a: e }, { a: t }, `${loc}/x.json`, nt, { terms }).warnings;
+    // Portuguese
+    expect(tw('pt', 'Solutions', 'Soluções', { solution: 'solução' })).toEqual([]);
+    expect(tw('pt', 'Property', 'Imóveis', { property: 'imóvel' })).toEqual([]);
+    expect(tw('pt', 'Two approvals.', 'Duas aprovações.', { approval: 'aprovação' })).toEqual([]);
+    expect(tw('pt', 'Two channels.', 'Dois canais.', { channel: 'canal' })).toEqual([]);
+    expect(tw('pt', 'Two profiles.', 'Dois perfis.', { profile: 'perfil' })).toEqual([]);
+    expect(tw('pt', 'Two items.', 'Dois itens.', { item: 'item' })).toEqual([]);
+    expect(tw('pt', 'Two suppliers.', 'Dois fornecedores.', { supplier: 'fornecedor' })).toEqual([]);
+    expect(tw('pt', 'Two sales orders.', 'Dois pedidos de venda.', { 'sales order': 'pedido de venda' })).toEqual([]);
+    expect(tw('pt', 'Approvals of payments.', 'Aprovações de pagamento.', { 'approval of payment': 'aprovação de pagamento' })).toEqual([]);
+    // Spanish
+    expect(tw('es', 'Two quotations.', 'Dos cotizaciones.', { quotation: 'cotización' })).toEqual([]);
+    expect(tw('es', 'Two lights.', 'Dos luces.', { light: 'luz' })).toEqual([]);
+    expect(tw('es', 'Two suppliers.', 'Dos proveedores.', { supplier: 'proveedor' })).toEqual([]);
+    // French
+    expect(tw('fr', 'Two journals.', 'Deux journaux.', { journal: 'journal' })).toEqual([]);
+    expect(tw('fr', 'Two offices.', 'Deux bureaux.', { office: 'bureau' })).toEqual([]);
+    // An unrelated word still warns, plural or not.
+    expect(tw('pt', 'Solutions', 'Respostas', { solution: 'solução' })).toEqual(['pt/x.json a has "solution" but not "solução"']);
+    expect(tw('pt', 'Two channels.', 'Dois cais.', { channel: 'canal' })).toEqual(['pt/x.json a has "channel" but not "canal"']);
+  });
   it('checks the longest term first, so a phrase with its own approved word does not also need the shorter one', () => {
     const t = { transfer: 'transfert', 'bank transfer': 'virement' };
     expect(parity({ a: 'Pay by bank transfer.' }, { a: 'Payez par virement.' }, 'fr/x.json', nt, { terms: t }).warnings).toEqual([]);
