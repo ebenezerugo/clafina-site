@@ -249,6 +249,843 @@ Words that need care, and are not in `terms`:
 - `fatura` is the invoice. Do not write `nota fiscal`: that is the Brazilian tax document, and
   claiming Clafina issues one is a compliance claim the site does not make.
 
+## Hausa
+
+- Standard Hausa (Kano), in Boko (Latin) script, for business owners and staff in northern Nigeria,
+  Niger and Ghana. Plain trade Hausa, as a shop owner in Kano or Kaduna speaks it, not radio Hausa
+  heavy with Arabic loans.
+- Address the reader in the plural `ku` (polite, and the same for a man or a woman): `kuna`, `kun`,
+  `za ku`, and `-ku` on nouns (`kasuwancinku`, `asusunku`, `takardarku`). Never `kai`/`ke`. "Your
+  business" is `kasuwancinku`.
+- Instructions in prose are `ku` + the verb: `Ku aika da ƙiyasin farashi`, `Ku nemi biya kafin ku
+  kawo kaya`. Buttons, the site's calls to action and navigation controls take the bare verb, as
+  Hausa interfaces do: `Shiga` (sign in), `Fara kyauta`, `Shirya nuni`, `Tuntuɓi sashen sayarwa`,
+  `Sauke manhajoji`, `Buɗe menu`, `Rufe menu`, `Je zuwa shafin farko`, `Duba shi a Clafina`.
+- Hooked letters are separate letters, never a plain letter with an apostrophe: ɓ Ɓ (U+0253/0181),
+  ɗ Ɗ (U+0257/018A), ƙ Ƙ (U+0199/0198). Glottal y and the glottal stop are written with the modifier
+  apostrophe U+02BC: `ʼyan kasuwa`, `ʼYan jarida`, `maʼaikata`, `sanaʼa`, `kuɗaɗe`. Do not use `ƴ`
+  (Niger) or the typewriter `'` in copy. Unicode NFC. No tone or length marks.
+- Quotation marks “ ”, as in English. Punctuation as English; no space before `:` `;` `?`.
+- Figures in prose as English: `12,400.50`, `7.5%`. Naira amounts are copied byte for byte.
+- Literal dates: `6 ga Nuwamba, 2026` (`ranar 6 ga Nuwamba, 2026` in a sentence). Months take a
+  capital: Janairu, Fabrairu, Maris, Afrilu, Mayu, Yuni, Yuli, Agusta, Satumba, Oktoba, Nuwamba,
+  Disamba. Short dates in screens: `17 Okt`, with Jan, Fab, Mar, Afi, May, Yun, Yul, Agu, Sat, Okt,
+  Nuw, Dis. Days: Litinin, Talata, Laraba, Alhamis, Jumaʼa, Asabar, Lahadi.
+- Clafina is masculine (like `tsari`, the system): `Clafina yana aiki ba tare da intanet ba`,
+  `na Clafina`. Nothing attaches to the name: the linker goes on the noun before it (`asusun
+  Clafina`, `fasalolin Clafina`), and `a`, `da`, `zuwa` stand apart (`a Clafina`, `komawa Clafina`).
+- The genitive linker `-n`/`-r` (`takardar biyan kuɗi`, `asusun banki`, `odar sayarwa`) and plurals
+  change the end of a word. In `terms`, a word cut short is a stem, so the check finds every form:
+  `takard` (takarda, takardar, takardun), `asus`, `abok` (abokin, abokan), `maʼaika` (maʼaikaci,
+  maʼaikata), `kadar`, `rahot`, `sanaʼ`, `buƙat`, `ƙaʼid`, `matak`, `tsar`, `samfur`, and `ma` for
+  `mai`/`masu` (`ma kawo kaya`). Write the full word the sentence needs. Some plurals change the
+  whole word (`aji` → `azuzuwa`, `taro` → `taruka`, `sashe` → `sassa`, `ɗan agaji` → `ʼyan agaji`);
+  those warnings may be ignored.
+- Loanwords: use the Hausa word where business people use one (`haraji`, `albashi`, `rangwame`,
+  `riba da asara`, `bashi`, `kaya`, `haja`, `rumbu`, `jari`, `tukwici`, `ƙiri`). Where the everyday
+  word is an English loan, write it in its settled Hausa spelling: `banki`, `rasiti`, `akanta`,
+  `kamfani`, `ofis`, `oda`, `imel`, `intanet`, `kwamfuta`, `fayil`, `memba`, `walat`, `caji`,
+  `kamfe`, `garanti`, `inshora`, `direba`, `tikiti`, `lodi`, `kwas`, `profoma`. Acronyms stay as
+  they are (`VAT`, `API`, `AI`, `CRM`, `QR`, `PAYE`, `CV`, `ZIP`). The app is `manhaja`; a website
+  page `shafi`; online `ta intanet`.
+- Sentence case as in English. Labels are short noun phrases; Hausa often uses the generic singular
+  where English has a plural (`Odar sayarwa`, `Garanti`, `Kasafin kuɗi`).
+- Invoice is `takardar biyan kuɗi`; a supplier's bill is `lissafi` (`lissafin mai kawo kaya`), as
+  in the restaurant's `lissafi`. Never `takardar kuɗi`: that is a banknote.
+- Customer is `abokin ciniki`; partner (another business) is `abokin hulɗa`. Keep them apart.
+  Supplier is `mai kawo kaya`; a vendor in search words may be `dillali`.
+- Cancel and void: `soke` stops something not yet posted; `warware` voids a posted document, which
+  stays on record. Due date is `waʼadin biya`, overdue `ya wuce waʼadi`; expiry of goods is
+  `ƙarewar amfani`, of a warranty `ƙarewar garanti`.
+- Words that need care: `lissafi` is a bill, a calculation and (in `lissafin kuɗi`) accounting;
+  write `lissafin kuɗi` for the books and accounting, never `littattafai`. `Aiki` is work and a job,
+  so a project is `shirin aiki` and Operations is `Ayyuka`. `Kaya` is goods and stock; inventory as a
+  module is `Kayan ajiya`. `Tallace-tallace` is marketing and advertising, not sales (`sayarwa`).
+  `Sari` is wholesale and `ƙiri` retail. `Gida` is the home page and also a house (`Gidaje` is the
+  Property industry). `Ajiyar wuri` is a booking; `ajiya` alone is storage.
+- Plan names: Growth, Business and Enterprise stay English; Free is `Kyauta`.
+
+## Yoruba
+
+- Standard Yoruba (Yorùbá àjùmọ̀lò), for business owners and staff in south-west Nigeria and in
+  Benin. Write the standard written language that BBC News Yorùbá and school books use, not one
+  town's dialect (no Ìjẹ̀ṣà, Ẹ̀gbá or Ọ̀yọ́-only forms).
+- Address the reader with the respectful plural: `ẹ` for "you" and `yín` for "your" (`Ẹ fi ìdíyelé
+  ránṣẹ́`, `òwò yín`). Never the familiar `o` / `rẹ` / `ẹ̀` when speaking to the reader. A second
+  instruction in the same sentence takes `kí ẹ sì`: `Ẹ ka ohun tó wà lórí pẹpẹ, kí ẹ sì tún àkáǹtì
+  ṣe.`
+- Buttons, the site's calls to action and navigation controls are the bare verb phrase, without
+  `ẹ`, as Yoruba apps write them: `Wọlé`, `Bẹ̀rẹ̀ lọ́fẹ̀ẹ́`, `Ṣètò àṣefihàn`, `Kàn sí ẹ̀ka títà`,
+  `Ṣí mẹ́nù`, `Pa mẹ́nù dé`, `Fò lọ sí àkóónú`, `Lọ sí ojú-ìwé àkọ́kọ́`. Page and menu titles are
+  noun phrases (`Ìwé owó àtúnwá`, `Ìfọwọ́sí ìwé àkókò iṣẹ́`).
+- Full orthography: every tone is marked (acute high, grave low, mid left bare) and the underdotted
+  letters ẹ ọ ṣ are always written, on every word, capitals included (`Ẹ̀ka òwò`, `Ọjà`). Syllabic
+  nasals are `ń`, `ǹ`, `m̀` (`ń ṣiṣẹ́`, `àǹfààní`). Files are Unicode NFC: ẹ ọ ṣ are the precomposed
+  letters (U+1EB9, U+1ECD, U+1E63) with the tone mark combining after them (`ẹ́` = U+1EB9 U+0301).
+  Never use a dot below as a separate mark on a plain e/o/s, and never the old `e̩` spelling.
+- Quotation marks “ ”, as BBC Yorùbá. Punctuation as English; no exclamation marks.
+- Figures in prose as English: `12,400.50`, `7.5%`, `30` (`aago ọjọ́ 30`). Write numbers as
+  figures, not Yoruba number words: the Yoruba count system (`ẹgbẹ̀rún méjìlá ó lé irínwó`) is slow to
+  read and easy to misread for money. Naira amounts are copied byte for byte.
+- Literal dates: `ọjọ́ 6 oṣù Kọkànlá ọdún 2026` (day, month by its number name, year). Month names,
+  by number, not the traditional names (Ṣẹ́rẹ́, Èrèlè…), which few readers know: `oṣù Kínní,
+  Kejì, Kẹta, Kẹrin, Karùn-ún, Kẹfà, Keje, Kẹjọ, Kẹsàn-án, Kẹwàá, Kọkànlá, Kejìlá`. Short dates in
+  product screens keep the English abbreviation (`17 Oct`): there is no standard short Yoruba month,
+  and it keeps the labels short.
+- Clafina is a name and takes no tone marks. Yoruba has no gender, article or case, so nothing
+  agrees with it and nothing attaches to it: `pẹ̀lú Clafina`, `nínú Clafina`, `sí Clafina`,
+  `Clafina ń ṣiṣẹ́ láìsí ayélujára`. Refer back to it with `ó`; never elide a vowel into it.
+  Storefront Studio, Meet, Capture, Drive and Studio are handled the same way (`Drive mi`, `Drive
+  àpapọ̀`).
+- Use the plain Yoruba business word when one is in everyday use: `owó orí` (tax), `oníbàárà`
+  (customer), `olùpèsè` (supplier), `ìwé owó` (invoice), `ìdíyelé` (quotation), `ẹ̀dínwó`
+  (discount), `ọjà ìpamọ́` (stock), `ilé ìkẹ́rùsí` (warehouse), `owó oṣù` (payroll), `òṣìṣẹ́`
+  (staff), `dúkìá` (asset), `èrè àti àdánù` (profit and loss).
+- Where the everyday word in Nigerian business Yoruba is an English loan, use the loan in this
+  fixed spelling: `áàpù` (app), `ímeèlì` (email), `báǹkì` (bank), `àkáǹtì` (account), `kọ̀ǹpútà`,
+  `fóònù`, `fáìlì`, `fódà`, `líǹkì` (link), `dátà`, `káàdì`, `tíkẹ́ẹ̀tì`, `kàlẹ́ńdà`, `mẹ́nù`,
+  `nọ́ńbà`, `kóòdù`, `lógò`, `nẹ́tíwọ́ọ̀kì` (network), `sìkánì` (scan), `kírétì` (crate). Do not
+  invent a Yoruba coinage for these, and do not leave them in English spelling in a Yoruba sentence.
+- Acronyms stay in English capitals: VAT, API, CRM, AI, HR, POS, QR, PAYE, CV, BVN, NIN, CAC.
+  `owó orí` is tax in general; `VAT` is the value added tax. `Ayélujára` is the internet: online is
+  `orí ayélujára`, offline `láìsí ayélujára`.
+- `ìwé owó` is the invoice and a supplier's bill (`ìwé owó olùpèsè`); the receipt is `ìwé ìgbowó`,
+  the proforma `ìwé owó ṣáájú`. A purchase or sales order is `àṣẹ` (`àṣẹ rírà`, `àṣẹ títà`); a
+  permission is `ìyọ̀ǹda`, never `àṣẹ`.
+- Cancel and void: `fagilé` is to cancel something not yet posted; `sọ di asán` (noun `ìsọdasán`)
+  is to void a posted document. Keep them apart.
+- Words that need care: `ẹ̀ka` alone is a branch; an industry is `ẹ̀ka òwò`, a department `ẹ̀ka iṣẹ́`.
+  `Ọjà` is a product and also a market: say `ọjà orí ayélujára` for a marketplace. `Ìwé` is any
+  document, not "the books": the accounts are `àkáǹtì` or `ìṣirò owó`. `Iṣẹ́ àkànṣe` is a project;
+  `iṣẹ́ ṣíṣe` a task; `iṣẹ́` alone a job. A tip is `owó ìmoore`; advice is `ìmọ̀ràn`. Avoid `iṣẹ́ ìsìn`
+  for a service: it reads as a church service.
+- Honorifics: `Mrs` → `Ìyáàfin`, `Mr` → `Ọ̀gbẹ́ni`, `Dr` → `Dókítà`; names stay as written.
+
+## Nigerian Pidgin
+
+- Nigerian Pidgin (Naijá), in the spelling BBC News Pidgin uses, for business owners and staff across
+  Nigeria. Respectful and clear, never comic: no jokes, no slang that only Lagos or only the street
+  uses, no `sharp sharp`, `wahala dey` as decoration, `omo`, `abeg` in instructions or `oga` for the
+  reader. Write the way a careful BBC Pidgin reporter would explain a business topic.
+- Address the reader as `you` (`your`, `yours`); `una` only for a group of people the text names (`di
+  actions wey una agree` for a manager and staff). Instructions use the bare verb: `Send di invoice`,
+  `Count wetin dey di shelf`. Buttons, the site's calls to action and navigation controls use the
+  bare verb too, short: `Start free`, `Book demo`, `Tok to sales`, `Download di apps`, `Open menu`,
+  `Close menu`, `Go straight to di content`, `Go di home page`.
+- Spelling of the grammar words, always the same: `di` (the), `dis` (this), `dat` (that), `dem` (they,
+  them, and the plural after a noun), `dia` (their, there), `im` (his, her, its), `am` (him, her, it as
+  object), `e` (he, she, it as subject), `wey` (who, which, that), `wetin` (what), `wen` (when), `wia`
+  (where), `dey` (is, are; ongoing), `don` (has, have done), `neva` (not yet), `go` (will), `fit`
+  (can), `make` (let, so that), `na` (it is), `wit` (with), `thru` (through), `bifor`, `afta`, `oda`,
+  `anoda`, `togeda`, `becos`, `weda` (whether). Common nouns BBC respells: `pipo` (people), `pesin`
+  (person), `moni` (money), `tin`/`tins` (thing), `evritin`, `sometin`, `notin`, `everibodi`,
+  `kontri`, `goment`, `kain` (kind), `tok` (talk). Everything else keeps English spelling.
+- Plain Latin letters; no tone marks or special letters. Text in NFC. A capital at the start of a
+  sentence: `Di`, `Wetin`, `Evritin`.
+- Quotation marks “ ” and the apostrophe ’, as the English. Punctuation as in English.
+- Figures in prose as the English writes them: `12,400.50`, `7.5%`. Naira figures copied byte for
+  byte. Literal dates with English month names and a capital, as BBC Pidgin writes them: `6 November
+  2026`; short dates in screens as the English: `17 Oct`. Clock times and `2026-11-05` dates stay.
+- Clafina is a name with no article and no ending: `Clafina dey keep your books`, `E dey inside
+  Clafina`, `See am for Clafina`, `Move come Clafina`. Refer back to it as `e` / `am`. Never `di
+  Clafina`, never a possessive `Clafina own` in labels.
+- Loanwords. Nigerian businesses already run in English words, and Pidgin borrows them as they are:
+  invoice, receipt, stock, payroll, payslip, VAT, ledger, balance sheet, till, quotation, supplier,
+  customer, staff, report, dashboard. Keep those words in English spelling (not `invois`, not
+  `risit`); the approved list keeps almost every term in English. Pidgin carries the grammar around
+  them: `Invoices wey you don send to customers, and weda dem don pay`.
+- Labels in the app and in help titles (section, module and page names, quoted menu paths) are mostly
+  the English noun as Nigerians already read it: `Invoices`, `Sales orders`, `Stock levels`. Change
+  a label only where it is a phrase with grammar words or a common noun BBC respells: `Moni`, `Pipo`,
+  `Collect moni` (Get paid), `Wetin don due`, `Don finish` (Sold out), `Who no dey` (Who's away),
+  `Ask di register`. The check reports many such labels and `where` paths as `is still English`;
+  that is expected for Pidgin.
+- Prose descriptions and sentences are full Pidgin: `How di business dey do today, and wetin need
+  you`; `Moni wey don land but dem neva match am to anybody`. A sentence that is only a list of nouns
+  (`Meetings, bookings and appointments.`) may stay as the English.
+- Plurals take the English `-s` on loanwords (`invoices`, `customers`); do not add `dem` after a noun
+  that already has `-s`, and do not use `dem` as a plural in labels.
+- Keep the voice calm: no exclamation marks, no `oya`, no `ehen`. Marketing words are as banned as in
+  English: no `world-class`, `seamless`, `revolutionary`, `best-in-class`, and no Pidgin boasts such
+  as `di best for Naija`, `number one`, `e no get competitor`.
+- Words that need care. `void` and `cancel` both stay as the English verbs, kept apart exactly as the
+  brief explains (`void` is the word Nigerian accounts offices use). `sold out` is `don finish`;
+  `finish` alone also means complete, so write `di job don finish` for completed work only where
+  stock is not meant. `employee` is `staff`. `enterprise` is `big company`. `money to identify` is
+  `moni wey neva match`. `the books` is `di books` (the accounts), never `account books`.
+- `owe` and `owing` stay; `dash` (a gift or bribe) is never used for a gift card, a tip or a discount.
+  `chop` (eat, or misuse money) is never used in finance. `hold` means keep (`wetin di cards still
+  hold`), not wait.
+- Search words (`words`, `aliases`, `synonyms`) stay mostly English, because that is what a Nigerian
+  user types; keep the number of items.
+
+## Swahili
+
+- Standard Swahili (Kiswahili sanifu), for business owners and staff in Kenya and Tanzania. Write
+  what reads naturally on both sides of the border; avoid Sheng, coastal dialect and words only one
+  country uses. Where Kenya and Tanzania differ, take the BAKITA form (`mgahawa`, not `mkahawa`).
+- Address the reader in the singular, `wewe`, as Swahili software does: `akaunti yako`, `biashara
+  yako`, `unaweza`. Never the plural `ninyi`/`-enu` for one reader.
+- Instructions use the singular imperative (`Tuma ankara`, `Linganisha hesabu zako na benki`). So
+  do buttons, the site's calls to action and navigation controls, as Swahili interfaces do; never
+  the infinitive with `ku-`: `Ingia`, `Anza bure`, `Weka miadi ya onyesho`, `Pakua programu`,
+  `Fungua menyu`, `Funga menyu`, `Ruka hadi maudhui`, `Soma hadithi`. Page and menu names are nouns:
+  `Maagizo ya mauzo`, `Kuajiri na kuondoka`.
+- Orthography: the 24 letters of the Latin alphabet Swahili uses (no `q`, `x`), no diacritics. The
+  only special mark is the apostrophe in `ng'` (`ng'ombe`), typed as the straight `'` (U+0027). NFC.
+- Quotation marks “ ”. Ordinary punctuation as in English; no space before `:` `;` `?` `%`.
+- Figures in prose as the English writes them: `12,400.50`, `7.5%` (see Numbers in the brief).
+  Currencies are named in full in prose: `shilingi za Kenya`, `dola za Marekani`.
+- Literal dates day first, month capitalised (months are proper nouns in Swahili): `6 Novemba
+  2026`. Months: Januari, Februari, Machi, Aprili, Mei, Juni, Julai, Agosti, Septemba, Oktoba,
+  Novemba, Desemba. Short dates in screens: `17 Okt` (Jan, Feb, Mac, Apr, Mei, Jun, Jul, Ago, Sep,
+  Okt, Nov, Des). Days: Jumatatu … Jumapili, capitalised.
+- Clafina is a name in the N class (class 9), like other brand loans: agreement prefix `i-`/`y-`
+  (`Clafina inakuonyesha`, `Clafina yako`, `ya Clafina`, `Clafina imo ndani`). Never attach a
+  suffix or prefix to the name itself: write `kwenye Clafina` or `katika Clafina`, never
+  `Clafinani`; `kuhamia Clafina`, not a verb built on the name. The same holds for Meet, Capture
+  and Storefront Studio.
+- Loanwords. Use the Swahili word when business people use it (`ankara` invoice, `risiti`,
+  `ghala`, `mhasibu`, `mishahara`, `kodi`, `bili`, `mizania`, `urari`, `leja`, `uchakavu`). Where
+  the everyday word is an English loan, use the loan in its Swahili spelling: `stoku` (stock and
+  inventory), `kompyuta`, `dashibodi`, `programu` (app), `kuponi`, `kreti`, `loti`, `chenji`,
+  `bajeti`, `kamisheni`, `menyu`, `faili`, `fonti`. Acronyms stay: VAT, CRM, API, AI, PAYE, QR, CV.
+- Use `kodi` for tax and `kodi ya pango` for rent: `kodi` alone always means tax.
+- Words that need care: `hisa` is shares, never stock (`stoku`); `hoteli` is often a restaurant in
+  Kenya, so a restaurant is `mgahawa`; `fedha` is money and finance but also silver, so the loyalty
+  tier stays `Silver`; `mtandao` is the internet and the trading network, `mtandaoni` is online and
+  `bila mtandao` offline; `hesabu` is a count, sums and the books (`the books` = `hesabu`, never a
+  literal `vitabu`); `agizo` is an order (`agizo la mauzo`, `agizo la ununuzi`), `oda` only as a
+  search word.
+- Cancel and void: `ghairi` for something not yet posted, `batilisha` for a posted document.
+- Plurals change the head noun and the connective (`agizo la ununuzi` → `maagizo ya ununuzi`,
+  `kiolezo cha kazi` → `violezo vya kazi`). Use the plural where the English does; the approved
+  word in `terms.sw` is the singular or a stem both forms keep (`teja` for `mteja`/`wateja`).
+- No exclamation marks, and none of the banned words: `kutumia vyema kupita kiasi`, `bila
+  mshono`, `wa kiwango cha dunia`, `wa kimapinduzi`, `ushirikiano wa pamoja`, `wa kisasa kabisa`,
+  `bora kuliko wote katika fani`.
+- Honorifics: `Mrs Ndidi Okon` → `Bi. Ndidi Okon`, `Mr` → `Bw.`, `Dr` → `Dkt.`
+
+## Arabic
+
+- Modern Standard Arabic (الفصحى المعاصرة), for business owners in North Africa, the Gulf, Egypt and the
+  Levant, and Arabic readers in the rest of Africa. No dialect words: `الآن` not `دلوقتي` or `توا`, `ماذا`
+  not `شنو` or `إيش`. Where the Maghreb and the Gulf name a thing differently, take the word business
+  software uses in both (`الهاتف المحمول`, not the Gulf-only `جوال` or the Maghreb `بورطابل`).
+- Address the reader as `أنت`, in the masculine singular that Arabic software uses as its neutral form
+  (`أرسل عرض السعر`, `فاتورتك`). Never `حضرتك` or the plural `أنتم`. Instructions take the imperative
+  (`أرسل الفاتورة`, `اختر الحساب`).
+- Buttons and labels in the app take the verbal noun (مصدر): `إرسال`, `حفظ`, `إلغاء`, `تسجيل الدخول`. The
+  site's calls to action take the imperative, as Arabic sites do: `ابدأ مجانًا`, `احجز عرضًا توضيحيًا`,
+  `تواصل مع المبيعات`, `قارن الخطط`, `حمّل التطبيقات`, `كن شريكًا`, `اقرأ القصة`. Navigation and interface
+  controls (menu toggles, skip links, "open", "close", "go to") are not calls to action: they take the
+  verbal noun, `فتح القائمة`, `إغلاق القائمة`, `الانتقال إلى المحتوى`.
+- Right to left. Write the text in logical order and let the page set the direction; never add
+  direction marks (U+200E, U+200F) or reverse a string by hand. NFC. No tatweel (`ـ`) for decoration;
+  it is used only in `بـ` / `لـ` before a Latin name (below).
+- Diacritics only where a word would otherwise be misread: tanween on adverbs and objects
+  (`مجانًا`, `أولًا`, `عرضًا`), shadda where it separates two words (`حمّل`, `المقيّدون`) and a few passives
+  (`دُفعت`, `أُرسلت`). No full vocalisation. Hamza is written in full (`إلغاء`, `مسؤول`, `أصول`); `ى` and
+  final `ي` are kept apart (`مستوى`, `على`, but `في`), and so are `ة` and `ه` (`فاتورة`, `فاتورته`).
+- Punctuation: the Arabic comma `،`, semicolon `؛` and question mark `؟`; the full stop and colon are the
+  Latin ones. Quotation marks « » with no space inside (`«الفواتير»`). No exclamation marks.
+  The menu separator `›` is kept as it is, with the labels in Arabic order: `البيع › المبيعات › الفواتير`.
+- Figures are Western digits with the English separators, `12,400.50` and `7.5%` (no space before `%`),
+  never Arabic-Indic digits (`١٢٬٤٠٠`). Naira amounts are copied byte for byte (`₦235,125`). A figure keeps
+  its place in the sentence as the grammar wants it; the browser lays out the digits left to right
+  inside the Arabic line.
+- Dates in copy: day, month name, year, with the international month names that read across the
+  whole region: `6 نوفمبر 2026` (يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر،
+  نوفمبر، ديسمبر). Not the Levantine names (`تشرين الثاني`) and not the Maghreb ones (`نونبر`). Short
+  dates in screens: `17 أكتوبر` (Arabic month names have no common abbreviation; if a screen label
+  overruns, use `17/10`).
+- Latin names, tokens and figures inside Arabic sentences. Clafina, Storefront Studio, Meet, Capture,
+  Drive, Studio, API, USDT, QR, `⟦n:…⟧` tokens and `{name}` arguments stay in Latin script as they
+  are. Never attach an Arabic letter to them: the conjunction is a separate word (`و Storefront Studio`,
+  `Peppol و EDI`), `ب` and `ل` take tatweel and a space (`ربطتها بـ Clafina`), and otherwise use a
+  full preposition (`في Clafina`, `إلى Clafina`, `مع Clafina`). The check counts `Clafina` only when no
+  letter touches it, so `وClafina` fails as `drops "Clafina"`. Put such a name where the Arabic
+  sentence wants it, not where the English had it; start a sentence with an Arabic word where you can,
+  so the line does not open with a left-to-right run.
+- Clafina takes no article (`ال`) and no case ending, and is masculine where a word must agree with
+  it (`Clafina جاهز`, `يعمل Clafina دون اتصال`). Do not write it in Arabic letters (`كلافينا`).
+- Arabic has no capitals, so sentence case means only that Latin names keep theirs. A name token
+  keeps the form the English gives it (`⟦n:…⟧` or `⟦k:…⟧`); since an Arabic sentence rarely opens with
+  the Latin name, there is seldom a reason to switch to `⟦k:…⟧`.
+- English loanwords: write the established Arabic word, not the loan, wherever business software has
+  one: `فاتورة` (invoice), `مستودع` (warehouse), `تطبيق` (app), `البريد الإلكتروني` (email), `لوحة المعلومات`
+  (dashboard), `ترحيل` (posting). Loans that business owners write in Arabic letters keep the common
+  spelling: `بروفورما`, `فيديو`, `واتساب`. Technical names with no settled Arabic (API, DNS, Peppol, EDI,
+  Webhooks, OCR) stay in Latin letters. `Cookies` is translated (`ملفات تعريف الارتباط`), unlike French.
+- Words that need care. *Supplier* `مُورِّد` and *resource* `مَوْرِد` are spelt alike: write resources in the
+  plural, `الموارد`, and suppliers as `الموردون` / `المورد`. *Budget* is `موازنة`; `ميزانية` alone is
+  ambiguous with the balance sheet (`الميزانية العمومية`). *Depreciation* is `إهلاك`, not `استهلاك`
+  (which also means consumption). *Cancel* `إلغاء` and *void* `إبطال` stay apart (see cancel and void).
+  *Till* is `الصندوق`, never the colloquial `الكاشير`. *Receipts* as money received is `المقبوضات` (and the
+  document `سند قبض`); a printed till receipt is `إيصال`. *Lot* is `تشغيلة`, so that `دفعة` stays a payment
+  instalment. *Payment certificate* in construction is `مستخلص`, as Arab contractors say. *Assignments*
+  of assets to staff are `العُهد`. *Shift* is `وردية`, `مناوبة` only in prose.
+- Terms in `terms.ar` are written without `ال` on the first word, so the check finds them with or without
+  the article and with a prefix (`فاتورة`, `الفاتورة`, `بالفاتورة`). Arabic plurals are mostly broken
+  (`فاتورة` → `فواتير`, `مشروع` → `مشاريع`), and no substring can match both: a warning on a plural is
+  expected and may be ignored when the plural of the approved word is there.
+
+## Chinese (Simplified)
+
+- Simplified Chinese as written in mainland China (`zh`), for business owners and staff, including
+  Chinese-run businesses in Nigeria and the rest of Africa. Use mainland words and the standard
+  Simplified forms: `账户` (not `帐户`), `软件`, `信息`, `视频`, `打印`; never the Taiwan or Hong
+  Kong `帳戶`, `軟體`, `資訊`, `視訊`, `列印`, and never Traditional characters.
+- Address the reader as `您` (`您的发票`), never `你`. Drop the pronoun wherever the sentence is clear
+  without it, as Chinese does: `发送报价单`, not `您发送您的报价单`. "My …" pages are `我的…`
+  (`我的工时表`); "Your account" is `您的账户`.
+- Instructions use the bare verb, with no pronoun and no `请` unless the English says "please":
+  `打开发票，然后点击“发送”`. Buttons, the site's calls to action and navigation controls are short
+  verb–object phrases with no punctuation: `发送`, `免费开始`, `预约演示`, `联系销售`, `打开菜单`,
+  `关闭菜单`, `跳到正文`, `前往首页`. "Start free" is `免费开始`, never `免费试用` (a trial is a
+  different offer).
+- Orthography: Simplified Han characters, Unicode NFC. Latin names, codes and acronyms keep their
+  English spelling and case (`Clafina`, `API`, `CRM`, `INV-0412`). No italics or bold for emphasis.
+- Spaces (the rule for every Chinese file): put one half-width space between Han characters and
+  Latin letters, Arabic figures, a currency sign with its figure, or a token: `在 Clafina 中`,
+  `30 天`, `收取 ₦235,125`, `在 ⟦n:hotel⟧ 的一天`, `API 密钥`. No space between a Han character and
+  full-width punctuation (`Clafina。`, `（INV-0412）`), and no space inside a figure or before `%`
+  (`7.5%`). Dates are the exception: written as one unit with no spaces, `2026年11月6日`.
+- Punctuation is full-width: `，。、；：？（）`. Use the enumeration comma `、` between items of a
+  list (`账务、库存、销售`) and `和` or `与` before the last. Quotation marks are `“ ”`, with `‘ ’`
+  inside them; never `「」` (Taiwan, Hong Kong). `《》` only for titles of books and laws. The
+  ellipsis is `……`, the dash `——`. No full stop at the end of a title, heading, button or label.
+  No exclamation marks (`！`). Keep `›` in menu paths: `组织 › 企业 › 行业包`.
+- Figures in prose as the English writes them: `12,400.50`, `7.5%`. A number the English spells
+  with a scale word may take the Chinese scale word, same value: `2 million customers` →
+  `200 万客户`. Naira amounts (`₦235,125`, `₦1.2m`) are copied byte for byte, even where `万` would
+  read better.
+- Literal dates: `6 November 2026` → `2026年11月6日`; months are numbers, so there are no month
+  names (`11月`). Short dates in screens: `17 Oct` → `10月17日`. Weekdays: `周一` … `周日` in screens,
+  `星期一` in prose. Clock times (`03:00`) and `2026-11-05` dates stay as they are.
+- Clafina takes no article, gender or ending, and nothing is attached to it: `Clafina 的发票`,
+  `在 Clafina 中`, `改用 Clafina`. Never transliterate it. Storefront Studio, Meet, Capture and
+  Drive stay in English with the same spacing rule (`我的 Drive`, `共享 Drive`).
+- Loanwords: Chinese business software translates rather than borrows, so use the Chinese word
+  (`发票`, `应用`, `仪表盘`, `邮件`, `二维码` for QR code). Keep in Latin letters only what Chinese
+  business users write that way: `API`, `AI`, `CRM`, `POS`, `OTA`, `BOM`, `MRP`, `SKU`, `PDF`,
+  `ZIP`, `Excel`, `USDT`, `USDC`, `Webhooks`, `Cookies`, `Z 报表`. Product and brand names stay
+  (`WhatsApp`, `Peppol`, `App Store`).
+- Sentence case does not apply to Han text; Latin words inside follow the English case.
+- Plan names: Growth, Business and Enterprise stay English; Free is `免费版`.
+- Words that need care:
+  - **invoice** is `发票`. Never `增值税发票`, `专票`, `普票` or `开具增值税发票`: those name China's
+    official tax invoice (fapiao), and claiming Clafina issues one is a compliance claim the site
+    does not make. `开票` for "invoicing" is fine.
+  - **cancel / void**: `取消` for a draft, an order, a booking; `作废` for a posted document, which
+    stays on record. Never swap them.
+  - **the books**: `账` / `账务` / `账目` (`记账`, `对账`); never a literal `书`.
+  - **register / ledger**: the Chinese everyday word for a running register is `台账` (`资产台账`,
+    `库存台账`, `风险台账`); the general ledger is `总账`.
+  - **document** is `单据` for business documents (invoices, orders, receipts) and `文档` / `文件`
+    for files in Drive and drawings in construction.
+  - **product** is `产品`; `商品` only in prose about a shop's goods.
+  - **place** (where stock or assets are kept) is `地点`; **location** (a shop, warehouse or office)
+    is `门店`/`仓库`/`办公室` as the English names it, or `地点`.
+  - **owner**: the owner of the business is `企业主` (`老板` in friendly prose); the owner of a
+    record or the Owner role is `负责人` / `所有者`; a property owner is `业主`.
+  - **phone**: a phone number is `电话`; the device and the phone app are `手机` (`手机应用`).
+  - **check-in**: the approved word is `签到` (members, classes, events: most of the site); at a
+    hotel it is `入住` (check-out `退房`), and the warning `has "check-in" but not "签到"` may be
+    ignored there.
+  - **payment / receipt**: approved `付款` and `收款`; money coming in is `收款` (`收款链接`,
+    `收款记录`), a paper receipt is `收据` and a till receipt `小票`. Warnings on those may be ignored.
+  - **course** (restaurant) is `道菜` / `上菜`; a training course is `课程`.
+  - **covers** (restaurant) is `就餐人数`; **tab** (bar) is `挂账`; **86 / sold out** is `售罄`.
+  - **lot** is `批次`; "a lot of" is just `很多`. **deal with** is `处理`; only the CRM deal is `商机`.
+  - **ticket**: an event ticket is `门票`/`票`; a support ticket is `工单`.
+  - **Global** (no country) in the country switcher is `国际`. "Country" is `国家/地区`.
+
+## German
+
+- Standard German as written in Germany, for business owners and their staff (readers in Austria and
+  Switzerland read it without trouble). Address the reader as `Sie`, with `Ihr`, `Ihnen` capitalised;
+  never `du`. Plain, factual tone: no `Jetzt …!` and no marketing words (*nahtlos*, *erstklassig*,
+  *revolutionär*, *Synergie*, *hochmodern*, *Weltklasse*, *Best-in-Class*).
+- Instructions use the `Sie` imperative (`Senden Sie das Angebot`). Buttons, the site's calls to action
+  and navigation controls use the infinitive with the object first, as German software does:
+  `Senden`, `Demo buchen`, `Kostenlos starten`, `Tarife vergleichen`, `Partner werden`, `Menü öffnen`,
+  `Menü schließen`, `In Clafina ansehen`. Skip and "go to" links: `Zum Inhalt springen`,
+  `Zur Startseite`. `Anmelden` is sign in.
+- Sentence case as the brief asks, but German capitalisation still applies: every noun takes a
+  capital in titles, labels and running text (`Bestände und Lager`, `Wiederkehrende Rechnungen`).
+  The approved words in `terms` are written the same way; the check ignores case.
+- Orthography: the 2006 reformed spelling (Duden). Write `ä ö ü ß` (never `ae`, `ss` for `ß`), NFC.
+  Join compounds as one word or with a hyphen, never apart: `Lieferantenrechnung`, `KI-Assistent`,
+  `E-Mail-Vorlage`, `Z-Bericht`; a hyphen after an abbreviation, a name or a figure
+  (`API-Schlüssel`, `QR-Code`, `30-Tage-Frist`, `Clafina-Konto`). `E-Mail`, `Onlineshop`, `online`,
+  `offline`, `Check-in`, `No-Show`.
+- Quotation marks „…“ (U+201E, U+201C); ‚…‘ inside them. A colon is followed by a capital only when
+  a full sentence follows. No space before `: ; ? !`.
+- Figures in prose: a point between thousands and a comma for decimals, `12.400,50`; percentages
+  with a no-break space (U+00A0) before the sign, `7,5 %`. Naira amounts are copied as the English
+  writes them (`₦235,125`).
+- Literal dates: `6. November 2026`, the day with a point and the month written out. Unlike French,
+  Spanish and Portuguese, month and day names are nouns and take a capital (`im November`, `am
+  Montag`). Short dates in screens: `17. Okt.`, with the abbreviations `Jan.`, `Feb.`, `März`,
+  `Apr.`, `Mai`, `Juni`, `Juli`, `Aug.`, `Sept.`, `Okt.`, `Nov.`, `Dez.`. Clock times (`03:00`) and
+  dates in `2026-11-05` form stay as they are.
+- Clafina is a name with no article and no case ending: `Clafina erstellt die Rechnung`,
+  `mit Clafina`, `in Clafina`. Where a word must agree with it, it is neuter (*das System*):
+  `Clafina ist bereit`. The genitive takes no `s`: write `die Funktionen von Clafina`, or a
+  hyphenated compound, `das Clafina-Konto`; never `Clafinas`. The same goes for Meet, Capture and
+  Storefront Studio (`in Storefront Studio`, `mit Meet`).
+- English loanwords are used where German business owners use them, capitalised as nouns, with
+  the German gender: `das Dashboard`, `die App`, `das Wallet`, `der Deal`, `die Pipeline`, `das
+  Ticket`, `das Feedback`, `der Cashflow`, `das Onboarding`, `das Offboarding`, `das Housekeeping`,
+  `das Folio`, `das Budget`, `der Check-in`, `der No-Show`. Everything else takes the German word:
+  `Rechnung` (never `Invoice`), `Angebot`, `Lieferschein`, `Kasse`, `Bestand`, `Lager`, `Inventur`,
+  `Meldebestand`, `Nummernkreis`, `Buchhaltung`, `Freigabe`, `Lohnabrechnung`.
+- Adjective terms are listed in the weak form (`wiederkehrende Rechnung`, `konfigurierbare
+  Produkt`, `virtuelle Konto`) so that the check finds every ending. Write them with the ending the
+  sentence needs.
+- `Konto`, plural `Konten`: the plural draws a `has "account" but not "Konto"` warning that may be
+  ignored. The same for `Beurteilungszyklen`.
+- **cancel and void**: *abbrechen* for something not yet posted (a draft, an order, a process; the
+  dialog button `Abbrechen`); appointments and bookings are *abgesagt* or *storniert* by the guest
+  in everyday speech, and the warning may be ignored there. *stornieren* (noun *Storno*,
+  *Stornierung*) is only for a posted document that stays on record with its reason, as German
+  accounting uses it; its noun and participle forms draw a warning that may be ignored.
+- **Buchung**: a booking (appointment, room, table, class) is *Buchung*; for accounting use
+  *Buchungssatz* (journal entry) and *Verbuchung* / *verbuchen* (posting), never a bare *Buchung*
+  for an accounting entry where a booking could be meant.
+- **receipt**: a receipt as a document is *Beleg* (*Kassenbeleg* at the till, *Belege* for
+  expenses). The page Receipts, money received from customers, is *Zahlungseingänge*; there the
+  warning may be ignored. A donor's tax receipt is the *Spendenquittung*.
+- **stock and inventory**: both are *Bestand* (*Lagerbestand*, *Bestände*); a warehouse and a
+  place where stock is kept is *Lager* / *Lagerort*. A stock count is the *Inventur*, never
+  *Bestandszählung*. A transfer of stock is an *Umlagerung*; money moved between own accounts is an
+  *Umbuchung*, a bank transfer an *Überweisung*.
+- **owner** is *Inhaber* for the person who owns the business (and the Owners page) and in prose;
+  *Eigentümer* for the owner of a record, an asset or a property; the app's Owner role is
+  *Inhaber*. **People** is *Personal* in the menus, *Benutzer* on the People and access page,
+  *Mitarbeiter* for staff and employees.
+- Words that need care: *Kleinunternehmer* is a German VAT status (§ 19 UStG), so a small business
+  is a *kleines Unternehmen*, never *Kleinunternehmer*. *Klinik* means a hospital; clinics in
+  Clafina are *Praxen*. *Gericht* is both a dish and a court: write *Speisenkalkulation*, not
+  *Gerichtskosten*. *Anlage* is an asset, *Anhang* an attachment. *Kurs* is a class (studio) and an
+  exchange rate only as *Wechselkurs*; a training course is a *Lehrgang*. *MwSt.* for VAT in general
+  prose and screens, *Vorsteuer* (input) and *Umsatzsteuer* (output) in accounting. Do not claim
+  *GoBD-konform*, *zertifiziert* or *rechtssicher*; that is a compliance claim the site does not
+  make.
+- Labels that are everyday words: Home *Start* (in the app; the site's home page is *Startseite*),
+  Sell *Verkaufen*, Buy *Einkaufen*, Money *Finanzen*, People *Personal*, Your account *Ihr Konto*,
+  Overview *Übersicht*, Pay *Bezahlen*, Get paid *Zahlungen erhalten*, Business *Unternehmen*,
+  Support *Support*, Mail *Mail*, Help *Hilfe*, Selling *Verkauf*, Everywhere *Überall*, Learn
+  *Lernen*, Guides *Leitfäden*, About *Über uns*, Contact *Kontakt*, Terms *Nutzungsbedingungen*,
+  Owners *Inhaber*, Global *International*; Drive, Studio, Cookies and Webhooks unchanged.
+
+## Indonesian
+
+- Standard Indonesian (bahasa Indonesia baku, but not stiff), for business owners and staff across
+  Indonesia. Spelling follows EYD V and KBBI: `kedaluwarsa`, `praktik`, `analisis`, `risiko`,
+  `karier`, `izin`, `aktivitas`, `kualitas`, `templat`, `dasbor`. Bound forms are joined:
+  `antarperusahaan`, `multicabang`, `nonaktif`, `subkontraktor`.
+- Not Malaysian Malay. Never `invois`, `akaun`, `kedai`, `jualan`, `percuma`, `pejabat`, `syarikat`,
+  `kemas kini`, `muat turun`, `kereta`; write `faktur`, `akun`, `toko`, `penjualan`, `gratis`,
+  `kantor`, `perusahaan`, `perbarui`, `unduh`, `mobil`.
+- Address the reader as `Anda`, always with a capital, also after a noun (`faktur Anda`). Never
+  `kamu`, `-mu`, `Bapak/Ibu`. Clafina speaks of itself as `kami`; never `kita` for Clafina and the
+  reader together.
+- Instructions use the plain imperative, without `-lah` and without `silakan` except where the
+  English is itself a polite request: `Kirim penawaran ke pelanggan`, `Pilih gudang`. Buttons and
+  the site's calls to action use the same base verb: `Simpan`, `Mulai gratis`, `Jadwalkan demo`,
+  `Hubungi tim penjualan`, `Unduh aplikasi`, `Jadi mitra`, `Baca kisahnya`. `Masuk` is sign in
+  (never `Login`). Navigation and interface controls are the verb and its object: `Buka menu`,
+  `Tutup menu`, `Lewati ke konten`, `Ke halaman beranda`.
+- Labels put the head noun first, with no plural marking and no reduplication: `Faktur berulang`,
+  `Pesanan penjualan`, `Daftar harga` (not `Faktur-faktur`). "My …" labels end in `saya`, small
+  letter: `Profil saya`, `Tugas saya`.
+- `di` and `ke` as prepositions are written apart (`di gudang`, `ke pemasok`); as prefixes they are
+  joined (`dikirim`, `diterima`). This is the commonest slip; check it.
+- Lists of three or more take a comma before `dan` / `atau`: `stok, penjualan, dan karyawan`.
+- Latin letters with no diacritics; text is NFC. Quotation marks “ ”, with ‘ ’ inside them. No
+  space before `:` `;` `?` `%`.
+- Figures in prose: `12.400,50` and `7,5%` (a point between thousands from `1.000`, a comma for
+  decimals, no space before `%`). Naira figures are copied byte for byte.
+- Literal dates: `6 November 2026`. Month and day names take a capital in Indonesian, unlike French,
+  Spanish and Portuguese: Januari, Februari, Maret, April, Mei, Juni, Juli, Agustus, September,
+  Oktober, November, Desember; Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu. Short dates in
+  screens: `17 Okt`, with Jan, Feb, Mar, Apr, Mei, Jun, Jul, Agu, Sep, Okt, Nov, Des and no point.
+- Clafina has no gender and takes no article. Prepositions stand before it (`di Clafina`,
+  `ke Clafina`, `dengan Clafina`); no affix is ever attached to it or to Meet, Capture or Storefront
+  Studio: write `fitur Clafina`, not `Clafina-nya`. The same holds for any name token.
+- English loans. Indonesian business speech borrows freely, so use the loan where it is the
+  everyday word in Indonesian shops, offices and software, in lower case and in this spelling:
+  `email` (not `surel` or `e-mail`), `online`, `offline` (not `daring`, `luring`), `file`,
+  `check-in`, `check-out`, `housekeeping`, `shift`, `tip`, `no-show`, `pipeline`, `deal`,
+  `onboarding`, `offboarding`, `chargeback`, `virtual account`, `goodwill`, `endpoint`, `posting`.
+  Where KBBI has an adapted spelling that software uses, use it: `dasbor`, `templat`, `aplikasi`,
+  `akun`, `diskon`, `retur`, `stok opname`. Use Indonesian where it is the word people use:
+  `unduh`, `unggah`, `tautan`, `kata sandi`, `pengaturan`. Do not hang Indonesian affixes on an
+  unadapted English word (`meng-update`); rephrase (`melakukan check-in`, `memperbarui`).
+- Words that need care. `rekening` is a bank account; `akun` is a ledger account or a user account;
+  never swap them. `faktur` is the invoice you send; `tagihan` is a bill you receive or must pay.
+  `kuitansi` is a receipt for money received; `struk` is the printed till slip. `nota` alone is a
+  handwritten shop bill; use it only in `nota kredit` and `nota debit`. `kredit` in everyday speech
+  also means buying on instalments; say `cicilan` for instalments. `bon` (an informal IOU) is
+  avoided.
+- Cancel and void: `batalkan` / `pembatalan` for cancel; `anulir` (`menganulir`, `dianulir`) for void,
+  a posted document kept on record. In restaurant and till prose the loan `void` is what staff say
+  and may appear as a search word; the approved word stays `anulir`.
+- `order` is `pesanan`; `place` (where stock or an asset is kept) is `lokasi`; `owner` is `pemilik`
+  (`pemilik properti` for a landlord); `the books` is `pembukuan`, never a literal `buku-buku`;
+  `staff` is `staf` and `employee` is `karyawan`; the People section is `Karyawan`, the People and
+  access page `Pengguna`.
+- PAYE and other Nigerian or British tax names are explained in plain words, not swapped for the
+  Indonesian `PPh 21`; VAT is `PPN` in prose because that is what Indonesian readers call it.
+- Banned words: `memaksimalkan potensi` / `mendongkrak` (leverage), `mulus tanpa hambatan`
+  (seamless), `kelas dunia`, `revolusioner`, `sinergi`, `mutakhir` / `terdepan` (cutting-edge),
+  `terbaik di kelasnya`. No exclamation marks.
+
+## Turkish
+
+- Standard Turkish (Türkiye Türkçesi), for business owners and staff in Türkiye. TDK spelling. Address
+  the reader as `siz`, in the verb and the possessive: `Faturayı gönderin`, `hesabınız`, `işletmeniz`.
+  Never `sen` in prose (`gönder`, `hesabın`).
+- Instructions in prose use the `siz` imperative (`Teklifi gönderin`, `Stoku sayın`). The site's calls
+  to action do too, as Turkish sites write them: `Ücretsiz başlayın`, `Demo planlayın`, `Satış ekibiyle
+  görüşün`, `Planları karşılaştırın`, `Uygulamaları indirin`, `İş ortağı olun`, `Hikâyeyi okuyun`,
+  `Clafina’da görün`. `Giriş yap` (sign in) stays as Turkish sites write it.
+- Buttons in the app, page titles that are an action, and navigation and interface controls (menu
+  toggles, skip links, "open", "close", "go to") take the bare verb stem, as Turkish software does:
+  `Gönder`, `Kaydet`, `Menüyü aç`, `Menüyü kapat`, `İçeriğe geç`, `Ana sayfaya git`, `Bordro hesapla`,
+  `Yardım iste`. The bare stem on a control is not familiar address; in a sentence it is.
+- Letters ç ğ ı İ ö ş ü, and â î û only where TDK keeps them (`hikâye`, `kâr`, `mekân`, `yapay zekâ`,
+  `resmî`). Keep `ı`/`i` and `I`/`İ` apart in every word, also at the start of a sentence and in a
+  title (`İade`, `İK`, never `Iade`). Text is NFC.
+- Quotation marks “ ”. The apostrophe is ’ (U+2019). Sentence punctuation as in English, no space
+  before `: ; ? %`. No exclamation marks.
+- Figures in prose: `12.400,50` (a point between thousands, a comma for decimals). The percent sign
+  comes first, with no space: `%7,5`, `%18 KDV`. Naira figures are copied as the English writes them.
+  A suffix after a figure follows how the figure is read and takes the apostrophe: `%18’lik`,
+  `2026’da`, `30 günlük`.
+- Literal dates: `6 Kasım 2026`. Months: Ocak, Şubat, Mart, Nisan, Mayıs, Haziran, Temmuz, Ağustos,
+  Eylül, Ekim, Kasım, Aralık; days: Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar. In a
+  date they take a capital (TDK), unlike French, Spanish and Portuguese; alone in a sentence they
+  take a small letter (`ekimde`). Short dates in screens: `17 Eki`, with the three-letter forms Oca
+  Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara and no dot.
+- Clafina is a proper name: no gender, no article. Case endings attach with the apostrophe and
+  follow the last vowel, `a`: `Clafina’ya`, `Clafina’da`, `Clafina’dan`, `Clafina’nın`, `Clafina’yı`,
+  `Clafina’yla` (or `Clafina ile`). Never fuse an ending to it (`Clafinada`) and never change the
+  name. The same holds for Storefront Studio, Meet, Capture, Drive and other English names, which
+  harmonise with how they are spoken (`Drive’ım`, `Meet’te`).
+- Tokens. `⟦n:hotel⟧`, `⟦m:…⟧`, `⟦t:rate⟧` and the rest are replaced by a name, an amount or a rate
+  you cannot see, so you cannot know which vowel or consonant an ending would need. Never attach
+  a suffix or an apostrophe to a token (`⟦n:hotel⟧’de` is wrong). Phrase round it:
+  - Leave the token in the bare form: as the subject (`⟦k:guest⟧ odasına geçer`), or before a
+    postposition that takes the bare form, `ile`, `için`, `gibi`, `kadar` (`⟦n:lunchGuest⟧ için
+    öğle yemeği`, `⟦n:supplier⟧ ile anlaşma`).
+  - Or let a Turkish noun after the token carry the ending: `⟦n:hotel⟧ adlı otelde`,
+    `⟦n:customer⟧ adlı müşteriye`, `⟦m:story.amount⟧ tutarındaki fatura`, `⟦t:rate⟧ oranında
+    vergi`, `⟦n:city⟧ şubesinde`. Not `⟦n:hotel⟧ otelinde`: the name often ends in Hotel already.
+  - The same for ICU arguments that read as words: `{name}` and `{country}` take no ending; write
+    `{name} için`, `{country} pazarında`.
+- English loanwords. Use the word a Turkish business owner uses, even when it is English, and spell
+  it as Turkish writes it: `e-posta` (never `mail`, `e-mail`), `online mağaza`, `link` (payment and
+  booking links; `bağlantı` is a connection), `check-in`, `check-out`, `no-show` (hotels), `CRM`,
+  `API`, `franchise`, `proforma`. Use the Turkish word where one is in everyday business use:
+  `uygulama` (app), `yazılım`, `çevrimdışı` (offline), `kullanıcı`, `yapay zekâ` (AI), `fatura`,
+  `irsaliye`, `cari hesap`. Loanwords take endings by how they are spoken; names and abbreviations
+  take the apostrophe (`API’ye`, `CRM’de`), common nouns do not (`linki`, `e-postayı`).
+- Approved words in `terms.tr` are stems, so the check finds every case form: a word whose last
+  consonant softens before a vowel is cut before it (`hesa` for hesap / hesabı, `alaca` for alacak /
+  alacağı, `çiftli` for çiftlik / çiftliği, `tale` for talep / talebi), and a compound loses its
+  `-(s)I` (`satış sipariş` for satış siparişi). In text always write the full word.
+- Accounting words are the Turkish ones (Tekdüzen Hesap Planı usage): `yevmiye kaydı`, `büyük defter`,
+  `mizan`, `bilanço`, `gelir tablosu`, `hesap planı`, `mutabakat`, `amortisman`, `KDV`, `stopaj`,
+  `cari hesap`. A customer's or supplier's running account is `cari hesap`.
+- Words that need care:
+  - **cancel and void**: `iptal` (cancel, before posting) and `geçersiz kılmak` (void, a posted
+    document that stays on record). Never `iptal` for void.
+  - **receipt**: a payment received is `makbuz` or `tahsilat`; a till slip is `fiş`. Never `fatura`.
+  - **delivery note and waybill**: `irsaliye`, and `sevk irsaliyesi` for the waybill. Do not claim
+    an `e-irsaliye` or `e-fatura`: those are Turkish tax documents, a compliance claim the site
+    does not make.
+  - **crate** and **till** are both `kasa`; say `şişe kasası` or `yazar kasa` where the two meet.
+  - **organisation**: the user's own organisation in the app is `kuruluş`; a customer company is
+    `şirket` or `firma`.
+  - **Guides** (site resources) is `Kılavuzlar`: `rehber` is the people directory.
+  - **asset** is `demirbaş` (what the business owns and keeps); `varlık` and `sabit kıymet` only in
+    balance-sheet prose.
+  - **property**: one property or unit is `mülk`; the sector and its industry page is
+    `Gayrimenkul`.
+  - **Global** in the country switcher: `Uluslararası`.
+
+## Japanese
+
+- Standard Japanese for business owners and staff, in the plain register of Japanese business
+  software (freee, Money Forward, Square). Prose is です／ます throughout. Do not use `あなた`:
+  Japanese leaves the reader unnamed (`請求書を送信します`, not `あなたは請求書を送信します`);
+  where a possessive is needed, use `自分の` in the app's own menus (`自分のタスク`) and `自社` for
+  the reader's business (`自社の口座`). No honorific flourishes (`〜させていただきます`).
+- Instructions use `〜します` for what happens and `〜してください` only for a step the reader must
+  take. Buttons, labels and the site's calls to action are noun forms, often a noun with `を`:
+  `送信`, `保存`, `無料で開始`, `デモを予約`, `プランを比較`, `営業に問い合わせ`, `パートナー登録`,
+  `アプリをダウンロード`. Where Japanese has no natural noun form, use the plain dictionary form:
+  `ストーリーを読む`. Navigation and interface controls use the dictionary form too: `メニューを開く`,
+  `メニューを閉じる`, `本文へスキップ`, `ホームページへ移動`. `Sign in` is `ログイン`.
+- Help catalogue descriptions that are noun phrases in English stay noun phrases ending in `。`
+  (体言止め: `顧客に送った請求書と、その支払状況。`); full sentences use です／ます.
+- Script: kanji and kana as in everyday business writing, NFC. Katakana loanwords keep the final
+  long mark (`コンピューター`, `ユーザー`, `フォルダー`, `カテゴリー`). Latin letters and digits are
+  always half-width; never full-width `ＡＢＣ` or `１２３`.
+- Spaces: a half-width space between Japanese and a word in Latin letters, on both sides
+  (`Clafina で`, `Clafina が選ばれる理由`, `AI アシスタント`, `API キー`, `3PL 倉庫`, `全員の 1on1 と`).
+  The check needs this: `Clafina` glued to kana counts as dropped. No space next to full-width
+  punctuation (`「Clafina」`, `顧客・CRM`, `（PAYE）`), and no space between digits and Japanese
+  (`30日`, `1行ずつ`, `2026年11月6日`). No spaces anywhere else in Japanese text.
+- Punctuation full-width: `、` `。` `：` `（）` `「」` (nested `『』`), `・` between paired nouns
+  in titles and labels (`財務・会計`, `在庫・倉庫`, `採用・退職`); `と` joins them in prose. A
+  question in a heading ends in `？`, in prose in `か。`. No `!`. Keep the `›` separators of menu
+  paths, with a space either side.
+- Figures in prose as English: `12,400.50`, `7.5%` (no space before `%`). Naira copied byte for
+  byte (`₦235,125`).
+- Dates in prose: `2026年11月6日`; months and weekdays have no names, so nothing to capitalise. Short
+  dates in screens: `10月17日` (`17 Oct`), and `10/17` only where a column is too narrow. Weekday in
+  brackets when the English has one: `11月6日（金）`. Clock times and `2026-11-05` stay as they are.
+- Clafina is always written `Clafina` in Latin letters, never in katakana. Japanese has no gender or
+  article; particles follow after a space (`Clafina の`, `Clafina では`, `Clafina への移行`). The
+  same holds for `Meet`, `Capture`, `Storefront Studio`, `Studio` and `Drive`.
+- Loanwords. Accounting keeps its kanji terms (`請求書`, `見積`, `仕訳`, `勘定科目表`, `元帳`,
+  `減価償却`, `買掛金`, `売掛金`, `試算表`); software and marketing concepts take the katakana that
+  Japanese SaaS uses (`ダッシュボード`, `ワークスペース`, `テンプレート`, `パイプライン`,
+  `サブスクリプション`). Use `メール` (never `Eメール` or `電子メール`), `アプリ`, `スマホ`
+  (`スマホアプリ`), `パソコン`, `ログイン`, `1on1`. `POS` and `VAT` stay in Latin letters.
+- `Product` in the site navigation is the software, `製品`; goods a business sells are `商品`;
+  goods a factory makes are `製品` (the warning there may be ignored).
+- `void` is `無効` (`無効にする`, `無効化`), as Stripe's Japanese pages do; `cancel` is `キャンセル`.
+  Keep them apart: a draft, order or booking is キャンセル; a posted document is 無効.
+- `receipt` is `領収書` for the paper or PDF; a till slip may be `レシート`. Money received is
+  `入金` (`Sales › Receipts` is `入金`, `Get paid` is `入金管理`); the warning there may be ignored.
+- `account`: a user account is `アカウント`, a bank or wallet account `口座`, an account in the
+  books `勘定科目` or `勘定`. The approved word covers the first only; ignore the warning elsewhere.
+- `partner`: the partner programme is `パートナー`; a business you trade with on the network is
+  `取引パートナー`; suppliers are `仕入先`, customers `顧客`.
+- `booking` and `appointment` are both `予約`; in Support, a sales visit or call is `アポイント`.
+  `waiting list` is `キャンセル待ち`; `no-show` is `無断キャンセル`.
+- Words that need care: `the books` is `帳簿` or `会計`, never a literal `本`; `place` (where stock
+  or an asset is kept) is `場所`, and a shop or office `拠点`; `order` alone may be `注文`,
+  `受注` (sales order) or `発注` (purchase order); `tip` the money is `チップ`, the advice `ヒント`;
+  `course` in a restaurant is `コース料理` / `品`, a training course `講座`; `lot` is `ロット`;
+  `deal with` is `対応する`, only the CRM deal is `商談`; `owner` of the business is `経営者` or
+  `オーナー`, of a record `所有者`, the Owner role `オーナー`; `staff` `スタッフ`, an employee
+  `従業員`, a team member `メンバー` (not `会員`, which is a gym or loyalty member).
+- Do not claim Japanese compliance: never write `インボイス制度`, `適格請求書` or `電子帳簿保存法`
+  where the English does not name them. `請求書` is the plain invoice.
+
+## Russian
+
+- Standard Russian for business owners and staff in Russia and the Russian-speaking countries
+  (Kazakhstan, Belarus, Kyrgyzstan, Uzbekistan and the rest). Write the neutral business Russian of
+  a good software site; avoid words that only one country uses, and Moscow office slang
+  (`дебиторка`, `кредиторка`, `зарплатник`) outside search words.
+- Address the reader as `вы`, always in lower case (`вы`, `ваш`, `вам`), never `Вы`. No `ты`.
+- Use the imperative with `вы` for actions (`Отправьте коммерческое предложение`, `Сверьте учет с
+  банком`), the infinitive on buttons and on the site's calls to action (`Отправить`, `Начать
+  бесплатно`, `Записаться на демо`, `Сравнить тарифы`, `Скачать приложения`, `Стать партнером`,
+  `Войти`). Navigation and interface controls take the infinitive too: `Открыть меню`, `Закрыть
+  меню`, `Перейти к содержимому`, `Перейти на главную`.
+- Cyrillic, Unicode NFC. Write `е` for `ё` (`счет`, `учет`, `отчет`, `ждет`, `партнер`), as most
+  Russian business sites do and as users type in search; write `ё` only where a word would be
+  misread without it: `всё` (everything) against `все` (everyone). The approved words in `terms`
+  are spelt with `е`, so a word written with `ё` is not found by the check.
+- Quotation marks «ёлочки»; a quotation inside a quotation takes „лапки“. No space inside the
+  marks.
+- Dash: an em dash with spaces ` — ` between parts of a sentence; a hyphen with no spaces in
+  compounds (`интернет-магазин`, `ИИ-ассистент`, `Z-отчет`); an en dash with no spaces in ranges
+  (`9–18`, `2025–2026`). No exclamation marks.
+- Figures in prose: `12 400,50`, with a no-break space (U+00A0) between thousands and a comma for
+  decimals; four-digit numbers may stay unbroken (`2400`). Percentages take U+00A0 before the sign:
+  `7,5 %`. Naira amounts are copied byte for byte (`₦235,125`), as the brief requires.
+- Literal dates: `6 ноября 2026 г.`, with the month in the genitive and a small letter; in running
+  prose `6 ноября 2026 года` is also right. Months: января, февраля, марта, апреля, мая, июня,
+  июля, августа, сентября, октября, ноября, декабря. Short dates in screens: `17 окт.` (янв.,
+  февр., мар., апр., мая, июн., июл., авг., сент., окт., нояб., дек.). Day names take a small
+  letter (`понедельник`). Clock times stay `03:00`.
+- Clafina is written in Latin letters, never transliterated (`Клафина`) and never declined: no
+  endings, apostrophes or hyphens attached to it (`Clafina`, not `Clafin'ы`, `Clafina-й`). It
+  stands after a preposition as it is (`в Clafina`, `с Clafina`, `переход на Clafina`), or after a
+  noun that takes the case for it (`в системе Clafina`, `пользователи сервиса Clafina`). Where a
+  word must agree with it, Clafina is masculine, like `сервис`: `Clafina готов`, `Clafina сам
+  посчитает`; better still, phrase so that nothing agrees with it. Storefront Studio, Meet and
+  Capture are treated the same way (`в Meet`, `модуль Capture`).
+- Tokens cannot take Russian case endings: a name token (`⟦n:hotel⟧`) is an English name in Latin
+  letters, and an amount token (`⟦m:…⟧`) is a figure with its currency. Phrase every sentence so the
+  token stands in the nominative or after a noun that carries the case: `в отеле ⟦n:hotel⟧`, `для
+  клиента ⟦n:customer⟧`, `гость ⟦n:guest⟧ заезжает`, `на сумму ⟦m:story.amount⟧`, `по ставке
+  ⟦t:rate⟧`. Never write a case ending or a numeral-governed noun straight after a token
+  (`⟦m:…⟧ рублей` is wrong; the token already holds the currency). `{name}`, `{places}` and the
+  other use-case arguments follow the same rule.
+- English loans for software and finance: use the loan where Russian business software and its
+  users do, spelt as the dictionaries spell it: `дашборд`, `чек-лист`, `онлайн`, `офлайн` (one ф),
+  `интернет-магазин`, `email` only in search words (prose says `электронная почта` or `почта`),
+  `ресепшен`, `грейд`, `тикет` only in search words, `маркетплейс`, `чарджбэк`, `гудвил`. Keep
+  acronyms Latin where Russians write them so: CRM, API, POS, SLA, QR-код, 3PL, DNS, OTA. VAT is
+  always `НДС`, AI is `ИИ` (`ИИ-ассистент`).
+- Use the established Russian accounting and trade words, the ones 1С and МойСклад users know:
+  `проводка` (journal entry), `проведение` (posting), `план счетов`, `оборотно-сальдовая
+  ведомость` (trial balance), `акт сверки` (supplier or partner statement of what is owed),
+  `невыясненные поступления` (money to identify), `взаимозачет` (netting), `выбытие` (disposal),
+  `заказ клиента` and `заказ поставщику`, `поступление товаров`, `перемещение` (stock transfer),
+  `инвентаризация` (stock count), `шахматка` (room rack), `стоп-лист` (sold out), `техкарта`
+  (recipe card), `модификаторы` (dish options).
+- Section and module labels are nouns in the plural, not verbs: Sell `Продажи`, Buy `Закупки`
+  (its Procurement module is `Снабжение`), Money `Финансы`, People `Персонал`, Pay `Платежи`, Get
+  paid `Поступления`, Home `Главная`, Your account `Ваш аккаунт`. The Sales module under Sell is
+  `Документы продаж`, so the path never reads `Продажи › Продажи`.
+- Words that need care:
+  - **invoice** is `счет` (`выставить счет`), never `счет-фактура`: that is the Russian VAT
+    document, and claiming Clafina issues one is a compliance claim the site does not make. A bank
+    or ledger account is also `счет`; a user account is `аккаунт`.
+  - **quotation, quote** is `коммерческое предложение` (`КП` only in search words); **request for
+    quote** is `запрос цен`.
+  - **cancel and void**: `отменить` (not yet posted) against `аннулировать` (posted, kept on record
+    with its reason). **Refund** is `возврат средств`; **return** of goods is `возврат`.
+  - **receipt**: a till or purchase receipt is `чек`; money received from a customer is `оплата`
+    (`Оплаты от клиентов`) or `поступление`, never `чек`.
+  - **trading network** is `деловая сеть`: `торговая сеть` means a retail chain in Russian.
+  - **stock**: `запасы` in general, `остатки` for quantities on hand, `склад` for the place.
+  - **transfer**: goods and assets `перемещение`, money `перевод`.
+  - **owner**: the person who owns the business is `владелец`; the owner of a record or a property
+    is `ответственный` or `собственник` as the sentence needs.
+  - **course** (training) and **exchange rate** are both `курс`; write `курс валют` for the rate.
+  - **pay-as-you-earn** is `налог, удерживаемый из зарплаты`; Russian `НДФЛ` names the Russian tax
+    only, so do not use it for Nigeria or Kenya.
+  - **the books** is `учет` (`ваш учет`, `данные учета`), never a literal `книги`; `книги учета`
+    only where the English means separate ledgers.
+
+## Amharic
+
+- Standard Amharic (አማርኛ) in Ge'ez script, for business owners and staff across Ethiopia. Write
+  as the Addis Ababa business press and banks write: plain, modern and polite.
+- Address the reader politely with `እርስዎ`. Possessives take `-ዎ` (`ንግድዎ`, `ሂሳብዎ`), and verbs
+  take the polite plural form (`ይላኩ`, `ይምረጡ`). Never the familiar `አንተ`/`አንቺ` forms (`ላክ`,
+  `ላኪ`), and never the plural `እናንተ` unless the English speaks to two parties at once.
+- Every action addressed to the reader is the polite imperative: instructions (`ደረሰኙን ይላኩ`),
+  buttons (`ይላኩ`, `ያስቀምጡ`, `ይሰርዙ`), the site's calls to action (`በነፃ ይጀምሩ`, `ማሳያ ይያዙ`,
+  `የሽያጭ ቡድኑን ያነጋግሩ`, `መተግበሪያዎቹን ያውርዱ`, `አጋር ይሁኑ`, `ታሪኩን ያንብቡ`) and navigation
+  controls (`ምናሌውን ይክፈቱ`, `ምናሌውን ይዝጉ`, `ወደ ይዘቱ ይለፉ`, `ወደ መነሻ ገጽ ይሂዱ`). Sign in is
+  `ይግቡ`. Titles, headings, menu and page names are nouns or verbal nouns (`ሽያጭ`, `ማስታረቅ`,
+  `ደመወዝ መክፈል`), never an imperative, even where the English page title is one (`Ask for help` →
+  `እገዛ መጠየቅ`, `Run payroll` → `ደመወዝ መክፈል`).
+- Section names: Home `መነሻ`, Sell `መሸጥ`, Buy `መግዛት`, Money `ገንዘብ`, People `ሠራተኞች`, Pay
+  `መክፈል`, Get paid `ክፍያ መቀበል`, Business `ንግድ`, Overview `አጠቃላይ እይታ`, Your account `የእርስዎ
+  መለያ`, Help `እገዛ`, Support `ድጋፍ`, Mail `የኢሜይል ሳጥን`. Sell is a verb so that `መሸጥ › ሽያጭ`
+  never reads `ሽያጭ › ሽያጭ`.
+- Orthography: Unicode NFC (Ethiopic syllables are single code points). Where Amharic has two or
+  three letters for one sound, use the common modern spelling and keep it everywhere: `ሂሳብ`,
+  `ኃላፊ`, `ፀ`/`ጸ` as in `ነፃ`, `ማጽደቅ`; the root ሠራ (work) keeps `ሠ`: `ሥራ`, `ሠራተኛ`, `ይሠራል`,
+  `ሥርዓት`. `ዕ` in `ዕቅድ`, `ዕቃ`, `ዕዳ`, `ዕድል`; `ትዕዛዝ`, `መርሐ ግብር`, `ምዕራፍ`.
+- Punctuation: `።` ends a sentence, with no space before it; `፣` is the comma, `፤` the semicolon, `፦`
+  introduces a list or an explanation (the English colon). Questions end with `?`, as the Ethiopian
+  press writes them; `፧` is archaic. No `፡` word separators. Titles, labels and buttons take no
+  full stop.
+- Quotation marks `« »`, with no space inside: `«ይላኩ»`.
+- Figures in prose as English writes them, with Western digits: `12,400.50`, `7.5%` (no space
+  before `%`). Never Ge'ez numerals (`፲፪`). Naira figures are copied byte for byte. A prefix may sit
+  on a figure as Amharic writes it: `በ30 ቀን`.
+- Dates are Gregorian, as the English gives them, never converted to the Ethiopian calendar. Day,
+  month name, year in the English order: `6 November 2026` → `6 ኖቬምበር 2026`. Months: ጃንዩወሪ,
+  ፌብሩወሪ, ማርች, ኤፕሪል, ሜይ, ጁን, ጁላይ, ኦገስት, ሴፕቴምበር, ኦክቶበር, ኖቬምበር, ዲሴምበር. Short dates in
+  screens: `17 Oct` → `17 ኦክቶ` (ጃንዩ, ፌብሩ, ማርች, ኤፕሪ, ሜይ, ጁን, ጁላይ, ኦገስ, ሴፕቴ, ኦክቶ, ኖቬም, ዲሴም).
+  Clock times and `2026-11-05` dates stay as they are.
+- Clafina and every other name in Latin script (Storefront Studio, Meet, Capture, Drive, API, AI,
+  QR, CV) take no Ge'ez affix written onto them: a prefix stands apart with a space (`የ Clafina`,
+  `በ Clafina ውስጥ`, `ከ Clafina ጋር`, `ለ Clafina`, `የ API`), and a suffix is never attached
+  (`Clafinaን`, `Driveዎች` are wrong); add a noun instead (`የ Drive ማከማቻዎች`). The check counts
+  `Clafina` only as a separate word, so `የClafina` fails it. Treat Clafina as masculine where a verb
+  must agree: `Clafina ዝግጁ ነው`, `Clafina ከመስመር ውጭ ይሠራል`. The same rule holds for name tokens:
+  `በ ⟦n:hotel⟧`, never `በ⟦n:hotel⟧`.
+- Loanwords: Ethiopian business Amharic uses English loans for many software and finance words, and
+  the site uses them where they are the everyday word, in one fixed spelling: `ኢንቮይስ` (invoice),
+  `ፕሮፎርማ`, `ሪፖርት`, `ዳሽቦርድ`, `ኢሜይል`, `ኮምፒውተር`, `ፕሮጀክት`, `ካርድ`, `ሊንክ`, `ዋሌት`, `ኦንላይን
+  ሱቅ`, `ቼክ ኢን`/`ቼክ አውት`, `ቲፕ`, `ብራንድ`, `ኮርስ`, `ዊዝሆልዲንግ ታክስ`, `ቻርጅባክ`. Acronyms stay in
+  Latin capitals: API, AI, CRM, POS, QR, ZIP, USDT. Everything else uses the Amharic word: `ደረሰኝ`
+  (receipt), `ደንበኛ`, `አቅራቢ`, `ክምችት`, `መጋዘን`, `ሂሳብ`, `ታክስ`, `ተ.እ.ታ` (VAT), `ክፍያ`, `ወጪ`,
+  `በጀት`, `መተግበሪያ` (app).
+- Approved terms are stems where Ge'ez inflection changes the last syllable (`ኢንቮይስ` → `ኢንቮይሶች`,
+  `ደንበኛ` → `ደንበኞች`); each entry gives the word first and then the stem the check looks for
+  (`ኢንቮይስ|ኢንቮይ`). Write the word; the stem is for the check.
+- Plurals: Amharic often leaves a noun singular where English counts (`ቲፕ`, `ሎት`); in titles use
+  the plural only where a list of things is meant (`ኢንቮይሶች`, `ደንበኞች`).
+- Words that need care:
+  - **invoice and receipt**: `ኢንቮይስ` is the invoice, `ደረሰኝ` the receipt for money received.
+    Never call an invoice `ደረሰኝ`, and never claim Clafina issues the tax authority's fiscal receipt.
+  - **account**: a ledger or bank account is `ሂሳብ`; a user's sign-in account is `መለያ` (`የእርስዎ
+    መለያ`). `ሂሳብ መክፈል` is to pay a bill.
+  - **cancel and void**: `መሰረዝ` (cancel, a draft or booking simply stops) against `ውድቅ ማድረግ`
+    (void, a posted document stays on record). Rejecting an approval is `አለመቀበል`, not `ውድቅ`.
+  - **ብር** means both silver and the Ethiopian birr; tier names such as Silver and Gold are written
+    `ሲልቨር`, `ጎልድ`.
+  - **ፈቃድ** is leave (time off); a permission is `መብት`; consent is `ፈቃድ` only in privacy text.
+  - **property**: one building or unit is `ይዞታ`; the sector and the Property industry and help
+    module are `ሪል እስቴት`. The warning `has "property" but not "ይዞታ"` may be ignored there.
+  - **class**: a lesson is `ክፍለ ጊዜ`; a category (stock class, asset class) is `መደብ`. `ክፍል` is a
+    room, a department (`የሥራ ክፍል`) or a part, never a lesson.
+  - **industry**: `ዘርፍ`, never `ዘር` (seed). **stock**: `ክምችት`; the verb is `ማከማቸት`.
+  - **till** is `ካዝና`; a safe is `ሴፍ`, so a safe drop is `ወደ ሴፍ ማስገባት`.
+  - **tax**: VAT and other taxes are `ታክስ`; income tax and pay-as-you-earn are `የገቢ ግብር`.
+
+## Twi
+
+- Asante Twi in the standard Akan orthography, for business owners and staff in Ghana. Use the
+  Asante forms throughout, not the Akuapem ones: `adeɛ`, `deɛ`, `ɛberɛ`, `sɛdeɛ`, `nhwɛsoɔ`,
+  `beaeɛ`, `foforɔ` (not `ade`, `de`, `bere`, `sɛde`, `nhwɛso`, `beae`, `foforo`).
+- Address the reader as `wo` (one person) and `wo` possessives (`wo adwuma`, `wo akawnt`), written
+  in full, never elided (`wo adwuma`, not `w'adwuma`). Twi has no polite pronoun: politeness comes
+  from plain, calm wording, not from `mo` (which is plural) or from adding `mesrɛ wo` to every
+  instruction. "Your business" is `wo adwuma`.
+- Actions, buttons and the site's calls to action all take the bare imperative, the way Twi gives
+  an instruction: `Soma invoice no`, `Fi ase kwa`, `Hyɛ demo ɛda`, `Toto plans ho`, `Twe apps no`,
+  `Bɛyɛ yɛn hokafoɔ`. Sign in is `Wura mu`. Navigation and interface controls take the imperative
+  too, short: `Bue menu`, `To menu mu`, `Kɔ nsɛm no so`, `Kɔ fie krataafa no so`.
+- Letters: `ɛ Ɛ ɔ Ɔ` are required, never `e`/`o` or `3`/`)` substitutes. No tone marks. Text is NFC.
+  A sentence that starts with ɛ or ɔ takes the capital `Ɛ`/`Ɔ` (`Ɛyɛ adwuma…`, `Ɔman`).
+- Quotation marks “ ”, as in English. English punctuation and spacing; no exclamation marks.
+- Figures in prose as the English writes them: `12,400.50`, `7.5%`. Naira figures are copied byte
+  for byte. Write the figure before the noun it counts in labels and lists only when the English
+  does; in sentences Twi puts it after the noun (`nna 30`, `ɛda 30`).
+- Literal dates keep the English month names, day first, as Ghanaian business paperwork writes
+  them: `6 November 2026`; short dates in screens stay `17 Oct`. The Akan month names (Ɔpɛpɔn,
+  Ɔgyefuo, Ɔbɛnem, Oforisuo, Kotonimma, Ayɛwohomumu, Kutawonsa, Ɔsanaa, Ɛbɔ, Ahinime, Obubuo,
+  Ɔpɛnimma) are not used: many readers do not use them for business dates.
+- Clafina is a name: it takes no article `no` and no affix, and is referred to with `ɛ-`
+  (`Clafina ayɛ krado`, `ɛboa wo`). Place it with a separate word: `wɔ Clafina mu` (in Clafina),
+  `ɛnam Clafina so` (with/through Clafina), `ba Clafina so` (switch to Clafina). Never write
+  `Clafina no` or attach a prefix.
+- Loanwords. Ghanaian business Twi borrows the English word for most documents and software
+  objects, and the site does the same: `invoice`, `receipt`, `quotation`, `sales order`,
+  `purchase order`, `stock`, `VAT`, `app`, `email`, `dashboard`, `budget`, `ledger`, `statement`.
+  Write them in English spelling, lower case inside a sentence, with Twi determiners after them
+  (`invoice no`, `stock a wowɔ`); the English plural `-s` is allowed (`Invoices`, `Receipts`), as
+  people say it. Words with a settled Twi spelling use it: `akawnt` (account), `kalenda`,
+  `kɔmputa`, `intanɛt`, `fon`, `tikiti`, `drɔbani`/`drɔbafoɔ`, `sotɔɔ` (shop).
+- Use Twi wherever the everyday word is Twi: `sika` (money), `towtua` (tax), `akatua` (pay),
+  `adetɔn` (sale), `adetɔfoɔ`/`ɔdetɔfoɔ` (customers/customer), `agyapadeɛ` (asset),
+  `akontaabu` (accounting, the books), `amanneɛbɔ` (report), `mpene` (approval), `nkrataa`
+  (documents), `sika kotokuo` (wallet), `sika adaka` (till), `ahomegyeɛ` (time off).
+- Plurals: Twi marks plural with prefixes (`krataa` → `nkrataa`, `ɔdetɔfoɔ` → `adetɔfoɔ`,
+  `adwuma` → `nnwuma`). Use the plural the sentence needs; a term check that misses the singular
+  form inside the plural may be ignored.
+- Three places kept apart: Settings (the configuration area) is the loan `Settings`
+  (`Akawnt settings`, `Krataa settings`); Setup and Set up (getting started) are `Ahyɛaseɛ`;
+  Planning (budgets, forecasts, production plans) is `Nhyehyɛeɛ`. Rules are `mmara`; requests `abisadeɛ` after the noun
+  (`ahomegyeɛ abisadeɛ`, `quotation abisadeɛ`). "My …" in the app's own menu is `Me …`
+  (`Me kalenda`), "Your …" is `Wo …`.
+- Words that need care: `mmoa` is both help and animals: help is `Mmoa`, farm animals
+  `mmoa a wɔyɛn`. `ka` is a debt or a cost; a bill to pay is `ka krataa`, money owed to you
+  `ka a wɔde wo`, by you `ka a wode`. `kwa` means free of charge (`Fi ase kwa`) but also "for
+  nothing": never use it where it could read as "useless". Cancel is `twa mu`; void stays `void`
+  (posted documents), so the two never meet. `Dwumadie` is an event; a role is `dibea`.
+- Never `Commerce`. "Business" is `adwuma`; a company `adwumakuo`; the organisation (the account
+  in Clafina) `ahyehyɛdeɛ`.
+
 ## Awaiting a native reviewer
 
 These choices are judgement calls. Use them as approved until a native reviewer decides; if a
