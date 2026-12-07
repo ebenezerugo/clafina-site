@@ -1,0 +1,96 @@
+{
+  "kind": "doc",
+  "sources": [
+    "docs/product-source/POINT_OF_SALE.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/LIVE_UPDATES.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/MOBILE.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages",
+    "docs/product-facts.md#product-pos--point-of-sale"
+  ],
+  "meta": {
+    "title": "可靠性 · Clafina",
+    "description": "离线也能继续销售的收银台、步骤之间绝不丢失的记录、从源数据重建的副本，以及显示各项进展的界面。"
+  },
+  "hero": {
+    "eyebrow": "信任中心",
+    "title": "为持续运转而打造。",
+    "lede": "网络会断，手机会没信号，您连接的服务会没有响应。Clafina 的设计让工作在这些时候照常进行，不丢失任何内容。"
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "offline-tills",
+      "heading": "离线也能销售的收银台",
+      "paragraphs": [
+        "Clafina 收银台先把每笔销售写入自己的日志，然后再发送。在线销售和离线销售走的是同一条路径；离线时，只是队列更长。浏览器版收银台在完全没有网络时也能打开。",
+        "销售按从旧到新的顺序发送，并持续重试，直到 Clafina 确认已收到。收银台不会删除任何未被确认送达的内容，而且无论发送多少次，每笔销售都只过账一次。",
+        "由您决定收银台独立运行的范围：离线时可以销售哪些产品、各多少，可以离线多久，每个班次的金额上限，以及可用的付款方式。收银台会在向客户收款之前检查这些限制，而不是之后。"
+      ],
+      "list": [
+        "您为某台收银台预留的库存，不能被门店或其他收银台卖出。",
+        "如果两台收银台在离线时都卖出了最后一件，两笔销售都有效，Clafina 会标记此情况，并显示该商品在哪些地方还有库存。",
+        "任何需要人来处理的情况，例如价格发生了变化，都会作为同步异常等待有人处理。"
+      ]
+    },
+    {
+      "id": "phone",
+      "heading": "手机与车间现场",
+      "paragraphs": [
+        "信号中断时，手机应用会保存部分工作，稍后再发送。审批和任何涉及资金变动的操作都会等到有网络时再进行，因此不会重复审批，也不会按旧数字付款。",
+        "生产车间界面和现场的资产检查也能离线继续工作，重新连接后自动补上同步。"
+      ]
+    },
+    {
+      "id": "nothing-lost",
+      "heading": "步骤之间不丢失任何内容",
+      "paragraphs": [
+        "当您保存某项内容时，记录、其审计条目以及它已更改的通知会一起写入，要么全部写入，要么全不写入。因此，失败的更改绝不会告诉 Clafina 的其他部分它已经发生。",
+        "无法立即过账的单据会在待处理队列中等待，并再次尝试。您的系统没有响应的 Webhook 会被重试；与其他服务的连接一旦停止工作，就会被标记为故障，并说明原因。"
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "备份与恢复",
+      "paragraphs": [
+        "您保存的内容就是源数据。界面读取的快速副本由它重建，两者之间的事件会保留足够长的时间以便重放。如果某个副本丢失，它会被重建，而不是靠猜测。",
+        "您的数字也可以对照源数据核实：仪表盘会说明数字是否与账目一致，财务审计日志也可以检查是否有任何断裂。",
+        {
+          "text": "企业邮箱会加密备份到另一个独立的地方，每天多次进行。可以恢复整台邮件服务器或单个邮箱，故障期间到达的邮件会等待，并在恢复后投递。",
+          "prelaunch": "product-email"
+        }
+      ]
+    },
+    {
+      "id": "live-status",
+      "heading": "看清各项进展",
+      "paragraphs": [
+        "Clafina 的界面通过一条实时连接随事情发生而更新，无需刷新。如果连接中断，界面会在恢复后自动补上。",
+        "每个部分都会告诉您它自己的状态。收银台会显示仍在发送的内容和任何问题。集成页面会显示每个连接是已连接还是故障，并说明原因。持续失败的 Webhook 端点会被暂停并显示提示，网店的运行状况页面会显示其数据同步落后了多少。"
+      ]
+    },
+    {
+      "id": "availability",
+      "heading": "可用性",
+      "paragraphs": [
+        "只有在我们能够为之负责时，才会在这里公布可用性数字。",
+        {
+          "text": "Clafina 的可用时间达到 99.9%。",
+          "claim": "claims.uptime"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "有什么不正常？",
+    "body": "告诉我们的支持团队您看到了什么、从什么时候开始。帮助中心里有常见问题的答案。",
+    "email": "support",
+    "routes": ["help", "why-offline", "product-pos", "trust-security"]
+  }
+}

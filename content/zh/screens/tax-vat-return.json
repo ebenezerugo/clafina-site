@@ -1,0 +1,48 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "9月的增值税申报报表：根据总账计算并与增值税科目核对，距截止还有两天。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索客户、发票、产品……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "3" }] },
+    { "label": "财务", "items": [{ "label": "概览" }, { "label": "凭证" }, { "label": "报表", "active": true }] },
+    { "label": "设置", "items": [{ "label": "税务" }, { "label": "单据设置" }] }
+  ],
+  "title": "增值税申报",
+  "subtitle": "2026年9月1日 – 9月30日 · 10月21日截止：还剩 2 天",
+  "actions": [{ "label": "计划", "icon": "clock" }, { "label": "下载", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "sales", "label": "销项税：您收取的税款", "value": { "money": 412300 } },
+      { "icon": "cart", "label": "进项税：您可以抵扣的税款", "value": { "money": 396000 } },
+      { "icon": "receipt", "label": "9月应缴增值税", "value": { "money": 16300 }, "change": { "tone": "warn", "text": "2 天后到期" }, "note": "这笔钱属于税务局，不属于您。" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "销售：9月向客户收取的税款", "columns": [{ "label": "明细" }, { "label": "金额", "numeric": true }], "rows": [
+        ["标准税率销售（7.5%）", { "money": 5497333 }],
+        ["零税率或免税销售", { "money": 12142667 }],
+        ["调整（贷项通知单）", { "money": 0 }],
+        [{ "strong": "销项税" }, { "money": 412300 }]
+      ] },
+      { "type": "table", "title": "采购：供应商向您收取的增值税", "columns": [{ "label": "明细" }, { "label": "金额", "numeric": true }], "rows": [
+        ["可抵扣增值税的采购", { "money": 5280000 }],
+        ["预扣税抵免", { "money": 0 }],
+        ["以前月份已抵扣", { "money": 0 }],
+        [{ "strong": "进项税" }, { "money": 396000 }]
+      ] }
+    ] },
+    { "type": "attention", "title": "已与账目核对", "items": [
+      { "tone": "good", "icon": "check", "title": "申报与总账一致", "body": "2200 科目销项税 ₦412,300 · 1400 科目进项税 ₦396,000。如果两者不一致，说明有单据过账时漏了增值税。每次运行都会相互核对。" }
+    ] },
+    { "type": "steps", "items": ["下载明细表", "在税务门户申报", "10月21日前缴纳"], "current": 0 },
+    { "type": "kv", "title": "接下来会怎样", "items": [
+      { "label": "1. 下载明细表", "value": "PDF 留作您的记录，电子表格交给您的会计" },
+      { "label": "2. 在税务门户申报", "value": "Clafina 不会替您申报。请使用这些数字。" },
+      { "label": "3. 10月21日前缴纳", "value": "登记付款；这 ₦16,300 将冲清销项税" }
+    ] }
+  ]
+}

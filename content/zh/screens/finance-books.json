@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "账簿与过账设置：显示每类单据过账到哪里，以及因某一类型尚无科目而被拒绝的过账。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索客户、发票、产品……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "3" }] },
+    { "label": "财务", "items": [{ "label": "概览" }, { "label": "会计科目表" }, { "label": "凭证" }, { "label": "账簿与过账", "active": true }, { "label": "银行" }, { "label": "报表" }] }
+  ],
+  "title": "账簿与过账",
+  "subtitle": "每张单据的分录记到哪里，以及哪些还没有进入总账。",
+  "actions": [{ "label": "导入期初余额", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "过账科目", "value": "62 类", "change": { "tone": "warn", "text": "3 类需要科目" } },
+      { "icon": "alert", "label": "未进入总账", "value": "2", "change": { "tone": "bad", "text": "被账簿拒绝" } },
+      { "icon": "check", "label": "入账前", "value": "无缺漏" },
+      { "icon": "bank", "label": "期初余额", "value": "已导入 1 项" }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "账簿", "items": [
+        { "label": "状态", "value": { "pill": "good", "text": "开放 · 2026年10月" } },
+        { "label": "本位币", "value": "奈拉（NGN）" },
+        { "label": "会计年度起始", "value": "1月 · 12 个期间和 1 个调整期" },
+        { "label": "会计准则", "value": "中小企业 IFRS" },
+        { "label": "存货计价方法", "value": "移动加权平均" },
+        { "label": "科目表", "value": "中小企业 IFRS 格式 · 94 个科目" }
+      ] },
+      { "type": "table", "title": "单据按类型过账（如应收或收入），从不直接按科目名称过账", "columns": [{ "label": "过账类型" }, { "label": "科目" }, { "label": "更细科目（如不同）" }], "rows": [
+        ["平台佣金", { "pill": "bad", "text": "无科目：过账被拒绝" }, "添加更细科目"],
+        ["平台费用", { "pill": "bad", "text": "无科目：过账被拒绝" }, "添加更细科目"],
+        ["归店方的小费", { "pill": "bad", "text": "无科目：过账被拒绝" }, "添加更细科目"],
+        ["现金", "1110 库存现金", "活期账户 ••6789 → 1120"],
+        ["应收", "1200 应收账款", "同一科目"],
+        ["销项税", "2200 应交销项税", "同一科目"]
+      ] }
+    ] },
+    { "type": "attention", "title": "需要科目", "items": [
+      { "tone": "bad", "icon": "alert", "title": "3 类过账没有科目", "body": "这些类型的过账在待处理队列中等待。选定科目后会自动重试。", "action": "选择科目" }
+    ] }
+  ]
+}

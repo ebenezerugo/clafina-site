@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "家居用品店收银班次的交班：按面额清点钱箱，显示与应有金额的差额，Z 报表可以打印。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AH", "name": "Maple & Co. Home", "place": "Mill Road · 2 号收银台 · Lily" },
+  "nav": [
+    { "label": "收银台", "items": [{ "label": "销售" }, { "label": "订单" }, { "label": "客户" }, { "label": "退货" }, { "label": "现金", "active": true }, { "label": "报表" }] }
+  ],
+  "title": "交班 · 08:30 开班",
+  "subtitle": "按面额清点钱箱，收银台会将其与应有金额对比。",
+  "actions": [{ "label": "打印 X 报表" }, { "label": "交班并打印 Z 报表", "primary": true, "icon": "receipt" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "sales", "label": "本班销售", "value": { "money": 1284500 }, "note": "62 笔销售" },
+      { "icon": "money", "label": "应有现金", "value": { "money": 412300 }, "note": "含备用金 ₦20,000" },
+      { "icon": "check", "label": "清点现金", "value": { "money": 411800 } },
+      { "icon": "alert", "label": "差额", "value": { "money": -500 }, "change": { "tone": "warn", "text": "短款" } }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "清点", "columns": [{ "label": "面额" }, { "label": "张数", "numeric": true }, { "label": "金额", "numeric": true }], "rows": [
+        ["₦1,000", "312", { "money": 312000 }],
+        ["₦500", "164", { "money": 82000 }],
+        ["₦200", "71", { "money": 14200 }],
+        ["₦100", "28", { "money": 2800 }],
+        ["硬币", "8", { "money": 800 }],
+        [{ "strong": "已清点" }, "", { "money": 411800 }]
+      ] },
+      { "type": "kv", "title": "班次汇总", "items": [
+        { "label": "银行卡", "value": { "money": 538700 } },
+        { "label": "银行转账", "value": { "money": 214000 } },
+        { "label": "积分和店内余额", "value": { "money": 49500 } },
+        { "label": "现金存取", "value": "1 次存入保险柜 · ₦300,000" },
+        { "label": "退货", "value": "1 笔 · ₦18,500 退回银行卡" },
+        { "label": "主管审批", "value": "2 次折扣" }
+      ] }
+    ] }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "一张被三单匹配拦下的供应商账单：一行在收货前就已开账，另一行价格高于订单。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索供应商、订单、账单……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "9" }] },
+    { "label": "采购", "items": [{ "label": "采购管理" }, { "label": "采购订单" }, { "label": "收货" }, { "label": "供应商账单", "badge": "3", "active": true }, { "label": "向供应商付款" }, { "label": "供应商" }] }
+  ],
+  "title": "供应商账单 BILL-2026-0219",
+  "subtitle": "来自 Lantern Household Goods · 对方单号 LH/7782 · 11月15日到期（30 天账期）· Market Road 门店",
+  "actions": [{ "label": "拒绝" }, { "label": "批准", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["已收到", "已匹配", "已审批", "已过账", "已付款"], "current": 1 },
+    { "type": "attention", "title": "这张账单暂时不能过账，有两行不匹配。", "items": [
+      { "tone": "bad", "icon": "alert", "title": "消毒液 500ml：开账 12 箱，未收到任何货", "body": "您的设置只允许按已收货数量开账。请先收下这 12 箱，或要求供应商开更正后的发票。", "action": "收货" },
+      { "tone": "warn", "icon": "money", "title": "沐浴香皂 150g：每箱比订单高 ₦440", "body": "合计 ₦10,560。账单过账时，价差计入采购价格差异。", "action": "联系供应商" }
+    ] },
+    { "type": "table", "title": "先下单，再收货，后开账", "columns": [{ "label": "产品" }, { "label": "订购，PO-0141" }, { "label": "收货，GRN-0186" }, { "label": "本账单" }, { "label": "匹配" }], "rows": [
+      ["沐浴香皂 150g", "40 箱，单价 ₦11,000", "24 箱", "24 箱，单价 ₦11,440", { "pill": "warn", "text": "价格 +4%" }],
+      ["消毒液 500ml", "30 箱，单价 ₦24,500", "尚未收货", "12 箱，单价 ₦24,500", { "pill": "bad", "text": "超前开账 12 箱" }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "账单", "items": [
+        { "label": "税前", "value": { "money": 568560 } },
+        { "label": "增值税 7.5%", "value": { "money": 42642 } },
+        { "label": "合计", "value": { "money": 611202 } }
+      ] },
+      { "type": "kv", "title": "当前生效的规则", "items": [
+        { "label": "只按已收货开账", "value": "启用，允许超出 0%" },
+        { "label": "价差计入", "value": "价格差异" },
+        { "label": "需审批的账单金额", "value": { "money": 500000 } }
+      ] }
+    ] }
+  ]
+}

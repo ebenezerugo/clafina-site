@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "网页应用中的财务概览：银行存款、双方的欠款、现金能撑多久，以及本月利润。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索客户、发票、产品……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "3" }] },
+    { "label": "财务", "items": [{ "label": "概览", "active": true }, { "label": "会计科目表" }, { "label": "凭证" }, { "label": "账簿与过账" }, { "label": "银行" }, { "label": "报表" }] }
+  ],
+  "title": "财务概览",
+  "subtitle": "您的钱在哪里，别人欠您多少、您欠别人多少，以及能撑多久。",
+  "actions": [{ "label": "记录收款" }, { "label": "支付账单", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "bank", "label": "银行存款", "value": { "money": 8914250 }, "change": { "tone": "bad", "text": "较周五 −₦281,000", "dir": "down" }, "note": "您 3 个银行账户今天的余额。" },
+      { "icon": "receipt", "label": "应收款", "value": { "money": 6730400 }, "change": { "tone": "bad", "text": "₦1,840,000 已逾期" }, "note": "客户尚未支付的这些发票。" },
+      { "icon": "money", "label": "应付款", "value": { "money": 4128900 }, "change": { "tone": "warn", "text": "本周到期 ₦1,310,000" }, "note": "您尚未支付的供应商账单。" },
+      { "icon": "clock", "label": "现金可支撑", "value": "2.7 个月", "change": { "tone": "good", "text": "高于您 2 个月的目标" }, "note": "如果没有任何进账，现金可以支付成本多久。" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "本月利润：销售额减商品成本减运营费用", "items": [
+        { "label": "销售额（不含增值税）", "value": { "money": 14820000 } },
+        { "label": "商品成本", "value": { "money": -10380000 } },
+        { "label": "毛利，毛利率 30%", "value": { "money": 4440000 } },
+        { "label": "运营费用：租金、工资、燃料", "value": { "money": -2125200 } },
+        { "label": "利润，占销售额 15.6%", "value": { "strong": "₦2,314,800" } }
+      ] },
+      { "type": "table", "title": "本周应付账单", "columns": [{ "label": "供应商" }, { "label": "账单" }, { "label": "到期" }, { "label": "金额", "numeric": true }], "rows": [
+        [{ "avatar": "RF", "text": "Riverbend Foods Ltd" }, "SB-2026-1182", { "pill": "warn", "text": "3 天后到期" }, { "money": 820000 }],
+        [{ "avatar": "NH", "text": "Northway Haulage Co." }, "SB-2026-1190", { "pill": "neutral", "text": "4 天后到期" }, { "money": 310000 }],
+        [{ "avatar": "CP", "text": "City Power Supply" }, "SB-2026-1195", { "pill": "neutral", "text": "6 天后到期" }, { "money": 180000 }],
+        [{ "strong": "本周到期合计" }, "", "", { "money": 1310000 }]
+      ] }
+    ] },
+    { "type": "table", "title": "您的银行账户：截至最近一次对账单（周五下午 4:30）的余额", "columns": [{ "label": "账户" }, { "label": "类型" }, { "label": "余额", "numeric": true }], "rows": [
+      ["主活期账户 ••0123", "活期账户", { "money": 4812300 }],
+      ["贸易活期账户 ••7745", "活期账户", { "money": 2640950 }],
+      ["储备储蓄账户 ••3018", "储蓄账户", { "money": 1461000 }]
+    ] }
+  ]
+}

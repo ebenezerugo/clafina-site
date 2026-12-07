@@ -1,0 +1,37 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "每个地点每个产品的补货点，最紧急的在前，并显示库存可维持多久、应订购多少。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索产品、地点、盘点……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "9" }] },
+    { "label": "库存", "items": [{ "label": "库存总览" }, { "label": "调拨" }, { "label": "补货点", "badge": "6", "active": true }, { "label": "盘点" }, { "label": "产品" }, { "label": "计量单位" }] }
+  ],
+  "title": "补货点",
+  "subtitle": "每个产品在每个地点的库存标准、当前状况以及应订购的数量。",
+  "actions": [{ "label": "导出" }, { "label": "订购需补货的产品", "primary": true, "icon": "cart" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "alert", "label": "需要关注", "value": "6", "change": { "tone": "bad", "text": "1 个缺货" } },
+      { "icon": "down", "label": "低于最低量或安全库存", "value": "2" },
+      { "icon": "cart", "label": "已到补货点", "value": "3" },
+      { "icon": "check", "label": "正常", "value": "168", "note": "4 个产品未设置标准" }
+    ] },
+    { "type": "table", "title": "最紧急的在前。每个产品在每个地点都设有标准。", "columns": [{ "label": "产品与地点" }, { "label": "现有", "numeric": true }, { "label": "标准" }, { "label": "状况" }, { "label": "可维持" }, { "label": "订购", "numeric": true }], "rows": [
+      ["植物油 1L · Market Road 门店 · B 类", "0", "最低 10 · 安全 20 · 补货 30", { "pill": "bad", "text": "缺货" }, "售罄", "60"],
+      ["沐浴香皂 150g · 总店 · B 类", "9", "最低 10 · 安全 12 · 补货 15", { "pill": "bad", "text": "低于最低量" }, "3 天", "42"],
+      ["植物油 5L · 总店 · B 类", "14", "最低 10 · 安全 15 · 补货 20", { "pill": "warn", "text": "低于安全库存" }, "7 天", "56"],
+      ["粗粒小麦粉 1kg · 总店 · B 类", "18", "最低 10 · 安全 15 · 补货 20", { "pill": "warn", "text": "已到补货点" }, "4 天", "52"],
+      ["白砂糖 50kg · 总店 · A 类", "22", "最低 10 · 安全 18 · 补货 25", { "pill": "warn", "text": "已到补货点" }, "5 天", "40"],
+      ["奶粉 400g · 总店 · A 类", "38（另有 60 在途）", "最低 20 · 安全 30 · 补货 40", { "pill": "warn", "text": "已到补货点" }, "3 天", "142"],
+      ["巧克力饮品 400g · 总店 · A 类", "44", "最低 15 · 安全 22 · 补货 30", { "pill": "good", "text": "正常" }, "9 天", "无需订购"]
+    ] },
+    { "type": "attention", "title": "计算方式", "items": [
+      { "tone": "info", "icon": "clock", "title": "在途库存计入标准，但不算可用", "body": "在地点之间调拨的库存会计入其标准，但到达前不能销售。", "action": "查看调拨" }
+    ] }
+  ]
+}

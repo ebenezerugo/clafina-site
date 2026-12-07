@@ -1,0 +1,48 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "工时表审批：员工提交的各周工时，其中工时偏长的一周已打开，逐条核对。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索项目、任务、人员……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "9" }] },
+    { "label": "运营", "items": [{ "label": "项目" }, { "label": "我的任务" }, { "label": "我的工时表" }, { "label": "工时表审批", "badge": "3", "active": true }] }
+  ],
+  "title": "工时表审批",
+  "subtitle": "员工提交的各周工时及其内容。",
+  "actions": [{ "label": "批准 2 个正常周", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "待审批", "value": "3", "note": "10月12日这一周" },
+      { "icon": "check", "label": "已审批", "value": "14" },
+      { "icon": "alert", "label": "已退回", "value": "1" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "10月12日这一周", "columns": [{ "label": "人员" }, { "label": "小时", "numeric": true }, { "label": "可计费", "numeric": true }, { "label": "状态" }], "rows": [
+        [{ "avatar": "NN", "text": "Nneka" }, "40:00", "34:30", { "pill": "info", "text": "待审批" }],
+        [{ "avatar": "RE", "text": "Remi" }, "52:30", "30:00", { "pill": "warn", "text": "待审批，工时偏长" }],
+        [{ "avatar": "AD", "text": "Ada" }, "38:00", "8:00", { "pill": "info", "text": "待审批" }],
+        [{ "avatar": "TA", "text": "Tayo" }, "41:30", "36:00", { "pill": "good", "text": "已审批" }],
+        [{ "avatar": "KO", "text": "Kola" }, "40:00", "12:00", { "pill": "good", "text": "已审批" }]
+      ] },
+      { "type": "kv", "title": "Remi · 10月12日这一周", "items": [
+        { "label": "提交时间", "value": "10月18日周日 21:14" },
+        { "label": "总工时", "value": "52:30，比平常一周多 12:30" },
+        { "label": "可计费", "value": "30:00" },
+        { "label": "按其费率计算的成本", "value": { "money": 212500 } }
+      ] }
+    ] },
+    { "type": "table", "title": "Remi 的工时记录，最近的日期在前", "columns": [{ "label": "日期" }, { "label": "工作内容" }, { "label": "项目与任务" }, { "label": "小时", "numeric": true }, { "label": "类型" }], "rows": [
+      ["16日周五", "2 号和 3 号压缩机固定到底座", "冷库安装 · 安装压缩机", "5:00", { "pill": "good", "text": "可计费" }],
+      ["16日周五", "发电机保养", "例行维护", "3:30", { "pill": "neutral", "text": "内部" }],
+      ["15日周四", "1 号压缩机与布线", "冷库安装 · 安装压缩机", "8:00", { "pill": "good", "text": "可计费" }],
+      ["15日周四", "燃气泄漏测试，夜班", "冷库安装 · 调试", "5:00", { "pill": "good", "text": "可计费" }]
+    ] },
+    { "type": "attention", "title": "这一周为何被标记", "items": [
+      { "tone": "warn", "icon": "alert", "title": "超过 52 小时", "body": "正常的一周没有哪天超过您设定的 16 小时上限，每条记录都有任务，也没有填写未来的日期。批准后会按每人的费率计入工时成本，可计费工时即可开票。", "action": "批准这一周" }
+    ] }
+  ]
+}

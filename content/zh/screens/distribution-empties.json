@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "每位客户持有的周转箱和瓶子、对应的押金，以及谁超出了限额。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Ikeja 仓库" },
+  "nav": [
+    { "label": "分销", "items": [{ "label": "线路与装车" }, { "label": "货车结算", "badge": "1" }, { "label": "空瓶与押金", "active": true }, { "label": "仓储计费" }] },
+    { "label": "客户", "items": [{ "label": "全部", "badge": "312" }, { "label": "超出限额", "badge": "9" }, { "label": "60 天未归还", "badge": "21" }, { "label": "已平衡", "badge": "190" }] }
+  ],
+  "search": "查找客户",
+  "title": "空瓶与押金",
+  "subtitle": "读取自空瓶台账，最早的周转箱在前。按 24 × 60 cl 的周转箱计数；瓶子和酒桶单独列行。",
+  "actions": [{ "label": "记录空瓶回收", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "在外周转箱", "value": "14,820", "note": "在 312 位客户处" },
+      { "icon": "money", "label": "持有押金", "value": { "money": 148200000 }, "note": "每箱 ₦10,000" },
+      { "icon": "alert", "label": "超出限额", "value": "9", "change": { "tone": "bad", "text": "下次送货暂停" } },
+      { "icon": "up", "label": "今日回收", "value": "812", "note": "目前来自 6 辆货车" }
+    ] },
+    { "type": "table", "columns": [{ "label": "客户" }, { "label": "区域和线路" }, { "label": "在外", "numeric": true }, { "label": "持有押金", "numeric": true }, { "label": "限额", "numeric": true }, { "label": "状态" }, { "label": "最早周转箱" }], "rows": [
+      ["Mama Tola Stores", "Ikeja · R1", "184", { "money": 1840000 }, "200", { "pill": "good", "text": "未超限" }, "34 天"],
+      ["Okechukwu Bar", "Agege · R1", "420", { "money": 4200000 }, "400", { "pill": "bad", "text": "超出 20" }, "71 天"],
+      ["Ajibola Supermarket", "Surulere · R2", "96", { "money": 960000 }, "150", { "pill": "good", "text": "未超限" }, "12 天"],
+      ["Mushin Cash and Carry", "Mushin · R6", "612", { "money": 6120000 }, "600", { "pill": "bad", "text": "超出 12" }, "58 天"],
+      ["Alade Wholesale", "Mushin · R6", "380", { "money": 3800000 }, "500", { "pill": "warn", "text": "旧箱未还" }, "88 天"],
+      ["Ikorodu Bakeries", "Ikorodu · R4", "210", { "money": 2100000 }, "250", { "pill": "good", "text": "未超限" }, "22 天"]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Okechukwu Bar · 往来记录，最新在前", "columns": [{ "label": "日期" }, { "label": "变动" }, { "label": "周转箱", "numeric": true }, { "label": "变动后在外", "numeric": true }], "rows": [
+        ["10月17日", "送货，货车装车单 VLD-1015", "+ 40", "420"],
+        ["10月15日", "Segun 回收", "− 36", "380"],
+        ["10月12日", "送货，货车装车单 VLD-1004", "+ 60", "416"],
+        ["10月10日", "Segun 回收", "− 24", "356"]
+      ] },
+      { "type": "attention", "title": "Okechukwu Bar · 账期 14 天 · 限额 400", "items": [
+        { "tone": "bad", "icon": "alert", "title": "下次送货已暂停", "body": "他超出限额 20 箱。今天的订单再加 30 箱，所以只要在该站点收回 50 箱空瓶，司机就可以送货。", "action": "打开客户" }
+      ] }
+    ] }
+  ]
+}

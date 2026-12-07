@@ -1,0 +1,50 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "车间里的一张工单，其中一台设备故障，显示每道工序、谁在做以及目前的成本。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "总厂" },
+  "goTo": "前往页面……",
+  "search": "搜索订单、产品、设备……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "6" }] },
+    { "label": "生产", "items": [{ "label": "生产订单" }, { "label": "工单", "active": true }, { "label": "排程" }, { "label": "车间" }, { "label": "物料清单" }, { "label": "工艺路线" }, { "label": "质量" }] }
+  ],
+  "title": "工单 WO-2026-0148",
+  "subtitle": "花生油 1L × 2,400 · 用于 PRO-2026-0061 · 1 号灌装线 · 10月23日前需要",
+  "actions": [{ "label": "打印标签" }, { "label": "完成工单", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "attention", "title": "工序 20 已停止", "items": [
+      { "tone": "bad", "icon": "alert", "title": "灌装机 FL-01 于 07:40 故障", "body": "旋盖已追上灌装进度，工序 30 至 50 要等灌装机恢复运行。按目前进度，订单将于10月24日完成，比需求日期晚一天。", "action": "打开维护工单" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr 1fr", "blocks": [
+      { "type": "kv", "title": "产出", "items": [
+        { "label": "良品瓶数", "value": { "strong": "1,560 / 2,400" } },
+        { "label": "不良品", "value": "18" },
+        { "label": "已入库", "value": "0" }
+      ] },
+      { "type": "kv", "title": "排产依据", "items": [
+        { "label": "物料清单", "value": "BOM-0012 v3" },
+        { "label": "工艺路线", "value": "RT-0007 v2 · 5 道工序" },
+        { "label": "计划", "value": "10月19日至24日" }
+      ] },
+      { "type": "kv", "title": "目前成本", "items": [
+        { "label": "按实际发生", "value": { "money": 3180000 } },
+        { "label": "按标准预计", "value": { "money": 4620000 } }
+      ] }
+    ] },
+    { "type": "table", "title": "工序：车间在此报工", "columns": [{ "label": "序号" }, { "label": "工序" }, { "label": "工作中心、设备" }, { "label": "标准", "numeric": true }, { "label": "已报", "numeric": true }, { "label": "人员" }, { "label": "状态" }], "rows": [
+      ["10", "备油并过滤", "1 号调配罐", "40 分钟", "38 分钟", "Ronke、Hauwa", { "pill": "good", "text": "已完成" }],
+      ["20", "灌装", "1 号灌装线 · 灌装机 FL-01", "300 分钟", "212 分钟", "Chidi", { "pill": "bad", "text": "已停止" }],
+      ["30", "旋盖封口", "1 号灌装线 · 旋盖机 CP-01", "300 分钟", "172 分钟", "Musa", { "pill": "warn", "text": "等待工序 20" }],
+      ["40", "贴标与喷码", "贴标 · 贴标机 LB-01", "240 分钟", "0 分钟", "未分配", { "pill": "warn", "text": "设备维护中" }],
+      ["50", "装箱，每箱 12 瓶", "包装 · PK-01", "180 分钟", "0 分钟", "Hauwa + 2", { "pill": "neutral", "text": "待开始" }]
+    ] },
+    { "type": "kv", "title": "须达到的质量要求", "items": [
+      { "label": "灌装重量", "value": "910 g ± 5 g" },
+      { "label": "第 1 次检验", "value": { "pill": "good", "text": "已通过" } },
+      { "label": "第 2 次检验", "value": { "pill": "neutral", "text": "等待中" } }
+    ] }
+  ]
+}

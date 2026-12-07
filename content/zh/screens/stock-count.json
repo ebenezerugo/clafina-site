@@ -1,0 +1,44 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "总店正在进行的月末盘点：目前发现的差异，以及批准盘点后将过账的内容。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索产品、地点、盘点……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "9" }] },
+    { "label": "库存", "items": [{ "label": "库存总览" }, { "label": "调拨" }, { "label": "补货点", "badge": "6" }, { "label": "盘点", "active": true }, { "label": "产品" }, { "label": "计量单位" }] }
+  ],
+  "title": "月末盘点",
+  "subtitle": "总店 · 全部盘点 · Tobi 今天 08:10 开始",
+  "actions": [{ "label": "取消盘点" }, { "label": "保存 3 条盘点" }, { "label": "批准", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "progress", "label": "340 个产品已盘 212 个", "value": 62, "note": "按此速度约剩 40 分钟" },
+    { "type": "stats", "items": [
+      { "icon": "down", "label": "盘亏", "value": { "money": -186400 }, "change": { "tone": "bad", "text": "5 个产品" } },
+      { "icon": "up", "label": "盘盈", "value": { "money": 21600 }, "change": { "tone": "good", "text": "1 个产品" } },
+      { "icon": "clock", "label": "尚未保存", "value": "3 条盘点" }
+    ] },
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "盲盘：盘点人看不到账面数量", "columns": [{ "label": "产品" }, { "label": "编码" }, { "label": "已点数", "numeric": true }, { "label": "差异" }], "rows": [
+        ["奶粉 400g", "MILK-400-CTN", "38", { "pill": "good", "text": "相符" }],
+        ["方便面 70g", "NOOD-70-CTN", "61", { "pill": "bad", "text": "−14 · −₦137,200" }],
+        ["白砂糖 50kg", "SUG-50-BAG", "22", { "pill": "good", "text": "相符" }],
+        ["粗粒小麦粉 1kg", "SEM-1KG-CTN", "18", { "pill": "neutral", "text": "未保存" }],
+        ["植物油 5L", "OIL-5L-CTN", "15", { "pill": "info", "text": "+1 · +₦21,600" }],
+        ["沐浴香皂 150g", "SOAP-150-CTN", "尚未盘点", { "pill": "neutral", "text": "未盘点" }]
+      ] },
+      { "type": "kv", "title": "批准后会做什么", "items": [
+        { "label": "调整", "value": "6 条，每个有差异的行一条" },
+        { "label": "未盘点", "value": "128 个产品，保持不变" },
+        { "label": "对价值的净影响", "value": { "money": -164800 } },
+        { "label": "超过 ₦100,000", "value": { "pill": "warn", "text": "1 条，交给审批人" } }
+      ] }
+    ] },
+    { "type": "attention", "title": "批准之前", "items": [
+      { "tone": "info", "icon": "check", "title": "先保存盘点结果", "body": "审批依据的是已保存的数据。台账只会新增记录，所以已批准的盘点只能通过另一笔出入库更正，永远不能直接编辑。", "action": "保存 3 条盘点" }
+    ] }
+  ]
+}

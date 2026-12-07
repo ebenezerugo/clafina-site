@@ -1,0 +1,127 @@
+{
+  "kind": "solution",
+  "sources": [
+    "docs/product-facts.md#product-stock",
+    "docs/product-facts.md#product-pos",
+    "docs/product-facts.md#product-online-shop",
+    "docs/product-facts.md#product-trading-network",
+    "docs/product-facts.md#product-finance",
+    "POINT_OF_SALE.md",
+    "ACCESS.md",
+    "APPROVALS.md",
+    "GROUP_CONSOLIDATION.md",
+    "docs/industry-facts.md#industry-retail",
+    "src/config/plans.ts"
+  ],
+  "meta": {
+    "title": "多门店与加盟 · Clafina",
+    "description": "门店、收银台和网店共用一份库存和一套账，按地点设置角色和审批，加盟商通过贸易网络下单。"
+  },
+  "hero": {
+    "eyebrow": "多门店与加盟",
+    "title": "每家门店共用一份库存和一套账。",
+    "lede": "每个地点都有自己的收银台、库存和编号。您可以并排查看它们，点几下就能在它们之间调货。",
+    "screen": "stock-levels"
+  },
+  "painsTitle": "多门店经营会出什么问题",
+  "pains": [
+    {
+      "pain": "每家门店都按自己的方式管库存。",
+      "fix": "库存是同一本出入库流水，按地点分别记录。盘点、调拨和补货点按每个地点的每种产品设置。"
+    },
+    {
+      "pain": "一家门店缺货，另一家却有很多。",
+      "fix": "调拨会记录发出了什么、在途有什么、到达了什么。当两台收银台在离线时超卖，经理会看到一个按钮，可以从有货的门店调货。"
+    },
+    {
+      "pain": "门店经理需要有话语权，但不是什么都管。",
+      "fix": "每个人在某个地点担任某个角色。审批策略可以交给单据所在地点的该角色人员处理，并且可以只拦截超过某个金额或来自某个地点的单据。"
+    },
+    {
+      "pain": "每家门店日结的方式都不一样。",
+      "fix": "收银台登记到某个地点，班次结束时清点钱箱并生成 Z 报表。收银报表按各地点的时区读取每笔销售。"
+    },
+    {
+      "pain": "加盟商靠电话和电子表格向您订货。",
+      "fix": "当加盟商使用自己的 Clafina 时，它的采购订单会通过贸易网络成为您的销售订单，产品对照只需设置一次，之后自动记住。"
+    },
+    {
+      "pain": "每家门店都想要自己的网店。",
+      "fix": "按地点、库存类型或品牌经营多家网店。每家网店都和收银台使用同一份库存数量。"
+    }
+  ],
+  "storyTitle": "两家门店：之前与之后",
+  "story": {
+    "business": {
+      "name": "Adaeze Home and Electronics",
+      "place": "埃努古",
+      "label": true
+    },
+    "before": "Adaeze 有两家门店：Ogui Road 和 Garden Avenue，共有三台收银台。每家门店各记各的库存账。Ogui Road 缺货时，就有人打电话给 Garden Avenue，然后一箱货被送过城去，什么都没记下。",
+    "after": "现在两家门店用同一本库存台账销售，各有各的数量。Ogui Road 的两台收银台在断网时都卖出了最后一台搅拌机，两笔销售都有效，经理只按一个按钮就从 Garden Avenue 调来一台。Adaeze 在办公桌前就能看到每台收银台的班次。",
+    "screen": "retail-sync-exceptions"
+  },
+  "modulesTitle": "多门店企业用到的功能",
+  "modules": [
+    {
+      "route": "product-stock",
+      "why": "按地点管理库存、在途调拨，以及每家门店的盘点。"
+    },
+    {
+      "route": "product-pos",
+      "why": "收银台登记到各个地点，支持班次、Z 报表，以及按地点、收银台和收银员统计的报表。"
+    },
+    {
+      "route": "product-online-shop",
+      "why": "多家网店，每家都和收银台共用同一份库存。"
+    },
+    {
+      "route": "product-trading-network",
+      "why": "加盟商的采购订单直接成为您的销售订单，无需重复录入。"
+    },
+    {
+      "route": "product-finance",
+      "why": "所有门店共用一套账；门店是独立公司时，支持内部往来和合并报表。"
+    },
+    {
+      "route": "product-purchasing",
+      "why": "为每家门店采购，货物在到达的地点收货。"
+    },
+    {
+      "route": "product-business-health",
+      "why": "能区分地点的首页仪表盘，以及可按门店筛选的报表。"
+    },
+    {
+      "route": "product-mobile",
+      "why": "无论企业主身在何处，都能在手机上处理审批、查看当天的销售。"
+    }
+  ],
+  "planTitle": "适合多门店的套餐",
+  "plan": {
+    "id": "business",
+    "why": "Business 的收银台数量没有固定上限，可容纳多个地点，并提供审批策略、API 和审计日志。规模更大的集团，或需要单点登录的企业，可升级到 Enterprise。"
+  },
+  "faqTitle": "关于多门店与加盟的问题",
+  "faq": [
+    {
+      "q": "每位门店经理可以只看自己的数字吗？",
+      "a": "收银报表只向每位查看者显示其有权查看的地点，而且每个人的角色都是按地点分配的。"
+    },
+    {
+      "q": "每家门店有自己的发票编号吗？",
+      "a": "有。编号按单据类型和地点分别设置。"
+    },
+    {
+      "q": "我们的加盟商是独立的公司。他们能用 Clafina 吗？",
+      "a": "能。每家加盟商经营自己的组织，并通过贸易网络与您交易，每一笔到达的单据在有人接受之前都是草稿。如果您持有它们的股份，集团合并会把它们的账汇总在一起。"
+    },
+    {
+      "q": "门店断网了怎么办？",
+      "a": "它的收银台会在您设定的离线限额内继续收银，网络恢复后再上传这些销售。"
+    }
+  ],
+  "cta": {
+    "title": "让每家门店都使用同一份记录。",
+    "body": "从您现有的门店开始，每开一家新店，就添加相应的地点、收银台和网店。"
+  }
+}

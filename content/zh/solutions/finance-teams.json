@@ -1,0 +1,119 @@
+{
+  "kind": "solution",
+  "sources": [
+    "docs/product-facts.md#product-finance",
+    "docs/product-facts.md#product-purchasing",
+    "docs/product-facts.md#product-capture",
+    "docs/product-facts.md#product-tax",
+    "docs/product-facts.md#product-integrations",
+    "GROUP_CONSOLIDATION.md",
+    "APPROVALS.md",
+    "src/config/plans.ts"
+  ],
+  "meta": {
+    "title": "财务团队与会计 · Clafina",
+    "description": "自动生成分录的单据、银行对账、期末结账清单、三单匹配和哈希链式审计日志。"
+  },
+  "hero": {
+    "eyebrow": "财务团队与会计",
+    "title": "您打开账簿之前，账已经过好了。",
+    "lede": "每一笔销售、账单、薪资核算和库存移动都会自动生成分录。您负责检查、对账和结账。",
+    "screen": "finance-overview"
+  },
+  "painsTitle": "是什么拖慢了结账",
+  "pains": [
+    {
+      "pain": "月末一开始，就要把别人的单据全录一遍。",
+      "fix": "销售、采购、薪资、库存和资产按过账角色自动生成凭证。被拒绝的过账会在待处理队列中等待，科目设置好后自动重试。"
+    },
+    {
+      "pain": "银行对账全靠电子表格。",
+      "fix": "以 CSV、OFX、MT940 或 CAMT.053 格式导入对账单，并在审批后锁定的对账批次中完成对账。"
+    },
+    {
+      "pain": "从未收到货的账单被付了款，或者被付了两次。",
+      "fix": "供应商账单要与订单和收货进行三单匹配。Capture 把账单读成草稿，并标出可能的重复，必须处理后才能继续。"
+    },
+    {
+      "pain": "结账一拖就是几周。",
+      "fix": "期末结账按清单进行，需要时可做重估、年末结转和重新开账。"
+    },
+    {
+      "pain": "审计师问谁批准了什么。",
+      "fix": "财务模块保留哈希链式的审计日志；除非您允许，提交财务单据的人不能审批它。"
+    },
+    {
+      "pain": "没人能解释某一行的税是怎么算的。",
+      "fix": "每一行都保留其税额判定过程的记录，税务规则的更改只有经过审批才会保存。"
+    }
+  ],
+  "storyTitle": "一个财务团队：之前与之后",
+  "story": {
+    "business": {
+      "name": "Ikenna Paints and Coatings",
+      "place": "奥尼查",
+      "label": true
+    },
+    "before": "Ikenna 的三人财务团队每个月都要录入销售部门的发票、采购部门的账单和人事部门的薪资表，然后逐行核对银行流水。结账要占去下个月的大部分时间。",
+    "after": "现在单据自动过账，团队从待处理队列和结账清单开始月末工作。银行对账单导入后分批对账。与收货不符的账单在付款前就会被拦下。"
+  },
+  "modulesTitle": "财务团队用到的功能",
+  "modules": [
+    {
+      "route": "product-finance",
+      "why": "按角色过账、银行对账、期末结账、预算和审计日志。"
+    },
+    {
+      "route": "product-purchasing",
+      "why": "账单与订单和收货匹配，差异自动过账。"
+    },
+    {
+      "route": "product-capture",
+      "why": "账单和收据被读成草稿，付款前就能发现重复。"
+    },
+    {
+      "route": "product-tax",
+      "why": "根据您的规则为每一行判定税额，保留判定记录，并提供增值税申报报表。"
+    },
+    {
+      "route": "product-payments",
+      "why": "付款申请由第二个人复核，付款绝不会重复发出。"
+    },
+    {
+      "route": "product-business-health",
+      "why": "带筛选、保存视图和定时发送的报表，以及会说明是否与账目一致的 KPI。"
+    },
+    {
+      "route": "product-integrations",
+      "why": "供会计工具使用的只读 API 密钥，以及会计数据导出。"
+    }
+  ],
+  "planTitle": "适合财务团队的套餐",
+  "plan": {
+    "id": "business",
+    "why": "Business 在 Growth 的账务、销售、库存和薪资之上，增加了审批策略、审计日志和 API。"
+  },
+  "faqTitle": "财务团队常问的问题",
+  "faq": [
+    {
+      "q": "我们的外部会计可以在里面工作吗？",
+      "a": "可以。用合适的角色邀请他们，或者给他们的工具一个只能读取财务数据的 API 密钥。报表可导出为 PDF、XLSX 和 CSV。"
+    },
+    {
+      "q": "可以合并多家公司吗？",
+      "a": "可以。集团合并把每家公司的账折算成集团币种，逐行抵销它们之间的交易，您的调整则作为经审计的分录保留。"
+    },
+    {
+      "q": "能处理多种币种吗？",
+      "a": "能。每笔金额都带有币种，总账会记录汇率、本位币金额、重估以及已实现的汇兑损益。"
+    },
+    {
+      "q": "能在钱花出去之前拦住它吗？",
+      "a": "能。预算会在请购、下单和开票时发出警告或直接拦截，付款申请需要第二个人复核。"
+    }
+  ],
+  "cta": {
+    "title": "在已经过好账的账簿上结账。",
+    "body": "免费开始，或请我们带您的团队在 Clafina 中走一遍月末结账。"
+  }
+}

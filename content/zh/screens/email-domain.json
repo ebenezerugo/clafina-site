@@ -1,0 +1,28 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "将企业自己的域名接入 Clafina 邮件。四条记录已通过，一条仍缺失，所有必需记录通过后域名即可启用。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Lagos" },
+  "nav": [
+    { "label": "邮件", "items": [{ "label": "邮箱" }, { "label": "别名" }, { "label": "域名", "active": true }, { "label": "策略" }, { "label": "审计日志" }] }
+  ],
+  "title": "brightharbour.example",
+  "subtitle": "在管理域名的地方发布这些记录，然后点击“验证”。",
+  "actions": [{ "label": "复制所有记录" }, { "label": "验证", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["添加域名", "发布记录", "验证", "已启用"], "current": 2 },
+    { "type": "table", "title": "记录", "columns": [{ "label": "记录" }, { "label": "作用" }, { "label": "要求" }, { "label": "检查" }], "rows": [
+      ["TXT _commerce-mail", "证明域名归您所有", "必需", { "pill": "good", "text": "已找到" }],
+      ["MX", "域名的邮件进入您的邮箱", "必需", { "pill": "good", "text": "已找到" }],
+      ["TXT (SPF)", "收件方信任代您发信的服务器", "必需", { "pill": "good", "text": "已找到" }],
+      ["TXT (DKIM)", "您发出的每封邮件都经过签名", "必需", { "pill": "good", "text": "已找到" }],
+      ["TXT _dmarc", "告诉收件方如何处理未通过验证的邮件", "必需", { "pill": "bad", "text": "缺失" }],
+      ["CNAME autoconfig", "邮件应用自动完成设置", "建议", { "pill": "warn", "text": "未添加" }]
+    ] },
+    { "type": "attention", "title": "还差一条必需记录", "items": [
+      { "tone": "warn", "icon": "alert", "title": "添加 DMARC 记录，然后点击“验证”", "body": "所有必需记录都通过后域名才会启用，这样您发出的第一批邮件就能正常进入收件箱。", "action": "显示记录" }
+    ] }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "三个地点的库存量：库存价值、在途库存，以及断货前需要订购的产品。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索产品、地点、盘点……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "9" }] },
+    { "label": "库存", "items": [{ "label": "库存总览", "active": true }, { "label": "调拨" }, { "label": "补货点", "badge": "6" }, { "label": "盘点" }, { "label": "产品" }, { "label": "计量单位" }] }
+  ],
+  "title": "库存量",
+  "subtitle": "您的仓库和门店里有多少货、价值多少，以及接下来该订什么。",
+  "actions": [{ "label": "盘点库存" }, { "label": "订购需补货的产品", "primary": true, "icon": "cart" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "库存价值", "value": { "money": 48215600 }, "change": { "tone": "good", "text": "比上月 +2.4%", "dir": "up" }, "note": "按成本计，共 3 个地点" },
+      { "icon": "check", "label": "可售", "value": { "money": 45094800 }, "note": "现在可卖 9,420 件" },
+      { "icon": "clock", "label": "在途", "value": { "money": 2478000 }, "note": "388 件在地点之间运输" },
+      { "icon": "alert", "label": "损坏或冻结", "value": { "money": 642800 }, "note": "74 件" }
+    ] },
+    { "type": "table", "title": "库存偏低：这些产品会在新货到达前卖完", "columns": [{ "label": "产品" }, { "label": "库存", "numeric": true }, { "label": "销量" }, { "label": "预计断货" }, { "label": "建议订购", "numeric": true }], "rows": [
+      ["奶粉 400g · 24 罐/箱", "38", "每天 12", { "pill": "bad", "text": "3 天" }, "142 箱"],
+      ["方便面 70g · 40 包/箱", "61", "每天 22", { "pill": "bad", "text": "3 天" }, "225 箱"],
+      ["沐浴香皂 150g · 48 块/箱", "9", "每天 3", { "pill": "bad", "text": "3 天" }, "42 箱"],
+      ["粗粒小麦粉 1kg · 10 袋/箱", "18", "每天 5", { "pill": "warn", "text": "4 天" }, "52 箱"],
+      ["植物油 5L · 4 桶/箱", "14", "每天 2", { "pill": "warn", "text": "7 天" }, "14 箱"]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "库存分布", "items": [
+        { "label": "总店", "value": { "money": 31240900 } },
+        { "label": "Harbour 仓库", "value": { "money": 12418300 } },
+        { "label": "Market Road 门店", "value": { "money": 4556400 } }
+      ] },
+      { "type": "attention", "title": "值得一看", "items": [
+        { "tone": "warn", "icon": "clock", "title": "Harbour 仓库上次盘点是 41 天前", "body": "盘点会将货架上的实物与台账中的账面数量进行核对。", "action": "开始盘点" }
+      ] }
+    ] }
+  ]
+}

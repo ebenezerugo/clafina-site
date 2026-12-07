@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "向三家供应商付款的付款批次：一笔享受提前付款折扣，一笔代扣了税款，还有一笔在等待第二位审批人。",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "总店" },
+  "goTo": "前往页面……",
+  "search": "搜索客户、发票、产品……",
+  "nav": [
+    { "items": [{ "label": "仪表盘" }, { "label": "收件箱", "badge": "9" }] },
+    { "label": "销售", "items": [{ "label": "销售管理" }, { "label": "发票", "badge": "7" }, { "label": "收款单" }] },
+    { "label": "财务", "items": [{ "label": "收款链接" }, { "label": "钱包" }, { "label": "应付账款", "active": true, "badge": "3" }] }
+  ],
+  "title": "向供应商付款",
+  "subtitle": "3 家供应商的 3 张账单 · 每家供应商一笔付款 · 尚未保存",
+  "actions": [{ "label": "存为草稿" }, { "label": "付款给 3 家供应商", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "money", "label": "应付供应商", "value": { "money": 14882300 }, "note": "9 家供应商的 14 张账单。" },
+      { "icon": "alert", "label": "逾期", "value": { "money": 1250000 }, "change": { "tone": "bad", "text": "1 张账单，逾期 7 天" } },
+      { "icon": "clock", "label": "周日前到期", "value": { "money": 1922000 }, "note": "4 张账单，其中一张周三到期。" },
+      { "icon": "check", "label": "待您处理", "value": "3 张账单", "note": "2 张可过账，1 张待审批。" }
+    ] },
+    { "type": "table", "title": "本次结清哪些账单？", "columns": [{ "label": "供应商" }, { "label": "账单" }, { "label": "欠款", "numeric": true }, { "label": "折扣", "numeric": true }, { "label": "代扣税", "numeric": true }, { "label": "本次付款", "numeric": true }], "rows": [
+      [{ "avatar": "RG", "text": "Riverbend Grains & Sugar Ltd" }, "BILL-2026-0197 · 逾期 7 天", { "money": 1250000 }, { "money": 0 }, { "money": 0 }, { "money": 1250000 }],
+      [{ "avatar": "MF", "text": "Meadowgate Farms Ltd" }, "BILL-2026-0205 · 10月21日到期", { "money": 980000 }, { "money": 19600 }, { "money": 0 }, { "money": 960400 }],
+      [{ "avatar": "HP", "text": "Hilltop Packaging Ltd" }, "BILL-2026-0203 · 10月25日到期", { "money": 642000 }, { "money": 0 }, { "money": 32100 }, { "money": 609900 }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "本批次从活期账户 ••6789 以银行转账支付", "items": [
+        { "label": "结清 3 张账单", "value": { "money": 2872000 } },
+        { "label": "享受折扣", "value": { "money": -19600 } },
+        { "label": "代扣税款", "value": { "money": -32100 } },
+        { "label": "支出现金，3 笔付款", "value": { "strong": "₦2,820,300" } },
+        { "label": "当前余额", "value": { "money": 5120400 } },
+        { "label": "本批次后余额", "value": { "money": 2300100 } }
+      ] },
+      { "type": "attention", "title": "点击“付款”之前", "items": [
+        { "tone": "warn", "icon": "users", "title": "一笔付款需要第二人审批", "body": "Riverbend 的 ₦1,250,000 超过 ₦1,000,000，所以交给 Kemi 做第二次审批。其银行账户已于9月3日核实。", "action": "审核" },
+        { "tone": "good", "icon": "check", "title": "已享受 2% 提前付款折扣", "body": "Meadowgate 的账单在到期前 2 天支付。Hilltop 代扣 5% 税款，随下次申报缴给税务局。" },
+        { "tone": "info", "icon": "bank", "title": "这里不会直接动用资金", "body": "已审批的付款进入银行文件。每家供应商都会通过邮件和贸易网络收到付款通知。" }
+      ] }
+    ] }
+  ]
+}
