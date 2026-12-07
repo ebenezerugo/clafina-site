@@ -245,19 +245,190 @@ Words that need care, and are not in `terms`:
 ## Awaiting a native reviewer
 
 These choices are judgement calls. Use them as approved until a native reviewer decides; if a
-sentence shows one reading badly, tell the reviewer with that sentence.
+sentence shows one reading badly, tell the reviewer with that sentence. Items marked (owner) also
+need the product owner, because the app, a screen or `terms` would have to change with the text.
 
-- French *invalider* for void (see cancel and void above).
-- French *immobilisation* for asset. Use it in accounting contexts (the register, depreciation,
-  disposal). On maintenance pages, where the asset is a machine or a van, *équipement* may read
-  better: use it there and ignore the warning.
-- Spanish *nota de entrega* for delivery note, rather than *remisión*.
-- Spanish *guía de remisión* for waybill (a legal document in Peru).
-- Spanish *billetera* for wallet (Mexico also says *cartera*).
-- Spanish *granja* for farm.
-- Portuguese *reserva com sinal* for lay-by.
-- Portuguese *IVA* for VAT. The tax's name normally comes from the `⟦t:label⟧` token; where the
-  English writes VAT in general prose, keep *IVA*.
+### All three languages
+
+- Quoted app labels. The help translates every menu and button name it quotes, on the understanding
+  that the app ships in these languages. If the app stays English for now, quoted labels should stay
+  English with the translation in brackets (owner).
+- Dozens of labels per module (restaurant, fundraising, construction, courses, distribution, Studio,
+  Business, Security, Documents, Connections) appear on no screen and in no catalogue. The
+  translators invented them from the English wording. Check each against the app when it ships.
+- Plan names. Growth, Business and Enterprise stay English; Free is translated (*Gratuit*, *Gratis*,
+  *Grátis*). The alternative is to translate all four (owner).
+- Place names. In help, stories and screens a city keeps the English master's spelling (Nairobi,
+  Cape Town, Dubai, London), because the profile tokens insert it in English; country names are
+  translated. A page can show one spelling from a token and the same city in running text, so a
+  reviewer may prefer the local form everywhere once the tokens can follow.
+- Menu paths. Where the English help quotes an old path (`Settings › Industry packs`) the
+  translation quotes the path in `help/catalogue.json` (`Organisation › Business › Industry packs`).
+  See `english-master-notes.md`.
+- The search word `86` (restaurant: an item sold out) stays as the check requires. A Brazilian or
+  French reader would not type it.
+- Words that no screen or catalogue confirms and `terms` lacks: *scorecard*, *transmittal*, *true-up*,
+  *netting*, *non-stocked*. Each language chose a plain rendering; see the language lists.
+
+### French
+
+- *Invalider* for void and *contrepasser* for reverse (one spelling, no hyphen); a folio charge is
+  a *débit*, as on the screen. The alternative for void in everyday speech is *annuler* (see cancel
+  and void above).
+- Undo and Cancel both read « Annuler » (Défaire is the other choice); the inventory write-down
+  button « Annuler » is left as it is.
+- *Immobilisation* for asset. Use it in accounting contexts (the register, depreciation, disposal).
+  On maintenance pages, where the asset is a machine or a van, *équipement* may read better; the
+  warning may be ignored there. The register page is `Registre` on the screens, and the catalogue
+  follows it.
+- « À traiter » for both Waiting for you and Needs attention, as every screen does. The help case
+  list lost the longer « En attente de votre réponse ».
+- People is *Personnel* in the section and *Utilisateurs* on the People and access page; Jobs is
+  *Emplois* in the directory and *Interventions* in field service. `errors.json` `errors[116]`
+  sends a cashier's sign-in to « Utilisateurs »: the staff record (*Personnel*) may be right.
+- *Décider* for Decide in the Inbox, against *Trancher*; « Boîte de réception » takes a capital
+  only in hiring and leaving.
+- « Valider la résolution » (restaurant, Resolve it) and « Mode de sortie » (rentals) are guesses.
+  No screen shows them.
+- `accountants and bookkeepers` stays *experts-comptables et comptables*: it names the solution page
+  for outside accounting firms.
+- *Fourgon* for van in field service, *camionnette* in distribution (the screens differ).
+- London stays « London » under the city rule, and reads oddly in French sentences (*Londres*).
+- Site pages that disagree with the screens (the screens were followed in help): *Paie des
+  professeurs*, *Cycles de paie*, *Paramètres des documents*, *Demandes de données*, *Ordres de
+  maintenance*, and *Paiements groupés* against the farm screen's *Lots de paiements* (owner).
+- Screen labels that look wrong: « Décompte 5 » for Payment certificate (the help says
+  *certificat de paiement*), « Finance » against *Finances*, « Nouvelle boîte » for a new mailbox,
+  *Pause* against *Suspendre* (owner).
+- Reçus for Receipts, as the Sell menu; *Encaissements* would read better for money received, but
+  the screens must change with it (owner).
+- Two screen strings stayed short for length, not for sense: the configurator pill « Annulé » (should
+  agree as « Annulée ») and the unit `ctn` in network-received.
+- The header calls to action « Commencer gratuitement » and « Se connecter » stay; « Essai gratuit »
+  would promise a free trial, which is a different offer.
+
+### Spanish
+
+- *Rol* for a permission role against the approved `by role` → *por función*. One of the two should
+  change; the check warns on `use-cases/drive` (owner).
+- *Nota de entrega* (not *remisión*), *guía de remisión* for waybill, *billetera* (Mexico also says
+  *cartera*), *granja*; *Pagos a terceros* for Paying over.
+- *Liquidar* for Settle (hotels often say *saldar la cuenta*); *Ingrese* for Enter and *Escriba* for
+  Type; *Pulse* for Press (not *presione*).
+- Statuses copied from the screens read stiffly: *Espera aprobación*, *Espera pago*. A reviewer may
+  prefer *En espera de…*, with the screens changed too. The screens use *Requiere atención* for both
+  Needs you and Needs attention, and the invoice stat card says *Vencido* where it should say
+  *Vencidas* (owner).
+- Titles: Jobs is *Trabajos* in field service and *Puestos* in the directory; People is *Personal*,
+  and *Usuarios* on the People and access page. Stock is *Existencias* in headings to avoid
+  *Inventario › Inventario*.
+- *Propiedades* or *Bienes raíces* for the Property industry page.
+- *Caducidad* for goods, *vencimiento* for warranties and documents. Terms gives `turnos` but
+  *rol de turnos* is still used about seven times in hr and manufacturing.
+- Labels not on any screen: *Pagos a terceros*, *Modificar o traspasar*, *Cargar un estado de cuenta*,
+  *Importar productos…*, *Cargar* (the screen says *Agregar cargo*). The screen says *Pago parcial*
+  where the help would prefer *Pagada parcialmente*; the help follows the screen.
+- Business settings › Tax became *Vender › Ventas › Impuestos*, an inference: the catalogue has no
+  Business settings page.
+- Doubts the translators left: *cajón* for crate (the approved *caja* also means till and carton),
+  *Despachar* for both Fulfil and Dispatch, *formato* (layout) against *diseño* (design) in Studio,
+  *plantilla* for both headcount and template, *perdonar* for waive (*condonar* is formal),
+  *fondearla*, *Fantasma* for phantom bill, *Lanzar* for release, *huésped* only for lodging
+  (*cliente* in bookings).
+- Rewrites that a search and replace could not do: article titles use the imperative in some
+  modules and the infinitive in about forty others, and use-case steps mix *Usted pulsa*
+  with *Pulse*.
+- Small leftovers from the first review: one *línea* that should be *conexión* in the multi-branch
+  story, the trust-security description without *códigos*, the enterprise description without
+  *de grupo*, and one *Un programador*.
+
+### Portuguese
+
+- Grant is *subvenção* in Get paid and Overview; the approved word is *financiamento*, which beside
+  *empréstimo* reads as a loan in Brazil. Fundraising keeps *financiamento* because the page is
+  called that. The check warns on six strings (owner).
+- Restaurant course is *etapa do serviço* in seven strings, against *prato* in the guide above.
+- *Escrever nota* (the button) and *nota* for the 1 to 5 interview rating in hiring and leaving can
+  be confused. Article titles mix the infinitive and the imperative, so cross-references read
+  *Veja Escreva uma nota…*.
+- Label paths such as *Usuários e acessos › Funções* leave out the *Organização* section that the
+  catalogue `where` has.
+- *Ordem de serviço* or *ordem de produção* for a manufacturing work order. The approved *membro*
+  (gym: *aluno* or *sócio*), *ordem de serviço* (factory) and *reserva* (clinic: *agendamento*) read
+  badly on their industry pages.
+- *Orçamento* for both quote and budget; the catalogue pairs Quotations with Budgets as
+  *Orçamentos*. A reviewer who wants them apart: Budgets as *Previsões orçamentárias*, Locations as
+  *Unidades*. Other accepted collisions: *Locais*, *Serviços*, *Contas*.
+- *Inspeções* (goods, quality) and *Vistorias* (property); Jobs is *Serviços* in field service and
+  *Cargos* in the directory.
+- Terms that disagree with the screens: folio *conta do hóspede* (screens *Contas*), fundraising
+  *captação de recursos* (screens *Captação*), outgrower *produtor integrado* (*Integrados*), lease
+  *contrato de locação* (*Contratos*) (owner).
+- Site pages that disagree with the screens: *Monitoramento* against *Vistorias* (farm),
+  *Folha de pagamento* against *Folha*, *Cadastro* against *Registro de ativos*, and the abbreviated
+  screen title *Pagto. professores* (owner).
+- *Livros contábeis* in the Books and posting description, where the guide bans a literal *livros*:
+  here it means separate ledgers.
+- *Retenção* in the construction description against *retenção contratual* in the body.
+- *Reserva com sinal* for lay-by; *IVA* for VAT in general prose. *Fatura* is the invoice, never
+  *nota fiscal*.
+
+## Review
+
+Each of the three drafts (`fr`, `es`, `pt`) is complete in the sense the check tests: every file is
+translated, none is stale, and no error is reported. It is not yet reviewed. A reviewer decides that.
+
+### What a reviewer gets
+
+- The preview. Drafts are built but kept out of search engines and sitemaps, and are reached by path:
+  `/fr/`, `/es/` and `/pt/` on the site. The home page is `/<locale>/`; every other page is
+  under it. To read it locally, run `npm run build` and `npm run serve:out`.
+- The check output for the language: `npm run check:translations -- fr`. It prints one line (`fr:
+  432/432 files, 0 errors, 0 stale, 7 to check by eye`), then the errors, the stale lines and the
+  warnings. The warnings are the places where an approved word is missing or a sentence is still
+  English. Most are read and accepted; a reviewer can ignore those the style guide names.
+- This guide, the approved words in `content/protected-terms.json`, and the list above.
+
+### What a reviewer sends back
+
+- Changes to words, as the sentence in the language, the file and the JSON path (`help/manual/sales.json
+  pages[2].questions[0].answer`), or the screen id and the label.
+- A decision on each item in the list above for their language, even if it is only "keep".
+- Approved words they want changed. A word in `terms` changes in all three languages at once, so say
+  which files the change reaches.
+- Anything in the English that is wrong. Those go to `docs/translation/english-master-notes.md`.
+
+Reviewers do not edit `content/protected-terms.json`, the lock files or the English by hand.
+
+### Marking a language reviewed
+
+When a named native speaker has read the language and the changes are in, one line changes in
+`src/config/locales.ts`:
+
+```ts
+draft('fr', 'Français', 'French', 'latin', { status: 'reviewed', reviewer: '<name>', reviewedAt: '<YYYY-MM-DD>' }),
+```
+
+From then on the language is indexed and enters the sitemaps, and a missing file fails the production
+build. `reviewedProblems` fails a language marked reviewed without a reviewer and a date. Run
+`npm run check:translations` and the full suite before the commit.
+
+### Known gaps in the build
+
+Things only code can fix. Translators and reviewers cannot work round them.
+
+- Place and person names come from English profile tokens (`src/profiles/industry-names.ts`).
+  Dish names, `partyFamily` ("The Moraleses") and the like are English in every country profile, so a
+  translated story can mix two languages in one sentence.
+- French elision before a name token (`de ⟦n:…⟧`) cannot be written correctly (*de Ada* but *d'Ibrahim*).
+  The nine places in `stories/quo-0221` stay as they are until the renderer can elide.
+- Help pictures show the English app. `pictures.json` marks are translated, but the images are
+  captured from the English list.
+- `check:content` does not check the schema of `stories/*.json`, so a story that breaks its schema is
+  not caught there.
+- The English help is still changing. Each change makes its translations stale, and `check:translations`
+  reports them as `… changed in English`; the build fails until each is translated again and locked.
+  Fixing the English notes in `english-master-notes.md` will do this to many files at once.
 
 ## How a translator works
 
