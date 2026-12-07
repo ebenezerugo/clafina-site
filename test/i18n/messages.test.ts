@@ -11,4 +11,7 @@ describe('messages', () => {
     expect(missingKeys('yo')).toContain('nav.product');
     expect(missingKeys('en')).toEqual([]);
   });
+  it.each(['fr', 'es', 'pt'] as const)('%s has every interface string', (l) => {
+    expect(missingKeys(l)).toEqual([]);
+  });
 });
