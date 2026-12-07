@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Webhooks الصادرة، مع آخر عمليات التسليم وإعادة المحاولات ونقطة نهاية موقوفة مؤقتًا وسر التوقيع مُقنَّعًا.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "المتجر الرئيسي" },
+  "goTo": "الانتقال إلى صفحة…",
+  "search": "بحث في الإعدادات…",
+  "nav": [
+    { "items": [{ "label": "لوحة المعلومات" }, { "label": "صندوق الوارد", "badge": "9" }] },
+    { "label": "الإدارة", "items": [{ "label": "المؤسسة" }, { "label": "المستخدمون والأدوار" }, { "label": "التكاملات" }, { "label": "Webhooks الصادرة", "active": true }, { "label": "مفاتيح API" }, { "label": "الدخول الموحّد" }] }
+  ],
+  "title": "Webhooks الصادرة",
+  "subtitle": "أحداث تُرسل إلى أنظمتك، موقّعة، مع إعادة المحاولة والتسجيل.",
+  "actions": [{ "label": "إرسال حدث تجريبي" }, { "label": "نقطة نهاية جديدة", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "نقاط النهاية", "columns": [{ "label": "نقطة النهاية" }, { "label": "الأحداث" }, { "label": "الحالة" }], "rows": [
+        ["https://ops.brightharbour.example/hooks", "invoice.paid, invoice.sent", { "pill": "good", "text": "يتم التسليم" }],
+        ["https://stock.brightharbour.example/in", "stock.moved", { "pill": "bad", "text": "موقوفة مؤقتًا بعد إخفاقات" }]
+      ] },
+      { "type": "kv", "title": "التوقيع", "items": [
+        { "label": "سر التوقيع", "value": "whsec_••••9c41" },
+        { "label": "التوقيع", "value": "HMAC-SHA256" },
+        { "label": "إعادة المحاولة", "value": "نعم، ثم إيقاف مؤقت بعد الإخفاقات" }
+      ] }
+    ] },
+    { "type": "table", "title": "آخر عمليات التسليم", "columns": [{ "label": "الوقت" }, { "label": "الحدث" }, { "label": "الاستجابة" }, { "label": "المحاولات", "numeric": true }, { "label": "النتيجة" }], "rows": [
+      ["09:42", "invoice.paid · INV-0412", "200", "1", { "pill": "good", "text": "سُلّم" }],
+      ["09:30", "invoice.sent · INV-0413", "200", "2", { "pill": "good", "text": "سُلّم بعد إعادة المحاولة" }],
+      ["08:55", "stock.moved · WB-0097", "503", "6", { "pill": "bad", "text": "فشل · إعادة الإرسال" }],
+      ["08:51", "stock.moved · WB-0096", "503", "6", { "pill": "bad", "text": "فشل · إعادة الإرسال" }]
+    ] },
+    { "type": "attention", "title": "بانتظارك", "items": [
+      {
+        "tone": "warn",
+        "icon": "alert",
+        "title": "نقطة نهاية المخزون موقوفة مؤقتًا",
+        "body": "فشلت ست مرات متتالية. أصلحها، ثم أعد إرسال عمليات التسليم الفاشلة من السجل.",
+        "action": "الاستئناف وإعادة الإرسال"
+      }
+    ] }
+  ]
+}
