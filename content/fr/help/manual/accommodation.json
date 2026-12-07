@@ -1,0 +1,320 @@
+{
+  "kind": "help-manual",
+  "module": "accommodation",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/accommodation/front-desk",
+      "purpose": "Qui arrive, qui est dans l'hôtel et qui part aujourd'hui, une action pour chacun.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "room-not-ready",
+          "symptom": "Un client affiche Chambre en cours de nettoyage ou À vérifier avant l'arrivée",
+          "cause": "Un client n'est installé que dans une chambre prête. Avec Ne donner aux clients que des chambres contrôlées activé, une chambre propre ne suffit pas, et un séjour sans chambre ne peut pas être enregistré.",
+          "steps": [
+            {
+              "lead": "Ouvrez Ménage",
+              "rest": "et trouvez la chambre.",
+              "see": "La chambre affiche son état."
+            },
+            {
+              "lead": "Appuyez sur Marquer propre, puis sur Contrôler",
+              "rest": "à mesure que la chambre avance.",
+              "see": "Une chambre contrôlée est prête à la vente, et la ligne du client indique Chambre prête."
+            },
+            {
+              "lead": "Ouvrez Paramètres des documents",
+              "rest": "si vous préférez qu'une chambre propre suffise, et désactivez Ne donner aux clients que des chambres contrôlées.",
+              "see": "Les chambres propres sont acceptées à l'arrivée."
+            }
+          ],
+          "words": [
+            "impossible d'enregistrer l'arrivée d'un client",
+            "chambre sale",
+            "arrivée bloquée",
+            "chambre non contrôlée"
+          ]
+        },
+        {
+          "key": "accommodation-pages-missing",
+          "symptom": "Les pages d'hébergement n'apparaissent pas",
+          "cause": "Le pack hébergement doit être activé pour le site qui loue des chambres.",
+          "steps": [
+            {
+              "lead": "Ouvrez Organisation › Entreprise › Packs métier",
+              "rest": "et trouvez le pack hébergement.",
+              "see": "Le pack apparaît pour les sites qui l'ont."
+            },
+            {
+              "lead": "Activez-le",
+              "rest": "pour le site qui loue des chambres.",
+              "see": "Les pages d'hébergement apparaissent."
+            }
+          ],
+          "codes": [
+            "PACK_NOT_ENABLED"
+          ],
+          "words": [
+            "pages d'hôtel manquantes",
+            "réception qui n'apparaît pas",
+            "pack non activé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/room-rack",
+      "purpose": "Les chambres nuit par nuit, avec une barre pour chaque séjour et le taux d'occupation sous chaque date.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-move-stay",
+          "symptom": "Je ne peux pas déplacer un séjour vers une autre chambre",
+          "cause": "La chambre est vérifiée d'abord, et une chambre qui n'est pas libre pour toutes les nuits du séjour est refusée.",
+          "steps": [
+            {
+              "lead": "Sélectionnez la barre du séjour",
+              "rest": "dans le Planning des chambres.",
+              "see": "Le séjour s'ouvre avec Déplacer vers."
+            },
+            {
+              "lead": "Choisissez une chambre libre ces nuits-là",
+              "rest": "et appuyez sur Déplacer.",
+              "see": "Le séjour passe sur la ligne de cette chambre."
+            }
+          ],
+          "words": [
+            "déplacer un client dans une autre chambre",
+            "chambre non libre",
+            "changement de chambre refusé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/housekeeping",
+      "purpose": "Quelles chambres sont sales, propres, contrôlées ou hors service, et qui les nettoie.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "room-not-ready-to-sell",
+          "symptom": "Une chambre nettoyée n'est toujours pas prête à la vente",
+          "cause": "Une chambre passe de sale à propre puis à contrôlée, et seule une chambre contrôlée est prête à la vente. Une chambre sale ne peut pas être contrôlée avant d'être propre.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Commencer, puis sur Terminer",
+              "rest": "sur la tâche de nettoyage.",
+              "see": "La tâche apparaît comme terminée."
+            },
+            {
+              "lead": "Appuyez sur Marquer propre, puis sur Contrôler",
+              "rest": "",
+              "see": "La chambre apparaît comme contrôlée et est prête à la vente."
+            }
+          ],
+          "words": [
+            "chambre toujours sale",
+            "contrôler une chambre",
+            "état du ménage",
+            "propre mais indisponible"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/folios",
+      "purpose": "La note de chaque client : débits de tous les points de vente, paiements et ce qui reste à régler.",
+      "covers": [
+        "accommodation/folios/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-settle-owing",
+          "symptom": "Solder est refusé parce que le client doit encore de l'argent",
+          "cause": "Un folio ne peut être soldé que si rien n'est à régler, et que les lignes facturées à une entreprise ont une entreprise sur le folio.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Encaisser un paiement",
+              "rest": "et saisissez le montant, le mode d'encaissement et une référence.",
+              "see": "Le reste à régler baisse."
+            },
+            {
+              "lead": "Ou appuyez sur Partager avec une entreprise",
+              "rest": "pour transférer des lignes à l'entreprise qui paie.",
+              "see": "Les lignes que l'entreprise paie lui sont facturées."
+            },
+            {
+              "lead": "Appuyez sur Solder",
+              "rest": "quand il ne reste rien à régler.",
+              "see": "Le folio est soldé et fermé."
+            }
+          ],
+          "words": [
+            "folio impossible à solder",
+            "folio encore dû",
+            "solder la note",
+            "lignes facturées à une entreprise"
+          ]
+        },
+        {
+          "key": "cannot-correct-a-correction",
+          "symptom": "Je ne peux pas corriger une ligne qui est une correction",
+          "cause": "Une ligne de correction ne peut pas être corrigée elle-même. Une correction demande aussi un motif.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Débit",
+              "rest": "sur le folio.",
+              "see": "Le formulaire d'un nouveau débit s'ouvre."
+            },
+            {
+              "lead": "Comptabilisez de nouveau le débit",
+              "rest": "avec le bon montant et appuyez sur Comptabiliser le débit.",
+              "see": "Le débit est une nouvelle ligne du folio."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "corriger une correction",
+            "contrepasser une ligne",
+            "mauvaise correction sur le folio"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/groups",
+      "purpose": "Les groupes qui détiennent des chambres : ce que paie chaque entreprise et leur liste d'hébergement, réservée d'un seul coup.",
+      "covers": [
+        "accommodation/groups/:blockId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "company-not-billed",
+          "symptom": "L'entreprise n'est pas facturée pour les clients d'un groupe",
+          "cause": "Ce que paie une entreprise se règle sur le groupe, avec Rien, Nuitées ou Tout, et les clients doivent le reste.",
+          "steps": [
+            {
+              "lead": "Ouvrez le groupe",
+              "rest": "dans Groupes.",
+              "see": "Le groupe s'ouvre."
+            },
+            {
+              "lead": "Choisissez L'entreprise paie",
+              "rest": "sur Nuitées ou Tout.",
+              "see": "Le choix apparaît sur le groupe."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer",
+              "rest": "",
+              "see": "Le choix est conservé pour le groupe."
+            }
+          ],
+          "words": [
+            "l'entreprise paie le groupe",
+            "facturer l'entreprise pour un groupe",
+            "client facturé à la place de l'entreprise"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/rates",
+      "purpose": "Les plans tarifaires par type de chambre, les saisons, les dates spéciales, et un prix que vous pouvez simuler.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-not-expected",
+          "symptom": "Le prix d'un séjour n'est pas celui que j'attendais",
+          "cause": "La règle d'un plan, sa majoration de week-end, ses saisons et ses dates spéciales modifient chacune le tarif, donc le prix d'un séjour est le tarif de base après chacune d'elles.",
+          "steps": [
+            {
+              "lead": "Utilisez Simuler un prix",
+              "rest": "choisissez le type de chambre, le plan, l'arrivée et le départ, et appuyez sur Calculer le prix.",
+              "see": "Le prix du séjour s'affiche."
+            },
+            {
+              "lead": "Vérifiez le plan, ses saisons et ses dates spéciales",
+              "rest": "pour ces nuits-là.",
+              "see": "Chacun montre comment il modifie le tarif."
+            }
+          ],
+          "words": [
+            "tarif erroné",
+            "tarif de week-end",
+            "prix de saison",
+            "prix de chambre incorrect"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/channels",
+      "purpose": "Les plateformes de réservation sur lesquelles vous vendez des chambres, ce que chacune a reçu comme information et si elle est à jour.",
+      "covers": [
+        "accommodation/channels/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "channel-already-connected",
+          "symptom": "Une plateforme de réservation indique qu'elle est déjà connectée à ce site",
+          "cause": "Une plateforme de réservation ne peut être connectée qu'une fois par site.",
+          "steps": [
+            {
+              "lead": "Ouvrez la connexion",
+              "rest": "déjà listée pour cette plateforme.",
+              "see": "La connexion montre son état."
+            },
+            {
+              "lead": "Modifiez cette connexion",
+              "rest": "au lieu d'en créer une autre.",
+              "see": "La plateforme reste connectée une seule fois."
+            }
+          ],
+          "words": [
+            "canal en double",
+            "reconnecter une plateforme de réservation",
+            "déjà connecté"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/accommodation/night-audit",
+      "purpose": "Clôturer une journée d'activité : comptabiliser les nuitées, marquer les no-shows, vérifier les notes.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "yesterday-not-closed",
+          "symptom": "La veille n'a pas été clôturée",
+          "cause": "Chaque nuit, après l'heure d'audit du site, la veille est clôturée pour vous. Une journée passée qui n'a pas été clôturée peut l'être à la main.",
+          "steps": [
+            {
+              "lead": "Allez à Clôturer une journée à la main",
+              "rest": "et choisissez le jour.",
+              "see": "Le jour apparaît dans le formulaire."
+            },
+            {
+              "lead": "Appuyez sur Clôturer la journée",
+              "rest": "",
+              "see": "La liste montre les nuits comptabilisées, les no-shows et les folios encore à régler."
+            }
+          ],
+          "words": [
+            "audit de nuit non lancé",
+            "journée non clôturée",
+            "heure d'audit",
+            "no-shows non marqués"
+          ]
+        }
+      ]
+    }
+  ]
+}

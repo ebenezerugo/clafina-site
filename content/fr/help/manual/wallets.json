@@ -1,0 +1,618 @@
+{
+  "kind": "help-manual",
+  "module": "wallets",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/wallets",
+      "purpose": "Des portefeuilles qui détiennent de l'argent pour payer et encaisser.",
+      "covers": [
+        "finance/wallets/:id",
+        "finance/wallets/activity",
+        "finance/wallets/fundings",
+        "finance/wallets/payouts",
+        "finance/wallets/transfers"
+      ],
+      "questions": [
+        {
+          "key": "wallets",
+          "question": "Consulter un portefeuille et déplacer de l'argent entre portefeuilles",
+          "answer": "Finances › Portefeuilles : l'argent que le service de portefeuilles détient pour vous, portefeuille par portefeuille, avec ce que chacun peut dépenser (son solde moins ce qui est retenu pour des paiements en cours). Déplacez de l'argent entre vos propres portefeuilles ; au-dessus du seuil d'un portefeuille, le transfert attend une approbation, l'argent restant retenu. Sur le téléphone, cela ne marche qu'en ligne, et une autre devise ouvre le web.",
+          "words": [
+            "portefeuille",
+            "portefeuilles",
+            "déplacer de l'argent",
+            "transfert",
+            "transférer de l'argent",
+            "peut dépenser",
+            "retenu",
+            "plafonds",
+            "numéro de compte",
+            "alimentation"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "wallets-not-set-up",
+          "symptom": "Les portefeuilles disent qu'ils ne sont pas configurés",
+          "cause": "Les portefeuilles sont activés pour l'organisation dans ses paramètres, et le service de portefeuilles doit répondre. Tant que ce n'est pas le cas, aucun portefeuille ne peut être affiché ni servir à payer.",
+          "steps": [
+            {
+              "lead": "Ouvrez Organisation › Connexions › Intégrations, puis Portefeuilles",
+              "rest": "et activez les portefeuilles.",
+              "see": "Les portefeuilles sont activés."
+            },
+            {
+              "lead": "Réessayez",
+              "rest": "dans un moment si le service de portefeuilles n'a pas pu être joint.",
+              "see": "Vos portefeuilles sont listés."
+            }
+          ],
+          "codes": [
+            "UNAVAILABLE"
+          ],
+          "words": [
+            "service de portefeuilles injoignable",
+            "impossible de voir les portefeuilles",
+            "portefeuilles indisponibles"
+          ]
+        },
+        {
+          "key": "wallet-not-in-books",
+          "symptom": "Je ne peux pas payer depuis un portefeuille parce qu'il n'est pas dans la comptabilité",
+          "cause": "Un portefeuille ne paie que si sa devise fait partie de vos devises et que la comptabilité est ouverte, pour que chaque paiement puisse être enregistré.",
+          "steps": [
+            {
+              "lead": "Ouvrez Comptabilisation dans Finances",
+              "rest": "et vérifiez que la comptabilité est ouverte.",
+              "see": "La comptabilité est ouverte."
+            },
+            {
+              "lead": "Ajoutez la devise du portefeuille",
+              "rest": "à vos devises.",
+              "see": "La devise est listée."
+            },
+            {
+              "lead": "Payez de nouveau.",
+              "rest": "",
+              "see": "Le paiement peut être fait depuis le portefeuille."
+            }
+          ],
+          "words": [
+            "devise du portefeuille absente de la comptabilité",
+            "impossible de payer depuis un portefeuille",
+            "comptabilisation du portefeuille"
+          ]
+        },
+        {
+          "key": "wallet-needs-another-approver",
+          "symptom": "L'argent ne peut pas sortir du portefeuille tant que quelqu'un d'autre ne l'a pas approuvé",
+          "cause": "L'argent qui sort d'un portefeuille demande une approbation, et la personne qui l'a demandée ne peut pas l'approuver. Une approbation déjà décidée ne peut pas être annulée, et une modification est refusée tant que des éléments attendent une approbation.",
+          "steps": [
+            {
+              "lead": "Ouvrez Approbations",
+              "rest": "et trouvez l'élément.",
+              "see": "L'élément du portefeuille, en attente."
+            },
+            {
+              "lead": "Demandez à un autre approbateur",
+              "rest": "de l'approuver.",
+              "see": "L'élément s'affiche comme approuvé."
+            },
+            {
+              "lead": "Approuvez ou annulez les éléments en attente",
+              "rest": "avant une modification que le message refuse.",
+              "see": "Aucun élément du portefeuille n'attend."
+            }
+          ],
+          "codes": [
+            "WALLET_SELF_APPROVAL",
+            "APPROVALS_OPEN",
+            "WALLET_APPROVAL_DECIDED",
+            "WALLET_APPROVAL_NOT_FOUND",
+            "WALLET_APPROVAL_NOT_RAISED",
+            "WALLET_APPROVAL_NOT_RETRYABLE",
+            "APPROVAL_AUTHORITY"
+          ],
+          "words": [
+            "approbation de portefeuille",
+            "impossible d'approuver son propre paiement",
+            "paiement en attente d'approbation"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/bills",
+      "purpose": "Payer le crédit téléphonique, les données mobiles, l'électricité, la télévision par câble et les paiements publics depuis un portefeuille, et garder chaque reçu. Les frais sont affichés avant que vous confirmiez.",
+      "words": [
+        {
+          "word": "En cours de traitement",
+          "meaning": "Le réseau n'a pas encore dit oui ou non. L'argent reste retenu dans le portefeuille et cet écran se met à jour tout seul. Ce n'est pas un échec : ne payez pas de nouveau."
+        },
+        {
+          "word": "N'a pas abouti",
+          "meaning": "La facture n'a pas été payée et l'argent est revenu dans le portefeuille."
+        }
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Payer une facture",
+          "answer": "Appuyez sur Payer une facture  et choisissez le portefeuille et ce que vous payez.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Payer une facture",
+              "rest": " et choisissez le portefeuille et ce que vous payez."
+            },
+            {
+              "lead": "Renseignez les détails.",
+              "rest": " Pour l'électricité et les paiements publics, appuyez sur Vérifier pour voir à qui est le numéro et ce qui est dû."
+            },
+            {
+              "lead": "Examinez.",
+              "rest": " Vous voyez le montant, les frais, le total et ce que le portefeuille contiendra ensuite."
+            },
+            {
+              "lead": "Appuyez sur Payer.",
+              "rest": " Si la connexion est coupée, appuyez sur Vérifier l'état : la facture n'est jamais payée deux fois."
+            }
+          ]
+        },
+        {
+          "key": "find-an-electricity-token",
+          "question": "Retrouver un jeton d'électricité",
+          "answer": "Ouvrez les Actions de la ligne  et choisissez Voir le reçu.",
+          "steps": [
+            {
+              "lead": "Ouvrez les Actions de la ligne",
+              "rest": " et choisissez Voir le reçu."
+            },
+            {
+              "lead": "Copiez le jeton",
+              "rest": " ou utilisez Partager ou Télécharger. Seules les personnes qui peuvent payer des factures le voient."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-processing",
+          "symptom": "Une facture affiche En cours de traitement",
+          "cause": "Le réseau n'a pas encore dit oui ou non. L'argent reste retenu dans le portefeuille jusque-là. Ce n'est pas un échec.",
+          "steps": [
+            {
+              "lead": "Patientez",
+              "rest": "et ne la payez pas de nouveau.",
+              "see": "L'écran se met à jour tout seul."
+            },
+            {
+              "lead": "Appuyez sur Vérifier l'état",
+              "rest": "si la connexion a été coupée.",
+              "see": "La facture s'affiche comme payée, ou comme N'a pas abouti avec l'argent revenu dans le portefeuille."
+            },
+            {
+              "lead": "Ouvrez les Actions de la ligne et choisissez Voir le reçu",
+              "rest": "une fois qu'elle est payée.",
+              "see": "Le reçu, avec le jeton pour une facture d'électricité."
+            }
+          ],
+          "words": [
+            "facture en attente",
+            "crédit téléphonique non reçu",
+            "jeton d'électricité manquant",
+            "paiement en cours de traitement"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/cards",
+      "purpose": "Des cartes virtuelles pour votre équipe. Émettez une carte à un membre pour un budget, alimentez-la, fixez ses plafonds et gelez-la. Chaque paiement par carte devient une dépense à catégoriser.",
+      "covers": [
+        "finance/spend/cards/:cardId"
+      ],
+      "words": [
+        {
+          "word": "En cours de traitement",
+          "meaning": "L'émetteur de la carte n'a pas encore dit oui ou non. L'argent éventuel reste retenu dans le portefeuille et cet écran se met à jour tout seul. Ce n'est pas un échec : ne recommencez pas."
+        },
+        {
+          "word": "En attente de vérification",
+          "meaning": "Un paiement par carte qu'il faut contrôler avant de l'enregistrer. Il devient une dépense une fois contrôlé."
+        }
+      ],
+      "questions": [
+        {
+          "key": "issue-a-card",
+          "question": "Émettre une carte",
+          "answer": "Appuyez sur Émettre une carte  et choisissez le portefeuille sur lequel la carte puise et le membre qui la détient.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Émettre une carte",
+              "rest": " et choisissez le portefeuille sur lequel la carte puise et le membre qui la détient."
+            },
+            {
+              "lead": "Ajoutez à quoi elle sert",
+              "rest": ", une ligne de budget si vous en utilisez une, et d'éventuels plafonds."
+            },
+            {
+              "lead": "Examinez.",
+              "rest": " Vous voyez les frais, le total et ce que le portefeuille contiendra ensuite."
+            },
+            {
+              "lead": "Appuyez sur Émettre la carte.",
+              "rest": " Si la connexion est coupée, appuyez sur Vérifier l'état : la carte n'est jamais émise deux fois."
+            }
+          ]
+        },
+        {
+          "key": "put-money-on-a-card-or-take-it-back",
+          "question": "Alimenter une carte, ou récupérer l'argent",
+          "answer": "Ouvrez les Actions de la ligne  et choisissez Alimenter ou Récupérer l'argent.",
+          "steps": [
+            {
+              "lead": "Ouvrez les Actions de la ligne",
+              "rest": " et choisissez Alimenter ou Récupérer l'argent."
+            },
+            {
+              "lead": "Saisissez le montant et examinez.",
+              "rest": " Les frais sont affichés avant que rien ne bouge."
+            }
+          ]
+        },
+        {
+          "key": "see-a-card-s-number-code-and-expiry",
+          "question": "Voir le numéro, le code et la date d'expiration d'une carte",
+          "answer": "Ouvrez la carte  et appuyez sur Afficher les détails de la carte, puis confirmez.",
+          "steps": [
+            {
+              "lead": "Ouvrez la carte",
+              "rest": " et appuyez sur Afficher les détails de la carte, puis confirmez."
+            },
+            {
+              "lead": "Copiez ce dont vous avez besoin.",
+              "rest": " Les détails se masquent tout seuls au bout d'une minute, et quand vous quittez la page."
+            }
+          ]
+        },
+        {
+          "key": "freeze-a-lost-card",
+          "question": "Geler une carte perdue",
+          "answer": "Ouvrez les Actions de la ligne  et choisissez Geler. Choisissez Dégeler pour la réutiliser.",
+          "steps": [
+            {
+              "lead": "Ouvrez les Actions de la ligne",
+              "rest": " et choisissez Geler. Choisissez Dégeler pour la réutiliser."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "card-payment-processing",
+          "symptom": "Un paiement par carte affiche En cours de traitement ou En attente de vérification",
+          "cause": "En cours de traitement veut dire que l'émetteur de la carte n'a pas encore répondu, et l'argent éventuel reste retenu. En attente de vérification est un paiement qu'il faut contrôler avant de l'enregistrer. Aucun des deux n'est un échec.",
+          "steps": [
+            {
+              "lead": "Patientez",
+              "rest": "que l'écran se mette à jour.",
+              "see": "Le paiement s'affiche comme terminé ou non."
+            },
+            {
+              "lead": "Ouvrez la dépense",
+              "rest": "pour un paiement en attente de vérification.",
+              "see": "Il devient une dépense une fois contrôlé."
+            }
+          ],
+          "words": [
+            "paiement par carte en attente",
+            "opération par carte absente",
+            "paiement par carte en cours de vérification"
+          ]
+        },
+        {
+          "key": "card-details-not-showing",
+          "symptom": "Je ne vois pas le numéro d'une carte",
+          "cause": "Les détails viennent du service de cartes, et il n'a pas répondu. Pour les afficher, il faut aussi d'abord confirmer.",
+          "steps": [
+            {
+              "lead": "Ouvrez la carte",
+              "rest": "et appuyez sur Afficher les détails de la carte, puis confirmez.",
+              "see": "Le numéro, le code et la date d'expiration."
+            },
+            {
+              "lead": "Réessayez",
+              "rest": "dans un moment.",
+              "see": "Les détails s'affichent."
+            }
+          ],
+          "codes": [
+            "CARD_DETAILS_UNAVAILABLE",
+            "CARD_NOT_FOUND"
+          ],
+          "words": [
+            "numéro de carte",
+            "cryptogramme",
+            "date d'expiration de la carte"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/company-expenses",
+      "purpose": "Ce que les cartes et les factures ont dépensé, chaque dépense à placer dans un compte de dépenses et à accompagner d'un reçu. Les membres de l'équipe voient les leurs.",
+      "words": [
+        {
+          "word": "À catégoriser",
+          "meaning": "Dépensé, mais pas encore placé dans un compte de dépenses."
+        }
+      ],
+      "questions": [
+        {
+          "key": "categorise-an-expense",
+          "question": "Catégoriser une dépense",
+          "answer": "Ouvrez les Actions de la ligne  et choisissez Catégoriser.",
+          "steps": [
+            {
+              "lead": "Ouvrez les Actions de la ligne",
+              "rest": " et choisissez Catégoriser."
+            },
+            {
+              "lead": "Choisissez le compte de dépenses",
+              "rest": " et ajoutez une note si vous le souhaitez."
+            },
+            {
+              "lead": "Joignez le reçu.",
+              "rest": " Téléversez un fichier ou joignez-en un depuis Drive."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "expense-to-categorise",
+          "symptom": "Une dépense reste bloquée à À catégoriser",
+          "cause": "Les dépenses par carte et par facture sont enregistrées une fois placées dans un compte de dépenses. D'ici là, elles affichent À catégoriser, et un reçu est conservé avec elles.",
+          "steps": [
+            {
+              "lead": "Ouvrez les Actions de la ligne",
+              "rest": "et choisissez Catégoriser.",
+              "see": "Un formulaire pour le compte de dépenses."
+            },
+            {
+              "lead": "Choisissez le compte de dépenses",
+              "rest": "et joignez le reçu.",
+              "see": "La dépense quitte À catégoriser."
+            }
+          ],
+          "words": [
+            "dépense non catégorisée",
+            "reçu manquant",
+            "catégoriser les dépenses par carte"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/foreign-accounts",
+      "purpose": "Des comptes qui reçoivent des dollars américains, des euros, des livres sterling, des cedis et des shillings kényans, pour que des personnes et des entreprises à l'étranger puissent vous payer dans leur propre devise. L'argent arrive dans un portefeuille dans cette devise.",
+      "words": [
+        {
+          "word": "Ouverture en cours",
+          "meaning": "Le compte est en cours de configuration. Les détails apparaissent ici tout seuls ; il n'y a rien à faire."
+        }
+      ],
+      "questions": [
+        {
+          "key": "open-a-foreign-account",
+          "question": "Ouvrir un compte en devises",
+          "answer": "Appuyez sur Ouvrir un compte en devises  et choisissez la devise.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Ouvrir un compte en devises",
+              "rest": " et choisissez la devise."
+            },
+            {
+              "lead": "Choisissez le portefeuille qui le détient.",
+              "rest": " Ce doit être un portefeuille dans cette devise. Pour les euros, choisissez aussi le pays."
+            },
+            {
+              "lead": "Examinez et ouvrez.",
+              "rest": " Les coordonnées à partager apparaissent dès que le compte est ouvert."
+            }
+          ]
+        },
+        {
+          "key": "send-your-details-to-a-payer",
+          "question": "Envoyer vos coordonnées à un payeur",
+          "answer": "Ouvrez les Actions de la ligne  et choisissez Afficher les coordonnées à partager.",
+          "steps": [
+            {
+              "lead": "Ouvrez les Actions de la ligne",
+              "rest": " et choisissez Afficher les coordonnées à partager."
+            },
+            {
+              "lead": "Copiez une ligne, Tout copier ou Partager.",
+              "rest": " Ce sont des coordonnées de réception : elles sont faites pour être partagées."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "foreign-account-opening",
+          "symptom": "Un compte en devises reste à Ouverture en cours",
+          "cause": "Le compte est en cours de configuration. Ses coordonnées apparaissent toutes seules, et il n'y a rien à faire.",
+          "steps": [
+            {
+              "lead": "Patientez",
+              "rest": "et gardez l'écran ouvert.",
+              "see": "Le compte affiche ses coordonnées."
+            },
+            {
+              "lead": "Ouvrez les Actions de la ligne et choisissez Afficher les coordonnées à partager",
+              "rest": "une fois le compte ouvert.",
+              "see": "Vos coordonnées, à copier ou à partager."
+            }
+          ],
+          "words": [
+            "compte en attente",
+            "compte en dollars pas prêt",
+            "coordonnées non affichées"
+          ]
+        },
+        {
+          "key": "foreign-wallet-currency",
+          "symptom": "Je ne peux pas ouvrir un compte en devises dans une devise",
+          "cause": "Un compte en devises est détenu par un portefeuille dans cette devise, et le service de portefeuilles doit détenir la devise. Pour les euros, vous choisissez aussi le pays.",
+          "steps": [
+            {
+              "lead": "Choisissez un portefeuille",
+              "rest": "dans cette devise.",
+              "see": "Le portefeuille est accepté."
+            },
+            {
+              "lead": "Choisissez le pays",
+              "rest": "pour les euros.",
+              "see": "Le pays s'affiche."
+            }
+          ],
+          "words": [
+            "le service de portefeuilles ne détient pas la devise",
+            "échec d'ouverture du compte",
+            "pays du compte en euros"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/stablecoin",
+      "purpose": "Un portefeuille qui détient des USDT ou des USDC. Obtenez une adresse de dépôt sur un réseau pour recevoir, retirez vers une adresse ailleurs, ou convertissez en nairas ou en dollars américains. Les frais et les taux sont affichés avant que rien ne soit envoyé.",
+      "words": [
+        {
+          "word": "Réseau",
+          "meaning": "La chaîne sur laquelle circule une pièce, comme Tron ou Polygon. L'expéditeur et le destinataire doivent utiliser la même."
+        },
+        {
+          "word": "En attente de confirmation",
+          "meaning": "Le dépôt a atteint le réseau mais n'est pas encore crédité. Il n'est pas dans votre solde."
+        },
+        {
+          "word": "Pas encore activé",
+          "meaning": "Votre organisation pourra l'utiliser une fois qu'il sera activé."
+        }
+      ],
+      "questions": [
+        {
+          "key": "receive-usdt-or-usdc",
+          "question": "Recevoir des USDT ou des USDC",
+          "answer": "Appuyez sur Obtenir une adresse de dépôt  sous le réseau que l'expéditeur utilisera.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Obtenir une adresse de dépôt",
+              "rest": " sous le réseau que l'expéditeur utilisera."
+            },
+            {
+              "lead": "Copiez l'adresse et envoyez-y seulement cette pièce sur ce réseau.",
+              "rest": " Tout autre envoi peut être perdu définitivement."
+            },
+            {
+              "lead": "Attendez que le dépôt soit crédité.",
+              "rest": " D'ici là, il affiche En attente de confirmation et n'est pas dans votre solde."
+            }
+          ]
+        },
+        {
+          "key": "withdraw-to-another-address",
+          "question": "Retirer vers une autre adresse",
+          "answer": "Appuyez sur Retirer  et choisissez le réseau que le destinataire utilise.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Retirer",
+              "rest": " et choisissez le réseau que le destinataire utilise."
+            },
+            {
+              "lead": "Saisissez l'adresse et le montant.",
+              "rest": " Vérifiez l'adresse auprès du destinataire."
+            },
+            {
+              "lead": "Examinez les frais et le solde après, puis appuyez sur Retirer.",
+              "rest": " Si c'est En cours de traitement, la confirmation est en cours : vérifiez son état, n'en lancez pas un autre."
+            }
+          ]
+        },
+        {
+          "key": "convert-to-naira-or-dollars",
+          "question": "Convertir en nairas ou en dollars",
+          "answer": "Appuyez sur Convertir  et choisissez le portefeuille de l'autre côté.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Convertir",
+              "rest": " et choisissez le portefeuille de l'autre côté."
+            },
+            {
+              "lead": "Saisissez le montant que vous vendez.",
+              "rest": " Le taux et ce que vous recevez suivent."
+            },
+            {
+              "lead": "Appuyez sur Convertir avant que le taux n'expire.",
+              "rest": " S'il a expiré, un nouveau taux est d'abord affiché."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "stablecoin-deposit-not-credited",
+          "symptom": "Un dépôt n'est pas arrivé dans mon solde",
+          "cause": "Un dépôt qui affiche En attente de confirmation a atteint le réseau mais n'est pas encore crédité : il n'est donc pas dans votre solde. L'expéditeur et le destinataire doivent aussi utiliser le même réseau.",
+          "steps": [
+            {
+              "lead": "Patientez",
+              "rest": "que le réseau confirme.",
+              "see": "Le dépôt est crédité."
+            },
+            {
+              "lead": "Vérifiez le réseau",
+              "rest": "auprès de l'expéditeur.",
+              "see": "L'expéditeur a utilisé le réseau de votre adresse de dépôt."
+            }
+          ],
+          "words": [
+            "usdt non affiché",
+            "dépôt usdc manquant",
+            "mauvais réseau",
+            "en attente de confirmation"
+          ]
+        },
+        {
+          "key": "stablecoin-not-enabled",
+          "symptom": "Les stablecoins affichent Pas encore activé",
+          "cause": "Votre organisation ne peut utiliser les portefeuilles de stablecoins qu'une fois qu'ils sont activés pour elle.",
+          "steps": [
+            {
+              "lead": "Demandez à la personne qui gère les paramètres de votre organisation",
+              "rest": "de l'activer.",
+              "see": "Le portefeuille affiche son adresse de dépôt."
+            }
+          ],
+          "words": [
+            "usdt indisponible",
+            "stablecoin désactivé",
+            "portefeuille crypto désactivé"
+          ]
+        }
+      ]
+    }
+  ]
+}

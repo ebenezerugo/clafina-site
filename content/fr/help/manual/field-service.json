@@ -1,0 +1,180 @@
+{
+  "kind": "help-manual",
+  "module": "field-service",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/field-service/dispatch",
+      "purpose": "Les interventions par technicien et par heure, la file d'attente, les interventions en retard et les camionnettes.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "job-clash",
+          "symptom": "Confier une intervention à un technicien affiche un conflit",
+          "cause": "Le technicien a déjà une autre intervention dans ce créneau.",
+          "steps": [
+            {
+              "lead": "Lisez la ligne sous l'intervention",
+              "rest": "dans la file.",
+              "see": "Avec qui elle entre en conflit et quand."
+            },
+            {
+              "lead": "Choisissez quelqu'un d'autre",
+              "rest": "sous Confier à, ou changez le créneau de l'intervention.",
+              "see": "Aucun conflit n'est affiché."
+            },
+            {
+              "lead": "Appuyez sur Affecter.",
+              "rest": "",
+              "see": "L'intervention est sur la ligne du technicien."
+            }
+          ],
+          "words": [
+            "technicien en double réservation",
+            "interventions qui se chevauchent",
+            "impossible d'affecter une intervention"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/jobs",
+      "purpose": "Les interventions du jour, qui a chacune et où elle en est.",
+      "covers": [
+        "field-service/jobs/:taskId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "job-wont-finish",
+          "symptom": "Terminer l'intervention liste ce qui manque encore",
+          "cause": "Une intervention ne se termine que lorsque ses étapes obligatoires sont faites, que la signature est prise là où la liste de contrôle en demande une, et qu'il y a un paiement ou une facture pour le travail. Le technicien doit aussi être marqué Sur site.",
+          "steps": [
+            {
+              "lead": "Lisez la liste",
+              "rest": "affichée quand vous appuyez sur Terminer l'intervention.",
+              "see": "Chaque étape obligatoire non faite, la signature, ou un paiement ou une facture."
+            },
+            {
+              "lead": "Traitez chaque point :",
+              "rest": "répondez à l'étape, prenez la signature, ou saisissez le paiement reçu ou ajoutez des lignes à facturer.",
+              "see": "La liste raccourcit."
+            },
+            {
+              "lead": "Appuyez sur Terminer l'intervention.",
+              "rest": "",
+              "see": "L'intervention apparaît comme terminée."
+            }
+          ],
+          "words": [
+            "impossible de terminer l'intervention",
+            "étape obligatoire manquante",
+            "signature nécessaire",
+            "intervention bloquée sur site"
+          ]
+        },
+        {
+          "key": "job-no-van-part",
+          "symptom": "Prendre une pièce indique que l'intervention n'a pas de camionnette",
+          "cause": "Une pièce est prise dans le stock de la camionnette, donc l'intervention doit avoir une camionnette.",
+          "steps": [
+            {
+              "lead": "Ouvrez Répartition",
+              "rest": "et trouvez l'intervention.",
+              "see": "Son technicien et sa camionnette."
+            },
+            {
+              "lead": "Choisissez une camionnette",
+              "rest": "sous Confier à, puisque les pièces en viennent, et appuyez sur Affecter.",
+              "see": "La camionnette apparaît sur l'intervention."
+            },
+            {
+              "lead": "Prenez de nouveau la pièce",
+              "rest": "depuis l'étape de la liste de contrôle.",
+              "see": "La pièce est prise dans le stock de la camionnette."
+            }
+          ],
+          "words": [
+            "pièce de la camionnette",
+            "pas de camionnette",
+            "stock de la camionnette",
+            "impossible d'ajouter une pièce"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/checklists",
+      "purpose": "Les listes de contrôle des interventions avec leurs versions ; une intervention garde la version avec laquelle elle a commencé.",
+      "covers": [
+        "field-service/checklists/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "checklist-old-version",
+          "symptom": "Une intervention affiche encore l'ancienne liste de contrôle après que je l'ai modifiée",
+          "cause": "Une intervention garde la version de sa liste de contrôle avec laquelle elle a commencé. Une nouvelle version est utilisée par les interventions créées après elle.",
+          "steps": [
+            {
+              "lead": "Ouvrez la liste de contrôle",
+              "rest": "et vérifiez ses versions.",
+              "see": "Chaque version avec ce qui a changé."
+            },
+            {
+              "lead": "Créez une nouvelle intervention",
+              "rest": "et choisissez la liste de contrôle.",
+              "see": "L'intervention part de la version la plus récente."
+            }
+          ],
+          "words": [
+            "modification de la liste de contrôle non visible",
+            "ancienne liste de contrôle",
+            "nouvelle version"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/job-templates",
+      "purpose": "Les types d'intervention nommés une fois : titre, durée, priorité, liste de contrôle et pièces nécessaires.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "template-retired",
+          "symptom": "Un modèle d'intervention est absent quand je crée une intervention",
+          "cause": "Un modèle retiré ne démarre plus aucune nouvelle intervention. Il reste dans la liste, marqué Retiré.",
+          "steps": [
+            {
+              "lead": "Trouvez le modèle",
+              "rest": "dans Modèles d'intervention.",
+              "see": "Il apparaît comme Retiré."
+            },
+            {
+              "lead": "Appuyez sur Rétablir",
+              "rest": "sur sa ligne.",
+              "see": "Il apparaît comme Actif et indique qu'il est de nouveau utilisé."
+            },
+            {
+              "lead": "Créez de nouveau l'intervention.",
+              "rest": "",
+              "see": "Le modèle est proposé."
+            }
+          ],
+          "words": [
+            "modèle indisponible",
+            "modèle retiré",
+            "modèle d'intervention manquant"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/service-areas",
+      "purpose": "Les zones que vos techniciens desservent depuis chaque site.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

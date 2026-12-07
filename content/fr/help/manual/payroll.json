@@ -1,0 +1,581 @@
+{
+  "kind": "help-manual",
+  "module": "payroll",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/hr/payroll",
+      "purpose": "Où en est chaque période, et sa prochaine étape.",
+      "questions": [
+        {
+          "key": "how-payroll-works",
+          "question": "Comment fonctionne la paie, du début à la fin ?",
+          "answer": "Personnel › Paie › Lancer la paie. À configurer une seule fois : créez un groupe de paie (la fréquence et la devise de paiement), donnez ce groupe de paie à chaque personne sur sa fiche salarié et un salaire dans Structures salariales, puis créez les périodes de l'année. Ensuite, pour chaque période : Démarrez le cycle, Calculez-le, vérifiez la paie de chacun et Approuvez-le, puis Payez-le, ce qui comptabilise le coût et crée le bulletin de paie de chacun. Enfin, Reverser verse la PAYE et la retraite à l'administration fiscale et à l'organisme de retraite. Chaque période indique où elle en est et la prochaine étape.",
+          "words": [
+            "paie",
+            "fonctionnement de la paie",
+            "lancer la paie",
+            "payer le personnel",
+            "salaires",
+            "étapes de la paie"
+          ]
+        },
+        {
+          "key": "payroll-next-step",
+          "question": "Que dois-je faire ensuite pour la paie ?",
+          "answer": "Ouvrez Personnel › Paie › Lancer la paie. La période à traiter est signalée, et son bouton est la prochaine étape : Démarrer le cycle, Calculer, Vérifier, Payer, ou Reverser la PAYE et la retraite. Une période marquée Terminé n'a plus rien à faire.",
+          "words": [
+            "prochaine étape paie",
+            "paie à faire",
+            "reste à faire paie"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "group-has-no-people",
+          "symptom": "Un groupe de paie indique que personne n'en fait partie",
+          "cause": "Aucune fiche salarié n'indique ce groupe de paie, donc un cycle pour ce groupe ne paierait personne.",
+          "steps": [
+            {
+              "lead": "Ouvrez Salariés",
+              "rest": "et ouvrez chaque personne à payer dans le groupe.",
+              "see": "Sa fiche salarié s'ouvre."
+            },
+            {
+              "lead": "Modifiez la fiche",
+              "rest": "et choisissez le groupe de paie.",
+              "see": "Lancer la paie les compte dans le groupe."
+            },
+            {
+              "lead": "Donnez un salaire à chacun",
+              "rest": "dans Structures salariales, s'ils n'en ont pas.",
+              "see": "Ils apparaissent avec un salaire actuel."
+            }
+          ],
+          "words": [
+            "personne dans le groupe de paie",
+            "groupe de paie vide",
+            "personne à payer"
+          ]
+        },
+        {
+          "key": "no-periods-for-year",
+          "symptom": "Un groupe de paie n'a pas de périodes pour l'année",
+          "cause": "Un cycle paie un groupe pour une période, et les périodes de l'année sont créées une seule fois par groupe.",
+          "steps": [
+            {
+              "lead": "Ouvrez Périodes de paie",
+              "rest": "et appuyez sur Créer les périodes de l'année.",
+              "see": "Un formulaire demande le groupe de paie et l'année."
+            },
+            {
+              "lead": "Choisissez le groupe et l'année",
+              "rest": "et appuyez sur Créer les périodes.",
+              "see": "Chaque période de l'année est listée avec sa date de paie."
+            }
+          ],
+          "words": [
+            "pas de périodes de paie",
+            "créer les périodes",
+            "année de paie"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/runs",
+      "purpose": "Tous les cycles de paie, les plus récents d'abord.",
+      "covers": [
+        "hr/payroll/runs/:id"
+      ],
+      "questions": [
+        {
+          "key": "pay-payroll-through-spend",
+          "question": "Payer le net d'un cycle de paie à chaque salarié",
+          "answer": "Ouvrez le cycle approuvé : Demander le paiement, dans sa section Paiement, crée un paiement pour chaque salarié, dans un lot de paiements approuvé une seule fois, par un prestataire, un portefeuille ou à la banque. Chacun doit avoir un compte approuvé dans Finances › Payer › Bénéficiaires.",
+          "words": [
+            "salaires",
+            "salaire",
+            "net à payer",
+            "payer le personnel",
+            "paie",
+            "rémunération"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "run-exists",
+          "symptom": "Un message indique qu'un cycle existe déjà pour ce groupe et cette période",
+          "cause": "Il existe un seul cycle par groupe de paie, période et type.",
+          "steps": [
+            {
+              "lead": "Ouvrez Cycles de paie",
+              "rest": "et trouvez le cycle de ce groupe et de cette période.",
+              "see": "Le cycle est listé avec son statut."
+            },
+            {
+              "lead": "Poursuivez avec lui,",
+              "rest": "ou invalidez-le d'abord s'il ne doit pas rester.",
+              "see": "Le cycle indique sa prochaine étape."
+            }
+          ],
+          "words": [
+            "cycle de paie en double",
+            "le cycle existe déjà"
+          ]
+        },
+        {
+          "key": "run-step-missing",
+          "symptom": "Je ne peux pas approuver ni payer un cycle",
+          "cause": "Un cycle avance dans l'ordre : calculé, puis approuvé, puis payé, puis sa PAYE et sa retraite reversées. Un cycle sans rien à payer n'est jamais approuvé ni payé.",
+          "steps": [
+            {
+              "lead": "Ouvrez le cycle",
+              "rest": "et lisez son statut.",
+              "see": "Il indique brouillon, calculé, approuvé ou payé."
+            },
+            {
+              "lead": "Appuyez sur Calculer",
+              "rest": "s'il est en brouillon.",
+              "see": "La base, le brut, l'impôt, les retenues et le net de chaque personne s'affichent."
+            },
+            {
+              "lead": "Appuyez sur Approuver ce cycle,",
+              "rest": "puis choisissez d'où il est payé et appuyez sur Payer.",
+              "see": "Le cycle apparaît comme payé et un bulletin de paie est créé pour chaque personne."
+            }
+          ],
+          "words": [
+            "impossible de payer la paie",
+            "approuver la paie",
+            "le cycle doit être calculé"
+          ]
+        },
+        {
+          "key": "nothing-to-pay",
+          "symptom": "Un cycle indique rien à payer, et ne propose ni Approuver ni Payer",
+          "cause": "Le brut du cycle est nul : personne dans le groupe de paie n'a de paie pour la période, parce que le groupe est vide ou que personne n'a de salaire en vigueur. Un cycle qui ne paie personne n'est jamais approuvé ni payé, donc rien n'arrive dans la comptabilité ni dans les bulletins de paie.",
+          "steps": [
+            {
+              "lead": "Ouvrez Lancer la paie",
+              "rest": "et lisez la liste À configurer une seule fois.",
+              "see": "Elle indique quel groupe est vide, ou combien de personnes n'ont pas de groupe de paie. Les personnes sans groupe de paie n'ont pas de salaire, seulement les sommes qui leur sont dues, comme le travail agricole, les pourboires ou les commissions."
+            },
+            {
+              "lead": "Donnez aux personnes le groupe de paie et un salaire,",
+              "rest": "sur leur fiche salarié et dans Structures salariales.",
+              "see": "Le groupe affiche ses personnes."
+            },
+            {
+              "lead": "Ouvrez le cycle",
+              "rest": "et appuyez sur Recalculer.",
+              "see": "La paie de chacun apparaît, et Approuver ce cycle est proposé."
+            }
+          ],
+          "words": [
+            "rien à payer",
+            "paie à zéro",
+            "cycle payé à zéro",
+            "cycle de paie vide"
+          ]
+        },
+        {
+          "key": "person-missing-from-run",
+          "symptom": "Une personne manque dans le cycle",
+          "cause": "Un cycle paie les personnes de son groupe de paie qui ont une structure salariale en vigueur. Une personne sans structure, dans un autre groupe, ou partie avant le début de la période n'est pas payée.",
+          "steps": [
+            {
+              "lead": "Ouvrez Structures salariales",
+              "rest": "",
+              "see": "Le groupe de paie et le salaire actuel de chaque personne s'affichent, ainsi que ceux qui ne sont pas prévus pour être payés."
+            },
+            {
+              "lead": "Donnez une structure salariale à la personne",
+              "rest": "ou le bon groupe de paie.",
+              "see": "Elle apparaît avec un salaire et un groupe."
+            },
+            {
+              "lead": "Ouvrez le cycle",
+              "rest": "et appuyez sur Recalculer.",
+              "see": "La ligne de la personne apparaît."
+            }
+          ],
+          "words": [
+            "salarié absent de la paie",
+            "pas dans la paie",
+            "pas de bulletin de paie"
+          ]
+        },
+        {
+          "key": "below-minimum-net",
+          "symptom": "Quelqu'un est signalé sous le net minimum",
+          "cause": "Le groupe de paie a un net minimum, et le net de cette personne est en dessous.",
+          "steps": [
+            {
+              "lead": "Ouvrez le cycle",
+              "rest": "et trouvez la ligne signalée.",
+              "see": "Sa base, son brut, son impôt, ses retenues et son net s'affichent."
+            },
+            {
+              "lead": "Corrigez ce qui ne va pas",
+              "rest": "dans sa structure et appuyez sur Recalculer.",
+              "see": "Le signalement disparaît si le net est au moins égal au minimum."
+            }
+          ],
+          "words": [
+            "paie négative",
+            "net à payer trop bas",
+            "net minimum"
+          ]
+        },
+        {
+          "key": "cannot-pay-over",
+          "symptom": "Le reversement n'est pas proposé sur un cycle",
+          "cause": "Seul un cycle payé a de l'impôt, de la retraite et des retenues à reverser, et chaque ligne a besoin d'un bénéficiaire indiqué sur son élément de salaire ou son barème fiscal.",
+          "steps": [
+            {
+              "lead": "Ouvrez le cycle",
+              "rest": "et vérifiez qu'il est payé.",
+              "see": "La section Reversements s'affiche."
+            },
+            {
+              "lead": "Indiquez le bénéficiaire",
+              "rest": "sur l'élément de salaire ou le barème fiscal.",
+              "see": "La ligne propose Reverser."
+            },
+            {
+              "lead": "Appuyez sur Reverser",
+              "rest": "et créez la demande de paiement.",
+              "see": "La ligne montre un montant reversé plus élevé."
+            }
+          ],
+          "words": [
+            "reverser l'impôt",
+            "reverser la retraite",
+            "pas de bénéficiaire"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/payslips",
+      "purpose": "Les bulletins de paie par personne et par période.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payslip-missing",
+          "symptom": "Une personne ne trouve pas son bulletin de paie",
+          "cause": "Un bulletin de paie est créé pour chaque personne quand un cycle est payé. Chacun retrouve le sien sur son propre profil, sous Mes bulletins de paie.",
+          "steps": [
+            {
+              "lead": "Ouvrez Cycles de paie",
+              "rest": "et vérifiez que le cycle de la personne est payé.",
+              "see": "Le cycle apparaît comme payé."
+            },
+            {
+              "lead": "Demandez à la personne",
+              "rest": "d'ouvrir son profil et Mes bulletins de paie.",
+              "see": "Son bulletin de paie est listé."
+            }
+          ],
+          "words": [
+            "pas de bulletin de paie",
+            "bulletin de paie introuvable"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/periods",
+      "purpose": "Les périodes de paie et leurs dates.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "period-overlap",
+          "symptom": "Un message indique que la période chevauche une période existante",
+          "cause": "Les périodes d'un même groupe de paie ne peuvent pas se chevaucher.",
+          "steps": [
+            {
+              "lead": "Ouvrez Périodes de paie",
+              "rest": "et regardez les dates des périodes existantes.",
+              "see": "Chaque période est listée avec ses dates."
+            },
+            {
+              "lead": "Donnez à la nouvelle période des dates",
+              "rest": "qui commencent après la fin de la dernière.",
+              "see": "La période est enregistrée."
+            }
+          ],
+          "words": [
+            "période qui se chevauche",
+            "dates de paie"
+          ]
+        },
+        {
+          "key": "payroll-period-will-not-close",
+          "symptom": "Je ne peux pas clôturer ni rouvrir une période de paie",
+          "cause": "Une période ne peut pas être clôturée tant qu'elle a des cycles pas encore comptabilisés, et ne peut plus être rouverte une fois qu'elle a des cycles comptabilisés ou payés.",
+          "steps": [
+            {
+              "lead": "Ouvrez Cycles de paie",
+              "rest": "et regardez les cycles de la période.",
+              "see": "Chacun affiche son statut."
+            },
+            {
+              "lead": "Terminez",
+              "rest": "chaque cycle pas encore comptabilisé en le payant, puis clôturez la période.",
+              "see": "La période apparaît comme clôturée."
+            }
+          ],
+          "words": [
+            "clôturer la période de paie",
+            "rouvrir la période de paie"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/groups",
+      "purpose": "Des groupes de personnes payées aux mêmes conditions.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "group-locked",
+          "symptom": "Je ne peux pas changer la devise d'un groupe de paie ni sa fréquence de paiement",
+          "cause": "La devise et la fréquence de paiement d'un groupe ne peuvent pas changer tant que le groupe a des périodes de paie actives.",
+          "steps": [
+            {
+              "lead": "Ouvrez Périodes de paie",
+              "rest": "et regardez les périodes du groupe.",
+              "see": "Les périodes actives sont listées."
+            },
+            {
+              "lead": "Clôturez-les",
+              "rest": "ou choisissez un nouveau groupe pour les personnes.",
+              "see": "Le groupe peut être modifié dès qu'aucune période n'est active."
+            }
+          ],
+          "words": [
+            "changer la fréquence de paie",
+            "changer la devise de la paie"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/structures",
+      "purpose": "Comment la rémunération se compose du salaire, des indemnités et des retenues.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "own-structure",
+          "symptom": "Je ne peux pas modifier mon propre salaire",
+          "cause": "Vous ne modifiez pas votre propre structure salariale. Une autre personne de la paie doit le faire, ou vous passez par le libre-service RH.",
+          "steps": [
+            {
+              "lead": "Demandez à une autre personne de la paie",
+              "rest": "de la modifier.",
+              "see": "La nouvelle structure est listée à partir de sa date de début."
+            },
+            {
+              "lead": "Ou demandez aux RH",
+              "rest": "depuis votre profil, Mes informations, Suggérer une modification.",
+              "see": "La demande attend les RH."
+            }
+          ],
+          "words": [
+            "modifier ma paie",
+            "mon salaire"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/components",
+      "purpose": "Les composantes de la paie, comme le salaire de base, le logement ou la retraite.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "employer-part-not-in-net",
+          "symptom": "Une part de la paie payée par l'employeur n'est pas dans le net de la personne",
+          "cause": "Un élément payé par l'employeur, en plus de la paie, n'entre jamais dans le brut, l'impôt ou le net de la personne, mais il arrive dans la comptabilité.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'élément",
+              "rest": "",
+              "see": "Son type s'affiche."
+            },
+            {
+              "lead": "Vérifiez le bulletin de paie,",
+              "rest": "et le rapport du grand livre pour le montant.",
+              "see": "Le montant est dans la comptabilité et pas dans le net de la personne."
+            }
+          ],
+          "words": [
+            "cotisation patronale",
+            "pas sur le bulletin de paie"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/grades",
+      "purpose": "Les grilles de salaire et les fourchettes qu'elles couvrent.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/hr/payroll/tax-tables",
+      "purpose": "Les tranches d'imposition utilisées pour calculer l'impôt retenu à la source sur la paie.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/hr/commission",
+      "purpose": "Ce que chaque personne a gagné sur les ventes qu'elle a servies, ce que la paie a versé et ce qui reste à payer.",
+      "questions": [
+        {
+          "key": "see-commission",
+          "question": "Voir ce que quelqu'un a gagné en commissions",
+          "answer": "Personnel › Paie › Commissions acquises : choisissez les dates, et tout le monde ou une personne. Chaque ligne montre ce que la personne a gagné sur les ventes qu'elle a servies, ce que la paie a versé et ce qui reste à payer. La commission vient du nom du vendeur qu'une caisse inscrit sur chaque vente ou chaque ligne, et des règles définies dans Règles de commission. Le prochain cycle de paie verse ce qui est dû jusqu'à la fin de sa période.",
+          "words": [
+            "commission",
+            "commission sur ventes",
+            "gagné",
+            "vendeur",
+            "prime du personnel",
+            "commission due"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    },
+    {
+      "page": "/hr/commission/rules",
+      "purpose": "La part d'une vente que gagne la personne qui l'a servie.",
+      "questions": [
+        {
+          "key": "set-commission-rule",
+          "question": "Fixer la commission que gagne le personnel",
+          "answer": "Personnel › Paie › Règles de commission › Nouvelle règle : donnez-lui un nom, choisissez qui la perçoit (tout le monde, ou une personne), ce qu'elle couvre (tout, une catégorie ou un article), le pourcentage du montant net de la ligne, et ses dates de validité. Quand plusieurs règles s'appliquent à une ligne, celle de la personne et de l'article passe avant une règle plus large. Désactivez une règle pour l'arrêter ; ce qui a été gagné reste.",
+          "words": [
+            "règle de commission",
+            "pourcentage de commission",
+            "taux de commission",
+            "fixer la commission"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    },
+    {
+      "page": "/hr/compensation-reviews",
+      "purpose": "Les augmentations proposées, à approuver ou à rejeter.",
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "open-proposal",
+          "symptom": "Il y a déjà une proposition ouverte pour cette personne",
+          "cause": "Une seule augmentation peut attendre une décision par personne.",
+          "steps": [
+            {
+              "lead": "Ouvrez la proposition ouverte",
+              "rest": "dans la liste.",
+              "see": "Son augmentation, sa date de début et son motif s'affichent."
+            },
+            {
+              "lead": "Approuvez-la, rejetez-la ou retirez-la,",
+              "rest": "puis proposez de nouveau.",
+              "see": "La nouvelle proposition peut être créée."
+            }
+          ],
+          "words": [
+            "proposition déjà ouverte",
+            "deux augmentations"
+          ]
+        },
+        {
+          "key": "pay-already-run",
+          "symptom": "La paie est déjà lancée jusqu'à une date",
+          "cause": "Une augmentation ne peut pas commencer un jour pour lequel la paie a déjà été lancée. La paie déjà lancée n'est jamais modifiée.",
+          "steps": [
+            {
+              "lead": "Proposez de nouveau",
+              "rest": "avec une date de début postérieure à la date indiquée dans le message.",
+              "see": "La proposition est enregistrée."
+            }
+          ],
+          "words": [
+            "paie déjà lancée",
+            "date de début refusée",
+            "augmentation rétroactive"
+          ]
+        },
+        {
+          "key": "pay-changed",
+          "symptom": "Leur paie a changé depuis cette proposition",
+          "cause": "Quelqu'un a modifié la structure salariale de la personne après la proposition, donc le nouveau salaire de base ne correspond plus.",
+          "steps": [
+            {
+              "lead": "Rejetez ou retirez",
+              "rest": "la proposition.",
+              "see": "Elle est close."
+            },
+            {
+              "lead": "Proposez de nouveau",
+              "rest": "à partir de leur paie actuelle.",
+              "see": "La nouvelle proposition montre leur salaire de base actuel."
+            }
+          ],
+          "words": [
+            "paie modifiée depuis",
+            "proposition périmée"
+          ]
+        },
+        {
+          "key": "no-structure",
+          "symptom": "Un message indique qu'aucune structure salariale n'est en vigueur",
+          "cause": "Une augmentation modifie la structure salariale actuelle d'une personne. Une personne qui n'en a pas n'a rien à augmenter.",
+          "steps": [
+            {
+              "lead": "Ouvrez Structures salariales",
+              "rest": "et ajoutez-en une pour la personne, à partir de sa date de début.",
+              "see": "Elle apparaît avec son salaire de base."
+            },
+            {
+              "lead": "Revenez",
+              "rest": "et proposez l'augmentation.",
+              "see": "La proposition est enregistrée."
+            }
+          ],
+          "words": [
+            "pas de structure salariale",
+            "rien à augmenter",
+            "impossible de proposer"
+          ]
+        },
+        {
+          "key": "own-proposal",
+          "symptom": "Je ne peux pas approuver ma propre proposition",
+          "cause": "Personne n'approuve sa propre proposition ni ne fixe sa propre paie quand quelqu'un d'autre pourrait le faire. Dans une entreprise d'une seule personne, vous le pouvez, et la ligne indique que la décision a été prise par une seule personne.",
+          "steps": [
+            {
+              "lead": "Demandez à quelqu'un d'autre",
+              "rest": "qui a l'autorisation hr.compensation-reviews.approve pour décider.",
+              "see": "La ligne indique qui a décidé."
+            }
+          ],
+          "words": [
+            "approuver sa propre augmentation",
+            "décidé seul",
+            "impossible d'approuver"
+          ]
+        }
+      ]
+    }
+  ]
+}

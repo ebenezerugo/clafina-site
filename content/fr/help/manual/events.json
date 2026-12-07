@@ -1,0 +1,251 @@
+{
+  "kind": "help-manual",
+  "module": "events",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/events",
+      "purpose": "Chaque événement dont vous vendez des billets, du premier brouillon au dernier scan à la porte.",
+      "covers": [
+        "events/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-not-selling",
+          "symptom": "Les acheteurs ne peuvent pas acheter de billets pour mon événement",
+          "cause": "Un événement n'est vendu qu'une fois mis en vente, et chaque type de billet a son propre état : En vente, En vente à partir d'un jour, Ventes terminées, Épuisé ou Sur invitation.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'événement",
+              "rest": "et regardez où il en est.",
+              "see": "À quelle étape il est."
+            },
+            {
+              "lead": "Choisissez Mettre en vente",
+              "rest": "dans Actions si c'est un brouillon, ou Rouvrir les ventes si les ventes étaient closes.",
+              "see": "L'événement affiche En vente."
+            },
+            {
+              "lead": "Lisez l'état de chaque type de billet.",
+              "rest": "Changez son nombre ou ses jours de vente s'il dit Épuisé, En vente à partir d'un jour ou Ventes terminées.",
+              "see": "Le type de billet dit En vente."
+            }
+          ],
+          "words": [
+            "billets non en vente",
+            "épuisé à tort",
+            "impossible d'acheter des billets",
+            "événement absent en ligne"
+          ]
+        },
+        {
+          "key": "event-wont-go-back",
+          "symptom": "Un événement ne repasse pas en brouillon",
+          "cause": "Une fois des billets vendus, un événement ne peut plus redevenir un brouillon, et un événement annulé ne peut pas être rétabli.",
+          "steps": [
+            {
+              "lead": "Choisissez Clore les ventes",
+              "rest": "dans Actions pour arrêter de vendre.",
+              "see": "L'événement affiche Clos et personne ne peut acheter."
+            },
+            {
+              "lead": "Ou choisissez Annuler l'événement…",
+              "rest": "s'il n'a pas lieu.",
+              "see": "L'événement est annulé. Un événement annulé le reste."
+            }
+          ],
+          "words": [
+            "retour en brouillon",
+            "annuler l'annulation d'un événement",
+            "rouvrir un événement annulé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/events/orders",
+      "purpose": "Chaque commande de billets : qui a acheté, comment, et un remboursement quand il est dû.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-refund-refused",
+          "symptom": "Le remboursement ne passe pas",
+          "cause": "Le remboursement d'une commande est refusé quand elle a déjà été remboursée ou annulée, quand un de ses billets a été scanné, ou quand l'événement est terminé. Passé le délai de remboursement, vous devez donner un motif.",
+          "steps": [
+            {
+              "lead": "Retrouvez la commande",
+              "rest": "par acheteur, e-mail, code de commande ou numéro de billet.",
+              "see": "La commande, son statut et ses billets."
+            },
+            {
+              "lead": "Vérifiez ses billets.",
+              "rest": "Un billet déjà scanné à l'entrée bloque le remboursement.",
+              "see": "Chaque billet indique s'il est entré ou pas encore."
+            },
+            {
+              "lead": "Choisissez Rembourser…",
+              "rest": "dans Actions, saisissez le Motif et appuyez sur Rembourser.",
+              "see": "La commande affiche Remboursé et ses billets cessent de fonctionner."
+            }
+          ],
+          "words": [
+            "impossible de rembourser un billet",
+            "délai de remboursement dépassé",
+            "remboursement non autorisé",
+            "billet déjà scanné"
+          ]
+        },
+        {
+          "key": "event-buyer-no-tickets",
+          "symptom": "L'acheteur dit n'avoir pas reçu ses billets",
+          "cause": "Les billets ne sont envoyés par e-mail que pour une commande Payé, et seulement si la commande a une adresse e-mail.",
+          "steps": [
+            {
+              "lead": "Retrouvez la commande",
+              "rest": "dans Chercher une commande.",
+              "see": "Son statut : Payé, En attente de paiement ou Remboursé."
+            },
+            {
+              "lead": "Vérifiez qu'elle est payée.",
+              "rest": "Un acheteur dont la commande est En attente de paiement n'a pas encore de billets à recevoir.",
+              "see": "Les billets sont envoyés dès que la commande affiche Payé."
+            },
+            {
+              "lead": "Choisissez Renvoyer les billets par e-mail",
+              "rest": "dans Actions.",
+              "see": "Une note dit combien de billets ont été envoyés et à qui."
+            }
+          ],
+          "words": [
+            "billets non reçus",
+            "renvoyer les billets",
+            "pas d'e-mail de l'événement",
+            "e-mail du billet perdu"
+          ]
+        },
+        {
+          "key": "event-refund-no-money",
+          "symptom": "La commande affiche Remboursé mais l'acheteur n'a pas reçu son argent",
+          "cause": "Rembourser une commande annule ses billets et enregistre le remboursement. Cela ne paie pas l'acheteur : cela vous dit ce qu'il faut rendre.",
+          "steps": [
+            {
+              "lead": "Ouvrez la commande remboursée.",
+              "rest": "",
+              "see": "Une ligne dit soit Rendre un montant à l'acheteur, soit Créer un avoir sur une facture."
+            },
+            {
+              "lead": "Faites ce que dit la ligne,",
+              "rest": "en rendant l'argent de la façon dont l'acheteur a payé, ou en créant l'avoir dans Ventes.",
+              "see": "L'acheteur a reçu l'argent ou l'avoir."
+            }
+          ],
+          "words": [
+            "remboursement non reçu",
+            "le client veut être remboursé",
+            "avoir pour un billet"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/events/check-in",
+      "purpose": "Scanner les billets à l'entrée ou à une séance et voir qui est entré.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-not-let-in",
+          "symptom": "Le scan dit Entrée refusée",
+          "cause": "La réponse donne le motif : le billet n'est pas encore payé, a été remboursé ou annulé, est pour un autre événement, a déjà été scanné, ou le scan n'est pas ouvert ou l'événement est terminé.",
+          "steps": [
+            {
+              "lead": "Lisez le motif",
+              "rest": "à côté de Entrée refusée.",
+              "see": "Un seul motif, en toutes lettres."
+            },
+            {
+              "lead": "S'il dit pas encore payé,",
+              "rest": "retrouvez la commande dans Billets vendus.",
+              "see": "Son statut. Les billets fonctionnent dès que la commande affiche Payé."
+            },
+            {
+              "lead": "Scannez de nouveau",
+              "rest": "une fois la commande payée, ou avec le bon billet.",
+              "see": "La réponse affiche Bienvenue."
+            }
+          ],
+          "words": [
+            "billet refusé",
+            "billet invalide",
+            "déjà scanné",
+            "billet d'un autre événement",
+            "échec du scan à l'entrée"
+          ]
+        },
+        {
+          "key": "event-wrong-session",
+          "symptom": "Un billet est refusé pour une séance",
+          "cause": "Un billet est valable pour les séances que son type comprend. Un billet qui ne comprend pas la séance scannée est refusé.",
+          "steps": [
+            {
+              "lead": "Vérifiez Accès à",
+              "rest": "au-dessus du scanner.",
+              "see": "L'entrée, ou la séance pour laquelle vous scannez."
+            },
+            {
+              "lead": "Choisissez la bonne séance,",
+              "rest": "ou L'entrée si vous scannez à la porte.",
+              "see": "Le scanner est prêt pour cet endroit."
+            },
+            {
+              "lead": "Scannez de nouveau.",
+              "rest": "",
+              "see": "La réponse affiche Bienvenue, ou dit que le billet ne comprend pas cette séance."
+            }
+          ],
+          "words": [
+            "billet de séance non valable",
+            "billet pas pour cette séance",
+            "mauvaise séance"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/events/venues",
+      "purpose": "Les endroits où vos événements ont lieu.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-venue-missing",
+          "symptom": "Le lieu que je veux n'est pas dans la liste quand je crée un événement",
+          "cause": "Un événement a lieu dans un lieu de cette liste. Un lieu qui n'y est pas ajouté ne peut pas être choisi.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Ajouter un lieu",
+              "rest": "en haut de Lieux.",
+              "see": "Un tiroir demande le nom, l'adresse, la ville et la capacité."
+            },
+            {
+              "lead": "Remplissez-le",
+              "rest": "et appuyez sur Ajouter.",
+              "see": "Le lieu est dans la liste."
+            },
+            {
+              "lead": "Revenez à l'événement",
+              "rest": "et choisissez le lieu.",
+              "see": "Il est sur l'événement."
+            }
+          ],
+          "words": [
+            "ajouter un lieu à l'événement",
+            "lieu manquant",
+            "lieu introuvable"
+          ]
+        }
+      ]
+    }
+  ]
+}

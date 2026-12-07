@@ -1,0 +1,443 @@
+{
+  "kind": "help-manual",
+  "module": "banking",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "purpose": "Vos comptes bancaires, de caisse et de portefeuille, et leurs soldes.",
+      "questions": [
+        {
+          "key": "cash-and-banks",
+          "question": "Voir vos soldes de caisse et de banque",
+          "answer": "Finances › Comptes financiers : chaque compte bancaire, de caisse et de mobile money, avec le solde comptable, le dernier solde de la banque et ce qui est disponible. Importez les relevés et rapprochez-les ; Transferts déplace de l'argent entre vos propres comptes. Sur le téléphone, Caisse montre l'argent disponible, les entrées et sorties des 7 derniers jours, et où il se trouve.",
+          "words": [
+            "caisse",
+            "banque",
+            "banques",
+            "solde",
+            "solde bancaire",
+            "argent disponible",
+            "compte financier",
+            "relevé",
+            "rapprocher",
+            "non rapproché",
+            "petite caisse"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "available-below-book",
+          "symptom": "Le disponible est inférieur au solde comptable",
+          "cause": "Le disponible est le solde comptable, moins ce qui est bloqué et ce qui est en cours de sortie.",
+          "steps": [
+            {
+              "lead": "Ouvrez la carte du compte",
+              "rest": "",
+              "see": "Elle montre le solde comptable, ce qui est bloqué et ce qui est disponible."
+            },
+            {
+              "lead": "Vérifiez ce qui est en cours de sortie",
+              "rest": "dans Transferts.",
+              "see": "Les transferts envoyés et pas encore arrivés sont listés."
+            }
+          ],
+          "words": [
+            "solde différent",
+            "solde disponible",
+            "montant bloqué"
+          ]
+        },
+        {
+          "key": "account-change-reason",
+          "symptom": "On me demande un motif quand je modifie un compte",
+          "cause": "Un montant bloqué ou un minimum modifié demande un motif, qui figure dans la piste d'audit.",
+          "steps": [
+            {
+              "lead": "Écrivez le motif",
+              "rest": "dans le champ prévu.",
+              "see": "Le motif apparaît sur le formulaire."
+            },
+            {
+              "lead": "Enregistrez de nouveau.",
+              "rest": "",
+              "see": "La modification apparaît sur le compte et dans la piste d'audit."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "motif du solde minimum",
+            "motif du montant bloqué"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "purpose": "Vos banques connectées et leurs relevés.",
+      "covers": [
+        "finance/banks/connected",
+        "finance/banks/statements/:id"
+      ],
+      "questions": [
+        {
+          "key": "bring-in-bank-statement",
+          "question": "Importer un relevé bancaire",
+          "answer": "Finances › Banque › Banque : ouvrez le compte, Importer un relevé, et chargez le fichier de la banque (CSV, Excel, OFX, MT940 ou CAMT.053) ou collez ses lignes. Faites correspondre les colonnes une fois, vérifiez les lignes (nouvelles, déjà présentes, semblables, illisibles), puis importez les nouvelles ; elles attendent d'être rapprochées de la comptabilité.",
+          "words": [
+            "relevé",
+            "relevé bancaire",
+            "charger un relevé",
+            "importer un relevé",
+            "csv",
+            "excel",
+            "ofx",
+            "mt940",
+            "camt"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "connect-account-first",
+          "symptom": "Il est indiqué de connecter d'abord le compte à sa banque",
+          "cause": "Le relevé du compte est réglé pour venir d'une banque connectée, mais le compte n'est pas encore connecté à sa banque.",
+          "steps": [
+            {
+              "lead": "Ouvrez Sources des relevés",
+              "rest": "sous Banque et ouvrez la Source du relevé du compte.",
+              "see": "Les paramètres de la source apparaissent."
+            },
+            {
+              "lead": "Choisissez La banque, connectée",
+              "rest": "et donnez votre accord sur la page de la banque.",
+              "see": "Le compte apparaît comme connecté."
+            },
+            {
+              "lead": "Appuyez sur Récupérer maintenant",
+              "rest": "ou attendez la prochaine récupération planifiée.",
+              "see": "Les lignes sont importées et attendent d'être rapprochées."
+            }
+          ],
+          "words": [
+            "banque non connectée",
+            "connecter un compte bancaire",
+            "pas de flux bancaire"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "purpose": "L'argent déplacé entre vos propres comptes.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "transfer-never-arrived",
+          "symptom": "Un transfert que j'ai envoyé n'est jamais arrivé",
+          "cause": "Seul un transfert envoyé et pas encore arrivé peut être marqué comme échoué. Le marquer comme échoué remet l'argent sur le compte de départ.",
+          "steps": [
+            {
+              "lead": "Ouvrez le transfert",
+              "rest": "depuis Transferts.",
+              "see": "Il apparaît comme envoyé."
+            },
+            {
+              "lead": "Marquez-le comme échoué",
+              "rest": "depuis le transfert.",
+              "see": "Le transfert apparaît comme échoué et l'argent est revenu sur le compte de départ."
+            }
+          ],
+          "words": [
+            "transfert bloqué en transit",
+            "fonds en transit",
+            "transfert échoué"
+          ]
+        },
+        {
+          "key": "transfer-account-missing",
+          "symptom": "Un compte n'est pas proposé pour un transfert",
+          "cause": "Les deux comptes d'un transfert doivent être actifs : un compte retiré n'est donc pas proposé.",
+          "steps": [
+            {
+              "lead": "Ouvrez Comptes financiers",
+              "rest": "et trouvez le compte.",
+              "see": "Il apparaît comme actif ou retiré."
+            },
+            {
+              "lead": "Choisissez un compte actif",
+              "rest": "pour le transfert.",
+              "see": "Le transfert est enregistré."
+            }
+          ],
+          "words": [
+            "impossible de choisir le compte du transfert",
+            "compte retiré"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "purpose": "L'argent que vous attendez en entrée et en sortie dans les semaines à venir.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/statements",
+      "purpose": "Les relevés bancaires importés pour les confronter à votre comptabilité.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "lines-left-out",
+          "symptom": "Certaines lignes ont été écartées quand j'ai importé un relevé",
+          "cause": "Les lignes déjà importées sont écartées : un fichier qui en chevauche un précédent peut donc être importé sans risque.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'aperçu",
+              "rest": "avant d'importer.",
+              "see": "Il montre quelles lignes sont nouvelles et lesquelles sont déjà présentes."
+            },
+            {
+              "lead": "Appuyez sur Importer les lignes",
+              "rest": "",
+              "see": "Seules les nouvelles lignes sont importées."
+            }
+          ],
+          "words": [
+            "lignes en double",
+            "import qui saute des lignes",
+            "relevé qui se chevauche"
+          ]
+        },
+        {
+          "key": "closing-balance-asked",
+          "symptom": "L'import me demande un solde de clôture",
+          "cause": "Le fichier n'a pas de solde de clôture : Clafina ne peut donc pas dire si les lignes concordent sans lui.",
+          "steps": [
+            {
+              "lead": "Recopiez le solde de clôture",
+              "rest": "depuis le relevé de la banque dans la case demandée.",
+              "see": "L'aperçu montre si les lignes concordent."
+            },
+            {
+              "lead": "Appuyez sur Importer les lignes",
+              "rest": "",
+              "see": "Les lignes sont importées."
+            }
+          ],
+          "words": [
+            "le relevé ne tombe pas juste",
+            "solde manquant"
+          ]
+        },
+        {
+          "key": "statement-columns-wrong",
+          "symptom": "Les montants ou les dates sont arrivés de travers",
+          "cause": "Un fichier de tableur a besoin d'une correspondance de colonnes qui indique quelle colonne contient la date, le libellé et les montants.",
+          "steps": [
+            {
+              "lead": "Recommencez l'import",
+              "rest": "et choisissez le compte et le fichier.",
+              "see": "L'aperçu montre les lignes."
+            },
+            {
+              "lead": "Choisissez sa correspondance de colonnes",
+              "rest": "ou appuyez sur Ajouter une correspondance de colonnes et indiquez le rôle de chaque colonne.",
+              "see": "L'aperçu montre les dates et les montants aux bons endroits."
+            }
+          ],
+          "words": [
+            "colonnes csv",
+            "correspondance d'import",
+            "montants erronés relevé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "purpose": "D'où vient le relevé de chaque compte : un fichier importé, une banque, son API ou le portefeuille.",
+      "questions": [
+        {
+          "key": "connect-bank-statement-feed",
+          "question": "Recevoir automatiquement le relevé d'un compte bancaire",
+          "answer": "Finances › Banque › Sources des relevés : ouvrez la Source du relevé du compte et choisissez d'où vient son relevé — la banque connectée (vous donnez votre accord sur la page de la banque ; il est récupéré selon un calendrier ou avec Récupérer maintenant), la banque qui envoie des lignes à l'API, ou des fichiers importés. Le relevé d'un portefeuille arrive tout seul.",
+          "words": [
+            "open banking",
+            "connecter la banque",
+            "flux bancaire",
+            "source de relevé",
+            "relevé automatique",
+            "récupérer le relevé",
+            "synchroniser la banque"
+          ]
+        },
+        {
+          "key": "statement-api-key",
+          "question": "Laisser une banque ou un système envoyer des lignes de relevé à Clafina",
+          "answer": "Finances › Banque › Sources des relevés › Clés API de relevés : créez une clé (affichée une seule fois) pour la banque ou le système, et réglez la source du compte sur « La banque l'envoie (API) ». Chaque ligne n'est prise qu'une fois, d'après l'identifiant de transaction de la banque ; ajoutez un secret de signature pour exiger des envois signés. Renouvelez ou révoquez une clé à cet endroit.",
+          "words": [
+            "clé API",
+            "webhook",
+            "envoyer un relevé",
+            "api de relevés",
+            "api bancaire",
+            "renouveler la clé",
+            "révoquer la clé"
+          ]
+        },
+        {
+          "key": "statement-feed-settings",
+          "question": "Choisir comment les lignes de relevé sont traitées à leur arrivée",
+          "answer": "Finances › Banque › Sources des relevés : à quelle fréquence les comptes connectés sont récupérés, ce qu'on fait d'une ligne qui ressemble à une ligne déjà présente (la signaler, la garder, l'écarter), si les lignes sont rapprochées de la comptabilité à leur arrivée, et qui est prévenu quand une source échoue. Un compte peut faire son propre choix dans sa source.",
+          "words": [
+            "doublon",
+            "doublons",
+            "rapprochement automatique",
+            "source en échec",
+            "paramètres des relevés",
+            "fréquence de récupération"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-new-lines",
+          "symptom": "Aucune nouvelle ligne de relevé n'arrive",
+          "cause": "Chaque compte prend son relevé à un seul endroit : un fichier importé, la banque connectée, la banque qui envoie des lignes par l'API, ou le portefeuille. Les lignes n'arrivent que par le mode choisi.",
+          "steps": [
+            {
+              "lead": "Ouvrez Sources des relevés",
+              "rest": "et lisez d'où vient le relevé du compte, et quand le dernier est arrivé.",
+              "see": "Le compte montre son mode d'arrivée et sa dernière arrivée."
+            },
+            {
+              "lead": "Pour les fichiers importés,",
+              "rest": "utilisez Importer un relevé dans Actions.",
+              "see": "Les lignes sont importées."
+            },
+            {
+              "lead": "Pour une banque connectée,",
+              "rest": "ouvrez la source et appuyez sur Récupérer maintenant.",
+              "see": "Les nouvelles lignes sont récupérées."
+            },
+            {
+              "lead": "Pour l'API,",
+              "rest": "vérifiez que la clé n'est pas révoquée dans Clés API de relevés.",
+              "see": "La clé indique quand elle a été utilisée pour la dernière fois."
+            }
+          ],
+          "words": [
+            "relevé qui ne se met pas à jour",
+            "lignes bancaires manquantes",
+            "source qui ne marche pas"
+          ]
+        },
+        {
+          "key": "api-key-lost",
+          "symptom": "J'ai perdu une clé API de relevés",
+          "cause": "Une clé s'affiche une seule fois, quand elle est créée, et ne peut pas être affichée de nouveau.",
+          "steps": [
+            {
+              "lead": "Ouvrez Clés API de relevés",
+              "rest": "en haut de Sources des relevés.",
+              "see": "Les clés sont listées avec la date de leur dernière utilisation."
+            },
+            {
+              "lead": "Choisissez Renouveler",
+              "rest": "dans le menu Actions de la clé.",
+              "see": "Une nouvelle clé s'affiche une seule fois."
+            },
+            {
+              "lead": "Copiez-la",
+              "rest": "dans les paramètres de la banque ou du système et appuyez sur Terminé.",
+              "see": "La nouvelle clé figure dans la liste."
+            }
+          ],
+          "words": [
+            "clé API oubliée",
+            "clé non réaffichée",
+            "renouveler la clé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "purpose": "Rapprochez votre comptabilité de la banque, ligne par ligne.",
+      "covers": [
+        "finance/reconciliation/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "reconciliation-cannot-approve",
+          "symptom": "Je ne peux pas approuver mon rapprochement",
+          "cause": "C'est quelqu'un d'autre qui approuve un rapprochement, pas la personne qui l'a préparé, et il ne peut être soumis que lorsque l'écart est nul.",
+          "steps": [
+            {
+              "lead": "Traitez ce qui reste",
+              "rest": "avec Trouver les exceptions : passez un ajustement comme des frais bancaires, enregistrez des fonds à identifier, ou marquez l'exception comme décalage de date ou comme acceptée.",
+              "see": "L'écart apparaît comme nul."
+            },
+            {
+              "lead": "Appuyez sur Soumettre pour approbation.",
+              "rest": "",
+              "see": "Le rapprochement apparaît comme soumis."
+            },
+            {
+              "lead": "Demandez à quelqu'un d'autre",
+              "rest": "d'appuyer sur Approuver et verrouiller.",
+              "see": "Le compte est verrouillé jusqu'à cette date incluse."
+            }
+          ],
+          "words": [
+            "approuver et verrouiller",
+            "écart différent de zéro",
+            "approbation du rapprochement"
+          ]
+        },
+        {
+          "key": "reconciliation-locked",
+          "symptom": "Je ne peux pas modifier une ligne rapprochée",
+          "cause": "Quand un rapprochement est approuvé, le compte est verrouillé jusqu'à son dernier jour. Le rouvrir, avec un motif, lève le verrou.",
+          "steps": [
+            {
+              "lead": "Ouvrez le rapprochement",
+              "rest": "depuis Rapprochement.",
+              "see": "Il apparaît comme approuvé et verrouillé."
+            },
+            {
+              "lead": "Rouvrez-le",
+              "rest": "et donnez un motif.",
+              "see": "Le verrou se lève avec lui."
+            },
+            {
+              "lead": "Faites la modification",
+              "rest": "et soumettez-le de nouveau.",
+              "see": "Le rapprochement attend l'approbation."
+            }
+          ],
+          "words": [
+            "rouvrir un rapprochement",
+            "lignes bancaires verrouillées",
+            "annuler le rapprochement"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "purpose": "Tous les mouvements d'argent, dans l'ordre.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

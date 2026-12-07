@@ -1,0 +1,2079 @@
+{
+  "kind": "help-manual",
+  "module": "sales",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/sales/home",
+      "purpose": "Tout ce qui se passe entre le moment où un client demande un prix et celui où l'argent arrive en banque.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/sales/quotations",
+      "purpose": "Un prix proposé à un client, qui devient une commande client dès qu'il accepte.",
+      "covers": [
+        "sales/quotations/:id",
+        "sales/quotations/:id/edit",
+        "sales/quotations/new"
+      ],
+      "questions": [
+        {
+          "key": "send-quotation",
+          "question": "Envoyer un devis et le transformer en commande",
+          "answer": "Vendre › Devis › Nouveau devis : choisissez le client, ajoutez les lignes et une date de validité, puis soumettez le devis ; une remise au-delà de votre limite attend un responsable. Envoyez le lien, notez la réponse, puis créez une commande client. Le téléphone fait la même chose, et l'enregistrement demande une connexion.",
+          "words": [
+            "devis",
+            "proposition commerciale",
+            "offre de prix",
+            "estimation",
+            "proposition de prix",
+            "valable jusqu'au",
+            "expiration",
+            "contre-offre",
+            "convertir en commande",
+            "commande client"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quotation-cannot-send",
+          "symptom": "Je ne peux pas envoyer mon devis",
+          "cause": "Seul un devis approuvé peut être envoyé. Un brouillon doit d'abord être soumis, et là où une politique d'approbation le couvre, il attend un approbateur.",
+          "steps": [
+            {
+              "lead": "Ouvrez le devis",
+              "rest": "et regardez son statut.",
+              "see": "Brouillon, en attente d'approbation ou approuvé."
+            },
+            {
+              "lead": "Appuyez sur Soumettre",
+              "rest": "s'il est encore en brouillon.",
+              "see": "Il est approuvé aussitôt, ou il attend un approbateur."
+            },
+            {
+              "lead": "Demandez à l'approbateur de trancher",
+              "rest": "dans la boîte des approbations, si le devis est en attente.",
+              "see": "Le devis s'affiche comme approuvé, et il peut être envoyé."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "devis bloqué en brouillon",
+            "devis en attente d'approbation",
+            "impossible d'envoyer le devis"
+          ]
+        },
+        {
+          "key": "quotation-no-order",
+          "symptom": "Je ne peux pas transformer mon devis en commande client",
+          "cause": "Seul un devis accepté devient une commande, et seul un devis envoyé peut être marqué comme accepté. Un devis sans lignes n'a rien à commander, et un devis déjà transformé en commande ne peut pas l'être une seconde fois.",
+          "steps": [
+            {
+              "lead": "Ouvrez le devis",
+              "rest": "et vérifiez qu'il s'affiche comme envoyé et qu'il a des lignes.",
+              "see": "Son statut et ses lignes."
+            },
+            {
+              "lead": "Notez la réponse du client :",
+              "rest": "accepté ou refusé.",
+              "see": "Le devis s'affiche comme accepté."
+            },
+            {
+              "lead": "Appuyez sur Créer une commande client.",
+              "rest": "",
+              "see": "La commande s'ouvre, avec les mêmes lignes et les mêmes prix."
+            }
+          ],
+          "words": [
+            "créer une commande client absent",
+            "devis non accepté",
+            "convertir le devis"
+          ]
+        },
+        {
+          "key": "quotation-cannot-edit",
+          "symptom": "Je ne peux pas modifier mon devis",
+          "cause": "Un devis ne peut être modifié que tant qu'il est en brouillon. Une fois soumis, il est conservé tel quel, pour que ce qui a été proposé au client reste au dossier.",
+          "steps": [
+            {
+              "lead": "Ouvrez le devis",
+              "rest": "et regardez son statut.",
+              "see": "Tout statut autre que brouillon est figé."
+            },
+            {
+              "lead": "Remettez-le en brouillon",
+              "rest": "s'il est approuvé et pas encore envoyé. Sinon, annulez-le et créez un nouveau devis avec la modification.",
+              "see": "Un brouillon que vous pouvez modifier."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "modifier un devis",
+            "devis verrouillé",
+            "impossible de modifier un devis envoyé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/proformas",
+      "purpose": "Demander un paiement avant de livrer, avec une facture que vous pouvez envoyer tout de suite.",
+      "covers": [
+        "sales/proformas/:id",
+        "sales/proformas/:id/edit",
+        "sales/proformas/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "proforma-cannot-change",
+          "symptom": "Je ne peux pas modifier ma facture pro forma",
+          "cause": "Une pro forma envoyée ou sur laquelle un paiement a été fait n'est plus modifiée. Dès que de l'argent a été versé dessus, vous l'annulez ou vous la convertissez, pour que ce qui a été payé ne change pas sous les yeux du client.",
+          "steps": [
+            {
+              "lead": "Ouvrez la pro forma",
+              "rest": "et regardez son statut et ce qui a été payé.",
+              "see": "Son statut, et le montant payé."
+            },
+            {
+              "lead": "Révisez-la",
+              "rest": "si rien n'a encore été payé dessus.",
+              "see": "La pro forma peut de nouveau être modifiée."
+            },
+            {
+              "lead": "Annulez-la ou convertissez-la",
+              "rest": "si de l'argent a été versé.",
+              "see": "La pro forma s'affiche comme annulée, ou se transforme en commande ou en facture."
+            }
+          ],
+          "words": [
+            "modifier une pro forma",
+            "pro forma verrouillée",
+            "pro forma déjà payée"
+          ]
+        },
+        {
+          "key": "proforma-already-asks",
+          "symptom": "Il est indiqué qu'une pro forma demande déjà un paiement sur ce devis ou cette commande",
+          "cause": "Une seule pro forma à la fois demande un paiement sur un même devis ou une même commande.",
+          "steps": [
+            {
+              "lead": "Ouvrez la pro forma que le message nomme.",
+              "rest": "",
+              "see": "La pro forma qui demande déjà un paiement."
+            },
+            {
+              "lead": "Annulez-la",
+              "rest": "si vous voulez en créer une autre, ou utilisez-la telle quelle.",
+              "see": "La pro forma s'affiche comme annulée et une nouvelle peut être créée."
+            }
+          ],
+          "words": [
+            "pro forma en double",
+            "impossible de créer une autre pro forma"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/orders",
+      "purpose": "Ce qu'un client a accepté d'acheter, avant qu'il soit livré et facturé.",
+      "covers": [
+        "sales/orders/:id",
+        "sales/orders/:id/edit",
+        "sales/orders/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-not-for-sale",
+          "symptom": "Un article est refusé comme non destiné à la vente quand je l'ajoute à une commande",
+          "cause": "L'article est classé dans un type de stock qui n'est pas destiné à la vente, comme du matériel ou des fournitures gardées pour l'usage. Une commande client n'accepte que des marchandises dont le type de stock est destiné à la vente. Le message nomme l'article et le type.",
+          "steps": [
+            {
+              "lead": "Ouvrez Types de stock",
+              "rest": "et trouvez le type que le message nomme.",
+              "see": "Chaque type, avec l'indication s'il est destiné à la vente."
+            },
+            {
+              "lead": "Choisissez un autre type pour l'article,",
+              "rest": "ou ajoutez un type à vous qui soit destiné à la vente. Un type intégré ne peut pas être modifié.",
+              "see": "L'article est classé dans un type destiné à la vente."
+            },
+            {
+              "lead": "Ajoutez de nouveau l'article à la commande.",
+              "rest": "",
+              "see": "La ligne est acceptée."
+            }
+          ],
+          "words": [
+            "ne peut pas aller sur une commande",
+            "article non vendable",
+            "non destiné à la vente donc impossible à commander"
+          ]
+        },
+        {
+          "key": "order-cannot-fulfil",
+          "symptom": "Je ne peux pas livrer ma commande client",
+          "cause": "Seule une commande confirmée peut être livrée, et un brouillon doit d'abord être soumis et approuvé.",
+          "steps": [
+            {
+              "lead": "Ouvrez la commande",
+              "rest": "et regardez son statut.",
+              "see": "Brouillon, en attente d'approbation, approuvée ou confirmée."
+            },
+            {
+              "lead": "Soumettez-la",
+              "rest": "si c'est un brouillon, et demandez à l'approbateur de trancher si elle attend.",
+              "see": "La commande s'affiche comme approuvée."
+            },
+            {
+              "lead": "Appuyez sur Confirmer,",
+              "rest": "puis sur Livrer.",
+              "see": "La commande s'affiche comme livrée."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "commande bloquée",
+            "bouton livrer absent",
+            "commande en attente d'approbation"
+          ]
+        },
+        {
+          "key": "order-no-invoice",
+          "symptom": "Je ne peux pas facturer ma commande client",
+          "cause": "Une commande est facturée une fois livrée, et elle a besoin de lignes et d'un site, car une facture est numérotée et comptabilisée à un emplacement donné. Une commande déjà facturée n'est pas facturée deux fois.",
+          "steps": [
+            {
+              "lead": "Ouvrez la commande",
+              "rest": "et vérifiez qu'elle s'affiche comme livrée et qu'elle a des lignes.",
+              "see": "Son statut et ses lignes."
+            },
+            {
+              "lead": "Indiquez le site",
+              "rest": "sur la commande s'il n'y en a pas.",
+              "see": "Le site s'affiche sur la commande."
+            },
+            {
+              "lead": "Appuyez sur La facturer.",
+              "rest": "",
+              "see": "Une facture en brouillon s'ouvre aux prix de la commande."
+            }
+          ],
+          "words": [
+            "la facturer absent",
+            "commande déjà facturée",
+            "pas de site sur la commande"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/waybills",
+      "purpose": "Les bons de livraison : ce qui part, qui le transporte, et si c'est arrivé.",
+      "covers": [
+        "sales/waybills/:id",
+        "sales/waybills/:id/edit",
+        "sales/waybills/new"
+      ],
+      "questions": [
+        {
+          "key": "waybill-make-and-dispatch",
+          "question": "Créer un bordereau de livraison pour de la marchandise qui part",
+          "answer": "Bordereaux de livraison › Nouveau bordereau de livraison : il commence en Brouillon. Envoyez-le pour approbation, ou appuyez sur Expédier quand aucune approbation n'est demandée. L'expédition fait sortir sa marchandise du stock du site.",
+          "words": [
+            "bon de livraison",
+            "expédier",
+            "sortie de marchandise",
+            "envoyer la marchandise",
+            "chauffeur",
+            "livraison",
+            "bordereau de livraison"
+          ]
+        },
+        {
+          "key": "waybill-follow-delivery",
+          "question": "Suivre une livraison et enregistrer son arrivée",
+          "answer": "Ouvrez le bordereau de livraison : Mettre à jour la position tant qu'il est En route, Marquer livré à son arrivée, puis Enregistrer la réception une fois qu'il est signé. Bon de livraison (PDF) vous donne la copie papier.",
+          "words": [
+            "livré",
+            "signé",
+            "preuve de livraison",
+            "en route",
+            "bon de livraison pdf",
+            "réception des marchandises"
+          ]
+        },
+        {
+          "key": "waybill-disputed-delivery",
+          "question": "Gérer une livraison que le client conteste",
+          "answer": "Ouvrez le bordereau de livraison et appuyez sur Contester (son statut affiche alors Contesté), puis sur Régler le litige quand c'est résolu. Pour retrouver un bordereau de livraison, utilisez Rechercher un bordereau de livraison avec son numéro, le client, la commande ou le chauffeur.",
+          "words": [
+            "litige",
+            "mauvaise marchandise",
+            "livraison incomplète",
+            "abîmé",
+            "réclamation",
+            "retrouver un bordereau de livraison",
+            "annuler un bordereau de livraison"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waybill-cannot-dispatch",
+          "symptom": "Je ne peux pas expédier mon bordereau de livraison",
+          "cause": "Vos Paramètres des documents peuvent exiger certaines choses avant le départ d'un bordereau de livraison : son approbation, le site de départ, son véhicule et son chauffeur, ou le transporteur. Le message nomme ce qui manque.",
+          "steps": [
+            {
+              "lead": "Ouvrez le bordereau de livraison",
+              "rest": "et lisez le message pour voir ce qui manque.",
+              "see": "Le message le nomme, par exemple le véhicule ou le chauffeur."
+            },
+            {
+              "lead": "Renseignez-le",
+              "rest": "sur le bordereau de livraison, ou envoyez-le pour approbation si c'est ce qui est demandé.",
+              "see": "Le bordereau de livraison affiche ce que vous avez ajouté."
+            },
+            {
+              "lead": "Appuyez sur Expédier",
+              "rest": "de nouveau.",
+              "see": "Le bordereau de livraison s'affiche comme en transit."
+            }
+          ],
+          "words": [
+            "le bordereau de livraison ne part pas",
+            "véhicule et chauffeur obligatoires",
+            "le bordereau de livraison demande une approbation"
+          ]
+        },
+        {
+          "key": "waybill-too-many",
+          "symptom": "Mon bordereau de livraison indique qu'il dépasse ce qui reste sur la commande",
+          "cause": "Vos Paramètres des documents peuvent vous empêcher de livrer plus que ce qui a été commandé. Le message nomme l'article et la quantité qui reste sur la commande client.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "pour l'article et la quantité restante.",
+              "see": "L'article, et ce qui reste à livrer."
+            },
+            {
+              "lead": "Baissez la quantité",
+              "rest": "sur cette ligne du bordereau de livraison.",
+              "see": "La ligne respecte ce qui reste."
+            },
+            {
+              "lead": "Enregistrez le bordereau de livraison.",
+              "rest": "",
+              "see": "Le bordereau de livraison est enregistré."
+            }
+          ],
+          "words": [
+            "plus que commandé",
+            "sur-livraison",
+            "quantité supérieure à la commande"
+          ]
+        },
+        {
+          "key": "waybill-cannot-deliver",
+          "symptom": "Je ne peux pas marquer mon bordereau de livraison comme livré",
+          "cause": "Seul un bordereau de livraison en route peut être livré, et vos paramètres peuvent demander le nom de la personne qui l'a reçu.",
+          "steps": [
+            {
+              "lead": "Vérifiez que le bordereau de livraison s'affiche comme en transit.",
+              "rest": "Expédiez-le d'abord s'il ne l'est pas.",
+              "see": "Le bordereau de livraison s'affiche comme en transit."
+            },
+            {
+              "lead": "Marquez-le livré",
+              "rest": "et indiquez qui a signé la réception.",
+              "see": "Le bordereau de livraison s'affiche comme livré."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "marquer livré absent",
+            "qui l'a reçu"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/invoices",
+      "purpose": "Les factures que vous avez envoyées aux clients, et si elles ont été payées. Les brouillons sont ici aussi ; votre client ne voit pas un brouillon.",
+      "covers": [
+        "d/:token",
+        "sales/invoices/:id",
+        "sales/invoices/:id/edit",
+        "sales/invoices/new"
+      ],
+      "words": [
+        {
+          "word": "Brouillon",
+          "meaning": "Enregistrée mais pas envoyée. Votre client ne la voit pas, et il ne doit encore rien dessus."
+        },
+        {
+          "word": "En retard",
+          "meaning": "Échéance dépassée et pas encore payée en totalité."
+        },
+        {
+          "word": "Reste dû",
+          "meaning": "Ce qu'il reste à payer sur une facture après les paiements enregistrés."
+        },
+        {
+          "word": "Section Paiement",
+          "meaning": "Sur chaque facture : ce qui est dû, payé et restant, chaque paiement, et chaque moyen dont le client dispose pour la payer."
+        },
+        {
+          "word": "En cours",
+          "meaning": "Un paiement commencé mais pas encore réglé : un paiement à la caisse en ligne en cours, ou une demande de paiement pas encore payée."
+        },
+        {
+          "word": "TVA",
+          "meaning": "Taxe sur la valeur ajoutée, collectée sur ce que vous vendez. Elle appartient à l'administration fiscale, pas à vous."
+        }
+      ],
+      "numbers": [
+        {
+          "name": "Envoyées",
+          "how": "Les factures envoyées et en attente de paiement qui ne sont pas encore en retard, et leur total."
+        },
+        {
+          "name": "En retard",
+          "how": "Les factures dont l'échéance est dépassée et dont une partie reste due, et ce qui reste dû dessus."
+        },
+        {
+          "name": "Payé ce mois-ci",
+          "how": "Les paiements reçus ce mois civil pour des factures que vous avez envoyées."
+        }
+      ],
+      "questions": [
+        {
+          "key": "send-invoice",
+          "question": "Envoyer une facture et être payé",
+          "answer": "Créez la facture, appuyez sur Envoyer : le client reçoit le PDF et un lien de paiement, et vous voyez quand il l'ouvre et la paie.",
+          "words": [
+            "facturer un client",
+            "facture",
+            "lien de paiement",
+            "facture par e-mail",
+            "envoyer"
+          ]
+        },
+        {
+          "key": "invoice-payment-section",
+          "question": "Voir ce qui est payé sur une facture, et comment le client peut payer",
+          "answer": "Ouvrez la facture : sa section Paiement montre ce qui est dû, payé et restant, chaque reçu, et chaque moyen de payer — en ligne, un lien de paiement à copier, vos comptes bancaires, son propre numéro de compte — et vous permet d'enregistrer un paiement.",
+          "words": [
+            "statut du paiement",
+            "solde",
+            "montant dû",
+            "payée en partie",
+            "lien de paiement",
+            "copier le lien",
+            "compte virtuel",
+            "numéro de compte",
+            "coordonnées bancaires",
+            "comment payer"
+          ]
+        },
+        {
+          "key": "get-paid-after-sending",
+          "question": "Être payé après l'envoi d'une facture depuis le téléphone",
+          "answer": "Après l'envoi d'une facture, la feuille Encaisser propose les moyens ouverts à ce moment : Lien de paiement et QR, Un numéro de compte pour ce client, Coordonnées bancaires, ou Enregistrer espèces ou virement. Seuls les moyens que votre entreprise a configurés apparaissent.",
+          "words": [
+            "encaisser",
+            "lien de paiement",
+            "code qr",
+            "le client paie",
+            "récupérer l'argent",
+            "après l'envoi de la facture",
+            "comment payer"
+          ]
+        },
+        {
+          "key": "get-paid-share-bank-details",
+          "question": "Partager vos coordonnées bancaires pour qu'un client paie par virement",
+          "answer": "Dans la feuille Encaisser, choisissez Coordonnées bancaires et appuyez sur Partager pour envoyer votre compte au client en vue d'un virement.",
+          "words": [
+            "coordonnées bancaires",
+            "numéro de compte",
+            "envoyer le compte",
+            "virement",
+            "partager"
+          ]
+        },
+        {
+          "key": "get-paid-only-record-open",
+          "question": "Encaisser ne propose que Enregistrer espèces ou virement",
+          "answer": "Seul l'enregistrement d'un paiement est ouvert pour l'instant : aucun moyen en ligne n'est encore configuré. Appuyez sur Configurer d'autres moyens d'être payé. Enregistrer espèces ou virement sert pour l'argent que vous avez déjà reçu pour cette facture.",
+          "words": [
+            "pas de lien de paiement",
+            "lien absent",
+            "seulement enregistrer",
+            "configurer d'autres moyens",
+            "enregistrer des espèces",
+            "pas de qr"
+          ]
+        },
+        {
+          "key": "send-an-invoice",
+          "question": "Envoyer une facture",
+          "answer": "Appuyez sur Nouvelle facture en haut à droite.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Nouvelle facture",
+              "rest": "en haut à droite."
+            },
+            {
+              "lead": "Choisissez un client.",
+              "rest": "Son e-mail et ses conditions se remplissent."
+            },
+            {
+              "lead": "Ajoutez ce que vous avez vendu.",
+              "rest": "La TVA est calculée pour vous."
+            },
+            {
+              "lead": "Appuyez sur Envoyer la facture.",
+              "rest": "Le client reçoit un PDF et un lien de paiement."
+            }
+          ]
+        },
+        {
+          "key": "record-a-payment",
+          "question": "Enregistrer un paiement",
+          "answer": "Ouvrez la facture depuis la liste.",
+          "steps": [
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "depuis la liste."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer un paiement.",
+              "rest": "Saisissez le montant et le mode de paiement."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer.",
+              "rest": "Le reste dû diminue ; à zéro, la facture est Payée."
+            }
+          ]
+        },
+        {
+          "key": "get-paid-through-a-payment-link",
+          "question": "Être payé par un lien de paiement",
+          "answer": "Ouvrez la facture et allez à sa section Paiement.",
+          "steps": [
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "et allez à sa section Paiement."
+            },
+            {
+              "lead": "Appuyez sur Obtenir un lien de paiement.",
+              "rest": "Il est copié : collez-le dans un message au client."
+            },
+            {
+              "lead": "Surveillez la section.",
+              "rest": "Chaque paiement s'affiche à son arrivée, et le solde diminue."
+            }
+          ]
+        },
+        {
+          "key": "remind-a-customer",
+          "question": "Relancer un client",
+          "answer": "Ouvrez l'onglet En retard.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'onglet En retard.",
+              "rest": ""
+            },
+            {
+              "lead": "Ouvrez Actions sur la facture",
+              "rest": "et appuyez sur Envoyer une relance."
+            },
+            {
+              "lead": "Vérifiez le message et envoyez-le.",
+              "rest": "La relance est notée sur la facture."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "invoice-not-received",
+          "symptom": "Mon client n'a pas reçu la facture",
+          "cause": "Le client ne reçoit un e-mail que lorsque vous appuyez sur Envoyer la facture, et la facture doit d'abord être comptabilisée. Sans adresse e-mail sur le client, il n'y a nulle part où l'envoyer.",
+          "steps": [
+            {
+              "lead": "Ouvrez le client",
+              "rest": "et vérifiez qu'il a une adresse e-mail.",
+              "see": "Son e-mail sur la page du client."
+            },
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "et vérifiez qu'elle est comptabilisée. Soumettez-la et comptabilisez-la si ce n'est pas le cas.",
+              "see": "La facture s'affiche comme comptabilisée."
+            },
+            {
+              "lead": "Appuyez sur Envoyer la facture.",
+              "rest": "Ou copiez son lien de paiement et partagez-le vous-même.",
+              "see": "Le client reçoit un PDF et un lien de paiement."
+            }
+          ],
+          "codes": [
+            "NO_EMAIL_TO_SEND"
+          ],
+          "words": [
+            "le client dit qu'il n'a pas de facture",
+            "l'e-mail de la facture n'arrive pas",
+            "facture non envoyée"
+          ]
+        },
+        {
+          "key": "invoice-no-price",
+          "symptom": "Une ligne de ma facture n'a pas de prix",
+          "cause": "Une facture prend le prix dans la grille tarifaire de l'emplacement où l'on vend, dans la devise de la facture. Sans prix à cet endroit, la ligne est refusée et le message nomme l'article.",
+          "steps": [
+            {
+              "lead": "Ouvrez Grilles tarifaires",
+              "rest": "et ouvrez la grille de cet emplacement.",
+              "see": "Les articles qu'elle tarife, avec leurs prix."
+            },
+            {
+              "lead": "Ajoutez l'article",
+              "rest": "avec son prix dans la devise de la facture, et enregistrez.",
+              "see": "L'article figure avec son prix."
+            },
+            {
+              "lead": "Ajoutez de nouveau la ligne à la facture.",
+              "rest": "",
+              "see": "La ligne affiche son prix."
+            }
+          ],
+          "words": [
+            "prix manquant sur la facture",
+            "pas de prix à cet emplacement",
+            "à renseigner dans la grille tarifaire"
+          ]
+        },
+        {
+          "key": "invoice-not-for-sale",
+          "symptom": "Ma facture indique qu'un article n'est pas destiné à la vente, donc ne peut pas être facturé",
+          "cause": "L'article est classé dans un type de stock qui n'est pas destiné à la vente. Une facture, comme une commande, n'accepte que des marchandises dont le type de stock est destiné à la vente.",
+          "steps": [
+            {
+              "lead": "Ouvrez Types de stock",
+              "rest": "et trouvez le type que le message nomme.",
+              "see": "Chaque type, avec l'indication s'il est destiné à la vente."
+            },
+            {
+              "lead": "Choisissez pour l'article un type destiné à la vente,",
+              "rest": "ou ajoutez-en un à vous. Un type intégré ne peut pas être modifié.",
+              "see": "L'article est classé dans un type destiné à la vente."
+            },
+            {
+              "lead": "Ajoutez de nouveau la ligne.",
+              "rest": "",
+              "see": "La ligne est acceptée."
+            }
+          ],
+          "words": [
+            "ne peut pas être facturé",
+            "article non vendable facture"
+          ]
+        },
+        {
+          "key": "invoice-cannot-change",
+          "symptom": "Je ne peux pas modifier ni supprimer ma facture",
+          "cause": "Un brouillon peut être modifié ou supprimé. Une fois soumise ou comptabilisée, une facture fait partie de la comptabilité : vous l'annulez si elle n'est pas comptabilisée, ou vous l'invalidez si elle l'est.",
+          "steps": [
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "et regardez son statut.",
+              "see": "Brouillon, approuvée, comptabilisée, payée en partie ou payée."
+            },
+            {
+              "lead": "Annulez-la",
+              "rest": "si elle n'est pas comptabilisée. Invalidez-la si elle l'est. Une facture comptabilisée avec des paiements demande d'invalider d'abord ces reçus.",
+              "see": "La facture s'affiche comme annulée ou invalidée."
+            },
+            {
+              "lead": "Créez une nouvelle facture",
+              "rest": "avec les bons chiffres.",
+              "see": "Un brouillon que vous pouvez modifier."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT",
+            "ALREADY_POSTED"
+          ],
+          "words": [
+            "modifier une facture comptabilisée",
+            "supprimer une facture",
+            "facture verrouillée"
+          ]
+        },
+        {
+          "key": "invoice-tax-wrong",
+          "symptom": "La taxe sur ma facture n'est pas celle que j'attendais",
+          "cause": "La taxe suit les règles de taxe du client, de l'article et de l'emplacement. Une catégorie de taxe sur l'article, une règle pour le client ou une exonération peuvent toutes la modifier.",
+          "steps": [
+            {
+              "lead": "Ouvrez Taxes",
+              "rest": "et vérifiez la catégorie de taxe de l'article.",
+              "see": "La catégorie et la taxe qu'elle applique."
+            },
+            {
+              "lead": "Vérifiez les règles",
+              "rest": "pour le client et l'emplacement, et toute exonération sur le client.",
+              "see": "La règle qui s'applique."
+            },
+            {
+              "lead": "Ouvrez de nouveau la facture",
+              "rest": "et vérifiez la taxe sur la ligne.",
+              "see": "La taxe correspond à la règle."
+            }
+          ],
+          "words": [
+            "tva incorrecte",
+            "taxe non facturée",
+            "montant de taxe différent"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/recurring-invoices",
+      "purpose": "Des factures qui se répètent selon une planification, par exemple chaque mois.",
+      "covers": [
+        "sales/recurring-invoices/:id",
+        "sales/recurring-invoices/:id/edit",
+        "sales/recurring-invoices/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-not-raising",
+          "symptom": "Ma facture récurrente n'a pas émis de facture",
+          "cause": "Une facture récurrente n'émet des factures qu'une fois approuvée, et une facture suspendue s'arrête jusqu'à ce que vous la relanciez. Là où une politique d'approbation la couvre, elle attend un approbateur.",
+          "steps": [
+            {
+              "lead": "Ouvrez la facture récurrente",
+              "rest": "et regardez son statut.",
+              "see": "En attente d'approbation, active ou suspendue."
+            },
+            {
+              "lead": "Demandez à l'approbateur de trancher,",
+              "rest": "ou relancez-la si elle était suspendue.",
+              "see": "Elle s'affiche comme active, avec sa prochaine date."
+            },
+            {
+              "lead": "Vérifiez sa prochaine date",
+              "rest": "par rapport à la planification.",
+              "see": "La facture est émise à cette date."
+            }
+          ],
+          "words": [
+            "facture récurrente suspendue",
+            "ne se génère pas",
+            "facture mensuelle manquante"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "purpose": "L'argent reçu des clients : imputé à leurs factures, ou conservé comme crédit.",
+      "covers": [
+        "sales/receipts/:id",
+        "sales/receipts/new"
+      ],
+      "questions": [
+        {
+          "key": "record-payment",
+          "question": "Enregistrer un paiement fait par un client",
+          "answer": "Ouvrez Vendre › Reçus, choisissez qui a payé et la facture concernée ; les paiements partiels sont possibles et la facture affiche ce qui reste dû.",
+          "words": [
+            "reçu",
+            "payé",
+            "paiement",
+            "paiement partiel",
+            "virement reçu"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receipt-more-than-owed",
+          "symptom": "Mon reçu indique qu'il dépasse ce qui est dû",
+          "cause": "Un reçu n'impute jamais plus que ce qu'il a encaissé, ni plus que ce qui reste dû sur une facture. Seules les factures comptabilisées et impayées acceptent des paiements.",
+          "steps": [
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "et lisez ce qui reste dû.",
+              "see": "Le montant qui reste dû."
+            },
+            {
+              "lead": "Enregistrez le paiement",
+              "rest": "pour ce montant ou moins.",
+              "see": "Le paiement est enregistré."
+            },
+            {
+              "lead": "Gardez le reste comme crédit",
+              "rest": "sur le compte du client si vos paramètres l'autorisent.",
+              "see": "Le reste s'affiche comme crédit sur le client."
+            }
+          ],
+          "words": [
+            "imputation supérieure",
+            "trop-perçu",
+            "reçu trop élevé"
+          ]
+        },
+        {
+          "key": "receipt-cannot-void",
+          "symptom": "Je ne peux pas annuler un reçu saisi par erreur",
+          "cause": "Seul un reçu en brouillon est supprimé. Un reçu comptabilisé est invalidé. Si une partie a été remboursée, il est conservé tel quel, et vous consignez l'erreur avec un avoir.",
+          "steps": [
+            {
+              "lead": "Ouvrez le reçu",
+              "rest": "et regardez son statut.",
+              "see": "Brouillon ou comptabilisé."
+            },
+            {
+              "lead": "Invalidez-le",
+              "rest": "s'il est comptabilisé et que rien n'a été remboursé.",
+              "see": "Le reçu s'affiche comme invalidé."
+            },
+            {
+              "lead": "Utilisez un avoir",
+              "rest": "si une partie a été remboursée.",
+              "see": "L'avoir enregistre la correction."
+            }
+          ],
+          "words": [
+            "invalider un reçu",
+            "supprimer un reçu",
+            "paiement enregistré par erreur"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/refunds",
+      "purpose": "L'argent que vous rendez à un client, avec le motif.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "refund-over-limit",
+          "symptom": "Mon remboursement est refusé car il dépasse la limite",
+          "cause": "Vos Paramètres des documents, sous Remboursements clients, peuvent fixer le maximum d'un remboursement fait à la main, et exiger un motif pour chacun.",
+          "steps": [
+            {
+              "lead": "Ouvrez Paramètres des documents",
+              "rest": "et regardez Remboursements clients.",
+              "see": "Le maximum d'un remboursement à la main, et si un motif est demandé."
+            },
+            {
+              "lead": "Indiquez le motif",
+              "rest": "sur le remboursement si on vous en demande un.",
+              "see": "Le motif s'affiche sur le remboursement."
+            },
+            {
+              "lead": "Baissez le montant,",
+              "rest": "ou demandez à une personne autorisée à modifier la limite dans Paramètres des documents.",
+              "see": "Le remboursement est comptabilisé."
+            }
+          ],
+          "words": [
+            "maximum de remboursement",
+            "montant du remboursement trop élevé",
+            "dire pourquoi le client est remboursé"
+          ]
+        },
+        {
+          "key": "refund-no-credit",
+          "symptom": "Je ne peux pas choisir un crédit à rembourser",
+          "cause": "Seul le crédit d'un reçu comptabilisé ou d'un avoir comptabilisé est remboursé, et il doit appartenir au client. Un crédit déjà utilisé sur des factures n'a plus rien à rembourser.",
+          "steps": [
+            {
+              "lead": "Ouvrez le client",
+              "rest": "et regardez ses reçus et ses avoirs.",
+              "see": "Ce qu'il reste en crédit sur chacun."
+            },
+            {
+              "lead": "Comptabilisez le reçu ou l'avoir",
+              "rest": "s'il est encore en brouillon.",
+              "see": "Il s'affiche comme comptabilisé."
+            },
+            {
+              "lead": "Refaites le remboursement.",
+              "rest": "",
+              "see": "Le crédit figure dans la liste à choisir."
+            }
+          ],
+          "words": [
+            "pas de crédit à rembourser",
+            "crédit manquant pour le remboursement",
+            "avoir non comptabilisé"
+          ]
+        },
+        {
+          "key": "refund-no-account",
+          "symptom": "Il est indiqué que le compte n'a pas de compte comptable",
+          "cause": "Le remboursement est payé à partir d'un compte, et la comptabilité exige que ce compte soit associé à un compte comptable.",
+          "steps": [
+            {
+              "lead": "Choisissez un autre compte actif",
+              "rest": "pour payer le remboursement.",
+              "see": "Le compte est accepté."
+            },
+            {
+              "lead": "Ouvrez Finances",
+              "rest": "et associez un compte comptable au compte si vous voulez utiliser celui-ci.",
+              "see": "Le compte affiche son compte comptable."
+            }
+          ],
+          "words": [
+            "compte de remboursement manquant",
+            "choisir un compte actif"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards",
+      "purpose": "Ce que les cartes détiennent encore, c'est ce que la boutique doit.",
+      "covers": [
+        "sales/gift-cards/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-cannot-spend",
+          "symptom": "Une carte cadeau est refusée quand j'encaisse",
+          "cause": "Une carte ne peut pas être utilisée si elle est bloquée, expirée, si elle détient moins que la vente, ou si elle est dans une autre devise que la vente. Le message précise laquelle.",
+          "steps": [
+            {
+              "lead": "Ouvrez la carte",
+              "rest": "et vérifiez son statut, son expiration et son solde.",
+              "see": "Active, bloquée ou expirée, avec ce qu'elle détient."
+            },
+            {
+              "lead": "Débloquez-la",
+              "rest": "si elle a été bloquée par erreur, ou encaissez le reste du paiement autrement.",
+              "see": "La carte s'affiche comme active."
+            },
+            {
+              "lead": "Encaissez de nouveau le paiement.",
+              "rest": "",
+              "see": "La vente accepte la carte."
+            }
+          ],
+          "words": [
+            "carte cadeau refusée",
+            "carte cadeau bloquée",
+            "carte expirée en caisse"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards/expired",
+      "purpose": "Les soldes de cartes cadeaux dont le délai est écoulé, et que faire d'eux.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-expired-balance",
+          "symptom": "Un client dit que sa carte cadeau a expiré",
+          "cause": "Une carte ne peut plus être utilisée après sa date d'expiration. Son solde passe dans la liste des soldes expirés, et une nouvelle expiration doit être fixée à partir de demain pour que la carte soit de nouveau utilisable.",
+          "steps": [
+            {
+              "lead": "Retrouvez la carte",
+              "rest": "dans la liste des soldes expirés.",
+              "see": "Son solde et sa date d'expiration."
+            },
+            {
+              "lead": "Donnez-lui une nouvelle expiration",
+              "rest": "à partir de demain, si vous choisissez de l'honorer.",
+              "see": "La carte peut de nouveau être utilisée."
+            }
+          ],
+          "words": [
+            "carte cadeau expirée",
+            "prolonger une carte cadeau",
+            "solde de carte cadeau perdu"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/channels",
+      "purpose": "Là où vous vendez, une boutique, une caisse ou une place de marché, dont les commandes reviennent sous forme de commandes client.",
+      "covers": [
+        "sales/channels/:id"
+      ],
+      "questions": [
+        {
+          "key": "shop-start-online-store",
+          "question": "Ouvrir une boutique en ligne depuis votre téléphone",
+          "answer": "Boutique en ligne › Lancer votre boutique en ligne : six étapes courtes (Nom et adresse, Apparence, Pages, Produits, Moyens de paiement et Livraison). Vous pouvez vous arrêter et reprendre plus tard. Une connexion est nécessaire.",
+          "words": [
+            "boutique en ligne",
+            "e-commerce",
+            "site web",
+            "vendre en ligne",
+            "boutique web",
+            "vitrine",
+            "canal"
+          ]
+        },
+        {
+          "key": "shop-go-live",
+          "question": "Mettre votre boutique en ligne, ou la suspendre",
+          "answer": "Boutique en ligne › Mettre en ligne, une fois que la liste de contrôle indique Tout est en place. Son statut affiche Brouillon, En ligne ou En pause ; Suspendre et Reprendre la coupent et la rallument.",
+          "words": [
+            "mettre en ligne",
+            "publier la boutique",
+            "suspendre la boutique",
+            "boutique fermée",
+            "lancement",
+            "non connectée",
+            "reconnecter"
+          ]
+        },
+        {
+          "key": "shop-payment-and-delivery",
+          "question": "Choisir comment les acheteurs paient et reçoivent leurs produits",
+          "answer": "Dans la configuration de la boutique, Moyens de paiement des clients vous permet d'activer chaque moyen : à la caisse en ligne, par virement, à la livraison ou en compte. Une carte demande un prestataire de paiement compatible avec votre devise. Pour la livraison, choisissez Les clients viennent chercher ou Un prix unique.",
+          "words": [
+            "paiement en ligne",
+            "paiement par carte",
+            "paiement à la livraison",
+            "retrait",
+            "prix de livraison",
+            "tarif forfaitaire",
+            "frais de livraison"
+          ]
+        },
+        {
+          "key": "till-kind",
+          "question": "Faire d'une caisse une caisse de magasin ou une caisse de restaurant",
+          "answer": "Chaque caisse indique ce qu'elle est. Une caisse de magasin vend, encaisse et gère son poste ; une caisse de restaurant a aussi la salle, les additions, la cuisine et les menus. Dans le canal de la caisse, ouvrez Caisses : la colonne Type montre celui de chacune. Pour le changer, ouvrez les Actions de la caisse et choisissez En faire une caisse de magasin ou En faire une caisse de restaurant ; la caisse suit en moins d'une minute. Une nouvelle caisse prend le type que vous choisissez à son enregistrement ou, laissée sur Selon son emplacement, un restaurant là où l'emplacement sert des tables et une caisse de magasin ailleurs. Le changer demande le droit de choisir le type d'une caisse.",
+          "words": [
+            "type de caisse",
+            "caisse de magasin",
+            "caisse de restaurant",
+            "tables sur la caisse",
+            "salle sur la caisse",
+            "cuisine sur la caisse",
+            "genre de caisse",
+            "caisse de vente au détail"
+          ]
+        },
+        {
+          "key": "till-calculator",
+          "question": "Utiliser la calculatrice de la caisse",
+          "answer": "Sur l'écran de vente, appuyez sur Calculatrice, ou sur F9 au clavier. Faites votre calcul ; les derniers calculs s'affichent au-dessus. Appuyez ensuite sur Utiliser comme quantité pour mettre le résultat sur la ligne choisie, Utiliser comme prix pour fixer son prix, ou, sur l'écran de paiement, Utiliser comme espèces reçues. Un prix fixé ainsi reste soumis à vos propres limites : en dessous du prix catalogue, il compte comme une remise, et au-delà de votre limite un superviseur saisit son code PIN. Si vous n'avez pas le droit de changer les prix, Utiliser comme prix n'est pas proposé. Elle fonctionne sans connexion. Échap ou F9 la ferme.",
+          "words": [
+            "calculatrice",
+            "calcul",
+            "faire le calcul",
+            "somme",
+            "multiplier",
+            "quantité",
+            "prix au poids",
+            "espèces reçues",
+            "F9"
+          ]
+        },
+        {
+          "key": "till-saved-sales",
+          "question": "Enregistrer une vente et servir le client suivant",
+          "answer": "Sur l'écran de vente, appuyez sur Enregistrer la vente. La vente est conservée sous Vente 1, Vente 2 et ainsi de suite, avec le nom du client quand la vente en a un, et une nouvelle vente commence. Chaque caisse du même emplacement la voit : ouvrez Ventes enregistrées depuis le menu, où les ventes de votre caisse viennent en premier et les autres sous Sur d'autres caisses ici. Appuyez sur Reprendre pour la poursuivre, sur cette caisse ou sur n'importe quelle autre de l'emplacement ; dès qu'une caisse la reprend, elle disparaît de toutes les listes, et une caisse qui essaie ensuite est informée de celle qui l'a. Abandonner jette une vente enregistrée. Enregistrer, et reprendre les ventes de votre propre caisse, fonctionnent sans connexion ; elles affichent Pas encore envoyée jusqu'au retour de la caisse en ligne. Reprendre la vente d'une autre caisse demande une connexion.",
+          "words": [
+            "enregistrer la vente",
+            "mettre en attente",
+            "vente en attente",
+            "suspendre",
+            "vente suspendue",
+            "rappeler",
+            "reprendre",
+            "client suivant",
+            "une autre caisse",
+            "ventes enregistrées"
+          ]
+        },
+        {
+          "key": "till-scale",
+          "question": "Peser un article en caisse avec une balance",
+          "answer": "Choisissez la balance une seule fois sous Appareils (caisse sur ordinateur ou Android) ou Paramètres, Balance (caisse web). Ajoutez ensuite un article vendu au poids, en le touchant ou en le scannant : la caisse lit la balance et met le poids sur la vente. Seul un poids stable est pris en compte. Si le plateau bouge encore, la caisse dit Le poids bouge encore, n'ajoute rien, et vous réessayez un instant plus tard. Sans balance choisie, ou pour un article vendu en litres ou en mètres, la caisse vous demande de saisir le poids.",
+          "words": [
+            "balance",
+            "peser",
+            "poids",
+            "pesée",
+            "vendu au poids",
+            "kilogrammes",
+            "kg",
+            "plateau",
+            "bouge encore",
+            "saisir le poids"
+          ]
+        },
+        {
+          "key": "till-scale-connect",
+          "question": "Connecter une balance à la caisse",
+          "answer": "Branchez la balance à la caisse avec son câble série ou USB. Sur un ordinateur ou une caisse Android, ouvrez Appareils, Balance, choisissez le fabricant de votre balance (Mettler-Toledo, CAS, Toledo ou Dibal), saisissez le port (par exemple /dev/ttyUSB0 ou COM3 sur un ordinateur, usb sur Android) et choisissez la vitesse réglée sur la balance, en général 9600. Appuyez sur Lire la balance : elle affiche le poids, ou dit pourquoi elle ne peut pas. Sur la caisse web, ouvrez Paramètres, Balance, choisissez le fabricant, Choisir un port et autorisez-le dans le navigateur (Chrome ou Edge). Balance de test lit un poids stable de 0,500 kg sans câble, pour s'exercer.",
+          "words": [
+            "connecter la balance",
+            "série",
+            "usb",
+            "port",
+            "COM",
+            "baud",
+            "vitesse",
+            "Mettler",
+            "CAS",
+            "Toledo",
+            "Dibal",
+            "lire la balance",
+            "balance de test"
+          ]
+        },
+        {
+          "key": "till-weighed-labels",
+          "question": "Vendre à partir d'étiquettes de prix et de poids",
+          "answer": "Les étiquettes qu'une balance de magasin imprime pour les produits en vrac portent l'article et le poids, ou le prix, dans leur code-barres (13 chiffres commençant par 20 à 29). Scannez-en une et la caisse met l'article sur la vente avec ce poids, ou avec la quantité que ce prix permet d'acheter au prix de l'article. L'article est retrouvé par son code-barres ou son SKU. Une étiquette pour un article qui n'est pas vendu au poids est refusée. Pour changer la structure que suivent les étiquettes, ouvrez Appareils, Balance, Étiquettes pesées, et saisissez le type, le nombre de chiffres de l'article, de la valeur et des décimales, ainsi que le premier et le dernier préfixe ; désactivé coupe la lecture des étiquettes.",
+          "words": [
+            "étiquette pesée",
+            "étiquette de prix",
+            "code-barres poids",
+            "étiquette de balance",
+            "préfixe 20",
+            "code-barres interne",
+            "EAN-13",
+            "vrac",
+            "charcuterie",
+            "boucherie",
+            "marché"
+          ]
+        },
+        {
+          "key": "till-card-terminal-network",
+          "question": "Connecter un terminal de carte à la caisse par le réseau",
+          "answer": "Ouvrez Appareils, Terminal de carte et choisissez Terminal réseau : nexo Retailer, ou Terminal réseau : ZVT, celui que parle votre terminal (votre prestataire de cartes vous le dit, et peut devoir activer la connexion à la caisse enregistreuse). Saisissez l'adresse du terminal, par exemple 192.168.1.60, et pour le premier type son identifiant de terminal. Pour ZVT, saisissez une fois le mot de passe du terminal ; il est conservé dans le stockage sécurisé de l'appareil et jamais affiché. La ligne d'état indique si le terminal répond. Un Terminal de test pour chaque type permet de s'exercer : un montant se terminant par ,01 est refusé, ,02 ne reçoit aucune réponse.",
+          "words": [
+            "terminal de carte",
+            "terminal de paiement",
+            "tpe",
+            "nexo",
+            "ZVT",
+            "réseau",
+            "adresse",
+            "ip",
+            "mot de passe",
+            "connecter",
+            "terminal d'essai"
+          ]
+        },
+        {
+          "key": "till-card-terminal-says-no",
+          "question": "Le terminal de carte refuse, annule ou ne répond pas",
+          "answer": "La caisse affiche les mots du terminal lui-même quand il en a donné, par exemple Refusé par l'émetteur. Un paiement refusé ou annulé n'ajoute rien à la vente : encaissez autrement ou réessayez. Si le terminal ne répond pas à temps, la caisse lui demande de s'arrêter et le dit : vérifiez qu'il est allumé, sur le même réseau, et à l'adresse indiquée dans Appareils, puis appuyez sur Vérifier les appareils. Un paiement que le terminal a approuvé mais dont la caisse n'a pas eu connaissance doit être vérifié sur le rapport du terminal avant de l'encaisser de nouveau.",
+          "words": [
+            "refusé",
+            "annulé",
+            "pas de réponse",
+            "délai dépassé",
+            "terminal de carte hors ligne",
+            "rejeté",
+            "le terminal dit",
+            "réessayer"
+          ]
+        },
+        {
+          "key": "till-label-printer",
+          "question": "Imprimer des étiquettes de prix et de rayon",
+          "answer": "Ouvrez Appareils, Imprimante d'étiquettes, choisissez Imprimante d'étiquettes réseau (ZPL), le type qu'utilisent les imprimantes Zebra, saisissez son adresse (par exemple 192.168.1.70, le port 9100 est utilisé) et la taille de vos étiquettes en millimètres, par exemple 50x30. Appuyez sur Imprimer une étiquette de test. Les étiquettes de rayon affichent le nom, le prix en grand et le prix à l'unité ; les étiquettes de prix affichent le nom et le prix ; les étiquettes pesées affichent le poids, le prix au kilogramme, le total et un code-barres que la caisse peut relire au comptoir. La ligne d'état vous dit quand l'imprimante n'a plus d'étiquettes, est en pause ou ouverte.",
+          "words": [
+            "imprimante d'étiquettes",
+            "étiquette de rayon",
+            "étiquette de prix",
+            "Zebra",
+            "ZPL",
+            "étiquettes",
+            "étiquette code-barres",
+            "9100",
+            "taille d'étiquette"
+          ]
+        },
+        {
+          "key": "till-customer-display",
+          "question": "Montrer la vente au client sur un second écran",
+          "answer": "Sur la caisse web, ouvrez Paramètres, Écran client, Ouvrir l'écran client, et faites glisser la nouvelle fenêtre sur l'écran du client. Il affiche chaque article au fur et à mesure de son ajout, le total, et la monnaie à rendre après un paiement en espèces, et Bienvenue quand aucune vente n'est ouverte. Sur une caisse Android avec un second écran, il s'affiche tout seul ; Appareils, Écran client propose une vente de test. Si le navigateur bloque la fenêtre, autorisez les fenêtres surgissantes pour la page de la caisse.",
+          "words": [
+            "écran client",
+            "second écran",
+            "afficheur client",
+            "côté client",
+            "monnaie",
+            "total à l'écran",
+            "fenêtre surgissante"
+          ]
+        },
+        {
+          "key": "till-web-devices",
+          "question": "Utiliser une balance, une imprimante de reçus et un tiroir-caisse sur la caisse web",
+          "answer": "La caisse web utilise l'accès aux appareils propre au navigateur, dans Chrome ou Edge, sur une connexion sécurisée. Dans Paramètres, choisissez l'imprimante de reçus (USB, ou série et série Bluetooth) et le port de la balance : le navigateur vous demande une seule fois d'autoriser chacun. Le tiroir-caisse s'ouvre par l'imprimante de reçus. Si un navigateur ne peut pas le faire, Paramètres le dit en une ligne : utilisez Chrome ou Edge, ou imprimez par la boîte de dialogue d'impression et saisissez les poids à la main. Un terminal de carte sur le réseau demande la caisse sur ordinateur ou Android.",
+          "words": [
+            "caisse web",
+            "navigateur",
+            "Chrome",
+            "Edge",
+            "web serial",
+            "imprimante usb",
+            "tiroir-caisse",
+            "autoriser",
+            "autorisation"
+          ]
+        },
+        {
+          "key": "till-sale-discount",
+          "question": "Accorder une remise sur toute la vente",
+          "answer": "Sur l'écran de vente, appuyez sur Remise sur la vente. Choisissez Pourcentage ou Montant, saisissez-le, dites pourquoi dans Motif, et appuyez sur Appliquer. La caisse répartit la remise sur les lignes, en proportion de ce que chacune représente après sa propre remise, pour que chaque ligne et le reçu montrent leur part. Votre limite reste valable : la remise de la vente dans son ensemble et la remise propre à chaque ligne sont vérifiées par rapport au maximum que vous pouvez accorder, et au-delà un superviseur saisit son code PIN. Pour la changer, appuyez sur Modifier la remise ; Retirer la remise remet la remise propre à chaque ligne. Une vente enregistrée garde sa remise.",
+          "words": [
+            "remise",
+            "toute la vente",
+            "remise sur la vente",
+            "pourcentage de réduction",
+            "réduction en argent",
+            "baisser le total",
+            "remise du personnel"
+          ]
+        },
+        {
+          "key": "till-gift-receipt",
+          "question": "Imprimer un reçu cadeau",
+          "answer": "Après une vente, appuyez sur Imprimer le reçu cadeau. Il liste les articles, les quantités, le numéro du reçu et la date, et omet chaque prix, le total et les paiements, pour que le client puisse le remettre avec le cadeau. Le même choix est proposé quand vous envoyez le reçu.",
+          "words": [
+            "reçu cadeau",
+            "sans prix",
+            "présent",
+            "cadeau"
+          ]
+        },
+        {
+          "key": "till-send-receipt",
+          "question": "Envoyer le reçu par e-mail, application de messagerie ou SMS",
+          "answer": "Après une vente, appuyez sur Envoyer le reçu. Choisissez e-mail, application de messagerie ou SMS ; l'e-mail ou le téléphone du client est rempli quand la vente a un client, ou saisissez-le. Activez Reçu cadeau pour envoyer la copie sans prix, puis appuyez sur Envoyer. Il affiche Envoyé une fois parti. Sans connexion, ou avant que la vente soit parvenue à Clafina, il affiche Sera envoyé une fois en ligne et part tout seul dès que possible.",
+          "words": [
+            "envoyer le reçu",
+            "reçu par e-mail",
+            "reçu par sms",
+            "reçu par texto",
+            "reçu électronique",
+            "reçu numérique",
+            "reçu par application de messagerie"
+          ]
+        },
+        {
+          "key": "till-open-price",
+          "question": "Vendre un article dont vous saisissez le prix en caisse",
+          "answer": "Certains articles n'ont pas de prix fixe, comme un gâteau sur mesure ou une réparation. Marquez-les Prix saisi en caisse sur le produit (voir Ajouter un produit à vendre). Quand vous en ajoutez un en caisse, elle demande Quel est le prix ? : saisissez-le et l'article entre dans la vente à ce prix. Un prix de zéro est refusé. C'est le prix propre de l'article, pas un changement de prix, donc aucun superviseur n'est nécessaire, et la ligne peut être modifiée plus tard depuis Modifier.",
+          "words": [
+            "prix libre",
+            "pas de prix",
+            "prix du jour",
+            "prix personnalisé",
+            "saisir le prix",
+            "prix variable"
+          ]
+        },
+        {
+          "key": "till-age-check",
+          "question": "Vérifier l'âge d'un client pour un article",
+          "answer": "Un article dont le produit porte un Âge minimum demande Le client a-t-il 18 ans ou plus ? (ou l'âge qui le concerne) quand vous l'ajoutez. Appuyez sur Pièce d'identité vue quand vous avez vérifié sa pièce, ou sur Date de naissance pour la saisir en jour, mois et année ; la caisse calcule l'âge et refuse l'article quand le client est trop jeune. Trop jeune retire l'article de la vente. On vous le demande une fois par vente : un article suivant du même âge ou d'un âge inférieur est couvert. La vente enregistre que l'âge a été vérifié, comment, et par qui ; une date de naissance n'est jamais conservée ni envoyée.",
+          "words": [
+            "vérification de l'âge",
+            "âge",
+            "pièce d'identité",
+            "preuve de l'âge",
+            "alcool",
+            "tabac",
+            "plus de 18 ans",
+            "âge minimum",
+            "contrôle de majorité"
+          ]
+        },
+        {
+          "key": "till-ask-for-it",
+          "question": "Demander un article que la caisse ne peut pas vendre",
+          "answer": "Quand un article affiche Pas de stock ou Pas de prix sous son nom, appuyez sur Le demander. La caisse nomme l'emplacement qui le détient et lui demande du stock, ou demande un prix, pour votre emplacement : appuyez sur Envoyer. La caisse affiche le numéro du transfert ou de la demande de prix, et l'article devient vendable sur chaque caisse de l'emplacement dès que le stock ou le prix arrive. Si vous avez le droit de rendre des articles vendables ici, la feuille affiche aussi Vendre ici : elle montre d'où vient le stock et le prix, puis Le rendre vendable ici, ou Envoyer pour approbation quand un responsable doit donner son accord. Demander nécessite une connexion.",
+          "words": [
+            "le demander",
+            "pas de stock",
+            "pas de prix",
+            "épuisé",
+            "un autre emplacement",
+            "transfert",
+            "demande de prix",
+            "vendre ici",
+            "rendre vendable"
+          ]
+        },
+        {
+          "key": "till-exchange",
+          "question": "Échanger des articles en caisse",
+          "answer": "Sur l'écran Retours, retrouvez la vente par son numéro de reçu, cochez ce qui revient et appuyez sur Échanger. Les articles retournés s'affichent en haut de la vente comme lignes Retourné avec un montant négatif. Ajoutez les nouveaux articles. Le total affiche Différence : si le client doit de l'argent, il le paie comme d'habitude, si on lui en doit, la caisse le rend selon le mode de paiement de la vente, et si c'est zéro, appuyez sur Terminer. Un seul reçu intitulé Échange montre les deux parties. Un échange fonctionne hors ligne quand la vente figure dans la copie propre de la caisse.",
+          "words": [
+            "échange",
+            "échanger",
+            "retourner et vendre",
+            "retourné",
+            "différence",
+            "avoir d'échange"
+          ]
+        },
+        {
+          "key": "till-return-without-receipt",
+          "question": "Reprendre un article sans reçu",
+          "answer": "Sur l'écran Retours, appuyez sur Sans reçu (il ne s'affiche que si votre emplacement l'autorise). Cherchez ou scannez chaque article, réglez la quantité et le prix : il commence au prix du jour et peut être baissé mais pas augmenté. Donnez un motif. L'argent est rendu sous forme d'avoir en magasin à un client que vous choisissez, ou sur une carte cadeau, neuve ou existante, et en espèces seulement quand votre emplacement l'autorise. Un caissier qui n'en a pas le droit, ou un montant supérieur à la limite de l'emplacement, demande le code PIN d'un superviseur.",
+          "words": [
+            "sans reçu",
+            "retour sans reçu",
+            "reçu perdu",
+            "avoir en magasin",
+            "carte cadeau",
+            "motif"
+          ]
+        },
+        {
+          "key": "till-quick-keys",
+          "question": "Utiliser les touches rapides en caisse",
+          "answer": "Quand la zone de recherche est vide, l'écran de vente affiche les pages de touches rapides de votre emplacement : un onglet par page et un bouton coloré par article. Appuyez sur un bouton pour ajouter l'article exactement comme en appuyant sur sa carte. Si votre emplacement n'a pas de pages de touches rapides, les favoris s'affichent comme avant. Un article qui n'est plus dans le catalogue de la caisse est omis. Sur une caisse de restaurant, le menu affiche les mêmes pages au-dessus de ses rubriques, avec seulement les touches dont l'article est un plat de ce menu ; appuyer sur l'une d'elles commande le plat, et un plat avec des choix les demande toujours.",
+          "words": [
+            "touches rapides",
+            "boutons",
+            "pages",
+            "onglets",
+            "favoris",
+            "couleurs"
+          ]
+        },
+        {
+          "key": "till-coupons",
+          "question": "Ajouter un bon de réduction à une vente",
+          "answer": "Sur la vente, appuyez sur Ajouter un bon de réduction, puis saisissez ou scannez le code et appuyez sur Appliquer. Si le code s'applique, la vente affiche une ligne Bon de réduction avec son montant et chaque ligne porte sa part ; sinon, la feuille dit pourquoi, par exemple que le bon a expiré ou a été épuisé. Appuyez sur Retirer le bon de réduction pour l'enlever. Il y a un bon par vente. Un bon demande une connexion : hors ligne, le bouton dit Les bons de réduction nécessitent une connexion. La part d'un bon ne compte pas dans votre limite de remise. Une vente enregistrée garde son bon et le vérifie de nouveau à son ouverture.",
+          "words": [
+            "bon de réduction",
+            "code promo",
+            "code de remise",
+            "retirer le bon",
+            "épuisé",
+            "expiré"
+          ]
+        },
+        {
+          "key": "till-layby",
+          "question": "Mettre de la marchandise en mise de côté en caisse",
+          "answer": "Là où votre entreprise a activé la mise de côté, une vente avec un client et sans paiement a un bouton Mise de côté à côté de Encaisser. Appuyez dessus, vérifiez l'échéance, fixez l'acompte (il ne peut pas être inférieur à votre minimum, et un acompte qui paie tout est une vente), puis encaissez l'acompte comme n'importe quel paiement. La marchandise est mise de côté pour que personne d'autre ne puisse la vendre, et le reçu intitulé Mise de côté montre le numéro, ce qui a été payé et ce qui reste. Les cartes cadeaux, les articles à prix libre, les articles faits sur commande et les services ne peuvent pas être mis de côté. Elle fonctionne hors ligne : la caisse envoie la mise de côté au retour en ligne, et l'ERP met alors la marchandise de côté.",
+          "words": [
+            "mise de côté",
+            "mises de côté",
+            "réservation avec acompte",
+            "acompte",
+            "mettre de côté",
+            "payer en plusieurs fois",
+            "garder la marchandise"
+          ]
+        },
+        {
+          "key": "till-layby-pay",
+          "question": "Encaisser un paiement de mise de côté ou remettre la marchandise",
+          "answer": "Ouvrez Plus, puis Mises de côté, et retrouvez le client par son nom ou la mise de côté par son numéro (LB, le code de la caisse et un numéro). Appuyez sur Payer, saisissez un montant jusqu'à ce qui reste et encaissez-le par l'écran de paiement ; le reçu est intitulé Paiement de mise de côté. Quand il ne reste rien, appuyez sur Remettre : la caisse fait la vente de cette marchandise, payée par la mise de côté, et imprime un reçu intitulé Mise de côté retirée. La marchandise sort du stock à la remise, pas avant. Une mise de côté connue peut recevoir un paiement hors ligne.",
+          "words": [
+            "paiement de mise de côté",
+            "versement",
+            "payer le reste",
+            "remettre",
+            "retirer la marchandise",
+            "venir chercher la marchandise"
+          ]
+        },
+        {
+          "key": "till-layby-cancel",
+          "question": "Annuler une mise de côté",
+          "answer": "Ouvrez la mise de côté dans Plus, puis Mises de côté, et appuyez sur Annuler. Un superviseur saisit son code PIN. La caisse affiche ce qui a été payé, les frais d'annulation que votre entreprise garde, et ce qui revient au client et comment : en avoir en magasin, ou selon le mode de chaque paiement, comme votre entreprise l'a défini. La marchandise retourne en rayon et le reçu est intitulé Mise de côté annulée. Un responsable peut aussi annuler depuis Ventes, puis Mises de côté.",
+          "words": [
+            "annuler une mise de côté",
+            "frais d'annulation",
+            "rembourser une mise de côté",
+            "le client a changé d'avis"
+          ]
+        },
+        {
+          "key": "till-layby-setup",
+          "question": "Configurer la mise de côté pour une caisse",
+          "answer": "Ouvrez Canaux de vente, choisissez le canal, puis ses Paramètres du point de vente, et activez Mise de côté. Fixez l'acompte minimum en pourcentage, la durée maximale d'une mise de côté en jours, les frais d'annulation en pourcentage de ce qui a été payé, si l'argent est rendu en avoir en magasin ou comme il est venu, et combien de jours avant l'échéance le client reçoit un rappel (par e-mail ou application de messagerie, une seule fois). La limite Démarrer des mises de côté de chaque caissier décide de qui peut en commencer une. Les responsables voient chaque mise de côté sous Ventes, puis Mises de côté, où ils peuvent en annuler une ou en déplacer l'échéance.",
+          "words": [
+            "paramètres de mise de côté",
+            "activer la mise de côté",
+            "pourcentage d'acompte",
+            "rappel",
+            "limites de mise de côté"
+          ]
+        },
+        {
+          "key": "till-layby-credit",
+          "question": "Pourquoi l'argent qu'un client verse pour une mise de côté n'est pas un avoir en magasin",
+          "answer": "L'argent qu'un client a versé pour une mise de côté est réservé à cette mise de côté. Sur la page du client, il s'affiche comme Crédit de mise de côté, à part de l'Avoir en magasin, et la caisse ne peut pas le dépenser sur d'autres ventes. À la remise de la marchandise, il la paie. Quand la mise de côté est annulée ou dépasse son échéance, ce qui reste après les frais devient un avoir en magasin ordinaire, ou est rendu comme il est venu.",
+          "words": [
+            "crédit de mise de côté",
+            "argent réservé",
+            "avoir en magasin",
+            "avance du client"
+          ]
+        },
+        {
+          "key": "till-offers",
+          "question": "Comment fonctionnent les offres automatiques en caisse",
+          "answer": "Les offres que votre entreprise définit, comme un pourcentage de remise, des articles offerts ou moins chers à l'achat de quelques-uns, un lot à prix unique, ou une remise à partir d'un montant dépensé, s'appliquent d'elles-mêmes en caisse quand la vente correspond, sans code à saisir. Chaque ligne qu'une offre touche affiche Offre et son montant dessous, et les totaux montrent une ligne pour chaque offre, à son nom. Une offre ne s'applique que pendant ses jours et ses heures et entre ses dates, selon l'horloge de la caisse, et elle fonctionne hors ligne. La remise propre à un caissier, un prix modifié ou un prix libre exclut cette ligne des offres. La part d'une offre ne compte pas dans votre limite de remise, et un bon ne s'applique qu'aux lignes qu'aucune offre n'a touchées. L'ERP recalcule chaque offre à l'envoi de la vente.",
+          "words": [
+            "offre",
+            "remise automatique",
+            "un acheté un offert",
+            "lot",
+            "happy hour",
+            "dépensez et économisez"
+          ]
+        },
+        {
+          "key": "till-who-served",
+          "question": "Indiquer qui a servi un client",
+          "answer": "Là où votre emplacement le demande, la vente a un bouton Qui a servi ? au-dessus de Enregistrer la vente. Appuyez dessus et choisissez la personne ; la caisse retient votre choix pour la vente suivante. Quand quelqu'un d'autre a servi un article, appuyez sur Modifier sur cette ligne, puis sur Servi par quelqu'un d'autre, et choisissez-le ; Comme la vente annule ce choix. Si votre emplacement exige un nom, Encaisser dit Choisir qui a servi jusqu'à ce que chaque article ait quelqu'un. La commission est calculée à partir de Qui a servi.",
+          "words": [
+            "qui a servi",
+            "servi par",
+            "vendeur",
+            "commission",
+            "personnel",
+            "employé de service"
+          ]
+        },
+        {
+          "key": "till-clock-in",
+          "question": "Pointer à l'arrivée et au départ en caisse",
+          "answer": "Là où votre emplacement utilise le pointage, l'écran de connexion a Pointer l'arrivée ou le départ. Appuyez dessus, choisissez votre nom, saisissez votre code PIN et appuyez sur Pointer l'arrivée, ou Pointer le départ quand vous êtes déjà présent. Une fois connecté, ouvrez Plus et appuyez sur Pointer l'arrivée ou le départ. Si votre emplacement exige de pointer avant de vendre, la caisse dit Pointez d'abord jusqu'à ce que vous le fassiez, et de nouveau après votre départ. Le pointage fonctionne hors ligne : la caisse garde l'heure à laquelle vous avez appuyé et l'envoie au retour en ligne, et votre pointage dans l'ERP affiche l'heure de la caisse.",
+          "words": [
+            "pointer l'arrivée",
+            "pointer le départ",
+            "pointage",
+            "feuille de temps",
+            "début de poste",
+            "badger"
+          ]
+        },
+        {
+          "key": "till-quick-keys-setup",
+          "question": "Configurer les touches rapides d'une caisse",
+          "answer": "Ouvrez Canaux de vente, ouvrez le canal de la caisse, puis Point de vente et Touches rapides. Ajoutez des pages (jusqu'à 12), donnez un nom à chacune, et ajoutez des boutons (jusqu'à 48 par page) : choisissez l'article, un libellé court facultatif et une couleur, et faites glisser les boutons dans l'ordre voulu. Un emplacement peut avoir ses propres pages ; un emplacement qui n'en a pas utilise celles du canal. Vous avez besoin du droit de gérer les touches rapides. Les caisses prennent le changement à leur prochaine actualisation.",
+          "words": [
+            "touches rapides",
+            "pages",
+            "boutons",
+            "couleur",
+            "libellé",
+            "glisser",
+            "emplacement"
+          ]
+        },
+        {
+          "key": "till-no-receipt-setup",
+          "question": "Autoriser les retours sans reçu",
+          "answer": "Ouvrez Canaux de vente, ouvrez le canal de la caisse, puis les Paramètres du point de vente, à côté de Délai de retour. Activez Retours sans reçu, choisissez si les remboursements en espèces sont autorisés, et fixez au besoin le montant maximal qu'une caisse peut reprendre sans superviseur. Ouvrez ensuite chaque caissier dans Personnel et cochez Peut reprendre sans reçu pour ceux qui le peuvent. Désactivé par défaut.",
+          "words": [
+            "retours sans reçu",
+            "sans reçu",
+            "remboursement en espèces",
+            "limite",
+            "droit du caissier",
+            "superviseur"
+          ]
+        },
+        {
+          "key": "till-coupon-limits",
+          "question": "Limiter le nombre d'utilisations d'un bon de réduction",
+          "answer": "Ouvrez Règles de prix, ouvrez la promotion, et fixez Utilisations maximum et Utilisations maximum par client ; laissez-les vides pour ne mettre aucune limite. La promotion affiche Utilisé N fois. Un code épuisé est refusé en caisse avec un court motif, et une vente qui a utilisé un code que le bureau n'accepte plus est conservée mais listée pour qu'un responsable la regarde. Retourner une vente ne rend pas d'utilisation.",
+          "words": [
+            "bon de réduction",
+            "promotion",
+            "utilisations maximum",
+            "par client",
+            "épuisé",
+            "utilisations"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "till-not-for-sale",
+          "symptom": "Des articles affichent « Pas à vendre » en caisse",
+          "cause": "Le canal de la caisse ne vend que ce que ses règles d'assortiment retiennent. Un article qu'aucune règle ne retient n'est pas à vendre là, même s'il est en stock.",
+          "steps": [
+            {
+              "lead": "Ouvrez Canaux de vente",
+              "rest": "et ouvrez le canal de la caisse.",
+              "see": "La page du canal, avec ses onglets sur le côté."
+            },
+            {
+              "lead": "Ouvrez Assortiment",
+              "rest": "et ajoutez une règle qui retient l'article : son type et sa catégorie, une étiquette, ou l'article lui-même.",
+              "see": "Sous les règles, l'article figure avec le prix auquel il se vendra."
+            },
+            {
+              "lead": "Rouvrez la caisse",
+              "rest": "",
+              "see": "L'article est à vendre, ou affiche ce dont il a encore besoin : un prix ou du stock."
+            }
+          ],
+          "words": [
+            "pas à vendre en caisse",
+            "article indisponible au point de vente",
+            "impossible de vendre l'article",
+            "article grisé en caisse"
+          ]
+        },
+        {
+          "key": "till-no-price",
+          "symptom": "Des articles affichent « Pas de prix » en caisse",
+          "cause": "La caisse vend au prix de la grille tarifaire de son emplacement. Un article sans prix à cet endroit ne peut pas être vendu, et la caisse affiche Pas de prix.",
+          "steps": [
+            {
+              "lead": "Ouvrez Grilles tarifaires",
+              "rest": "et ouvrez la grille de l'emplacement de la caisse.",
+              "see": "Les articles qu'elle tarife, avec leurs prix."
+            },
+            {
+              "lead": "Ajoutez l'article",
+              "rest": "avec son prix, et enregistrez.",
+              "see": "L'article figure avec son prix."
+            },
+            {
+              "lead": "Rouvrez la caisse",
+              "rest": "",
+              "see": "L'article affiche son prix."
+            }
+          ],
+          "words": [
+            "pas de prix en caisse",
+            "prix manquant au point de vente",
+            "l'article n'a pas de prix"
+          ]
+        },
+        {
+          "key": "till-sold-out",
+          "symptom": "Des articles affichent « Épuisé » en caisse",
+          "cause": "Une caisse ne vend que ce que détient son emplacement, dans les types de stock à partir desquels son canal vend, moins tout stock de sécurité et dans la limite de la part du canal. S'il n'y a rien, l'article affiche Épuisé, même si un autre emplacement l'a.",
+          "steps": [
+            {
+              "lead": "Ouvrez Canaux de vente",
+              "rest": "et ouvrez le canal de la caisse, puis Disponibilité.",
+              "see": "Chaque article qu'il vend, avec ce que détiennent ses emplacements et ce que le canal peut vendre maintenant."
+            },
+            {
+              "lead": "Faites arriver du stock à cet emplacement :",
+              "rest": "réceptionnez des marchandises, ou déplacez du stock depuis un autre emplacement par un transfert.",
+              "see": "Le stock de l'emplacement augmente dès que la réception ou le transfert est terminé."
+            },
+            {
+              "lead": "Vérifiez les paramètres du canal",
+              "rest": "si le stock est là mais n'est toujours pas proposé : les types de stock à partir desquels il vend, le stock de sécurité et sa part.",
+              "see": "Disponibilité montre que l'article peut être vendu."
+            }
+          ],
+          "words": [
+            "épuisé en caisse",
+            "articles épuisés au point de vente",
+            "rupture en caisse alors que j'ai du stock",
+            "tout est épuisé"
+          ]
+        },
+        {
+          "key": "till-shows-restaurant",
+          "symptom": "La caisse d'un magasin affiche des tables, des additions ou une cuisine",
+          "cause": "La caisse est une caisse de restaurant. Avant les types de caisse, toute caisse d'un emplacement où le pack restaurant est activé affichait la salle.",
+          "steps": [
+            {
+              "lead": "Ouvrez Canaux de vente",
+              "rest": "et ouvrez le canal de la caisse, puis Caisses.",
+              "see": "Chaque caisse avec son Type : Caisse de magasin ou Restaurant."
+            },
+            {
+              "lead": "Ouvrez les Actions de la caisse",
+              "rest": "et choisissez En faire une caisse de magasin.",
+              "see": "Le Type indique Caisse de magasin ; en moins d'une minute la caisse n'affiche plus ni salle, ni additions, ni cuisine."
+            }
+          ]
+        },
+        {
+          "key": "till-restaurant-not-set-up",
+          "symptom": "Une caisse de restaurant affiche « Aucun restaurant configuré »",
+          "cause": "La caisse est une caisse de restaurant, mais son emplacement n'a pas encore de salle ni de menu, ou le pack restaurant y est désactivé.",
+          "steps": [
+            {
+              "lead": "Choisissez Dessiner la salle",
+              "rest": "à côté du message, et dessinez les tables de l'emplacement, ou ajoutez un menu pour l'emplacement.",
+              "see": "Le message disparaît dès que l'emplacement a une salle ou un menu."
+            },
+            {
+              "lead": "Ou, si la caisse ne vend qu'au comptoir,",
+              "rest": "ouvrez ses Actions et choisissez En faire une caisse de magasin.",
+              "see": "Le Type indique Caisse de magasin et le message disparaît."
+            }
+          ]
+        },
+        {
+          "key": "till-saved-sale-not-on-other-till",
+          "symptom": "Une vente enregistrée n'apparaît pas sur une autre caisse",
+          "cause": "L'autre caisse est à un autre emplacement, ou la caisse qui l'a enregistrée est hors ligne, donc la vente n'a pas encore été partagée.",
+          "steps": [
+            {
+              "lead": "Sur la caisse qui l'a enregistrée, ouvrez Ventes enregistrées",
+              "rest": "depuis le menu.",
+              "see": "La vente affiche Pas encore envoyée tant que cette caisse est hors ligne ; elle est partagée dès que la caisse est de nouveau en ligne."
+            },
+            {
+              "lead": "Ouvrez Canaux de vente",
+              "rest": "et ouvrez le canal, puis Caisses.",
+              "see": "Chaque caisse avec son emplacement. Les ventes enregistrées ne sont partagées qu'entre caisses du même emplacement."
+            }
+          ]
+        },
+        {
+          "key": "till-layby-not-held",
+          "symptom": "Une mise de côté existe mais sa marchandise n'a pas été mise de côté",
+          "cause": "La mise de côté a été faite hors ligne, ou le rayon en détenait moins que ce que le client avait choisi au moment où elle est parvenue à l'ERP. L'accord et l'acompte tiennent ; la marchandise n'est pas réservée.",
+          "steps": [
+            {
+              "lead": "Ouvrez les anomalies de synchronisation",
+              "rest": "du canal et trouvez l'entrée Stock de mise de côté non réservé.",
+              "see": "Elle nomme la mise de côté et la quantité de chaque article qui a pu être réservée."
+            },
+            {
+              "lead": "Comptez le stock",
+              "rest": "à l'emplacement, ou déplacez-y la marchandise.",
+              "see": "Le rayon affiche assez pour la mise de côté."
+            },
+            {
+              "lead": "Marquez l'entrée comme acceptée",
+              "rest": "une fois la marchandise en sécurité pour le client.",
+              "see": "L'entrée quitte la liste des anomalies ouvertes."
+            }
+          ],
+          "words": [
+            "marchandise de mise de côté non réservée",
+            "stock de mise de côté",
+            "marchandise vendue depuis une mise de côté"
+          ]
+        },
+        {
+          "key": "till-ask-for-it-refused",
+          "symptom": "Le demander est grisé ou refusé en caisse",
+          "cause": "La caisse est hors ligne, la caisse n'a pas d'emplacement, ou le caissier n'a pas de connexion ou a un rôle qui n'a pas le droit de demander.",
+          "steps": [
+            {
+              "lead": "Vérifiez que la caisse est en ligne",
+              "rest": "en haut de l'écran de vente.",
+              "see": "Le demander refonctionne dès que la caisse est de nouveau en ligne."
+            },
+            {
+              "lead": "Ouvrez Canaux de vente",
+              "rest": "puis les Caisses du canal, et donnez un emplacement à la caisse.",
+              "see": "La caisse affiche le nom de son emplacement."
+            },
+            {
+              "lead": "Ouvrez le caissier dans Personnel",
+              "rest": "et assurez-vous qu'il peut se connecter et qu'il a, à l'emplacement, un rôle qui peut demander du stock ou des prix.",
+              "see": "Le demander envoie, et affiche le numéro de la demande."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "page": "/pricing",
+      "purpose": "Qui paie quoi, et quand : les règles qui fixent un prix.",
+      "covers": [
+        "pricing/agreements",
+        "pricing/agreements/:id",
+        "pricing/books",
+        "pricing/check",
+        "pricing/commitments",
+        "pricing/offers",
+        "pricing/overview",
+        "pricing/promotions",
+        "pricing/rebates",
+        "pricing/reports",
+        "pricing/tiers",
+        "pricing/tiers/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-not-what-expected",
+          "symptom": "Le prix sur un document n'est pas celui que j'attendais",
+          "cause": "Un prix vient de la grille tarifaire de l'emplacement du document, puis des règles comme les paliers, les promotions et les contrats de ce client le modifient. La première règle qui s'applique l'emporte.",
+          "steps": [
+            {
+              "lead": "Ouvrez Règles de prix",
+              "rest": "et utilisez la vérification de prix pour le client, l'article et l'emplacement.",
+              "see": "Le prix, et la règle qui l'a donné."
+            },
+            {
+              "lead": "Ouvrez la règle nommée",
+              "rest": "et changez ses dates, son client ou son montant s'ils sont faux.",
+              "see": "La règle affiche votre changement."
+            },
+            {
+              "lead": "Rouvrez le document",
+              "rest": "et retarifez la ligne.",
+              "see": "La ligne affiche le prix que la vérification a donné."
+            }
+          ],
+          "words": [
+            "prix incorrect",
+            "prix différent",
+            "promotion non appliquée",
+            "prix client non utilisé"
+          ]
+        },
+        {
+          "key": "price-book-no-rules",
+          "symptom": "Ma grille tarifaire ne tarife rien",
+          "cause": "Une grille tarifaire sans règles ne tarife rien, et une grille en vigueur a besoin d'au moins une règle. Une grille en vigueur garde sa devise, et les prix ne sont jamais convertis.",
+          "steps": [
+            {
+              "lead": "Ouvrez la grille tarifaire",
+              "rest": "et ajoutez une règle.",
+              "see": "La règle figure dans la liste."
+            },
+            {
+              "lead": "Mettez-la en vigueur",
+              "rest": "quand elle a une règle et que ses dates sont justes.",
+              "see": "La grille s'affiche comme en vigueur."
+            },
+            {
+              "lead": "Copiez-la dans une nouvelle grille",
+              "rest": "si vous avez besoin d'une autre devise.",
+              "see": "Une nouvelle grille dans cette devise."
+            }
+          ],
+          "words": [
+            "grille tarifaire vide",
+            "grille tarifaire pas en vigueur",
+            "grille terminée"
+          ]
+        },
+        {
+          "key": "agreement-approval",
+          "symptom": "Un contrat client reste en attente",
+          "cause": "Une personne autre que celle qui a rédigé, envoyé ou possède le contrat doit l'approuver, et le propriétaire ne peut pas être l'approbateur. Il est tranché dans la boîte des approbations, où sa politique dit qui.",
+          "steps": [
+            {
+              "lead": "Ouvrez le contrat",
+              "rest": "et lisez son statut et l'approbateur nommé.",
+              "see": "En attente d'approbation, avec la personne qui décide."
+            },
+            {
+              "lead": "Demandez à cette personne",
+              "rest": "de trancher dans la boîte des approbations.",
+              "see": "Le contrat s'affiche comme en vigueur, ou renvoyé avec un motif."
+            }
+          ],
+          "words": [
+            "contrat en attente",
+            "remise de fin d'année en attente d'approbation",
+            "régularisation en attente"
+          ]
+        },
+        {
+          "key": "offer-not-applied",
+          "symptom": "Une caisse n'applique pas mon offre",
+          "cause": "Une offre ne s'applique que lorsqu'elle est activée, dans ses dates, ses jours et ses heures, aux emplacements et aux caisses qu'elle nomme, et aux articles ou aux catégories qu'elle nomme. Quand deux offres conviennent à la même ligne, celle dont la priorité est la plus haute l'emporte.",
+          "steps": [
+            {
+              "lead": "Ouvrez Règles de prix › Offres",
+              "rest": "et ouvrez l'offre.",
+              "see": "Elle affiche Activée, ses dates, ses jours, ses emplacements et ses caisses."
+            },
+            {
+              "lead": "Vérifiez à quoi elle s'applique",
+              "rest": "et ajoutez l'article ou sa catégorie s'il manque.",
+              "see": "L'article figure sous S'applique à."
+            },
+            {
+              "lead": "Attendez la mise à jour de la caisse",
+              "rest": "ou déconnectez-vous puis reconnectez-vous sur la caisse.",
+              "see": "La prochaine vente de cet article affiche l'offre."
+            }
+          ],
+          "words": [
+            "l'offre ne fonctionne pas",
+            "remise non appliquée",
+            "promotion absente en caisse"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "make-an-offer",
+          "question": "Créer une offre que les caisses appliquent toutes seules",
+          "answer": "Règles de prix › Offres › Nouvelle offre : nommez-la, choisissez ce qu'elle fait (pourcentage de remise, remise d'un montant, articles offerts ou moins chers à l'achat de quelques-uns, prix de lot, ou remise à partir d'un montant dépensé), les articles ou les catégories auxquels elle s'applique, les jours et les heures, les emplacements et les caisses, et sa priorité. Enregistrez-la et activez-la. Les caisses la prennent à leur prochaine mise à jour et l'appliquent à chaque vente qui y répond ; le panier affiche l'offre sous la ligne et dans les totaux. Désactiver l'arrête sans la perdre.",
+          "words": [
+            "offre",
+            "offres",
+            "remise automatique",
+            "un acheté un offert",
+            "lot",
+            "happy hour",
+            "dépensez et économisez",
+            "promotion en caisse"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/tax",
+      "purpose": "Les taxes que vous facturez et comment chacune se calcule.",
+      "covers": [
+        "tax/categories",
+        "tax/certificates",
+        "tax/changes",
+        "tax/filings",
+        "tax/groups",
+        "tax/locations",
+        "tax/parties",
+        "tax/presets",
+        "tax/registrations",
+        "tax/return",
+        "tax/rules",
+        "tax/taxes",
+        "tax/test",
+        "tax/withholding"
+      ],
+      "questions": [
+        {
+          "key": "vat-setup",
+          "question": "Configurer la TVA et les autres taxes",
+          "answer": "Taxes : choisissez les taxes et les taux de votre pays ; chaque ligne peut porter plus d'une taxe, et la déclaration de TVA est calculée pour vous.",
+          "words": [
+            "tva",
+            "taxe",
+            "retenue à la source",
+            "taux",
+            "7.5"
+          ]
+        },
+        {
+          "key": "business-settings-tax-question",
+          "question": "Dire à Clafina si vous facturez une taxe",
+          "answer": "Paramètres de l'entreprise › Taxes : répondez à Facturez-vous une taxe sur ce que vous vendez ? Sur Oui, choisissez Comment la taxe fonctionne pour vous, ajoutez un Numéro fiscal si vous en avez un et appuyez sur Configurer la taxe ; la page liste ensuite ce qui a changé. Sur Non, rien ne change et vous pourrez la configurer plus tard.",
+          "words": [
+            "tva",
+            "numéro fiscal",
+            "est-ce que je facture une taxe",
+            "codes de taxe",
+            "règles de taxe",
+            "configurer la taxe",
+            "nif"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-not-charged",
+          "symptom": "La taxe n'est pas facturée sur une vente, ou son montant est faux",
+          "cause": "Chaque article a une catégorie de taxe, et les règles de taxe décident du groupe de taxes selon le client, l'article et l'emplacement. Un client exonéré, ou un article sans catégorie, peut changer ce qui est facturé.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'article",
+              "rest": "et vérifiez sa catégorie de taxe.",
+              "see": "La catégorie."
+            },
+            {
+              "lead": "Ouvrez Règles de taxe",
+              "rest": "et vérifiez la règle pour le client et l'emplacement.",
+              "see": "Le groupe de taxes que cette règle facture."
+            },
+            {
+              "lead": "Ouvrez le client",
+              "rest": "et cherchez une exonération.",
+              "see": "Toute exonération et ses dates."
+            }
+          ],
+          "words": [
+            "tva manquante",
+            "pas de taxe sur la facture",
+            "mauvais taux de taxe"
+          ]
+        },
+        {
+          "key": "tax-override-approval",
+          "symptom": "Retirer la taxe d'une ligne demande une approbation",
+          "cause": "Retirer la taxe d'une ligne sur laquelle les règles la facturent demande l'autorisation d'exonérer, et vos paramètres peuvent exiger une approbation pour chaque changement. Une approbation couvre un changement, pour un client, un article et une taxe, et ne peut servir qu'une fois.",
+          "steps": [
+            {
+              "lead": "Demandez l'approbation",
+              "rest": "pour ce changement, en nommant l'article.",
+              "see": "La demande attend un approbateur."
+            },
+            {
+              "lead": "Attendez qu'elle soit approuvée,",
+              "rest": "puis enregistrez la ligne avec le changement.",
+              "see": "La ligne est enregistrée sans la taxe."
+            },
+            {
+              "lead": "Demandez de nouveau",
+              "rest": "si le message dit que l'approbation concerne un autre changement ou a déjà servi.",
+              "see": "Une nouvelle demande pour ce changement."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "exonérer une ligne",
+            "retirer la taxe d'une ligne",
+            "avertissement de taxe"
+          ]
+        },
+        {
+          "key": "tax-rule-preset",
+          "symptom": "Je ne peux pas modifier une règle de taxe fournie avec mon pays",
+          "cause": "Une règle d'un préréglage de pays peut être désactivée ou recevoir une autre priorité, pas être réécrite. Pour la modifier, faites d'abord votre propre copie.",
+          "steps": [
+            {
+              "lead": "Ouvrez la règle",
+              "rest": "et choisissez de la personnaliser.",
+              "see": "Une copie que vous pouvez modifier."
+            },
+            {
+              "lead": "Modifiez la copie",
+              "rest": "et désactivez l'original.",
+              "see": "Seule votre règle s'applique."
+            }
+          ],
+          "words": [
+            "règle préréglée verrouillée",
+            "modifier une règle de taxe"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/discount-policies",
+      "purpose": "Jusqu'où une remise peut aller, et quand un approbateur tranche.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "discount-over-limit",
+          "symptom": "Une remise dépasse ma limite, ou le document attend une approbation",
+          "cause": "Une remise au-delà de la limite de la politique attend l'approbateur que la politique nomme. Si aucune politique d'approbation ne la couvre, le document est refusé avec un message qui demande d'en ajouter une.",
+          "steps": [
+            {
+              "lead": "Ouvrez Politiques de remise",
+              "rest": "et lisez la limite et la personne qui approuve au-delà.",
+              "see": "La limite et l'approbateur."
+            },
+            {
+              "lead": "Demandez à l'approbateur de trancher",
+              "rest": "dans la boîte des approbations, ou baissez la remise.",
+              "see": "Le document est approuvé, ou la remise respecte la limite."
+            },
+            {
+              "lead": "Ouvrez Approbations et ses politiques",
+              "rest": "pour ajouter une politique si le message dit qu'aucune ne la couvre.",
+              "see": "La politique figure dans la liste."
+            }
+          ],
+          "words": [
+            "la remise demande une approbation",
+            "remise trop élevée",
+            "remise refusée"
+          ]
+        },
+        {
+          "key": "discount-policy-wrong",
+          "symptom": "Ma politique de remise ne s'enregistre pas",
+          "cause": "Une politique a besoin d'une limite ou d'un seuil au-delà duquel un approbateur tranche. Une limite ne peut pas dépasser un prix plein, un seuil d'approbation au-dessus de la limite ne s'applique jamais, et les quantités doivent aller de la plus petite à la plus grande.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "pour la règle qui est fausse.",
+              "see": "La règle est nommée."
+            },
+            {
+              "lead": "Corrigez la limite,",
+              "rest": "le seuil d'approbation ou les quantités.",
+              "see": "La règle est en ordre."
+            },
+            {
+              "lead": "Enregistrez-la.",
+              "rest": "",
+              "see": "La politique est enregistrée."
+            }
+          ],
+          "words": [
+            "impossible d'enregistrer la politique de remise",
+            "l'approbation au-dessus ne s'applique jamais"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/laybys",
+      "purpose": "La marchandise mise de côté pendant que le client paie en plusieurs fois : qui, quelle marchandise, ce qui est payé et quand le reste est dû.",
+      "covers": [
+        "sales/laybys/:id"
+      ],
+      "questions": [
+        {
+          "key": "office-layby",
+          "question": "Suivre une mise de côté depuis le back-office",
+          "answer": "Vendre › Ventes › Mises de côté liste chaque mise de côté faite par les caisses, avec son client, son emplacement, ce qui est payé et quand le reste est dû ; filtrez par statut ou retrouvez-en une par son numéro. Ouvrez-en une pour voir sa marchandise et chaque paiement. Avec le droit de gérer les mises de côté, vous pouvez déplacer son jour d'échéance ou l'annuler : la page montre les frais et ce qui revient au client, et la marchandise retourne en rayon.",
+          "words": [
+            "mise de côté",
+            "mises de côté",
+            "réservation avec acompte",
+            "liste des mises de côté",
+            "échéance",
+            "annuler une mise de côté",
+            "prolonger une mise de côté"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    }
+  ]
+}

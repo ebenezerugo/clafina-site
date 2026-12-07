@@ -1,0 +1,1260 @@
+{
+  "kind": "help-manual",
+  "module": "farm",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/farm/home",
+      "purpose": "Campagnes, animaux, travaux et météo, et ce qui demande une décision aujourd'hui.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "farm-home-empty",
+          "symptom": "L'accueil de la ferme indique qu'il n'y a encore rien à afficher",
+          "cause": "L'accueil montre ce que contient la ferme : campagnes, animaux, travaux et météo. Une ferme qui n'en a encore aucun n'a rien à afficher.",
+          "steps": [
+            {
+              "lead": "Ouvrez Campagnes",
+              "rest": "et appuyez sur Démarrer une campagne.",
+              "see": "Les étapes de la campagne deviennent des tâches."
+            },
+            {
+              "lead": "Revenez à l'Accueil.",
+              "rest": "",
+              "see": "La campagne et son travail s'affichent."
+            }
+          ],
+          "words": [
+            "accueil de la ferme vide",
+            "rien sur le tableau de bord de la ferme"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/fields",
+      "purpose": "Chaque parcelle sur la carte, colorée selon ce que vous voulez voir.",
+      "covers": [
+        "farm/fields/:id"
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "field-not-on-map",
+          "symptom": "Une parcelle est dans la liste mais pas sur la carte",
+          "cause": "Une parcelle n'est sur la carte que si elle a une limite.",
+          "steps": [
+            {
+              "lead": "Ouvrez la parcelle",
+              "rest": "depuis la liste.",
+              "see": "La carte Limite indique Pas encore de limite."
+            },
+            {
+              "lead": "Appuyez sur Tracer la limite",
+              "rest": "et choisissez Dessiner sur la carte.",
+              "see": "La carte, avec une indication : cliquez sur le premier angle de la parcelle."
+            },
+            {
+              "lead": "Cliquez sur chaque angle dans l'ordre,",
+              "rest": "puis cliquez de nouveau sur le premier angle pour terminer, et appuyez sur Enregistrer la limite.",
+              "see": "La surface dessinée à côté de la surface du titre foncier."
+            },
+            {
+              "lead": "Rouvrez la carte.",
+              "rest": "",
+              "see": "La parcelle y est dessinée."
+            }
+          ],
+          "words": [
+            "parcelle absente de la carte",
+            "pas de limite",
+            "carte vide",
+            "dessiner une parcelle"
+          ]
+        },
+        {
+          "key": "field-boundary-ways",
+          "symptom": "Je ne sais pas quelle méthode utiliser pour tracer la limite",
+          "cause": "Tracer la limite propose trois méthodes. Dessiner sur la carte quand vous voyez le bord de la parcelle sur la carte. La parcourir quand vous êtes sur la parcelle. Importer un fichier de carte quand vous avez déjà le contour d'un autre outil de cartographie ou d'un géomètre.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Tracer la limite,",
+              "rest": "ou sur Modifier la limite pour une parcelle qui en a une.",
+              "see": "Trois méthodes, chacune avec une ligne sur son usage."
+            },
+            {
+              "lead": "Dessiner sur la carte :",
+              "rest": "cliquez sur chaque angle ; la surface s'affiche à partir du troisième angle. Annuler reprend le dernier angle et Effacer recommence.",
+              "see": "La forme se remplit au fur et à mesure."
+            },
+            {
+              "lead": "La parcourir avec le téléphone :",
+              "rest": "placez-vous à chaque angle et appuyez sur Ajouter ma position, ou ouvrez Coller des coordonnées et collez une latitude, longitude par ligne, comme 6.96620, 3.67920.",
+              "see": "Les angles sur la carte et la surface à ce stade."
+            },
+            {
+              "lead": "Importer un fichier de carte :",
+              "rest": "choisissez un fichier GeoJSON (.geojson, .json) ou KML (.kml) contenant le contour de la parcelle.",
+              "see": "Le contour sur la carte et sa surface, avant l'enregistrement."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer la limite.",
+              "rest": "",
+              "see": "La surface dessinée à côté de la surface du titre foncier."
+            }
+          ],
+          "words": [
+            "dessiner la limite",
+            "parcourir la limite",
+            "importer une limite",
+            "kml",
+            "geojson",
+            "points gps",
+            "marquer le bord de la parcelle",
+            "comment dessiner une parcelle"
+          ]
+        },
+        {
+          "key": "field-area-against-title",
+          "symptom": "La surface dessinée n'est pas celle du titre foncier",
+          "cause": "La carte Limite compare la surface que vous avez tracée à celle du titre foncier ou du bail, toutes deux à une décimale. La ligne passe à l'orange seulement si elles diffèrent de plus d'un vingtième de celle du titre.",
+          "steps": [
+            {
+              "lead": "Vérifiez les angles",
+              "rest": "avec Modifier la limite : un angle cliqué hors du bord de la parcelle ajoute ou retire de la surface.",
+              "see": "La surface se met à jour quand vous déplacez les angles."
+            },
+            {
+              "lead": "Ou corrigez la surface du titre",
+              "rest": "avec Modifier les détails, si le chiffre du titre a été mal saisi.",
+              "see": "Les deux chiffres concordent."
+            }
+          ],
+          "words": [
+            "la surface ne correspond pas au titre",
+            "plus grande que le titre",
+            "plus petite que le titre",
+            "hectares erronés"
+          ]
+        },
+        {
+          "key": "field-boundary-input-refused",
+          "symptom": "Les points collés, ma position ou le fichier ne sont pas acceptés",
+          "cause": "Chaque ligne collée doit être un couple latitude, longitude ; votre position exige l'autorisation du navigateur ; un fichier doit être un GeoJSON ou un KML contenant exactement un contour de parcelle.",
+          "steps": [
+            {
+              "lead": "Lisez la ligne sous la zone :",
+              "rest": "elle nomme la première ligne qui n'est pas un couple latitude, longitude. Corrigez ou supprimez cette ligne.",
+              "see": "Combien de points ont été lus."
+            },
+            {
+              "lead": "Autorisez la localisation",
+              "rest": "pour Clafina dans le navigateur, ou collez plutôt les points.",
+              "see": "Ajouter ma position ajoute un angle."
+            },
+            {
+              "lead": "Pour un fichier,",
+              "rest": "exportez seulement cette parcelle depuis votre outil de cartographie, en GeoJSON ou en KML.",
+              "see": "Le contour s'affiche sur la carte avant l'enregistrement."
+            }
+          ],
+          "words": [
+            "coordonnées collées refusées",
+            "position illisible",
+            "fichier refusé",
+            "pas de contour de parcelle dans le fichier",
+            "shapefile"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/tasks",
+      "purpose": "Ce que chaque équipe doit faire et, pour le travail terminé, qui a travaillé, combien, et ce que chacun a gagné.",
+      "covers": [
+        "farm/tasks/:id",
+        "farm/tasks/pay-lines",
+        "farm/tasks/types"
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "work-no-pay-line",
+          "symptom": "Le travail que j'ai saisi n'a pas de ligne de paie",
+          "cause": "Les lignes de paie sont créées quand le travail est validé. Jusque-là, il est saisi mais en attente.",
+          "steps": [
+            {
+              "lead": "Ouvrez la tâche",
+              "rest": "et regardez le travail saisi.",
+              "see": "Les jours, heures ou pièces de chaque personne, en attente de validation."
+            },
+            {
+              "lead": "Appuyez sur Valider le travail.",
+              "rest": "",
+              "see": "La main-d'œuvre est imputée à la campagne et les lignes de paie apparaissent sous Lignes de paie."
+            }
+          ],
+          "words": [
+            "lignes de paie manquantes",
+            "paie à la pièce absente",
+            "travail non validé",
+            "travail de la ferme absent de la paie"
+          ]
+        },
+        {
+          "key": "task-wont-cancel",
+          "symptom": "Une tâche ne peut pas être annulée",
+          "cause": "Dès que du travail est saisi sur une tâche, elle se termine au lieu d'être annulée.",
+          "steps": [
+            {
+              "lead": "Ouvrez la tâche",
+              "rest": "et terminez-la.",
+              "see": "Elle s'affiche comme terminée, travail compté."
+            },
+            {
+              "lead": "N'annulez qu'une tâche sans travail saisi.",
+              "rest": "",
+              "see": "Une telle tâche peut être annulée."
+            }
+          ],
+          "words": [
+            "annuler une tâche de la ferme",
+            "tâche bloquée"
+          ]
+        },
+        {
+          "key": "farm-page-not-read",
+          "symptom": "La page indique qu'elle n'a pas pu être lue",
+          "cause": "Clafina n'a pas répondu, donc rien sur la page n'a pu être lu. Si plusieurs parties échouent pour la même raison, c'est dit une seule fois, avec un seul Réessayer. Les lignes lues plus tôt restent à l'écran.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Réessayer",
+              "rest": "sur la ligne en haut de la page.",
+              "see": "Chaque partie de la page est relue."
+            },
+            {
+              "lead": "Si cela échoue encore,",
+              "rest": "vérifiez votre connexion et réessayez dans une minute.",
+              "see": "Les chiffres et les lignes reviennent."
+            }
+          ],
+          "words": [
+            "n'a pas pu être lue",
+            "la page ne charge pas",
+            "réessayer",
+            "affiche ce qui a été lu plus tôt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/calendar",
+      "purpose": "Planifiez et suivez le travail de chaque parcelle jour par jour : ce qui est prévu, en cours, terminé ou en retard, qui s'en charge, et la météo qu'il rencontre.",
+      "lastChecked": "2026-12-06",
+      "questions": [
+        {
+          "key": "calendar-plan-work",
+          "question": "Planifier un travail sur une parcelle pour un jour",
+          "answer": "Appuyez sur un jour vide dans la ligne de la parcelle, ou sur Planifier un travail en haut.",
+          "steps": [
+            {
+              "lead": "Appuyez sur un jour vide",
+              "rest": " dans la ligne de la parcelle (sur un téléphone, appuyez sur Planifier un travail en haut)."
+            },
+            {
+              "lead": "Nouvelle tâche s'ouvre",
+              "rest": " avec cette parcelle et ce jour déjà renseignés. Indiquez ce qui doit être fait et comment c'est payé."
+            },
+            {
+              "lead": "Appuyez sur Créer la tâche",
+              "rest": ". Elle se place sur ses jours dans le calendrier."
+            }
+          ],
+          "words": [
+            "planifier un travail",
+            "nouvelle tâche",
+            "programmer un travail",
+            "ajouter une tâche au calendrier"
+          ]
+        },
+        {
+          "key": "calendar-open-task",
+          "question": "Voir ou modifier une tâche depuis le calendrier",
+          "answer": "Posez le pointeur sur le nom d'une tâche pour un aperçu, ou appuyez sur la tâche pour l'ouvrir à côté du calendrier.",
+          "steps": [
+            {
+              "lead": "Posez le pointeur sur le nom de la tâche",
+              "rest": " pour un aperçu : son état, sa parcelle et ses dates."
+            },
+            {
+              "lead": "Appuyez sur la tâche",
+              "rest": " pour l'ouvrir à côté du calendrier. Ouvrir en pleine page permet de la modifier."
+            }
+          ],
+          "words": [
+            "détails de la tâche",
+            "modifier la tâche",
+            "ouvrir la tâche"
+          ]
+        },
+        {
+          "key": "calendar-move-around",
+          "question": "Voir une autre semaine, deux semaines ou un mois",
+          "answer": "Utilisez les flèches, Aujourd'hui et la date en haut ; choisissez 1 semaine, 2 semaines ou Mois.",
+          "steps": [
+            {
+              "lead": "Appuyez sur les flèches",
+              "rest": " pour reculer ou avancer, ou choisissez un jour dans la zone de date."
+            },
+            {
+              "lead": "Appuyez sur Aujourd'hui",
+              "rest": " pour revenir à cette semaine."
+            },
+            {
+              "lead": "Choisissez 1 semaine, 2 semaines ou Mois",
+              "rest": " pour la durée affichée."
+            }
+          ],
+          "words": [
+            "semaine suivante",
+            "mois dernier",
+            "vue mensuelle",
+            "aller à une date"
+          ]
+        },
+        {
+          "key": "calendar-by-team",
+          "question": "Voir le travail de chaque équipe",
+          "answer": "Appuyez sur Par équipe. Chaque ligne est une équipe, et chaque tâche indique sa parcelle.",
+          "words": [
+            "planning des équipes",
+            "équipe",
+            "qui travaille"
+          ]
+        },
+        {
+          "key": "calendar-find-late",
+          "question": "Trouver le travail en retard ou en conflit",
+          "answer": "Appuyez sur En retard ou Conflits au-dessus du calendrier pour n'afficher que ce travail. À traiter, sous le calendrier, liste chacun d'eux.",
+          "words": [
+            "en retard",
+            "travail en retard",
+            "réservé deux fois",
+            "conflit",
+            "chevauchement"
+          ]
+        },
+        {
+          "key": "calendar-move-spray",
+          "question": "Décaler un traitement qui rencontre la pluie",
+          "answer": "Sous À traiter, appuyez sur Passer à à côté du traitement. Il passe au jour sec le plus proche dans les prévisions.",
+          "words": [
+            "pluie",
+            "traitement",
+            "météo",
+            "reprogrammer un traitement"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Prévu",
+          "meaning": "Un travail qui n'a pas commencé. Son bloc a un trait en pointillés."
+        },
+        {
+          "word": "En cours",
+          "meaning": "Un travail qui a commencé et n'est pas terminé."
+        },
+        {
+          "word": "Terminé",
+          "meaning": "Un travail fini. Son bloc est vert."
+        },
+        {
+          "word": "En retard",
+          "meaning": "Un travail pas terminé à son dernier jour. Son bloc est rouge et il est listé sous À traiter."
+        },
+        {
+          "word": "Conflits",
+          "meaning": "Deux tâches non terminées sur la même parcelle, ou pour la même équipe, aux mêmes jours."
+        },
+        {
+          "word": "Pas de traitement",
+          "meaning": "L'icône de pulvérisation sous la météo d'un jour : de la pluie est prévue trop tôt après pour qu'un traitement serve à quelque chose."
+        },
+        {
+          "word": "Flèches sur un bloc",
+          "meaning": "Le travail a commencé avant les jours affichés, ou se poursuit après."
+        }
+      ],
+      "troubles": [
+        {
+          "key": "calendar-empty",
+          "symptom": "Rien n'est planifié dans le calendrier",
+          "cause": "Le calendrier affiche des tâches. Elles viennent du plan d'une campagne ou de tâches que vous créez.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Planifier un travail",
+              "rest": " en haut, ou dans le calendrier vide.",
+              "see": "Nouvelle tâche s'ouvre ; la tâche se place sur ses jours."
+            },
+            {
+              "lead": "Ou démarrez une campagne",
+              "rest": " depuis Campagnes, avec un plan de culture.",
+              "see": "Ses étapes de travail deviennent des tâches à partir du jour de plantation."
+            }
+          ],
+          "words": [
+            "calendrier vide",
+            "aucun travail planifié",
+            "calendrier de la ferme vide"
+          ]
+        },
+        {
+          "key": "calendar-filtered",
+          "symptom": "Une tâche que j'attends n'est pas dans le calendrier",
+          "cause": "Un type de travail ou un état est choisi au-dessus du calendrier, ou une autre ferme est sélectionnée.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Effacer les filtres",
+              "rest": ", ou choisissez Tous les types de travaux et appuyez de nouveau sur les états choisis.",
+              "see": "Toutes les tâches de ces jours s'affichent."
+            },
+            {
+              "lead": "Choisissez Toutes les fermes",
+              "rest": " dans la zone de la ferme.",
+              "see": "Le travail de chaque ferme que vous pouvez voir s'affiche."
+            }
+          ],
+          "words": [
+            "tâche manquante",
+            "tâche absente",
+            "filtre"
+          ]
+        },
+        {
+          "key": "calendar-no-weather",
+          "symptom": "Aucune météo ne s'affiche dans le calendrier",
+          "cause": "La météo vient de l'endroit où se trouvent les parcelles de la ferme. Une ferme sans parcelle dessinée n'a pas encore de lieu.",
+          "steps": [
+            {
+              "lead": "Dessinez une parcelle",
+              "rest": " dans Parcelles, sur la carte.",
+              "see": "Les prévisions de la ferme s'affichent dans le calendrier en quelques minutes."
+            }
+          ],
+          "words": [
+            "pas de prévisions",
+            "météo absente",
+            "prévision de pluie"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/scouting",
+      "purpose": "Ravageurs, maladies et dégâts signalés depuis la parcelle, sur la carte.",
+      "covers": [
+        "farm/scouting/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "scout-report-draft",
+          "symptom": "Un rapport de dépistage reste en brouillon et n'est pas sur la carte",
+          "cause": "Là où vos paramètres exigent des photos, un rapport reste en brouillon et hors de la carte tant qu'il n'en a pas, et une photo ne compte qu'une fois son envoi terminé.",
+          "steps": [
+            {
+              "lead": "Ouvrez le rapport",
+              "rest": "et ajoutez une photo.",
+              "see": "La photo s'affiche comme prête une fois son envoi terminé."
+            },
+            {
+              "lead": "S'il ne s'est pas terminé,",
+              "rest": "attendez ou ajoutez-la de nouveau avec une connexion stable.",
+              "see": "Le rapport quitte l'état de brouillon et apparaît sur la carte."
+            }
+          ],
+          "codes": [
+            "PHOTO_NOT_ARRIVED"
+          ],
+          "words": [
+            "brouillon de dépistage",
+            "rapport de ravageur absent de la carte",
+            "photo non envoyée"
+          ]
+        },
+        {
+          "key": "scout-cannot-treat",
+          "symptom": "Je ne peux pas affecter un traitement à un rapport",
+          "cause": "Un traitement exige une photo sur le rapport, un produit avec un profil de ferme pour que son délai d'attente soit connu, et un rapport encore ouvert.",
+          "steps": [
+            {
+              "lead": "Ajoutez une photo",
+              "rest": "au rapport s'il n'en a pas.",
+              "see": "Le rapport a une photo."
+            },
+            {
+              "lead": "Donnez un profil au produit",
+              "rest": "avec son délai d'attente et sa dose d'étiquette, depuis les produits sous Intrants appliqués.",
+              "see": "Le produit est proposé sous Traitement."
+            },
+            {
+              "lead": "Choisissez le produit",
+              "rest": "et appuyez sur Vérifier.",
+              "see": "La météo, le délai d'attente par rapport à la récolte prévue, le stock et le coût."
+            }
+          ],
+          "words": [
+            "aucune option de traitement",
+            "le produit n'a pas de profil",
+            "traitement de dépistage bloqué"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/fields/list",
+      "purpose": "La limite de chaque parcelle, son sol et les campagnes qu'elle a portées.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "field-overlap",
+          "symptom": "Enregistrer la limite indique qu'elle en chevauche une autre",
+          "cause": "Les règles de votre ferme peuvent interdire que des parcelles se chevauchent, pour que chaque surface soit comptée une seule fois.",
+          "steps": [
+            {
+              "lead": "Déplacez les points d'angle",
+              "rest": "hors de la parcelle citée.",
+              "see": "L'avertissement de chevauchement disparaît."
+            },
+            {
+              "lead": "Ou, si le chevauchement est réel,",
+              "rest": "dites pourquoi, par exemple une tournière commune, et enregistrez.",
+              "see": "La limite est enregistrée avec le motif au dossier."
+            },
+            {
+              "lead": "Ou autorisez les chevauchements",
+              "rest": "dans les règles de la ferme, sous Paramètres de la ferme.",
+              "see": "Les limites peuvent se chevaucher."
+            }
+          ],
+          "codes": [
+            "FIELD_OVERLAP",
+            "FIELD_OVERLAP_NEEDS_REASON"
+          ],
+          "words": [
+            "chevauchement de limite",
+            "la parcelle en chevauche une autre",
+            "impossible d'enregistrer la limite",
+            "tournière commune"
+          ]
+        },
+        {
+          "key": "field-name-used",
+          "symptom": "Une parcelle portant ce nom existe déjà",
+          "cause": "Chaque parcelle d'une ferme a son propre nom.",
+          "steps": [
+            {
+              "lead": "Cherchez dans la liste",
+              "rest": "le nom.",
+              "see": "La parcelle qui le porte."
+            },
+            {
+              "lead": "Utilisez un autre nom",
+              "rest": "quand vous appuyez sur Nouvelle parcelle.",
+              "see": "La parcelle est créée."
+            }
+          ],
+          "words": [
+            "nom de parcelle en double",
+            "impossible de créer la parcelle"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/seasons",
+      "purpose": "Une culture sur une parcelle, avec tout ce qui y est fait et dépensé.",
+      "covers": [
+        "farm/seasons/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "season-start-refused",
+          "symptom": "Démarrer la campagne est refusé",
+          "cause": "Une campagne exige une parcelle non retirée, un plan de culture non retiré, un jour de récolte postérieur au jour de plantation, et des hectares qui ne dépassent pas la surface de la parcelle. Une parcelle sans limite exige que les hectares soient indiqués.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "affiché avec Démarrer la campagne.",
+              "see": "Ce qui ne va pas."
+            },
+            {
+              "lead": "Choisissez une autre parcelle ou un autre plan de culture",
+              "rest": "si l'un est retiré.",
+              "see": "Les étapes du plan s'affichent sous la suite."
+            },
+            {
+              "lead": "Vérifiez les hectares et les jours,",
+              "rest": "puis appuyez sur Démarrer la campagne.",
+              "see": "La campagne démarre et ses étapes deviennent des tâches."
+            }
+          ],
+          "words": [
+            "impossible de démarrer la campagne",
+            "campagne refusée",
+            "hectares trop grands",
+            "parcelle retirée"
+          ]
+        },
+        {
+          "key": "season-nothing-short",
+          "symptom": "Demander des intrants indique que rien ne manque ou que le magasin en a assez",
+          "cause": "Les demandes issues du plan de la campagne ne couvrent que ce qui manque à la ferme.",
+          "steps": [
+            {
+              "lead": "Ouvrez la campagne",
+              "rest": "et comparez ce que son plan exige avec le magasin.",
+              "see": "Chaque intrant avec ce qui manque."
+            },
+            {
+              "lead": "Ajoutez d'autres articles",
+              "rest": "sur la demande elle-même si vous en voulez davantage.",
+              "see": "Ils sont sur la demande."
+            }
+          ],
+          "codes": [
+            "NOT_SHORT",
+            "NOTHING_SHORT"
+          ],
+          "words": [
+            "aucun manque",
+            "demander des intrants",
+            "le magasin en a assez"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/crop-plans",
+      "purpose": "Un modèle par culture qui devient le budget d'une campagne.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "crop-plan-retired",
+          "symptom": "Un plan de culture ne peut pas être modifié",
+          "cause": "Un plan retiré ne peut pas être modifié, et ne peut pas démarrer une campagne.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Nouveau plan de culture",
+              "rest": "et copiez ses étapes et ses intrants.",
+              "see": "Le nouveau plan liste son coût, son rendement et sa marge à l'hectare."
+            },
+            {
+              "lead": "Démarrez la campagne",
+              "rest": "à partir du nouveau plan.",
+              "see": "Son budget découle du plan."
+            }
+          ],
+          "words": [
+            "plan retiré",
+            "modifier un plan de culture",
+            "modèle pour une campagne"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/inputs-applied",
+      "purpose": "Chaque semence, engrais et produit chimique appliqué sur une parcelle, avec la météo et qui l'a fait.",
+      "covers": [
+        "farm/inputs-applied/products"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "input-product-no-profile",
+          "symptom": "Un produit ne peut pas être choisi pour une application",
+          "cause": "Un produit chimique exige un profil de ferme avec son délai d'attente et sa dose d'étiquette avant d'être appliqué.",
+          "steps": [
+            {
+              "lead": "Ouvrez les produits",
+              "rest": "depuis Intrants appliqués.",
+              "see": "Chaque produit chimique avec son délai d'attente et sa dose d'étiquette."
+            },
+            {
+              "lead": "Donnez son profil au produit.",
+              "rest": "",
+              "see": "Il est proposé quand vous appuyez sur Saisir une application."
+            }
+          ],
+          "words": [
+            "pas de délai d'attente",
+            "profil du produit",
+            "produit chimique indisponible",
+            "dose d'étiquette"
+          ]
+        },
+        {
+          "key": "input-record-refused",
+          "symptom": "Saisir est refusé",
+          "cause": "Une application se saisit une fois faite, sur une campagne encore ouverte, pour pas plus d'hectares que la campagne n'en couvre.",
+          "steps": [
+            {
+              "lead": "Vérifiez la campagne",
+              "rest": "choisie.",
+              "see": "Elle est ouverte, avec ses hectares."
+            },
+            {
+              "lead": "Vérifiez le jour et les hectares",
+              "rest": "couverts.",
+              "see": "Le jour est aujourd'hui ou avant et la surface reste dans celle de la campagne."
+            },
+            {
+              "lead": "Appuyez sur Saisir.",
+              "rest": "",
+              "see": "Le stock sort du magasin au coût et la météo est conservée avec."
+            }
+          ],
+          "words": [
+            "impossible de saisir l'application",
+            "campagne clôturée",
+            "application à une date future"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/harvest",
+      "purpose": "Chaque récolte comme un lot avec sa parcelle, sa catégorie et ses contrôles de stockage.",
+      "covers": [
+        "farm/harvest/loads",
+        "farm/harvest/lots/:id",
+        "farm/harvest/prices",
+        "farm/harvest/storage"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "harvest-held-back",
+          "symptom": "Une récolte est bloquée après un traitement",
+          "cause": "Une règle de la ferme interdit de récolter tant que le délai d'attente après un intrant court encore.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "pour l'intrant et la date.",
+              "see": "Le jour où la récolte peut commencer."
+            },
+            {
+              "lead": "Saisissez le chargement après cette date,",
+              "rest": "ou corrigez l'enregistrement de l'intrant s'il a été mal saisi.",
+              "see": "Le chargement est saisi dans son lot."
+            }
+          ],
+          "codes": [
+            "FARM_WITHHOLDING"
+          ],
+          "words": [
+            "impossible de récolter",
+            "délai d'attente après traitement",
+            "délai avant récolte",
+            "chargement refusé"
+          ]
+        },
+        {
+          "key": "harvest-lot-release",
+          "symptom": "Libérer ou Saisir une vente est refusé sur un lot",
+          "cause": "Un lot est séché avant d'être libéré, et seul ce qui est libéré et pas encore vendu peut être vendu. Un lot rappelé n'accepte rien.",
+          "steps": [
+            {
+              "lead": "Choisissez Sécher sur le lot",
+              "rest": "et saisissez le poids ou la perte.",
+              "see": "Le lot affiche le poids actuel."
+            },
+            {
+              "lead": "Choisissez Libérer",
+              "rest": "et saisissez la quantité.",
+              "see": "Cette quantité est libérée pour la vente."
+            },
+            {
+              "lead": "Saisissez la vente",
+              "rest": "pour pas plus que ce qui est libéré.",
+              "see": "Les kilos vendus sont pris sur ce qui est libéré."
+            }
+          ],
+          "words": [
+            "impossible de libérer le lot",
+            "lot rappelé",
+            "vente supérieure à la quantité libérée",
+            "séchage avant libération"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/batches",
+      "purpose": "Troupeaux, bassins et enclos suivis jour après jour.",
+      "covers": [
+        "farm/batches/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "batch-wont-place",
+          "symptom": "Placer la bande est refusé",
+          "cause": "Une bande est placée sur une réception de marchandises déjà reçue en stock, à l'emplacement de cette ferme, et pas plus d'animaux que la ligne n'en a apporté. Une ligne ne peut démarrer qu'une seule bande.",
+          "steps": [
+            {
+              "lead": "Ouvrez la réception de marchandises",
+              "rest": "et vérifiez qu'elle est reçue, et où.",
+              "see": "Son statut et son emplacement."
+            },
+            {
+              "lead": "Choisissez la ligne propre à la réception",
+              "rest": "et pas plus d'animaux qu'elle n'en a apporté.",
+              "see": "L'emplacement est choisi."
+            },
+            {
+              "lead": "Appuyez sur Placer la bande.",
+              "rest": "",
+              "see": "La bande démarre et ses doses arrivent à échéance."
+            }
+          ],
+          "words": [
+            "impossible de placer la bande",
+            "réception de marchandises non reçue",
+            "réception de poussins"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/animals",
+      "purpose": "Bovins, chèvres et porcs qui comptent un par un.",
+      "covers": [
+        "farm/animals/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "animal-tag-used",
+          "symptom": "L'enregistrement d'un animal indique que la boucle est déjà sur un animal",
+          "cause": "Chaque boucle n'est que sur un animal à la fois.",
+          "steps": [
+            {
+              "lead": "Cherchez dans les animaux",
+              "rest": "la boucle.",
+              "see": "L'animal qui la porte."
+            },
+            {
+              "lead": "Vérifiez la boucle que vous avez saisie,",
+              "rest": "ou corrigez l'autre animal s'il était erroné.",
+              "see": "L'animal est enregistré."
+            }
+          ],
+          "words": [
+            "boucle en double",
+            "boucle d'oreille déjà utilisée"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/vaccinations",
+      "purpose": "Ce dont chaque race a besoin et quand ; les délais d'attente bloquent la vente.",
+      "covers": [
+        "farm/vaccinations/schedules"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "withdrawal-blocks-sale",
+          "symptom": "Je ne peux pas vendre ni clôturer une bande après un médicament",
+          "cause": "Après un médicament vétérinaire, il y a un délai d'attente avant que la production puisse être vendue ou la bande clôturée.",
+          "steps": [
+            {
+              "lead": "Ouvrez la bande",
+              "rest": "dans Bandes.",
+              "see": "Le jour à partir duquel elle peut être vendue."
+            },
+            {
+              "lead": "Attendez ce jour",
+              "rest": "puis vendez ou clôturez-la.",
+              "see": "La vente se fait."
+            }
+          ],
+          "codes": [
+            "FARM_WITHDRAWAL"
+          ],
+          "words": [
+            "délai d'attente",
+            "délai d'attente du médicament",
+            "impossible de vendre le bétail"
+          ]
+        },
+        {
+          "key": "no-shot-due",
+          "symptom": "Aucune dose due ne s'affiche alors que j'en attends une",
+          "cause": "Placer une bande met au calendrier les doses de sa race. Une bande placée sans calendrier de vaccination n'en a aucune.",
+          "steps": [
+            {
+              "lead": "Ouvrez la bande",
+              "rest": "dans Bandes.",
+              "see": "Son calendrier, si l'un a été choisi."
+            },
+            {
+              "lead": "Vérifiez les calendriers",
+              "rest": "dans Calendriers de vaccination pour la race.",
+              "see": "Les doses dont chaque race a besoin et quand."
+            }
+          ],
+          "words": [
+            "vaccination manquante",
+            "doses non programmées",
+            "pas de rappel de vaccin"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/outgrowers",
+      "purpose": "Les petits exploitants qui produisent pour vous.",
+      "covers": [
+        "farm/outgrowers/:id"
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "advance-waits",
+          "symptom": "Des intrants avancés sont en attente et rien n'est sorti du magasin",
+          "cause": "Une avance au-delà de la limite du producteur attend une approbation et ne prend rien au magasin tant qu'elle n'est pas approuvée. Un producteur inactif n'en reçoit aucune.",
+          "steps": [
+            {
+              "lead": "Ouvrez le producteur",
+              "rest": "et regardez l'avance.",
+              "see": "Son état : en attente d'approbation."
+            },
+            {
+              "lead": "Demandez à quelqu'un qui peut approuver les paiements",
+              "rest": "de l'approuver.",
+              "see": "L'avance est accordée et les intrants sortent du magasin."
+            }
+          ],
+          "words": [
+            "avance en attente d'approbation",
+            "avance au-delà de la limite",
+            "intrants non délivrés"
+          ]
+        },
+        {
+          "key": "grower-no-bank",
+          "symptom": "Un producteur affiche Pas de coordonnées bancaires, ou est retenu à un lot de paiements",
+          "cause": "Un producteur est payé sur le compte du bénéficiaire de son fournisseur, où Finances conserve tous les comptes bancaires. Tant qu'un compte n'y est pas ajouté et approuvé, un lot de paiements retient le producteur. Un compte repris d'une ancienne fiche de producteur exige d'abord le choix de sa banque.",
+          "steps": [
+            {
+              "lead": "Ouvrez le producteur",
+              "rest": "et appuyez sur Coordonnées bancaires.",
+              "see": "Le bénéficiaire, avec chaque compte par ses quatre derniers chiffres."
+            },
+            {
+              "lead": "Ajoutez le compte,",
+              "rest": "ou modifiez-en un qui indique de choisir la banque, et enregistrez-le.",
+              "see": "Le compte, en attente d'approbation si votre entreprise approuve les nouveaux comptes."
+            },
+            {
+              "lead": "Demandez à quelqu'un qui peut approuver les bénéficiaires",
+              "rest": "de l'approuver, puis préparez de nouveau le lot.",
+              "see": "Payé à affiche la banque, et le producteur est prêt à être payé."
+            }
+          ],
+          "words": [
+            "pas de coordonnées de paiement",
+            "compte bancaire du producteur",
+            "producteur retenu au lot de paiements",
+            "changer le compte du producteur"
+          ]
+        },
+        {
+          "key": "grower-is-staff",
+          "symptom": "Un producteur travaille déjà pour moi",
+          "cause": "Un producteur est une personne de l'annuaire des personnes. Un salarié, un fournisseur ou un client qui produit pour vous est la même personne, choisie une fois, jamais ressaisie.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Enregistrer un producteur",
+              "rest": "et choisissez Une personne de l'annuaire.",
+              "see": "Une recherche dans l'annuaire des personnes."
+            },
+            {
+              "lead": "Cherchez son nom",
+              "rest": "et choisissez-la.",
+              "see": "Ses rôles s'affichent à côté du nom."
+            },
+            {
+              "lead": "Remplissez le contrat",
+              "rest": "et enregistrez.",
+              "see": "Le producteur s'ouvre. Personne renvoie à sa page dans l'annuaire des personnes, avec les deux rôles."
+            }
+          ],
+          "words": [
+            "producteur salarié",
+            "un employé produit",
+            "le producteur est du personnel",
+            "choisir une personne"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/collection-points",
+      "purpose": "Là où les producteurs apportent leur production, pesée et reçue aussitôt.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "delivery-refused",
+          "symptom": "Établir le reçu est refusé pour une livraison",
+          "cause": "Une livraison est valorisée selon le contrat du producteur. Un producteur inactif, ou sans contrat actif, ne peut pas recevoir de reçu.",
+          "steps": [
+            {
+              "lead": "Ouvrez le producteur",
+              "rest": "dans Producteurs sous contrat.",
+              "see": "Son contrat et s'il est actif."
+            },
+            {
+              "lead": "Vérifiez que le producteur est actif",
+              "rest": "et a un contrat actif.",
+              "see": "Le producteur peut être choisi."
+            },
+            {
+              "lead": "Pesez de nouveau la livraison.",
+              "rest": "",
+              "see": "Un reçu est créé et envoyé aussitôt."
+            }
+          ],
+          "words": [
+            "impossible de peser la livraison",
+            "producteur inactif",
+            "producteur sans contrat"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/payment-runs",
+      "purpose": "La valeur de la production moins les intrants avancés, payée via Dettes fournisseurs.",
+      "covers": [
+        "farm/payment-runs/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "run-cant-approve",
+          "symptom": "Approuver le lot est refusé",
+          "cause": "Approuver un lot exige l'autorisation d'approuver les paiements, et le lot doit être calculé et pas déjà approuvé.",
+          "steps": [
+            {
+              "lead": "Ouvrez le lot",
+              "rest": "et vérifiez son état.",
+              "see": "En brouillon et calculé, ou encore en cours de calcul."
+            },
+            {
+              "lead": "Demandez à quelqu'un qui peut approuver les paiements",
+              "rest": "d'appuyer sur Approuver le lot.",
+              "see": "Une facture en brouillon est créée dans Dettes fournisseurs pour chaque producteur prêt à être payé."
+            }
+          ],
+          "words": [
+            "impossible d'approuver le lot de paiements",
+            "lot non approuvé",
+            "paiement du producteur"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/cooperatives",
+      "purpose": "Des membres qui vendent ensemble et partagent du matériel.",
+      "covers": [
+        "farm/cooperatives/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "coop-no-members",
+          "symptom": "Une vente de coopérative ne peut pas être partagée",
+          "cause": "Une vente est partagée selon ce que chaque membre a livré, donc la coopérative doit avoir des membres.",
+          "steps": [
+            {
+              "lead": "Ouvrez la coopérative",
+              "rest": "et ajoutez ses membres.",
+              "see": "Les membres sont listés."
+            },
+            {
+              "lead": "Partagez de nouveau la vente.",
+              "rest": "",
+              "see": "Le produit est partagé selon ce que chacun a livré."
+            }
+          ],
+          "words": [
+            "partager la vente",
+            "aucun membre",
+            "versement de la coopérative"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/costs-profit",
+      "purpose": "Ce que chaque parcelle, culture et hectare a rapporté après tous les coûts.",
+      "covers": [
+        "farm/costs-profit/lines",
+        "farm/costs-profit/machinery"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cost-no-seasons",
+          "symptom": "Aucune campagne ne se récolte sur cette période",
+          "cause": "Les campagnes apparaissent à la date de leur récolte.",
+          "steps": [
+            {
+              "lead": "Élargissez Du et Au",
+              "rest": "pour couvrir les jours de récolte.",
+              "see": "Les campagnes dont la récolte tombe dans cette période."
+            },
+            {
+              "lead": "Choisissez le regroupement.",
+              "rest": "",
+              "see": "Les lignes par parcelle, culture, campagne, hectare ou ferme."
+            }
+          ],
+          "words": [
+            "bénéfice vide",
+            "aucune ligne",
+            "coûts et bénéfices vides"
+          ]
+        },
+        {
+          "key": "machine-no-rate",
+          "symptom": "L'utilisation d'une machine est refusée parce qu'elle n'a pas de tarif",
+          "cause": "Les heures d'une machine sont chiffrées à son tarif, et exigent une campagne ou une bande pour laquelle elle a travaillé.",
+          "steps": [
+            {
+              "lead": "Indiquez le tarif de la machine,",
+              "rest": "ou fixez-en un dans les paramètres de coût de la ferme.",
+              "see": "Le tarif est fixé."
+            },
+            {
+              "lead": "Saisissez de nouveau les heures de la machine",
+              "rest": "sur une campagne.",
+              "see": "Son coût arrive sur la ligne des machines."
+            }
+          ],
+          "words": [
+            "coût des machines manquant",
+            "pas de tarif",
+            "heures de tracteur"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/traceability",
+      "purpose": "Ce que voit un acheteur quand il scanne le code QR.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "trace-not-updated",
+          "symptom": "La page d'un acheteur n'affiche pas ma modification",
+          "cause": "La page que voit un acheteur est un instantané de ce qui était enregistré à la publication. Les modifications n'apparaissent qu'après avoir enregistré et publié de nouveau.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Enregistrer ce qu'elle affiche",
+              "rest": "après votre modification.",
+              "see": "La page s'affiche comme enregistrée."
+            },
+            {
+              "lead": "Appuyez sur Publier la page.",
+              "rest": "",
+              "see": "La page publiée reprend ce qui a été enregistré."
+            }
+          ],
+          "words": [
+            "ancienne page du code qr",
+            "publier la traçabilité",
+            "ne se met pas à jour"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/settings",
+      "purpose": "Les règles que suit chaque ferme, et ce que chaque ferme produit.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "farm-rule-blocks",
+          "symptom": "Une règle de la ferme m'empêche d'enregistrer une limite",
+          "cause": "Les règles de la ferme décident, entre autres, si les parcelles peuvent se chevaucher.",
+          "steps": [
+            {
+              "lead": "Ouvrez les règles",
+              "rest": "dans Paramètres de la ferme.",
+              "see": "Chaque règle et sa valeur."
+            },
+            {
+              "lead": "Modifiez la règle",
+              "rest": "si les chevauchements sont permis dans votre ferme, et enregistrez.",
+              "see": "La limite est enregistrée."
+            }
+          ],
+          "codes": [
+            "FIELD_OVERLAP"
+          ],
+          "words": [
+            "paramètre de chevauchement",
+            "règles de la ferme",
+            "impossible de modifier la règle"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/farm/providers",
+      "purpose": "D'où viennent les prévisions, les images satellite et la carte.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "provider-needs-key",
+          "symptom": "Un choix de météo ou de carte indique Votre clé est requise",
+          "cause": "Certains choix ne fonctionnent qu'avec votre propre clé du fournisseur.",
+          "steps": [
+            {
+              "lead": "Choisissez le fournisseur",
+              "rest": "et saisissez sa clé.",
+              "see": "Une clé est conservée sous scellé et jamais réaffichée."
+            },
+            {
+              "lead": "Appuyez sur Tester la connexion.",
+              "rest": "",
+              "see": "Un résultat et le temps qu'il a pris."
+            },
+            {
+              "lead": "Appuyez sur Utiliser ce fournisseur.",
+              "rest": "",
+              "see": "Il affiche Utilisé."
+            }
+          ],
+          "words": [
+            "la météo ne charge pas",
+            "la carte ne charge pas",
+            "clé api météo",
+            "clé satellite"
+          ]
+        }
+      ]
+    }
+  ]
+}
