@@ -46,7 +46,7 @@ export function readLock(dir: string, locale: Locale): Lock {
 }
 
 /** English and translated paths for a lock file name, or null when there is no translation. */
-function pair(o: Roots, file: string): { en: string; tr: string } | null {
+export function pair(o: Roots, file: string): { en: string; tr: string } | null {
   const p = file === MESSAGES
     ? { en: path.join(o.messagesRoot, 'en.json'), tr: path.join(o.messagesRoot, `${o.locale}.json`) }
     : { en: path.join(o.contentRoot, 'en', file), tr: path.join(o.contentRoot, o.locale, file) };
@@ -56,7 +56,8 @@ function pair(o: Roots, file: string): { en: string; tr: string } | null {
   return p;
 }
 
-const translatedFiles = (o: Roots) => [...(o.sources ?? sourceFiles(o.contentRoot)), MESSAGES].filter((f) => pair(o, f));
+/** Lock file names of the language's translated files, messages last. */
+export const translatedFiles = (o: Roots) => [...(o.sources ?? sourceFiles(o.contentRoot)), MESSAGES].filter((f) => pair(o, f));
 
 function sortedEntries<T>(obj: Record<string, T>): Record<string, T> {
   return Object.fromEntries(Object.entries(obj).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));

@@ -1,3 +1,4 @@
+import { TOKEN } from '../../src/profiles/tokens';
 import { type FixedRule, isFixed, tokens } from './leaves';
 
 export interface Parity { errors: string[]; warnings: string[] }
@@ -55,10 +56,17 @@ function compile(terms: Record<string, string>): Term[] {
   return list;
 }
 
-/** Approved terms the English has but the translation does not. Longest first: "bank transfer" has its own word, so its "transfer" is not checked again. */
+/** A whole value that is one identifier (industry-retail, sales.order:open): it holds no terms. */
+const IDENTIFIER = /^[a-z0-9]+(?:[-_.:/][a-z0-9]+)+$/;
+
+/**
+ * Approved terms the English has but the translation does not. Longest first: "bank transfer" has its own word, so its
+ * "transfer" is not checked again. Text inside a token is not prose (⟦n:sales⟧ is not the word "sales").
+ */
 function missingTerms(en: string, tr: string, terms: Record<string, string>): Term[] {
-  let rest = en;
-  const lower = en.toLowerCase();
+  if (IDENTIFIER.test(en)) return [];
+  let rest = en.replace(new RegExp(TOKEN.source, 'g'), (m) => ' '.repeat(m.length));
+  const lower = rest.toLowerCase();
   const folded = fold(tr);
   const out: Term[] = [];
   for (const term of compile(terms)) {

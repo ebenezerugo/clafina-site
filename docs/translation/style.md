@@ -267,7 +267,11 @@ the rest. For each file:
 1. Read `content/en/<file>` whole, and look at the page it builds if a field's use is unclear.
 2. Write `content/<locale>/<file>`: the English file copied, with every copy string translated. For
    the interface strings, write `messages/<locale>.json` from `messages/en.json` the same way.
-3. Run `npm run check:translations -- <locale>`. It prints one line per language
+3. French only: run `npm run translations:typography -- fr <file>` (`@messages` for the interface
+   strings; no file respaces every translated file). It puts the no-break spaces of the French section
+   before `:` `;` `?` `%` `»` and after `«`, which typing cannot be trusted to keep, and changes nothing
+   else in the file. The check fails a French string that still `needs French spacing`.
+   Then run `npm run check:translations -- <locale>`. It prints one line per language
    (`fr: 12/432 files, 0 errors, 1 stale, 7 to check by eye`), then the errors, then the stale
    lines, then the warnings. Add `--missing` to list the files not yet translated.
 4. Fix every error: `is missing`, `must stay "…"`, `tokens differ from English`, `drops "Clafina"`,

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isFixed, isFixedInMessages, leaves, tokens } from '../../scripts/translation/leaves';
+import { COPY_PATHS, isFixed, isFixedInMessages, leaves, tokens } from '../../scripts/translation/leaves';
 import { parity } from '../../scripts/translation/parity';
 
 const en = { kind: 'product', hero: { title: 'Know what you own.', screen: 'assets-overview' },
@@ -24,6 +24,13 @@ describe('leaves', () => {
       ['widths', '1fr 2fr'], ['reference', 'ACT-001'], ['page', '/hr/payroll'], ['avatar', 'AD']] as const) {
       expect(isFixed({ path: `x.${key}`, key, value })).toBe(true);
     }
+  });
+  it('reads a visible label under an identifier key as copy, at the paths COPY_PATHS names', () => {
+    expect(COPY_PATHS).toEqual(['useCases.kind']);
+    // help.json: the column heading of the use-cases table.
+    expect(isFixed({ path: 'useCases.kind', key: 'kind', value: 'Kind of business' })).toBe(false);
+    expect(isFixed({ path: 'kind', key: 'kind', value: 'product' })).toBe(true);
+    expect(isFixed({ path: 'hero.useCases.kind', key: 'kind', value: 'Kind of business' })).toBe(true);
   });
   it('lists tokens and ICU arguments, treating k and u as n', () => {
     expect(tokens('⟦k:hotel⟧ owes ⟦m:story.total⟧ in {year}')).toEqual(['m:story.total', 'n:hotel', '{year}']);
@@ -119,6 +126,19 @@ describe('approved terms', () => {
     expect(parity({ a: 'A point-of-sale screen.' }, { a: 'Un écran de caisse.' }, 'fr/x.json', nt, { terms: t }).warnings)
       .toEqual(['fr/x.json a has "point of sale" but not "point de vente"']);
     expect(parity({ a: 'A point-of-sale screen.' }, { a: 'Un écran de point de vente.' }, 'fr/x.json', nt, { terms: t }).warnings).toEqual([]);
+  });
+  it('does not read a word inside a token as the term', () => {
+    const t = { sales: 'ventes' };
+    expect(parity({ a: 'Open ⟦n:sales⟧ today.' }, { a: 'Ouvrez ⟦n:sales⟧ aujourd’hui.' }, 'fr/x.json', nt, { terms: t }).warnings).toEqual([]);
+    // Control: the same word as prose beside a token still warns.
+    expect(parity({ a: 'Sales at ⟦n:sales⟧ today.' }, { a: 'Chiffre de ⟦n:sales⟧ aujourd’hui.' }, 'fr/x.json', nt, { terms: t }).warnings)
+      .toEqual(['fr/x.json a has "sales" but not "ventes"']);
+  });
+  it('skips an English value that is one identifier, whatever its key', () => {
+    const t = { industry: 'secteur', retail: 'commerce de détail' };
+    expect(parity({ items: ['industry-retail', 'sales.order:open', 'a/b_c'] }, { items: ['industry-retail', 'sales.order:open', 'a/b_c'] }, 'fr/x.json', nt, { terms: t }).warnings).toEqual([]);
+    expect(parity({ items: ['Industry retail'] }, { items: ['Secteur de la vente'] }, 'fr/x.json', nt, { terms: t }).warnings)
+      .toEqual(['fr/x.json items.0 has "retail" but not "commerce de détail"']);
   });
   it('matches whole words only, and leaves identifiers and errors alone', () => {
     expect(w('Invoicing runs nightly.', 'La facturation tourne la nuit.')).toEqual([]);

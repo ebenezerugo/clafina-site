@@ -67,6 +67,18 @@ describe('translationReport', () => {
     expect(fr!.errors).toEqual([]);
     expect(fr!.warnings).toEqual(['fr/product/assets.json hero.lede has "asset" but not "immobilisation"', 'fr/@messages nav.industries has "industry" but not "secteur"']);
   });
+  it('holds French, and only French, to French spacing, in content and in messages', () => {
+    edit('fr/home.json', (j) => { j.hero.title = 'Pourquoi gérer seul?'; });
+    write('messages/fr.json', { nav: { home: 'Accueil', industries: 'Secteurs : tous' } });
+    lockFiles({ ...roots, locale: 'fr' });
+    expect(translationProblems(report())).toEqual([
+      'fr/home.json hero.title needs French spacing (run npm run translations:typography -- fr)',
+      'fr/@messages nav.industries needs French spacing (run npm run translations:typography -- fr)',
+    ]);
+    write('content/es/home.json', { kind: 'home', hero: { title: '¿Cómo? Total: 5', cta: 'Empezar' } });
+    lockFiles({ ...roots, locale: 'es' });
+    expect(translationProblems(report('es'))).toEqual([]);
+  });
   it('prints a line per language, then the problems', () => {
     edit('fr/product/assets.json', (j) => { delete j.hero.lede; });
     const [fr] = report();
@@ -129,6 +141,31 @@ describe('the command', () => {
     expect(parseArgs(['--lock', 'xx'])).toEqual(new Error('Not a translated language: xx'));
     expect(parseArgs(['--lock'])).toBeInstanceOf(Error);
     expect(run('--lock', 'fr', 'nope.json')).toEqual({ code: 1, out: ['Cannot lock fr/nope.json: no such translated file'] });
+  });
+  it('parses the typography command', () => {
+    expect(parseArgs(['--typography', 'fr'])).toEqual({ typography: true, locale: 'fr', files: [] });
+    expect(parseArgs(['--typography', 'fr', 'home.json', '@messages'])).toEqual({ typography: true, locale: 'fr', files: ['home.json', '@messages'] });
+    expect(parseArgs(['--typography'])).toBeInstanceOf(Error);
+    expect(parseArgs(['--typography', 'xx'])).toEqual(new Error('Not a translated language: xx'));
+  });
+  it('respaces every translated French file and the messages, or only the named ones, touching nothing else', () => {
+    const home = path.join(roots.contentRoot, 'fr', 'home.json');
+    const assets = path.join(roots.contentRoot, 'fr', 'product', 'assets.json');
+    const messages = path.join(roots.messagesRoot, 'fr.json');
+    fs.writeFileSync(home, '{\r\n  "kind": "home",\r\n  "hero": { "title": "Pourquoi?", "cta": "Commencer" }\r\n}');
+    fs.writeFileSync(assets, fs.readFileSync(assets, 'utf8').replace('Sachez ce que vous possédez.', 'Total : 5'));
+    fs.writeFileSync(messages, '{ "nav": { "home": "Accueil?", "industries": "Secteurs" } }\n');
+    expect(run('--typography', 'fr', 'home.json')).toEqual({ code: 0, out: ['Respaced 1 string in 1 file for fr.'] });
+    expect(fs.readFileSync(home, 'utf8')).toBe('{\r\n  "kind": "home",\r\n  "hero": { "title": "Pourquoi\u202F?", "cta": "Commencer" }\r\n}');
+    expect(fs.readFileSync(assets, 'utf8')).toContain('Total : 5');
+    expect(run('--typography', 'fr')).toEqual({ code: 0, out: ['Respaced 2 strings in 2 files for fr.'] });
+    expect(fs.readFileSync(assets, 'utf8')).toContain('Total\u00A0: 5');
+    expect(fs.readFileSync(messages, 'utf8')).toBe('{ "nav": { "home": "Accueil\u202F?", "industries": "Secteurs" } }\n');
+    expect(run('--typography', 'fr')).toEqual({ code: 0, out: ['Nothing to respace for fr.'] });
+    expect(run('--typography', 'fr', 'nope.json')).toEqual({ code: 1, out: ['Cannot respace fr/nope.json: no such translated file'] });
+  });
+  it('has no typography rules for other languages', () => {
+    expect(run('--typography', 'es')).toEqual({ code: 0, out: ['No typography rules for es.'] });
   });
   it('locks nothing, and writes nothing, for a language with nothing translated', () => {
     expect(run('--lock', 'es')).toEqual({ code: 0, out: ['Nothing to lock for es.'] });

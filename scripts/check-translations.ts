@@ -1,9 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOCALES, LOCALE_CODES, isLocale, type Locale, type LocaleInfo } from '../src/config/locales';
-import { isFixedInMessages } from './translation/leaves';
-import { lockFiles, MESSAGES, sourceFiles, stale } from './translation/lock';
+import { frenchSpacingProblems, respaceJson } from './translation/french-spacing';
+import { isFixed, isFixedInMessages } from './translation/leaves';
+import { lockFiles, MESSAGES, pair, sourceFiles, stale, translatedFiles } from './translation/lock';
 import { parity } from './translation/parity';
 
 export interface LocaleReport { locale: Locale; total: number; translated: number; missing: string[]; errors: string[]; stale: string[]; warnings: string[] }
@@ -39,8 +40,10 @@ export function translationReport(opts: Partial<Roots> & { locales?: Locale[]; s
     const compare = (file: string, en: unknown, tr: unknown) => {
       r.translated++;
       if (tr === INVALID) { r.errors.push(`${locale}/${file} is not valid JSON`); return; }
-      const p = parity(en, tr, `${locale}/${file}`, names, file === MESSAGES ? { terms, fixed: isFixedInMessages } : { terms });
+      const fixed = file === MESSAGES ? isFixedInMessages : isFixed;
+      const p = parity(en, tr, `${locale}/${file}`, names, { terms, fixed });
       r.errors.push(...p.errors);
+      if (locale === 'fr') r.errors.push(...frenchSpacingProblems(en, tr, `${locale}/${file}`, fixed));
       r.warnings.push(...p.warnings);
     };
     for (const file of sources) {
@@ -77,15 +80,22 @@ export function reportLines(r: LocaleReport, showMissing: boolean): string[] {
 
 export type Command =
   | { lock: true; locale: Locale; files: string[] }
+  | { typography: true; locale: Locale; files: string[] }
   | { lock: false; locales: Locale[]; missing: boolean };
 
 const translatedLocale = (w: string): w is Locale => isLocale(w) && w !== 'en';
 
 /** The command line, or an Error whose message names the argument that is wrong. */
 export function parseArgs(args: string[]): Command | Error {
-  const unknown = args.find((a) => a.startsWith('--') && a !== '--lock' && a !== '--missing');
+  const unknown = args.find((a) => a.startsWith('--') && !['--lock', '--typography', '--missing'].includes(a));
   if (unknown) return new Error(`Unknown option: ${unknown}`);
   const words = args.filter((a) => !a.startsWith('--'));
+  if (args.includes('--typography')) {
+    const [locale, ...files] = words;
+    if (!locale) return new Error('Usage: npm run translations:typography -- <language> [files...]');
+    if (!translatedLocale(locale)) return new Error(`Not a translated language: ${locale}`);
+    return { typography: true, locale, files };
+  }
   if (args.includes('--lock')) {
     const [locale, ...files] = words;
     if (!locale) return new Error('Usage: npm run translations:lock -- <language> [files...]');
@@ -97,10 +107,39 @@ export function parseArgs(args: string[]): Command | Error {
   return { lock: false, locales: words as Locale[], missing: args.includes('--missing') };
 }
 
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+
+/**
+ * Rewrites the named translated files (every one, messages included, when none are named) so each copy string has the
+ * language's typography; only French has rules. Returns the exit code.
+ */
+function typography(locale: Locale, named: string[], roots: Roots, out: (l: string) => void, err: (l: string) => void): number {
+  if (locale !== 'fr') { out(`No typography rules for ${locale}.`); return 0; }
+  const o = { ...roots, locale };
+  const translated = translatedFiles(o);
+  const files = named.length ? named.map((f) => f.replaceAll('\\', '/')) : translated;
+  const wrong = files.find((f) => !translated.includes(f));
+  if (wrong) { err(`Cannot respace ${locale}/${wrong}: no such translated file`); return 1; }
+  let strings = 0;
+  let changedFiles = 0;
+  for (const file of files) {
+    const p = pair(o, file)!;
+    const raw = readFileSync(p.tr, 'utf8');
+    const r = respaceJson(raw, readJson(p.en), file === MESSAGES ? isFixedInMessages : isFixed);
+    if (!r.changed) continue;
+    writeFileSync(p.tr, r.text);
+    strings += r.changed;
+    changedFiles++;
+  }
+  out(strings ? `Respaced ${plural(strings, 'string')} in ${plural(changedFiles, 'file')} for ${locale}.` : `Nothing to respace for ${locale}.`);
+  return 0;
+}
+
 /** Runs the command and returns the exit code. */
 export function main(args: string[], roots: Roots = DEFAULT_ROOTS, out = console.log, err = console.error): number {
   const cmd = parseArgs(args);
   if (cmd instanceof Error) { err(cmd.message); return 1; }
+  if ('typography' in cmd) return typography(cmd.locale, cmd.files, roots, out, err);
   if (cmd.lock) {
     let locked: string[];
     try {
