@@ -1,0 +1,44 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Un inventaire de fin de mois en cours dans le magasin principal, avec les écarts trouvés jusqu'ici et ce que l'approbation de l'inventaire comptabilisera.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher produits, emplacements, inventaires…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Stock", "items": [{ "label": "Stock" }, { "label": "Transferts" }, { "label": "Seuils de réapprovisionnement", "badge": "6" }, { "label": "Inventaires", "active": true }, { "label": "Produits" }, { "label": "Unités de mesure" }] }
+  ],
+  "title": "Inventaire de fin de mois",
+  "subtitle": "Magasin principal · inventaire complet · commencé aujourd'hui à 08:10 par Tobi",
+  "actions": [{ "label": "Annuler l'inventaire" }, { "label": "Enregistrer 3 comptages" }, { "label": "Approuver", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "progress", "label": "212 articles comptés sur 340", "value": 62, "note": "Environ 40 minutes restantes à ce rythme" },
+    { "type": "stats", "items": [
+      { "icon": "down", "label": "Manque", "value": { "money": -186400 }, "change": { "tone": "bad", "text": "5 articles" } },
+      { "icon": "up", "label": "Excédent", "value": { "money": 21600 }, "change": { "tone": "good", "text": "1 article" } },
+      { "icon": "clock", "label": "Pas encore enregistrés", "value": "3 comptages" }
+    ] },
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "Comptage à l'aveugle : les compteurs ne voient pas l'attendu", "columns": [{ "label": "Article" }, { "label": "Code" }, { "label": "Compté", "numeric": true }, { "label": "Écart" }], "rows": [
+        ["Lait en poudre 400 g", "MILK-400-CTN", "38", { "pill": "good", "text": "Concorde" }],
+        ["Nouilles instantanées 70 g", "NOOD-70-CTN", "61", { "pill": "bad", "text": "−14 · −₦137,200" }],
+        ["Sucre cristallisé 50 kg", "SUG-50-BAG", "22", { "pill": "good", "text": "Concorde" }],
+        ["Semoule 1 kg", "SEM-1KG-CTN", "18", { "pill": "neutral", "text": "Non enregistré" }],
+        ["Huile végétale 5 L", "OIL-5L-CTN", "15", { "pill": "info", "text": "+1 · +₦21,600" }],
+        ["Savon de toilette 150 g", "SOAP-150-CTN", "Pas encore", { "pill": "neutral", "text": "Non compté" }]
+      ] },
+      { "type": "kv", "title": "Ce que fera l'approbation", "items": [
+        { "label": "Ajustements", "value": "6, un par ligne qui diffère" },
+        { "label": "Non comptés", "value": "128 articles, laissés tels quels" },
+        { "label": "Effet net sur la valeur", "value": { "money": -164800 } },
+        { "label": "Au-dessus de ₦100,000", "value": { "pill": "warn", "text": "1, va à un approbateur" } }
+      ] }
+    ] },
+    { "type": "attention", "title": "Avant d'approuver", "items": [
+      { "tone": "info", "icon": "check", "title": "Enregistrez d'abord vos comptages", "body": "L'approbation utilise ce qui est enregistré. Le journal ne fait qu'ajouter des lignes : un inventaire approuvé se corrige par un autre mouvement, jamais en le modifiant.", "action": "Enregistrer 3 comptages" }
+    ] }
+  ]
+}

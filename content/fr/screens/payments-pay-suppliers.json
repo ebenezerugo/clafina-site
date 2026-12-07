@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Un lot de paiements à trois fournisseurs, avec une remise pour paiement anticipé, une retenue à la source et un paiement en attente d'une deuxième approbation.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher clients, factures, produits…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Vendre", "items": [{ "label": "Ventes" }, { "label": "Factures", "badge": "7" }, { "label": "Reçus" }] },
+    { "label": "Finances", "items": [{ "label": "Liens de paiement" }, { "label": "Portefeuilles" }, { "label": "Dettes fournisseurs", "active": true, "badge": "3" }] }
+  ],
+  "title": "Payer les fournisseurs",
+  "subtitle": "3 factures de 3 fournisseurs · un paiement par fournisseur · pas encore enregistré",
+  "actions": [{ "label": "Enregistrer en brouillons" }, { "label": "Payer 3 fournisseurs", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "money", "label": "Dû aux fournisseurs", "value": { "money": 14882300 }, "note": "14 factures de 9 fournisseurs." },
+      { "icon": "alert", "label": "En retard", "value": { "money": 1250000 }, "change": { "tone": "bad", "text": "1 facture, 7 jours de retard" } },
+      { "icon": "clock", "label": "Dû avant dimanche", "value": { "money": 1922000 }, "note": "Quatre factures ; une est due mercredi." },
+      { "icon": "check", "label": "À traiter", "value": "3 factures", "note": "2 à comptabiliser, 1 à approuver." }
+    ] },
+    { "type": "table", "title": "Que réglez-vous ?", "columns": [{ "label": "Fournisseur" }, { "label": "Facture" }, { "label": "Dû", "numeric": true }, { "label": "Remise", "numeric": true }, { "label": "Retenue", "numeric": true }, { "label": "À payer", "numeric": true }], "rows": [
+      [{ "avatar": "RG", "text": "Riverbend Grains & Sugar Ltd" }, "BILL-2026-0197 · 7 j de retard", { "money": 1250000 }, { "money": 0 }, { "money": 0 }, { "money": 1250000 }],
+      [{ "avatar": "MF", "text": "Meadowgate Farms Ltd" }, "BILL-2026-0205 · échéance 21 oct.", { "money": 980000 }, { "money": 19600 }, { "money": 0 }, { "money": 960400 }],
+      [{ "avatar": "HP", "text": "Hilltop Packaging Ltd" }, "BILL-2026-0203 · échéance 25 oct.", { "money": 642000 }, { "money": 0 }, { "money": 32100 }, { "money": 609900 }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Ce lot, payé depuis le compte courant ••6789 par virement", "items": [
+        { "label": "3 factures soldées", "value": { "money": 2872000 } },
+        { "label": "Remise appliquée", "value": { "money": -19600 } },
+        { "label": "Retenue à la source", "value": { "money": -32100 } },
+        { "label": "Sortie d'argent, 3 paiements", "value": { "strong": "₦2,820,300" } },
+        { "label": "Solde actuel", "value": { "money": 5120400 } },
+        { "label": "Après ce lot", "value": { "money": 2300100 } }
+      ] },
+      { "type": "attention", "title": "Avant de cliquer sur Payer", "items": [
+        { "tone": "warn", "icon": "users", "title": "Un paiement requiert une deuxième personne", "body": "Les ₦1,250,000 de Riverbend dépassent ₦1,000,000 : ils vont à Kemi pour une deuxième approbation. Le compte bancaire de Riverbend a été vérifié le 3 sept.", "action": "Examiner" },
+        { "tone": "good", "icon": "check", "title": "Remise de 2 % pour paiement anticipé appliquée", "body": "Meadowgate est payé 2 jours avant l'échéance. Hilltop a 5 % de retenue à la source, versée à l'administration fiscale avec votre prochaine déclaration." },
+        { "tone": "info", "icon": "bank", "title": "Aucun argent ne part d'ici", "body": "Les paiements approuvés vont dans le fichier bancaire. Chaque fournisseur reçoit un avis de paiement par e-mail et sur le réseau." }
+      ] }
+    ] }
+  ]
+}

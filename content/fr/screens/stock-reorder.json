@@ -1,0 +1,37 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Les seuils de réapprovisionnement de chaque article dans chaque emplacement, les pires d'abord, avec la durée de couverture du stock et la quantité à commander.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher produits, emplacements, inventaires…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Stock", "items": [{ "label": "Stock" }, { "label": "Transferts" }, { "label": "Seuils de réapprovisionnement", "badge": "6", "active": true }, { "label": "Inventaires" }, { "label": "Produits" }, { "label": "Unités de mesure" }] }
+  ],
+  "title": "Seuils de réapprovisionnement",
+  "subtitle": "Le niveau à tenir pour chaque article dans chaque emplacement, où il en est et ce qu'il faut commander.",
+  "actions": [{ "label": "Exporter" }, { "label": "Commander ce qui manque", "primary": true, "icon": "cart" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "alert", "label": "À surveiller", "value": "6", "change": { "tone": "bad", "text": "1 en rupture de stock" } },
+      { "icon": "down", "label": "Sous le minimum ou le seuil de sécurité", "value": "2" },
+      { "icon": "cart", "label": "Au seuil de commande", "value": "3" },
+      { "icon": "check", "label": "Correct", "value": "168", "note": "4 articles sans seuils définis" }
+    ] },
+    { "type": "table", "title": "Les pires d'abord. Un seuil est défini pour chaque article dans chaque emplacement.", "columns": [{ "label": "Article et emplacement" }, { "label": "En stock", "numeric": true }, { "label": "Seuils" }, { "label": "Situation" }, { "label": "Couverture" }, { "label": "Commande", "numeric": true }], "rows": [
+      ["Huile végétale 1 L · Magasin Market Road · classe B", "0", "min 10 · sécurité 20 · commande 30", { "pill": "bad", "text": "Rupture de stock" }, "Épuisé", "60"],
+      ["Savon de toilette 150 g · Magasin principal · classe B", "9", "min 10 · sécurité 12 · commande 15", { "pill": "bad", "text": "Sous le minimum" }, "3 jours", "42"],
+      ["Huile végétale 5 L · Magasin principal · classe B", "14", "min 10 · sécurité 15 · commande 20", { "pill": "warn", "text": "Sous le seuil de sécurité" }, "7 jours", "56"],
+      ["Semoule 1 kg · Magasin principal · classe B", "18", "min 10 · sécurité 15 · commande 20", { "pill": "warn", "text": "Au seuil de commande" }, "4 jours", "52"],
+      ["Sucre cristallisé 50 kg · Magasin principal · classe A", "22", "min 10 · sécurité 18 · commande 25", { "pill": "warn", "text": "Au seuil de commande" }, "5 jours", "40"],
+      ["Lait en poudre 400 g · Magasin principal · classe A", "38 (+60 en route)", "min 20 · sécurité 30 · commande 40", { "pill": "warn", "text": "Au seuil de commande" }, "3 jours", "142"],
+      ["Boisson chocolatée 400 g · Magasin principal · classe A", "44", "min 15 · sécurité 22 · commande 30", { "pill": "good", "text": "Correct" }, "9 jours", "Inutile"]
+    ] },
+    { "type": "attention", "title": "Comment c'est compté", "items": [
+      { "tone": "info", "icon": "clock", "title": "Le stock en route est compté, mais pas disponible", "body": "Le stock qui circule entre emplacements apparaît face à ses seuils, mais ne peut pas être vendu avant son arrivée.", "action": "Voir les transferts" }
+    ] }
+  ]
+}

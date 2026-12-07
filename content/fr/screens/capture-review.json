@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "La vérification d'une facture fournisseur lue dans un PDF reçu par e-mail, avec le fournisseur reconnu, la certitude de chaque champ et les deux points à vérifier avant de créer le brouillon.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher des captures",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Acheter", "items": [{ "label": "Bons de commande" }, { "label": "Factures fournisseurs" }, { "label": "Dépenses" }, { "label": "Capture", "badge": "3", "active": true }] }
+  ],
+  "title": "RRH-Sept-invoice.pdf",
+  "subtitle": "E-mail de Kemi, lundi 19 octobre 09:12 · 1 page · lue comme facture fournisseur",
+  "actions": [{ "label": "Ouvrir l'original" }, { "label": "Créer le brouillon", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "L'original : lignes lues sur l'image", "columns": [{ "label": "Désignation" }, { "label": "Qté", "numeric": true }, { "label": "Montant", "numeric": true }], "rows": [
+        ["Transport, 14 trajets", "14", { "money": 1190000 }],
+        ["Supplément carburant, septembre", "1", { "money": 160000 }],
+        ["Chargement et déchargement", "14", { "money": 105000 }],
+        ["Remise d'arrondi", "", { "money": -5000 }],
+        [{ "strong": "Total dû" }, "", { "money": 1450000 }]
+      ] },
+      { "type": "kv", "title": "Ce qui a été lu", "items": [
+        { "label": "Fournisseur", "value": { "strong": "Ring Road Haulage" } },
+        { "label": "Pourquoi ce fournisseur", "value": "Même numéro fiscal · fournisseur depuis 2024" },
+        { "label": "Son numéro de facture", "value": "RRH-2210 · sûr" },
+        { "label": "Datée du", "value": "30 sept. 2026 · sûr" },
+        { "label": "Échéance", "value": { "pill": "warn", "text": "14 oct. 2026 · à vérifier" } },
+        { "label": "TVA", "value": { "pill": "warn", "text": "₦0.00 · à vérifier" } },
+        { "label": "Total", "value": { "money": 1450000 } }
+      ] }
+    ] },
+    { "type": "attention", "title": "2 points à vérifier avant de créer le brouillon", "items": [
+      { "tone": "warn", "icon": "clock", "title": "L'échéance a été calculée", "body": "La facture dit « 14 jours », donc la date part de la date de facture. Vérifiez-la." },
+      { "tone": "warn", "icon": "alert", "title": "TVA lue comme exonérée", "body": "La facture dit « service exonéré ». Si ce n'est pas le cas, la taxe de la facture change de ₦109,125." },
+      { "tone": "good", "icon": "check", "title": "Les lignes concordent", "body": "4 lignes font ₦1,455,000, moins ₦5,000 de remise, soit ₦1,450,000." },
+      { "tone": "good", "icon": "check", "title": "Aucun doublon possible", "body": "Aucune autre facture de Ring Road Haulage n'a ce numéro ni ce montant. Rien n'est comptabilisé : cela crée un brouillon de facture fournisseur que vous ouvrez, vérifiez et soumettez." }
+    ] }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Coûts des plats d'un restaurant, avec ce que coûte une portion d'après la recette au coût du stock du jour, le prix hors taxe et la marge, et deux plats signalés car ils sortent deux fois du stock.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RT", "name": "Juniper Kitchen", "place": "Old Town" },
+  "nav": [
+    { "label": "Restaurant", "items": [{ "label": "Salle" }, { "label": "Menus" }, { "label": "Options" }, { "label": "Épuisés" }, { "label": "Cuisine" }, { "label": "Recettes" }, { "label": "Coûts des plats", "active": true, "badge": "2" }, { "label": "Pertes" }, { "label": "Prix" }, { "label": "Pourboires" }] }
+  ],
+  "title": "Recettes et coûts des plats",
+  "subtitle": "De quoi un plat est fait, ce que coûte une portion et ce qu'il rapporte. Le prix est celui de la grille tarifaire, TVA de 7,5 % retirée.",
+  "actions": [{ "label": "Nouvelle recette", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "attention", "title": "À examiner", "items": [
+      { "tone": "warn", "icon": "box", "title": "2 plats ont une recette et sont aussi comptés en stock", "body": "Chaque vente sortirait Puff puff et Chin chin du stock deux fois. Un plat avec recette doit être préparé sur commande.", "action": "Corriger le type de stock" }
+    ] },
+    { "type": "table", "title": "Plats", "columns": [{ "label": "Plat" }, { "label": "Coût/portion", "numeric": true }, { "label": "Prix", "numeric": true }, { "label": "Gain hors taxe", "numeric": true }, { "label": "Marge", "numeric": true }, { "label": "Stock" }], "rows": [
+      ["Bol de poulet grillé", { "money": 2410 }, { "money": 6500 }, { "money": 3637 }, "60%", "46 portions"],
+      ["Ragoût de bœuf et purée", { "money": 2960 }, { "money": 7800 }, { "money": 4296 }, "59%", { "pill": "warn", "text": "Manque : ragoût de bœuf" }],
+      ["Brochettes de steak", { "money": 3180 }, { "money": 8500 }, { "money": 4727 }, "60%", { "pill": "warn", "text": "Bas : bœuf, 9 portions" }],
+      ["Risotto aux champignons", { "money": 3350 }, { "money": 7200 }, { "money": 3348 }, "50%", "22 portions"],
+      ["Soupe de tomate, chèvre", { "money": 2240 }, { "money": 5500 }, { "money": 2876 }, "56%", "31 portions"],
+      ["Bar grillé", { "money": 5120 }, { "money": 9800 }, { "money": 3996 }, "44%", "14 portions"],
+      ["Puff puff (6)", { "money": 410 }, { "money": 2000 }, { "money": 1450 }, "78%", { "pill": "bad", "text": "Sort deux fois du stock" }],
+      ["Chin chin, sachet", { "money": 300 }, { "money": 1500 }, { "money": 1095 }, "78%", { "pill": "bad", "text": "Sort deux fois du stock" }]
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "table", "title": "Recette : Bol de poulet grillé · 1 portion", "columns": [{ "label": "Ingrédient" }, { "label": "Quantité" }, { "label": "Perte" }, { "label": "Coût", "numeric": true }], "rows": [
+        ["Riz long grain étuvé", "180 g", "0%", { "money": 462 }],
+        ["Cuisses de poulet, avec os", "320 g", "12%", { "money": 1046 }],
+        ["Concentré de tomate", "40 g", "0%", { "money": 120 }],
+        ["Tomates fraîches", "120 g", "8%", { "money": 96 }],
+        ["Poivron rouge (tatashe)", "60 g", "10%", { "money": 84 }],
+        ["Oignon", "50 g", "12%", { "money": 55 }],
+        ["Huile végétale", "35 ml", "0%", { "money": 127 }],
+        ["Plantain mûr frit", "120 g", "25%", { "money": 144 }],
+        ["Assaisonnement, thym et curry", "15 g", "0%", { "money": 276 }],
+        [{ "strong": "Une portion" }, "", "", { "money": 2410 }]
+      ] },
+      { "type": "kv", "title": "Comment c'est calculé", "items": [
+        { "label": "Prix dans la grille tarifaire", "value": { "money": 6500 } },
+        { "label": "Prix hors TVA", "value": { "money": 6047 } },
+        { "label": "Coût par portion", "value": { "money": 2410 } },
+        { "label": "Gain", "value": { "money": 3637 } },
+        { "label": "Marge", "value": "60 % de ₦6,047" },
+        { "label": "Les ingrédients sortent du stock", "value": "Quand la cuisine lance le plat" }
+      ] }
+    ] }
+  ]
+}

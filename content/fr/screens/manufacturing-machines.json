@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "L'état des machines d'une usine alimentaire : une remplisseuse en panne, une étiqueteuse en maintenance planifiée et deux entretiens en retard.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Usine d'Ikeja" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher ordres, produits, machines…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "6" }] },
+    { "label": "Fabrication", "items": [{ "label": "Ordres de fabrication" }, { "label": "Ordres de travail" }, { "label": "Matières" }, { "label": "Planification" }, { "label": "Atelier" }, { "label": "Machines", "active": true }, { "label": "Qualité" }] }
+  ],
+  "title": "Machines",
+  "subtitle": "Quelles machines tournent, lesquelles sont à l'arrêt, et quels entretiens sont dus. 8 machines à l'usine d'Ikeja. 30 derniers jours.",
+  "actions": [{ "label": "Demander une maintenance", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "Disponibilité des machines", "value": "91%", "change": { "tone": "good", "text": "2 pts de mieux", "dir": "up" } },
+      { "icon": "alert", "label": "En panne maintenant", "value": "1", "note": "Remplisseuse FL-01 · 3 autres pannes plus tôt ce mois-ci" },
+      { "icon": "chart", "label": "Temps entre pannes", "value": "138 h", "change": { "tone": "good", "text": "14 h de plus", "dir": "up" } },
+      { "icon": "check", "label": "Temps de réparation", "value": "3,4 h", "change": { "tone": "good", "text": "0,6 h plus vite", "dir": "down" } }
+    ] },
+    { "type": "attention", "title": "À traiter", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Réparer FL-01 d'abord", "body": "L'huile d'arachide 1 L l'attend. Le kit de joints est en stock à l'entrepôt d'Ikeja ; réparation d'environ 3 à 4 h. Emeka Nwosu s'en occupe.", "action": "Ouvrir l'intervention" },
+      { "tone": "info", "icon": "check", "title": "La panne a été traitée à 07:40", "body": "Les opérations sur FL-01 ont été suspendues, chaque ordre en attente a été replanifié et le directeur d'usine a été prévenu. FL-02 est dans le même poste de charge ; y déplacer du travail est une décision humaine.", "action": "Voir ce qui a été fait" },
+      { "tone": "warn", "icon": "clock", "title": "2 entretiens en retard", "body": "Soudeuse SL-02 de 2 jours et filmeuse rétractable SW-01 de 1 jour.", "action": "Créer les travaux" }
+    ] },
+    { "type": "table", "title": "Les machines maintenant", "columns": [{ "label": "Machine" }, { "label": "Code" }, { "label": "État" }, { "label": "Entretien" }, { "label": "Note" }], "rows": [
+      ["Remplisseuse, ligne 1", "FL-01", { "pill": "bad", "text": "En panne depuis 07:40" }, "Intervention ouverte", "WO-2026-0148 l'attend"],
+      ["Remplisseuse, ligne 2", "FL-02", { "pill": "good", "text": "En marche" }, "Prochain le 24 oct., dans 5 jours", "Même poste de charge que FL-01"],
+      ["Soudeuse", "SL-02", { "pill": "good", "text": "En marche" }, { "pill": "warn", "text": "En retard de 2 jours" }, "Prévu le 17 oct."],
+      ["Étiqueteuse", "LB-01", { "pill": "warn", "text": "En maintenance" }, "Entretien planifié", "Retour le 20 oct. à 14:00, pièces reçues"],
+      ["Boucheuse", "CP-01", { "pill": "good", "text": "En marche" }, "Prochain le 30 oct., dans 11 jours", "Couple des bouchons vérifié aujourd'hui"],
+      ["Ligne d'emballage", "PK-01", { "pill": "good", "text": "En marche" }, "Prochain le 4 nov., dans 16 jours", "Dernière panne le 3 oct."],
+      ["Mélangeur de piment", "MX-01", { "pill": "neutral", "text": "À l'arrêt" }, "Prochain le 23 oct., dans 4 jours", "Pas d'ordre de travail aujourd'hui"],
+      ["Filmeuse rétractable", "SW-01", { "pill": "good", "text": "En marche" }, { "pill": "warn", "text": "En retard de 1 jour" }, "Prévu le 18 oct."]
+    ] }
+  ]
+}

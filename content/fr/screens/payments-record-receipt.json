@@ -1,0 +1,48 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Enregistrement du virement d'un client, affecté d'abord à ses plus anciennes factures, avec ce qui se passe à la comptabilisation.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher clients, factures, produits…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Vendre", "items": [{ "label": "Ventes" }, { "label": "Factures", "badge": "7" }, { "label": "Reçus", "active": true }] },
+    { "label": "Finances", "items": [{ "label": "Liens de paiement" }, { "label": "Portefeuilles" }, { "label": "Dettes fournisseurs" }] }
+  ],
+  "title": "Enregistrer un paiement",
+  "subtitle": "Argent payé par un client. Il règle ses factures. Pas encore enregistré.",
+  "actions": [{ "label": "Enregistrer en brouillon" }, { "label": "Enregistrer et comptabiliser", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Qui a payé, et comment", "items": [
+        { "label": "Client", "value": { "avatar": "KM", "text": "Kite Market Co." } },
+        { "label": "Doit", "value": "₦1,236,000 sur 3 factures" },
+        { "label": "Montant", "value": { "money": 520000 } },
+        { "label": "Mode", "value": "Virement" },
+        { "label": "Versé sur", "value": "Compte courant ••6789" },
+        { "label": "Reçu à", "value": "Magasin principal" },
+        { "label": "Retenu par la banque", "value": { "money": 0 } }
+      ] },
+      { "type": "kv", "title": "Totaux", "items": [
+        { "label": "Argent reçu", "value": { "money": 520000 } },
+        { "label": "Règle les factures, anciennes d'abord", "value": { "money": 520000 } },
+        { "label": "Retenue à la source", "value": { "money": 0 } },
+        { "label": "Passé en perte", "value": { "money": 0 } },
+        { "label": "Gardé en crédit", "value": { "money": 0 } },
+        { "label": "Réglé", "value": { "strong": "₦520,000" } }
+      ] }
+    ] },
+    { "type": "table", "title": "Que règle-t-il ? Le reste demeure en crédit sur son compte.", "columns": [{ "label": "Facture" }, { "label": "Échéance" }, { "label": "Reste dû", "numeric": true }, { "label": "Règle", "numeric": true }], "rows": [
+      ["INV-2026-0361", { "pill": "bad", "text": "10 sept. · 39 j de retard" }, { "money": 330000 }, { "money": 330000 }],
+      ["INV-2026-0388", { "pill": "bad", "text": "7 oct. · 12 j de retard" }, { "money": 190000 }, { "money": 190000 }],
+      ["INV-2026-0415", { "pill": "neutral", "text": "30 oct." }, { "money": 716000 }, { "money": 0 }]
+    ] },
+    { "type": "attention", "title": "La suite", "items": [
+      { "tone": "info", "icon": "receipt", "title": "Numéroté RCT-2026-0292 et gardé en brouillon jusqu'à sa comptabilisation", "body": "Rien n'est compté comme payé tant que vous ne le comptabilisez pas." },
+      { "tone": "good", "icon": "check", "title": "La comptabilisation marque INV-2026-0361 et INV-2026-0388 comme payées", "body": "Le compte courant ••6789 augmente de ₦520,000 dans votre comptabilité. Kite Market Co. devra alors ₦716,000, pas encore échus." }
+    ] }
+  ]
+}

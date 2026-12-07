@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Les paramètres de comptabilité et de comptabilisation : où chaque type de document s'impute, et les écritures refusées parce qu'un type n'a pas encore de compte.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher clients, factures, produits…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "3" }] },
+    { "label": "Finance", "items": [{ "label": "Vue d'ensemble" }, { "label": "Plan comptable" }, { "label": "Écritures comptables" }, { "label": "Comptabilisation", "active": true }, { "label": "Banque" }, { "label": "Rapports" }] }
+  ],
+  "title": "Comptabilisation",
+  "subtitle": "Où va l'écriture de chaque document, et ce qui n'est pas arrivé au grand livre.",
+  "actions": [{ "label": "Importer les soldes d'ouverture", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Comptes de comptabilisation", "value": "62 types", "change": { "tone": "warn", "text": "3 sans compte" } },
+      { "icon": "alert", "label": "Hors du grand livre", "value": "2", "change": { "tone": "bad", "text": "Refusées par la comptabilité" } },
+      { "icon": "check", "label": "Avant la comptabilité", "value": "Rien ne manque" },
+      { "icon": "bank", "label": "Soldes d'ouverture", "value": "1 importé" }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "La comptabilité", "items": [
+        { "label": "Statut", "value": { "pill": "good", "text": "Ouverte · oct. 2026" } },
+        { "label": "Devise de base", "value": "Naira (NGN)" },
+        { "label": "L'exercice débute en", "value": "Janvier · 12 périodes et un ajustement" },
+        { "label": "Règles de comptabilité", "value": "IFRS pour PME" },
+        { "label": "Stock valorisé par", "value": "Coût moyen pondéré" },
+        { "label": "Plan", "value": "Modèle IFRS pour PME · 94 comptes" }
+      ] },
+      { "type": "table", "title": "Les documents se comptabilisent par type, comme créances clients ou produits, jamais à un compte nommé", "columns": [{ "label": "Type de comptabilisation" }, { "label": "Compte" }, { "label": "Plus précis, si différent" }], "rows": [
+        ["Commissions de la place de marché", { "pill": "bad", "text": "Pas de compte : comptabilisation refusée" }, "Ajouter un compte plus précis"],
+        ["Frais de la place de marché", { "pill": "bad", "text": "Pas de compte : comptabilisation refusée" }, "Ajouter un compte plus précis"],
+        ["Pourboires gardés par l'établissement", { "pill": "bad", "text": "Pas de compte : comptabilisation refusée" }, "Ajouter un compte plus précis"],
+        ["Espèces", "1110 Caisse", "Compte courant ••6789 → 1120"],
+        ["Créances clients", "1200 Créances clients", "Même compte"],
+        ["TVA collectée", "2200 TVA collectée à payer", "Même compte"]
+      ] }
+    ] },
+    { "type": "attention", "title": "Compte requis", "items": [
+      { "tone": "bad", "icon": "alert", "title": "3 types de comptabilisation n'ont pas de compte", "body": "La comptabilisation de ces types attend dans la file. Choisissez un compte et elle est retentée automatiquement.", "action": "Choisir les comptes" }
+    ] }
+  ]
+}

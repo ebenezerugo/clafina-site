@@ -1,0 +1,36 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Les ordres de fabrication d'une usine alimentaire : ce que chacun produit, si ses matières sont réservées et quand il se terminera.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Usine principale" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher ordres, produits, machines…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "6" }] },
+    { "label": "Fabrication", "items": [{ "label": "Ordres de fabrication", "active": true }, { "label": "Ordres de travail" }, { "label": "Planification" }, { "label": "Atelier" }, { "label": "Nomenclatures" }, { "label": "Gammes" }, { "label": "Qualité" }] }
+  ],
+  "title": "Ordres de fabrication",
+  "subtitle": "Ce qui doit être fabriqué, pour qui et pour quand, et où en est la planification de chaque ordre.",
+  "actions": [{ "label": "Pouvons-nous livrer d'ici… ?" }, { "label": "Nouvel ordre de fabrication", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Ordres ouverts", "value": "12", "note": "2 restent à planifier" },
+      { "icon": "check", "label": "Planifiés, à lancer", "value": "3", "note": "En attente de passage à l'atelier" },
+      { "icon": "box", "label": "Matières manquantes", "value": "3", "change": { "tone": "bad", "text": "Démarrage impossible" } },
+      { "icon": "clock", "label": "En retard ou bientôt", "value": "3", "change": { "tone": "warn", "text": "À risque" } }
+    ] },
+    { "type": "table", "columns": [{ "label": "Ordre" }, { "label": "Statut" }, { "label": "Matières" }, { "label": "Pour le" }, { "label": "Fin prévue" }, { "label": "Produit à ce jour", "numeric": true }, { "label": "Origine" }], "rows": [
+      ["PRO-2026-0061 · Huile d'arachide 1 L", { "pill": "info", "text": "En production" }, { "pill": "good", "text": "Réservées" }, "23 oct.", "24 oct.", "1 560 sur 2 400", "SO-2026-0152"],
+      ["PRO-2026-0058 · Mélange de piment 200 g", { "pill": "info", "text": "En production" }, { "pill": "good", "text": "Réservées" }, "16 oct.", { "pill": "bad", "text": "20 oct." }, "3 900 sur 5 000", "À la main"],
+      ["PRO-2026-0063 · Eau de table 50 cl, sachet de 20", { "pill": "info", "text": "En production" }, { "pill": "warn", "text": "Réservées en partie" }, "21 oct.", "21 oct.", "420 sur 800", "SO-2026-0149"],
+      ["PRO-2026-0062 · Mélange de piment 200 g", { "pill": "neutral", "text": "Lancé" }, { "pill": "warn", "text": "Réservées en partie" }, "26 oct.", "24 oct.", "0 sur 5 000", "Plan"],
+      ["PRO-2026-0064 · Concentré de tomate 400 g", { "pill": "neutral", "text": "Planifié" }, { "pill": "bad", "text": "Manque" }, "30 oct.", "Matières requises", "0 sur 3 000", "SO-2026-0155"],
+      ["PRO-2026-0065 · Huile d'arachide 4 L", { "pill": "neutral", "text": "Brouillon" }, { "pill": "neutral", "text": "Non vérifiées" }, "2 nov.", "Non planifié", "0 sur 600", "À la main"]
+    ] },
+    { "type": "attention", "title": "Chaque ordre crée ses propres ordres de travail", "items": [
+      { "tone": "info", "icon": "check", "title": "Un pour le produit, un par sous-ensemble", "body": "La planification réserve les matières dont chaque ordre de travail a besoin, et ce qui manque génère une demande d'achat.", "action": "Voir ce qui manque" }
+    ] }
+  ]
+}

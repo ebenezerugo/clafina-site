@@ -1,0 +1,51 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Une nouvelle facture en cours de saisie, avec la TVA calculée sur chaque ligne et des totaux qui changent à mesure que vous tapez.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher clients, factures, produits…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Vendre", "items": [{ "label": "Ventes" }, { "label": "Devis" }, { "label": "Commandes clients" }, { "label": "Factures", "badge": "7", "active": true }, { "label": "Reçus" }] }
+  ],
+  "title": "Nouvelle facture",
+  "subtitle": "Pas encore enregistrée · les totaux changent à mesure que vous tapez",
+  "actions": [{ "label": "Enregistrer en brouillon" }, { "label": "Envoyer la facture", "primary": true }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Pour qui, et depuis où ?", "items": [
+        { "label": "Client", "value": { "avatar": "TS", "text": "Tide Street Stores" } },
+        { "label": "Doit", "value": { "money": 1236000 } },
+        { "label": "Vendre depuis", "value": "Magasin principal" },
+        { "label": "Échéance, conditions de paiement", "value": "2 nov. 2026 · Net 14" },
+        { "label": "Prix", "value": "Gros" }
+      ] },
+      { "type": "kv", "title": "Taxe", "items": [
+        { "label": "Devise", "value": "NGN" },
+        { "label": "Taxe", "value": { "pill": "info", "text": "TVA 7,5 % ajoutée en plus" } },
+        { "label": "Pourquoi", "value": "D'après vos règles de taxes. Ouvrez une ligne pour voir comment cela a été décidé." },
+        { "label": "Sans TVA", "value": "Choisissez « Sans TVA » pour les articles non soumis à la TVA" }
+      ] }
+    ] },
+    { "type": "table", "title": "Que vendez-vous ?", "columns": [{ "label": "Article" }, { "label": "Quantité" }, { "label": "Prix unitaire", "numeric": true }, { "label": "Taxe" }, { "label": "Montant", "numeric": true }], "rows": [
+      ["Lait en poudre 400 g · 38 restants", "10 cartons", { "money": 38500 }, "TVA 7,5 %", { "money": 385000 }],
+      ["Nouilles instantanées 70 g · 61 restants", "25 cartons", { "money": 9800 }, "TVA 7,5 %", { "money": 245000 }],
+      ["Sucre cristallisé 50 kg · 22 restants", "4 sacs", { "money": 77000 }, "TVA 7,5 %", { "money": 308000 }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Totaux", "items": [
+        { "label": "Sous-total, avant TVA", "value": { "money": 938000 } },
+        { "label": "Sous le prix catalogue, compte comme remise", "value": { "money": -6000 } },
+        { "label": "TVA 7,5 % de ₦938,000, répercutée", "value": { "money": 70350 } },
+        { "label": "Total à payer, TVA incluse", "value": { "strong": "₦1,008,350" } }
+      ] },
+      { "type": "attention", "title": "La suite", "items": [
+        { "tone": "info", "icon": "receipt", "title": "Numérotée INV-2026-0419 et marquée Envoyée", "body": "Un PDF et un lien de paiement sont envoyés par e-mail au client. Les 3 articles sont mis de côté au magasin principal." },
+        { "tone": "info", "icon": "clock", "title": "Nous vous relançons si elle est impayée le 2 novembre", "body": "Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer la facture." }
+      ] }
+    ] }
+  ]
+}
