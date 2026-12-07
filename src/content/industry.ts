@@ -31,6 +31,8 @@ export const IndustryStory = z
     business: z.strictObject({ name: z.string().min(1), place: z.string().min(1), label: z.literal(true), about: z.string().min(1) }),
     /** The drawn story in public/illustrations/<story>/ that the moments' scenes come from. */
     story: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    /** Photographs for the moments' scenes, in public/stories/<photos>/<scene>-640.avif and -1280.avif. Shown in place of the drawings. */
+    photos: z.string().regex(/^[a-z0-9-]+$/).optional(),
     dayTitle: z.string(),
     moments: z.array(Moment).min(6).max(8),
     wordsTitle: z.string(),
