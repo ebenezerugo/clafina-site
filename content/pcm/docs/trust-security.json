@@ -1,0 +1,145 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/ACCESS.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/CONSOLE.md",
+    "commerce-api/documentation/FINANCE_MANAGEMENT.md",
+    "commerce-api/documentation/DRIVE.md",
+    "commerce-api/documentation/CLIENT_RECORDS.md",
+    "commerce-api/documentation/STATUS.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages"
+  ],
+  "meta": {
+    "title": "Security · Clafina",
+    "description": "How Clafina dey protect your business: sign-in and two-step codes, roles, organisations wey dey separate, sealed secrets, audit trails and how to report problem."
+  },
+  "hero": {
+    "eyebrow": "Trust centre",
+    "title": "Security, for simple words.",
+    "lede": "Your sales, stock, books and pipo dey live inside Clafina, so we dey handle dem wit care. Dis page dey tok how you dey sign in, who fit see wetin, how we dey keep secrets and how to tell us about problem."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "sign-in",
+      "heading": "How to sign in",
+      "paragraphs": [
+        "You dey sign in wit your email and password. Wrong password and email wey we no know dey get di same answer, so nobody fit use di sign-in form to find out who get account.",
+        "Pages wia pesin fit guess sometin, like sign-in, two-step code or di passcode of document wey dem share, dey count di wrong answers from each address. Afta too many, di page go tok how long you go wait. Right answers no dey count, so office wey full wit pipo wey dey sign in no go ever get stuck.",
+        "Your business fit also sign im pipo in thru im own identity provider, wit OpenID Connect or SAML 2.0. We dey first prove each email domain wit DNS record, and na only pipo wey don already be members of your organisation we dey allow enter."
+      ]
+    },
+    {
+      "id": "two-step",
+      "heading": "Two-step sign-in",
+      "paragraphs": [
+        "On two-step sign-in, and password wey dem thief no go reach again. Afta your password, Clafina go email you six-digit code. E dey last one hour and e dey work only once. Afta four wrong guesses, we go throw di code away and you go start again.",
+        "Na you dey on or off am by yoursef for your settings, and you dey confirm wit your password, so computer wey dem leave signed in no reach to off am. Your organisation fit ask everibodi to use am. Wen you sign in thru your own identity provider, im second step dey stand for our own."
+      ]
+    },
+    {
+      "id": "sessions",
+      "heading": "Sessions and devices",
+      "paragraphs": [
+        "Each device wey sign in na one session. You fit see every one, wit di device, wen dem last use am and around wia, and sign out any of dem, or all of dem except di one wey you dey use.",
+        "Pipo wey dey manage access fit do di same for oda pipo for your organisation. Dem fit also tell phone wey dem don sign out to remove wetin e don save: e go hear am di next time wey e connect.",
+        "Your organisation dey set how many devices one pesin fit sign in on at di same time. Sign-out dey end di session for good: nobody fit bring am back, and live screens for dat device go close at once."
+      ]
+    },
+    {
+      "id": "roles",
+      "heading": "Roles and permissions",
+      "paragraphs": [
+        "Everibodi for your organisation get one role for one place: branch, warehouse, shop. Role na set of permissions, so cashier for one branch go see di till of dat branch and no be di books.",
+        "Organisation must always get owner, and na only owner fit make or remove anoda owner. Pipo dey join by invitation, and wen dem accept am, dem go get exactly wetin di invitation offer. Wen dem take access away, di record of wetin di pesin get and wen e end go still dey readable.",
+        "For finance, di pesin wey submit payment, journal or budget no fit approve am, unless di finance controls of your organisation allow am."
+      ]
+    },
+    {
+      "id": "kept-apart",
+      "heading": "Your organisation, separate",
+      "paragraphs": [
+        "Every record for Clafina dey carry di organisation wey e belong to, and every query dey name am. Di fast copies of di screens dey add di same filter for one place, so no screen fit forget am.",
+        "Our tests dey sign in as two organisations and check, route by route, say one no fit see or change di records of di oda. Your business email, once you start to use am, dey separate from di one of every oda organisation di same way."
+      ]
+    },
+    {
+      "id": "secrets",
+      "heading": "Secrets and encryption",
+      "paragraphs": [
+        "Passwords and keys wey you give Clafina to connect oda services, we dey seal dem wit AES-256-GCM wen you save dem, and we no dey ever show dem again. Forms dey show only say sometin dey stored.",
+        "We dey show API keys once, wen dem make dem. We dey keep only hash of each key, so even we no fit read am back. We dey show webhook signing secrets once too.",
+        "Client records for clinics and salons dey go further: we dey encrypt clinical notes again under one key wey be di own of your organisation, and dem dey log every time wey pesin open record."
+      ],
+      "list": [
+        "We dey store till PINs as hash and we no dey ever return dem.",
+        "Export of di data of your organisation dey leave out anytin wey look like password, token or key.",
+        "Requests wey dey move moni dey take idempotency key, so retry no go ever pay two times."
+      ]
+    },
+    {
+      "id": "audit",
+      "heading": "Audit trails",
+      "paragraphs": [
+        "Finance dey keep audit trail of who do wetin, to which record, wetin change and why. Each entry dey chained by hash to di one bifor am, so if pesin change, remove or rearrange any entry, di chain go break for dat point. Anybody wey get access fit check di chain from di audit trail screen.",
+        "Files for di Drive get audit log of every change and every download, and we dey record even search for dat log. Every call wey AI assistant or API key make thru di tools of Clafina, we dey write am down wit wetin e give."
+      ]
+    },
+    {
+      "id": "support-access",
+      "heading": "Wen our support team need to look",
+      "paragraphs": [
+        "Our support staff no fit open your account by demsef. Dem go ask, and owner go decide: yes or no, and for how long, from five minutes reach seven days. Owner fit end am any time.",
+        "Support session fit only read, unless di owner allow more. E no fit reach sign-in, keys or billing, banner dey show for every page as long as e dey, and dem dey record every request wey e make for your owners to read."
+      ]
+    },
+    {
+      "id": "backups",
+      "heading": "Backups and recovery",
+      "paragraphs": [
+        "Di records wey you write na di source. Di fast copies wey your screens dey read from fit rebuild from dem any time, and we dey keep di events between dem long enough to replay dem.",
+        {
+          "text": "We dey back up business email wit encryption go one separate place, and you fit restore one single mailbox on im own.",
+          "prelaunch": "product-email"
+        },
+        "Di Reliability page dey tok more about wetin dey happen wen sometin go wrong."
+      ]
+    },
+    {
+      "id": "certifications",
+      "heading": "Certifications",
+      "paragraphs": [
+        "We go list certification for here only wen dem don grant am.",
+        {
+          "text": "Clafina get certification for ISO 27001 and e get SOC 2 report.",
+          "claim": "claims.complianceLabels"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "heading": "Report security problem",
+      "paragraphs": [
+        "If you think say you don find weakness for Clafina, email our security team wit wetin you find and di steps to see am. No test am on top oda pipo accounts or data, and give us time to fix am bifor you tell anybody else."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "You find sometin?",
+    "body": "Write to our security team. For questions about your own account, di help centre and support dey quick pass.",
+    "email": "security",
+    "routes": [
+      "trust-privacy",
+      "trust-reliability",
+      "help",
+      "contact"
+    ]
+  }
+}

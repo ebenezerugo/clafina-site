@@ -1,0 +1,49 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Di production dashboard for one food plant, wit OEE and im three parts, throughput, scrap, wetin don hang and wia di time lost.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Ikeja plant" },
+  "goTo": "Go page…",
+  "search": "Search orders, products, machines…",
+  "nav": [
+    { "items": [{ "label": "Dashboard", "active": true }, { "label": "Inbox", "badge": "6" }] },
+    { "label": "Make", "items": [{ "label": "Production orders" }, { "label": "Work orders" }, { "label": "Materials" }, { "label": "Schedule" }, { "label": "Shop floor" }, { "label": "Machines" }, { "label": "Quality" }] }
+  ],
+  "title": "Production dashboard",
+  "subtitle": "How production dey run: how well dem dey use di lines, wetin don late and wetin no reach. Last 30 days, against di 30 days bifor.",
+  "actions": [{ "label": "New production order", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "Availability", "value": "91%", "change": { "tone": "good", "text": "2 pts better", "dir": "up" }, "note": "Run time ÷ (run time + unplanned stops)" },
+      { "icon": "chart", "label": "Performance", "value": "92%", "change": { "tone": "good", "text": "1 pt better", "dir": "up" }, "note": "Standard minutes of units wey dem make ÷ run time" },
+      { "icon": "check", "label": "Good-unit rate", "value": "98%", "change": { "tone": "good", "text": "0.4 pts better", "dir": "up" }, "note": "Good units ÷ (good + scrap)" },
+      { "icon": "up", "label": "OEE", "value": "82%", "change": { "tone": "good", "text": "3 pts better", "dir": "up" }, "note": "91% × 92% × 98%" }
+    ] },
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Throughput", "value": "18,420 good units", "change": { "tone": "good", "text": "8% more", "dir": "up" } },
+      { "icon": "down", "label": "Scrap rate", "value": "2.0%", "change": { "tone": "good", "text": "0.4 points lower", "dir": "down" }, "note": "380 scrapped ÷ 18,800 made" },
+      { "icon": "alert", "label": "Orders wey pass dia date", "value": "3", "change": { "tone": "bad", "text": "Late" }, "note": "Out of 12 orders in hand" },
+      { "icon": "table", "label": "Machines wey no dey work", "value": "2", "note": "1 don spoil, 1 dey maintenance" }
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "attention", "title": "Wia production don hang right now", "items": [
+        { "tone": "bad", "icon": "alert", "title": "Filler FL-01 spoil for 07:40", "body": "Groundnut oil 1L for filling line 1 don stop. WO-2026-0148 dey wait for am, and PRO-2026-0061 fit finish one day afta 23 Oct.", "action": "Open di machine" },
+        { "tone": "warn", "icon": "box", "title": "3 production orders no get enough materials", "body": "Tomato paste need 3,000 tin cans; none dey held and nobody don order any.", "action": "See wetin no reach" },
+        { "tone": "warn", "icon": "clock", "title": "PRO-2026-0058 Pepper mix 200g don late by 3 days", "body": "E suppose finish 16 Oct. Now dem expect make e finish on 20 Oct.", "action": "Open di order" }
+      ] },
+      { "type": "table", "title": "Wia di time lost: 25.5 h stop, 18.5 h unplanned", "columns": [{ "label": "Reason" }, { "label": "Hours", "numeric": true }, { "label": "Kind" }], "rows": [
+        ["Breakdowns", "11 h", { "pill": "bad", "text": "Unplanned" }],
+        ["Changeovers between products", "7 h", { "pill": "neutral", "text": "Planned" }],
+        ["Waiting for material", "5 h", { "pill": "bad", "text": "Unplanned" }],
+        ["No operator", "2.5 h", { "pill": "bad", "text": "Unplanned" }]
+      ] }
+    ] },
+    { "type": "kv", "title": "For di floor", "items": [
+      { "label": "Orders in hand", "value": "12, wey neva complete" },
+      { "label": "Work orders wey dey go on", "value": "7" },
+      { "label": "Released, no operator don start", "value": "4" }
+    ] }
+  ]
+}

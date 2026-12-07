@@ -1,0 +1,108 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/MCP_CATALOG.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Developers · Clafina",
+    "description": "Build on top Clafina: di API and im keys, wetin one key fit do, rate limits, events and webhooks, and di MCP server for AI assistants."
+  },
+  "hero": {
+    "eyebrow": "Developers",
+    "title": "Build on top di same record wey you dey run your business on.",
+    "lede": "Evritin wey one Clafina screen dey do dey pass thru di API. Your scripts, your systems and your AI assistants fit use am too, and dem go dey under di same permissions as di pesin wey connect dem."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "api",
+      "heading": "Di API",
+      "paragraphs": [
+        "Di API of Clafina na di same one wey im own screens dey use: JSON over HTTPS, under one path wey get version. Every module dey dia, from invoices and stock reach payroll and projects, so most tins wey you fit do for screen, script fit do am too.",
+        "Each call, dem dey check am against di permission wey e need, for di organisation wey e dey act for. If dem refuse am, di answer go come back for words, e go name di field or di rule, di same way di screen go show am."
+      ],
+      "list": [
+        "Requests wey dey move moni dey take idempotency key, so retry no go ever do di work two times.",
+        "Every amount carry im currency."
+      ]
+    },
+    {
+      "id": "keys",
+      "heading": "API keys",
+      "paragraphs": [
+        "Na pesin wey dey manage di settings of your organisation dey make key, from Integrations → API keys. Give am name, di permissions wey e need and expiry: never, 30 or 90 days, or one year.",
+        "Dem dey show di key only once. We dey keep only one hash of am, wit small hint of im last characters so you fit sabi one key from anoda. You fit see wen each one last work, and from wia.",
+        "If you revoke key, e go stop dat same time. We dey keep di key wit who revoke am and wen."
+      ]
+    },
+    {
+      "id": "scopes",
+      "heading": "Wetin one key fit do",
+      "paragraphs": [
+        "Key dey act as di pesin wey make am, for dat organisation, wit only di permissions wey dem give am. E no fit ever do pass wetin di pesin wey make am still fit do: if di pesin comot or lose one role, di key go lose am too.",
+        "Key no fit reach di pesin own profile, password or sessions, and e no fit make or manage oda keys.",
+        "On top di permissions, each key carry one policy for AI tools: weda e fit only read, or e fit also make drafts, or e fit also confirm tins wey go reach pipo or move moni; weda dem go first ask di pesin bifor confirm, save am as proposal wey di pesin go confirm for Clafina, or just run am; and which modules e fit use."
+      ]
+    },
+    {
+      "id": "rate-limits",
+      "heading": "Rate limits",
+      "paragraphs": [
+        "Anytin wey dey open witout sign in get limits for each address, so nobody fit guess password or code by trying all of dem, or flood inbox. Pages wia pipo dey guess sometin dey count only di wrong answers.",
+        "Di channel key of one online shop get im own limit of calls for one minute, wey you fit set for dat channel.",
+        "Wen limit reach, di answer na 429, wit Retry-After header and one sentence wey tok how long you go wait. Wait dat long, den try again."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Events and webhooks",
+      "paragraphs": [
+        "Clafina fit tell your system wen sometin happen: dem make invoice, payment enter, sales order change status, ticket close. You go choose di events, give one HTTPS address, and dem go send each event go dia, signed, and try again if your system no answer.",
+        "Integration platforms fit subscribe di same way wit API key: dem go read di event types and sample events, den on or off one trigger. Each subscription na ordinary webhook wey your admins fit see, test, pause or remove.",
+        "Di Webhooks page get di events, how to check signature and how retries dey work."
+      ]
+    },
+    {
+      "id": "mcp",
+      "heading": "Di MCP server for AI assistants",
+      "paragraphs": [
+        "Clafina dey run one Model Context Protocol server, so AI assistant wey sabi MCP fit work wit your business: find overdue invoices, check stock, draft quotation wey get price from your price book.",
+        "Di assistant dey sign in wit OAuth. You go approve am for your browser, choose di organisation and tick wetin e fit do. Nobody go paste anytin anywia. E go den act as you, inside your permissions, but e go only do di tins wey you tick, and dem go check am again for every call. For tool wey no get OAuth, use API key wey get policy.",
+        "Every tool get mark: read, draft or confirm. Anytin wey go reach pipo, move moni or stock, post to di books or wey no fit undo, na confirm, and by default dem go ask di pesin bifor e run. Assistant dey find wetin e need by waka thru di modules and search wit words, instead of say dem go give am all di tools one time."
+      ],
+      "list": [
+        "Na only wetin di caller fit use dem dey ever list.",
+        "Security settings no dey dia: keys, agent connections, consent, support access, and changes to webhooks or payment providers no dey ever be tools.",
+        "Tools wey dey write dey take idempotency key, so retry go do di work only once.",
+        "Long work dey report progress, or e go run as task wey di assistant fit check.",
+        "Every call dey enter audit trail wit wetin e give.",
+        "You go see and disconnect your assistants under Integrations → Agent connections, and your organisation fit off di assistants."
+      ]
+    },
+    {
+      "id": "single-sign-on",
+      "heading": "Single sign-on",
+      "paragraphs": [
+        "Connect your identity provider wit OpenID Connect or SAML 2.0 from Integrations. Prove each email domain wit DNS record; den members wey dia email dey inside domain wey you don prove go sign in thru your provider."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Start to build",
+    "body": "Sign up for developer access, or read how webhooks dey work. If you need help wit one call wey no dey behave well, write to support.",
+    "email": "support",
+    "routes": [
+      "developers-signup",
+      "developers-webhooks",
+      "product-integrations",
+      "help"
+    ]
+  }
+}

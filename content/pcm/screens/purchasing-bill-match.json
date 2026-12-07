@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Supplier bill wey di three-way match hold back, wit one line wey dem bill bifor dem receive am and one wey im price pass di order.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Main store" },
+  "goTo": "Go page…",
+  "search": "Search suppliers, orders, bills…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Inbox", "badge": "9" }] },
+    { "label": "Buy", "items": [{ "label": "Procurement" }, { "label": "Purchase orders" }, { "label": "Goods received" }, { "label": "Supplier bills", "badge": "3", "active": true }, { "label": "Pay suppliers" }, { "label": "Suppliers" }] }
+  ],
+  "title": "Supplier bill BILL-2026-0219",
+  "subtitle": "From Lantern Household Goods · dia LH/7782 · due 15 Nov (net 30) · for Market Road shop",
+  "actions": [{ "label": "Reject" }, { "label": "Approve", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Received", "Matched", "Approved", "Posted", "Paid"], "current": 1 },
+    { "type": "attention", "title": "You no fit post dis bill yet. Two lines no match.", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Antiseptic liquid 500ml: 12 billed, dem neva receive any", "body": "Your settings allow billing only for wetin you don receive. Receive di 12 cartons first, or ask for corrected invoice.", "action": "Receive" },
+      { "tone": "warn", "icon": "money", "title": "Bath soap 150g: ₦440 a carton pass di order", "body": "Na ₦10,560 in all. Price differences dey go purchase price variance wen dem post di bill.", "action": "Message supplier" }
+    ] },
+    { "type": "table", "title": "Ordered, den received, den billed", "columns": [{ "label": "Item" }, { "label": "Ordered, PO-0141" }, { "label": "Received, GRN-0186" }, { "label": "On dis bill" }, { "label": "Match" }], "rows": [
+      ["Bath soap 150g", "40 ctn at ₦11,000", "24 ctn", "24 ctn at ₦11,440", { "pill": "warn", "text": "Price +4%" }],
+      ["Antiseptic liquid 500ml", "30 ctn at ₦24,500", "Notin yet", "12 ctn at ₦24,500", { "pill": "bad", "text": "Billed ahead by 12" }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Di bill", "items": [
+        { "label": "Before tax", "value": { "money": 568560 } },
+        { "label": "VAT 7.5%", "value": { "money": 42642 } },
+        { "label": "Total", "value": { "money": 611202 } }
+      ] },
+      { "type": "kv", "title": "Di rules wey dey work", "items": [
+        { "label": "Bill only wetin you receive", "value": "On, 0% over" },
+        { "label": "Price differences go to", "value": "Price variance" },
+        { "label": "Approve bills above", "value": { "money": 500000 } }
+      ] }
+    ] }
+  ]
+}
