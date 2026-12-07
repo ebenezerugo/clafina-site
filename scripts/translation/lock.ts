@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Locale } from '../../src/config/locales';
-import { isFixed, leaves } from './leaves';
+import { isFixed, isFixedInMessages, leaves } from './leaves';
 
 /** The name the lock uses for `messages/<locale>.json`. */
 export const MESSAGES = '@messages';
@@ -13,8 +13,7 @@ export type Lock = Record<string, Record<string, string>>;
 interface Roots { contentRoot: string; messagesRoot: string; lockDir: string; locale: Locale }
 
 const readJson = (file: string): unknown => JSON.parse(fs.readFileSync(file, 'utf8'));
-const slash = (p: string) => p.split(path.sep).join('/');
-const copyLeaves = (node: unknown) => leaves(node).filter((l) => !isFixed(l));
+const copyLeaves = (node: unknown, file: string) => leaves(node).filter((l) => !(file === MESSAGES ? isFixedInMessages(l) : isFixed(l)));
 
 export function hash(text: string): string {
   return createHash('sha256').update(text).digest('hex').slice(0, 8);
@@ -33,7 +32,7 @@ export function sourceFiles(contentRoot: string): string[] {
   const en = path.join(contentRoot, 'en');
   return walk(en)
     .filter((f) => !f.startsWith('help/inventory/'))
-    .filter((f) => copyLeaves(readJson(path.join(en, f))).length > 0)
+    .filter((f) => copyLeaves(readJson(path.join(en, f)), f).length > 0)
     .sort();
 }
 
@@ -65,10 +64,11 @@ function sortedEntries<T>(obj: Record<string, T>): Record<string, T> {
 
 export function lockFiles(opts: Roots & { files?: string[] }): void {
   const lock = readLock(opts.lockDir, opts.locale);
-  for (const file of opts.files ?? translatedFiles(opts)) {
-    const p = pair(opts, file);
-    if (!p) continue;
-    lock[file] = sortedEntries(Object.fromEntries(copyLeaves(readJson(p.en)).map((l) => [l.path, hash(l.value)])));
+  for (const given of opts.files ?? translatedFiles(opts)) {
+    const file = given.replaceAll('\\', '/');
+    const p = translatedFiles(opts).includes(file) ? pair(opts, file) : null;
+    if (!p) throw new Error(`Cannot lock ${opts.locale}/${file}: no such translated file`);
+    lock[file] = sortedEntries(Object.fromEntries(copyLeaves(readJson(p.en), file).map((l) => [l.path, hash(l.value)])));
   }
   const sorted = sortedEntries(lock);
   fs.mkdirSync(opts.lockDir, { recursive: true });
@@ -81,7 +81,7 @@ export function stale(opts: Roots): string[] {
   for (const file of translatedFiles(opts)) {
     const entry = lock[file];
     if (!entry) { out.push(`${opts.locale}/${file} is not locked`); continue; }
-    for (const l of copyLeaves(readJson(pair(opts, file)!.en))) {
+    for (const l of copyLeaves(readJson(pair(opts, file)!.en), file)) {
       if (entry[l.path] !== hash(l.value)) out.push(`${opts.locale}/${file} ${l.path} changed in English`);
     }
   }

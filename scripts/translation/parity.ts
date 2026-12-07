@@ -1,4 +1,4 @@
-import { isFixed, tokens } from './leaves';
+import { type FixedRule, isFixed, tokens } from './leaves';
 
 export interface Parity { errors: string[]; warnings: string[] }
 
@@ -11,7 +11,9 @@ const count = (text: string, term: string) =>
   text.match(new RegExp(String.raw`(?<![\p{L}\p{N}_])${escape(term)}(?![\p{L}\p{N}_])`, 'gu'))?.length ?? 0;
 
 /** Compare a translated tree with its English tree. */
-export function parity(en: unknown, tr: unknown, where: string, neverTranslate: readonly string[]): Parity {
+export function parity(en: unknown, tr: unknown, where: string, neverTranslate: readonly string[],
+  opts: { terms?: Record<string, string>; fixed?: FixedRule } = {}): Parity {
+  const fixed = opts.fixed ?? isFixed;
   const errors: string[] = [];
   const warnings: string[] = [];
   const at = (path: string, msg: string) => `${where} ${path} ${msg}`;
@@ -22,7 +24,7 @@ export function parity(en: unknown, tr: unknown, where: string, neverTranslate: 
         errors.push(at(path, t === undefined ? 'is missing' : `must stay "${e}"`));
         return;
       }
-      if (isFixed({ path, key, value: e })) {
+      if (fixed({ path, key, value: e })) {
         if (t !== e) errors.push(at(path, `must stay "${e}"`));
         return;
       }

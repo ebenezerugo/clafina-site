@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isFixed, leaves, tokens } from '../../scripts/translation/leaves';
+import { isFixed, isFixedInMessages, leaves, tokens } from '../../scripts/translation/leaves';
 import { parity } from '../../scripts/translation/parity';
 
 const en = { kind: 'product', hero: { title: 'Know what you own.', screen: 'assets-overview' },
@@ -60,5 +60,20 @@ describe('parity', () => {
     const w = parity({ a: 'Meet your Capture team now' }, { a: 'Rencontrez votre équipe' }, 'fr/p.json', nt).warnings;
     expect(w).toEqual(['fr/p.json a drops "Meet"', 'fr/p.json a drops "Capture"']);
     expect(parity(en, en, 'fr/p.json', nt).warnings).toContain('fr/p.json hero.title is still English');
+  });
+});
+
+describe('interface strings', () => {
+  const leaf = { path: 'nav.industries', key: 'industries', value: 'Industries' };
+  it('treats a label key as copy, but still fixes values that are not words', () => {
+    expect(isFixed(leaf)).toBe(true);
+    expect(isFixedInMessages(leaf)).toBe(false);
+    expect(isFixedInMessages({ path: 'a.year', key: 'year', value: '2026' })).toBe(true);
+  });
+  it('lets parity accept a translated label only with the messages rule', () => {
+    const en = { industries: 'Industries' };
+    const tr = { industries: 'Secteurs' };
+    expect(parity(en, tr, 'fr', nt, { fixed: isFixedInMessages }).errors).toEqual([]);
+    expect(parity(en, tr, 'fr', nt).errors).toEqual(['fr industries must stay "Industries"']);
   });
 });

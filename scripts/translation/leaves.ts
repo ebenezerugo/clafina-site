@@ -23,13 +23,24 @@ export const FIXED_KEYS: ReadonlySet<string> = new Set(
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CLOCK = /^\d{1,2}:\d{2}$/;
 
+export type FixedRule = (leaf: Leaf) => boolean;
+
+/** True when the value alone shows an identifier: no letters, an ISO date or a clock time. */
+export function isFixedValue(value: string): boolean {
+  return !/\p{L}/u.test(value) || ISO_DATE.test(value) || CLOCK.test(value);
+}
+
 /** True when a leaf must stay byte-identical to English. */
 export function isFixed(leaf: Leaf): boolean {
   const { key, value } = leaf;
   if (FIXED_KEYS.has(key)) return true;
-  if (!/\p{L}/u.test(value)) return true;
-  if (ISO_DATE.test(value) || CLOCK.test(value)) return true;
+  if (isFixedValue(value)) return true;
   return key === 'status' && (value === 'draft' || value === 'final');
+}
+
+/** Interface strings: keys are labels, so only the value decides (nav.industries is copy). */
+export function isFixedInMessages(leaf: Leaf): boolean {
+  return isFixedValue(leaf.value);
 }
 
 /** Sorted `kind:key` for each ⟦kind:key⟧ (k and u counted as n) plus `{name}` for each ICU argument. */

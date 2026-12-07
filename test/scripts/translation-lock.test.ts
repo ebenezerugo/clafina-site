@@ -41,7 +41,7 @@ describe('lock', () => {
     edit('en/product/assets.json', (j) => { j.hero.title = 'Know what you own, today.'; });
     expect(stale(o)).toEqual(['fr/product/assets.json hero.title changed in English']);
     edit('en/product/assets.json', (j) => { j.hero.screen = 'assets-new'; });
-    expect(stale(o)).toHaveLength(1);
+    expect(stale(o)).toEqual(['fr/product/assets.json hero.title changed in English']);
     lockFiles({ ...o, files: ['product/assets.json'] });
     expect(stale(o)).toEqual([]);
   });
@@ -52,6 +52,26 @@ describe('lock', () => {
     const lock = readLock(o.lockDir, 'fr');
     expect(Object.keys(lock)).toEqual(['home.json', 'product/assets.json']);
     expect(Object.keys(lock['product/assets.json']!)).toEqual(['hero.lede', 'hero.title']);
+  });
+  it('stores forward-slash keys when a file is named with backslashes', () => {
+    lockFiles({ ...o, files: ['product\\assets.json'] });
+    expect(Object.keys(readLock(o.lockDir, 'fr'))).toEqual(['product/assets.json']);
+    expect(stale(o)).toEqual(['fr/home.json is not locked']);
+  });
+  it('refuses to lock a file that is not a translated source file', () => {
+    expect(() => lockFiles({ ...o, files: ['nope.json'] })).toThrow('Cannot lock fr/nope.json: no such translated file');
+    expect(() => lockFiles({ ...o, locale: 'es', files: ['home.json'] })).toThrow('Cannot lock es/home.json');
+    expect(() => lockFiles({ ...o, files: ['ids-only.json'] })).toThrow('Cannot lock fr/ids-only.json');
+  });
+  it('marks a file stale when English gains a copy leaf', () => {
+    lockFiles(o);
+    edit('en/home.json', (j) => { j.hero.sub = 'New line'; });
+    expect(stale(o)).toEqual(['fr/home.json hero.sub changed in English']);
+  });
+  it('locks interface strings whose key names are in the fixed list', () => {
+    fs.writeFileSync(path.join(o.messagesRoot, 'fr.json'), JSON.stringify({ nav: { home: 'Accueil', industries: 'Secteurs' } }));
+    lockFiles(o);
+    expect(readLock(o.lockDir, 'fr')[MESSAGES]).toEqual({ 'nav.home': hash('Home'), 'nav.industries': hash('Industries') });
   });
   it('has nothing to report for a locale with no translations', () => {
     expect(stale({ ...o, locale: 'es' })).toEqual([]);
