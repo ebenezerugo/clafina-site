@@ -1,0 +1,145 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/ACCESS.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/CONSOLE.md",
+    "commerce-api/documentation/FINANCE_MANAGEMENT.md",
+    "commerce-api/documentation/DRIVE.md",
+    "commerce-api/documentation/CLIENT_RECORDS.md",
+    "commerce-api/documentation/STATUS.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages"
+  ],
+  "meta": {
+    "title": "Güvenlik · Clafina",
+    "description": "Clafina işletmenizi nasıl korur: giriş ve iki adımlı kodlar, roller, birbirinden ayrı kuruluşlar, mühürlü gizli bilgiler, denetim izleri ve sorun bildirme."
+  },
+  "hero": {
+    "eyebrow": "Güven merkezi",
+    "title": "Açık bir dille güvenlik.",
+    "lede": "Satışlarınız, stokunuz, muhasebeniz ve personeliniz Clafina’da durur; bu yüzden onlara özenle davranırız. Bu sayfa nasıl giriş yaptığınızı, kimin neyi görebileceğini, gizli bilgilerin nasıl saklandığını ve bir sorunu bize nasıl bildireceğinizi anlatır."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "sign-in",
+      "heading": "Giriş yapmak",
+      "paragraphs": [
+        "E-postanız ve bir parolayla giriş yaparsınız. Yanlış bir parola ile bilinmeyen bir e-posta aynı yanıtı alır; böylece kimse giriş formunu kimin hesabı olduğunu bulmak için kullanamaz.",
+        "Giriş, iki adımlı kod ya da paylaşılan bir belgenin erişim kodu gibi bir şeyin tahmin edilebildiği sayfalar, her adresten gelen yanlış yanıtları sayar. Çok fazla yanlış yanıttan sonra sayfa ne kadar beklenmesi gerektiğini söyler. Doğru yanıtlar sayılmaz; böylece aynı anda giriş yapan kalabalık bir ofis asla engellenmez.",
+        "İşletmeniz çalışanlarının kendi kimlik sağlayıcısı üzerinden, OpenID Connect ya da SAML 2.0 ile giriş yapmasını da sağlayabilir. Her e-posta alan adı önce bir DNS kaydıyla doğrulanır ve yalnızca kuruluşunuzun zaten üyesi olan kişiler içeri alınır."
+      ]
+    },
+    {
+      "id": "two-step",
+      "heading": "İki adımlı giriş",
+      "paragraphs": [
+        "İki adımlı girişi açın; çalınan bir parola artık yetmez. Parolanızdan sonra Clafina size e-postayla altı haneli bir kod gönderir. Kod bir saat geçerlidir ve bir kez çalışır. Dört yanlış denemeden sonra kod silinir ve baştan başlarsınız.",
+        "Bunu ayarlarınızdan kendiniz açar ya da kapatırsınız ve parolanızla onaylarsınız; böylece oturumu açık bırakılmış bir bilgisayar onu kapatmaya yetmez. Kuruluşunuz herkesin kullanmasını isteyebilir. Kendi kimlik sağlayıcınız üzerinden giriş yaptığınızda onun ikinci adımı bizimkinin yerini alır."
+      ]
+    },
+    {
+      "id": "sessions",
+      "heading": "Oturumlar ve cihazlar",
+      "paragraphs": [
+        "Giriş yapılmış her cihaz bir oturumdur. Her birini cihazıyla, en son ne zaman ve yaklaşık olarak nerede kullanıldığıyla görebilir; herhangi birini ya da bulunduğunuz dışındaki tümünü kapatabilirsiniz.",
+        "Erişimi yöneten kişiler kuruluşunuzdaki başkaları için de aynısını yapabilir. Oturumu kapatılan bir telefona kaydettiklerini silmesi de söylenebilir: telefon bunu bir sonraki bağlantısında alır.",
+        "Bir kişinin aynı anda kaç cihazda oturum açık tutabileceğini kuruluşunuz belirler. Oturumu kapatmak oturumu kalıcı olarak sonlandırır: geri getirilemez ve o cihazdaki canlı ekranlar hemen kapanır."
+      ]
+    },
+    {
+      "id": "roles",
+      "heading": "Roller ve yetkiler",
+      "paragraphs": [
+        "Kuruluşunuzdaki herkes bir yerde bir role sahiptir: bir şube, bir depo, bir mağaza. Rol bir yetkiler kümesidir; böylece bir şubedeki kasiyer o şubenin kasasını görür, muhasebeyi görmez.",
+        "Bir kuruluşun her zaman bir sahibi vardır ve başka bir sahibi yalnızca bir sahip ekleyebilir ya da kaldırabilir. Kişiler davetle katılır ve daveti kabul etmek onlara tam olarak davette sunulanı verir. Erişim kaldırıldığında, neye sahip oldukları ve bunun ne zaman sona erdiğinin kaydı okunabilir kalır.",
+        "Finansta, bir ödemeyi, bir yevmiye kaydını ya da bir bütçeyi gönderen kişi, kendi finans kontrolleriniz izin vermedikçe onu onaylayamaz."
+      ]
+    },
+    {
+      "id": "kept-apart",
+      "heading": "Kuruluşunuz, ayrı tutulur",
+      "paragraphs": [
+        "Clafina’daki her kayıt ait olduğu kuruluşu taşır ve her sorgu onu belirtir. Ekranların hızlı kopyaları aynı filtreyi tek bir yerde ekler; böylece hiçbir ekran onu unutamaz.",
+        "Testlerimiz iki kuruluş olarak giriş yapar ve yol yol, birinin ötekinin kayıtlarını göremediğini ya da değiştiremediğini denetler. Kurumsal e-postanız da kullanmaya başladığınızda diğer tüm kuruluşlarınkinden aynı şekilde ayrı tutulur."
+      ]
+    },
+    {
+      "id": "secrets",
+      "heading": "Gizli bilgiler ve şifreleme",
+      "paragraphs": [
+        "Başka hizmetleri bağlamak için Clafina’ya verdiğiniz parolalar ve anahtarlar, kaydettiğiniz anda AES-256-GCM ile mühürlenir ve bir daha asla gösterilmez. Formlar yalnızca bir şeyin saklandığını gösterir.",
+        "API anahtarları yalnızca oluşturuldukları anda, bir kez gösterilir. Her anahtarın yalnızca bir özetini (hash) saklarız; bu yüzden onu biz bile geri okuyamayız. Webhook imzalama sırları da bir kez gösterilir.",
+        "Klinikler ve salonlar için müşteri dosyaları daha da ileri gider: klinik notlar kuruluşunuza ait bir anahtarla yeniden şifrelenir ve bir dosyanın her açılışı günlüğe kaydedilir."
+      ],
+      "list": [
+        "Kasa PIN’leri özet (hash) olarak saklanır ve asla geri döndürülmez.",
+        "Kuruluşunuzun verilerinin dışa aktarımı, parola, belirteç ya da anahtara benzeyen her şeyi dışarıda bırakır.",
+        "Para hareket ettiren istekler bir idempotency anahtarı alır; böylece bir yeniden deneme asla iki kez ödeme yapmaz."
+      ]
+    },
+    {
+      "id": "audit",
+      "heading": "Denetim izleri",
+      "paragraphs": [
+        "Finans, kimin hangi kayıtta ne yaptığının, neyin değiştiğinin ve nedeninin denetim izini tutar. Her girdi bir öncekine özet (hash) ile zincirlenir; böylece herhangi bir girdiyi değiştirmek, kaldırmak ya da sırasını değiştirmek zinciri o noktada kırar. Erişimi olan herkes zinciri denetim izi ekranından denetleyebilir.",
+        "Drive’daki dosyaların her değişikliği ve her indirmeyi gösteren bir denetim günlüğü vardır; o günlükte arama yapmak da kayda geçer. Bir yapay zekâ asistanının ya da bir API anahtarının Clafina’nın araçları üzerinden yaptığı her çağrı sonucuyla birlikte yazılır."
+      ]
+    },
+    {
+      "id": "support-access",
+      "heading": "Destek ekibimizin bakması gerektiğinde",
+      "paragraphs": [
+        "Destek ekibimiz hesabınızı kendi başına açamaz. İzin ister ve bir sahip karar verir: evet ya da hayır ve beş dakikadan yedi güne kadar ne kadar süreyle. Bir sahip erişimi istediği zaman sonlandırabilir.",
+        "Sahip daha fazlasına izin vermedikçe bir destek oturumu yalnızca okuyabilir. Girişe, anahtarlara ya da faturalamaya ulaşamaz; sürdüğü boyunca her sayfada bir uyarı şeridi görünür ve yaptığı her istek, sahiplerinizin okuyabilmesi için kaydedilir."
+      ]
+    },
+    {
+      "id": "backups",
+      "heading": "Yedekleme ve kurtarma",
+      "paragraphs": [
+        "Yazdığınız kayıtlar kaynaktır. Ekranlarınızın okuduğu hızlı kopyalar her an onlardan yeniden oluşturulabilir ve aradaki olaylar yeniden oynatılabilecek kadar uzun süre saklanır.",
+        {
+          "text": "Kurumsal e-posta şifrelenerek ayrı bir yere yedeklenir ve tek bir posta kutusu kendi başına geri yüklenebilir.",
+          "prelaunch": "product-email"
+        },
+        "Güvenilirlik sayfası, bir şey ters gittiğinde neler olduğunu daha ayrıntılı anlatır."
+      ]
+    },
+    {
+      "id": "certifications",
+      "heading": "Sertifikalar",
+      "paragraphs": [
+        "Bir sertifikayı burada ancak verildikten sonra listeleriz.",
+        {
+          "text": "Clafina ISO 27001 sertifikalıdır ve bir SOC 2 raporuna sahiptir.",
+          "claim": "claims.complianceLabels"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "heading": "Bir güvenlik sorununu bildirin",
+      "paragraphs": [
+        "Clafina’da bir zafiyet bulduğunuzu düşünüyorsanız lütfen ne bulduğunuzu ve onu görmek için izlenecek adımları güvenlik ekibimize e-postayla gönderin. Lütfen başkalarının hesapları ya da verileri üzerinde test yapmayın ve başka birine söylemeden önce düzeltmemiz için bize zaman tanıyın."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Bir şey mi buldunuz?",
+    "body": "Güvenlik ekibimize yazın. Kendi hesabınızla ilgili sorular için yardım merkezi ve destek daha hızlıdır.",
+    "email": "security",
+    "routes": [
+      "trust-privacy",
+      "trust-reliability",
+      "help",
+      "contact"
+    ]
+  }
+}

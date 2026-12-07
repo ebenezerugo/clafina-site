@@ -1,0 +1,127 @@
+{
+  "kind": "solution",
+  "sources": [
+    "docs/product-facts.md#product-stock",
+    "docs/product-facts.md#product-pos",
+    "docs/product-facts.md#product-online-shop",
+    "docs/product-facts.md#product-trading-network",
+    "docs/product-facts.md#product-finance",
+    "POINT_OF_SALE.md",
+    "ACCESS.md",
+    "APPROVALS.md",
+    "GROUP_CONSOLIDATION.md",
+    "docs/industry-facts.md#industry-retail",
+    "src/config/plans.ts"
+  ],
+  "meta": {
+    "title": "Çok şubeli ve franchise · Clafina",
+    "description": "Şubeler, kasalar ve online mağazalar tek stok ve tek muhasebe üzerinde; konum bazında roller ve onaylar, ticaret ağı üzerinden franchise siparişleri."
+  },
+  "hero": {
+    "eyebrow": "Çok şubeli ve franchise",
+    "title": "Her şube tek stok ve tek muhasebe üzerinde.",
+    "lede": "Her konum kendi kasalarını, stokunu ve numaralandırmasını tutar. Hepsini yan yana görür, stoku aralarında birkaç tıklamayla taşırsınız.",
+    "screen": "stock-levels"
+  },
+  "painsTitle": "Şubeler arasında ters gidenler",
+  "pains": [
+    {
+      "pain": "Her şube stokunu kendi bildiği gibi tutuyor.",
+      "fix": "Stok, konum bazında tutulan tek bir hareket defteridir. Sayımlar, transferler ve yeniden sipariş seviyeleri her konumdaki her ürün için ayrı belirlenir."
+    },
+    {
+      "pain": "Bir şubede ürün biterken diğerinde bolca var.",
+      "fix": "Transferler neyin çıktığını, neyin yolda olduğunu ve neyin vardığını kaydeder. Çevrimdışıyken iki kasa stoktan fazla sattığında, yönetici ürünün bulunduğu şubeden transfer için bir düğme görür."
+    },
+    {
+      "pain": "Şube müdürlerinin söz hakkı olmalı, ama her konuda değil.",
+      "fix": "Her kişi bir konumda bir role sahiptir. Onay politikaları belgenin bulunduğu yerdeki rol sahiplerine sorabilir ve yalnızca belirli bir tutarın üzerindeki ya da belirli bir konumdan gelen belgeleri bekletebilir."
+    },
+    {
+      "pain": "Her şube günü farklı kapatıyor.",
+      "fix": "Kasalar bir konuma tanımlanır; vardiyalar sayılmış bir çekmece ve bir Z raporuyla kapanır. Kasa raporları her satışı kendi konumunun saat diliminde okur."
+    },
+    {
+      "pain": "Franchise alanlar size telefonla ve tablo dosyalarıyla sipariş veriyor.",
+      "fix": "Franchise alan işletme kendi Clafina’sını kullandığında, satın alma siparişi ticaret ağı üzerinden size satış siparişi olarak gelir; ürünler bir kez eşleştirilir ve hatırlanır."
+    },
+    {
+      "pain": "Her şube kendi online mağazasını istiyor.",
+      "fix": "Konuma, stok türüne ya da markaya göre birden fazla online mağaza işletin. Her biri kasalarla aynı sayımdan satar."
+    }
+  ],
+  "storyTitle": "İki şube: öncesi ve sonrası",
+  "story": {
+    "business": {
+      "name": "Adaeze Home and Electronics",
+      "place": "Enugu",
+      "label": true
+    },
+    "before": "Adaeze’nin Ogui Road ve Garden Avenue’da iki şubesi ve toplam üç kasası var. Her şube kendi stok defterini tutuyordu. Ogui Road’da ürün bittiğinde biri Garden Avenue’yu arıyor, hiçbir şey yazılmadan bir koli şehrin öbür ucuna gidiyordu.",
+    "after": "Artık iki şube de her birinin kendi sayımıyla tek bir stok defterinden satıyor. Bağlantı kesikken Ogui Road’daki iki kasa son blenderi sattığında iki satış da geçerli kaldı ve yönetici tek bir düğmeyle Garden Avenue’dan bir tane aktardı. Adaeze her kasanın vardiyasını masasından görüyor.",
+    "screen": "retail-sync-exceptions"
+  },
+  "modulesTitle": "Çok şubeli bir işletmenin kullandıkları",
+  "modules": [
+    {
+      "route": "product-stock",
+      "why": "Konum bazında stok, yoldaki transferler ve her şube için sayımlar."
+    },
+    {
+      "route": "product-pos",
+      "why": "Her konuma tanımlı kasalar; vardiyalar, Z raporları ve konuma, kasaya ve kasiyere göre raporlarla."
+    },
+    {
+      "route": "product-online-shop",
+      "why": "Her biri kasalarla aynı stoktan satan birden fazla online mağaza."
+    },
+    {
+      "route": "product-trading-network",
+      "why": "Franchise alanların satın alma siparişleri, yeniden yazmaya gerek kalmadan size satış siparişi olarak gelir."
+    },
+    {
+      "route": "product-finance",
+      "why": "Her şube için tek muhasebe; şubeler ayrı şirketlerse şirketler arası işlemler ve konsolidasyon."
+    },
+    {
+      "route": "product-purchasing",
+      "why": "Her şube için satın alma; mallar vardıkları konuma mal kabul edilir."
+    },
+    {
+      "route": "product-business-health",
+      "why": "Konumları bilen bir ana panel ve şubeye göre filtreleyebileceğiniz raporlar."
+    },
+    {
+      "route": "product-mobile",
+      "why": "Onaylar ve günün satışları, nerede olursa olsun işletme sahibinin telefonunda."
+    }
+  ],
+  "planTitle": "Çok sayıda şube için plan",
+  "plan": {
+    "id": "business",
+    "why": "Business’ta kasalar için belirli bir sınır yoktur ve çok sayıda konuma yer vardır; onay politikaları, API ve denetim izi de dahildir. Daha büyük bir grup ya da tek oturum açma isteyen bir grup Enterprise’a geçer."
+  },
+  "faqTitle": "Şubeler ve franchise hakkında sorular",
+  "faq": [
+    {
+      "q": "Her şube müdürü yalnızca kendi rakamlarını görebilir mi?",
+      "a": "Kasa raporları her okuyucuya yalnızca görebileceği konumları gösterir; kişiler rollerini konum konum alır."
+    },
+    {
+      "q": "Her şubenin kendi fatura numaraları var mı?",
+      "a": "Evet. Numaralandırma her belge türü ve her konum için ayrı belirlenir."
+    },
+    {
+      "q": "Franchise alanlarımız ayrı şirketler. Clafina’yı kullanabilirler mi?",
+      "a": "Evet. Her biri kendi kuruluşunu yönetir ve sizinle ticaret ağı üzerinden ticaret yapar; orada gelen her şey biri kabul edene kadar taslaktır. Onlarda payınız varsa grup konsolidasyonu defterlerini bir araya getirir."
+    },
+    {
+      "q": "Bir şubenin interneti kesilirse ne olur?",
+      "a": "Kasaları belirlediğiniz çevrimdışı sınırlar içinde satmaya devam eder ve bağlantı geri geldiğinde satışları gönderir."
+    }
+  ],
+  "cta": {
+    "title": "Tüm şubelerinizi tek kayda taşıyın.",
+    "body": "Mevcut şubelerinizle başlayın; açtıkça konum, kasa ve online mağaza ekleyin."
+  }
+}

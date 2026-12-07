@@ -1,0 +1,257 @@
+{
+  "kind": "industry-story",
+  "sources": [
+    "RESTAURANT.md",
+    "INDUSTRY_PACKS.md",
+    "ROADMAP.md",
+    "STOREFRONT_STUDIO.md",
+    "docs/industry-facts.md#industry-restaurant"
+  ],
+  "meta": {
+    "title": "Restoranlar: salon, mutfak ve kasa · Clafina",
+    "description": "Kasada masalar ve adisyonlar, mutfak ekranında fişler, reçeteden yemek maliyeti ve adil paylaşılan bahşişler. Clafina için Restoran paketi."
+  },
+  "core": false,
+  "hero": {
+    "eyebrow": "Restoran",
+    "title": "Salon, mutfak ve muhasebe, tek bir kasada.",
+    "lede": "Her masa durumunu anlatan kelimelerle, her yemek doğru istasyona ve her tabağın gerçekte ne kazandırdığı.",
+    "screen": "restaurant-floor"
+  },
+  "business": {
+    "name": "⟦n:restaurant⟧",
+    "place": "⟦n:restaurantPlace⟧",
+    "label": true,
+    "about": "İç salonu, terası ve barı olan, hafta içi öğle yemeği ve her akşam akşam yemeği servis eden bir restoran."
+  },
+  "story": "restaurant",
+  "dayTitle": "⟦n:restaurant⟧ adlı restoranda bir pazartesi",
+  "moments": [
+    {
+      "time": "10:00",
+      "title": "Bugün her yemek ne kazandırıyor?",
+      "problem": "Tavuk yine zamlandı. Baş aşçı ⟦n:chef⟧, ⟦n:dishMain⟧ yemeğinin bugünkü maliyetlerle ne kazandırdığını bilmek istiyor.",
+      "handles": "Yemek maliyetleri, bir porsiyonu reçeteden bugünkü stok maliyetiyle hesaplar, vergisiz fiyatla karşılaştırır ve kâr marjını gösterir. Stoktan iki kez düşecek şekilde kurulmuş iki yemek işaretlenir ve tek tıkla düzeltilir.",
+      "surface": "web",
+      "screen": "restaurant-dish-costs",
+      "scene": "costing"
+    },
+    {
+      "time": "11:30",
+      "title": "Balık gelmedi",
+      "problem": "⟦n:fish⟧ teslimatı gelmedi ve öğle servisi yarım saat sonra başlıyor.",
+      "handles": "⟦k:floorManager⟧ ızgara ⟦n:fish⟧ yemeğini bir kez, bir nedenle tükendi olarak işaretler. Her kasa ve menü bunu hemen gösterir. Ayar açıksa malzemesi biten bir yemek kendiliğinden tükendi olur.",
+      "surface": "web",
+      "scene": "nofish"
+    },
+    {
+      "time": "12:30",
+      "title": "Rezervasyonlu dört kişilik bir grup geliyor",
+      "problem": "⟦k:partyFamily⟧ kapıda ve ⟦n:host⟧ hangi masanın onların olduğunu ve hangilerinin boş olduğunu bilmeli.",
+      "handles": "Salon her masayı durumunun rengi ve kelimeleriyle, ne kadar süredir o durumda olduğuyla gösterir; 5 numaralı masa onların rezervasyonu için tutulmuştur. ⟦k:host⟧ onları oturtur ve adisyonu açar.",
+      "surface": "till",
+      "scene": "party"
+    },
+    {
+      "time": "12:45",
+      "title": "Sipariş doğru aşçılara ulaşmalı",
+      "problem": "⟦k:dishGrill⟧ siparişleri ızgaraya, ana yemekler mutfağa, içecekler bara gider.",
+      "handles": "Kasa göndermeden önce yanıtlanması gereken seçimleri sorar; ⟦n:dishGrill⟧ için pişme derecesi gibi. Her yemek kurallarınıza göre kendi istasyonuna gider. Mutfak ekranında fişler bekledikçe önce turuncuya, sonra kırmızıya döner ve aşçılar hazır olunca onları kapatır.",
+      "surface": "till",
+      "screen": "pos-kitchen",
+      "scene": "stations"
+    },
+    {
+      "time": "13:10",
+      "title": "⟦k:dishSide⟧ bitmek üzere",
+      "problem": "Bir masa ⟦n:dishSide⟧ siparişi veriyor ve mutfakta ⟦n:sideIngredient⟧ azalmış.",
+      "handles": "Garsonu uyar ayarı seçiliyken kasa eksik olanları listeler ve ⟦n:host⟧ yine de gönderebilir. Her konum için seçersiniz: izin ver ve işaretle, uyar, göndermeyi engelle ya da yemeği tükendi olarak işaretle.",
+      "surface": "till",
+      "scene": "low"
+    },
+    {
+      "time": "14:00",
+      "title": "Öğle menüsü saatinde bir gel-al siparişi",
+      "problem": "Tezgâhtaki bir müşteri hafta içi öğle fiyatından gel-al bir ⟦n:dishMain⟧ istiyor.",
+      "handles": "Adisyon gel-al olarak işaretlenir. Sipariş türüne, güne ve saate göre fiyatlandırma kuralları fiyat listesindeki fiyatı değiştirir ve kasa uygulanan kuralın adını gösterir.",
+      "surface": "till",
+      "scene": "takeaway"
+    },
+    {
+      "time": "15:00",
+      "title": "Geç gelen bir ana yemek ikram ediliyor",
+      "problem": "9 numaralı masa ⟦n:dishLate⟧ için kırk dakika bekledi ve ⟦n:floorManager⟧ yemeği ikram ediyor.",
+      "handles": "İkram, yemeğin maliyeti ve satılsaydı getireceği tutarla kaydedilir; geçersiz kılmalardan ve elle düşülen stok kayıplarından ayrı tutulur.",
+      "surface": "till",
+      "screen": "restaurant-waste",
+      "scene": "comp"
+    },
+    {
+      "time": "16:30",
+      "title": "Geçen haftanın bahşişleri, adil paylaşım",
+      "problem": "Pazartesi ve garsonlar, komiler, bar ve mutfak geçen haftanın bahşişlerinden paylarını istiyor.",
+      "handles": "Bahşiş dağıtımı haftanın bahşişlerini mesai kaydındaki saatlere ve her rolün puanına göre, en küçük madeni paraya kadar paylaştırır. Onaylanınca muhasebeye işlenir. Nakit paylar ödenir, gerisi bir sonraki bordroya girer.",
+      "surface": "web",
+      "screen": "restaurant-tips",
+      "scene": "tips"
+    }
+  ],
+  "wordsTitle": "Kelimeleriniz Clafina’da",
+  "words": [
+    {
+      "word": "Salon",
+      "meaning": "Bir salonun masaları, durdukları yere çizilmiş hâlde. Bir konumun birden fazla salonu olabilir."
+    },
+    {
+      "word": "Kişi sayısı",
+      "meaning": "Bir masadaki misafirler; kişi başı harcama bunun üzerinden hesaplanır."
+    },
+    {
+      "word": "Adisyon",
+      "meaning": "Bir masanın oturduğu andan ödediği ana kadar açık siparişi."
+    },
+    {
+      "word": "Servisler",
+      "meaning": "Başlangıçlar, ana yemekler ve tatlılar; her biri ayrı gönderilir ve zamanlanır."
+    },
+    {
+      "word": "İstasyon",
+      "meaning": "Bir yemeğin hazırlandığı yer: mutfak, ızgara, bar ya da pas. Her birinin kendi ekranı vardır."
+    },
+    {
+      "word": "Kapat ve geri çağır",
+      "meaning": "Aşçı biten bir fişi mutfak ekranından kapatır ve geri çağırabilir."
+    },
+    {
+      "word": "86",
+      "meaning": "Tükendi; her kasada ve menüde aynı anda."
+    },
+    {
+      "word": "İkram ve geçersiz kılma",
+      "meaning": "İkram ücretsiz verilen yemektir. Geçersiz kılma, hesaptan çıkarılan yemektir. İkisinin de maliyeti hesaplanır."
+    },
+    {
+      "word": "Bahşiş havuzu",
+      "meaning": "Saate, rol puanına göre ya da eşit paylaştırılan bahşişler."
+    },
+    {
+      "word": "Yemekler",
+      "meaning": "Paketin ürünlere verdiği ad. Yemek, fiyat listesiyle fiyatlanan bir katalog kalemidir."
+    }
+  ],
+  "switchesTitle": "Restoran paketi neleri açar",
+  "switchesOn": [
+    {
+      "text": "Kareli bir zemine çizilen salonlar ve masalar, kasadan canlı masa durumları"
+    },
+    {
+      "text": "Servis edildikleri günler, saatler ve konumlarla, bölümlere ve servislere ayrılmış menüler"
+    },
+    {
+      "text": "Alerjenleri, beslenme etiketleri, kalorisi ve acılık derecesi olan yemekler ve fiyatları toplanan seçimler"
+    },
+    {
+      "text": "Her kasada ve menüde tükendi; bir nedenle ve isteğe bağlı bir bitişle"
+    },
+    {
+      "text": "İstasyonlar, yönlendirme kuralları ve kapatma, geri çağırma ve servis zamanlamasıyla bir mutfak ekranı"
+    },
+    {
+      "text": "Alt reçeteli ve hazırlık fireli reçeteler, yemek maliyeti ve kâr marjı"
+    },
+    {
+      "text": "Her birinin maliyeti hesaplanan fireler, geçersiz kılmalar ve ikramlar"
+    },
+    {
+      "text": "Sipariş türüne, güne ve saate göre fiyatlandırma kurallarıyla restoranda, gel-al ve eve teslimat"
+    },
+    {
+      "text": "Seçimli ve üst seçenek farkı alınan fiks menüler"
+    },
+    {
+      "text": "Satışlardan ayrı tutulan, kişiye göre ya da havuzla, nakit veya bordro üzerinden paylaştırılan bahşişler"
+    },
+    {
+      "text": "Garson, Karşılama ve Şef için rol şablonları"
+    },
+    {
+      "text": "Menüde fotoğraflar ve birden fazla dilde menüler",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "sharesTitle": "Clafina’nın geri kalanıyla neleri paylaşır",
+  "shares": [
+    {
+      "route": "product-pos",
+      "text": "Adisyonlar, diğer her satış gibi aynı kasada ve aynı ödemelerle ödenir."
+    },
+    {
+      "route": "product-bookings",
+      "text": "Masalar rezerve edilebilir, böylece bir rezervasyon salonda bir masayı tutar."
+    },
+    {
+      "route": "product-stock",
+      "text": "Mutfak bir yemeğe başladığında malzemeler stoktan düşer ve fire aynı sayımdan çıkar."
+    },
+    {
+      "route": "product-hr",
+      "text": "Bahşiş dağıtımları saatleri mesai kaydından okur ve payları bordro üzerinden öder."
+    },
+    {
+      "route": "product-finance",
+      "text": "Personele borçlu olunan bahşişler ve işletmede kalan bahşişler büyük deftere işlenir."
+    },
+    {
+      "route": "product-business-health",
+      "text": "Kişi sayısı, kişi başı harcama, masa devri, mutfak süresi, geçersiz kılmalar, ikramlar ve fire raporlarınızda."
+    }
+  ],
+  "modulesTitle": "Bir restoranın kullandığı Clafina bölümleri",
+  "modules": [
+    "product-pos",
+    "product-bookings",
+    "product-stock",
+    "product-online-shop",
+    "product-hr",
+    "product-finance",
+    "product-business-health"
+  ],
+  "faqTitle": "Restoranların sorduğu sorular",
+  "faq": [
+    {
+      "q": "Paket bir kafe ya da bar için de çalışır mı?",
+      "a": "Evet. Restoranlar, kafeler, barlar ve tezgâh servisi aynı paketin farklı çalışma şekilleridir ve paketin ayarlarından seçilir. Paketi bir konumda açıp başka bir konumda kapalı bırakabilirsiniz."
+    },
+    {
+      "q": "Bir yemek bara değil de ızgaraya nasıl ulaşır?",
+      "a": "Yemeğe, kategoriye ya da servise göre kurallar belirlersiniz; geri kalan her şey için de bir kural. Bir önizleme her yemeğin nereye gittiğini ve nedenini gösterir."
+    },
+    {
+      "q": "Bir malzeme azaldığında ne olur?",
+      "a": "Siz seçersiniz: göndermeye izin ver ve işaretle, garsonu uyar, göndermeyi engelle ya da yemeği tükendi olarak işaretle."
+    },
+    {
+      "q": "Bir yemek gönderildikten sonra başka bir adisyona taşınabilir mi?",
+      "a": "Evet. Mutfak fişi de onunla birlikte gider."
+    },
+    {
+      "q": "Misafirler online mağazamızdan önceden sipariş verebilir mi?",
+      "a": "Evet, her zaman aralığının alacağı sipariş sayısına bir limit koyarak, bir teslim alma zaman aralığı için. Siparişler satış siparişi olarak gelir."
+    },
+    {
+      "q": "Menü fotoğrafları ve başka dilleri gösterebilir mi?",
+      "a": "Evet. Her yemeğin bir fotoğrafı olabilir ve bir menü birden fazla dilde gösterilebilir.",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "relatedTitle": "Sizinkine yakın sektörler",
+  "related": [
+    "industry-accommodation",
+    "industry-events",
+    "industry-retail"
+  ],
+  "cta": {
+    "title": "Salonunuzu bugün çizin.",
+    "body": "Ücretsiz başlayın, işletmenizde Restoran paketini açın ve bir mutfak ile bir barı tek adımda kurun."
+  }
+}

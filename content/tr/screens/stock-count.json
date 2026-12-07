@@ -1,0 +1,44 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Ana mağazada süren bir ay sonu stok sayımı: şimdiye kadar bulunan farklar ve sayım onaylanınca muhasebeleştirilecekler.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Ana mağaza" },
+  "goTo": "Sayfaya git…",
+  "search": "Ürün, yer, sayım ara…",
+  "nav": [
+    { "items": [{ "label": "Gösterge paneli" }, { "label": "Gelen kutusu", "badge": "9" }] },
+    { "label": "Stok işlemleri", "items": [{ "label": "Stok" }, { "label": "Transferler" }, { "label": "Yeniden sipariş seviyeleri", "badge": "6" }, { "label": "Stok sayımları", "active": true }, { "label": "Ürünler" }, { "label": "Ölçü birimleri" }] }
+  ],
+  "title": "Ay sonu sayımı",
+  "subtitle": "Ana mağaza · tüm ürünler sayılıyor · bugün 08:10’da Tobi başlattı",
+  "actions": [{ "label": "Sayımı iptal et" }, { "label": "3 sayımı kaydet" }, { "label": "Onayla", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "progress", "label": "340 üründen 212’si sayıldı", "value": 62, "note": "Bu hızla yaklaşık 40 dakika kaldı" },
+    { "type": "stats", "items": [
+      { "icon": "down", "label": "Eksik", "value": { "money": -186400 }, "change": { "tone": "bad", "text": "5 ürün" } },
+      { "icon": "up", "label": "Fazla", "value": { "money": 21600 }, "change": { "tone": "good", "text": "1 ürün" } },
+      { "icon": "clock", "label": "Henüz kaydedilmedi", "value": "3 sayım" }
+    ] },
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "Kör sayım: sayanlar beklenen miktarı görmez", "columns": [{ "label": "Ürün" }, { "label": "Kod" }, { "label": "Sayılan", "numeric": true }, { "label": "Fark" }], "rows": [
+        ["Süt tozu 400g", "MILK-400-CTN", "38", { "pill": "good", "text": "Tutuyor" }],
+        ["Hazır noodle 70g", "NOOD-70-CTN", "61", { "pill": "bad", "text": "−14 · −₦137,200" }],
+        ["Toz şeker 50kg", "SUG-50-BAG", "22", { "pill": "good", "text": "Tutuyor" }],
+        ["İrmik 1kg", "SEM-1KG-CTN", "18", { "pill": "neutral", "text": "Kaydedilmedi" }],
+        ["Bitkisel yağ 5L", "OIL-5L-CTN", "15", { "pill": "info", "text": "+1 · +₦21,600" }],
+        ["Banyo sabunu 150g", "SOAP-150-CTN", "Henüz yok", { "pill": "neutral", "text": "Sayılmadı" }]
+      ] },
+      { "type": "kv", "title": "Onaylayınca ne olur", "items": [
+        { "label": "Düzeltmeler", "value": "6, farklı çıkan her satır için bir tane" },
+        { "label": "Sayılmayan", "value": "128 ürün, olduğu gibi kalır" },
+        { "label": "Değere net etki", "value": { "money": -164800 } },
+        { "label": "₦100,000 üzeri", "value": { "pill": "warn", "text": "1, onaylayıcıya gider" } }
+      ] }
+    ] },
+    { "type": "attention", "title": "Onaylamadan önce", "items": [
+      { "tone": "info", "icon": "check", "title": "Önce sayımlarınızı kaydedin", "body": "Onay, kaydedilmiş olanı kullanır. Stok defteri yalnızca satır ekler; onaylanmış bir sayım düzenlenerek değil, başka bir hareketle düzeltilir.", "action": "3 sayımı kaydet" }
+    ] }
+  ]
+}

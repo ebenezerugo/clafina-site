@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Üçlü eşleştirmede bekletilen bir tedarikçi faturası: bir satır teslim alınmadan faturalanmış, biri siparişten yüksek fiyatlı.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Ana mağaza" },
+  "goTo": "Sayfaya git…",
+  "search": "Tedarikçi, sipariş, fatura ara…",
+  "nav": [
+    { "items": [{ "label": "Gösterge paneli" }, { "label": "Gelen kutusu", "badge": "9" }] },
+    { "label": "Alış", "items": [{ "label": "Satın alma" }, { "label": "Satın alma siparişleri" }, { "label": "Mal kabul" }, { "label": "Tedarikçi faturaları", "badge": "3", "active": true }, { "label": "Tedarikçilere öde" }, { "label": "Tedarikçiler" }] }
+  ],
+  "title": "Tedarikçi faturası BILL-2026-0219",
+  "subtitle": "Lantern Household Goods’tan · onların no. LH/7782 · vade 15 Kas (30 gün) · Market Road mağazası için",
+  "actions": [{ "label": "Reddet" }, { "label": "Onayla", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Alındı", "Eşleştirildi", "Onaylandı", "İşlendi", "Ödendi"], "current": 1 },
+    { "type": "attention", "title": "Bu fatura henüz muhasebeleştirilemez. İki satır eşleşmiyor.", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Antiseptik sıvı 500ml: 12 faturalandı, hiç teslim alınmadı", "body": "Ayarlarınız yalnızca teslim alınanın faturalanmasına izin veriyor. Önce 12 koliyi teslim alın ya da düzeltilmiş bir fatura isteyin.", "action": "Teslim al" },
+      { "tone": "warn", "icon": "money", "title": "Banyo sabunu 150g: koli başına siparişten ₦440 fazla", "body": "Toplamda ₦10,560 eder. Fiyat farkları, fatura muhasebeleştirilince alış fiyat farkına yazılır.", "action": "Tedarikçiye yaz" }
+    ] },
+    { "type": "table", "title": "Sipariş edilen, sonra teslim alınan, sonra faturalanan", "columns": [{ "label": "Ürün" }, { "label": "Sipariş, PO-0141" }, { "label": "Teslim, GRN-0186" }, { "label": "Bu faturada" }, { "label": "Eşleşme" }], "rows": [
+      ["Banyo sabunu 150g", "40 koli, birim ₦11,000", "24 koli", "24 koli, birim ₦11,440", { "pill": "warn", "text": "Fiyat +%4" }],
+      ["Antiseptik sıvı 500ml", "30 koli, birim ₦24,500", "Henüz yok", "12 koli, birim ₦24,500", { "pill": "bad", "text": "12 fazla faturalandı" }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Fatura", "items": [
+        { "label": "Vergi hariç", "value": { "money": 568560 } },
+        { "label": "KDV %7,5", "value": { "money": 42642 } },
+        { "label": "Toplam", "value": { "money": 611202 } }
+      ] },
+      { "type": "kv", "title": "Geçerli kurallar", "items": [
+        { "label": "Yalnızca teslim alınan faturalanır", "value": "Açık, %0 fazla" },
+        { "label": "Fiyat farklarının yazıldığı yer", "value": "Fiyat farkı" },
+        { "label": "Şu tutarın üzerindeki faturalar onaylanır", "value": { "money": 500000 } }
+      ] }
+    ] }
+  ]
+}

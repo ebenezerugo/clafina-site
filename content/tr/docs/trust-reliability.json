@@ -1,0 +1,96 @@
+{
+  "kind": "doc",
+  "sources": [
+    "docs/product-source/POINT_OF_SALE.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/LIVE_UPDATES.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/MOBILE.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages",
+    "docs/product-facts.md#product-pos--point-of-sale"
+  ],
+  "meta": {
+    "title": "Güvenilirlik · Clafina",
+    "description": "Çevrimdışıyken satışa devam eden kasalar, adımlar arasında asla kaybolmayan kayıtlar, kaynaktan yeniden oluşturulan kopyalar ve durumu gösteren ekranlar."
+  },
+  "hero": {
+    "eyebrow": "Güven merkezi",
+    "title": "Çalışmaya devam etmek için tasarlandı.",
+    "lede": "İnternet kesilir, bir telefon çekmez olur, bağlandığınız bir hizmet sessizleşir. Clafina, böyle anlarda iş sürsün ve hiçbir şey kaybolmasın diye tasarlandı."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "offline-tills",
+      "heading": "Çevrimdışı satış yapan kasalar",
+      "paragraphs": [
+        "Bir Clafina kasası her satışı önce kendi günlüğüne yazar, sonra gönderir. Çevrimiçi satış ile çevrimdışı satış aynı yoldan geçer; çevrimdışıyken yalnızca kuyruk daha uzundur. Tarayıcı kasası hiç ağ olmadan da açılır.",
+        "Satışlar en eskisinden başlayarak gönderilir ve Clafina aldığını söyleyene kadar yeniden denenir. Kasa, ulaştığı kendisine bildirilmemiş hiçbir şeyi silmez ve her satış, kaç kez gönderilirse gönderilsin bir kez muhasebeleştirilir.",
+        "Bir kasanın kendi başına ne kadar ileri gidebileceğine siz karar verirsiniz: çevrimdışıyken hangi ürünleri ve kaç adet satabileceği, ne kadar süre çevrimdışı kalabileceği, vardiya başına tutar ve hangi ödeme yollarını kabul edeceği. Kasa bunları müşteriden ödeme alınmadan önce denetler, sonra değil."
+      ],
+      "list": [
+        "Bir kasa için ayırdığınız stok, mağaza ya da başka bir kasa tarafından satılamaz.",
+        "İki kasa çevrimdışıyken son ürünü sattıysa iki satış da geçerli kalır ve Clafina bunu, ürünün başka nerede stokta olduğunu da göstererek işaretler.",
+        "Fiyatı değişmiş bir ürün gibi bir kişinin ilgilenmesi gereken her şey, biri çözene kadar bir eşitleme sorunu olarak bekler."
+      ]
+    },
+    {
+      "id": "phone",
+      "heading": "Telefonlar ve atölye",
+      "paragraphs": [
+        "Telefon uygulaması, sinyal gittiğinde bazı işleri saklar ve daha sonra gönderir. Onaylar ve para hareket ettiren her şey bir bağlantıyı bekler; böylece hiçbir şey iki kez onaylanmaz ya da eski rakamlarla ödenmez.",
+        "Üretim alanı ekranı ve sahadaki demirbaş kontrolleri de çevrimdışıyken çalışmaya devam eder ve yeniden bağlandıklarında güncellenir."
+      ]
+    },
+    {
+      "id": "nothing-lost",
+      "heading": "Adımlar arasında hiçbir şey kaybolmaz",
+      "paragraphs": [
+        "Bir şeyi kaydettiğinizde kayıt, denetim girdisi ve değiştiği haberi birlikte yazılır ya da hiçbiri yazılmaz. Böylece başarısız olan bir değişiklik, Clafina’nın başka bir bölümüne asla gerçekleştiğini söylemez.",
+        "Hemen muhasebeye işlenemeyen bir belge bir bekleme kuyruğunda bekler ve yeniden denenir. Sisteminizin yanıt vermediği bir webhook yeniden denenir; başka bir hizmete çalışmayı bırakan bir bağlantı da nedeniyle birlikte hatalı olarak işaretlenir."
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "Yedekleme ve kurtarma",
+      "paragraphs": [
+        "Kaydettiğiniz şey kaynaktır. Ekranlarınızın okuduğu hızlı kopyalar ondan yeniden oluşturulur ve aradaki olaylar yeniden oynatılabilecek kadar uzun süre saklanır. Bir kopya kaybolursa tahmin edilmez, yeniden oluşturulur.",
+        "Rakamlarınız da kaynağa göre denetlenebilir: paneller defterlerle uyuşup uyuşmadıklarını söyler ve finans denetim izi herhangi bir kopukluğa karşı denetlenebilir.",
+        {
+          "text": "Kurumsal e-posta, gün içinde sık sık şifrelenerek ayrı bir yere yedeklenir. Bir posta sunucusunun tamamı ya da tek bir posta kutusu geri yüklenebilir; kesinti sırasında gelen postalar bekler ve sonradan teslim edilir.",
+          "prelaunch": "product-email"
+        }
+      ]
+    },
+    {
+      "id": "live-status",
+      "heading": "Durumu görmek",
+      "paragraphs": [
+        "Clafina’nın ekranları, tek bir canlı bağlantı üzerinden, sayfayı yenilemeden, olaylar gerçekleştikçe güncellenir. Bağlantı koparsa ekran, bağlantı geri geldiğinde güncellenir.",
+        "Her parça size kendi durumunu söyler. Bir kasa hâlâ neleri gönderdiğini ve varsa sorunları gösterir. Entegrasyonlar sayfası her bağlantıyı nedeniyle birlikte bağlı ya da hatalı olarak gösterir. Sürekli başarısız olan bir webhook uç noktası duraklatılır ve bunu belirtir; bir online mağazanın durum sayfası da veri akışının ne kadar geride olduğunu gösterir."
+      ]
+    },
+    {
+      "id": "availability",
+      "heading": "Hizmet sürekliliği",
+      "paragraphs": [
+        "Bir hizmet sürekliliği oranını burada ancak arkasında durabileceğimiz zaman yayınlayacağız.",
+        {
+          "text": "Clafina zamanın %99,9’unda kullanılabilir durumdadır.",
+          "claim": "claims.uptime"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Bir şey çalışmıyor mu?",
+    "body": "Destek ekibimize ne gördüğünüzü ve ne zaman başladığını anlatın. Yardım merkezinde sık sorulan soruların yanıtları var.",
+    "email": "support",
+    "routes": ["help", "why-offline", "product-pos", "trust-security"]
+  }
+}

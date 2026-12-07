@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Turunun sonunda bir aracın hesabını kapatmak. Ödemeler, stok ve boş ambalajlar sayılanla karşılaştırılır ve her fark açıklanır.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Ikeja deposu" },
+  "nav": [
+    { "label": "Dağıtım", "items": [{ "label": "Rotalar ve araç yükleri" }, { "label": "Araç hesabını kapat", "active": true, "badge": "1" }, { "label": "Boş ambalajlar ve depozitolar" }, { "label": "Depolama faturalaması" }] }
+  ],
+  "title": "LND-551 aracının hesabını kapat",
+  "subtitle": "Chika Obi · rota R5, Ajah · çıkış 06:30, dönüş 16:12 · 12 durak · yükleyen Aisha Bello",
+  "actions": [{ "label": "Kaydet, sonra kapat" }, { "label": "Hesabı kapat", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Ödemeler, satışlara karşı", "columns": [{ "label": "Yöntem" }, { "label": "Satılan", "numeric": true }, { "label": "Sayılan", "numeric": true }, { "label": "Fark", "numeric": true }], "rows": [
+        ["Nakit", { "money": 1200000 }, { "money": 1196500 }, { "money": -3500 }],
+        ["Havale", { "money": 2100000 }, { "money": 2100000 }, { "money": 0 }],
+        ["Kart", { "money": 900000 }, { "money": 900000 }, { "money": 0 }],
+        ["Veresiye", { "money": 420000 }, { "money": 420000 }, { "money": 0 }],
+        [{ "strong": "Toplam" }, { "money": 4620000 }, { "money": 4616500 }, { "money": -3500 }]
+      ] },
+      { "type": "table", "title": "Stok: yüklenen eksi satılan, sayılana karşı", "columns": [{ "label": "Ürün" }, { "label": "Yüklenen", "numeric": true }, { "label": "Satılan", "numeric": true }, { "label": "Olması gereken", "numeric": true }, { "label": "Sayılan", "numeric": true }, { "label": "Eksik", "numeric": true }], "rows": [
+        ["Lager bira 60 cl", "80", "72", "8", "8", "0"],
+        ["Premium kola 50 cl", "60", "51", "9", "9", "0"],
+        ["Malt içeceği 33 cl", "70", "64", "6", "4", "2"],
+        ["Şişe su 75 cl", "40", "36", "4", "4", "0"]
+      ] }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "Toplanan boş ambalajlar", "items": [
+        { "label": "Duraklardan beklenen", "value": "64 kasa" },
+        { "label": "Sayılan", "value": "61 kasa" },
+        { "label": "Eksik", "value": { "pill": "warn", "text": "3 kasa" } },
+        { "label": "Nerede", "value": "7. durakta toplandı görünüyor ama kasalar burada değil" }
+      ] },
+      { "type": "attention", "title": "Farklar ne anlama geliyor", "items": [
+        { "tone": "good", "icon": "check", "title": "₦3,500 nakit eksiği kapanır", "body": "₦5,000 toleransın altında." },
+        { "tone": "warn", "icon": "box", "title": "Stok eksiği: 2 kasa malt, ₦20,500", "body": "Bir yönetici için Chika Obi’nin cari hesabına gider." },
+        { "tone": "warn", "icon": "alert", "title": "Boş ambalaj eksiği: 3 kasa, ₦30,000 depozito", "body": "Bir yönetici için Chika Obi’nin cari hesabına gider." },
+        { "tone": "info", "icon": "users", "title": "İncelenecek ₦50,500", "body": "Bir yönetici kapatır, şoföre yansıtır veya kayıttan düşer.", "action": "Şoförün hesabını aç" }
+      ] }
+    ] }
+  ]
+}

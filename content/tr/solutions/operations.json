@@ -1,0 +1,115 @@
+{
+  "kind": "solution",
+  "sources": [
+    "docs/product-facts.md#product-stock",
+    "docs/product-facts.md#product-purchasing",
+    "docs/product-facts.md#product-sales",
+    "docs/product-facts.md#product-mobile",
+    "docs/product-facts.md#product-assets",
+    "docs/product-facts.md#product-capture",
+    "STOCK.md",
+    "src/config/plans.ts"
+  ],
+  "meta": {
+    "title": "Operasyon ve stok · Clafina",
+    "description": "Elinizde ne olduğunu, nerede olduğunu ve değerini bilin. Yeniden sipariş seviyeleri, telefonda kör sayım, yoldaki transferler ve gelenle eşleştirilen faturalar."
+  },
+  "hero": {
+    "eyebrow": "Operasyon ve stok",
+    "title": "Elinizde ne olduğunu, nerede olduğunu ve sırada ne sipariş edeceğinizi bilin.",
+    "lede": "Her konum için tek hareket defteri; yeniden sipariş seviyeleri, telefonda sayım ve gerçekten gelenle eşleştirilen alışlarla.",
+    "screen": "stock-reorder"
+  },
+  "painsTitle": "Stokun ters gittiği yerler",
+  "pains": [
+    {
+      "pain": "Ürünün bittiğini bir müşteri sorduğunda öğreniyorsunuz.",
+      "fix": "Yeniden sipariş seviyeleri, her konumdaki her ürün için bir minimum, bir emniyet seviyesi, bir yeniden sipariş noktası ve bir miktar belirler. Gerekenleri sipariş et, eksiği siparişlere dönüştürür."
+    },
+    {
+      "pain": "Sayımlar defterlerle hiç tutmuyor.",
+      "fix": "Sayım listeleri kör olabilir; sayan kişi beklenen miktarı ancak kaydettikten sonra görür. Telefonda, raf raf sayın."
+    },
+    {
+      "pain": "Stok konumlar arasında kayboluyor.",
+      "fix": "Transferler neyin çıktığını, neyin yolda olduğunu ve neyin vardığını kaydeder. Belirlediğiniz değerin üzerindeki düzeltmeler onaydan geçer."
+    },
+    {
+      "pain": "Tedarikçiler hiç gelmeyen mallar için fatura kesiyor.",
+      "fix": "Mal kabul siparişle, fatura da ikisiyle karşılaştırılır. Eşleşmeyen bir fatura ödenmeden önce bekletilir."
+    },
+    {
+      "pain": "Son kullanma tarihi yaklaşan stok çok geç fark ediliyor.",
+      "fix": "Partiler son kullanma tarihlerini taşır; dönemsel sayımlı stok sınıfları da dikkati en önemli ürünlerde tutar."
+    },
+    {
+      "pain": "Teslimatlar vardıklarına dair hiçbir kanıt olmadan çıkıyor.",
+      "fix": "Sevk irsaliyeleri çıkışta stoku düşer, yolda takip edilir ve kapıda imzalanır ya da itiraz edilir."
+    }
+  ],
+  "storyTitle": "Bir depo: öncesi ve sonrası",
+  "story": {
+    "business": {
+      "name": "Arewa Grains and Provisions",
+      "place": "Kano",
+      "label": true
+    },
+    "before": "Arewa, bir depo ve bir dağıtım noktasından şehrin dört bir yanındaki dükkânlara tahıl, yağ ve gıda ürünleri satıyor. Yeniden siparişler depo sorumlusunun tahminine kalmıştı. Aylık sayım bir hafta sonunu alıyor ve hiç tutmuyordu; faturalar da tedarikçinin sözüne göre ödeniyordu.",
+    "after": "Artık her ürünün her konumda bir seviyesi var ve yeniden sipariş listesi siparişleri oluşturuyor. Depo sorumlusu beklenen miktarı görmeden telefonda sayıyor. Mal kabul siparişle karşılaştırılıyor; gelenden fazlası için kesilen bir fatura bekletiliyor."
+  },
+  "modulesTitle": "Operasyon ekiplerinin kullandıkları",
+  "modules": [
+    {
+      "route": "product-stock",
+      "why": "Tek hareket defteri, yeniden sipariş seviyeleri, sayımlar, partiler ve konumlar arası transferler."
+    },
+    {
+      "route": "product-purchasing",
+      "why": "Satın alma talepleri, karşılaştırılan teklifler, mal kabul ve ödemeden önce eşleştirilen faturalar."
+    },
+    {
+      "route": "product-sales",
+      "why": "Çıkışta stoku hareket ettiren ve teslimatta imzalanan sevk irsaliyeleri."
+    },
+    {
+      "route": "product-mobile",
+      "why": "Telefonda sayımlar ve mal kabul."
+    },
+    {
+      "route": "product-assets",
+      "why": "Bakımı yapılan makineler ve araçlar; parçalar stoktan alınır."
+    },
+    {
+      "route": "product-capture",
+      "why": "Kontrol için okunup taslağa çevrilen irsaliyeler ve tedarikçi faturaları."
+    }
+  ],
+  "planTitle": "Operasyon için plan",
+  "plan": {
+    "id": "business",
+    "why": "Stok ve satış her planda vardır. Business; transferler, düzeltmeler ve alışlar için onay politikalarını, kendi araçlarınız için API’yi ve denetim izini ekler."
+  },
+  "faqTitle": "Operasyon ekiplerinin sorduğu sorular",
+  "faq": [
+    {
+      "q": "Stok nasıl değerlenir?",
+      "a": "Hareketli ortalama ya da FIFO ile, geliş maliyetleri dahil; stok hesabı her zaman stok değerine eşittir."
+    },
+    {
+      "q": "Geçmiş bir tarihte elimizde ne olduğunu görebilir miyiz?",
+      "a": "Evet. Hareket defteri yalnızca ekleme yapar, asla üzerine yazmaz; böylece geçmişteki herhangi bir tarihteki durumu görebilirsiniz."
+    },
+    {
+      "q": "Stok bir belge olmadan değişebilir mi?",
+      "a": "Siz seçersiniz. Bir ayar, stokun yalnızca belgelerle hareket etmesini sağlar; belirli bir değerin üzerindeki düzeltme talepleri onaydan geçer."
+    },
+    {
+      "q": "Telefonda sayım yapabilir miyiz?",
+      "a": "Evet. Telefonda kör sayım yapın ve mallar geldikçe teslim alma işlemini de telefonda yapın."
+    }
+  ],
+  "cta": {
+    "title": "Bir kez sayın ve sayıma güvenin.",
+    "body": "Ürünlerinizle ve konumlarınızla başlayın; yeniden sipariş seviyelerini ilerledikçe belirleyin."
+  }
+}

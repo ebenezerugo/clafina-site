@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Clafina’da bir şey olduğunda haberdar olun: seçebileceğiniz olaylar, her gönderimin nasıl imzalandığı, yeniden denemelerin nasıl işlediği ve gönderim günlüğü."
+  },
+  "hero": {
+    "eyebrow": "Geliştiriciler",
+    "title": "Webhooklar: olduğu anda haberiniz olsun.",
+    "lede": "Clafina’ya bir adres verin ve olayları seçin. Her olay gerçekleştiğinde onu imzalı olarak oraya gönderir ve sisteminiz yanıt verene kadar denemeye devam ederiz."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Uç noktalar",
+      "paragraphs": [
+        "Uç nokta, olayları alan size ait bir adrestir. Entegrasyonlar bölümünde istediğiniz kadar ekleyin: bir ad, adres, istediği olaylar ve etkin mi duraklatılmış mı olduğu.",
+        "Adres, genel internette bir HTTPS adresi olmalıdır. Kaydettiğinizde ve her çağrıda yeniden denetlenir; yönlendirmeler izlenmez. Bir adres çoğu zaman bir belirteç taşıdığı için mühürlenir ve sorgu kısmı olmadan gösterilir.",
+        "Bir uç nokta eklediğinizde onun imzalama sırrını alırsınız. Sır yalnızca bir kez gösterilir; güvenli bir yerde saklayın."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Olaylar",
+      "paragraphs": [
+        "Her kayıt türünün dört olayı vardır: oluşturuldu, güncellendi, durumu değişti (durumunu değiştiren bir güncelleme) ve silindi. Her uç noktanın ihtiyaç duyduklarını seçin.",
+        "Olaylar bilerek yalın tutulur. Her olay kendi kimliğini, türünü, ne zaman gerçekleştiğini, kuruluşunuzu ve kaydın türünü, kimliğini, durumunu, önceki durumunu ve yerini taşır. Sisteminiz gerisini kendi anahtarıyla API üzerinden okur; böylece bir webhook o anahtarın okuyabileceğinden fazlasını asla vermez."
+      ],
+      "list": [
+        "Teklifler, satış siparişleri, faturalar, ödemeler ve sevk irsaliyeleri",
+        "Satın alma siparişleri, mal kabulleri, tedarikçi faturaları ve tedarikçi ödemeleri",
+        "Müşteriler, tedarikçiler ve ürünler",
+        "Fırsatlar ve destek talepleri"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "Olaylar nasıl gönderilir",
+      "paragraphs": [
+        "Bir olay, yalnızca anlattığı değişiklik kaydedildikten sonra gönderilir. Başarısız olan bir değişiklik asla olay göndermez.",
+        "Her olay, onu isteyen her uç noktaya bir kez gider. Olay kimliği her uç nokta ve her yeniden deneme için aynıdır; bu yüzden bir kimliği iki kez görürseniz onu zaten işlemişsinizdir."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "İmzayı doğrulama",
+      "paragraphs": [
+        "Her gönderim, uç noktanın sırrı kullanılarak HMAC-SHA256 ile imzalanır. Bir imza başlığı, gönderildiği zamanı saniye cinsinden ve imzayı t=<seconds>,v1=<hex> biçiminde taşır. Diğer başlıklar olay kimliğini, olay türünü ve gönderim kimliğini taşır.",
+        "Bir gönderimi doğrulamak için saniyeleri, bir nokta ve ham gövdeyi tam alındığı gibi alın, sırrınızla HMAC-SHA256 değerini hesaplayın ve v1 ile karşılaştırın. Eski bir mesaj yeniden gönderilemesin diye zamanı beş dakikadan eski olan gönderimleri reddedin."
+      ],
+      "list": [
+        "Herhangi bir ayrıştırmadan önceki ham gövdeyi kullanın; yoksa imza eşleşmez.",
+        "İmzaları sabit sürede karşılaştırın.",
+        "Sırrı değiştirmek için Yeni sır düğmesine basın: o andan itibaren gönderimler yeni sırla imzalanır."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Yeniden denemeler ve duraklatma",
+      "paragraphs": [
+        "Olayı alır almaz 2xx durum koduyla yanıt verin. Sisteminiz yanıt vermezse gönderim yeniden denenir, toplamda en fazla sekiz deneme: önce bir dakika arayla, sonra iki katına çıkarak, yaklaşık dört saat boyunca.",
+        "Bir uç nokta art arda 15 kez başarısız olursa nedeni gösterilerek duraklatılır. Sisteminiz hazır olduğunda onu sürdürün. Bir uç nokta duraklatılmış ya da kaldırılmışken gönderimleri atlanır, sonraya saklanmaz."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "Gönderim günlüğü",
+      "paragraphs": [
+        "Her uç nokta, son gönderimlerinin bir günlüğünü tutar: olay, durum, kaç deneme yapıldığı, bir sonrakinin ne zaman olduğu ve sisteminizin ne yanıt verdiği; yanıtının ilk kısmı ve varsa hata da dahil.",
+        "Günlükten herhangi bir gönderimi tam olduğu gibi yeniden gönderebilirsiniz. Test bir ping gönderir ve yanıtı hemen gösterir. Bir uç noktayı kaldırmak onu emekliye ayırır ve günlüğünü saklar."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Online mağazalar ve entegrasyon platformları",
+      "paragraphs": [
+        "Clafina dışında çalışan bir online mağaza, satış kanalı için kendi webhookuna sahip olabilir; aynı şekilde imzalanır ve yeniden denenir, kendi gönderim günlüğü ve yeniden oynatma özelliği vardır.",
+        "Entegrasyon platformları bir API anahtarıyla abone olur: olay türlerini listeler, her birinden bir örnek alır ve bir aboneliği açıp kapatırlar. Her abonelik, yöneticilerinizin test edebileceği, duraklatabileceği ya da kaldırabileceği sıradan bir uç nokta olarak görünür."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Bağlanmaya hazır mısınız?",
+    "body": "Geliştirici erişimi için kaydolun ya da anahtarlar ve sınırlar için API’ye genel bakışa geri dönün.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}
