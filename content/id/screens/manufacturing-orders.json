@@ -1,0 +1,36 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Perintah produksi di pabrik makanan, dengan apa yang dibuat setiap perintah, apakah bahannya sudah dicadangkan, dan kapan selesai.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Pabrik utama" },
+  "goTo": "Buka halaman…",
+  "search": "Cari pesanan, produk, mesin…",
+  "nav": [
+    { "items": [{ "label": "Dasbor" }, { "label": "Kotak masuk", "badge": "6" }] },
+    { "label": "Produksi", "items": [{ "label": "Perintah produksi", "active": true }, { "label": "Perintah kerja" }, { "label": "Jadwal" }, { "label": "Lantai produksi" }, { "label": "Daftar bahan" }, { "label": "Rute produksi" }, { "label": "Kualitas" }] }
+  ],
+  "title": "Perintah produksi",
+  "subtitle": "Apa yang akan dibuat, untuk siapa dan kapan, dan sejauh mana setiap perintah direncanakan.",
+  "actions": [{ "label": "Bisakah dikirim paling lambat…?" }, { "label": "Perintah produksi baru", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Perintah terbuka", "value": "12", "note": "2 belum direncanakan" },
+      { "icon": "check", "label": "Direncanakan, siap dirilis", "value": "3", "note": "Menunggu ke lantai produksi" },
+      { "icon": "box", "label": "Kekurangan bahan", "value": "3", "change": { "tone": "bad", "text": "Belum bisa mulai" } },
+      { "icon": "clock", "label": "Terlambat atau akan terlambat", "value": "3", "change": { "tone": "warn", "text": "Berisiko" } }
+    ] },
+    { "type": "table", "columns": [{ "label": "Perintah" }, { "label": "Status" }, { "label": "Bahan" }, { "label": "Dibutuhkan pada" }, { "label": "Proyeksi selesai" }, { "label": "Dibuat", "numeric": true }, { "label": "Sumber" }], "rows": [
+      ["PRO-2026-0061 · Minyak kacang 1L", { "pill": "info", "text": "Dalam produksi" }, { "pill": "good", "text": "Dicadangkan" }, "23 Okt", "24 Okt", "1.560 dari 2.400", "SO-2026-0152"],
+      ["PRO-2026-0058 · Bumbu cabai 200g", { "pill": "info", "text": "Dalam produksi" }, { "pill": "good", "text": "Dicadangkan" }, "16 Okt", { "pill": "bad", "text": "20 Okt" }, "3.900 dari 5.000", "Manual"],
+      ["PRO-2026-0063 · Air minum 50cl, kantong isi 20", { "pill": "info", "text": "Dalam produksi" }, { "pill": "warn", "text": "Sebagian" }, "21 Okt", "21 Okt", "420 dari 800", "SO-2026-0149"],
+      ["PRO-2026-0062 · Bumbu cabai 200g", { "pill": "neutral", "text": "Dirilis" }, { "pill": "warn", "text": "Sebagian" }, "26 Okt", "24 Okt", "0 dari 5.000", "Rencana"],
+      ["PRO-2026-0064 · Pasta tomat 400g", { "pill": "neutral", "text": "Direncanakan" }, { "pill": "bad", "text": "Kurang" }, "30 Okt", "Perlu bahan", "0 dari 3.000", "SO-2026-0155"],
+      ["PRO-2026-0065 · Minyak kacang 4L", { "pill": "neutral", "text": "Draf" }, { "pill": "neutral", "text": "Belum dicek" }, "2 Nov", "Belum direncanakan", "0 dari 600", "Manual"]
+    ] },
+    { "type": "attention", "title": "Setiap perintah membuat perintah kerjanya sendiri", "items": [
+      { "tone": "info", "icon": "check", "title": "Satu untuk produk, satu untuk setiap sub-rakitan", "body": "Perencanaan mencadangkan bahan yang dibutuhkan setiap perintah kerja, dan yang kurang memunculkan permintaan pembelian.", "action": "Lihat yang kurang" }
+    ] }
+  ]
+}

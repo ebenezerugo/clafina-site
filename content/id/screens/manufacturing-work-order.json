@@ -1,0 +1,50 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Perintah kerja di lantai produksi dengan satu mesin rusak, menampilkan setiap operasi, siapa yang mengerjakan, dan biaya sejauh ini.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Pabrik utama" },
+  "goTo": "Buka halaman…",
+  "search": "Cari pesanan, produk, mesin…",
+  "nav": [
+    { "items": [{ "label": "Dasbor" }, { "label": "Kotak masuk", "badge": "6" }] },
+    { "label": "Produksi", "items": [{ "label": "Perintah produksi" }, { "label": "Perintah kerja", "active": true }, { "label": "Jadwal" }, { "label": "Lantai produksi" }, { "label": "Daftar bahan" }, { "label": "Rute produksi" }, { "label": "Kualitas" }] }
+  ],
+  "title": "Perintah kerja WO-2026-0148",
+  "subtitle": "Minyak kacang 1L × 2.400 · untuk PRO-2026-0061 · Lini pengisian 1 · dibutuhkan 23 Okt",
+  "actions": [{ "label": "Cetak label" }, { "label": "Selesaikan perintah kerja", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "attention", "title": "Operasi 20 berhenti", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Mesin pengisi FL-01 rusak pukul 07:40", "body": "Penutupan botol sudah menyusul yang terisi, dan operasi 30 s.d. 50 menunggu sampai mesin pengisi berjalan lagi. Dengan laju ini perintah selesai pada 24 Okt, sehari setelah dibutuhkan.", "action": "Buka pekerjaan pemeliharaan" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Dibuat", "items": [
+        { "label": "Botol baik", "value": { "strong": "1.560 dari 2.400" } },
+        { "label": "Rusak", "value": "18" },
+        { "label": "Masuk stok", "value": "0" }
+      ] },
+      { "type": "kv", "title": "Direncanakan dengan", "items": [
+        { "label": "Daftar bahan", "value": "BOM-0012 v3" },
+        { "label": "Rute produksi", "value": "RT-0007 v2 · 5 operasi" },
+        { "label": "Rencana", "value": "19 s.d. 24 Okt" }
+      ] },
+      { "type": "kv", "title": "Biaya sejauh ini", "items": [
+        { "label": "Dari kejadian aktual", "value": { "money": 3180000 } },
+        { "label": "Perkiraan standar", "value": { "money": 4620000 } }
+      ] }
+    ] },
+    { "type": "table", "title": "Operasi: lantai produksi melapor di sini", "columns": [{ "label": "No." }, { "label": "Operasi" }, { "label": "Pusat kerja, mesin" }, { "label": "Standar", "numeric": true }, { "label": "Tercatat", "numeric": true }, { "label": "Siapa" }, { "label": "Status" }], "rows": [
+      ["10", "Siapkan dan saring minyak", "Tangki campur 1", "40 mnt", "38 mnt", "Ronke, Hauwa", { "pill": "good", "text": "Selesai" }],
+      ["20", "Isi botol", "Lini pengisian 1 · Pengisi FL-01", "300 mnt", "212 mnt", "Chidi", { "pill": "bad", "text": "Berhenti" }],
+      ["30", "Tutup dan segel", "Lini pengisian 1 · Mesin tutup CP-01", "300 mnt", "172 mnt", "Musa", { "pill": "warn", "text": "Menunggu op. 20" }],
+      ["40", "Label dan kode tanggal", "Pelabelan · Mesin label LB-01", "240 mnt", "0 mnt", "Belum ditugaskan", { "pill": "warn", "text": "Mesin dalam pemeliharaan" }],
+      ["50", "Kemas ke karton isi 12", "Pengemasan · PK-01", "180 mnt", "0 mnt", "Hauwa + 2", { "pill": "neutral", "text": "Tertunda" }]
+    ] },
+    { "type": "kv", "title": "Standar kualitas", "items": [
+      { "label": "Berat isi", "value": "910 g ± 5 g" },
+      { "label": "Inspeksi 1", "value": { "pill": "good", "text": "Lolos" } },
+      { "label": "Inspeksi 2", "value": { "pill": "neutral", "text": "Menunggu" } }
+    ] }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "doc",
+  "sources": [
+    "docs/product-source/POINT_OF_SALE.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/LIVE_UPDATES.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/MOBILE.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages",
+    "docs/product-facts.md#product-pos--point-of-sale"
+  ],
+  "meta": {
+    "title": "Keandalan · Clafina",
+    "description": "Mesin kasir yang tetap berjualan offline, catatan yang tak hilang di antara langkah, salinan yang dibangun ulang dari sumber, dan layar yang menunjukkan keadaan terkini."
+  },
+  "hero": {
+    "eyebrow": "Pusat kepercayaan",
+    "title": "Dibangun untuk tetap bekerja.",
+    "lede": "Internet putus, ponsel kehilangan sinyal, layanan yang Anda hubungkan tidak merespons. Clafina dibangun agar pekerjaan terus berjalan dan tidak ada yang hilang saat itu terjadi."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "offline-tills",
+      "heading": "Mesin kasir yang berjualan secara offline",
+      "paragraphs": [
+        "Mesin kasir Clafina menulis setiap penjualan ke jurnalnya sendiri lebih dulu, lalu mengirimkannya. Berjualan online dan berjualan offline menempuh jalur yang sama; saat offline, antreannya hanya lebih panjang. Mesin kasir di browser bisa dibuka tanpa jaringan sama sekali.",
+        "Penjualan dikirim mulai dari yang terlama dan dicoba ulang sampai Clafina menyatakan sudah menerimanya. Mesin kasir tidak menghapus apa pun yang belum dikonfirmasi sudah sampai, dan setiap penjualan hanya diposting sekali, berapa kali pun dikirim.",
+        "Anda menentukan seberapa jauh mesin kasir boleh bekerja sendiri: produk mana yang boleh dijual secara offline dan berapa banyak, berapa lama boleh tetap offline, nilai per shift, dan cara pembayaran mana yang boleh dipakai. Mesin kasir memeriksa semua ini sebelum pelanggan ditagih, bukan sesudahnya."
+      ],
+      "list": [
+        "Stok yang Anda sisihkan untuk sebuah mesin kasir tidak bisa dijual oleh toko atau mesin kasir lain.",
+        "Jika dua mesin kasir menjual unit terakhir saat offline, kedua penjualan tetap sah dan Clafina menandainya, beserta lokasi lain tempat barang itu masih ada stoknya.",
+        "Apa pun yang membutuhkan orang, seperti harga yang berubah, menunggu sebagai kendala sinkronisasi sampai ada yang menyelesaikannya."
+      ]
+    },
+    {
+      "id": "phone",
+      "heading": "Ponsel dan lantai produksi",
+      "paragraphs": [
+        "Aplikasi ponsel menyimpan sebagian pekerjaan saat sinyal hilang dan mengirimkannya nanti. Persetujuan dan apa pun yang memindahkan uang menunggu koneksi, sehingga tidak ada yang disetujui dua kali atau dibayar berdasarkan angka lama.",
+        "Layar lantai produksi dan pemeriksaan aset di lapangan juga tetap berfungsi secara offline dan menyusul saat terhubung kembali."
+      ]
+    },
+    {
+      "id": "nothing-lost",
+      "heading": "Tidak ada yang hilang di antara langkah",
+      "paragraphs": [
+        "Saat Anda menyimpan sesuatu, catatan, entri auditnya, dan kabar bahwa catatan itu berubah ditulis bersama-sama, atau tidak sama sekali. Jadi perubahan yang gagal tidak pernah memberi tahu bagian lain dari Clafina bahwa perubahan itu terjadi.",
+        "Dokumen yang tidak bisa langsung terposting ke pembukuan menunggu di antrean dan dicoba lagi. Webhook yang tidak dijawab sistem Anda dicoba ulang, dan koneksi ke layanan lain yang berhenti berfungsi ditandai gagal, beserta alasannya."
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "Pencadangan dan pemulihan",
+      "paragraphs": [
+        "Apa yang Anda simpan adalah sumbernya. Salinan cepat yang dibaca layar Anda dibangun ulang dari sumber itu, dan event di antaranya disimpan cukup lama untuk diputar ulang. Jika sebuah salinan hilang, salinan itu dibangun ulang, bukan ditebak.",
+        "Angka Anda juga bisa diperiksa terhadap sumbernya: dasbor menunjukkan apakah angkanya sesuai dengan pembukuan, dan jejak audit keuangan bisa diperiksa apakah ada yang terputus.",
+        {
+          "text": "Email bisnis dicadangkan dengan enkripsi ke tempat terpisah, berkali-kali sepanjang hari. Seluruh server email atau satu kotak surat bisa dipulihkan, dan surat yang tiba saat gangguan menunggu dan dikirimkan sesudahnya.",
+          "prelaunch": "product-email"
+        }
+      ]
+    },
+    {
+      "id": "live-status",
+      "heading": "Melihat keadaan terkini",
+      "paragraphs": [
+        "Layar Clafina diperbarui saat sesuatu terjadi, melalui satu koneksi langsung, tanpa perlu dimuat ulang. Jika koneksi terputus, layar menyusul saat koneksi kembali.",
+        "Setiap bagian memberi tahu Anda keadaannya sendiri. Mesin kasir menunjukkan apa yang masih dikirimnya dan masalah apa pun. Halaman integrasi menunjukkan setiap koneksi sebagai terhubung atau gagal, beserta alasannya. Endpoint webhook yang terus gagal dijeda dan menyatakannya, dan halaman kesehatan toko online menunjukkan seberapa jauh feed-nya tertinggal."
+      ]
+    },
+    {
+      "id": "availability",
+      "heading": "Ketersediaan",
+      "paragraphs": [
+        "Kami akan menerbitkan angka ketersediaan di sini hanya setelah kami bisa mempertanggungjawabkannya.",
+        {
+          "text": "Clafina tersedia 99,9% dari waktu.",
+          "claim": "claims.uptime"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Ada yang tidak berfungsi?",
+    "body": "Beri tahu tim dukungan kami apa yang Anda lihat dan kapan mulai terjadi. Pusat bantuan berisi jawaban atas pertanyaan umum.",
+    "email": "support",
+    "routes": ["help", "why-offline", "product-pos", "trust-security"]
+  }
+}

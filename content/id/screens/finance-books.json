@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Pengaturan pembukuan dan posting, menampilkan ke mana setiap jenis dokumen diposting dan posting yang ditolak karena suatu jenis belum punya akun.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Toko utama" },
+  "goTo": "Buka halaman…",
+  "search": "Cari pelanggan, faktur, produk…",
+  "nav": [
+    { "items": [{ "label": "Dasbor" }, { "label": "Kotak masuk", "badge": "3" }] },
+    { "label": "Keuangan", "items": [{ "label": "Ikhtisar" }, { "label": "Bagan akun" }, { "label": "Entri jurnal" }, { "label": "Pembukuan dan posting", "active": true }, { "label": "Bank" }, { "label": "Laporan" }] }
+  ],
+  "title": "Pembukuan dan posting",
+  "subtitle": "Ke mana entri setiap dokumen masuk, dan apa yang belum sampai ke buku besar.",
+  "actions": [{ "label": "Masukkan saldo awal", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Akun posting", "value": "62 jenis", "change": { "tone": "warn", "text": "3 perlu akun" } },
+      { "icon": "alert", "label": "Belum di buku besar", "value": "2", "change": { "tone": "bad", "text": "Ditolak pembukuan" } },
+      { "icon": "check", "label": "Sebelum pembukuan", "value": "Tidak ada yang kurang" },
+      { "icon": "bank", "label": "Saldo awal", "value": "1 dimasukkan" }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "Pembukuan", "items": [
+        { "label": "Status", "value": { "pill": "good", "text": "Terbuka · Okt 2026" } },
+        { "label": "Mata uang dasar", "value": "Naira (NGN)" },
+        { "label": "Tahun dimulai", "value": "Januari · 12 periode dan 1 penyesuaian" },
+        { "label": "Standar akuntansi", "value": "IFRS untuk UKM" },
+        { "label": "Metode biaya stok", "value": "Rata-rata bergerak" },
+        { "label": "Bagan akun", "value": "Susunan IFRS untuk UKM · 94 akun" }
+      ] },
+      { "type": "table", "title": "Dokumen diposting menurut jenis, seperti piutang usaha atau pendapatan, tidak pernah ke akun menurut nama", "columns": [{ "label": "Jenis posting" }, { "label": "Akun" }, { "label": "Subakun, jika berbeda" }], "rows": [
+        ["Komisi marketplace", { "pill": "bad", "text": "Tanpa akun: posting ditolak" }, "Tambah subakun"],
+        ["Biaya marketplace", { "pill": "bad", "text": "Tanpa akun: posting ditolak" }, "Tambah subakun"],
+        ["Tip untuk usaha", { "pill": "bad", "text": "Tanpa akun: posting ditolak" }, "Tambah subakun"],
+        ["Kas", "1110 Kas di tangan", "Rekening giro ••6789 → 1120"],
+        ["Piutang usaha", "1200 Piutang usaha", "Akun yang sama"],
+        ["PPN keluaran", "2200 Utang PPN keluaran", "Akun yang sama"]
+      ] }
+    ] },
+    { "type": "attention", "title": "Perlu akun", "items": [
+      { "tone": "bad", "icon": "alert", "title": "3 jenis posting belum punya akun", "body": "Posting jenis ini menunggu di antrean. Pilih akun, dan posting dicoba lagi secara otomatis.", "action": "Pilih akun" }
+    ] }
+  ]
+}

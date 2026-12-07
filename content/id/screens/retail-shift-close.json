@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Menutup shift mesin kasir di toko perlengkapan rumah. Laci dihitung per pecahan uang, selisih dari yang diharapkan ditampilkan, dan laporan Z siap dicetak.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AH", "name": "Maple & Co. Home", "place": "Mill Road · Kasir 2 · Lily" },
+  "nav": [
+    { "label": "Mesin kasir", "items": [{ "label": "Jual" }, { "label": "Pesanan" }, { "label": "Pelanggan" }, { "label": "Retur" }, { "label": "Kas", "active": true }, { "label": "Laporan" }] }
+  ],
+  "title": "Tutup shift · dibuka 08:30",
+  "subtitle": "Hitung laci per pecahan uang. Mesin kasir membandingkannya dengan jumlah yang diharapkan.",
+  "actions": [{ "label": "Cetak laporan X" }, { "label": "Tutup dan cetak laporan Z", "primary": true, "icon": "receipt" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "sales", "label": "Penjualan shift ini", "value": { "money": 1284500 }, "note": "62 penjualan" },
+      { "icon": "money", "label": "Kas seharusnya", "value": { "money": 412300 }, "note": "Termasuk modal awal ₦20,000" },
+      { "icon": "check", "label": "Kas dihitung", "value": { "money": 411800 } },
+      { "icon": "alert", "label": "Selisih", "value": { "money": -500 }, "change": { "tone": "warn", "text": "Kurang" } }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Hitungan", "columns": [{ "label": "Pecahan" }, { "label": "Lembar", "numeric": true }, { "label": "Nilai", "numeric": true }], "rows": [
+        ["₦1,000", "312", { "money": 312000 }],
+        ["₦500", "164", { "money": 82000 }],
+        ["₦200", "71", { "money": 14200 }],
+        ["₦100", "28", { "money": 2800 }],
+        ["Koin", "8", { "money": 800 }],
+        [{ "strong": "Dihitung" }, "", { "money": 411800 }]
+      ] },
+      { "type": "kv", "title": "Ringkasan shift", "items": [
+        { "label": "Kartu", "value": { "money": 538700 } },
+        { "label": "Transfer bank", "value": { "money": 214000 } },
+        { "label": "Poin dan saldo toko", "value": { "money": 49500 } },
+        { "label": "Kas masuk dan keluar", "value": "1 setoran ke brankas · ₦300,000" },
+        { "label": "Retur", "value": "1 · ₦18,500 kembali ke kartu" },
+        { "label": "Persetujuan supervisor", "value": "2 diskon" }
+      ] }
+    ] }
+  ]
+}

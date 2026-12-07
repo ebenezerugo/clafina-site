@@ -1,0 +1,42 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Jumlah stok di tiga lokasi, dengan nilai stok, yang sedang dalam perjalanan, dan yang perlu dipesan sebelum habis.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Toko utama" },
+  "goTo": "Buka halaman…",
+  "search": "Cari produk, lokasi, opname…",
+  "nav": [
+    { "items": [{ "label": "Dasbor" }, { "label": "Kotak masuk", "badge": "9" }] },
+    { "label": "Stok", "items": [{ "label": "Persediaan", "active": true }, { "label": "Transfer" }, { "label": "Titik pemesanan ulang", "badge": "6" }, { "label": "Stok opname" }, { "label": "Produk" }, { "label": "Satuan" }] }
+  ],
+  "title": "Jumlah stok",
+  "subtitle": "Apa yang Anda simpan di gudang dan toko, berapa nilainya, dan apa yang perlu dipesan berikutnya.",
+  "actions": [{ "label": "Hitung stok" }, { "label": "Pesan yang perlu", "primary": true, "icon": "cart" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Nilai stok", "value": { "money": 48215600 }, "change": { "tone": "good", "text": "+2,4% dari bulan lalu", "dir": "up" }, "note": "Harga pokoknya, di 3 lokasi" },
+      { "icon": "check", "label": "Siap jual", "value": { "money": 45094800 }, "note": "9.420 unit yang bisa dijual sekarang" },
+      { "icon": "clock", "label": "Dalam perjalanan", "value": { "money": 2478000 }, "note": "388 unit antarlokasi" },
+      { "icon": "alert", "label": "Rusak atau ditahan", "value": { "money": 642800 }, "note": "74 unit" }
+    ] },
+    { "type": "table", "title": "Menipis: ini habis sebelum stok baru bisa tiba", "columns": [{ "label": "Produk" }, { "label": "Stok", "numeric": true }, { "label": "Terjual" }, { "label": "Habis dalam" }, { "label": "Saran pesan", "numeric": true }], "rows": [
+      ["Susu bubuk 400g · karton isi 24", "38", "12 per hari", { "pill": "bad", "text": "3 hari" }, "142 karton"],
+      ["Mi instan 70g · karton isi 40", "61", "22 per hari", { "pill": "bad", "text": "3 hari" }, "225 karton"],
+      ["Sabun mandi 150g · karton isi 48", "9", "3 per hari", { "pill": "bad", "text": "3 hari" }, "42 karton"],
+      ["Semolina 1kg · karton isi 10", "18", "5 per hari", { "pill": "warn", "text": "4 hari" }, "52 karton"],
+      ["Minyak sayur 5L · karton isi 4", "14", "2 per hari", { "pill": "warn", "text": "7 hari" }, "14 karton"]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Lokasi stok Anda", "items": [
+        { "label": "Toko utama", "value": { "money": 31240900 } },
+        { "label": "Depo Harbour", "value": { "money": 12418300 } },
+        { "label": "Toko Market Road", "value": { "money": 4556400 } }
+      ] },
+      { "type": "attention", "title": "Perlu dilihat", "items": [
+        { "tone": "warn", "icon": "clock", "title": "Depo Harbour terakhir dihitung 41 hari lalu", "body": "Stok opname mencocokkan rak dengan jumlah yang tercatat di kartu stok.", "action": "Mulai opname" }
+      ] }
+    ] }
+  ]
+}

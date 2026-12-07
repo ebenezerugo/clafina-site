@@ -1,0 +1,127 @@
+{
+  "kind": "solution",
+  "sources": [
+    "docs/product-facts.md#product-stock",
+    "docs/product-facts.md#product-pos",
+    "docs/product-facts.md#product-online-shop",
+    "docs/product-facts.md#product-trading-network",
+    "docs/product-facts.md#product-finance",
+    "POINT_OF_SALE.md",
+    "ACCESS.md",
+    "APPROVALS.md",
+    "GROUP_CONSOLIDATION.md",
+    "docs/industry-facts.md#industry-retail",
+    "src/config/plans.ts"
+  ],
+  "meta": {
+    "title": "Multicabang dan waralaba · Clafina",
+    "description": "Cabang, mesin kasir, dan toko online dengan satu stok dan satu pembukuan, dengan peran dan persetujuan per lokasi, serta pesanan waralaba melalui jaringan dagang."
+  },
+  "hero": {
+    "eyebrow": "Multicabang dan waralaba",
+    "title": "Setiap cabang dengan satu stok dan satu pembukuan.",
+    "lede": "Setiap lokasi menyimpan mesin kasir, stok, dan penomorannya sendiri. Anda melihat semuanya berdampingan, dan memindahkan stok di antaranya dengan beberapa klik.",
+    "screen": "stock-levels"
+  },
+  "painsTitle": "Masalah yang muncul antarcabang",
+  "pains": [
+    {
+      "pain": "Setiap cabang mencatat stoknya dengan caranya sendiri.",
+      "fix": "Stok adalah satu buku mutasi, yang dicatat per lokasi. Hitungan, transfer, dan titik pemesanan ulang diatur untuk setiap barang di setiap lokasi."
+    },
+    {
+      "pain": "Satu cabang kehabisan stok sementara cabang lain berlebih.",
+      "fix": "Transfer mencatat apa yang keluar, apa yang sedang dalam perjalanan, dan apa yang tiba. Jika dua mesin kasir menjual melebihi stok saat offline, manajer mendapat tombol untuk mentransfer dari cabang yang memilikinya."
+    },
+    {
+      "pain": "Manajer cabang perlu punya wewenang, tetapi tidak atas segalanya.",
+      "fix": "Setiap orang memegang peran di suatu lokasi. Kebijakan persetujuan dapat meminta keputusan dari pemegang suatu peran di lokasi dokumen itu berada, dan dapat menahan hanya dokumen di atas jumlah tertentu atau dari lokasi tertentu."
+    },
+    {
+      "pain": "Setiap cabang menutup hari dengan cara berbeda.",
+      "fix": "Mesin kasir didaftarkan ke suatu lokasi, dan shift ditutup dengan laci kas yang dihitung dan laporan Z. Laporan mesin kasir membaca setiap penjualan dalam zona waktu lokasinya."
+    },
+    {
+      "pain": "Terwaralaba memesan kepada Anda lewat telepon dan spreadsheet.",
+      "fix": "Jika terwaralaba menjalankan Clafina sendiri, pesanan pembeliannya tiba sebagai pesanan penjualan Anda melalui jaringan dagang, dengan barang yang dipetakan sekali dan diingat."
+    },
+    {
+      "pain": "Setiap cabang ingin punya toko online sendiri.",
+      "fix": "Jalankan beberapa toko online, menurut lokasi, jenis persediaan, atau merek. Masing-masing menjual dari hitungan stok yang sama dengan mesin kasir."
+    }
+  ],
+  "storyTitle": "Dua cabang, sebelum dan sesudah",
+  "story": {
+    "business": {
+      "name": "Adaeze Home and Electronics",
+      "place": "Enugu",
+      "label": true
+    },
+    "before": "Adaeze memiliki dua cabang, Ogui Road dan Garden Avenue, dengan total tiga mesin kasir. Setiap cabang menyimpan buku stoknya sendiri. Saat Ogui Road kehabisan barang, seseorang menelepon Garden Avenue dan satu kardus dikirim ke seberang kota tanpa dicatat.",
+    "after": "Kini kedua cabang menjual dari satu kartu stok, masing-masing dengan hitungannya sendiri. Saat dua mesin kasir di Ogui Road menjual blender terakhir ketika koneksi putus, kedua penjualan tetap berlaku, dan manajer memindahkan satu unit dari Garden Avenue dengan satu tombol. Adaeze melihat shift setiap mesin kasir dari mejanya.",
+    "screen": "retail-sync-exceptions"
+  },
+  "modulesTitle": "Yang dipakai bisnis multicabang",
+  "modules": [
+    {
+      "route": "product-stock",
+      "why": "Stok per lokasi, transfer dalam perjalanan, dan hitungan untuk setiap cabang."
+    },
+    {
+      "route": "product-pos",
+      "why": "Mesin kasir yang didaftarkan ke setiap lokasi, dengan shift, laporan Z, dan laporan per lokasi, mesin kasir, dan kasir."
+    },
+    {
+      "route": "product-online-shop",
+      "why": "Beberapa toko online, masing-masing menjual dari stok yang sama dengan mesin kasir."
+    },
+    {
+      "route": "product-trading-network",
+      "why": "Pesanan pembelian terwaralaba tiba sebagai pesanan penjualan Anda, tanpa mengetik ulang."
+    },
+    {
+      "route": "product-finance",
+      "why": "Satu pembukuan untuk setiap cabang, serta transaksi antarperusahaan dan konsolidasi jika cabang merupakan perusahaan terpisah."
+    },
+    {
+      "route": "product-purchasing",
+      "why": "Pembelian untuk setiap cabang, dengan penerimaan barang di lokasi tempat barang tiba."
+    },
+    {
+      "route": "product-business-health",
+      "why": "Dasbor beranda yang mengenali lokasi, dan laporan yang dapat difilter menurut cabang."
+    },
+    {
+      "route": "product-mobile",
+      "why": "Persetujuan dan penjualan hari itu di ponsel pemilik, di mana pun mereka berada."
+    }
+  ],
+  "planTitle": "Paket untuk banyak cabang",
+  "plan": {
+    "id": "business",
+    "why": "Business tidak membatasi jumlah mesin kasir dan memberi ruang untuk banyak lokasi, dengan kebijakan persetujuan, API, dan jejak audit. Grup yang lebih besar, atau yang menginginkan single sign-on, pindah ke Enterprise."
+  },
+  "faqTitle": "Pertanyaan tentang cabang dan waralaba",
+  "faq": [
+    {
+      "q": "Bisakah setiap manajer cabang hanya melihat angkanya sendiri?",
+      "a": "Laporan mesin kasir hanya menampilkan lokasi yang boleh dilihat oleh pembacanya, dan setiap orang memegang perannya per lokasi."
+    },
+    {
+      "q": "Apakah setiap cabang punya nomor fakturnya sendiri?",
+      "a": "Ya. Penomoran diatur per jenis dokumen dan per lokasi."
+    },
+    {
+      "q": "Terwaralaba kami adalah perusahaan terpisah. Bisakah mereka memakai Clafina?",
+      "a": "Bisa. Masing-masing menjalankan organisasinya sendiri dan berdagang dengan Anda melalui jaringan dagang, tempat setiap kiriman masuk berstatus draf sampai ada yang menerimanya. Jika Anda memiliki saham di perusahaan mereka, konsolidasi grup menggabungkan pembukuan mereka."
+    },
+    {
+      "q": "Bagaimana jika sebuah cabang kehilangan internet?",
+      "a": "Mesin kasirnya tetap berjualan dalam batas offline yang Anda tetapkan, dan mengirim penjualannya saat koneksi kembali."
+    }
+  ],
+  "cta": {
+    "title": "Satukan setiap cabang dalam satu catatan.",
+    "body": "Mulai dengan cabang yang Anda miliki, lalu tambahkan lokasi, mesin kasir, dan toko online saat Anda membukanya."
+  }
+}
