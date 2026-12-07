@@ -27,6 +27,14 @@ const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'ligh
   takeaway: { at: [55, 50], more: ['b', 'c'] },
   comp: { at: [50, 40], more: ['b', 'c'] },
   tips: { at: [40, 48], more: ['b', 'c'] },
+  night: { at: [38, 52], more: ['b', 'c'] },
+  housekeeping: { at: [42, 45], more: ['b', 'c'] },
+  ready: { at: [42, 48], more: ['b', 'c'] },
+  arrive: { at: [62, 45], more: ['b', 'c'] },
+  lunch: { at: [50, 48], more: ['b', 'c'] },
+  company: { at: [52, 50], more: ['b', 'c'] },
+  weekend: { at: [45, 48], more: ['b', 'c'] },
+  move: { at: [55, 45], more: ['b', 'c'] },
 };
 
 /**
