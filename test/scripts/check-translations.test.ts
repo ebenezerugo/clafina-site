@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { checkContent, translationGaps } from '../../scripts/check-content';
-import { reportLines, reviewedGaps, translationProblems, translationReport } from '../../scripts/check-translations';
+import { main, parseArgs, reportLines, reviewedGaps, translationProblems, translationReport } from '../../scripts/check-translations';
 import { lockFiles } from '../../scripts/translation/lock';
 
 const FIXTURE = path.join(__dirname, '..', 'fixtures', 'translations');
@@ -80,5 +80,57 @@ describe('the build gate', () => {
     const [es] = report('es');
     expect(reviewedGaps([es!], [{ code: 'es', status: 'reviewed' }])).toEqual(['es is marked reviewed but 3 files are not translated']);
     expect(reviewedGaps([es!], [{ code: 'es', status: 'draft' }])).toEqual([]);
+  });
+});
+
+describe('broken files', () => {
+  it('names a translated file that is not valid JSON and carries on', () => {
+    fs.writeFileSync(path.join(roots.contentRoot, 'fr', 'home.json'), '{ "kind": "home",');
+    fs.writeFileSync(path.join(roots.messagesRoot, 'fr.json'), '{ nav: }');
+    expect(translationProblems(report())).toEqual(['fr/home.json is not valid JSON', 'fr/@messages is not valid JSON', 'fr/@messages is not locked']);
+  });
+});
+
+describe('production', () => {
+  const missingFile = /^(es|fr)\/\S+ is missing$/;
+  it('does not hold draft languages to having every file', () => {
+    expect(checkContent(roots.contentRoot, 'production').filter((p) => missingFile.test(p))).toEqual([]);
+  });
+  it('holds a language marked reviewed to having every file', () => {
+    const problems = checkContent(roots.contentRoot, 'production', { locales: [{ code: 'fr', status: 'reviewed' }] });
+    expect(problems).toContain('fr is marked reviewed but 1 file is not translated');
+    expect(checkContent(roots.contentRoot, 'preview', { locales: [{ code: 'fr', status: 'reviewed' }] })).not.toContain('fr is marked reviewed but 1 file is not translated');
+  });
+});
+
+describe('the command', () => {
+  const run = (...args: string[]) => {
+    const out: string[] = [];
+    const code = main(args, roots, (l) => out.push(l), (l) => out.push(l));
+    return { code, out };
+  };
+  it('parses languages, files and options', () => {
+    expect(parseArgs([])).toEqual({ lock: false, locales: [], missing: false });
+    expect(parseArgs(['fr', 'es', '--missing'])).toEqual({ lock: false, locales: ['fr', 'es'], missing: true });
+    expect(parseArgs(['--lock', 'fr', 'product/assets.json'])).toEqual({ lock: true, locale: 'fr', files: ['product/assets.json'] });
+  });
+  it('names what it does not understand', () => {
+    expect(parseArgs(['fr', '--x'])).toEqual(new Error('Unknown option: --x'));
+    expect(parseArgs(['fr', 'xx'])).toEqual(new Error('Not a translated language: xx'));
+    expect(parseArgs(['en'])).toEqual(new Error('Not a translated language: en'));
+    expect(parseArgs(['--lock', 'xx'])).toEqual(new Error('Not a translated language: xx'));
+    expect(parseArgs(['--lock'])).toBeInstanceOf(Error);
+    expect(run('--lock', 'fr', 'nope.json')).toEqual({ code: 1, out: ['Cannot lock fr/nope.json: no such translated file'] });
+  });
+  it('locks nothing, and writes nothing, for a language with nothing translated', () => {
+    expect(run('--lock', 'es')).toEqual({ code: 0, out: ['Nothing to lock for es.'] });
+    expect(fs.existsSync(path.join(roots.lockDir, 'es.lock.json'))).toBe(false);
+  });
+  it('locks the named files, then reports and exits by the problems', () => {
+    expect(run('es')).toEqual({ code: 0, out: ['es: 0/3 files, 0 errors, 0 stale, 0 to check by eye'] });
+    edit('en/home.json', (j) => { j.hero.cta = 'Start now'; });
+    expect(run('fr').code).toBe(1);
+    expect(run('--lock', 'fr', 'home.json')).toEqual({ code: 0, out: ['Locked 1 file for fr.'] });
+    expect(run('fr').code).toBe(0);
   });
 });

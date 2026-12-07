@@ -9,7 +9,7 @@ import { HelpCatalogue, HelpModuleGuide, HelpPictures, NAMED_SERVICES } from '..
 import { UseCaseFile, pageBase } from '../src/content/use-cases';
 import { Inventory, ManualErrors, ManualFile, ManualHints, ManualPermissions, ManualSynonyms, fixBase } from '../src/content/manual';
 import { DocContent, ExplainerContent, GuidesContent, SolutionContent } from '../src/content/pages';
-import { LOCALE_CODES, isLocale } from '../src/config/locales';
+import { LOCALE_CODES, isLocale, type LocaleInfo } from '../src/config/locales';
 import { SWITCHES, localeIndexed } from '../src/config/switches';
 import { buildMode, type BuildMode } from '../src/lib/build-mode';
 import { reviewedGaps, translationProblems, translationReport } from './check-translations';
@@ -63,8 +63,7 @@ function textProblems(where: string, node: Json, path: string, inClaim: boolean,
 }
 
 /** Files a translation is missing, compared with English. Missing keys are the translation report's. */
-export function translationGaps(root: string): string[] {
-  const english = sourceFiles(root);
+export function translationGaps(root: string, english = sourceFiles(root)): string[] {
   return LOCALE_CODES.filter((c) => c !== 'en' && existsSync(join(root, c)))
     .flatMap((locale) => english.filter((f) => !existsSync(join(root, locale, f))).map((f) => `${locale}/${f} is missing`));
 }
@@ -345,7 +344,7 @@ export function checkPictures(root: string, pictures = join(root, '..', 'public'
  * and in languages marked reviewed count too. Interface strings and locks sit beside the content folder by default.
  */
 export function checkContent(root: string, mode: BuildMode = buildMode(),
-  roots: { messagesRoot?: string; lockDir?: string } = {}): string[] {
+  opts: { messagesRoot?: string; lockDir?: string; locales?: readonly Pick<LocaleInfo, 'code' | 'status'>[] } = {}): string[] {
   const problems: string[] = [];
   for (const locale of readdirSync(root).filter((d) => isLocale(d)).sort((a, b) => LOCALE_CODES.indexOf(a as never) - LOCALE_CODES.indexOf(b as never))) {
     for (const file of files(root, locale)) {
@@ -387,11 +386,12 @@ export function checkContent(root: string, mode: BuildMode = buildMode(),
     }
   }
   problems.push(...checkHelp(root), ...checkGuides(root), ...checkUseCases(root), ...checkManual(root), ...checkPictures(root));
-  const report = translationReport({ contentRoot: root, messagesRoot: join(root, '..', 'messages'), lockDir: join(root, '..', 'translations'), ...roots });
+  const sources = sourceFiles(root);
+  const report = translationReport({ contentRoot: root, sources, messagesRoot: opts.messagesRoot ?? join(root, '..', 'messages'), lockDir: opts.lockDir ?? join(root, '..', 'translations') });
   problems.push(...translationProblems(report));
   if (mode === 'production') {
-    problems.push(...translationGaps(root).filter((g) => isLocale(g.split('/')[0] ?? '') && localeIndexed(g.split('/')[0] as never)));
-    problems.push(...reviewedGaps(report));
+    problems.push(...translationGaps(root, sources).filter((g) => isLocale(g.split('/')[0] ?? '') && localeIndexed(g.split('/')[0] as never)));
+    problems.push(...reviewedGaps(report, opts.locales));
   }
   return problems;
 }

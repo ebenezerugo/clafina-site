@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { checkContent, translationGaps } from '../../scripts/check-content';
 
+// This fixture has no interface strings and no locks of its own: point both at folders that do not exist.
+const OWN_ROOTS = { messagesRoot: 'test/fixtures/content/.no-messages', lockDir: 'test/fixtures/content/.no-locks' };
+
 describe('checkContent', () => {
-  const problems = checkContent('test/fixtures/content', 'preview');
+  const problems = checkContent('test/fixtures/content', 'preview', OWN_ROOTS);
   it('catches banned words', () => {
     expect(problems).toContain('en/bad.json hero.title uses banned word "seamless"');
   });
@@ -25,6 +28,10 @@ describe('checkContent', () => {
   it('fails on keys a translation is missing, in every build mode', () => {
     expect(problems).toContain('fr/bad.json hero.lede is missing');
     expect(problems).toContain('fr/bad.json features is missing');
+  });
+  it('fails on a translation that has never been locked', () => {
+    expect(problems).toContain('fr/bad.json is not locked');
+    expect(problems.filter((p) => p.startsWith('fr/'))).toEqual(['fr/bad.json hero.lede is missing', 'fr/bad.json features is missing', 'fr/bad.json is not locked']);
   });
   it('lists files a translation is missing, and leaves missing keys to the report', () => {
     expect(translationGaps('test/fixtures/content')).toEqual(['fr/story.json is missing']);

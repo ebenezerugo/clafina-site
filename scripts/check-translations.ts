@@ -12,7 +12,16 @@ interface Roots { contentRoot: string; messagesRoot: string; lockDir: string }
 
 const DEFAULT_ROOTS: Roots = { contentRoot: 'content', messagesRoot: 'messages', lockDir: 'translations' };
 
-const readJson = (file: string): unknown => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {});
+const INVALID = Symbol('invalid JSON');
+/** A JSON file, `{}` when absent, INVALID when it does not parse. */
+function readJson(file: string): unknown {
+  if (!existsSync(file)) return {};
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return INVALID;
+  }
+}
 const isEmpty = (j: unknown) => !!j && typeof j === 'object' && Object.keys(j).length === 0;
 
 function neverTranslate(contentRoot: string): string[] {
@@ -20,20 +29,21 @@ function neverTranslate(contentRoot: string): string[] {
 }
 
 /** Each language against English: which files are translated, which are broken, which English has moved on from. */
-export function translationReport(opts: Partial<Roots> & { locales?: Locale[] } = {}): LocaleReport[] {
+export function translationReport(opts: Partial<Roots> & { locales?: Locale[]; sources?: string[] } = {}): LocaleReport[] {
   const roots = { ...DEFAULT_ROOTS, ...opts };
   const { contentRoot, messagesRoot } = roots;
-  const files = sourceFiles(contentRoot);
+  const sources = opts.sources ?? sourceFiles(contentRoot);
   const names = neverTranslate(contentRoot);
   return (opts.locales ?? LOCALE_CODES.filter((c) => c !== 'en')).map((locale) => {
-    const r: LocaleReport = { locale, total: files.length + 1, translated: 0, missing: [], errors: [], stale: [], warnings: [] };
+    const r: LocaleReport = { locale, total: sources.length + 1, translated: 0, missing: [], errors: [], stale: [], warnings: [] };
     const compare = (file: string, en: unknown, tr: unknown) => {
       r.translated++;
+      if (tr === INVALID) { r.errors.push(`${locale}/${file} is not valid JSON`); return; }
       const p = parity(en, tr, `${locale}/${file}`, names, file === MESSAGES ? { fixed: isFixedInMessages } : {});
       r.errors.push(...p.errors);
       r.warnings.push(...p.warnings);
     };
-    for (const file of files) {
+    for (const file of sources) {
       const tr = join(contentRoot, locale, file);
       if (existsSync(tr)) compare(file, readJson(join(contentRoot, 'en', file)), readJson(tr));
       else r.missing.push(file);
@@ -41,8 +51,7 @@ export function translationReport(opts: Partial<Roots> & { locales?: Locale[] } 
     const messages = readJson(join(messagesRoot, `${locale}.json`));
     if (isEmpty(messages)) r.missing.push(MESSAGES);
     else compare(MESSAGES, readJson(join(messagesRoot, 'en.json')), messages);
-    // Only translated files can be stale; skipping the rest saves reading every English file again.
-    if (r.translated) r.stale = stale({ ...roots, locale });
+    if (r.translated) r.stale = stale({ ...roots, locale, sources });
     return r;
   });
 }
@@ -56,7 +65,7 @@ export function translationProblems(report: LocaleReport[]): string[] {
 export function reviewedGaps(report: LocaleReport[], locales: readonly Pick<LocaleInfo, 'code' | 'status'>[] = LOCALES): string[] {
   const reviewed = new Set(locales.filter((l) => l.status === 'reviewed').map((l) => l.code));
   return report.filter((r) => reviewed.has(r.locale) && r.missing.length)
-    .map((r) => `${r.locale} is marked reviewed but ${r.missing.length} files are not translated`);
+    .map((r) => `${r.locale} is marked reviewed but ${r.missing.length} ${r.missing.length === 1 ? 'file is' : 'files are'} not translated`);
 }
 
 export function reportLines(r: LocaleReport, showMissing: boolean): string[] {
@@ -66,28 +75,46 @@ export function reportLines(r: LocaleReport, showMissing: boolean): string[] {
   ];
 }
 
-function fail(message: string): never {
-  console.error(message);
-  process.exit(1);
-}
+export type Command =
+  | { lock: true; locale: Locale; files: string[] }
+  | { lock: false; locales: Locale[]; missing: boolean };
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
+const translatedLocale = (w: string): w is Locale => isLocale(w) && w !== 'en';
+
+/** The command line, or an Error whose message names the argument that is wrong. */
+export function parseArgs(args: string[]): Command | Error {
+  const unknown = args.find((a) => a.startsWith('--') && a !== '--lock' && a !== '--missing');
+  if (unknown) return new Error(`Unknown option: ${unknown}`);
   const words = args.filter((a) => !a.startsWith('--'));
   if (args.includes('--lock')) {
     const [locale, ...files] = words;
-    if (!locale || !isLocale(locale) || locale === 'en') fail('Usage: npm run translations:lock -- <language> [files...]');
-    try {
-      lockFiles({ ...DEFAULT_ROOTS, locale, files: files.length ? files : undefined });
-    } catch (e) {
-      fail((e as Error).message);
-    }
-    console.log(`Locked ${files.length ? files.join(', ') : 'every translated file'} for ${locale}.`);
-  } else {
-    const unknown = words.filter((w) => !isLocale(w) || w === 'en');
-    if (unknown.length) fail(`Not a translated language: ${unknown.join(', ')}`);
-    const report = translationReport({ locales: words.length ? (words as Locale[]) : undefined });
-    for (const r of report) for (const line of reportLines(r, args.includes('--missing'))) console.log(line);
-    if (translationProblems(report).length) process.exit(1);
+    if (!locale) return new Error('Usage: npm run translations:lock -- <language> [files...]');
+    if (!translatedLocale(locale)) return new Error(`Not a translated language: ${locale}`);
+    return { lock: true, locale, files };
   }
+  const wrong = words.filter((w) => !translatedLocale(w));
+  if (wrong.length) return new Error(`Not a translated language: ${wrong.join(', ')}`);
+  return { lock: false, locales: words as Locale[], missing: args.includes('--missing') };
 }
+
+/** Runs the command and returns the exit code. */
+export function main(args: string[], roots: Roots = DEFAULT_ROOTS, out = console.log, err = console.error): number {
+  const cmd = parseArgs(args);
+  if (cmd instanceof Error) { err(cmd.message); return 1; }
+  if (cmd.lock) {
+    let locked: string[];
+    try {
+      locked = lockFiles({ ...roots, locale: cmd.locale, files: cmd.files.length ? cmd.files : undefined });
+    } catch (e) {
+      err((e as Error).message);
+      return 1;
+    }
+    out(locked.length ? `Locked ${locked.length} ${locked.length === 1 ? 'file' : 'files'} for ${cmd.locale}.` : `Nothing to lock for ${cmd.locale}.`);
+    return 0;
+  }
+  const report = translationReport({ ...roots, locales: cmd.locales.length ? cmd.locales : undefined });
+  for (const r of report) for (const line of reportLines(r, cmd.missing)) out(line);
+  return translationProblems(report).length ? 1 : 0;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));

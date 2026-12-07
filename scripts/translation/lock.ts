@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Locale } from '../../src/config/locales';
-import { isFixed, isFixedInMessages, leaves } from './leaves';
+import { isFixed, isFixedInMessages, type Leaf, leaves } from './leaves';
 
 /** The name the lock uses for `messages/<locale>.json`. */
 export const MESSAGES = '@messages';
@@ -10,10 +10,12 @@ export const MESSAGES = '@messages';
 /** File name -> leaf path -> hash of the English text the translation was made from. */
 export type Lock = Record<string, Record<string, string>>;
 
-interface Roots { contentRoot: string; messagesRoot: string; lockDir: string; locale: Locale }
+/** `sources` is `sourceFiles(contentRoot)` when the caller already has it: one read of English per run. */
+interface Roots { contentRoot: string; messagesRoot: string; lockDir: string; locale: Locale; sources?: string[] }
 
 const readJson = (file: string): unknown => JSON.parse(fs.readFileSync(file, 'utf8'));
-const copyLeaves = (node: unknown, file: string) => leaves(node).filter((l) => !(file === MESSAGES ? isFixedInMessages(l) : isFixed(l)));
+const isCopy = (file: string) => (l: Leaf) => !(file === MESSAGES ? isFixedInMessages(l) : isFixed(l));
+const copyLeaves = (node: unknown, file: string) => leaves(node).filter(isCopy(file));
 
 export function hash(text: string): string {
   return createHash('sha256').update(text).digest('hex').slice(0, 8);
@@ -32,7 +34,7 @@ export function sourceFiles(contentRoot: string): string[] {
   const en = path.join(contentRoot, 'en');
   return walk(en)
     .filter((f) => !f.startsWith('help/inventory/'))
-    .filter((f) => copyLeaves(readJson(path.join(en, f)), f).length > 0)
+    .filter((f) => leaves(readJson(path.join(en, f))).some(isCopy(f)))
     .sort();
 }
 
@@ -49,30 +51,32 @@ function pair(o: Roots, file: string): { en: string; tr: string } | null {
     ? { en: path.join(o.messagesRoot, 'en.json'), tr: path.join(o.messagesRoot, `${o.locale}.json`) }
     : { en: path.join(o.contentRoot, 'en', file), tr: path.join(o.contentRoot, o.locale, file) };
   if (!fs.existsSync(p.en) || !fs.existsSync(p.tr)) return null;
-  if (file === MESSAGES) {
-    const tr = readJson(p.tr);
-    if (tr && typeof tr === 'object' && Object.keys(tr).length === 0) return null;
-  }
+  // An empty messages file is not started. Invalid JSON counts as started: the translation report names it.
+  if (file === MESSAGES && /^\s*\{\s*\}\s*$/.test(fs.readFileSync(p.tr, 'utf8'))) return null;
   return p;
 }
 
-const translatedFiles = (o: Roots) => [...sourceFiles(o.contentRoot), MESSAGES].filter((f) => pair(o, f));
+const translatedFiles = (o: Roots) => [...(o.sources ?? sourceFiles(o.contentRoot)), MESSAGES].filter((f) => pair(o, f));
 
 function sortedEntries<T>(obj: Record<string, T>): Record<string, T> {
   return Object.fromEntries(Object.entries(obj).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
-export function lockFiles(opts: Roots & { files?: string[] }): void {
+/** Locks the named files (every translated file when none are named) and returns their names; writes nothing when there are none. */
+export function lockFiles(opts: Roots & { files?: string[] }): string[] {
   const lock = readLock(opts.lockDir, opts.locale);
-  for (const given of opts.files ?? translatedFiles(opts)) {
-    const file = given.replaceAll('\\', '/');
-    const p = translatedFiles(opts).includes(file) ? pair(opts, file) : null;
+  const translated = translatedFiles(opts);
+  const files = (opts.files ?? translated).map((f) => f.replaceAll('\\', '/'));
+  if (!files.length) return [];
+  for (const file of files) {
+    const p = translated.includes(file) ? pair(opts, file) : null;
     if (!p) throw new Error(`Cannot lock ${opts.locale}/${file}: no such translated file`);
     lock[file] = sortedEntries(Object.fromEntries(copyLeaves(readJson(p.en), file).map((l) => [l.path, hash(l.value)])));
   }
   const sorted = sortedEntries(lock);
   fs.mkdirSync(opts.lockDir, { recursive: true });
   fs.writeFileSync(lockPath(opts.lockDir, opts.locale), `${JSON.stringify(sorted, null, 2)}\n`);
+  return files;
 }
 
 export function stale(opts: Roots): string[] {
