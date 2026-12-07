@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Ku sami sanarwa idan wani abu ya faru a Clafina: abubuwan da za ku iya zaɓa, yadda ake sa hannu kan kowace isarwa, yadda sake gwadawa ke aiki da kundin isarwa."
+  },
+  "hero": {
+    "eyebrow": "Masu haɓaka manhaja",
+    "title": "Webhooks: ku ji labari yayin da yake faruwa.",
+    "lede": "Ku ba Clafina adireshi kuma ku zaɓi abubuwan. Duk lokacin da ɗaya ya faru, muna aika shi zuwa can, da sa hannu, kuma muna ci gaba da gwadawa har sai tsarinku ya amsa."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Endpoints",
+      "paragraphs": [
+        "Endpoint adireshi ne naku da ke karɓar abubuwan da ke faruwa. Ku ƙara yawan yadda kuke so, a Haɗe-haɗe: suna, adireshin, abubuwan da yake so, da ko yana aiki ko an dakatar da shi.",
+        "Dole adireshin ya zama HTTPS a intanet na jamaʼa. Ana duba shi idan kun adana shi kuma a sake dubawa a kowane kira, kuma ba a bin turawa zuwa wani adireshi. Saboda adireshi sau da yawa yana ɗauke da token, ana rufe shi kuma ana nuna shi ba tare da query ɗinsa ba.",
+        "Idan kun ƙara endpoint kuna samun sirrin sa hannunsa. Ana nuna shi sau ɗaya kawai, don haka ku adana shi a wuri mai aminci."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Abubuwan da ke faruwa",
+      "paragraphs": [
+        "Kowane nauʼin bayani yana da abubuwa huɗu: an ƙirƙira, an sabunta, matsayi ya canza (sabuntawa da ta motsa matsayinsa) da an goge. Ku zaɓi waɗanda kowane endpoint ke buƙata.",
+        "Da gangan ake sa abubuwan su zama sirara. Kowanne yana ɗauke da id ɗinsa, nauʼinsa, lokacin da ya faru, ƙungiyarku, da nauʼin bayanin, id, matsayi, matsayin da ya gabata da wurinsa. Tsarinku yana karanta sauran ta API da nasa maɓallin, don haka webhook ba ya taɓa bayar da fiye da abin da wannan maɓallin zai iya karantawa."
+      ],
+      "list": [
+        "Ƙiyasin farashi, odar sayarwa, takardun biyan kuɗi, biya da takardun jigilar kaya",
+        "Odar saye, kayan da aka karɓa, lissafin mai kawo kaya da biyan mai kawo kaya",
+        "Abokan ciniki, masu kawo kaya da haja",
+        "Damar ciniki da tikitin taimako"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "Yadda ake aika abubuwan",
+      "paragraphs": [
+        "Ana aika abu ne kawai bayan an adana canjin da yake bayani a kai. Canjin da bai yi nasara ba ba ya taɓa aika ɗaya.",
+        "Kowane abu yana zuwa sau ɗaya ga kowane endpoint da ke son shi. Id na abin iri ɗaya ne ga kowane endpoint da kowane sake gwadawa, don haka idan kun ga id sau biyu, kun riga kun sarrafa shi."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "Duba sa hannu",
+      "paragraphs": [
+        "Ana sa hannu kan kowace isarwa da HMAC-SHA256 ta amfani da sirrin endpoint. Header na sa hannu yana ɗauke da lokacin da aka aika ta, a daƙiƙoƙi, da sa hannun, a tsarin t=<seconds>,v1=<hex>. Wasu headers suna ɗauke da id na abin, nauʼin abin da id na isarwar.",
+        "Don duba isarwa, ku ɗauki daƙiƙoƙin, aya da ainihin body daidai yadda aka karɓe shi, ku lissafa HMAC-SHA256 da sirrinku, sannan ku kwatanta shi da v1. Ku ƙi isarwar da lokacinta ya wuce minti biyar, ta yadda ba za a iya sake aika tsohon saƙo ba."
+      ],
+      "list": [
+        "Ku yi amfani da ainihin body, kafin kowane parsing, in ba haka ba sa hannun ba zai dace ba.",
+        "Ku kwatanta sa hannu a lokaci mara canzawa (constant time).",
+        "Ku danna Sabon sirri don canza shi: daga lokacin ana sa hannu kan isarwa da sabon."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Sake gwadawa da dakatarwa",
+      "paragraphs": [
+        "Ku amsa da matsayin 2xx da zarar kun karɓi abin. Idan tsarinku bai yi haka ba, ana sake gwada isarwar, har zuwa ƙoƙari takwas gaba ɗaya: tazarar minti ɗaya a farko, sannan ana ninkawa, cikin kusan awa huɗu.",
+        "Idan endpoint ya kasa sau 15 a jere, ana dakatar da shi, tare da nuna dalilin. Ku ci gaba da shi idan tsarinku ya shirya. Yayin da aka dakatar ko aka cire endpoint, ana tsallake isarwarsa, ba a tara su don nan gaba ba."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "Kundin isarwa",
+      "paragraphs": [
+        "Kowane endpoint yana adana kundin sabbin isarwarsa: abin, matsayi, ƙoƙari nawa, lokacin da na gaba zai kasance, da abin da tsarinku ya amsa, har da farkon amsarsa da duk wani kuskure.",
+        "Daga kundin za ku iya sake aika kowace isarwa, daidai yadda take. Gwaji yana aika ping kuma yana nuna amsar nan take. Cire endpoint yana ritayar da shi kuma yana adana kundinsa."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Shagunan intanet da dandalin haɗe-haɗe",
+      "paragraphs": [
+        "Shagon intanet da ake gudanarwa a wajen Clafina zai iya samun nasa webhook don hanyar sayarwarsa, da sa hannu da sake gwadawa ta hanya ɗaya, tare da nasa kundin isarwa da sake aikawa.",
+        "Dandalin haɗe-haɗe suna yin rajista da maɓallin API: suna jera nauʼoʼin abubuwan, su ɗauko samfurin kowanne, sannan su kunna ko kashe rajista. Kowanne yana bayyana a matsayin endpoint na yau da kullum da manajojinku za su iya gwadawa, dakatarwa ko cirewa."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Kun shirya haɗawa?",
+    "body": "Ku yi rajistar damar masu haɓaka manhaja, ko ku koma bayani kan API don maɓallai da iyakoki.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}
