@@ -49,6 +49,13 @@ export function isLocale(x: string): x is Locale {
   return (LOCALE_CODES as readonly string[]).includes(x);
 }
 
+/** A language other than English marked reviewed must say who reviewed it and when. */
+export function reviewedProblems(locales: readonly Pick<LocaleInfo, 'code' | 'status' | 'reviewer' | 'reviewedAt'>[]): string[] {
+  return locales
+    .filter((l) => l.code !== DEFAULT_LOCALE && l.status === 'reviewed' && (!l.reviewer || !l.reviewedAt))
+    .map((l) => `${l.code} is marked reviewed without a reviewer and a date`);
+}
+
 export function localeInfo(code: Locale): LocaleInfo {
   const info = LOCALES.find((l) => l.code === code);
   if (!info) throw new Error(`Unknown locale: ${code}`);

@@ -12,6 +12,8 @@ import { DocContent, ExplainerContent, GuidesContent, SolutionContent } from '..
 import { LOCALE_CODES, isLocale } from '../src/config/locales';
 import { SWITCHES, localeIndexed } from '../src/config/switches';
 import { buildMode, type BuildMode } from '../src/lib/build-mode';
+import { reviewedGaps, translationProblems, translationReport } from './check-translations';
+import { sourceFiles } from './translation/lock';
 
 const BANNED = ['leverage', 'seamless', 'world-class', 'revolutionary', 'synergy', 'cutting-edge', 'best-in-class'];
 const TAGLINES = ['business operating system', 'clarity in every operation'];
@@ -60,25 +62,11 @@ function textProblems(where: string, node: Json, path: string, inClaim: boolean,
   }
 }
 
-function dotted(node: Json, prefix = ''): string[] {
-  if (Array.isArray(node)) return node.flatMap((v, i) => dotted(v, `${prefix}[${i}]`));
-  if (node && typeof node === 'object') return Object.entries(node).flatMap(([k, v]) => dotted(v, prefix ? `${prefix}.${k}` : k));
-  return [prefix];
-}
-
-/** Keys and files a translation is missing, compared with English. */
+/** Files a translation is missing, compared with English. Missing keys are the translation report's. */
 export function translationGaps(root: string): string[] {
-  const gaps: string[] = [];
-  const english = files(root, 'en');
-  for (const locale of LOCALE_CODES.filter((c) => c !== 'en')) {
-    if (!existsSync(join(root, locale))) continue;
-    for (const file of english) {
-      if (!existsSync(join(root, locale, file))) { gaps.push(`${locale}/${file} is missing`); continue; }
-      const have = new Set(dotted(read(root, locale, file)));
-      for (const key of dotted(read(root, 'en', file))) if (!have.has(key)) gaps.push(`${locale}/${file} is missing ${key}`);
-    }
-  }
-  return gaps;
+  const english = sourceFiles(root);
+  return LOCALE_CODES.filter((c) => c !== 'en' && existsSync(join(root, c)))
+    .flatMap((locale) => english.filter((f) => !existsSync(join(root, locale, f))).map((f) => `${locale}/${f} is missing`));
 }
 
 /** The help centre: the synced catalogue, and each module guide against it. */
@@ -352,8 +340,12 @@ export function checkPictures(root: string, pictures = join(root, '..', 'public'
   return problems;
 }
 
-/** Problems that must fail the build. In production, gaps in indexed languages count too. */
-export function checkContent(root: string, mode: BuildMode = buildMode()): string[] {
+/**
+ * Problems that must fail the build, broken and stale translations included. In production, gaps in indexed languages
+ * and in languages marked reviewed count too. Interface strings and locks sit beside the content folder by default.
+ */
+export function checkContent(root: string, mode: BuildMode = buildMode(),
+  roots: { messagesRoot?: string; lockDir?: string } = {}): string[] {
   const problems: string[] = [];
   for (const locale of readdirSync(root).filter((d) => isLocale(d)).sort((a, b) => LOCALE_CODES.indexOf(a as never) - LOCALE_CODES.indexOf(b as never))) {
     for (const file of files(root, locale)) {
@@ -395,8 +387,11 @@ export function checkContent(root: string, mode: BuildMode = buildMode()): strin
     }
   }
   problems.push(...checkHelp(root), ...checkGuides(root), ...checkUseCases(root), ...checkManual(root), ...checkPictures(root));
+  const report = translationReport({ contentRoot: root, messagesRoot: join(root, '..', 'messages'), lockDir: join(root, '..', 'translations'), ...roots });
+  problems.push(...translationProblems(report));
   if (mode === 'production') {
     problems.push(...translationGaps(root).filter((g) => isLocale(g.split('/')[0] ?? '') && localeIndexed(g.split('/')[0] as never)));
+    problems.push(...reviewedGaps(report));
   }
   return problems;
 }
@@ -404,7 +399,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode()): strin
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const problems = checkContent('content');
   const gaps = translationGaps('content');
-  if (gaps.length) console.warn(`${gaps.length} translation gaps (draft languages fall back to English).`);
+  if (gaps.length) console.warn(`${gaps.length} files not yet translated (draft languages fall back to English; npm run check:translations -- --missing lists them).`);
   for (const p of problems) console.error(p);
   if (problems.length) process.exit(1);
   console.log('Content checks passed.');

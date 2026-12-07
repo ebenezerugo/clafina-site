@@ -22,9 +22,12 @@ describe('checkContent', () => {
   it('passes the real content', () => {
     expect(checkContent('content', 'preview')).toEqual([]);
   });
-  it('lists keys a translation is missing', () => {
-    expect(translationGaps('test/fixtures/content')).toContain('fr/bad.json is missing hero.lede');
-    expect(translationGaps('test/fixtures/content')).toContain('fr/story.json is missing');
+  it('fails on keys a translation is missing, in every build mode', () => {
+    expect(problems).toContain('fr/bad.json hero.lede is missing');
+    expect(problems).toContain('fr/bad.json features is missing');
+  });
+  it('lists files a translation is missing, and leaves missing keys to the report', () => {
+    expect(translationGaps('test/fixtures/content')).toEqual(['fr/story.json is missing']);
   });
 });
 
