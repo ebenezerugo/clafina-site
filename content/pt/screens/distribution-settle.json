@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "O acerto de uma van no fim da rota. Pagamentos, estoque e vasilhame são confrontados com o que foi contado, e cada diferença é explicada.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Depósito Ikeja" },
+  "nav": [
+    { "label": "Distribuição", "items": [{ "label": "Rotas e cargas das vans" }, { "label": "Acertar uma van", "active": true, "badge": "1" }, { "label": "Vasilhame e caução" }, { "label": "Cobrança de armazenagem" }] }
+  ],
+  "title": "Acertar a van LND-551",
+  "subtitle": "Chika Obi · rota R5, Ajah · saiu 06:30, voltou 16:12 · 12 paradas · carregada por Aisha Bello",
+  "actions": [{ "label": "Salvar e acertar depois" }, { "label": "Acertar a van", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Pagamentos, frente às vendas", "columns": [{ "label": "Forma" }, { "label": "Vendido", "numeric": true }, { "label": "Contado", "numeric": true }, { "label": "Diferença", "numeric": true }], "rows": [
+        ["Dinheiro", { "money": 1200000 }, { "money": 1196500 }, { "money": -3500 }],
+        ["Transferência", { "money": 2100000 }, { "money": 2100000 }, { "money": 0 }],
+        ["Cartão", { "money": 900000 }, { "money": 900000 }, { "money": 0 }],
+        ["A prazo", { "money": 420000 }, { "money": 420000 }, { "money": 0 }],
+        [{ "strong": "Total" }, { "money": 4620000 }, { "money": 4616500 }, { "money": -3500 }]
+      ] },
+      { "type": "table", "title": "Estoque: carregado menos vendido, frente ao que foi contado", "columns": [{ "label": "Item" }, { "label": "Carregado", "numeric": true }, { "label": "Vendido", "numeric": true }, { "label": "Deveria", "numeric": true }, { "label": "Contado", "numeric": true }, { "label": "Falta", "numeric": true }], "rows": [
+        ["Cerveja lager 60 cl", "80", "72", "8", "8", "0"],
+        ["Cola premium 50 cl", "60", "51", "9", "9", "0"],
+        ["Bebida de malte 33 cl", "70", "64", "6", "4", "2"],
+        ["Água engarrafada 75 cl", "40", "36", "4", "4", "0"]
+      ] }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "Vasilhame coletado", "items": [
+        { "label": "Esperado das paradas", "value": "64 engradados" },
+        { "label": "Contado", "value": "61 engradados" },
+        { "label": "Falta", "value": { "pill": "warn", "text": "3 engradados" } },
+        { "label": "Onde", "value": "A parada 7 diz coletado, mas os engradados não estão aqui" }
+      ] },
+      { "type": "attention", "title": "O que as diferenças significam", "items": [
+        { "tone": "good", "icon": "check", "title": "A falta de ₦3,500 em dinheiro é liberada", "body": "Fica abaixo da tolerância de ₦5,000." },
+        { "tone": "warn", "icon": "box", "title": "Falta de estoque: 2 engradados de malte, ₦20,500", "body": "Vai para a conta de Chika Obi, para um gerente decidir." },
+        { "tone": "warn", "icon": "alert", "title": "Falta de vasilhame: 3 engradados, ₦30,000 de caução", "body": "Vai para a conta de Chika Obi, para um gerente decidir." },
+        { "tone": "info", "icon": "users", "title": "₦50,500 a revisar", "body": "Um gerente libera, desconta do motorista ou dá baixa.", "action": "Abrir a conta do motorista" }
+      ] }
+    ] }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Conferência de uma fatura de fornecedor lida de um PDF recebido por e-mail, com o fornecedor identificado, a certeza de cada campo e as duas coisas a conferir antes de criar o rascunho.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Loja principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar capturas",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "9" }] },
+    { "label": "Comprar", "items": [{ "label": "Pedidos de compra" }, { "label": "Contas a pagar" }, { "label": "Despesas" }, { "label": "Capture", "badge": "3", "active": true }] }
+  ],
+  "title": "RRH-Sept-invoice.pdf",
+  "subtitle": "E-mail de Kemi, segunda, 19 de outubro, 09:12 · 1 página · lida como fatura de fornecedor",
+  "actions": [{ "label": "Abrir o original" }, { "label": "Criar o rascunho", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "O original: linhas lidas da imagem", "columns": [{ "label": "Descrição" }, { "label": "Qtd.", "numeric": true }, { "label": "Valor", "numeric": true }], "rows": [
+        ["Frete, 14 viagens", "14", { "money": 1190000 }],
+        ["Sobretaxa de combustível, setembro", "1", { "money": 160000 }],
+        ["Carga e descarga", "14", { "money": 105000 }],
+        ["Desconto de arredondamento", "", { "money": -5000 }],
+        [{ "strong": "Total a pagar" }, "", { "money": 1450000 }]
+      ] },
+      { "type": "kv", "title": "O que foi lido", "items": [
+        { "label": "Fornecedor", "value": { "strong": "Ring Road Haulage" } },
+        { "label": "Por que este fornecedor", "value": "Mesmo número fiscal · fornecedor desde 2024" },
+        { "label": "Número da fatura deles", "value": "RRH-2210 · certo" },
+        { "label": "Data", "value": "30 set. 2026 · certo" },
+        { "label": "Vencimento", "value": { "pill": "warn", "text": "14 out. 2026 · confira" } },
+        { "label": "IVA", "value": { "pill": "warn", "text": "₦0.00 · confira" } },
+        { "label": "Total", "value": { "money": 1450000 } }
+      ] }
+    ] },
+    { "type": "attention", "title": "2 a conferir antes de criar o rascunho", "items": [
+      { "tone": "warn", "icon": "clock", "title": "Vencimento calculado", "body": "A fatura diz “14 dias”, então a data vem da data da fatura. Confira." },
+      { "tone": "warn", "icon": "alert", "title": "IVA lido como isento", "body": "A fatura diz “serviço isento”. Se não for, o imposto da fatura muda em ₦109,125." },
+      { "tone": "good", "icon": "check", "title": "As linhas fecham", "body": "4 linhas somam ₦1,455,000, menos ₦5,000 de desconto, dá ₦1,450,000." },
+      { "tone": "good", "icon": "check", "title": "Nenhuma possível duplicata", "body": "Nenhuma outra fatura da Ring Road Haulage tem este número ou valor. Nada é contabilizado: isto cria um rascunho de fatura para você abrir, conferir e enviar." }
+    ] }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "O custo dos pratos de um restaurante, com o que custa uma porção pela receita ao custo atual do estoque, o preço sem imposto e a margem, e dois pratos sinalizados por saírem do estoque duas vezes.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RT", "name": "Juniper Kitchen", "place": "Old Town" },
+  "nav": [
+    { "label": "Restaurante", "items": [{ "label": "Salão" }, { "label": "Cardápios" }, { "label": "Opções" }, { "label": "Esgotados" }, { "label": "Cozinha" }, { "label": "Receitas" }, { "label": "Custo dos pratos", "active": true, "badge": "2" }, { "label": "Desperdício" }, { "label": "Preços" }, { "label": "Gorjetas" }] }
+  ],
+  "title": "Receitas e custo dos pratos",
+  "subtitle": "Do que um prato é feito, quanto custa uma porção e quanto rende. O preço é o da tabela de preços, sem os 7,5% de IVA.",
+  "actions": [{ "label": "Nova receita", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "attention", "title": "Para ver", "items": [
+      { "tone": "warn", "icon": "box", "title": "2 pratos têm receita e também são contados no estoque", "body": "Cada venda tiraria Puff puff e Chin chin do estoque duas vezes. Um prato com receita deve ser feito sob encomenda.", "action": "Corrigir tipo de estoque" }
+    ] },
+    { "type": "table", "title": "Pratos", "columns": [{ "label": "Prato" }, { "label": "Custo por porção", "numeric": true }, { "label": "Preço", "numeric": true }, { "label": "Rende s/ imposto", "numeric": true }, { "label": "Margem", "numeric": true }, { "label": "Estoque" }], "rows": [
+      ["Bowl de frango grelhado", { "money": 2410 }, { "money": 6500 }, { "money": 3637 }, "60%", "46 porções"],
+      ["Ensopado de carne com purê", { "money": 2960 }, { "money": 7800 }, { "money": 4296 }, "59%", { "pill": "warn", "text": "Falta: ensopado de carne" }],
+      ["Espetos de carne", { "money": 3180 }, { "money": 8500 }, { "money": 4727 }, "60%", { "pill": "warn", "text": "Baixo: carne, 9 porções" }],
+      ["Risoto de cogumelos", { "money": 3350 }, { "money": 7200 }, { "money": 3348 }, "50%", "22 porções"],
+      ["Sopa de tomate, cabrito", { "money": 2240 }, { "money": 5500 }, { "money": 2876 }, "56%", "31 porções"],
+      ["Robalo grelhado", { "money": 5120 }, { "money": 9800 }, { "money": 3996 }, "44%", "14 porções"],
+      ["Puff puff (6)", { "money": 410 }, { "money": 2000 }, { "money": 1450 }, "78%", { "pill": "bad", "text": "Sai do estoque duas vezes" }],
+      ["Chin chin, pacote", { "money": 300 }, { "money": 1500 }, { "money": 1095 }, "78%", { "pill": "bad", "text": "Sai do estoque duas vezes" }]
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "table", "title": "Receita: Bowl de frango grelhado · 1 porção", "columns": [{ "label": "Ingrediente" }, { "label": "Quantidade" }, { "label": "Perda" }, { "label": "Custo", "numeric": true }], "rows": [
+        ["Arroz parboilizado de grão longo", "180 g", "0%", { "money": 462 }],
+        ["Coxas de frango, com osso", "320 g", "12%", { "money": 1046 }],
+        ["Extrato de tomate", "40 g", "0%", { "money": 120 }],
+        ["Tomates frescos", "120 g", "8%", { "money": 96 }],
+        ["Pimentão vermelho (tatashe)", "60 g", "10%", { "money": 84 }],
+        ["Cebola", "50 g", "12%", { "money": 55 }],
+        ["Óleo vegetal", "35 ml", "0%", { "money": 127 }],
+        ["Banana frita", "120 g", "25%", { "money": 144 }],
+        ["Tempero, tomilho e curry", "15 g", "0%", { "money": 276 }],
+        [{ "strong": "Uma porção" }, "", "", { "money": 2410 }]
+      ] },
+      { "type": "kv", "title": "Como isto é calculado", "items": [
+        { "label": "Preço na tabela de preços", "value": { "money": 6500 } },
+        { "label": "Preço sem IVA", "value": { "money": 6047 } },
+        { "label": "Custo por porção", "value": { "money": 2410 } },
+        { "label": "Rende", "value": { "money": 3637 } },
+        { "label": "Margem", "value": "60% de ₦6,047" },
+        { "label": "Ingredientes saem do estoque", "value": "Quando a cozinha começa o prato" }
+      ] }
+    ] }
+  ]
+}

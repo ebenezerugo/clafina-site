@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "As configurações de contabilização, mostrando para onde vai cada tipo de documento e os lançamentos recusados porque um tipo ainda não tem conta.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Loja principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar clientes, faturas, produtos…",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "3" }] },
+    { "label": "Finanças", "items": [{ "label": "Visão geral" }, { "label": "Plano de contas" }, { "label": "Lançamentos contábeis" }, { "label": "Contabilização", "active": true }, { "label": "Banco" }, { "label": "Relatórios" }] }
+  ],
+  "title": "Contabilização",
+  "subtitle": "Para onde vai o lançamento de cada documento, e o que ainda não chegou ao razão.",
+  "actions": [{ "label": "Trazer saldos iniciais", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Contas de lançamento", "value": "62 tipos", "change": { "tone": "warn", "text": "3 sem conta" } },
+      { "icon": "alert", "label": "Fora do razão", "value": "2", "change": { "tone": "bad", "text": "Recusados" } },
+      { "icon": "check", "label": "Antes da contabilidade", "value": "Nada faltando" },
+      { "icon": "bank", "label": "Saldos iniciais", "value": "1 trazido" }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "A contabilidade", "items": [
+        { "label": "Status", "value": { "pill": "good", "text": "Aberta · out. 2026" } },
+        { "label": "Moeda base", "value": "Naira (NGN)" },
+        { "label": "Ano começa em", "value": "Janeiro · 12 períodos e um de ajuste" },
+        { "label": "Normas contábeis", "value": "IFRS para PMEs" },
+        { "label": "Custo do estoque", "value": "Média móvel" },
+        { "label": "Plano", "value": "Modelo IFRS para PMEs · 94 contas" }
+      ] },
+      { "type": "table", "title": "Os documentos lançam por tipo, como contas a receber ou receita, nunca em uma conta pelo nome", "columns": [{ "label": "Tipo de lançamento" }, { "label": "Conta" }, { "label": "Mais específica, se diferir" }], "rows": [
+        ["Comissões de marketplace", { "pill": "bad", "text": "Sem conta: lançamentos recusados" }, "Adicionar uma específica"],
+        ["Taxas de marketplace", { "pill": "bad", "text": "Sem conta: lançamentos recusados" }, "Adicionar uma específica"],
+        ["Gorjetas retidas pela casa", { "pill": "bad", "text": "Sem conta: lançamentos recusados" }, "Adicionar uma específica"],
+        ["Caixa", "1110 Dinheiro em caixa", "Conta corrente ••6789 → 1120"],
+        ["Contas a receber", "1200 Clientes a receber", "Mesma conta"],
+        ["IVA sobre vendas", "2200 IVA sobre vendas a pagar", "Mesma conta"]
+      ] }
+    ] },
+    { "type": "attention", "title": "Precisa de conta", "items": [
+      { "tone": "bad", "icon": "alert", "title": "3 tipos de lançamento estão sem conta", "body": "Os lançamentos desses tipos ficam na fila. Escolha uma conta e eles são tentados de novo sozinhos.", "action": "Escolher contas" }
+    ] }
+  ]
+}

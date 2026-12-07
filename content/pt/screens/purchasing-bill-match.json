@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Uma fatura de fornecedor retida pela conferência em três vias, com uma linha faturada antes de ser recebida e outra com preço acima do pedido.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Loja principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar fornecedores, pedidos, faturas…",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "9" }] },
+    { "label": "Comprar", "items": [{ "label": "Compras" }, { "label": "Pedidos de compra" }, { "label": "Recebimentos" }, { "label": "Faturas de fornecedores", "badge": "3", "active": true }, { "label": "Pagar fornecedores" }, { "label": "Fornecedores" }] }
+  ],
+  "title": "Fatura de fornecedor BILL-2026-0219",
+  "subtitle": "De Lantern Household Goods · nº deles LH/7782 · vence 15 nov. (30 dias) · para a loja Market Road",
+  "actions": [{ "label": "Rejeitar" }, { "label": "Aprovar", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Recebida", "Conferida", "Aprovada", "Contabilizada", "Paga"], "current": 1 },
+    { "type": "attention", "title": "Esta fatura ainda não pode ser contabilizada. Duas linhas não conferem.", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Antisséptico líquido 500 ml: 12 faturadas, nenhuma recebida", "body": "Suas configurações permitem faturar só o que foi recebido. Receba antes as 12 caixas ou peça uma fatura corrigida.", "action": "Receber" },
+      { "tone": "warn", "icon": "money", "title": "Sabonete 150 g: ₦440 por caixa acima do pedido", "body": "São ₦10,560 no total. As diferenças de preço vão para a variação de preço de compra quando a fatura é contabilizada.", "action": "Falar com fornecedor" }
+    ] },
+    { "type": "table", "title": "Pedido, depois recebido, depois faturado", "columns": [{ "label": "Item" }, { "label": "Pedido, PO-0141" }, { "label": "Recebido, GRN-0186" }, { "label": "Nesta fatura" }, { "label": "Conferência" }], "rows": [
+      ["Sabonete 150 g", "40 cx a ₦11,000", "24 cx", "24 cx a ₦11,440", { "pill": "warn", "text": "Preço +4%" }],
+      ["Antisséptico líquido 500 ml", "30 cx a ₦24,500", "Nada ainda", "12 cx a ₦24,500", { "pill": "bad", "text": "Faturado a mais: 12" }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "A fatura", "items": [
+        { "label": "Sem imposto", "value": { "money": 568560 } },
+        { "label": "IVA 7,5%", "value": { "money": 42642 } },
+        { "label": "Total", "value": { "money": 611202 } }
+      ] },
+      { "type": "kv", "title": "As regras em vigor", "items": [
+        { "label": "Faturar só o que foi recebido", "value": "Ativa, 0% a mais" },
+        { "label": "Diferenças de preço vão para", "value": "Variação de preço" },
+        { "label": "Aprovar faturas acima de", "value": { "money": 500000 } }
+      ] }
+    ] }
+  ]
+}

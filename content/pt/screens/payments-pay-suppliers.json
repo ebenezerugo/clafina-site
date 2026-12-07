@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Um lote de pagamentos a três fornecedores, com desconto por pagamento antecipado, imposto retido e um pagamento aguardando uma segunda aprovação.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Loja principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar clientes, faturas, produtos…",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "9" }] },
+    { "label": "Vender", "items": [{ "label": "Vendas" }, { "label": "Faturas", "badge": "7" }, { "label": "Recibos" }] },
+    { "label": "Finanças", "items": [{ "label": "Links de pagamento" }, { "label": "Carteiras" }, { "label": "Contas a pagar", "active": true, "badge": "3" }] }
+  ],
+  "title": "Pagar fornecedores",
+  "subtitle": "3 faturas de 3 fornecedores · um pagamento por fornecedor · não salvo",
+  "actions": [{ "label": "Salvar rascunhos" }, { "label": "Pagar 3 fornecedores", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "money", "label": "Devido a fornecedores", "value": { "money": 14882300 }, "note": "14 faturas de 9 fornecedores." },
+      { "icon": "alert", "label": "Vencido", "value": { "money": 1250000 }, "change": { "tone": "bad", "text": "1 fatura, 7 dias de atraso" } },
+      { "icon": "clock", "label": "Vence até domingo", "value": { "money": 1922000 }, "note": "Quatro faturas; uma vence na quarta." },
+      { "icon": "check", "label": "Precisa de você", "value": "3 faturas", "note": "2 prontas para contabilizar, 1 para aprovar." }
+    ] },
+    { "type": "table", "title": "O que você está quitando?", "columns": [{ "label": "Fornecedor" }, { "label": "Fatura" }, { "label": "Devido", "numeric": true }, { "label": "Desconto", "numeric": true }, { "label": "Imposto retido", "numeric": true }, { "label": "Pagar agora", "numeric": true }], "rows": [
+      [{ "avatar": "RG", "text": "Riverbend Grains & Sugar Ltd" }, "BILL-2026-0197 · 7 dias de atraso", { "money": 1250000 }, { "money": 0 }, { "money": 0 }, { "money": 1250000 }],
+      [{ "avatar": "MF", "text": "Meadowgate Farms Ltd" }, "BILL-2026-0205 · vence 21 out.", { "money": 980000 }, { "money": 19600 }, { "money": 0 }, { "money": 960400 }],
+      [{ "avatar": "HP", "text": "Hilltop Packaging Ltd" }, "BILL-2026-0203 · vence 25 out.", { "money": 642000 }, { "money": 0 }, { "money": 32100 }, { "money": 609900 }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Este lote, pago da conta corrente ••6789 por transferência bancária", "items": [
+        { "label": "3 faturas quitadas", "value": { "money": 2872000 } },
+        { "label": "Desconto obtido", "value": { "money": -19600 } },
+        { "label": "Imposto retido", "value": { "money": -32100 } },
+        { "label": "Saída de caixa, 3 pagamentos", "value": { "strong": "₦2,820,300" } },
+        { "label": "Saldo atual", "value": { "money": 5120400 } },
+        { "label": "Após este lote", "value": { "money": 2300100 } }
+      ] },
+      { "type": "attention", "title": "Antes de clicar em Pagar", "items": [
+        { "tone": "warn", "icon": "users", "title": "Um pagamento precisa de uma segunda pessoa", "body": "O pagamento de ₦1,250,000 à Riverbend passa de ₦1,000,000, então vai para a Kemi para uma segunda aprovação. A conta bancária do fornecedor foi conferida em 3 set.", "action": "Revisar" },
+        { "tone": "good", "icon": "check", "title": "Desconto de 2% por pagamento antecipado obtido", "body": "A Meadowgate é paga 2 dias antes do vencimento da fatura. A Hilltop tem 5% de imposto retido, pago ao fisco com a sua próxima declaração." },
+        { "tone": "info", "icon": "bank", "title": "Nenhum dinheiro sai daqui", "body": "Os pagamentos aprovados vão para o arquivo do banco. Cada fornecedor recebe um aviso de pagamento por e-mail e na rede." }
+      ] }
+    ] }
+  ]
+}

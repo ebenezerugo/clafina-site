@@ -1,0 +1,37 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Pontos de reposição de cada item em cada local, do pior para o melhor, com quanto tempo o estoque vai durar e quanto pedir.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Loja principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar produtos, locais, contagens…",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "9" }] },
+    { "label": "Estoque", "items": [{ "label": "Estoque" }, { "label": "Transferências" }, { "label": "Pontos de reposição", "badge": "6", "active": true }, { "label": "Contagens de estoque" }, { "label": "Produtos" }, { "label": "Unidades de medida" }] }
+  ],
+  "title": "Pontos de reposição",
+  "subtitle": "Até quanto cada item é mantido em cada local, como está e o que pedir.",
+  "actions": [{ "label": "Exportar" }, { "label": "Pedir o que precisa", "primary": true, "icon": "cart" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "alert", "label": "Precisa de atenção", "value": "6", "change": { "tone": "bad", "text": "1 sem estoque" } },
+      { "icon": "down", "label": "Abaixo do mínimo ou da segurança", "value": "2" },
+      { "icon": "cart", "label": "No ponto de reposição", "value": "3" },
+      { "icon": "check", "label": "Em ordem", "value": "168", "note": "4 itens sem níveis definidos" }
+    ] },
+    { "type": "table", "title": "Pior primeiro. Um nível é definido para cada item em cada local.", "columns": [{ "label": "Item e local" }, { "label": "Em estoque", "numeric": true }, { "label": "Níveis" }, { "label": "Situação" }, { "label": "Cobertura" }, { "label": "Pedir", "numeric": true }], "rows": [
+      ["Óleo vegetal 1 L · Loja Market Road · classe B", "0", "mín. 10 · segurança 20 · reposição 30", { "pill": "bad", "text": "Sem estoque" }, "Esgotado", "60"],
+      ["Sabonete 150 g · Loja principal · classe B", "9", "mín. 10 · segurança 12 · reposição 15", { "pill": "bad", "text": "Abaixo do mínimo" }, "3 dias", "42"],
+      ["Óleo vegetal 5 L · Loja principal · classe B", "14", "mín. 10 · segurança 15 · reposição 20", { "pill": "warn", "text": "Abaixo da segurança" }, "7 dias", "56"],
+      ["Sêmola 1 kg · Loja principal · classe B", "18", "mín. 10 · segurança 15 · reposição 20", { "pill": "warn", "text": "No ponto de reposição" }, "4 dias", "52"],
+      ["Açúcar cristal 50 kg · Loja principal · classe A", "22", "mín. 10 · segurança 18 · reposição 25", { "pill": "warn", "text": "No ponto de reposição" }, "5 dias", "40"],
+      ["Leite em pó 400 g · Loja principal · classe A", "38 (+60 a caminho)", "mín. 20 · segurança 30 · reposição 40", { "pill": "warn", "text": "No ponto de reposição" }, "3 dias", "142"],
+      ["Achocolatado 400 g · Loja principal · classe A", "44", "mín. 15 · segurança 22 · reposição 30", { "pill": "good", "text": "Em ordem" }, "9 dias", "Desnecessário"]
+    ] },
+    { "type": "attention", "title": "Como é contado", "items": [
+      { "tone": "info", "icon": "clock", "title": "O estoque a caminho é contado, mas não está disponível", "body": "O estoque que se move entre locais aparece nos seus níveis, mas só pode ser vendido quando chegar.", "action": "Ver transferências" }
+    ] }
+  ]
+}
