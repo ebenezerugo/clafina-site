@@ -423,6 +423,12 @@ its `content/<code>/help/` files exist. Until then every help link from that lan
 `/en/help/`, and the language's help is not previewable. Marking a language reviewed does not do
 this.
 
+A unit test, `test/content/translations-complete.test.ts`, holds every translated language to the
+English site: it fails when an English file has no translation, when an English string has changed
+since it was translated, or when a translation is broken. So a change to the English site passes
+`npm test` only once French, Spanish and Portuguese (and any language started later) are updated
+and locked again.
+
 ### Known gaps in the build
 
 Things only code can fix. Translators and reviewers cannot work round them.

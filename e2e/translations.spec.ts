@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['', 'pricing/', 'platform/', 'product/finance/', 'industries/accommodation/', 'help/'];
+const PAGES = ['', 'pricing/', 'platform/', 'product/finance/', 'industries/accommodation/', 'help/', 'help/sales/', 'help/sales/send-an-invoice/'];
 const LANGUAGES: Record<string, string> = { fr: 'Français', es: 'Español', pt: 'Português' };
 
 for (const l of ['fr', 'es', 'pt']) {
