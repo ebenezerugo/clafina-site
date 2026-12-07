@@ -1,0 +1,516 @@
+{
+  "kind": "help-manual",
+  "module": "payables",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/payables/overview",
+      "purpose": "Lo que usted debe a los proveedores, lo que vence y qué facturas pagar primero.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/payables/bills",
+      "purpose": "Las facturas de los proveedores, y si usted ya las pagó.",
+      "covers": [
+        "payables/bills/:id",
+        "payables/bills/:id/edit",
+        "payables/bills/new"
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Pagar una factura de proveedor, completa o en parte",
+          "answer": "Abra la factura: en su sección Pago, Solicitar pago (o Pagar desde billetera, o Pagar con proveedor de pagos) crea una solicitud de pago para aprobación. Una vez pagada, salda la factura; la sección la muestra en camino y luego pagada.",
+          "words": [
+            "pagar a proveedor",
+            "pagar factura",
+            "pago parcial",
+            "billetera",
+            "pagar desde billetera",
+            "solicitud de pago",
+            "aprobación",
+            "transferencia"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-held",
+          "symptom": "Mi factura no se contabiliza: está retenida",
+          "cause": "Al contabilizar, la factura se concilia con lo recibido. Se retiene cuando una línea tiene un precio superior al de la recepción de la mercancía en más de lo que permite su configuración, cuando factura más de lo que llegó, o cuando otra factura tiene el mismo número de factura del proveedor o la misma fecha y el mismo total.",
+          "steps": [
+            {
+              "lead": "Abra Facturas retenidas",
+              "rest": "en Cuentas por pagar.",
+              "see": "Las facturas retenidas aparecen en pestañas por tipo de retención, cada una con su cantidad."
+            },
+            {
+              "lead": "Lea por qué está retenida",
+              "rest": "en la fila de la factura, y ábrala si necesita revisar la conciliación línea por línea.",
+              "see": "La factura muestra lo pedido, lo recibido y lo facturado."
+            },
+            {
+              "lead": "Elija Aceptar el precio, Aceptar la cantidad o No es un duplicado",
+              "rest": "en el menú Acciones de la fila, e indique un motivo de al menos cinco caracteres.",
+              "see": "La factura ya no está retenida."
+            },
+            {
+              "lead": "Contabilice la factura",
+              "rest": "de nuevo.",
+              "see": "La factura está contabilizada y adeudada."
+            }
+          ],
+          "words": [
+            "factura retenida",
+            "no puedo contabilizar la factura",
+            "conciliación de tres vías",
+            "diferencia de precio en factura",
+            "factura por más de lo recibido"
+          ]
+        },
+        {
+          "key": "bill-same-person",
+          "symptom": "No puedo contabilizar una factura que ingresé yo",
+          "cause": "Si no hay una política de aprobación para contabilizar facturas, la Configuración de documentos puede pedir que quien ingresó o envió una factura no la contabilice, para que una segunda persona la registre en la contabilidad. Si hay una política de aprobación, esa decide.",
+          "steps": [
+            {
+              "lead": "Pida a otra persona",
+              "rest": "con permiso para contabilizar facturas de proveedor que abra la factura y pulse Contabilizar.",
+              "see": "La factura aparece como contabilizada y adeudada."
+            },
+            {
+              "lead": "Revise el ajuste",
+              "rest": "llamado Quien ingresa una factura no la contabiliza, en Configuración de documentos, si su organización es una sola persona y nadie más puede contabilizar.",
+              "see": "El ajuste aparece activado o desactivado."
+            }
+          ],
+          "words": [
+            "no puedo contabilizar mi propia factura",
+            "falta el botón contabilizar en la factura",
+            "la factura necesita una segunda persona"
+          ]
+        },
+        {
+          "key": "bill-number-used",
+          "symptom": "Dice que el número de factura del proveedor ya se usó",
+          "cause": "Su configuración puede permitir ingresar el número de factura de un proveedor una sola vez. Se rechaza una factura con el mismo número que otra del mismo proveedor que no esté anulada, sin importar los espacios, las mayúsculas o la puntuación, para que una factura nunca se pague dos veces.",
+          "steps": [
+            {
+              "lead": "Abra Facturas de proveedor",
+              "rest": "y busque la factura anterior de ese proveedor.",
+              "see": "La factura anterior aparece en la lista con su número."
+            },
+            {
+              "lead": "Si es la misma factura,",
+              "rest": "use esa factura y no la ingrese de nuevo.",
+              "see": "La factura muestra su estado y lo que se debe."
+            },
+            {
+              "lead": "Si es otra factura,",
+              "rest": "revise el número impreso en ella e ingréselo como su número de factura.",
+              "see": "La factura se guarda."
+            }
+          ],
+          "words": [
+            "número de factura duplicado",
+            "factura ya ingresada",
+            "la misma factura de proveedor dos veces"
+          ]
+        },
+        {
+          "key": "bill-no-posting-account",
+          "symptom": "Al contabilizar dice que no hay una cuenta definida",
+          "cause": "Un documento contabiliza cada tipo de monto en la cuenta definida para esa función en Cuentas de contabilización. Cuando una función no tiene cuenta, la contabilización se detiene y el mensaje nombra la función.",
+          "steps": [
+            {
+              "lead": "Lea el mensaje",
+              "rest": "y anote la función que nombra, como mercancía recibida sin facturar.",
+              "see": "El mensaje nombra la función sin cuenta."
+            },
+            {
+              "lead": "Abra Contabilización",
+              "rest": "en Finanzas y busque Cuentas de contabilización.",
+              "see": "Cada función aparece con la cuenta en la que contabiliza."
+            },
+            {
+              "lead": "Elija una cuenta",
+              "rest": "para la función que nombró el mensaje y guarde.",
+              "see": "La función muestra su cuenta."
+            },
+            {
+              "lead": "Contabilice el documento de nuevo",
+              "rest": "",
+              "see": "Se contabiliza, y el monto llega a la cuenta que usted eligió."
+            }
+          ],
+          "words": [
+            "sin cuenta definida",
+            "falta la cuenta de contabilización",
+            "no puedo contabilizar sin cuenta del libro mayor"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/recurring-bills",
+      "purpose": "Facturas que se repiten según una programación, como el alquiler.",
+      "covers": [
+        "payables/recurring-bills/:id",
+        "payables/recurring-bills/:id/edit",
+        "payables/recurring-bills/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-raises-nothing",
+          "symptom": "Mi factura recurrente no generó ninguna factura",
+          "cause": "Una factura recurrente genera una factura solo después de que alguien distinto de usted la aprueba. Cambiar el monto, las fechas o el proveedor la devuelve a aprobación, y no genera nada hasta que se apruebe de nuevo. Una factura recurrente en pausa o terminada tampoco genera nada.",
+          "steps": [
+            {
+              "lead": "Abra la factura recurrente",
+              "rest": "desde Facturas de proveedor recurrentes.",
+              "see": "Aparece su estado: borrador, esperando aprobación, activa, en pausa o terminada."
+            },
+            {
+              "lead": "Pulse Enviar a aprobación",
+              "rest": "si es un borrador o se cambió, y pida a otra persona que la apruebe.",
+              "see": "Aparece como aprobada, con las fechas en que generará facturas."
+            },
+            {
+              "lead": "Pulse Reanudar",
+              "rest": "si estaba en pausa.",
+              "see": "La próxima fecha vuelve a aparecer."
+            }
+          ],
+          "words": [
+            "factura recurrente no creada",
+            "la factura del alquiler no se generó",
+            "la programación no corre",
+            "la factura no apareció"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/due",
+      "purpose": "Lo que debe pagar pronto, y lo que ya está atrasado.",
+      "questions": [
+        {
+          "key": "pay-bills",
+          "question": "Pagar lo que debe a sus proveedores",
+          "answer": "Cuentas por pagar › Vencimientos: vea lo que vence y pague una factura sola o en lote; la factura muestra lo que aún se debe.",
+          "words": [
+            "factura",
+            "cuentas por pagar",
+            "pagar a proveedor",
+            "adeudo",
+            "pago en lote"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-not-offered",
+          "symptom": "Una factura que debo no se ofrece para pagar",
+          "cause": "Solo se pueden pagar facturas contabilizadas con algo pendiente de pago. No se ofrece una factura que esté en borrador, esperando aprobación, retenida o ya pagada por completo.",
+          "steps": [
+            {
+              "lead": "Abra la factura",
+              "rest": "desde Facturas de proveedor y mire su estado.",
+              "see": "La factura aparece como borrador, enviada, retenida, contabilizada o pagada."
+            },
+            {
+              "lead": "Complete el paso que la factura espera:",
+              "rest": "envíela, espere a su aprobador, libere la retención en Facturas retenidas y luego pulse Contabilizar.",
+              "see": "La factura aparece como contabilizada y adeudada."
+            },
+            {
+              "lead": "Abra Vencimientos",
+              "rest": "de nuevo.",
+              "see": "La factura aparece en la lista con su fecha de vencimiento."
+            }
+          ],
+          "words": [
+            "no puedo pagar la factura",
+            "la factura no aparece en la lista de pago",
+            "pagar a proveedor no disponible"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/exceptions",
+      "purpose": "Facturas que la conciliación aún no deja contabilizar, y facturas que parecen duplicadas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "hold-reason-needed",
+          "symptom": "No me deja liberar una factura retenida",
+          "cause": "Liberar una retención requiere un motivo de al menos cinco caracteres. Una retención por precio la libera alguien con permiso para aprobar facturas de proveedor, así que la opción no aparece para los demás.",
+          "steps": [
+            {
+              "lead": "Abra el menú Acciones de la fila",
+              "rest": "en Facturas retenidas.",
+              "see": "Aparecen Aceptar el precio, Aceptar la cantidad o No es un duplicado, según el tipo de retención de la factura."
+            },
+            {
+              "lead": "Escriba un motivo",
+              "rest": "de al menos cinco caracteres y confirme.",
+              "see": "La factura ya no está retenida."
+            },
+            {
+              "lead": "Pida a alguien con permiso para aprobar facturas de proveedor",
+              "rest": "si la opción no aparece en su menú.",
+              "see": "La libera, y la factura se puede contabilizar."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "liberar factura retenida",
+            "aceptar precio",
+            "motivo de la retención",
+            "no puedo liberar la retención"
+          ]
+        },
+        {
+          "key": "possible-duplicate",
+          "symptom": "Una factura aparece marcada como posible duplicado",
+          "cause": "Otra factura tiene el mismo número de factura del proveedor, o la misma fecha y el mismo total, así que Clafina retiene esta hasta que una persona diga si es la misma factura.",
+          "steps": [
+            {
+              "lead": "Abra las dos facturas",
+              "rest": "desde Facturas retenidas y compare el proveedor, la fecha y el total.",
+              "see": "Cada factura muestra su proveedor, su fecha y su total."
+            },
+            {
+              "lead": "Si es la misma factura,",
+              "rest": "no contabilice la nueva.",
+              "see": "La factura se debe una sola vez."
+            },
+            {
+              "lead": "Si son distintas,",
+              "rest": "elija No es un duplicado en el menú Acciones de la fila e indique un motivo.",
+              "see": "La factura ya no está retenida."
+            }
+          ],
+          "words": [
+            "factura duplicada",
+            "la misma factura dos veces",
+            "factura doble"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/received-not-billed",
+      "purpose": "Mercancía que los proveedores entregaron y no han facturado, por antigüedad, frente al libro mayor.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-billed-old",
+          "symptom": "La mercancía aparece sin facturar desde hace más de 90 días",
+          "cause": "La mercancía llegó y no se ingresó ninguna factura contra ella. Las líneas antiguas suelen significar una factura de un proveedor que nunca se ingresó.",
+          "steps": [
+            {
+              "lead": "Abra Recibido sin facturar",
+              "rest": "y elija la Fecha de corte.",
+              "see": "Aparecen las antigüedades: hasta 30 días, de 31 a 60, de 61 a 90 y más de 90."
+            },
+            {
+              "lead": "Pida al proveedor",
+              "rest": "la factura que le debe por esa mercancía.",
+              "see": "Usted tiene su factura."
+            },
+            {
+              "lead": "Pulse Facturar",
+              "rest": "en la recepción e ingrese contra ella la factura del proveedor.",
+              "see": "Una vez facturada, la mercancía sale de Recibido sin facturar."
+            }
+          ],
+          "words": [
+            "mercancía recibida sin facturar",
+            "grni",
+            "provisión",
+            "recepciones sin facturar"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/statement-checks",
+      "purpose": "El estado de cuenta de un proveedor revisado línea por línea contra su contabilidad.",
+      "covers": [
+        "payables/statement-checks/:supplierId/:id",
+        "payables/statement-checks/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "statement-line-only-theirs",
+          "symptom": "Hay líneas que aparecen solo en su estado de cuenta",
+          "cause": "Las líneas se concilian primero por referencia, y luego por el mismo monto dentro de una semana. Una línea que no coincide de ninguna de las dos formas aparece solo en su estado de cuenta: puede que la factura no esté ingresada, o que se ingresó con otra referencia.",
+          "steps": [
+            {
+              "lead": "Abra la revisión del estado de cuenta",
+              "rest": "y lea las líneas de solo en su estado de cuenta.",
+              "see": "Cada línea muestra su referencia, fecha y monto."
+            },
+            {
+              "lead": "Busque la factura",
+              "rest": "en Facturas de proveedor, por monto y fecha.",
+              "see": "La encuentra, o descubre que nunca se ingresó."
+            },
+            {
+              "lead": "Ingrese la factura que falta",
+              "rest": "o corrija su referencia, y luego revise el estado de cuenta de nuevo.",
+              "see": "La línea pasa a las que coinciden."
+            }
+          ],
+          "words": [
+            "el estado de cuenta no coincide",
+            "el estado de cuenta del proveedor difiere",
+            "factura que falta en el estado de cuenta"
+          ]
+        },
+        {
+          "key": "statement-file-unread",
+          "symptom": "El estado de cuenta de mi proveedor no se revisa",
+          "cause": "El estado de cuenta debe ser una hoja de cálculo guardada en CSV, con una línea por cada factura, pago o nota de crédito, y hay que indicarle a Clafina qué columna es cuál y cómo se escriben las fechas y los decimales.",
+          "steps": [
+            {
+              "lead": "Guarde la hoja de cálculo como CSV",
+              "rest": "con una línea por cada factura, pago o nota de crédito.",
+              "see": "El archivo tiene una fila de encabezados y una línea por cada una."
+            },
+            {
+              "lead": "Indique qué columna es cuál:",
+              "rest": "la fecha, su referencia y los montos, y cómo se escriben las fechas y los decimales.",
+              "see": "Cada columna tiene nombre."
+            },
+            {
+              "lead": "Defina la Fecha de corte",
+              "rest": "y pulse Revisar estado de cuenta.",
+              "see": "Las líneas se agrupan por resultado."
+            }
+          ],
+          "words": [
+            "estado de cuenta csv",
+            "no puedo cargar el estado de cuenta del proveedor",
+            "columnas incorrectas"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/payments",
+      "purpose": "El dinero que usted ha pagado a los proveedores.",
+      "covers": [
+        "payables/payments/:id",
+        "payables/payments/:id/edit",
+        "payables/payments/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payment-not-posted",
+          "symptom": "Mi pago está aprobado pero no contabilizado",
+          "cause": "Quien envió un pago no lo contabiliza, y solo un pago aprobado se puede contabilizar. Espera a otra persona.",
+          "steps": [
+            {
+              "lead": "Abra Aprobados, sin contabilizar",
+              "rest": "en Pagos a proveedores.",
+              "see": "Aparecen los pagos que esperan a que otra persona los contabilice."
+            },
+            {
+              "lead": "Pida a otra persona",
+              "rest": "con permiso para contabilizar pagos que abra el pago y pulse Contabilizar.",
+              "see": "El pago aparece como contabilizado."
+            },
+            {
+              "lead": "Abra la factura",
+              "rest": "que salda.",
+              "see": "El monto adeudado de la factura bajó."
+            }
+          ],
+          "words": [
+            "no puedo contabilizar el pago",
+            "pago atascado",
+            "aprobado sin contabilizar"
+          ]
+        },
+        {
+          "key": "payment-needs-account",
+          "symptom": "Un pago pregunta de qué cuenta salió",
+          "cause": "Un pago que no es en efectivo debe indicar la cuenta de la que sale, para que la contabilidad sepa adónde fue el dinero.",
+          "steps": [
+            {
+              "lead": "Abra el pago",
+              "rest": "y elija la cuenta de la que salió.",
+              "see": "La cuenta aparece en el pago."
+            },
+            {
+              "lead": "Pulse Guardar y pagar",
+              "rest": "de nuevo.",
+              "see": "El pago se guarda. Con una política de aprobación, espera a un aprobador."
+            }
+          ],
+          "words": [
+            "sin cuenta bancaria en el pago",
+            "cuenta obligatoria en el pago"
+          ]
+        },
+        {
+          "key": "payment-approval-missing",
+          "symptom": "El pago dice que no se encontró su solicitud de aprobación",
+          "cause": "El pago espera aprobación, pero su solicitud de aprobación no existe, se retiró o pertenece a otra persona.",
+          "steps": [
+            {
+              "lead": "Abra el pago",
+              "rest": "en Pagos a proveedores y mire su estado.",
+              "see": "Aparece el estado."
+            },
+            {
+              "lead": "Envíelo a aprobación otra vez",
+              "rest": "si sigue esperando sin solicitud.",
+              "see": "Se crea una solicitud nueva y aparece en Aprobaciones."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "solicitud de aprobación no encontrada",
+            "pago esperando sin aprobador"
+          ]
+        },
+        {
+          "key": "bill-owed-again",
+          "symptom": "Una factura que pagué aparece como adeudada otra vez",
+          "cause": "Anular un pago contabilizado hace que cada factura que pagó vuelva a estar adeudada.",
+          "steps": [
+            {
+              "lead": "Abra el pago",
+              "rest": "y mire su estado.",
+              "see": "Aparece como anulado, si se anuló."
+            },
+            {
+              "lead": "Pague la factura de nuevo",
+              "rest": "con un pago nuevo, si la factura todavía se debe.",
+              "see": "La factura aparece como parcialmente pagada o pagada."
+            }
+          ],
+          "words": [
+            "pago anulado",
+            "factura otra vez sin pagar"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "kind": "help-manual",
+  "module": "payroll",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/hr/payroll",
+      "purpose": "En qué punto está cada periodo y cuál es su siguiente paso.",
+      "questions": [
+        {
+          "key": "how-payroll-works",
+          "question": "¿Cómo funciona la nómina, de principio a fin?",
+          "answer": "Personal › Nómina › Procesar nómina. Se configura una sola vez: cree un grupo de pago (cada cuánto y en qué moneda se paga a las personas), asigne a cada persona ese grupo de pago en su ficha de empleado y un sueldo en Estructuras salariales, y luego cree los periodos del año. Después, en cada periodo: Inicie el proceso, Calcúlelo, revise el pago de cada persona y Apruébelo, y luego Páguelo, lo que contabiliza el costo y genera el recibo de nómina de cada persona. Por último, Remitir paga el PAYE y la pensión a la autoridad fiscal y a la administradora de pensiones. Cada periodo muestra en qué punto está y su único paso siguiente.",
+          "words": [
+            "nómina",
+            "cómo funciona la nómina",
+            "procesar nómina",
+            "pagar al personal",
+            "sueldos",
+            "pasos de la nómina"
+          ]
+        },
+        {
+          "key": "payroll-next-step",
+          "question": "¿Qué hago a continuación en la nómina?",
+          "answer": "Abra Personal › Nómina › Procesar nómina. El periodo en el que debe trabajar está marcado, y su botón es el siguiente paso: Iniciar el proceso, Calcular, Revisar, Pagar o Remitir PAYE y pensión. Un periodo marcado como Hecho no tiene nada pendiente.",
+          "words": [
+            "siguiente paso nómina",
+            "pendientes de nómina",
+            "qué falta de la nómina"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "group-has-no-people",
+          "symptom": "Un grupo de pago dice que no hay nadie en el grupo",
+          "cause": "La ficha de ningún empleado menciona ese grupo de pago, así que un proceso para él no pagaría a nadie.",
+          "steps": [
+            {
+              "lead": "Abra Empleados",
+              "rest": "y abra a cada persona que debe cobrar en el grupo.",
+              "see": "Se abre su ficha de empleado."
+            },
+            {
+              "lead": "Edite la ficha",
+              "rest": "y elija el grupo de pago.",
+              "see": "Procesar nómina las cuenta dentro del grupo."
+            },
+            {
+              "lead": "Dé un sueldo a cada una",
+              "rest": "en Estructuras salariales, si no tiene ninguno.",
+              "see": "Aparecen con un sueldo actual."
+            }
+          ],
+          "words": [
+            "nadie en el grupo de pago",
+            "grupo de pago vacío",
+            "nadie a quien pagar"
+          ]
+        },
+        {
+          "key": "no-periods-for-year",
+          "symptom": "Un grupo de pago no tiene periodos para el año",
+          "cause": "Los procesos pagan un grupo por un periodo, y los periodos del año se crean una sola vez por grupo.",
+          "steps": [
+            {
+              "lead": "Abra Periodos de nómina",
+              "rest": "y pulse Crear periodos del año.",
+              "see": "Un formulario pide el grupo de pago y el año."
+            },
+            {
+              "lead": "Elija el grupo y el año",
+              "rest": "y pulse Crear los periodos.",
+              "see": "Cada periodo del año aparece con su fecha de pago."
+            }
+          ],
+          "words": [
+            "sin periodos de nómina",
+            "crear periodos",
+            "año de nómina"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/runs",
+      "purpose": "Todos los procesos de nómina, el más reciente primero.",
+      "covers": [
+        "hr/payroll/runs/:id"
+      ],
+      "questions": [
+        {
+          "key": "pay-payroll-through-spend",
+          "question": "Pagar el neto de un proceso de nómina a cada miembro del personal",
+          "answer": "Abra el proceso aprobado: Solicitar pago, en su sección Pago, crea un pago para cada miembro del personal, en una sola corrida de pagos que se aprueba una vez, por un proveedor de pagos, una billetera o en el banco. Cada uno necesita una cuenta aprobada en Finanzas › Pagar › Beneficiarios.",
+          "words": [
+            "sueldos",
+            "sueldo",
+            "pago neto",
+            "pagar al personal",
+            "nómina",
+            "salarios"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "run-exists",
+          "symptom": "Dice que ya existe un proceso para este grupo y periodo",
+          "cause": "Hay un solo proceso por grupo de pago, periodo y tipo.",
+          "steps": [
+            {
+              "lead": "Abra Procesos de nómina",
+              "rest": "y busque el proceso de ese grupo y periodo.",
+              "see": "El proceso aparece en la lista con su estado."
+            },
+            {
+              "lead": "Continúe con él,",
+              "rest": "o anúlelo primero si no debe quedar.",
+              "see": "El proceso muestra su siguiente paso."
+            }
+          ],
+          "words": [
+            "proceso de nómina duplicado",
+            "ya existe el proceso"
+          ]
+        },
+        {
+          "key": "run-step-missing",
+          "symptom": "No puedo aprobar ni pagar un proceso",
+          "cause": "Un proceso avanza en orden: calculado, luego aprobado, luego pagado y luego con su PAYE y su pensión remitidos. Un proceso sin nada que pagar nunca se aprueba ni se paga.",
+          "steps": [
+            {
+              "lead": "Abra el proceso",
+              "rest": "y lea su estado.",
+              "see": "Muestra borrador, calculado, aprobado o pagado."
+            },
+            {
+              "lead": "Pulse Calcular",
+              "rest": "si es un borrador.",
+              "see": "Aparecen el sueldo base, el bruto, el impuesto, los descuentos y el neto de cada persona."
+            },
+            {
+              "lead": "Pulse Aprobar este proceso,",
+              "rest": "luego elija desde dónde se paga y pulse Pagar.",
+              "see": "El proceso aparece como pagado y se genera un recibo de nómina para cada persona."
+            }
+          ],
+          "words": [
+            "no puedo pagar la nómina",
+            "aprobar nómina",
+            "el proceso debe estar calculado"
+          ]
+        },
+        {
+          "key": "nothing-to-pay",
+          "symptom": "Un proceso dice que no hay nada que pagar y no ofrece Aprobar ni Pagar",
+          "cause": "El bruto del proceso es cero: nadie en el grupo de pago tiene pago en el periodo, porque no hay nadie en el grupo o nadie tiene un sueldo vigente. Un proceso que no paga a nadie nunca se aprueba ni se paga, así que nada llega a la contabilidad ni a los recibos de nómina.",
+          "steps": [
+            {
+              "lead": "Abra Procesar nómina",
+              "rest": "y lea la lista Configurar una sola vez.",
+              "see": "Dice qué grupo no tiene a nadie, o cuántas personas no tienen grupo de pago. Las personas sin grupo de pago no reciben sueldo, solo lo que se les debe, como trabajo en la granja, propinas o comisión."
+            },
+            {
+              "lead": "Dé a las personas el grupo de pago y un sueldo,",
+              "rest": "en su ficha de empleado y en Estructuras salariales.",
+              "see": "El grupo muestra a sus personas."
+            },
+            {
+              "lead": "Abra el proceso",
+              "rest": "y pulse Calcular de nuevo.",
+              "see": "Aparece el pago de cada persona y se ofrece Aprobar este proceso."
+            }
+          ],
+          "words": [
+            "nada que pagar",
+            "nómina en cero",
+            "proceso pagado en cero",
+            "proceso de nómina vacío"
+          ]
+        },
+        {
+          "key": "person-missing-from-run",
+          "symptom": "Falta una persona en el proceso",
+          "cause": "Un proceso paga a las personas de su grupo de pago que tienen una estructura salarial vigente. Quien no tiene estructura, está en otro grupo o se fue antes de que empezara el periodo no cobra.",
+          "steps": [
+            {
+              "lead": "Abra Estructuras salariales",
+              "rest": "",
+              "see": "Se muestran el grupo de pago y el sueldo actual de cada persona, y quién no tiene pago asignado."
+            },
+            {
+              "lead": "Dé a la persona una estructura salarial",
+              "rest": "o el grupo de pago correcto.",
+              "see": "Aparece con un sueldo y un grupo."
+            },
+            {
+              "lead": "Abra el proceso",
+              "rest": "y pulse Calcular de nuevo.",
+              "see": "Aparece la línea de la persona."
+            }
+          ],
+          "words": [
+            "empleado ausente de la nómina",
+            "no está en la nómina",
+            "sin recibo de nómina"
+          ]
+        },
+        {
+          "key": "below-minimum-net",
+          "symptom": "Alguien aparece marcado por debajo del neto mínimo",
+          "cause": "El grupo de pago tiene un pago neto mínimo, y el neto de esta persona está por debajo.",
+          "steps": [
+            {
+              "lead": "Abra el proceso",
+              "rest": "y busque la línea marcada.",
+              "see": "Se muestran su sueldo base, bruto, impuesto, descuentos y neto."
+            },
+            {
+              "lead": "Corrija lo que esté mal",
+              "rest": "en su estructura y pulse Calcular de nuevo.",
+              "see": "La marca desaparece si el neto es igual o mayor que el mínimo."
+            }
+          ],
+          "words": [
+            "pago negativo",
+            "pago neto demasiado bajo",
+            "neto mínimo"
+          ]
+        },
+        {
+          "key": "cannot-pay-over",
+          "symptom": "Un proceso no ofrece Pagos a terceros",
+          "cause": "Solo un proceso pagado tiene impuestos, pensión y descuentos que remitir, y cada línea necesita un beneficiario indicado en su componente salarial o en su tabla de impuestos.",
+          "steps": [
+            {
+              "lead": "Abra el proceso",
+              "rest": "y compruebe que está pagado.",
+              "see": "Se muestra la sección Pagos a terceros."
+            },
+            {
+              "lead": "Indique el beneficiario",
+              "rest": "en el componente salarial o en la tabla de impuestos.",
+              "see": "La línea ofrece Remitir."
+            },
+            {
+              "lead": "Pulse Remitir",
+              "rest": "y cree la solicitud de pago.",
+              "see": "La línea muestra más remitido."
+            }
+          ],
+          "words": [
+            "remitir impuestos",
+            "pagar la pensión",
+            "sin beneficiario"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/payslips",
+      "purpose": "Recibos de nómina de cada persona y periodo.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payslip-missing",
+          "symptom": "Una persona no encuentra su recibo de nómina",
+          "cause": "Se genera un recibo de nómina para cada persona cuando se paga un proceso. Las personas encuentran el suyo en su propio perfil, en Mis recibos de nómina.",
+          "steps": [
+            {
+              "lead": "Abra Procesos de nómina",
+              "rest": "y compruebe que el proceso de la persona está pagado.",
+              "see": "El proceso aparece como pagado."
+            },
+            {
+              "lead": "Pida a la persona",
+              "rest": "que abra su perfil y Mis recibos de nómina.",
+              "see": "Su recibo de nómina aparece en la lista."
+            }
+          ],
+          "words": [
+            "sin recibo de nómina",
+            "el recibo de nómina no aparece"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/periods",
+      "purpose": "Los periodos de pago y sus fechas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "period-overlap",
+          "symptom": "Dice que el periodo se superpone con uno existente",
+          "cause": "Los periodos de un mismo grupo de pago no pueden superponerse en fechas.",
+          "steps": [
+            {
+              "lead": "Abra Periodos de nómina",
+              "rest": "y mire las fechas de los periodos existentes.",
+              "see": "Cada periodo aparece con sus fechas."
+            },
+            {
+              "lead": "Dé al nuevo periodo fechas",
+              "rest": "que empiecen después de que termine el último.",
+              "see": "El periodo se guarda."
+            }
+          ],
+          "words": [
+            "periodo superpuesto",
+            "fechas de nómina"
+          ]
+        },
+        {
+          "key": "payroll-period-will-not-close",
+          "symptom": "No puedo cerrar ni reabrir un periodo de nómina",
+          "cause": "Un periodo no puede cerrarse mientras tenga procesos que aún no se contabilizan, y no puede reabrirse una vez que tiene procesos contabilizados o pagados.",
+          "steps": [
+            {
+              "lead": "Abra Procesos de nómina",
+              "rest": "y mire los procesos del periodo.",
+              "see": "Cada uno muestra su estado."
+            },
+            {
+              "lead": "Termine",
+              "rest": "cada proceso que aún no se contabiliza pagándolo, y luego cierre el periodo.",
+              "see": "El periodo aparece como cerrado."
+            }
+          ],
+          "words": [
+            "cerrar periodo de nómina",
+            "reabrir periodo de nómina"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/groups",
+      "purpose": "Grupos de personas que cobran en los mismos términos.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "group-locked",
+          "symptom": "No puedo cambiar la moneda de un grupo de pago ni cada cuánto paga",
+          "cause": "La moneda y la frecuencia de pago de un grupo no pueden cambiar mientras el grupo tenga periodos de nómina activos.",
+          "steps": [
+            {
+              "lead": "Abra Periodos de nómina",
+              "rest": "y mire los periodos del grupo.",
+              "see": "Los activos aparecen en la lista."
+            },
+            {
+              "lead": "Ciérrelos",
+              "rest": "o elija un grupo nuevo para las personas.",
+              "see": "El grupo se puede cambiar cuando ninguno está activo."
+            }
+          ],
+          "words": [
+            "cambiar frecuencia de pago",
+            "cambiar moneda de la nómina"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/structures",
+      "purpose": "Cómo se arma el pago a partir del sueldo, las asignaciones y los descuentos.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "own-structure",
+          "symptom": "No puedo cambiar mi propio sueldo",
+          "cause": "Usted no cambia su propia estructura salarial. Debe hacerlo otra persona de nómina, o usted lo solicita por el autoservicio de recursos humanos.",
+          "steps": [
+            {
+              "lead": "Pida a otra persona de nómina",
+              "rest": "que lo cambie.",
+              "see": "La nueva estructura aparece en la lista desde su día de inicio."
+            },
+            {
+              "lead": "O pida a recursos humanos",
+              "rest": "desde su perfil, Mis datos, Sugerir un cambio.",
+              "see": "La solicitud queda esperando a recursos humanos."
+            }
+          ],
+          "words": [
+            "editar mi propio pago",
+            "mi sueldo"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/components",
+      "purpose": "Las partes del pago, como sueldo básico, vivienda o pensión.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "employer-part-not-in-net",
+          "symptom": "Una parte del pago que cubre el empleador no está en el neto de la persona",
+          "cause": "Un componente que paga el empleador, además del pago, nunca entra en el bruto, el impuesto ni el neto de la persona, pero llega a la contabilidad.",
+          "steps": [
+            {
+              "lead": "Abra el componente",
+              "rest": "",
+              "see": "Se muestra su tipo."
+            },
+            {
+              "lead": "Revise el recibo de nómina",
+              "rest": "y el reporte del libro mayor para ver el monto.",
+              "see": "El monto está en la contabilidad y no en el neto de la persona."
+            }
+          ],
+          "words": [
+            "aporte del empleador",
+            "no aparece en el recibo de nómina"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/grades",
+      "purpose": "Niveles salariales y los rangos que cubren.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/hr/payroll/tax-tables",
+      "purpose": "Los tramos de impuesto con los que se calcula el impuesto que se retiene del pago (PAYE).",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/hr/commission",
+      "purpose": "Lo que ganó cada persona por las ventas que atendió, lo que la nómina ya pagó y lo que falta por pagar.",
+      "questions": [
+        {
+          "key": "see-commission",
+          "question": "Ver lo que alguien ganó en comisión",
+          "answer": "Personal › Nómina › Comisiones ganadas: elija las fechas, y a todos o a una persona. Cada fila muestra lo que la persona ganó por las ventas que atendió, lo que la nómina ya pagó y lo que falta por pagar. La comisión sale del nombre de quien atendió que la caja pone en cada venta o línea, y de las reglas en Reglas de comisión. El siguiente proceso de nómina paga lo que se debe hasta el final de su periodo.",
+          "words": [
+            "comisión",
+            "comisión por ventas",
+            "ganado",
+            "quién atendió",
+            "incentivo del personal",
+            "comisión adeudada"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    },
+    {
+      "page": "/hr/commission/rules",
+      "purpose": "Cuánto de una venta gana la persona que la atendió.",
+      "questions": [
+        {
+          "key": "set-commission-rule",
+          "question": "Definir cuánta comisión gana el personal",
+          "answer": "Personal › Nómina › Reglas de comisión › Nueva regla: póngale nombre, elija quién la gana (todos, o una persona), qué abarca (todo, una categoría o un artículo), el porcentaje del monto neto de la línea y las fechas en que es válida. Cuando varias reglas aplican a una línea, se usa primero la de la persona y el artículo, antes que una más amplia. Desactive una regla para detenerla; lo ganado se conserva.",
+          "words": [
+            "regla de comisión",
+            "porcentaje de comisión",
+            "tasa de comisión",
+            "definir comisión"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    },
+    {
+      "page": "/hr/compensation-reviews",
+      "purpose": "Aumentos propuestos, para aprobar o rechazar.",
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "open-proposal",
+          "symptom": "Ya hay una propuesta abierta para esta persona",
+          "cause": "Solo un aumento puede esperar una decisión por persona.",
+          "steps": [
+            {
+              "lead": "Abra la propuesta abierta",
+              "rest": "en la lista.",
+              "see": "Se muestran su aumento, su día de inicio y su motivo."
+            },
+            {
+              "lead": "Apruébela, rechácela o retírela",
+              "rest": "y luego proponga de nuevo.",
+              "see": "Se puede crear la nueva propuesta."
+            }
+          ],
+          "words": [
+            "ya hay una propuesta abierta",
+            "dos aumentos"
+          ]
+        },
+        {
+          "key": "pay-already-run",
+          "symptom": "El pago ya se procesó hasta una fecha",
+          "cause": "Un aumento no puede empezar en un día para el que ya se procesó el pago. El pago ya procesado nunca se cambia.",
+          "steps": [
+            {
+              "lead": "Proponga de nuevo",
+              "rest": "con un día de inicio posterior a la fecha que da el mensaje.",
+              "see": "La propuesta se guarda."
+            }
+          ],
+          "words": [
+            "pago ya procesado",
+            "fecha de inicio rechazada",
+            "aumento con fecha pasada"
+          ]
+        },
+        {
+          "key": "pay-changed",
+          "symptom": "Su pago cambió desde que se propuso esto",
+          "cause": "Alguien cambió la estructura salarial de la persona después de la propuesta, así que el nuevo sueldo base ya no encaja.",
+          "steps": [
+            {
+              "lead": "Rechace o retire",
+              "rest": "la propuesta.",
+              "see": "Queda cerrada."
+            },
+            {
+              "lead": "Proponga de nuevo",
+              "rest": "a partir de su pago actual.",
+              "see": "La nueva propuesta muestra su sueldo base actual."
+            }
+          ],
+          "words": [
+            "el pago cambió desde entonces",
+            "propuesta desactualizada"
+          ]
+        },
+        {
+          "key": "no-structure",
+          "symptom": "Dice que no hay una estructura salarial vigente",
+          "cause": "Un aumento cambia la estructura salarial actual de una persona. Quien no tiene ninguna no tiene nada que aumentar.",
+          "steps": [
+            {
+              "lead": "Abra Estructuras salariales",
+              "rest": "y agregue una para la persona, desde el día en que empieza.",
+              "see": "Aparece con su sueldo base."
+            },
+            {
+              "lead": "Vuelva",
+              "rest": "y proponga el aumento.",
+              "see": "La propuesta se guarda."
+            }
+          ],
+          "words": [
+            "sin estructura salarial",
+            "nada que aumentar",
+            "no puedo proponer"
+          ]
+        },
+        {
+          "key": "own-proposal",
+          "symptom": "No puedo aprobar mi propia propuesta",
+          "cause": "Nadie aprueba su propia propuesta ni fija su propio pago si otra persona puede hacerlo. En un negocio de una sola persona sí puede, y la fila indica que se decidió a solas.",
+          "steps": [
+            {
+              "lead": "Pida a otra persona",
+              "rest": "con hr.compensation-reviews.approve que la decida.",
+              "see": "La fila muestra quién decidió."
+            }
+          ],
+          "words": [
+            "aprobar mi propio aumento",
+            "decidido a solas",
+            "no puedo aprobar"
+          ]
+        }
+      ]
+    }
+  ]
+}

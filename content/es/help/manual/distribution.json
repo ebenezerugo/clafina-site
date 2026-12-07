@@ -1,0 +1,217 @@
+{
+  "kind": "help-manual",
+  "module": "distribution",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/distribution/routes",
+      "purpose": "Camionetas en ruta, paradas visitadas, ventas frente a la semana pasada y la carga de cada camioneta.",
+      "questions": [
+        {
+          "key": "van-routes-today",
+          "question": "Ver qué camionetas están en ruta hoy y cómo van",
+          "answer": "Rutas y cargas muestra cada camioneta en una ruta del día: cuántas están en ruta, cuántas paradas están hechas y qué se ha vendido. Use Día anterior, Hoy y Día siguiente para cambiar el día.",
+          "words": [
+            "camioneta",
+            "ruta",
+            "chofer",
+            "reparto",
+            "vendedor de ruta",
+            "paradas",
+            "distribución"
+          ]
+        },
+        {
+          "key": "van-route-stops-and-payments",
+          "question": "Ver las paradas, la carga y los pagos de una camioneta",
+          "answer": "Abra una ruta: Paradas en orden muestra Planeada, Visitada u Omitida; la Hoja de carga muestra lo que se cargó y lo que queda; los Pagos aparecen como Efectivo, Transferencia, Tarjeta o A crédito.",
+          "words": [
+            "hoja de carga",
+            "paradas",
+            "visitada",
+            "omitida",
+            "venta en ruta",
+            "efectivo cobrado",
+            "a crédito"
+          ]
+        },
+        {
+          "key": "van-route-load-and-empties",
+          "question": "Revisar lo que sacó una camioneta y lo que debería regresar",
+          "answer": "Una ruta muestra lo que se Cargó y lo que se Vendió, y los Envases por regresar. Su carga pasa de En ruta a De regreso, por liquidar, y luego Liquidada.",
+          "words": [
+            "envases",
+            "botellas",
+            "cajas",
+            "carga de regreso",
+            "liquidar camioneta",
+            "inventario en la camioneta",
+            "lo que queda en la camioneta"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "distribution/van-loads/:id"
+      ],
+      "troubles": [
+        {
+          "key": "van-cannot-load",
+          "symptom": "No puedo iniciar una carga para una camioneta",
+          "cause": "Una camioneta tiene una sola carga por día. La camioneta y la ruta deben estar en el mismo almacén, y la camioneta debe estar libre para cargar; si no lo está, el mensaje indica su estado.",
+          "steps": [
+            {
+              "lead": "Abra las cargas del día",
+              "rest": "y busque una carga para esa camioneta.",
+              "see": "Cualquier carga que la camioneta ya tenga ese día."
+            },
+            {
+              "lead": "Elija una ruta del almacén de la camioneta",
+              "rest": "o elija otra camioneta.",
+              "see": "La camioneta y la ruta están en el mismo almacén."
+            },
+            {
+              "lead": "Pulse Iniciar la carga.",
+              "rest": "",
+              "see": "La carga se abre."
+            }
+          ],
+          "words": [
+            "la camioneta tiene una carga",
+            "almacenes distintos",
+            "no puedo iniciar la carga de la camioneta"
+          ]
+        },
+        {
+          "key": "stop-cannot-record",
+          "symptom": "No puedo registrar una parada",
+          "cause": "Las paradas se registran solo mientras la camioneta está en ruta, así que primero hay que enviar la carga. Una parada no puede vender más de lo que la camioneta aún lleva, ni recibir en pagos más de lo que se vendió en ella.",
+          "steps": [
+            {
+              "lead": "Compruebe que la camioneta aparece en ruta.",
+              "rest": "Pulse Enviarla a ruta si no es así.",
+              "see": "La camioneta aparece en ruta."
+            },
+            {
+              "lead": "Baje la cantidad",
+              "rest": "a lo que queda en la camioneta, que se ve en la hoja de carga.",
+              "see": "La cantidad está dentro de lo que queda."
+            },
+            {
+              "lead": "Ingrese pagos",
+              "rest": "que sumen como máximo la venta.",
+              "see": "La parada se guarda."
+            }
+          ],
+          "words": [
+            "la parada no se guarda",
+            "más de lo que queda en la camioneta",
+            "pago mayor que la venta"
+          ]
+        },
+        {
+          "key": "load-fixed",
+          "symptom": "No puedo cambiar la carga de una camioneta",
+          "cause": "La carga se hace mientras la camioneta se está cargando. Una vez que salió, su carga queda fija, y una carga tiene un límite de líneas.",
+          "steps": [
+            {
+              "lead": "Abra la carga",
+              "rest": "y mire su estado.",
+              "see": "Cargando o en ruta."
+            },
+            {
+              "lead": "Registre lo que cambió",
+              "rest": "como una parada o una entrega fallida.",
+              "see": "La mercancía se queda en la camioneta, o se registra la venta."
+            }
+          ],
+          "words": [
+            "agregar a la carga después de salir",
+            "carga bloqueada",
+            "la camioneta ya salió"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/settlement",
+      "purpose": "Cuente una camioneta de regreso: pagos, inventario y envases frente a lo que se vendió.",
+      "covers": [
+        "distribution/settlement/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "settlement-difference",
+          "symptom": "Al liquidar una camioneta aparecen diferencias",
+          "cause": "El conteo de pagos, inventario y envases se compara con lo que se vendió y se cargó. Un faltante pequeño de efectivo dentro de su tolerancia se salda. Cualquier otra diferencia pasa a la cuenta del chofer para que usted la revise.",
+          "steps": [
+            {
+              "lead": "Pulse Ver a cuánto asciende.",
+              "rest": "",
+              "see": "Cada diferencia, con lo que significa."
+            },
+            {
+              "lead": "Vuelva a contar",
+              "rest": "la línea que difiere, si parece incorrecta.",
+              "see": "La diferencia cambia."
+            },
+            {
+              "lead": "Liquide la camioneta",
+              "rest": "y luego elija Cobrar al chofer o Darla de baja en Diferencias de los choferes.",
+              "see": "Cada diferencia queda cerrada."
+            }
+          ],
+          "words": [
+            "efectivo faltante",
+            "faltante en la camioneta",
+            "diferencia de inventario",
+            "chofer cobrado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/empties",
+      "purpose": "Cajas afuera, depósitos retenidos, clientes sobre su límite.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/distribution/storage",
+      "purpose": "Facturación de almacenaje de fin de mes para un almacén de logística para terceros (3PL): cálculos y facturas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "storage-cannot-invoice",
+          "symptom": "No puedo crear las facturas de almacenaje",
+          "cause": "El almacenaje se factura como un servicio que usted elige en la configuración de distribución, a partir de un tarifario del almacén. Primero hay que calcular el mes, y un mes facturado queda fijado.",
+          "steps": [
+            {
+              "lead": "Elija el servicio",
+              "rest": "con el que se factura el almacenaje, en la configuración de distribución.",
+              "see": "El servicio queda elegido."
+            },
+            {
+              "lead": "Cree un tarifario",
+              "rest": "para el almacén.",
+              "see": "El tarifario aparece en la lista."
+            },
+            {
+              "lead": "Calcule el mes",
+              "rest": "y luego cree las facturas.",
+              "see": "Una factura por cada cliente."
+            }
+          ],
+          "words": [
+            "mes sin calcular",
+            "el mes está facturado",
+            "falta el tarifario",
+            "facturación de almacenaje"
+          ]
+        }
+      ]
+    }
+  ]
+}

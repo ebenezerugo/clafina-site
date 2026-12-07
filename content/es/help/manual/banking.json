@@ -1,0 +1,443 @@
+{
+  "kind": "help-manual",
+  "module": "banking",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "purpose": "Sus cuentas bancarias, de efectivo y de billetera, y sus saldos.",
+      "questions": [
+        {
+          "key": "cash-and-banks",
+          "question": "Ver sus saldos de efectivo y de bancos",
+          "answer": "Finanzas › Bancos › Cuentas financieras: cada cuenta bancaria, de efectivo y de dinero móvil, con el saldo contable, el último saldo del banco y lo que está disponible. Importe los estados de cuenta y concílielos; Transferencias mueve dinero entre sus propias cuentas. En el celular, Efectivo muestra el dinero disponible, las entradas y salidas de los últimos 7 días, y dónde está.",
+          "words": [
+            "efectivo",
+            "banco",
+            "bancos",
+            "saldo",
+            "saldo bancario",
+            "dinero disponible",
+            "cuenta financiera",
+            "estado de cuenta",
+            "conciliar",
+            "sin conciliar",
+            "caja chica"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "available-below-book",
+          "symptom": "Lo disponible es menor que el saldo contable",
+          "cause": "Lo disponible es el saldo contable, menos lo restringido y lo que está por salir.",
+          "steps": [
+            {
+              "lead": "Abra la tarjeta de la cuenta",
+              "rest": "",
+              "see": "Muestra el saldo contable, lo restringido y lo disponible."
+            },
+            {
+              "lead": "Revise lo que está por salir",
+              "rest": "en Transferencias.",
+              "see": "Se enumeran las transferencias enviadas que aún no llegan."
+            }
+          ],
+          "words": [
+            "saldo distinto",
+            "saldo disponible",
+            "monto restringido"
+          ]
+        },
+        {
+          "key": "account-change-reason",
+          "symptom": "Pide un motivo cuando cambio una cuenta",
+          "cause": "Un cambio en el monto restringido o en el mínimo necesita un motivo, y queda en el registro de auditoría.",
+          "steps": [
+            {
+              "lead": "Escriba el motivo",
+              "rest": "en el campo que se le pide.",
+              "see": "El motivo aparece en el formulario."
+            },
+            {
+              "lead": "Guarde de nuevo.",
+              "rest": "",
+              "see": "El cambio aparece en la cuenta y en el registro de auditoría."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "motivo del saldo mínimo",
+            "motivo del monto restringido"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "purpose": "Sus bancos conectados y sus estados de cuenta.",
+      "covers": [
+        "finance/banks/connected",
+        "finance/banks/statements/:id"
+      ],
+      "questions": [
+        {
+          "key": "bring-in-bank-statement",
+          "question": "Cargar un estado de cuenta bancario",
+          "answer": "Finanzas › Bancos › Bancos: abra la cuenta, elija Cargar un estado de cuenta y suba el archivo del banco (CSV, Excel, OFX, MT940 o CAMT.053) o pegue sus líneas. Asigne las columnas una sola vez, revise las líneas (nuevas, ya existentes, parecidas, no se pudieron leer) y luego cargue las nuevas; esperan a conciliarse con la contabilidad.",
+          "words": [
+            "estado de cuenta",
+            "estado de cuenta bancario",
+            "subir estado de cuenta",
+            "importar estado de cuenta",
+            "csv",
+            "excel",
+            "ofx",
+            "mt940",
+            "camt"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "connect-account-first",
+          "symptom": "Dice que primero conecte la cuenta a su banco",
+          "cause": "El estado de cuenta de la cuenta está configurado para venir de un banco conectado, pero la cuenta todavía no está conectada a su banco.",
+          "steps": [
+            {
+              "lead": "Abra Fuentes de estados de cuenta",
+              "rest": "en Bancos y abra la Fuente del estado de cuenta de la cuenta.",
+              "see": "Se muestra la configuración de la fuente."
+            },
+            {
+              "lead": "Elija El banco, conectado",
+              "rest": "y dé su consentimiento en la página del banco.",
+              "see": "La cuenta aparece como conectada."
+            },
+            {
+              "lead": "Pulse Obtener ahora",
+              "rest": "o espere al horario programado.",
+              "see": "Se traen las líneas y esperan a conciliarse."
+            }
+          ],
+          "words": [
+            "banco no conectado",
+            "conectar cuenta bancaria",
+            "sin fuente del banco"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "purpose": "Dinero que se mueve entre sus propias cuentas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "transfer-never-arrived",
+          "symptom": "Una transferencia que envié nunca llegó",
+          "cause": "Solo una transferencia que se envió y no ha llegado se puede marcar como fallida. Al marcarla como fallida, el dinero vuelve a la cuenta de la que salió.",
+          "steps": [
+            {
+              "lead": "Abra la transferencia",
+              "rest": "desde Transferencias.",
+              "see": "Aparece como enviada."
+            },
+            {
+              "lead": "Márquela como fallida",
+              "rest": "desde la transferencia.",
+              "see": "La transferencia aparece como fallida y el dinero vuelve a la cuenta de la que salió."
+            }
+          ],
+          "words": [
+            "transferencia atascada en tránsito",
+            "efectivo en tránsito",
+            "transferencia fallida"
+          ]
+        },
+        {
+          "key": "transfer-account-missing",
+          "symptom": "No se ofrece una cuenta para una transferencia",
+          "cause": "Las dos cuentas de una transferencia deben estar activas, así que no se ofrece una cuenta retirada.",
+          "steps": [
+            {
+              "lead": "Abra Cuentas financieras",
+              "rest": "y busque la cuenta.",
+              "see": "Aparece como activa o retirada."
+            },
+            {
+              "lead": "Elija una cuenta activa",
+              "rest": "para la transferencia.",
+              "see": "La transferencia se guarda."
+            }
+          ],
+          "words": [
+            "no puedo elegir cuenta para transferir",
+            "cuenta retirada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "purpose": "El efectivo que espera que entre y salga en las próximas semanas.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/statements",
+      "purpose": "Estados de cuenta bancarios que se traen para compararlos con su contabilidad.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "lines-left-out",
+          "symptom": "Algunas líneas quedaron fuera al importar un estado de cuenta",
+          "cause": "Las líneas que ya se trajeron se dejan fuera, así que se puede importar sin riesgo un archivo que se traslapa con uno anterior.",
+          "steps": [
+            {
+              "lead": "Abra la vista previa",
+              "rest": "antes de importar.",
+              "see": "Muestra qué líneas son nuevas y cuáles ya existen."
+            },
+            {
+              "lead": "Pulse Importar las líneas",
+              "rest": "",
+              "see": "Solo se traen las líneas nuevas."
+            }
+          ],
+          "words": [
+            "líneas duplicadas",
+            "la importación omitió líneas",
+            "estado de cuenta traslapado"
+          ]
+        },
+        {
+          "key": "closing-balance-asked",
+          "symptom": "La importación me pide un saldo final",
+          "cause": "El archivo no trae saldo final, así que Clafina no puede saber sin él si las líneas cuadran.",
+          "steps": [
+            {
+              "lead": "Copie el saldo final",
+              "rest": "del estado de cuenta del banco en el cuadro que se le pide.",
+              "see": "La vista previa muestra si las líneas cuadran."
+            },
+            {
+              "lead": "Pulse Importar las líneas",
+              "rest": "",
+              "see": "Se traen las líneas."
+            }
+          ],
+          "words": [
+            "el estado de cuenta no cuadra",
+            "falta el saldo"
+          ]
+        },
+        {
+          "key": "statement-columns-wrong",
+          "symptom": "Los montos o las fechas entraron mal",
+          "cause": "Un archivo de hoja de cálculo necesita un mapeo de columnas que indique qué columna tiene la fecha, la descripción y los montos.",
+          "steps": [
+            {
+              "lead": "Inicie la importación de nuevo",
+              "rest": "y elija la cuenta y el archivo.",
+              "see": "La vista previa muestra las líneas."
+            },
+            {
+              "lead": "Elija su mapeo de columnas",
+              "rest": "o pulse Agregar un mapeo de columnas e indique qué es cada columna.",
+              "see": "La vista previa muestra las fechas y los montos en su lugar."
+            }
+          ],
+          "words": [
+            "columnas del csv",
+            "mapeo de importación",
+            "montos incorrectos en el estado de cuenta"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "purpose": "De dónde viene el estado de cuenta de cada cuenta: una subida de archivo, un banco, su API o la billetera.",
+      "questions": [
+        {
+          "key": "connect-bank-statement-feed",
+          "question": "Recibir el estado de cuenta de una cuenta bancaria de forma automática",
+          "answer": "Finanzas › Bancos › Fuentes de estados de cuenta: abra la Fuente del estado de cuenta de la cuenta y elija de dónde viene: el banco conectado (usted da su consentimiento en la página del banco; se obtiene según un horario o con Obtener ahora), el banco que envía líneas a la API, o archivos subidos. El estado de cuenta de una billetera llega solo.",
+          "words": [
+            "banca abierta",
+            "conectar banco",
+            "fuente del banco",
+            "fuente de estado de cuenta",
+            "estado de cuenta automático",
+            "obtener estado de cuenta",
+            "sincronizar banco"
+          ]
+        },
+        {
+          "key": "statement-api-key",
+          "question": "Permitir que un banco o sistema envíe líneas de estado de cuenta a Clafina",
+          "answer": "Finanzas › Bancos › Fuentes de estados de cuenta › Claves de API de estados de cuenta: cree una clave (se muestra una vez) para el banco o sistema, y configure la fuente de la cuenta en “El banco lo envía (API)”. Cada línea se toma una sola vez, por el id de transacción del banco; agregue un secreto de firma para exigir envíos firmados. Allí mismo puede rotar o revocar una clave.",
+          "words": [
+            "clave de api",
+            "webhook",
+            "enviar estado de cuenta",
+            "api de estados de cuenta",
+            "api del banco",
+            "rotar clave",
+            "revocar clave"
+          ]
+        },
+        {
+          "key": "statement-feed-settings",
+          "question": "Elegir cómo se manejan las líneas de estado de cuenta cuando llegan",
+          "answer": "Finanzas › Bancos › Fuentes de estados de cuenta: cada cuánto se obtienen las cuentas conectadas, qué se hace con una línea parecida a otra que ya existe (marcarla, conservarla, dejarla fuera), si las líneas se concilian con la contabilidad al llegar, y a quién se avisa cuando falla una fuente. Una cuenta puede tomar su propia decisión en su fuente.",
+          "words": [
+            "duplicado",
+            "duplicados",
+            "conciliación automática",
+            "falló la fuente",
+            "configuración de estados de cuenta",
+            "intervalo de obtención"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-new-lines",
+          "symptom": "No llegan líneas nuevas del estado de cuenta",
+          "cause": "Cada cuenta toma su estado de cuenta de un solo lugar: una subida de archivo, el banco conectado, el banco que envía líneas por la API, o la billetera. Las líneas llegan solo por la vía elegida.",
+          "steps": [
+            {
+              "lead": "Abra Fuentes de estados de cuenta",
+              "rest": "y lea de dónde viene el estado de cuenta de la cuenta y cuándo llegó el último.",
+              "see": "La cuenta muestra su vía de entrada y la última llegada."
+            },
+            {
+              "lead": "Si es por archivos subidos,",
+              "rest": "use Cargar un estado de cuenta en Acciones.",
+              "see": "Se traen las líneas."
+            },
+            {
+              "lead": "Si es un banco conectado,",
+              "rest": "abra la fuente y pulse Obtener ahora.",
+              "see": "Se obtienen las líneas nuevas."
+            },
+            {
+              "lead": "Si es por la API,",
+              "rest": "compruebe en Claves de API de estados de cuenta que la clave no esté revocada.",
+              "see": "La clave muestra cuándo se usó por última vez."
+            }
+          ],
+          "words": [
+            "el estado de cuenta no se actualiza",
+            "faltan líneas del banco",
+            "la fuente no funciona"
+          ]
+        },
+        {
+          "key": "api-key-lost",
+          "symptom": "Perdí una clave de API de estados de cuenta",
+          "cause": "Una clave se muestra una sola vez, cuando se crea, y no se puede mostrar de nuevo.",
+          "steps": [
+            {
+              "lead": "Abra Claves de API de estados de cuenta",
+              "rest": "en la parte superior de Fuentes de estados de cuenta.",
+              "see": "Las claves aparecen con la fecha en que se usó cada una por última vez."
+            },
+            {
+              "lead": "Elija Rotar",
+              "rest": "en el menú Acciones de la clave.",
+              "see": "Se muestra una clave nueva una sola vez."
+            },
+            {
+              "lead": "Cópiela",
+              "rest": "en la configuración del banco o del sistema y pulse Listo.",
+              "see": "La clave nueva aparece en la lista."
+            }
+          ],
+          "words": [
+            "olvidé la clave de api",
+            "la clave no se muestra de nuevo",
+            "rotar clave"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "purpose": "Concilie su contabilidad con el banco, línea por línea.",
+      "covers": [
+        "finance/reconciliation/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "reconciliation-cannot-approve",
+          "symptom": "No puedo aprobar mi conciliación",
+          "cause": "Otra persona aprueba una conciliación, no quien la preparó, y solo se puede enviar cuando la diferencia es cero.",
+          "steps": [
+            {
+              "lead": "Resuelva lo que queda",
+              "rest": "con Buscar excepciones: contabilice un ajuste, como las comisiones bancarias, registre dinero por identificar, o marque una diferencia temporal o aceptada.",
+              "see": "La diferencia aparece en cero."
+            },
+            {
+              "lead": "Pulse Enviar a aprobación.",
+              "rest": "",
+              "see": "La conciliación aparece como enviada."
+            },
+            {
+              "lead": "Pida a otra persona",
+              "rest": "que pulse Aprobar y bloquear.",
+              "see": "La cuenta queda bloqueada hasta ese día inclusive."
+            }
+          ],
+          "words": [
+            "aprobar y bloquear",
+            "la diferencia no es cero",
+            "aprobación de la conciliación"
+          ]
+        },
+        {
+          "key": "reconciliation-locked",
+          "symptom": "No puedo cambiar una línea que ya se concilió",
+          "cause": "Cuando se aprueba una conciliación, la cuenta queda bloqueada hasta su último día inclusive. Al reabrirla, con un motivo, se quita el bloqueo.",
+          "steps": [
+            {
+              "lead": "Abra la conciliación",
+              "rest": "desde Conciliación.",
+              "see": "Aparece como aprobada y bloqueada."
+            },
+            {
+              "lead": "Reábrala",
+              "rest": "y dé un motivo.",
+              "see": "El bloqueo se quita con ella."
+            },
+            {
+              "lead": "Haga el cambio",
+              "rest": "y envíela de nuevo.",
+              "see": "La conciliación espera aprobación."
+            }
+          ],
+          "words": [
+            "reabrir conciliación",
+            "líneas bancarias bloqueadas",
+            "deshacer conciliación"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "purpose": "Cada movimiento de dinero, en orden.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

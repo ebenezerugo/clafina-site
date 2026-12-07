@@ -1,0 +1,251 @@
+{
+  "kind": "help-manual",
+  "module": "events",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/events",
+      "purpose": "Todos los eventos para los que vende boletos, desde el primer borrador hasta el último escaneo en la puerta.",
+      "covers": [
+        "events/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-not-selling",
+          "symptom": "Los compradores no pueden comprar boletos de mi evento",
+          "cause": "Un evento se vende solo cuando está a la venta, y cada tipo de boleto tiene su propio estado: A la venta, A la venta desde una fecha, Ventas terminadas, Agotado o Solo con invitación.",
+          "steps": [
+            {
+              "lead": "Abra el evento",
+              "rest": "y vea en qué etapa está.",
+              "see": "En qué etapa se encuentra."
+            },
+            {
+              "lead": "Elija Poner a la venta",
+              "rest": "en Acciones si es un borrador, o Reabrir las ventas si se cerraron.",
+              "see": "El evento aparece A la venta."
+            },
+            {
+              "lead": "Lea el estado de cada tipo de boleto.",
+              "rest": "Cambie su cantidad o sus días de venta si dice Agotado, A la venta desde una fecha o Ventas terminadas.",
+              "see": "El tipo de boleto dice A la venta."
+            }
+          ],
+          "words": [
+            "boletos no a la venta",
+            "agotado por error",
+            "no puedo comprar boletos",
+            "evento que no aparece en línea"
+          ]
+        },
+        {
+          "key": "event-wont-go-back",
+          "symptom": "Un evento no vuelve a borrador",
+          "cause": "Una vez vendidos boletos, un evento ya no puede ser borrador, y un evento cancelado no se puede restituir.",
+          "steps": [
+            {
+              "lead": "Elija Cerrar las ventas",
+              "rest": "en Acciones para dejar de vender.",
+              "see": "El evento aparece Cerrado y nadie puede comprar."
+            },
+            {
+              "lead": "O elija Cancelar el evento…",
+              "rest": "si no se va a realizar.",
+              "see": "El evento queda cancelado. Un evento cancelado sigue cancelado."
+            }
+          ],
+          "words": [
+            "volver a borrador",
+            "deshacer cancelar evento",
+            "reabrir evento cancelado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/events/orders",
+      "purpose": "Todos los pedidos de boletos: quién compró, cómo pagó y un reembolso cuando corresponde.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-refund-refused",
+          "symptom": "El reembolso no se completa",
+          "cause": "A un pedido se le rechaza el reembolso cuando ya se reembolsó o se canceló, cuando se escaneó un boleto del pedido, o cuando el evento terminó. Pasado el plazo de reembolso debe indicar un motivo.",
+          "steps": [
+            {
+              "lead": "Busque el pedido",
+              "rest": "por comprador, correo, código de pedido o número de boleto.",
+              "see": "El pedido, su estado y sus boletos."
+            },
+            {
+              "lead": "Revise sus boletos.",
+              "rest": "Un boleto que ya entró impide el reembolso.",
+              "see": "Cada boleto muestra si ya entró o aún no."
+            },
+            {
+              "lead": "Elija Reembolsar…",
+              "rest": "en Acciones, escriba el Motivo y pulse Reembolsar.",
+              "see": "El pedido aparece Reembolsado y sus boletos dejan de funcionar."
+            }
+          ],
+          "words": [
+            "no puedo reembolsar boleto",
+            "plazo de reembolso cerrado",
+            "reembolso no permitido",
+            "boleto ya escaneado"
+          ]
+        },
+        {
+          "key": "event-buyer-no-tickets",
+          "symptom": "El comprador dice que no recibió sus boletos",
+          "cause": "Los boletos se envían por correo solo para un pedido Pagado, y solo cuando el pedido tiene una dirección de correo.",
+          "steps": [
+            {
+              "lead": "Busque el pedido",
+              "rest": "en Buscar un pedido.",
+              "see": "Su estado: Pagado, Espera pago o Reembolsado."
+            },
+            {
+              "lead": "Compruebe que esté pagado.",
+              "rest": "Un comprador cuyo pedido aparece como Espera pago aún no tiene boletos que enviar.",
+              "see": "Los boletos se envían cuando el pedido aparece Pagado."
+            },
+            {
+              "lead": "Elija Reenviar los boletos por correo",
+              "rest": "en Acciones.",
+              "see": "Una nota dice cuántos boletos se enviaron y a quién."
+            }
+          ],
+          "words": [
+            "boletos no recibidos",
+            "reenviar boletos",
+            "sin correo del evento",
+            "correo de boleto perdido"
+          ]
+        },
+        {
+          "key": "event-refund-no-money",
+          "symptom": "El pedido aparece Reembolsado pero el comprador no ha recibido su dinero",
+          "cause": "Reembolsar un pedido cancela sus boletos y registra el reembolso. No le paga al comprador: le dice qué debe devolver.",
+          "steps": [
+            {
+              "lead": "Abra el pedido reembolsado.",
+              "rest": "",
+              "see": "Una línea que dice Devolver un monto al comprador, o Emitir una nota de crédito contra una factura."
+            },
+            {
+              "lead": "Haga lo que dice la línea,",
+              "rest": "devolviendo el dinero de la forma en que pagó el comprador, o emitiendo la nota de crédito en Ventas.",
+              "see": "El comprador tiene el dinero o el crédito."
+            }
+          ],
+          "words": [
+            "reembolso no recibido",
+            "el cliente quiere que le devuelvan el dinero",
+            "nota de crédito por boleto"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/events/check-in",
+      "purpose": "Escanee boletos en la entrada o en una sesión y vea quién ha entrado.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-not-let-in",
+          "symptom": "El escaneo dice No admitido",
+          "cause": "La respuesta indica el motivo: el boleto aún no está pagado, se reembolsó o canceló, es de otro evento, ya se escaneó, o el escaneo aún no abrió o el evento terminó.",
+          "steps": [
+            {
+              "lead": "Lea el motivo",
+              "rest": "junto a No admitido.",
+              "see": "Un motivo, con palabras."
+            },
+            {
+              "lead": "Si dice que aún no está pagado,",
+              "rest": "busque el pedido en Boletos vendidos.",
+              "see": "Su estado. Los boletos funcionan cuando el pedido aparece Pagado."
+            },
+            {
+              "lead": "Escanee de nuevo",
+              "rest": "cuando el pedido esté pagado, o con el boleto correcto.",
+              "see": "La respuesta aparece Bienvenido."
+            }
+          ],
+          "words": [
+            "boleto rechazado",
+            "boleto no válido",
+            "ya escaneado",
+            "boleto de otro evento",
+            "falla de escaneo en la entrada"
+          ]
+        },
+        {
+          "key": "event-wrong-session",
+          "symptom": "Un boleto se rechaza para una sesión",
+          "cause": "Un boleto es para las sesiones que incluye su tipo. Un boleto que no incluye la sesión escaneada se rechaza.",
+          "steps": [
+            {
+              "lead": "Revise Check-in en",
+              "rest": "sobre el escáner.",
+              "see": "La entrada, o la sesión para la que está escaneando."
+            },
+            {
+              "lead": "Elija la sesión correcta,",
+              "rest": "o La entrada si escanea en la puerta.",
+              "see": "El escáner queda listo para ese lugar."
+            },
+            {
+              "lead": "Escanee de nuevo.",
+              "rest": "",
+              "see": "La respuesta aparece Bienvenido, o dice que el boleto no incluye esa sesión."
+            }
+          ],
+          "words": [
+            "boleto de sesión no válido",
+            "boleto que no es de esta sesión",
+            "sesión equivocada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/events/venues",
+      "purpose": "Los lugares donde se realizan sus eventos.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "event-venue-missing",
+          "symptom": "La sede que quiero no está en la lista cuando creo un evento",
+          "cause": "Un evento se realiza en una sede de esta lista. Una sede que no se ha agregado aquí no se puede elegir.",
+          "steps": [
+            {
+              "lead": "Pulse Agregar una sede",
+              "rest": "en la parte superior de Sedes.",
+              "see": "Un panel lateral pide el nombre, la dirección, la ciudad y cuántas personas caben."
+            },
+            {
+              "lead": "Complételo",
+              "rest": "y pulse Agregar.",
+              "see": "La sede está en la lista."
+            },
+            {
+              "lead": "Vuelva al evento",
+              "rest": "y elija la sede.",
+              "see": "Está en el evento."
+            }
+          ],
+          "words": [
+            "agregar sede al evento",
+            "lugar que falta",
+            "sede no encontrada"
+          ]
+        }
+      ]
+    }
+  ]
+}

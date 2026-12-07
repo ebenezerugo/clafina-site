@@ -1,0 +1,202 @@
+{
+  "kind": "help-manual",
+  "module": "rentals",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/rentals/items",
+      "purpose": "Los artículos que alquila, sus unidades, cuáles están fuera y cuáles libres.",
+      "covers": [
+        "rentals/items/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-not-free",
+          "symptom": "¿Está libre? dice No libre para la cantidad que necesito",
+          "cause": "Solo cuentan como libres las unidades que no están fuera en otro alquiler en esas fechas. Una unidad que volvió dañada sale del calendario hasta que se repare.",
+          "steps": [
+            {
+              "lead": "Abra el artículo",
+              "rest": "y use ¿Está libre?",
+              "see": "Un cuadro para desde, devolución y cuántas."
+            },
+            {
+              "lead": "Ingrese las fechas y la cantidad",
+              "rest": "y pulse Consultar.",
+              "see": "Libre con cuántas unidades, o No libre con cuántas hay libres en esas fechas."
+            },
+            {
+              "lead": "Agregue más unidades",
+              "rest": "en Unidades si tiene más.",
+              "see": "La unidad nueva aparece en la lista y cuenta como libre."
+            }
+          ],
+          "words": [
+            "sin unidades disponibles",
+            "artículo no disponible para alquiler",
+            "no puedo reservar alquiler",
+            "unidad no disponible"
+          ]
+        },
+        {
+          "key": "rental-unit-tagged",
+          "symptom": "Agregar la unidad dice que una unidad ya tiene etiqueta",
+          "cause": "Cada unidad tiene su propio código de etiqueta, y un código puede estar en una sola unidad.",
+          "steps": [
+            {
+              "lead": "Revise las unidades",
+              "rest": "que ya aparecen en Unidades.",
+              "see": "Cada unidad con su código de etiqueta."
+            },
+            {
+              "lead": "Use un código que no esté ocupado,",
+              "rest": "o elija el activo existente en lugar de crear uno nuevo.",
+              "see": "La unidad se agrega una sola vez."
+            }
+          ],
+          "words": [
+            "etiqueta duplicada",
+            "código de etiqueta en uso",
+            "no puedo agregar unidad"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/agreements",
+      "purpose": "Contratos de alquiler: entrega, devolución, cargos y depósito.",
+      "covers": [
+        "rentals/agreements/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-handout-refused",
+          "symptom": "Entregar no se completa",
+          "cause": "Un alquiler se entrega solo cuando se ha escaneado cada unidad, ninguna unidad está en reparación ni dada de baja, el depósito está retenido donde sus reglas lo piden primero, y el cliente ha firmado el estado en que recibe.",
+          "steps": [
+            {
+              "lead": "Lea el mensaje",
+              "rest": "que aparece al pulsar Entregar.",
+              "see": "Qué falta: unidades sin escanear, una unidad en reparación, el depósito por retener o la firma."
+            },
+            {
+              "lead": "Escanee la etiqueta de cada unidad",
+              "rest": "y anote su estado.",
+              "see": "Cada unidad del alquiler queda marcada."
+            },
+            {
+              "lead": "Ingrese el depósito retenido",
+              "rest": "con una referencia y pida al cliente que firme.",
+              "see": "Entregar se acepta."
+            },
+            {
+              "lead": "Pulse Entregar.",
+              "rest": "",
+              "see": "El alquiler aparece como fuera."
+            }
+          ],
+          "words": [
+            "no puedo entregar alquiler",
+            "escanear cada unidad",
+            "primero el depósito",
+            "falta la firma del cliente"
+          ]
+        },
+        {
+          "key": "rental-reserve-refused",
+          "symptom": "Reservar dice que una unidad se tomó hace un momento",
+          "cause": "Dos personas reservaron la misma unidad al mismo tiempo, o la unidad ya está reservada para parte de esas fechas.",
+          "steps": [
+            {
+              "lead": "Revise las fechas",
+              "rest": "con ¿Está libre? en el artículo.",
+              "see": "Cuántas unidades están libres en ellas."
+            },
+            {
+              "lead": "Reserve de nuevo",
+              "rest": "con otras fechas u otro artículo.",
+              "see": "El alquiler queda reservado."
+            }
+          ],
+          "words": [
+            "alquiler reservado dos veces",
+            "unidad ocupada",
+            "no puedo reservar"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/returns-due",
+      "purpose": "Qué está vencido, qué vence hoy y qué vence después, y el recargo hasta hoy.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-cannot-settle",
+          "symptom": "Liquidar el alquiler no se completa",
+          "cause": "Un alquiler se liquida solo cuando todo ha vuelto y cada cargo por daños está confirmado o perdonado.",
+          "steps": [
+            {
+              "lead": "Reciba primero todo de vuelta",
+              "rest": "con Recibirlo de vuelta en el alquiler.",
+              "see": "Cada unidad queda marcada y el alquiler aparece como devuelto."
+            },
+            {
+              "lead": "Abra Cargos",
+              "rest": "y confirme o perdone cada cargo por daños.",
+              "see": "No queda ningún cargo en espera."
+            },
+            {
+              "lead": "Pulse Liquidar",
+              "rest": "e indique adónde fue el resto del depósito.",
+              "see": "El alquiler aparece como liquidado."
+            }
+          ],
+          "words": [
+            "no puedo liquidar alquiler",
+            "cargo por daños sin confirmar",
+            "depósito sin liquidar"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/driver-runs",
+      "purpose": "El día del chofer: qué entregar y qué recoger, por hora, con la dirección.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-not-on-runs",
+          "symptom": "Falta un alquiler en el día del chofer",
+          "cause": "Aquí solo aparecen los alquileres que entrega nuestro chofer, o que recoge nuestro recolector, en su día, y cada uno necesita una dirección.",
+          "steps": [
+            {
+              "lead": "Abra el alquiler",
+              "rest": "desde Contratos.",
+              "see": "Cómo sale y quién lo devuelve."
+            },
+            {
+              "lead": "Revise que Cómo sale",
+              "rest": "diga Entrega nuestro chofer, o que Quién lo devuelve diga Nuestro recolector, con una dirección.",
+              "see": "La dirección está completa."
+            },
+            {
+              "lead": "Elija el Día",
+              "rest": "en Recorridos del chofer.",
+              "see": "El alquiler aparece por hora con su dirección."
+            }
+          ],
+          "words": [
+            "lista del chofer vacía",
+            "entrega que no aparece",
+            "recolección sin chofer"
+          ]
+        }
+      ]
+    }
+  ]
+}
