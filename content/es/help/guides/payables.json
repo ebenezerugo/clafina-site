@@ -1,0 +1,312 @@
+{
+  "kind": "help-module",
+  "module": "payables",
+  "sources": [
+    "commerce-api/documentation/PROCUREMENT.md",
+    "commerce-api/documentation/FINANCE_MANAGEMENT.md",
+    "commerce-web/src/app/features/payables/presentation",
+    "commerce-web/src/app/features/schedules/presentation",
+    "commerce-api/src/modules/support/guide/guide-articles.ts"
+  ],
+  "intro": "Lo que usted debe a sus proveedores y cómo se paga: sus facturas, revisadas contra lo que pidió y recibió, lo que vence y cuándo, y los pagos que las saldan. Nada se contabiliza hasta que una factura se aprueba y se contabiliza.",
+  "start": [
+    "Revise las condiciones de pago de cada proveedor, para que sus facturas venzan el día correcto.",
+    "Ingrese su primera factura, o pulse Facturar en una recepción, y luego envíela y contabilícela.",
+    "Abra Vencimientos cada semana y pague lo que vence con Pagar a proveedores.",
+    "Mire Facturas retenidas de vez en cuando, para que nada se quede atascado."
+  ],
+  "articles": [
+    {
+      "slug": "enter-a-supplier-bill",
+      "title": "Ingresar una factura de un proveedor",
+      "summary": "Registre la factura del proveedor, deje que se concilie con lo que pidió y recibió, y contabilícela para que quede como una deuda.",
+      "page": "/payables/bills",
+      "steps": [
+        {
+          "lead": "Pulse Nueva factura",
+          "rest": "en Facturas de proveedor, o Facturar en la recepción de mercancía a la que corresponde. Llenar desde un archivo lee por usted una foto o un archivo de la factura.",
+          "see": "Se abre el formulario de la factura. Con Llenar desde un archivo, los campos se completan desde el archivo para que usted los revise.",
+          "picture": "payables-enter-a-supplier-bill"
+        },
+        {
+          "lead": "Elija al proveedor",
+          "rest": "e ingrese su número de factura, tal como está impreso en su factura.",
+          "see": "El proveedor y su número de factura aparecen en la parte superior de la factura."
+        },
+        {
+          "lead": "Revise las fechas.",
+          "rest": "La fecha de vencimiento sale de las condiciones del proveedor.",
+          "see": "Aparece la fecha de vencimiento, contada desde las condiciones de pago del proveedor."
+        },
+        {
+          "lead": "Agregue lo que se factura:",
+          "rest": "los artículos o servicios, la cantidad, el precio de cada uno y el impuesto.",
+          "see": "Cada línea muestra su monto y su impuesto, y el total de la factura se calcula automáticamente."
+        },
+        {
+          "lead": "Pulse Guardar y enviar.",
+          "rest": "Nada se contabiliza hasta que se envía y se aprueba. Con una política de aprobación, pulse Aprobar, o espere al aprobador.",
+          "see": "La factura aparece como enviada. Con una política de aprobación, espera a su aprobador."
+        },
+        {
+          "lead": "Pulse Contabilizar.",
+          "rest": "La factura se concilia con lo recibido. Si coincide, se contabiliza y queda como deuda; si no, se retiene y aparece en Facturas retenidas.",
+          "see": "La factura aparece como contabilizada y adeudada, o como retenida, con el motivo en Facturas retenidas."
+        }
+      ],
+      "after": "La factura muestra la conciliación de tres vías línea por línea: lo pedido, lo recibido y lo facturado, y cualquier diferencia de precio.",
+      "tips": [
+        "La contabiliza alguien distinto de quien ingresó o envió la factura, a menos que una política de aprobación cubra la contabilización.",
+        "El mismo número de factura de proveedor no se puede ingresar dos veces para un mismo proveedor.",
+        "El flete, los aranceles o el despacho de mercancía que usted recibió se pueden sumar a lo que costó esa mercancía, en lugar de registrarse como un gasto."
+      ],
+      "related": [
+        "sort-out-a-held-bill",
+        "pay-suppliers"
+      ]
+    },
+    {
+      "slug": "sort-out-a-held-bill",
+      "title": "Resolver una factura que no se contabiliza",
+      "summary": "Facturas retenidas lista las facturas que la conciliación detiene, por precio o cantidad, y las que parecen duplicadas. Deje pasar cada una con un motivo, o corríjala.",
+      "page": "/payables/exceptions",
+      "steps": [
+        {
+          "lead": "Abra Facturas retenidas.",
+          "rest": "Las pestañas las ordenan por tipo de retención, con su cantidad.",
+          "see": "Facturas retenidas muestra las facturas retenidas en pestañas por tipo de retención, cada una con su cantidad."
+        },
+        {
+          "lead": "Lea por qué está retenida:",
+          "rest": "tiene un precio superior al de la recepción de la mercancía, factura más de lo que llegó, o hay otra factura con el mismo número, o con la misma fecha y el mismo total.",
+          "see": "Cada fila indica por qué la factura está retenida."
+        },
+        {
+          "lead": "Abra la factura",
+          "rest": "para ver la conciliación línea por línea, si necesita revisarla.",
+          "see": "Se abre la factura con lo pedido, lo recibido y lo facturado, línea por línea."
+        },
+        {
+          "lead": "Elija Aceptar el precio, Aceptar la cantidad o No es un duplicado",
+          "rest": "en el menú Acciones de la fila, e indique un motivo de al menos cinco caracteres.",
+          "see": "La factura ya no está retenida."
+        },
+        {
+          "lead": "Contabilice la factura.",
+          "rest": "Sigue su curso ahora que la retención se liberó.",
+          "see": "La factura está contabilizada y adeudada."
+        }
+      ],
+      "tips": [
+        "Mostrar liberadas lista las facturas que ya se dejaron pasar y aún no se contabilizan, con quién las liberó, cuándo y por qué.",
+        "Una factura cuyo flete recae en una recepción que aún no está aprobada espera hasta que se apruebe la recepción."
+      ],
+      "related": [
+        "enter-a-supplier-bill"
+      ]
+    },
+    {
+      "slug": "pay-suppliers",
+      "title": "Pagar lo que debe a sus proveedores",
+      "summary": "Marque las facturas que va a pagar, completas o en parte, y haga un pago por proveedor, enviado a aprobación.",
+      "page": "/payables/due",
+      "steps": [
+        {
+          "lead": "Abra Vencimientos.",
+          "rest": "Cada factura que aún se debe aparece con su fecha de vencimiento, y se señalan las vencidas.",
+          "see": "Vencimientos lista cada factura que aún se debe, con su fecha de vencimiento y las vencidas señaladas."
+        },
+        {
+          "lead": "Pulse Pagar en una factura,",
+          "rest": "o Pagar a proveedores en Resumen o en Facturas de proveedor para empezar desde todas las facturas adeudadas, con las que vencen dentro de una semana ya marcadas.",
+          "see": "Se abre el formulario de pago con las facturas por pagar."
+        },
+        {
+          "lead": "Elija desde dónde se paga,",
+          "rest": "el día y cómo se paga.",
+          "see": "La cuenta, el día y la forma de pago aparecen en el formulario."
+        },
+        {
+          "lead": "Marque las facturas que va a saldar.",
+          "rest": "Cambie A pagar para hacer un pago parcial, e ingrese cualquier descuento o impuesto retenido.",
+          "see": "El monto por pagar aparece junto a cada factura marcada."
+        },
+        {
+          "lead": "Agregue la referencia",
+          "rest": "de la transferencia bancaria.",
+          "see": "La referencia aparece en el pago."
+        },
+        {
+          "lead": "Pulse Pagar a proveedor, o Pagar a proveedores si son varios.",
+          "rest": "Se hace un pago por proveedor y se envía como lo indica su política de aprobación. Guardar borradores no envía nada.",
+          "see": "Se hace un pago por proveedor. Con Guardar borradores no se envía nada y los pagos quedan como borradores."
+        }
+      ],
+      "after": "Cuando un pago se aprueba y se contabiliza, cada factura que salda aparece como parcialmente pagada o pagada.",
+      "tips": [
+        "Solo se pueden pagar facturas contabilizadas con algo pendiente de pago.",
+        "Para pagar una factura mediante una solicitud de pago, abra la factura y use Solicitar pago en su sección Pago."
+      ],
+      "related": [
+        "post-a-supplier-payment",
+        "enter-a-supplier-bill"
+      ]
+    },
+    {
+      "slug": "post-a-supplier-payment",
+      "title": "Registrar y contabilizar un pago a un proveedor",
+      "summary": "Indique qué facturas salda un pago, haga que lo aprueben y contabilícelo para que las facturas y su contabilidad coincidan.",
+      "page": "/payables/payments",
+      "steps": [
+        {
+          "lead": "Pulse Pagar a un proveedor",
+          "rest": "en Pagos a proveedores, o Pagar en la factura.",
+          "see": "Se abre el formulario de pago.",
+          "picture": "payables-post-a-supplier-payment"
+        },
+        {
+          "lead": "Elija al proveedor,",
+          "rest": "el día, cómo se pagó y la cuenta de la que salió.",
+          "see": "El proveedor, el día, la forma de pago y la cuenta aparecen en el formulario."
+        },
+        {
+          "lead": "Elija las facturas que salda",
+          "rest": "y cuánto de cada una, con cualquier descuento o impuesto retenido.",
+          "see": "Cada factura muestra cuánto de ella salda este pago."
+        },
+        {
+          "lead": "Pulse Guardar y pagar.",
+          "rest": "Con una política de aprobación, espera a un aprobador.",
+          "see": "El pago se guarda. Con una política de aprobación, espera a un aprobador."
+        },
+        {
+          "lead": "Pulse Contabilizar",
+          "rest": "cuando esté aprobado. El monto adeudado de cada factura baja.",
+          "see": "El pago aparece como contabilizado y el monto adeudado de cada factura baja."
+        }
+      ],
+      "tips": [
+        "Quien envió un pago no lo contabiliza. Aprobados, sin contabilizar lista los pagos que esperan a que otra persona los contabilice.",
+        "Un pago que no es en efectivo debe indicar la cuenta de la que sale.",
+        "Anular un pago contabilizado hace que cada factura que pagó vuelva a estar adeudada."
+      ],
+      "related": [
+        "pay-suppliers"
+      ]
+    },
+    {
+      "slug": "set-up-a-recurring-bill",
+      "title": "Configurar una factura que se repite, como el alquiler",
+      "summary": "Una programación genera la factura del proveedor en cada una de sus fechas, una vez aprobada.",
+      "page": "/payables/recurring-bills",
+      "steps": [
+        {
+          "lead": "Pulse Nueva factura recurrente",
+          "rest": "en Facturas de proveedor recurrentes.",
+          "see": "Se abre el formulario de la factura recurrente.",
+          "picture": "payables-set-up-a-recurring-bill"
+        },
+        {
+          "lead": "Elija al proveedor",
+          "rest": "y agregue las líneas. Palabras como {month} en una línea se completan para cada fecha.",
+          "see": "El proveedor y las líneas aparecen en la factura recurrente."
+        },
+        {
+          "lead": "Defina cada cuánto se repite,",
+          "rest": "desde cuándo y cuándo termina.",
+          "see": "La programación muestra cada cuánto se repite, desde cuándo y hasta cuándo."
+        },
+        {
+          "lead": "Elija qué pasa con cada factura:",
+          "rest": "déjela como borrador para revisarla, envíela a aprobación, o apruébela y contabilícela.",
+          "see": "La factura recurrente muestra qué pasa con cada factura cuando se genera."
+        },
+        {
+          "lead": "Pulse Mostrar las próximas fechas",
+          "rest": "para revisarlas, y luego Guardar borrador.",
+          "see": "Las próximas fechas aparecen en la lista para que las revise. Guardada como borrador, todavía no genera nada."
+        },
+        {
+          "lead": "Pulse Enviar a aprobación.",
+          "rest": "La aprueba alguien distinto de usted. Desde entonces genera una factura en cada fecha.",
+          "see": "Espera a que otra persona la apruebe. Una vez aprobada, genera una factura en cada fecha."
+        }
+      ],
+      "tips": [
+        "Cambiar el monto, las fechas o el proveedor la devuelve a aprobación. No genera nada hasta que se apruebe de nuevo.",
+        "Puede ponerla en pausa, omitir la próxima fecha o terminarla."
+      ]
+    },
+    {
+      "slug": "check-a-supplier-statement",
+      "title": "Revisar el estado de cuenta de un proveedor contra su contabilidad",
+      "summary": "Cargue su estado de cuenta y vea, línea por línea, lo que coincide, lo que difiere y lo que solo tiene uno de los dos.",
+      "page": "/payables/statement-checks",
+      "steps": [
+        {
+          "lead": "Pulse Revisar un estado de cuenta",
+          "rest": "en Estados de cuenta de proveedores, y elija al proveedor.",
+          "see": "Se abre la revisión con el proveedor elegido.",
+          "picture": "payables-check-a-supplier-statement"
+        },
+        {
+          "lead": "Agregue su estado de cuenta",
+          "rest": "como una hoja de cálculo guardada en CSV, con una línea por cada factura, pago o nota de crédito.",
+          "see": "Sus líneas aparecen en la lista, una por cada factura, pago o nota de crédito."
+        },
+        {
+          "lead": "Indique qué columna es cuál:",
+          "rest": "la fecha, su referencia y los montos, y cómo se escriben las fechas y los decimales.",
+          "see": "Cada columna tiene nombre, para que las fechas y los montos se lean bien."
+        },
+        {
+          "lead": "Defina la Fecha de corte",
+          "rest": "y pulse Revisar estado de cuenta.",
+          "see": "El estado de cuenta se revisa a esa fecha."
+        },
+        {
+          "lead": "Lea las líneas por resultado:",
+          "rest": "coincide, el monto difiere, solo en su estado de cuenta, o solo en nuestra contabilidad. Sin explicar todavía debería quedar en cero.",
+          "see": "Las líneas se agrupan por resultado: coincide, el monto difiere, solo en su estado de cuenta, o solo en nuestra contabilidad."
+        }
+      ],
+      "tips": [
+        "Las líneas se concilian primero por referencia, y luego por el mismo monto dentro de una semana."
+      ]
+    },
+    {
+      "slug": "see-goods-not-yet-billed",
+      "title": "Ver la mercancía recibida que aún no se factura",
+      "summary": "Recibido sin facturar lista la mercancía que los proveedores entregaron y no han facturado, por antigüedad, y compara el total con su libro mayor.",
+      "page": "/payables/received-not-billed",
+      "steps": [
+        {
+          "lead": "Abra Recibido sin facturar",
+          "rest": "y elija la Fecha de corte.",
+          "see": "El reporte se calcula a ese día."
+        },
+        {
+          "lead": "Lea las antigüedades:",
+          "rest": "lo que llegó en los últimos 30 días, de 31 a 60, de 61 a 90 y más de 90.",
+          "see": "La mercancía aún sin facturar se agrupa por antigüedad: hasta 30 días, de 31 a 60, de 61 a 90 y más de 90."
+        },
+        {
+          "lead": "Mire Contra el libro mayor.",
+          "rest": "La diferencia entre su libro mayor y los documentos se muestra por tipo de asiento.",
+          "see": "La diferencia entre el libro mayor y los documentos se muestra por tipo de asiento."
+        },
+        {
+          "lead": "Pulse Descargar como hoja de cálculo",
+          "rest": "para la provisión de fin de mes.",
+          "see": "Se descarga una hoja de cálculo del reporte."
+        }
+      ],
+      "tips": [
+        "Las líneas antiguas suelen significar una factura que nunca se ingresó. Pregunte al proveedor y luego ingrésela contra la recepción."
+      ],
+      "related": [
+        "enter-a-supplier-bill"
+      ]
+    }
+  ]
+}

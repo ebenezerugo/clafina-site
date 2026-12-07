@@ -1,0 +1,246 @@
+{
+  "kind": "help-module",
+  "module": "banking",
+  "sources": [
+    "commerce-api/documentation/FINANCE.md",
+    "commerce-web/src/app/features/treasury/presentation"
+  ],
+  "intro": "Dónde está su dinero: su banco, sus cuentas de efectivo y de billetera, las transferencias, el flujo de caja, los estados de cuenta que llegan y su conciliación con la contabilidad.",
+  "start": [
+    "Agregue cada cuenta bancaria, de efectivo y de billetera en Cuentas financieras.",
+    "Elija de dónde viene el estado de cuenta de cada cuenta en Fuentes de estados de cuenta.",
+    "Importe su último estado de cuenta bancario y concílielo para que la contabilidad y el banco coincidan."
+  ],
+  "articles": [
+    {
+      "slug": "choose-where-a-statement-comes-from",
+      "title": "Elija de dónde viene el estado de cuenta de una cuenta",
+      "summary": "Indique si el estado de cuenta de una cuenta bancaria se sube como archivo, se obtiene del banco o lo envía el banco.",
+      "page": "/finance/statement-feeds",
+      "before": [
+        "Una cuenta bancaria, agregada en Cuentas financieras."
+      ],
+      "steps": [
+        {
+          "lead": "Pulse Acciones ▾",
+          "rest": "en la fila de la cuenta, en Cuentas.",
+          "see": "Se abre el menú de la cuenta."
+        },
+        {
+          "lead": "Elija Fuente del estado de cuenta",
+          "rest": "en el menú.",
+          "see": "Se abre la configuración de la fuente de la cuenta."
+        },
+        {
+          "lead": "Elija De dónde viene el estado de cuenta:",
+          "rest": "Archivos subidos, El banco, conectado, El banco lo envía (API) o La propia billetera.",
+          "see": "La vía que eligió aparece seleccionada."
+        },
+        {
+          "lead": "Pulse Guardar la fuente",
+          "rest": "para conservarla.",
+          "see": "La cuenta muestra de dónde viene su estado de cuenta y cuándo llegó el último."
+        }
+      ],
+      "after": "La cuenta muestra de dónde viene su estado de cuenta y cuándo llegó el último.",
+      "tips": [
+        "Cada vía de entrada deja líneas que esperan a conciliarse con la contabilidad.",
+        "Elija Cargar un estado de cuenta en Acciones para subir un archivo en una cuenta alimentada por archivos subidos.",
+        "Cada cuenta puede elegir su propia configuración de obtención, de líneas parecidas y de conciliación, o seguir la de la organización en Para todas las cuentas."
+      ]
+    },
+    {
+      "slug": "make-a-statement-api-key",
+      "title": "Cree una clave para que un banco envíe líneas de estado de cuenta",
+      "summary": "Cree una clave que permita a un banco o sistema enviar líneas de estado de cuenta en cuanto ocurren.",
+      "page": "/finance/statement-feeds",
+      "before": [
+        "Una fuente configurada en El banco lo envía (API)."
+      ],
+      "steps": [
+        {
+          "lead": "Elija Claves de API de estados de cuenta",
+          "rest": "en la parte superior de Fuentes de estados de cuenta.",
+          "see": "Se abre Claves de API de estados de cuenta, con las claves creadas hasta ahora."
+        },
+        {
+          "lead": "Pulse Nueva clave",
+          "rest": "en la parte superior de la página.",
+          "see": "Se abre el formulario de una clave nueva."
+        },
+        {
+          "lead": "Escriba el Nombre",
+          "rest": "de quien la usará.",
+          "see": "El nombre aparece en el formulario."
+        },
+        {
+          "lead": "Pulse Crear la clave",
+          "rest": "para crearla.",
+          "see": "La clave se muestra una sola vez, para que la copie."
+        },
+        {
+          "lead": "Pulse Listo",
+          "rest": "después de copiar la clave en la configuración del banco o del sistema.",
+          "see": "La clave aparece en la lista con la fecha en que se usó por última vez."
+        }
+      ],
+      "after": "La clave aparece en la lista con la fecha en que se usó por última vez.",
+      "tips": [
+        "La clave se muestra esta única vez y no se puede mostrar de nuevo.",
+        "Una clave solo puede enviar líneas de estado de cuenta.",
+        "Elija Rotar o Revocar en las Acciones ▾ de la clave para reemplazarla o detenerla."
+      ]
+    },
+    {
+      "slug": "add-a-financial-account",
+      "title": "Agregue una cuenta bancaria, de efectivo o de billetera",
+      "summary": "Agregue cada lugar donde guarda dinero, con un saldo mínimo y lo que está restringido, y vea lo que realmente tiene disponible.",
+      "page": "/finance/treasury/accounts",
+      "steps": [
+        {
+          "lead": "Pulse Agregar una cuenta",
+          "rest": "en Cuentas financieras.",
+          "see": "Se abre el formulario de una cuenta nueva.",
+          "picture": "banking-add-a-financial-account"
+        },
+        {
+          "lead": "Elija el tipo:",
+          "rest": "banco, efectivo, caja chica, dinero móvil, billetera o tarjeta. Los campos cambian según el tipo.",
+          "see": "Los campos cambian según el tipo que eligió."
+        },
+        {
+          "lead": "Complete su nombre, moneda y datos.",
+          "rest": "De una tarjeta solo se guardan los últimos cuatro dígitos.",
+          "see": "El nombre, la moneda y los datos aparecen en el formulario."
+        },
+        {
+          "lead": "Elija su cuenta contable,",
+          "rest": "o deje que cree una propia. Agregue un saldo mínimo y lo que está restringido, si quiere.",
+          "see": "La cuenta contable, el saldo mínimo y el monto restringido aparecen en el formulario."
+        },
+        {
+          "lead": "Pulse Agregar cuenta.",
+          "rest": "Su tarjeta muestra lo disponible, el saldo contable y lo último que dijo el banco.",
+          "see": "La tarjeta de la cuenta muestra lo disponible, el saldo contable y lo último que dijo el banco."
+        }
+      ],
+      "tips": [
+        "Lo disponible es el saldo contable, menos lo restringido y lo que está por salir.",
+        "Un cambio en el monto restringido o en el mínimo necesita un motivo, y queda en el registro de auditoría."
+      ]
+    },
+    {
+      "slug": "move-money-between-accounts",
+      "title": "Mueva dinero entre sus propias cuentas",
+      "summary": "Mueva dinero entre bancos, deposite efectivo en el banco o retírelo, y confirme cada lado con su estado de cuenta.",
+      "page": "/finance/transfers",
+      "steps": [
+        {
+          "lead": "Pulse Nueva transferencia",
+          "rest": "en Transferencias y elija el tipo.",
+          "see": "Se abre el formulario de una transferencia nueva.",
+          "picture": "banking-move-money-between-accounts"
+        },
+        {
+          "lead": "Elija las cuentas de la que sale y a la que llega,",
+          "rest": "el monto y la comisión del banco, si la hay. Entre monedas distintas, indique lo que llega.",
+          "see": "Las dos cuentas, el monto y la comisión aparecen en el formulario. Entre monedas distintas, también aparece lo que llega."
+        },
+        {
+          "lead": "Pulse Solicitar la transferencia.",
+          "rest": "Donde una política lo exija, primero un aprobador dice que sí.",
+          "see": "La transferencia queda solicitada. Donde una política lo exija, espera a un aprobador."
+        },
+        {
+          "lead": "Elija Enviarla",
+          "rest": "cuando el banco la tenga, con la referencia del banco. El dinero pasa a efectivo en tránsito.",
+          "see": "La transferencia aparece como enviada, con la referencia del banco, y el dinero está en efectivo en tránsito."
+        },
+        {
+          "lead": "Elija Ya llegó",
+          "rest": "cuando llegue a la otra cuenta, y Su salida ya está en el estado de cuenta cuando el banco la muestre.",
+          "see": "La transferencia aparece como llegada y después como en el estado de cuenta."
+        }
+      ],
+      "tips": [
+        "Una transferencia nunca se cuenta como dinero que entra o sale.",
+        "¿Falló antes de llegar? Márquela como fallida y el dinero vuelve a la cuenta de la que salió."
+      ]
+    },
+    {
+      "slug": "import-a-bank-statement",
+      "title": "Importe un estado de cuenta bancario",
+      "summary": "Cargue el archivo de su banco, compruebe que cuadra y agregue solo las líneas que son nuevas.",
+      "page": "/finance/statements",
+      "steps": [
+        {
+          "lead": "Pulse Importar un estado de cuenta",
+          "rest": "y elija la cuenta y el archivo del banco.",
+          "see": "Se abre la importación con la cuenta y el archivo elegidos."
+        },
+        {
+          "lead": "Si es un archivo de hoja de cálculo, elija su mapeo de columnas,",
+          "rest": "o pulse Agregar un mapeo de columnas e indique qué columna tiene la fecha, la descripción y los montos.",
+          "see": "El mapeo de columnas muestra qué columna tiene la fecha, la descripción y los montos."
+        },
+        {
+          "lead": "Revise la vista previa.",
+          "rest": "Muestra las líneas, cuáles son nuevas, los saldos y si cuadra.",
+          "see": "La vista previa enumera las líneas, cuáles son nuevas, los saldos y si cuadra."
+        },
+        {
+          "lead": "Pulse Importar las líneas.",
+          "rest": "Las líneas que ya se trajeron se dejan fuera, así que un archivo que se traslapa no causa problemas.",
+          "see": "Las líneas nuevas se traen y esperan a conciliarse. Las que ya estaban se dejan fuera."
+        }
+      ],
+      "tips": [
+        "Si el archivo no trae saldo final, cópielo del estado de cuenta del banco cuando se le pida."
+      ],
+      "related": [
+        "reconcile-a-bank-account"
+      ]
+    },
+    {
+      "slug": "reconcile-a-bank-account",
+      "title": "Concilie una cuenta bancaria",
+      "summary": "Compare el estado de cuenta con la contabilidad línea por línea, resuelva lo que difiere y haga que otra persona lo apruebe.",
+      "page": "/finance/reconciliation",
+      "before": [
+        "Primero importe el estado de cuenta, en Estados de cuenta."
+      ],
+      "steps": [
+        {
+          "lead": "Pulse Conciliar una cuenta,",
+          "rest": "elija la cuenta y el último día del estado de cuenta. En la primera, indique el inicio y el saldo inicial.",
+          "see": "Se abre el formulario de conciliación.",
+          "picture": "banking-reconcile-a-bank-account"
+        },
+        {
+          "lead": "Pulse Iniciar y concilie por regla.",
+          "rest": "Las líneas con la misma referencia, monto y fecha se concilian automáticamente.",
+          "see": "Las líneas con la misma referencia, monto y fecha aparecen conciliadas."
+        },
+        {
+          "lead": "Concilie el resto a mano.",
+          "rest": "En Por conciliar, elija líneas del estado de cuenta y asientos de la contabilidad lado a lado y pulse Conciliar lo seleccionado, con el motivo.",
+          "see": "Las líneas conciliadas salen de Por conciliar."
+        },
+        {
+          "lead": "Pulse Buscar excepciones y resuelva cada una:",
+          "rest": "contabilice un ajuste, como las comisiones bancarias, regístrela como dinero por identificar, o márquela como diferencia temporal o aceptada.",
+          "see": "Cada excepción aparece en la lista hasta que la resuelva."
+        },
+        {
+          "lead": "Pulse Enviar a aprobación",
+          "rest": "cuando la diferencia sea cero. Otra persona pulsa Aprobar y bloquear, y la cuenta queda bloqueada hasta ese día inclusive.",
+          "see": "La conciliación aparece como enviada. Cuando otra persona la aprueba, la cuenta queda bloqueada hasta ese día inclusive."
+        }
+      ],
+      "tips": [
+        "Reábrala, con un motivo, para cambiar algo. El bloqueo se quita con ella.",
+        "Descargue el reporte para sus registros."
+      ]
+    }
+  ]
+}

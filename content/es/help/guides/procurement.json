@@ -1,0 +1,361 @@
+{
+  "kind": "help-module",
+  "module": "procurement",
+  "sources": [
+    "commerce-api/documentation/PROCUREMENT.md",
+    "commerce-web/src/app/features/procurement/presentation",
+    "commerce-api/src/modules/support/guide/guide-articles.ts"
+  ],
+  "intro": "Las compras, desde que alguien pide algo hasta que la mercancía está en su estante: requisiciones, solicitudes de cotización, órdenes de compra, recepciones de mercancía, inspecciones y devoluciones. Cada paso es un documento aparte; uno posterior puede partir de uno anterior, o valerse por sí solo.",
+  "start": [
+    "Agregue los proveedores a los que compra en Comprar › Proveedores, con sus condiciones.",
+    "Cree una requisición con lo que se necesita y envíela a aprobación.",
+    "Convierta la requisición aprobada en una orden de compra y envíela al proveedor.",
+    "Reciba la mercancía contra la orden cuando llegue. Entra al inventario cuando se aprueba la recepción."
+  ],
+  "articles": [
+    {
+      "slug": "ask-to-buy-something",
+      "title": "Pedir que se compre algo",
+      "summary": "Cree una requisición con lo que se necesita, dónde y más o menos cuánto cuesta. No se ordena nada hasta que alguien la apruebe.",
+      "page": "/procurement/requisitions",
+      "steps": [
+        {
+          "lead": "Pulse Nueva requisición",
+          "rest": "en Requisiciones.",
+          "see": "Se abre el formulario de la requisición.",
+          "picture": "procurement-ask-to-buy-something"
+        },
+        {
+          "lead": "Diga para qué es:",
+          "rest": "la ubicación donde se quiere la mercancía y la moneda.",
+          "see": "La ubicación y la moneda aparecen arriba."
+        },
+        {
+          "lead": "Agregue lo que se quiere,",
+          "rest": "con cantidades y un precio estimado en cada línea. Nombre un proveedor preferido si tiene uno.",
+          "see": "Cada línea muestra su cantidad y su precio estimado."
+        },
+        {
+          "lead": "Pulse Guardar y enviar a aprobación.",
+          "rest": "O pulse Guardar borrador para terminarla después.",
+          "see": "La requisición se envía a aprobación, o queda como borrador para terminarla después."
+        },
+        {
+          "lead": "Una vez aprobada,",
+          "rest": "pulse Pedir cotizaciones para conseguir precios, o Crear una orden para comprar de inmediato.",
+          "see": "Desde la requisición aprobada se abre una solicitud de cotización o una orden de compra."
+        }
+      ],
+      "tips": [
+        "Sin política de aprobación y con más de una persona en la organización, la aprueba alguien distinto de quien la pidió.",
+        "Una requisición solo se puede cambiar mientras es un borrador."
+      ],
+      "related": [
+        "get-quotes-from-suppliers",
+        "make-a-purchase-order"
+      ]
+    },
+    {
+      "slug": "get-quotes-from-suppliers",
+      "title": "Conseguir cotizaciones de proveedores y elegir una",
+      "summary": "Pida a varios proveedores que coticen los mismos artículos, compare sus cotizaciones lado a lado y adjudique una. Luego se crea la orden para ese proveedor.",
+      "page": "/procurement/rfqs",
+      "steps": [
+        {
+          "lead": "Pulse Nueva solicitud de cotización,",
+          "rest": "o Pedir cotizaciones en una requisición aprobada.",
+          "see": "Se abre el formulario de la solicitud, completado desde la requisición cuando parte de ahí.",
+          "picture": "procurement-get-quotes-from-suppliers"
+        },
+        {
+          "lead": "Póngale un título,",
+          "rest": "la ubicación donde se quiere la mercancía, la fecha límite de las cotizaciones y lo que los proveedores deben cotizar. Pulse Guardar borrador.",
+          "see": "La solicitud queda guardada como borrador."
+        },
+        {
+          "lead": "Pulse Enviar a aprobación.",
+          "rest": "Sin política de aprobación, se aprueba de inmediato.",
+          "see": "La solicitud aparece como aprobada. Con una política de aprobación, primero espera a su aprobador."
+        },
+        {
+          "lead": "Pulse Enviar a proveedores.",
+          "rest": "En Proveedores consultados, elija a cada proveedor y pulse Consultarlos. Cada uno recibe un link propio.",
+          "see": "Cada proveedor consultado aparece en Proveedores consultados, con un link propio."
+        },
+        {
+          "lead": "Pulse Ingresar su cotización",
+          "rest": "cuando un proveedor envíe precios por correo o por teléfono: un precio por cada artículo, cuánto tarda en entregar y sus condiciones de pago.",
+          "see": "La cotización aparece con los precios del proveedor, su plazo de entrega y sus condiciones de pago."
+        },
+        {
+          "lead": "Compare las cotizaciones.",
+          "rest": "Comparar cotizaciones muestra el precio de cada proveedor por artículo, el más bajo y el más alto, y cómo se compara cada uno con lo que pagó la última vez.",
+          "see": "Comparar cotizaciones muestra el precio de cada proveedor por artículo, con el más bajo y el más alto marcados."
+        },
+        {
+          "lead": "Pulse Elegir",
+          "rest": "en la cotización que quiere, y luego Adjudicar. Si no es la más baja, diga por qué. Las demás cotizaciones se descartan.",
+          "see": "La cotización elegida queda adjudicada y las demás se descartan."
+        },
+        {
+          "lead": "Pulse Crear la orden.",
+          "rest": "Se abre una orden de compra para ese proveedor, con sus precios.",
+          "see": "Se abre una orden de compra para ese proveedor, con sus precios."
+        }
+      ],
+      "tips": [
+        "Preseleccione las cotizaciones que le gustan antes de elegir una.",
+        "Si ninguna cotización le conviene, pulse Cerrar sin adjudicar.",
+        "El motivo de una adjudicación admite formato y permite @mencionar a un colega. Vea “Escriba una nota” en la guía de Bandeja de entrada."
+      ],
+      "related": [
+        "ask-to-buy-something",
+        "make-a-purchase-order"
+      ]
+    },
+    {
+      "slug": "make-a-purchase-order",
+      "title": "Hacer un pedido a un proveedor",
+      "summary": "Cree la orden de compra, envíela al proveedor y siga lo que ya llegó y lo que va atrasado.",
+      "page": "/procurement/orders",
+      "steps": [
+        {
+          "lead": "Pulse Nueva orden de compra,",
+          "rest": "o Crear una orden en una requisición aprobada.",
+          "see": "Se abre el formulario de la orden, completado desde la requisición cuando parte de ahí.",
+          "picture": "procurement-make-a-purchase-order"
+        },
+        {
+          "lead": "Elija al proveedor",
+          "rest": "y la ubicación donde se recibe la mercancía.",
+          "see": "El proveedor y la ubicación aparecen arriba."
+        },
+        {
+          "lead": "Fije las fechas y el dinero:",
+          "rest": "fecha del pedido, fecha esperada y moneda.",
+          "see": "Las fechas y la moneda aparecen en la orden."
+        },
+        {
+          "lead": "Agregue lo que va a comprar.",
+          "rest": "Cada línea muestra el precio de lista del proveedor y lo que su configuración le permite cambiar.",
+          "see": "Cada línea muestra el precio de lista del proveedor."
+        },
+        {
+          "lead": "Pulse Guardar y enviar.",
+          "rest": "Con una política de aprobación, o una segunda persona que la apruebe, primero espera aprobación. Una vez aprobada, se envía.",
+          "see": "La orden queda guardada. Con una política de aprobación, primero espera aprobación, y una vez aprobada se envía."
+        },
+        {
+          "lead": "Compártala con el proveedor",
+          "rest": "como PDF, por correo o como link.",
+          "see": "El proveedor tiene la orden como PDF, como correo o como link."
+        }
+      ],
+      "after": "La orden muestra, línea por línea, lo que se ha recibido, facturado y lo que falta por llegar. Una orden que sigue esperando mercancía después de su fecha esperada aparece como atrasada.",
+      "tips": [
+        "Haga una copia de una orden que hace con frecuencia, desde el menú de la orden.",
+        "Cierre una orden cuando ya no vaya a llegar nada más; cancélela si nunca debió salir."
+      ],
+      "related": [
+        "receive-goods",
+        "get-quotes-from-suppliers"
+      ]
+    },
+    {
+      "slug": "receive-goods",
+      "title": "Recibir mercancía de un proveedor",
+      "summary": "Cuente lo que llegó contra la orden. La mercancía entra al inventario cuando se aprueba la recepción, y de ahí puede seguir la factura.",
+      "page": "/procurement/grns",
+      "steps": [
+        {
+          "lead": "Pulse Recibir mercancía",
+          "rest": "en la orden, o en Recepción de mercancía para la que llegó sin orden, donde su configuración lo permita.",
+          "see": "Se abre el formulario de la recepción, completado desde la orden cuando parte de ahí.",
+          "picture": "procurement-receive-goods"
+        },
+        {
+          "lead": "Diga quién entregó y adónde:",
+          "rest": "la ubicación donde se recibió, el día, quién recibió la entrega y el número de la nota de entrega.",
+          "see": "Los datos de la entrega aparecen en la recepción."
+        },
+        {
+          "lead": "Ingrese lo que llegó.",
+          "rest": "Cuente cada línea en cualquier unidad del artículo, como cajas o unidades. Agregue un lote o una fecha de caducidad donde el artículo la necesite.",
+          "see": "Cada línea muestra la cantidad contada."
+        },
+        {
+          "lead": "Diga cuántas son para uso,",
+          "rest": "si parte de lo que llegó va a convertirse en activos. Aparece una fila por cada una de esas unidades para indicar su número de serie, etiqueta, ubicación, responsable y condición. El resto queda en el inventario.",
+          "see": "Aparece una fila por cada unidad para uso, para su número de serie, etiqueta, ubicación, responsable y condición."
+        },
+        {
+          "lead": "Pulse Guardar y recibir.",
+          "rest": "No se cuenta nada en el inventario hasta que lo haga. Con una política de aprobación, espera a un aprobador.",
+          "see": "La recepción queda guardada. Con una política de aprobación, espera a un aprobador."
+        },
+        {
+          "lead": "Una vez aprobada,",
+          "rest": "la mercancía está en el inventario y la orden la muestra como recibida. Las unidades para uso entran en servicio como activos, y la línea dice, por ejemplo, 10 recibidas · 3 puestas en servicio · 7 al inventario. Pulse Facturar para registrar la factura del proveedor.",
+          "see": "La orden muestra la mercancía como recibida, y una línea dice, por ejemplo, 10 recibidas · 3 puestas en servicio · 7 al inventario."
+        }
+      ],
+      "tips": [
+        "No puede recibir más de lo que pidió la orden, más allá de la tolerancia de su configuración.",
+        "La pestaña Sin facturar lista las recepciones que aún esperan la factura del proveedor.",
+        "El cuadro Para uso solo lo ven quienes pueden poner mercancía en servicio. Una unidad que todavía no se puede poner en servicio, como un número de serie que ya está registrado, queda en Listos para puesta en servicio en Activos.",
+        "Las observaciones admiten negrita, listas y links, permiten @mencionar a un colega o un registro, y pueden llevar imágenes. Vea “Escriba una nota” en la guía de Bandeja de entrada."
+      ],
+      "related": [
+        "check-goods-that-arrived",
+        "return-goods-to-a-supplier",
+        "add-landed-costs"
+      ]
+    },
+    {
+      "slug": "add-landed-costs",
+      "title": "Sumar flete, aranceles y despacho al costo de la mercancía",
+      "summary": "Cargue el costo de traer la mercancía sobre la mercancía misma: estímelo el día que llega y deje que la factura del proveedor lo corrija.",
+      "page": "/procurement/grns",
+      "steps": [
+        {
+          "lead": "Abra la recepción",
+          "rest": "desde Recepción de mercancía y elija su pestaña Costos en destino.",
+          "see": "La pestaña lista las estimaciones de la recepción, las abiertas primero."
+        },
+        {
+          "lead": "Pulse Agregar un costo en destino",
+          "rest": "e indique si es una estimación o lo que realmente costó.",
+          "see": "Se abre el panel lateral."
+        },
+        {
+          "lead": "Elija una plantilla de cargo,",
+          "rest": "como una parte del valor de la mercancía o una tarifa por kg, o escriba el cargo: para qué es, el monto y su moneda.",
+          "see": "El cargo aparece en el panel lateral."
+        },
+        {
+          "lead": "Diga cómo repartirlo:",
+          "rest": "por valor, por cantidad, por peso o por volumen. El peso y el volumen necesitan el peso o el tamaño de cada artículo.",
+          "see": "La forma de reparto aparece en el panel lateral."
+        },
+        {
+          "lead": "Pulse Vista previa",
+          "rest": "para ver lo que toma cada línea, y cuánto va al costo de ventas por la mercancía ya vendida.",
+          "see": "Una tabla muestra la parte de cada línea. Todavía no se guarda nada."
+        },
+        {
+          "lead": "Pulse Aplicar la estimación,",
+          "rest": "o Aplicarlo si es un costo real. El costo se carga a la mercancía.",
+          "see": "Una estimación aparece en la pestaña como A la espera de la factura."
+        },
+        {
+          "lead": "Cuando llegue la factura,",
+          "rest": "regístrela en Facturas de proveedor, aplique su línea a la recepción y elija la estimación de la que es la factura. Solo se aplica la diferencia.",
+          "see": "La estimación muestra el monto real y la diferencia."
+        }
+      ],
+      "tips": [
+        "Las plantillas de cargo se guardan en Plantillas de cargo, en la misma pestaña. Pulse Archivar cuando deje de usar una, y Usar de nuevo para recuperarla.",
+        "Una factura que se lleva fuera de compras igual puede saldar una estimación: pulse Ajustar al real en la estimación e ingrese lo que realmente costó.",
+        "Cancelar la factura reabre su estimación y quita la diferencia del costo de la mercancía."
+      ],
+      "related": [
+        "receive-goods"
+      ]
+    },
+    {
+      "slug": "check-goods-that-arrived",
+      "title": "Revisar la calidad de la mercancía que llegó",
+      "summary": "Inspeccione una recepción aprobada, registre lo que pasó y lo que falló, y diga qué pasa con la mercancía rechazada.",
+      "page": "/procurement/inspections",
+      "steps": [
+        {
+          "lead": "Pulse Inspeccionar mercancía",
+          "rest": " en Inspecciones, o Inspeccionar en una recepción aprobada.",
+          "see": "Se abre la inspección de la recepción.",
+          "picture": "procurement-check-goods-that-arrived"
+        },
+        {
+          "lead": "Diga cuántas unidades de cada artículo inspeccionó",
+          "rest": "y cuántas rechazó.",
+          "see": "Las cantidades inspeccionadas y rechazadas aparecen por artículo."
+        },
+        {
+          "lead": "Para la mercancía rechazada, elija qué pasa con ella",
+          "rest": "(devolución, reproceso, merma o cuarentena) y por qué.",
+          "see": "Cada línea rechazada muestra qué pasa con ella, y por qué."
+        },
+        {
+          "lead": "Pulse Guardar y completar.",
+          "rest": "Una vez completa, es definitiva.",
+          "see": "La inspección aparece como completa y ya no se puede cambiar."
+        },
+        {
+          "lead": "Pulse Devolver mercancía rechazada",
+          "rest": "para enviarla de vuelta. La devolución se completa con las líneas rechazadas.",
+          "see": "Se abre la devolución, completada con las líneas rechazadas."
+        }
+      ],
+      "tips": [
+        "Una inspección no mueve inventario: lo que se recibió ya está en el inventario. La mercancía rechazada sale con una devolución a proveedor, o con un ajuste de inventario si es merma.",
+        "El motivo por el que se rechaza una entrega admite formato y puede llevar imágenes. Vea “Escriba una nota” en la guía de Bandeja de entrada."
+      ],
+      "related": [
+        "receive-goods",
+        "return-goods-to-a-supplier"
+      ]
+    },
+    {
+      "slug": "return-goods-to-a-supplier",
+      "title": "Devolver mercancía a un proveedor",
+      "summary": "Cree una devolución con el motivo y, una vez aprobada, envíe una nota de débito para pedir su crédito.",
+      "page": "/procurement/returns",
+      "steps": [
+        {
+          "lead": "Pulse Devolver mercancía",
+          "rest": "en la recepción, o Devolver mercancía en Devoluciones a proveedores.",
+          "see": "Se abre el formulario de la devolución.",
+          "picture": "procurement-return-goods-to-a-supplier"
+        },
+        {
+          "lead": "Elija lo que se devuelve",
+          "rest": "y cuánto. No puede devolver más de lo que llegó en la recepción.",
+          "see": "Cada línea muestra cuántas unidades se devuelven, nunca más de las que llegaron en la recepción."
+        },
+        {
+          "lead": "Indique el motivo.",
+          "rest": "Se imprime en la nota de devolución que lleva el chofer.",
+          "see": "El motivo aparece en la nota de devolución."
+        },
+        {
+          "lead": "Pulse Enviar a aprobación.",
+          "rest": "El inventario solo cambia cuando se aprueba la devolución. Entonces la mercancía sale del inventario, al costo que tuvo en la recepción.",
+          "see": "La devolución espera aprobación. El inventario cambia solo cuando se aprueba."
+        },
+        {
+          "lead": "Pulse Crear una nota de débito",
+          "rest": "en la devolución aprobada. Lista lo que se devolvió, al costo, con IVA.",
+          "see": "Se abre la nota de débito, con lo que se devolvió, al costo, con IVA."
+        },
+        {
+          "lead": "Pulse Enviar",
+          "rest": "en la nota de débito. El proveedor la recibe por correo, con la nota de devolución si la marca.",
+          "see": "El proveedor recibe la nota de débito por correo."
+        },
+        {
+          "lead": "Pulse Vincular su nota de crédito",
+          "rest": "cuando llegue. Cuando sus notas de crédito la cubren, la nota de débito y la devolución aparecen como acreditadas.",
+          "see": "Cuando sus notas de crédito la cubren, la nota de débito y la devolución aparecen como acreditadas."
+        }
+      ],
+      "tips": [
+        "Una nota de débito no contabiliza nada. Lo que reduce lo que usted le debe es su nota de crédito, registrada en Finanzas › Contabilidad › Ajustes.",
+        "El motivo admite formato en pantalla como cualquier nota, y permite @mencionar a un colega o un registro. Vea “Escriba una nota” en la guía de Bandeja de entrada."
+      ],
+      "related": [
+        "check-goods-that-arrived",
+        "receive-goods"
+      ]
+    }
+  ]
+}
