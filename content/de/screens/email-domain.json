@@ -1,0 +1,28 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Die eigene Domain eines Unternehmens wird mit der E-Mail von Clafina verbunden. Vier Einträge bestehen die Prüfung, einer fehlt noch, und die Domain geht live, sobald alle erforderlichen Einträge bestehen.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Lagos" },
+  "nav": [
+    { "label": "E-Mail", "items": [{ "label": "Postfächer" }, { "label": "Aliasse" }, { "label": "Domains", "active": true }, { "label": "Richtlinien" }, { "label": "Prüfprotokoll" }] }
+  ],
+  "title": "brightharbour.example",
+  "subtitle": "Veröffentlichen Sie diese Einträge dort, wo Ihre Domain verwaltet wird, und klicken Sie dann auf Prüfen.",
+  "actions": [{ "label": "Alle Einträge kopieren" }, { "label": "Prüfen", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Domain hinzufügen", "Einträge veröffentlichen", "Prüfen", "Live"], "current": 2 },
+    { "type": "table", "title": "Einträge", "columns": [{ "label": "Eintrag" }, { "label": "Wozu er dient" }, { "label": "Nötig" }, { "label": "Prüfung" }], "rows": [
+      ["TXT _commerce-mail", "Belegt, dass die Domain Ihnen gehört", "Pflicht", { "pill": "good", "text": "Gefunden" }],
+      ["MX", "E-Mails an die Domain kommen in Ihre Postfächer", "Pflicht", { "pill": "good", "text": "Gefunden" }],
+      ["TXT (SPF)", "Empfänger vertrauen den Servern, die für Sie senden", "Pflicht", { "pill": "good", "text": "Gefunden" }],
+      ["TXT (DKIM)", "Jede gesendete Nachricht wird signiert", "Pflicht", { "pill": "good", "text": "Gefunden" }],
+      ["TXT _dmarc", "Sagt Empfängern, was mit fehlgeschlagenen E-Mails geschehen soll", "Pflicht", { "pill": "bad", "text": "Fehlt" }],
+      ["CNAME autoconfig", "Mail-Apps richten sich selbst ein", "Empfohlen", { "pill": "warn", "text": "Nicht angelegt" }]
+    ] },
+    { "type": "attention", "title": "Noch ein erforderlicher Eintrag", "items": [
+      { "tone": "warn", "icon": "alert", "title": "DMARC-Eintrag hinzufügen, dann auf Prüfen klicken", "body": "Die Domain geht live, wenn jeder erforderliche Eintrag besteht, damit schon Ihre ersten Nachrichten zuverlässig in den Posteingängen ankommen.", "action": "Eintrag anzeigen" }
+    ] }
+  ]
+}

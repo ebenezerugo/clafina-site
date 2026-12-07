@@ -1,0 +1,49 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Das Produktions-Dashboard eines Lebensmittelwerks, mit OEE und ihren drei Teilen, Ausbringung, Ausschuss, Engpässen und dem Ort, an dem Zeit verloren ging.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Werk Ikeja" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Aufträge, Produkte, Maschinen suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard", "active": true }, { "label": "Posteingang", "badge": "6" }] },
+    { "label": "Fertigung", "items": [{ "label": "Fertigungsaufträge" }, { "label": "Arbeitsaufträge" }, { "label": "Materialien" }, { "label": "Zeitplan" }, { "label": "Produktionshalle" }, { "label": "Maschinen" }, { "label": "Qualität" }] }
+  ],
+  "title": "Produktions-Dashboard",
+  "subtitle": "Wie die Produktion läuft: wie gut die Linien genutzt werden, was verspätet ist und was fehlt. Letzte 30 Tage gegen die 30 Tage davor.",
+  "actions": [{ "label": "Neuer Fertigungsauftrag", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "Verfügbarkeit", "value": "91%", "change": { "tone": "good", "text": "2 Pkt. besser", "dir": "up" }, "note": "Laufzeit ÷ (Laufzeit + ungeplante Stopps)" },
+      { "icon": "chart", "label": "Leistung", "value": "92%", "change": { "tone": "good", "text": "1 Pkt. besser", "dir": "up" }, "note": "Vorgabeminuten der gefertigten Einheiten ÷ Laufzeit" },
+      { "icon": "check", "label": "Gutteilquote", "value": "98%", "change": { "tone": "good", "text": "0,4 Pkt. besser", "dir": "up" }, "note": "Gutteile ÷ (Gutteile + Ausschuss)" },
+      { "icon": "up", "label": "OEE", "value": "82%", "change": { "tone": "good", "text": "3 Pkt. besser", "dir": "up" }, "note": "91% × 92% × 98%" }
+    ] },
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Ausbringung", "value": "18.420 Gutteile", "change": { "tone": "good", "text": "8 % mehr", "dir": "up" } },
+      { "icon": "down", "label": "Ausschussquote", "value": "2.0%", "change": { "tone": "good", "text": "0,4 Punkte niedriger", "dir": "down" }, "note": "380 Ausschuss ÷ 18.800 gefertigt" },
+      { "icon": "alert", "label": "Aufträge über Termin", "value": "3", "change": { "tone": "bad", "text": "Verspätet" }, "note": "Von 12 laufenden Aufträgen" },
+      { "icon": "table", "label": "Maschinen außer Betrieb", "value": "2", "note": "1 mit Störung, 1 in Wartung" }
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "attention", "title": "Wo die Produktion gerade feststeckt", "items": [
+        { "tone": "bad", "icon": "alert", "title": "Abfüller FL-01 ist um 07:40 ausgefallen", "body": "Erdnussöl 1 l auf Abfülllinie 1 steht. WO-2026-0148 wartet darauf, und PRO-2026-0061 wird vielleicht erst einen Tag nach dem 23. Okt. fertig.", "action": "Maschine öffnen" },
+        { "tone": "warn", "icon": "box", "title": "3 Fertigungsaufträgen fehlt Material", "body": "Tomatenmark braucht 3.000 Konservendosen; keine sind reserviert und keine bestellt.", "action": "Fehlmengen ansehen" },
+        { "tone": "warn", "icon": "clock", "title": "PRO-2026-0058 Pfeffermischung 200 g ist 3 Tage verspätet", "body": "Fällig war der 16. Okt. Jetzt wird die Fertigstellung am 20. Okt. erwartet.", "action": "Auftrag öffnen" }
+      ] },
+      { "type": "table", "title": "Wo Zeit verloren ging: 25,5 Std. Stillstand, 18,5 Std. ungeplant", "columns": [{ "label": "Grund" }, { "label": "Stunden", "numeric": true }, { "label": "Art" }], "rows": [
+        ["Störungen", "11 Std.", { "pill": "bad", "text": "Ungeplant" }],
+        ["Umrüsten zwischen Produkten", "7 Std.", { "pill": "neutral", "text": "Geplant" }],
+        ["Warten auf Material", "5 Std.", { "pill": "bad", "text": "Ungeplant" }],
+        ["Kein Bediener", "2,5 Std.", { "pill": "bad", "text": "Ungeplant" }]
+      ] }
+    ] },
+    { "type": "kv", "title": "In der Halle", "items": [
+      { "label": "Laufende Aufträge", "value": "12, noch nicht abgeschlossen" },
+      { "label": "Arbeitsaufträge in Arbeit", "value": "7" },
+      { "label": "Freigegeben, kein Bediener hat begonnen", "value": "4" }
+    ] }
+  ]
+}

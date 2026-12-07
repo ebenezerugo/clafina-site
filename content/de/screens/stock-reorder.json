@@ -1,0 +1,37 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Meldebestände für jeden Artikel an jedem Standort, die kritischsten zuerst, mit Reichweite und Bestellmenge.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Hauptgeschäft" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Produkte, Standorte, Inventuren suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "9" }] },
+    { "label": "Bestand", "items": [{ "label": "Bestand" }, { "label": "Umlagerungen" }, { "label": "Meldebestände", "badge": "6", "active": true }, { "label": "Inventuren" }, { "label": "Produkte" }, { "label": "Maßeinheiten" }] }
+  ],
+  "title": "Meldebestände",
+  "subtitle": "Auf welchem Niveau jeder Artikel an jedem Standort gehalten wird, wo er steht und was zu bestellen ist.",
+  "actions": [{ "label": "Exportieren" }, { "label": "Bedarf bestellen", "primary": true, "icon": "cart" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "alert", "label": "Braucht Aufmerksamkeit", "value": "6", "change": { "tone": "bad", "text": "1 nicht vorrätig" } },
+      { "icon": "down", "label": "Unter Mindest- oder Sicherheitsbestand", "value": "2" },
+      { "icon": "cart", "label": "Am Meldebestand", "value": "3" },
+      { "icon": "check", "label": "In Ordnung", "value": "168", "note": "4 Artikel ohne Bestandsgrenzen" }
+    ] },
+    { "type": "table", "title": "Kritischste zuerst. Für jeden Artikel an jedem Standort gibt es Grenzen.", "columns": [{ "label": "Artikel und Standort" }, { "label": "Bestand", "numeric": true }, { "label": "Grenzen" }, { "label": "Lage" }, { "label": "Reichweite" }, { "label": "Bestellen", "numeric": true }], "rows": [
+      ["Pflanzenöl 1 l · Laden Market Road · Klasse B", "0", "Min. 10 · Sicherh. 20 · Melde 30", { "pill": "bad", "text": "Nicht vorrätig" }, "Ausverkauft", "60"],
+      ["Badeseife 150 g · Hauptgeschäft · Klasse B", "9", "Min. 10 · Sicherh. 12 · Melde 15", { "pill": "bad", "text": "Unter Mindestbestand" }, "3 Tage", "42"],
+      ["Pflanzenöl 5 l · Hauptgeschäft · Klasse B", "14", "Min. 10 · Sicherh. 15 · Melde 20", { "pill": "warn", "text": "Unter Sicherheitsbestand" }, "7 Tage", "56"],
+      ["Grieß 1 kg · Hauptgeschäft · Klasse B", "18", "Min. 10 · Sicherh. 15 · Melde 20", { "pill": "warn", "text": "Am Meldebestand" }, "4 Tage", "52"],
+      ["Kristallzucker 50 kg · Hauptgeschäft · Klasse A", "22", "Min. 10 · Sicherh. 18 · Melde 25", { "pill": "warn", "text": "Am Meldebestand" }, "5 Tage", "40"],
+      ["Milchpulver 400 g · Hauptgeschäft · Klasse A", "38 (+60 unterwegs)", "Min. 20 · Sicherh. 30 · Melde 40", { "pill": "warn", "text": "Am Meldebestand" }, "3 Tage", "142"],
+      ["Kakaogetränk 400 g · Hauptgeschäft · Klasse A", "44", "Min. 15 · Sicherh. 22 · Melde 30", { "pill": "good", "text": "In Ordnung" }, "9 Tage", "Nicht nötig"]
+    ] },
+    { "type": "attention", "title": "So wird gezählt", "items": [
+      { "tone": "info", "icon": "clock", "title": "Bestand unterwegs zählt mit, ist aber nicht verfügbar", "body": "Bestand, der zwischen Standorten unterwegs ist, wird bei den Grenzen berücksichtigt, kann aber erst nach Ankunft verkauft werden.", "action": "Umlagerungen ansehen" }
+    ] }
+  ]
+}

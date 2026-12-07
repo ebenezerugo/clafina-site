@@ -1,0 +1,108 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/MCP_CATALOG.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Entwickler · Clafina",
+    "description": "Auf Clafina aufbauen: die API und ihre Schlüssel, was ein Schlüssel darf, Ratenlimits, Ereignisse und Webhooks sowie der MCP-Server für KI-Assistenten."
+  },
+  "hero": {
+    "eyebrow": "Entwickler",
+    "title": "Bauen Sie auf derselben Datenbasis auf, mit der Sie Ihr Unternehmen führen.",
+    "lede": "Alles, was ein Bildschirm in Clafina tut, läuft über die API. Ihre Skripte, Ihre Systeme und Ihre KI-Assistenten können sie ebenfalls nutzen, mit denselben Berechtigungen wie die Person, die sie verbindet."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "api",
+      "heading": "Die API",
+      "paragraphs": [
+        "Die API von Clafina ist dieselbe, die die eigenen Bildschirme nutzen: JSON über HTTPS, unter einem versionierten Pfad. Jedes Modul ist dabei, von Rechnungen und Bestand bis zu Lohnabrechnung und Projekten. Das meiste, was Sie auf einem Bildschirm tun können, kann also auch ein Skript.",
+        "Jeder Aufruf wird gegen die Berechtigung geprüft, die er braucht, in der Organisation, für die er handelt. Eine Ablehnung kommt in Worten zurück und nennt das Feld oder die Regel, so wie der Bildschirm sie zeigen würde."
+      ],
+      "list": [
+        "Anfragen, die Geld bewegen, nehmen einen Idempotenzschlüssel an, sodass eine Wiederholung die Arbeit nie doppelt ausführt.",
+        "Jeder Betrag trägt seine Währung."
+      ]
+    },
+    {
+      "id": "keys",
+      "heading": "API-Schlüssel",
+      "paragraphs": [
+        "Ein Schlüssel wird von einer Person erstellt, die die Einstellungen Ihrer Organisation verwaltet, unter Integrationen → API-Schlüssel. Geben Sie ihm einen Namen, die nötigen Berechtigungen und ein Ablaufdatum: nie, 30 oder 90 Tage oder ein Jahr.",
+        "Der Schlüssel wird einmal angezeigt. Wir speichern nur einen Hash davon, mit einem Hinweis auf seine letzten Zeichen, damit Sie Schlüssel unterscheiden können. Sie sehen, wann jeder zuletzt genutzt wurde und von wo.",
+        "Ein widerrufener Schlüssel ist sofort gesperrt. Zu jedem Schlüssel bleibt gespeichert, wer ihn widerrufen hat und wann."
+      ]
+    },
+    {
+      "id": "scopes",
+      "heading": "Was ein Schlüssel darf",
+      "paragraphs": [
+        "Ein Schlüssel handelt als die Person, die ihn erstellt hat, in dieser Organisation und nur mit den Berechtigungen, die er bekommen hat. Er kann nie mehr, als diese Person noch darf: Verlässt sie das Unternehmen oder verliert sie eine Rolle, verliert auch der Schlüssel sie.",
+        "Ein Schlüssel kommt nicht an das eigene Profil, das Passwort oder die Sitzungen einer Person, und er kann keine anderen Schlüssel erstellen oder verwalten.",
+        "Zusätzlich zu den Berechtigungen trägt jeder Schlüssel eine Richtlinie für KI-Werkzeuge: ob er nur lesen, auch Entwürfe anlegen oder auch Dinge bestätigen darf, die Menschen erreichen oder Geld bewegen; ob eine Bestätigung zuerst bei der Person erfragt, als Vorschlag gespeichert wird, den sie in Clafina bestätigt, oder einfach ausgeführt wird; und welche Module er nutzen darf."
+      ]
+    },
+    {
+      "id": "rate-limits",
+      "heading": "Ratenlimits",
+      "paragraphs": [
+        "Alles, was ohne Anmeldung offensteht, unterliegt Limits pro Adresse, damit niemand ein Passwort oder einen Code durch Ausprobieren aller Möglichkeiten erraten oder einen Posteingang überfluten kann. Auf Seiten, auf denen etwas erraten wird, zählen nur die falschen Antworten.",
+        "Der Kanalschlüssel eines Onlineshops hat ein eigenes Limit an Aufrufen pro Minute, das Sie für diesen Kanal festlegen können.",
+        "Ist ein Limit erreicht, lautet die Antwort 429, mit einem Retry-After-Header und einem Satz, der sagt, wie lange Sie warten sollen. Warten Sie so lange, und versuchen Sie es dann erneut."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Ereignisse und Webhooks",
+      "paragraphs": [
+        "Clafina kann Ihrem System melden, wenn etwas passiert: eine Rechnung wird erstellt, eine Zahlung geht ein, ein Kundenauftrag ändert seinen Status, ein Ticket wird geschlossen. Sie wählen die Ereignisse und geben eine HTTPS-Adresse an. Jedes Ereignis wird dorthin gesendet, signiert, und wiederholt, wenn Ihr System nicht antwortet.",
+        "Integrationsplattformen können sich auf dieselbe Weise mit einem API-Schlüssel anmelden: Sie lesen die Ereignistypen und Beispielereignisse und schalten dann einen Trigger ein und aus. Jedes Abonnement ist ein gewöhnlicher Webhook, den Ihre Admins sehen, testen, pausieren oder entfernen können.",
+        "Auf der Seite „Webhooks“ finden Sie die Ereignisse, wie Sie eine Signatur prüfen und wie Wiederholungen funktionieren."
+      ]
+    },
+    {
+      "id": "mcp",
+      "heading": "Der MCP-Server für KI-Assistenten",
+      "paragraphs": [
+        "Clafina betreibt einen Model-Context-Protocol-Server, sodass ein KI-Assistent, der MCP spricht, mit Ihrem Unternehmen arbeiten kann: überfällige Rechnungen nachschlagen, den Bestand prüfen, einen Angebotsentwurf erstellen, der nach Ihrer Preisliste kalkuliert ist.",
+        "Der Assistent meldet sich mit OAuth an. Sie geben ihn in Ihrem Browser frei, wählen die Organisation und haken an, was er darf. Nichts wird irgendwo eingefügt. Danach handelt er als Sie, innerhalb Ihrer Berechtigungen, weiter eingeschränkt durch das, was Sie angehakt haben, und bei jedem Aufruf erneut geprüft. Für ein Werkzeug ohne OAuth verwenden Sie einen API-Schlüssel mit einer Richtlinie.",
+        "Jedes Werkzeug ist als Lesen, Entwurf oder Bestätigen gekennzeichnet. Alles, was Menschen erreicht, Geld oder Bestand bewegt, in die Buchhaltung verbucht oder sich nicht rückgängig machen lässt, ist ein Bestätigen, und standardmäßig wird die Person gefragt, bevor es ausgeführt wird. Ein Assistent findet, was er braucht, indem er die Module durchgeht und nach Begriffen sucht, statt alle Werkzeuge auf einmal zu bekommen."
+      ],
+      "list": [
+        "Es wird immer nur aufgeführt, was der Aufrufer nutzen darf.",
+        "Sicherheitseinstellungen bleiben außen vor: Schlüssel, Agentenverbindungen, Einwilligungen, Support-Zugriff und Änderungen an Webhooks oder Zahlungsanbietern sind nie Werkzeuge.",
+        "Schreibende Werkzeuge nehmen einen Idempotenzschlüssel an, sodass eine Wiederholung die Arbeit nur einmal ausführt.",
+        "Lange Arbeiten melden ihren Fortschritt oder laufen als Aufgabe, die der Assistent abfragen kann.",
+        "Jeder Aufruf wird mit seinem Ergebnis in einen Prüfpfad geschrieben.",
+        "Unter Integrationen → Agentenverbindungen sehen und trennen Sie Ihre Assistenten, und Ihre Organisation kann Assistenten abschalten."
+      ]
+    },
+    {
+      "id": "single-sign-on",
+      "heading": "Single Sign-on",
+      "paragraphs": [
+        "Verbinden Sie Ihren Identitätsanbieter per OpenID Connect oder SAML 2.0 unter Integrationen. Weisen Sie jede E-Mail-Domain mit einem DNS-Eintrag nach; danach melden sich Mitglieder, deren E-Mail-Adresse in einer nachgewiesenen Domain liegt, über Ihren Anbieter an."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Loslegen",
+    "body": "Registrieren Sie sich für den Entwicklerzugang, oder lesen Sie, wie Webhooks funktionieren. Wenn sich ein Aufruf nicht wie erwartet verhält, schreiben Sie dem Support.",
+    "email": "support",
+    "routes": [
+      "developers-signup",
+      "developers-webhooks",
+      "product-integrations",
+      "help"
+    ]
+  }
+}

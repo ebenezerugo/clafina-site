@@ -1,0 +1,38 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Die Materialien, die die Produktion braucht, was für jeden Auftrag reserviert ist, was fehlt und was dagegen getan wird.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Hauptwerk" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Aufträge, Produkte, Maschinen suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "6" }] },
+    { "label": "Fertigung", "items": [{ "label": "Fertigungsaufträge" }, { "label": "Arbeitsaufträge" }, { "label": "Materialien", "active": true }, { "label": "Zeitplan" }, { "label": "Produktionshalle" }, { "label": "Qualität" }] }
+  ],
+  "title": "Materialien",
+  "subtitle": "Ob die Produktion hat, was sie braucht, und was unterwegs ist.",
+  "actions": [{ "label": "Neue Bedarfsanforderung", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "alert", "label": "Aufträge mit Fehlmenge", "value": "3", "change": { "tone": "bad", "text": "5 Arbeitsaufträge betroffen" } },
+      { "icon": "clock", "label": "Offene Anforderungen", "value": "4", "note": "Älteste 3 Tage" },
+      { "icon": "cart", "label": "Unterwegs", "value": { "money": 6800000 }, "note": "7 Bestellungen" },
+      { "icon": "down", "label": "Verspätete Lieferungen", "value": "2", "change": { "tone": "warn", "text": "2 Lieferanten" } }
+    ] },
+    { "type": "table", "title": "Was fehlt. Reserviert ist für einen Fertigungsauftrag zurückgelegt; Fehlmenge ist Bedarf minus reserviert.", "columns": [{ "label": "Material" }, { "label": "Bedarf", "numeric": true }, { "label": "Reserviert", "numeric": true }, { "label": "Fehlt", "numeric": true }, { "label": "Benötigt bis" }, { "label": "Was getan wird" }], "rows": [
+      ["Konservendose 400 g, lackiert", "3,000", "0", "3,000", "30. Okt.", { "pill": "bad", "text": "Nichts bestellt" }],
+      ["PET-Flasche 1 l, klar", "2,400", "1,900", "500", "23. Okt.", { "pill": "info", "text": "PO-2026-0418, fällig 21. Okt." }],
+      ["Getrockneter Pfeffer, gemahlen", "1.100 kg", "700 kg", "400 kg", "26. Okt.", { "pill": "warn", "text": "PR-2026-0204 freizugeben" }],
+      ["Deckel 38 mm, weiß", "5,000", "4,200", "800", "26. Okt.", { "pill": "bad", "text": "2 Tage verspätet" }],
+      ["Karton, 12 × 1 l", "200", "120", "80", "28. Okt.", { "pill": "info", "text": "PO-2026-0421, fällig 24. Okt." }]
+    ] },
+    { "type": "kv", "title": "Lieferanten nach Liefertreue: am oder vor dem zugesagten Tag, letzte 90 Tage", "items": [
+      { "label": "Clearline Plastics", "value": { "pill": "bad", "text": "62 %, zweimal verspätet" } },
+      { "label": "Tincraft Cans", "value": "78%" },
+      { "label": "Boxwell Packaging", "value": "94%" },
+      { "label": "Spice Road Traders", "value": "97%" }
+    ] }
+  ]
+}

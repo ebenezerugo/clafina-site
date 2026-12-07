@@ -1,0 +1,46 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Die Einstellungen für die Verbuchung, mit dem Ziel jeder Dokumentart und den abgelehnten Verbuchungen, weil einer Art noch kein Konto zugeordnet ist.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Hauptgeschäft" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Kunden, Rechnungen, Produkte suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "3" }] },
+    { "label": "Finanzen", "items": [{ "label": "Übersicht" }, { "label": "Kontenplan" }, { "label": "Buchungssätze" }, { "label": "Verbuchung", "active": true }, { "label": "Bank" }, { "label": "Berichte" }] }
+  ],
+  "title": "Verbuchung",
+  "subtitle": "Wohin der Buchungssatz jedes Dokuments geht, und was das Hauptbuch noch nicht erreicht hat.",
+  "actions": [{ "label": "Eröffnungssalden übernehmen", "primary": true }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "table", "label": "Verbuchungskonten", "value": "62 Arten", "change": { "tone": "warn", "text": "3 brauchen ein Konto" } },
+      { "icon": "alert", "label": "Nicht im Hauptbuch", "value": "2", "change": { "tone": "bad", "text": "Von der Buchhaltung abgelehnt" } },
+      { "icon": "check", "label": "Vor der Verbuchung", "value": "Nichts fehlt" },
+      { "icon": "bank", "label": "Eröffnungssalden", "value": "1 übernommen" }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "Die Buchhaltung", "items": [
+        { "label": "Status", "value": { "pill": "good", "text": "Offen · Okt. 2026" } },
+        { "label": "Basiswährung", "value": "Naira (NGN)" },
+        { "label": "Jahresbeginn", "value": "Januar · 12 Perioden und eine Abschlussperiode" },
+        { "label": "Rechnungslegung", "value": "IFRS für KMU" },
+        { "label": "Bestandsbewertung", "value": "Gleitender Durchschnitt" },
+        { "label": "Kontenplan", "value": "Aufbau IFRS für KMU · 94 Konten" }
+      ] },
+      { "type": "table", "title": "Dokumente werden nach Art verbucht, etwa Forderungen oder Erlöse, nie direkt auf ein Konto nach Namen", "columns": [{ "label": "Buchungsart" }, { "label": "Konto" }, { "label": "Unterkonto, falls abweichend" }], "rows": [
+        ["Marktplatzprovisionen", { "pill": "bad", "text": "Kein Konto: Verbuchung abgelehnt" }, "Unterkonto anlegen"],
+        ["Marktplatzgebühren", { "pill": "bad", "text": "Kein Konto: Verbuchung abgelehnt" }, "Unterkonto anlegen"],
+        ["Trinkgeld für den Betrieb", { "pill": "bad", "text": "Kein Konto: Verbuchung abgelehnt" }, "Unterkonto anlegen"],
+        ["Bargeld", "1110 Kassenbestand", "Girokonto ••6789 → 1120"],
+        ["Forderungen", "1200 Forderungen aus Lieferungen", "Gleiches Konto"],
+        ["Umsatzsteuer", "2200 Umsatzsteuer-Verbindlichkeit", "Gleiches Konto"]
+      ] }
+    ] },
+    { "type": "attention", "title": "Braucht ein Konto", "items": [
+      { "tone": "bad", "icon": "alert", "title": "3 Buchungsarten haben kein Konto", "body": "Verbuchungen dieser Arten warten im Rückstau. Wählen Sie ein Konto, und sie werden von selbst erneut versucht.", "action": "Konten wählen" }
+    ] }
+  ]
+}

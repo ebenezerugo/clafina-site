@@ -1,0 +1,44 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Eine laufende Monatsinventur im Hauptgeschäft, mit den bisher gefundenen Differenzen und dem, was die Freigabe der Inventur verbucht.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Hauptgeschäft" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Produkte, Standorte, Inventuren suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "9" }] },
+    { "label": "Bestand", "items": [{ "label": "Bestand" }, { "label": "Umlagerungen" }, { "label": "Meldebestände", "badge": "6" }, { "label": "Inventuren", "active": true }, { "label": "Produkte" }, { "label": "Maßeinheiten" }] }
+  ],
+  "title": "Monatsinventur",
+  "subtitle": "Hauptgeschäft · alles wird gezählt · heute 08:10 von Tobi begonnen",
+  "actions": [{ "label": "Inventur abbrechen" }, { "label": "3 Zählungen speichern" }, { "label": "Freigeben", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "progress", "label": "212 von 340 Artikeln gezählt", "value": 62, "note": "Bei diesem Tempo noch etwa 40 Minuten" },
+    { "type": "stats", "items": [
+      { "icon": "down", "label": "Fehlmenge", "value": { "money": -186400 }, "change": { "tone": "bad", "text": "5 Artikel" } },
+      { "icon": "up", "label": "Mehrmenge", "value": { "money": 21600 }, "change": { "tone": "good", "text": "1 Artikel" } },
+      { "icon": "clock", "label": "Noch nicht gespeichert", "value": "3 Zählungen" }
+    ] },
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "Blindzählung: Die Zählenden sehen die Sollmenge nicht", "columns": [{ "label": "Artikel" }, { "label": "Code" }, { "label": "Gezählt", "numeric": true }, { "label": "Differenz" }], "rows": [
+        ["Milchpulver 400 g", "MILK-400-CTN", "38", { "pill": "good", "text": "Stimmt" }],
+        ["Instantnudeln 70 g", "NOOD-70-CTN", "61", { "pill": "bad", "text": "−14 · −₦137,200" }],
+        ["Kristallzucker 50 kg", "SUG-50-BAG", "22", { "pill": "good", "text": "Stimmt" }],
+        ["Grieß 1 kg", "SEM-1KG-CTN", "18", { "pill": "neutral", "text": "Nicht gespeichert" }],
+        ["Pflanzenöl 5 l", "OIL-5L-CTN", "15", { "pill": "info", "text": "+1 · +₦21,600" }],
+        ["Badeseife 150 g", "SOAP-150-CTN", "Noch nicht", { "pill": "neutral", "text": "Nicht gezählt" }]
+      ] },
+      { "type": "kv", "title": "Was die Freigabe bewirkt", "items": [
+        { "label": "Korrekturen", "value": "6, eine für jede abweichende Position" },
+        { "label": "Nicht gezählt", "value": "128 Artikel, unverändert" },
+        { "label": "Nettoauswirkung auf den Wert", "value": { "money": -164800 } },
+        { "label": "Über ₦100,000", "value": { "pill": "warn", "text": "1, geht zur Freigabe" } }
+      ] }
+    ] },
+    { "type": "attention", "title": "Vor der Freigabe", "items": [
+      { "tone": "info", "icon": "check", "title": "Speichern Sie zuerst Ihre Zählungen", "body": "Die Freigabe nutzt, was gespeichert ist. Das Journal fügt nur Zeilen hinzu, daher wird eine freigegebene Inventur durch eine weitere Bewegung korrigiert, nie durch Bearbeiten.", "action": "3 Zählungen speichern" }
+    ] }
+  ]
+}
