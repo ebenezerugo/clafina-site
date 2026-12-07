@@ -102,8 +102,58 @@
       "covers": [
         "inventory/stock-items"
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-07",
       "troubles": [
+        {
+          "key": "stock-transfer-cannot-send",
+          "symptom": "Transfer stays greyed out when moving stock between places",
+          "cause": "A transfer needs a place in To and at least one line, and every line needs a quantity above 0 and no more than is available here.",
+          "steps": [
+            {
+              "lead": "Choose a place in To.",
+              "rest": "It must be another place.",
+              "see": "The place is named in To."
+            },
+            {
+              "lead": "Read the line marked in red",
+              "rest": "under its quantity.",
+              "see": "What is wrong with it: no quantity, 0, or more than is here."
+            },
+            {
+              "lead": "Lower the quantity or remove the line",
+              "rest": "with its ×.",
+              "see": "Transfer can be pressed."
+            }
+          ],
+          "words": [
+            "transfer button disabled",
+            "cannot transfer",
+            "only here",
+            "move stock greyed out"
+          ]
+        },
+        {
+          "key": "stock-transfer-none-here",
+          "symptom": "An item I add to a transfer is taken off again",
+          "cause": "This place holds none of it free to send, so there is nothing of it to move from here.",
+          "steps": [
+            {
+              "lead": "Check the place",
+              "rest": "in From.",
+              "see": "The place the stock leaves."
+            },
+            {
+              "lead": "Open the transfer from the place that holds it",
+              "rest": "by choosing that place on Stock levels first.",
+              "see": "The item's line, with what is available there."
+            }
+          ],
+          "words": [
+            "none here to send",
+            "item removed from transfer",
+            "nothing to transfer"
+          ]
+        },
         {
           "key": "stock-not-what-is-on-the-shelf",
           "symptom": "The stock on screen is not what is on the shelf",
@@ -270,12 +320,50 @@
         {
           "key": "stock-movements",
           "question": "See what moved recently, or move stock to another place",
-          "answer": "Inventory › Stock levels: Actions › Recent movements opens every change here with the document behind it. Move stock between places opens the transfer beside the list.",
+          "answer": "Inventory › Stock levels: Actions › Recent movements opens every change here with the document behind it. Move stock between places opens the transfer from this place.",
           "words": [
             "movements",
             "history",
             "transfer stock",
             "move stock"
+          ]
+        },
+        {
+          "key": "stock-transfer-lines",
+          "question": "Move stock from this place to another",
+          "answer": "Inventory › Stock levels: press Move stock between places, choose where it goes in To, add each item and type how many to send.",
+          "steps": [
+            {
+              "lead": "Press Move stock between places",
+              "rest": "on Stock levels, at the place the stock leaves.",
+              "see": "The transfer, with this place in From and no lines yet."
+            },
+            {
+              "lead": "Choose the place in To.",
+              "rest": "Only your other places are listed."
+            },
+            {
+              "lead": "Search for an item in Add an item",
+              "rest": "by name, SKU or barcode, and choose it.",
+              "see": "A line with what is available here, and the cursor in its quantity."
+            },
+            {
+              "lead": "Type how many to send",
+              "rest": "and press Enter to search for the next item.",
+              "see": "The footer adds up the lines and the units."
+            },
+            {
+              "lead": "Press Transfer.",
+              "rest": "Each line leaves this place and arrives at the other.",
+              "see": "Both places' stock changes, and the moves show in Recent movements."
+            }
+          ],
+          "words": [
+            "transfer stock",
+            "move stock",
+            "send stock to another branch",
+            "stock transfer",
+            "move items between warehouses"
           ]
         }
       ]
