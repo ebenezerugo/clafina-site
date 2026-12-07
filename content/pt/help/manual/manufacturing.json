@@ -1,0 +1,975 @@
+{
+  "kind": "help-manual",
+  "module": "manufacturing",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "purpose": "O que será produzido, para quem e até quando, e até que ponto cada ordem está planejada.",
+      "covers": [
+        "manufacturing/production-orders/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfo-cannot-make-alone",
+          "symptom": "Nova ordem de produção não cria uma ordem avulsa",
+          "cause": "Conforme as regras da sua organização, uma ordem de produção precisa vir de um projeto, de um pedido de venda ou de um plano, e não pode ser criada sem origem.",
+          "steps": [
+            {
+              "lead": "Comece pela origem:",
+              "rest": "a entrega de um projeto ou uma linha de um pedido de venda.",
+              "see": "Produto, quantidade e data são preenchidos."
+            },
+            {
+              "lead": "Confira a quantidade, o dia em que é necessária e a fábrica,",
+              "rest": "depois clique em Adicionar a ordem de produção.",
+              "see": "Ela começa como rascunho."
+            },
+            {
+              "lead": "Peça a um administrador",
+              "rest": "se você precisa criar ordens avulsas."
+            }
+          ],
+          "words": [
+            "não consigo criar ordem de produção",
+            "ordem de produção precisa de projeto",
+            "ordem sem pedido de venda",
+            "ordem para estoque"
+          ]
+        },
+        {
+          "key": "mfo-not-planned",
+          "symptom": "A liberação para o chão de fábrica é recusada",
+          "cause": "O chão de fábrica só recebe o trabalho de uma ordem depois que ela é planejada. Uma ordem sem fábrica indicada não pode ter estoque reservado.",
+          "steps": [
+            {
+              "lead": "Confira se a fábrica",
+              "rest": "está indicada na ordem.",
+              "see": "A fábrica aparece na ordem."
+            },
+            {
+              "lead": "Clique em Planejar.",
+              "rest": "",
+              "see": "As ordens de serviço são criadas, o estoque livre é reservado e as datas são calculadas."
+            },
+            {
+              "lead": "Clique em Liberar para o chão de fábrica.",
+              "rest": "",
+              "see": "As ordens de serviço aparecem no chão de fábrica."
+            }
+          ],
+          "words": [
+            "não consigo liberar ordem de produção",
+            "liberar para o chão de fábrica",
+            "ordem não planejada",
+            "planejar antes de liberar"
+          ]
+        },
+        {
+          "key": "mfo-late-or-short",
+          "symptom": "O plano diz que a ordem vai terminar atrasada ou que faltam materiais",
+          "cause": "Planejar calcula as datas pelo que o estoque cobre e pelo tempo dos centros de trabalho. Sobre o plano avisa quando ela terminaria atrasada ou quando faltam materiais.",
+          "steps": [
+            {
+              "lead": "Leia Sobre o plano",
+              "rest": "na ordem.",
+              "see": "Ele cita o que está atrasado ou em falta."
+            },
+            {
+              "lead": "Providencie os materiais em falta",
+              "rest": "recebendo ou comprando, em Estoque ou Compras.",
+              "see": "O estoque livre cobre a ordem quando você planejar de novo."
+            },
+            {
+              "lead": "Clique em Planejar de novo.",
+              "rest": "",
+              "see": "As datas e os avisos são recalculados."
+            }
+          ],
+          "words": [
+            "ordem de produção atrasada",
+            "falta de material",
+            "não consegue terminar no prazo",
+            "sem material suficiente"
+          ]
+        },
+        {
+          "key": "mfo-released-locked",
+          "symptom": "Não consigo alterar uma ordem liberada",
+          "cause": "Uma ordem liberada não é alterada. Cancele-a e crie outra.",
+          "steps": [
+            {
+              "lead": "Escolha Cancelar",
+              "rest": "na ordem.",
+              "see": "Ela aparece como cancelada."
+            },
+            {
+              "lead": "Crie uma nova ordem de produção",
+              "rest": "com os dados corretos, planeje e libere.",
+              "see": "A nova ordem é um rascunho, depois planejada, depois liberada."
+            }
+          ],
+          "words": [
+            "alterar ordem liberada",
+            "mudar ordem de produção",
+            "não consigo mudar a quantidade",
+            "ordem bloqueada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "purpose": "As etapas de cada ordem de produção, dadas a pessoas e máquinas.",
+      "covers": [
+        "manufacturing/work-orders/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfw-last-operation-blocked",
+          "symptom": "Não consigo concluir a última operação de uma ordem de serviço",
+          "cause": "Uma ordem de serviço não pode terminar enquanto um subconjunto que ela consome ainda estiver aberto.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem.",
+              "rest": "Ela cita a ordem de serviço do subconjunto."
+            },
+            {
+              "lead": "Abra essa ordem de serviço",
+              "rest": "e conclua-a primeiro.",
+              "see": "Ela aparece como concluída."
+            },
+            {
+              "lead": "Conclua a última operação de novo.",
+              "rest": "",
+              "see": "A operação é concluída e as unidades boas entram no estoque."
+            }
+          ],
+          "words": [
+            "não consigo concluir ordem de serviço",
+            "subconjunto não concluído",
+            "última operação bloqueada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "purpose": "O que produzir e comprar para atender à demanda.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfn-cannot-deliver",
+          "symptom": "Conseguimos entregar? diz não",
+          "cause": "A resposta pesa materiais, fornecedores, capacidade, manutenção, equipe e roteiros, e cada um diz o que segura a data.",
+          "steps": [
+            {
+              "lead": "Leia os fatores",
+              "rest": "abaixo da resposta.",
+              "see": "Cada um diz o que segura a data."
+            },
+            {
+              "lead": "Resolva o que está segurando:",
+              "rest": "receba os materiais, libere capacidade ou conclua um roteiro.",
+              "see": "Verificar a data de novo mostra um dia mais cedo."
+            },
+            {
+              "lead": "Clique em Verificar a data de novo.",
+              "rest": "",
+              "see": "A resposta é sim ou não, com o dia em que terminaria."
+            }
+          ],
+          "words": [
+            "não consigo cumprir a data de entrega",
+            "data de entrega não",
+            "verificação de capacidade",
+            "conseguimos entregar"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "purpose": "A programação da produção em um quadro que você pode mexer.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfs-cannot-move",
+          "symptom": "Uma barra não se move no quadro",
+          "cause": "Um movimento é recusado quando a máquina está offline ou quando quebraria um vínculo: uma etapa não pode começar antes do que a etapa anterior permite.",
+          "steps": [
+            {
+              "lead": "Leia o motivo",
+              "rest": "mostrado quando você solta a barra.",
+              "see": "Ele diz por que ela não pode ir para lá."
+            },
+            {
+              "lead": "Escolha Mover e planejar o resto em volta",
+              "rest": "se quiser a barra ali mesmo assim.",
+              "see": "As operações seguintes são planejadas de novo."
+            },
+            {
+              "lead": "Ou escolha Voltar ao uso",
+              "rest": "em Ações da máquina, em Máquinas.",
+              "see": "A máquina fica disponível de novo."
+            }
+          ],
+          "words": [
+            "não consigo reprogramar",
+            "movimento da programação recusado",
+            "programação máquina offline",
+            "barra não arrasta"
+          ]
+        },
+        {
+          "key": "mfs-not-scheduled",
+          "symptom": "Uma operação está sem horário ou sem pessoas na programação",
+          "cause": "Uma operação só recebe pessoas depois que tem um lugar na programação.",
+          "steps": [
+            {
+              "lead": "Abra Precisa de atenção",
+              "rest": "em Programação.",
+              "see": "O que ainda não foi programado aparece na lista."
+            },
+            {
+              "lead": "Clique em Programar a ordem,",
+              "rest": "ou Rodar a programação.",
+              "see": "Cada operação é colocada em uma máquina."
+            },
+            {
+              "lead": "Dê pessoas a ela",
+              "rest": "depois que ela tiver um horário.",
+              "see": "Elas a veem em Meu trabalho."
+            }
+          ],
+          "words": [
+            "ordem fora da programação",
+            "operações não programadas",
+            "não consigo atribuir pessoas",
+            "precisa de atenção"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "purpose": "O que está rodando agora no chão de fábrica.",
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "manufacturing/scan/:code"
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "purpose": "Os serviços dados a você hoje.",
+      "covers": [
+        "manufacturing/shop-floor/work/:operationId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mff-cannot-start",
+          "symptom": "Não consigo iniciar uma operação",
+          "cause": "Uma operação é iniciada pela pessoa a quem foi dada, em uma máquina que não esteja rodando outra operação. Uma pessoa sem função na manufatura precisa ser adicionada antes à manufatura, em Pessoas.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem.",
+              "rest": "A mensagem diz que a operação não foi dada a você ou cita a operação que a máquina está rodando."
+            },
+            {
+              "lead": "Pause ou termine antes a outra operação,",
+              "rest": "ou peça a um supervisor que dê esta a você.",
+              "see": "Ela aparece na sua lista."
+            },
+            {
+              "lead": "Clique em Iniciar.",
+              "rest": "",
+              "see": "A máquina aparece como rodando e seu tempo começa a contar."
+            }
+          ],
+          "words": [
+            "não consigo iniciar operação",
+            "operação não atribuída a mim",
+            "máquina já está rodando",
+            "sem serviços em meu trabalho"
+          ]
+        },
+        {
+          "key": "mff-cannot-complete",
+          "symptom": "Concluir é recusado",
+          "cause": "Uma operação precisa ser iniciada antes de ser concluída.",
+          "steps": [
+            {
+              "lead": "Clique em Iniciar primeiro",
+              "rest": "se a operação ainda não começou.",
+              "see": "A operação aparece como rodando."
+            },
+            {
+              "lead": "Informe as unidades boas e perdidas,",
+              "rest": "depois clique em Concluir.",
+              "see": "A operação aparece como concluída. Se você produziu menos do que o pedido, o sistema pergunta o motivo."
+            }
+          ],
+          "words": [
+            "não consigo concluir operação",
+            "inicie a operação primeiro",
+            "concluir não funciona"
+          ]
+        },
+        {
+          "key": "mff-problem-open",
+          "symptom": "Informar um problema diz que a máquina já está parada",
+          "cause": "Uma máquina só pode ter uma parada por vez. A parada anterior precisa terminar antes de outra ser informada.",
+          "steps": [
+            {
+              "lead": "Clique em O problema acabou",
+              "rest": "na parada anterior.",
+              "see": "A máquina fica disponível de novo, e os minutos contam como tempo de parada."
+            },
+            {
+              "lead": "Informe o novo problema.",
+              "rest": "",
+              "see": "A operação pausa."
+            }
+          ],
+          "words": [
+            "máquina já parada",
+            "informar parada recusado",
+            "parada em aberto"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "purpose": "Produtos em projeto, liberados ou desativados.",
+      "covers": [
+        "manufacturing/products/:variantId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfp-released-locked",
+          "symptom": "Um produto liberado não muda",
+          "cause": "Um produto liberado só muda por uma solicitação de alteração de engenharia, e uma revisão só pode ser criada depois que o produto chegou à aprovação.",
+          "steps": [
+            {
+              "lead": "Abra Alterações de engenharia",
+              "rest": "e clique em Nova solicitação de alteração para o produto.",
+              "see": "O formulário da solicitação abre."
+            },
+            {
+              "lead": "Obtenha a aprovação,",
+              "rest": "depois crie a revisão que a cita.",
+              "see": "A versão em rascunho do produto muda."
+            },
+            {
+              "lead": "Avance o produto",
+              "rest": "por engenharia, lista de materiais e roteiro antes da aprovação.",
+              "see": "As etapas aparecem concluídas, na ordem."
+            }
+          ],
+          "words": [
+            "não consigo editar produto liberado",
+            "produto bloqueado",
+            "alteração de engenharia necessária",
+            "revisar produto"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "purpose": "O que entra em um produto e quanto de cada item.",
+      "covers": [
+        "manufacturing/boms/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfb-released-locked",
+          "symptom": "Não consigo alterar uma lista de materiais liberada",
+          "cause": "Uma versão liberada é guardada como estava. Só um rascunho pode ser alterado, e uma lista liberada mantém seu tipo e a quantidade a que se refere.",
+          "steps": [
+            {
+              "lead": "Crie uma nova versão",
+              "rest": "das linhas da lista."
+            },
+            {
+              "lead": "Altere as linhas,",
+              "rest": "clique em Salvar linhas, depois Verificar.",
+              "see": "Tudo o que impediria a liberação aparece na lista."
+            },
+            {
+              "lead": "Clique em Liberar…",
+              "rest": "e escolha o dia em que passa a valer. Um dia que já passou é recusado.",
+              "see": "Liberar esta versão a torna a lista em uso."
+            }
+          ],
+          "words": [
+            "editar lista de materiais",
+            "lista de materiais liberada bloqueada",
+            "lista de materiais não muda",
+            "nova versão da lista de materiais"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "purpose": "As etapas e as máquinas por onde um produto passa.",
+      "covers": [
+        "manufacturing/routings/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfr-release-blocked",
+          "symptom": "Não consigo liberar um roteiro",
+          "cause": "Um roteiro não pode ser liberado quando duas etapas têm o mesmo número, quando uma máquina ou ferramenta que ele cita está fora de uso ou quando uma máquina não está no centro de trabalho que a etapa indica.",
+          "steps": [
+            {
+              "lead": "Clique em Verificar.",
+              "rest": "",
+              "see": "Tudo o que impediria a liberação aparece na lista, com a etapa."
+            },
+            {
+              "lead": "Corrija cada etapa:",
+              "rest": "mude o número, escolha uma máquina do centro de trabalho da etapa ou volte a usar a máquina ou ferramenta.",
+              "see": "O item sai da lista."
+            },
+            {
+              "lead": "Clique em Liberar…,",
+              "rest": "depois Liberar esta versão.",
+              "see": "O roteiro passa a ser o que está em uso."
+            }
+          ],
+          "words": [
+            "liberação do roteiro bloqueada",
+            "máquina fora do centro de trabalho",
+            "ferramenta fora de uso",
+            "operação com número repetido"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "purpose": "Alterações no projeto de um produto, com quem as aprovou.",
+      "covers": [
+        "manufacturing/changes/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfc-not-carried-out",
+          "symptom": "Uma alteração aprovada não mudou nada",
+          "cause": "Uma alteração aprovada é executada pela revisão que a cita, exceto uma alteração só de desenhos, que você marca como feita.",
+          "steps": [
+            {
+              "lead": "Abra a alteração.",
+              "rest": "",
+              "see": "Ela mostra se foi aprovada ou ainda espera uma decisão."
+            },
+            {
+              "lead": "Para uma alteração só de desenhos,",
+              "rest": "clique em Marcar como feita.",
+              "see": "Ela aparece como feita."
+            },
+            {
+              "lead": "Para qualquer outra,",
+              "rest": "crie a revisão que cita esta alteração, na página do produto.",
+              "see": "A revisão mostra a alteração que executa."
+            }
+          ],
+          "words": [
+            "solicitação de alteração não aplicada",
+            "alteração de engenharia concluída",
+            "alteração não implementada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "purpose": "Serviços grandes de manufatura, feitos de muitas tarefas, com um orçamento.",
+      "covers": [
+        "manufacturing/projects/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfj-approved-locked",
+          "symptom": "Não consigo alterar as datas ou o orçamento de um projeto aprovado",
+          "cause": "Depois que um projeto é aprovado, seu orçamento, suas datas e seu plano mudam por uma alteração de projeto, que guarda o histórico. A quantidade de uma entrega aceita muda do mesmo modo.",
+          "steps": [
+            {
+              "lead": "Abra a aba Alterações do projeto",
+              "rest": "e clique em Pedir alteração.",
+              "see": "O formulário da solicitação abre."
+            },
+            {
+              "lead": "Diga o que ela muda",
+              "rest": "e clique em Enviar para decisão.",
+              "see": "Ela espera a decisão."
+            },
+            {
+              "lead": "Clique em Aplicar ao projeto",
+              "rest": "depois de aprovada.",
+              "see": "A versão do projeto sobe e a antiga é guardada."
+            }
+          ],
+          "words": [
+            "editar projeto aprovado",
+            "orçamento do projeto bloqueado",
+            "mudar data do projeto",
+            "quantidade de entrega aceita"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "purpose": "As tarefas dos seus projetos, quem as tem e quando vencem.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mft-dates-locked",
+          "symptom": "Não consigo alterar as datas, o esforço ou o custo de uma tarefa",
+          "cause": "Uma tarefa feita de subtarefas toma delas as datas, o esforço e o custo. Uma tarefa não pode terminar antes de começar, e uma tarefa concluída não aceita novas subtarefas.",
+          "steps": [
+            {
+              "lead": "Altere as subtarefas",
+              "rest": "em vez disso.",
+              "see": "A tarefa principal soma tudo."
+            },
+            {
+              "lead": "Adicione dependências",
+              "rest": "em uma tarefa que precisa esperar.",
+              "see": "A tarefa espera o que vem antes."
+            }
+          ],
+          "words": [
+            "não consigo editar datas da tarefa",
+            "tarefa principal",
+            "esforço da tarefa bloqueado",
+            "subtarefas"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "purpose": "O que pode dar errado em um projeto e o que você fará.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "purpose": "Alterações no escopo, no custo ou nas datas de um projeto.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/quality",
+      "purpose": "Inspeções, defeitos e os problemas que encontraram.",
+      "covers": [
+        "manufacturing/quality/inspections/:id",
+        "manufacturing/quality/ncrs/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfq-record-refused",
+          "symptom": "Registrar o resultado é recusado",
+          "cause": "Um resultado precisa de uma leitura de cada verificação em cada unidade amostrada, e uma medição precisa ter um limite inferior ou superior.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem.",
+              "rest": "Ela cita a unidade e a verificação que precisa de leitura."
+            },
+            {
+              "lead": "Informe cada leitura que falta,",
+              "rest": "depois clique em Registrar o resultado.",
+              "see": "Ela é aprovada ou reprovada, com os motivos em palavras."
+            },
+            {
+              "lead": "Se uma verificação não tem limite,",
+              "rest": "abra o plano e informe um limite inferior ou superior.",
+              "see": "O plano é salvo."
+            }
+          ],
+          "words": [
+            "inspeção não registra",
+            "leitura faltando",
+            "verificação precisa de limite",
+            "resultado de qualidade recusado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "purpose": "Produtos acabados retidos até a qualidade liberar.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfh-cannot-release",
+          "symptom": "Não consigo liberar nem rejeitar mercadorias retidas",
+          "cause": "Liberar exige que a ordem de serviço ainda mostre essa quantidade de unidades boas na última operação. Rejeitar e refugar exige que as unidades ainda estejam em estoque na fábrica e que o relatório cite a operação em que foram produzidas.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem.",
+              "rest": "Ela diz qual contagem ou estoque não confere mais."
+            },
+            {
+              "lead": "Acerte antes as contagens da ordem de serviço",
+              "rest": "ou o que aconteceu com o estoque.",
+              "see": "A quantidade retida volta a conferir."
+            },
+            {
+              "lead": "Escolha Liberar para venda ou Rejeitar",
+              "rest": "e informe a quantidade.",
+              "see": "As unidades vão para o estoque que você pode vender ou são refugadas pelo custo que têm."
+            }
+          ],
+          "words": [
+            "liberar produção retida",
+            "rejeitar e refugar recusado",
+            "produção aguardando liberação",
+            "mercadorias retidas"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "purpose": "Quanto custou cada serviço e quanto rendeu.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfx-cannot-record-cost",
+          "symptom": "Não consigo registrar um custo em uma ordem de serviço",
+          "cause": "Uma ordem de serviço cancelada não recebe mais custo, e uma concluída só recebe custos quando as configurações de custo da sua organização permitem.",
+          "steps": [
+            {
+              "lead": "Abra a aba Custo da ordem de serviço.",
+              "rest": "",
+              "see": "A situação dela aparece."
+            },
+            {
+              "lead": "Registre o custo na ordem ou no projeto",
+              "rest": "em Custos registrados.",
+              "see": "O custo aparece em Custo e lucro."
+            },
+            {
+              "lead": "Peça a um administrador",
+              "rest": "se ordens concluídas devem receber custos.",
+              "see": "A configuração permite."
+            }
+          ],
+          "words": [
+            "custo não registrado",
+            "custo de ordem de serviço concluída",
+            "não consigo adicionar custo",
+            "ordem de serviço cancelada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "purpose": "As fábricas e oficinas onde você produz.",
+      "covers": [
+        "manufacturing/plants/:locationId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfl-cannot-retire",
+          "symptom": "Não consigo desativar uma fábrica",
+          "cause": "Uma fábrica que ainda tem linhas, centros de trabalho ou máquinas não pode ser desativada. Uma fábrica desativada não produz mais nada.",
+          "steps": [
+            {
+              "lead": "Abra a fábrica.",
+              "rest": "",
+              "see": "Suas linhas, centros de trabalho e máquinas aparecem em árvore."
+            },
+            {
+              "lead": "Desative ou mova",
+              "rest": "cada um deles antes.",
+              "see": "A fábrica não tem mais nenhum."
+            },
+            {
+              "lead": "Desative a fábrica.",
+              "rest": "",
+              "see": "Ela aparece como desativada."
+            }
+          ],
+          "words": [
+            "desativar fábrica",
+            "fábrica ainda tem máquinas",
+            "não consigo fechar oficina"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "purpose": "As áreas de uma fábrica onde o trabalho é feito.",
+      "covers": [
+        "manufacturing/work-centres/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfk-hours-refused",
+          "symptom": "O horário de trabalho é recusado",
+          "cause": "O horário precisa terminar depois de começar e não pode se sobrepor em um mesmo dia, e uma pausa não pode ser tão longa quanto o horário em que está. Um turno da noite fica registrado como turno em Pessoas, em Controle de ponto.",
+          "steps": [
+            {
+              "lead": "Confira a faixa de cada dia",
+              "rest": "em Calendário.",
+              "see": "Cada faixa termina depois de começar."
+            },
+            {
+              "lead": "Clique em Salvar horários.",
+              "rest": "",
+              "see": "As próximas duas semanas são calculadas abaixo."
+            },
+            {
+              "lead": "Para um turno da noite,",
+              "rest": "escolha os turnos em que ele funciona, se seus turnos ficam em Pessoas, em Controle de ponto, e clique em Salvar turnos.",
+              "see": "Os turnos aparecem no calendário."
+            }
+          ],
+          "words": [
+            "erro no horário de trabalho",
+            "horários sobrepostos",
+            "turno da noite",
+            "pausa longa demais"
+          ]
+        },
+        {
+          "key": "mfk-cannot-retire",
+          "symptom": "Não consigo desativar um centro de trabalho",
+          "cause": "Um centro de trabalho com máquinas dentro continua ativo até que elas sejam movidas ou desativadas.",
+          "steps": [
+            {
+              "lead": "Mova ou desative",
+              "rest": "as máquinas do centro de trabalho.",
+              "see": "O centro de trabalho não tem mais nenhuma."
+            },
+            {
+              "lead": "Desative o centro de trabalho.",
+              "rest": "",
+              "see": "Ele aparece como desativado, como antes."
+            }
+          ],
+          "words": [
+            "desativar centro de trabalho",
+            "máquinas ainda no centro de trabalho"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "purpose": "Suas máquinas, suas horas e sua conservação.",
+      "covers": [
+        "manufacturing/machines/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfm-cannot-leave-use",
+          "symptom": "Não consigo tirar uma máquina de uso",
+          "cause": "Uma máquina que está rodando precisa ser parada antes de ser tirada de uso.",
+          "steps": [
+            {
+              "lead": "Pause ou conclua",
+              "rest": "a operação que ela está rodando.",
+              "see": "A máquina não está mais rodando."
+            },
+            {
+              "lead": "Escolha Tirar de uso em Ações.",
+              "rest": "",
+              "see": "A máquina aparece como fora de uso."
+            }
+          ],
+          "words": [
+            "máquina fora de uso",
+            "máquina está rodando",
+            "desativar máquina",
+            "não consigo mover máquina para outra fábrica"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "purpose": "Ferramentas e gabaritos, e quem os tem.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/people",
+      "purpose": "As pessoas que trabalham no chão de fábrica e o que elas sabem fazer.",
+      "covers": [
+        "manufacturing/people/:staffId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfu-person-not-found",
+          "symptom": "Não encontro uma pessoa para adicionar",
+          "cause": "Só um membro ativo da equipe pode ser adicionado ao chão de fábrica. Quem saiu, ou nunca foi incluído na lista da equipe, não é oferecido.",
+          "steps": [
+            {
+              "lead": "Confira se a pessoa",
+              "rest": "está na lista da equipe e ativa, em Pessoas, depois Diretório, depois Equipe.",
+              "see": "Ela aparece como ativa."
+            },
+            {
+              "lead": "Clique em Adicionar pessoa",
+              "rest": "e escolha a pessoa.",
+              "see": "Ela entra no chão de fábrica com a função que você der."
+            }
+          ],
+          "words": [
+            "adicionar pessoa ao chão de fábrica",
+            "equipe não listada",
+            "não consigo adicionar trabalhador",
+            "pessoa não ativa"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/reports/dashboards/manufacturing",
+      "purpose": "Como anda a produção: quão bem as linhas são usadas, o que está atrasado e o que está em falta.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/project",
+      "purpose": "Como andam seus projetos de manufatura em relação ao orçamento e ao prazo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/quality",
+      "purpose": "Quanto do que você produz passa nas verificações e o que fica em aberto porque não passou.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/maintenance",
+      "purpose": "Quais máquinas estão rodando, quais estão paradas e quais revisões vencem.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/materials",
+      "purpose": "Se a produção tem os materiais de que precisa e o que está a caminho.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/automation",
+      "purpose": "Regras que agem sobre a produção sem que ninguém clique em um botão.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/audit",
+      "purpose": "Quem alterou o quê na manufatura e quando.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/search",
+      "purpose": "Pesquise em tudo o que há na manufatura.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/production-orders",
+      "purpose": "Ordens de produção com situação, quantidade e datas.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/operation-efficiency",
+      "purpose": "Quanto tempo cada etapa levou em comparação com o que deveria levar.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/machine-time",
+      "purpose": "Quantas horas cada máquina rodou e quantas ficou ociosa.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/automation-log",
+      "purpose": "O que as regras da manufatura fizeram e quando.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/status",
+      "purpose": "Em que pé está cada projeto em relação ao plano.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/cost",
+      "purpose": "Quanto cada projeto custou em relação ao orçamento.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/profitability",
+      "purpose": "Quanto cada projeto rendeu depois dos custos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/risk",
+      "purpose": "Riscos de projeto em aberto, por gravidade.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/inspections",
+      "purpose": "Inspeções feitas, aprovadas e reprovadas.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/defects",
+      "purpose": "Defeitos encontrados, por produto e causa.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/ncrs",
+      "purpose": "Relatórios de não conformidade e como foram encerrados.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/scrap",
+      "purpose": "O que foi refugado, quanto e por quê.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/downtime",
+      "purpose": "O tempo em que as máquinas ficaram paradas e os motivos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/breakdowns",
+      "purpose": "Quebras por máquina, com tempo e custo de reparo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/preventive",
+      "purpose": "Conservação planejada feita no prazo e com atraso.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/materials/requirements",
+      "purpose": "Os materiais necessários para cumprir seu plano de produção.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/materials/late-deliveries",
+      "purpose": "Materiais que chegaram atrasados ou ainda não chegaram.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "kind": "help-manual",
+  "module": "payroll",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/hr/payroll",
+      "purpose": "Em que ponto está cada período e qual é o próximo passo.",
+      "questions": [
+        {
+          "key": "how-payroll-works",
+          "question": "Como funciona a folha de pagamento, do começo ao fim?",
+          "answer": "Pessoas › Folha de pagamento › Processar a folha. Configure uma vez: crie um grupo de pagamento (com que frequência e em que moeda as pessoas recebem), dê a cada pessoa esse grupo na ficha de funcionário e um salário em Estruturas salariais, e depois crie os períodos do ano. Em seguida, a cada período: clique em Iniciar a folha e em Calcular, confira o pagamento de cada pessoa e clique em Aprovar esta folha, depois em Pagar, o que contabiliza o custo e gera o holerite de cada pessoa. Por fim, Repassar envia o PAYE e a previdência à autoridade fiscal e à administradora da previdência. Cada período mostra em que ponto está e o único próximo passo.",
+          "words": [
+            "folha de pagamento",
+            "como funciona a folha de pagamento",
+            "processar folha de pagamento",
+            "pagar equipe",
+            "salários",
+            "etapas da folha de pagamento"
+          ]
+        },
+        {
+          "key": "payroll-next-step",
+          "question": "O que faço em seguida na folha de pagamento?",
+          "answer": "Abra Pessoas › Folha de pagamento › Processar a folha. O período a trabalhar está marcado, e o botão dele é o próximo passo: Iniciar a folha, Calcular, Conferir, Pagar ou Repassar PAYE e previdência. Um período marcado como Concluído não tem mais nada a fazer.",
+          "words": [
+            "próximo passo da folha de pagamento",
+            "folha de pagamento a fazer",
+            "o que falta na folha de pagamento"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "group-has-no-people",
+          "symptom": "Um grupo de pagamento diz que não há ninguém nele",
+          "cause": "Nenhuma ficha de funcionário cita esse grupo de pagamento, então uma folha dele não pagaria ninguém.",
+          "steps": [
+            {
+              "lead": "Abra Equipe",
+              "rest": "e abra cada pessoa que deve receber no grupo.",
+              "see": "A ficha de funcionário dela abre."
+            },
+            {
+              "lead": "Edite a ficha",
+              "rest": "e escolha o grupo de pagamento.",
+              "see": "Processar a folha passa a contá-la no grupo."
+            },
+            {
+              "lead": "Dê um salário a cada uma",
+              "rest": "em Estruturas salariais, se ela não tiver nenhum.",
+              "see": "Ela aparece com um salário atual."
+            }
+          ],
+          "words": [
+            "ninguém no grupo de pagamento",
+            "grupo de pagamento vazio",
+            "ninguém para pagar"
+          ]
+        },
+        {
+          "key": "no-periods-for-year",
+          "symptom": "Um grupo de pagamento não tem períodos para o ano",
+          "cause": "Cada folha paga um grupo por um período, e os períodos do ano são criados uma vez por grupo.",
+          "steps": [
+            {
+              "lead": "Abra Períodos da folha",
+              "rest": "e clique em Criar os períodos do ano.",
+              "see": "Um formulário pede o grupo de pagamento e o ano."
+            },
+            {
+              "lead": "Escolha o grupo e o ano",
+              "rest": "e clique em Criar os períodos.",
+              "see": "Cada período do ano aparece na lista com a data de pagamento."
+            }
+          ],
+          "words": [
+            "sem períodos da folha de pagamento",
+            "criar períodos",
+            "ano da folha de pagamento"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/runs",
+      "purpose": "Todas as folhas de pagamento, da mais recente para a mais antiga.",
+      "covers": [
+        "hr/payroll/runs/:id"
+      ],
+      "questions": [
+        {
+          "key": "pay-payroll-through-spend",
+          "question": "Pagar o líquido de uma folha a cada funcionário",
+          "answer": "Abra a folha aprovada: o botão Pedir pagamento, na seção Pagamento, cria um pagamento para cada funcionário, em um lote de pagamento aprovado uma só vez, por um provedor, uma carteira ou o banco. Cada um precisa de uma conta aprovada em Finanças › Pagar › Beneficiários.",
+          "words": [
+            "salários",
+            "salário",
+            "líquido",
+            "pagar equipe",
+            "folha de pagamento",
+            "remuneração"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "run-exists",
+          "symptom": "Diz que já existe uma folha para este grupo e período",
+          "cause": "Existe uma folha para cada grupo de pagamento, período e tipo.",
+          "steps": [
+            {
+              "lead": "Abra Folhas de pagamento",
+              "rest": "e encontre a folha desse grupo e período.",
+              "see": "A folha aparece na lista com a situação dela."
+            },
+            {
+              "lead": "Continue com ela",
+              "rest": "ou estorne-a antes, se ela não deve valer.",
+              "see": "A folha mostra o próximo passo."
+            }
+          ],
+          "words": [
+            "folha de pagamento duplicada",
+            "a folha de pagamento já existe"
+          ]
+        },
+        {
+          "key": "run-step-missing",
+          "symptom": "Não consigo aprovar nem pagar uma folha",
+          "cause": "Uma folha avança em ordem: calculada, depois aprovada, depois paga, depois o PAYE e a previdência repassados. Uma folha sem nada a pagar nunca é aprovada nem paga.",
+          "steps": [
+            {
+              "lead": "Abra a folha",
+              "rest": "e leia a situação dela.",
+              "see": "Ela mostra rascunho, calculada, aprovada ou paga."
+            },
+            {
+              "lead": "Clique em Calcular",
+              "rest": "se ela for um rascunho.",
+              "see": "O salário base, o bruto, o imposto, os descontos e o líquido de cada pessoa aparecem."
+            },
+            {
+              "lead": "Clique em Aprovar esta folha,",
+              "rest": "depois escolha de onde ela é paga e clique em Pagar.",
+              "see": "A folha aparece como paga e um holerite é gerado para cada pessoa."
+            }
+          ],
+          "words": [
+            "não consigo pagar a folha de pagamento",
+            "aprovar folha de pagamento",
+            "a folha precisa ser calculada"
+          ]
+        },
+        {
+          "key": "nothing-to-pay",
+          "symptom": "Uma folha diz que não há nada a pagar e não oferece Aprovar nem Pagar",
+          "cause": "O bruto da folha é zero: ninguém do grupo de pagamento tem pagamento no período, porque não há ninguém no grupo ou ninguém tem um salário em vigor. Uma folha que não paga ninguém nunca é aprovada nem paga, então nada chega à contabilidade nem aos holerites.",
+          "steps": [
+            {
+              "lead": "Abra Processar a folha",
+              "rest": "e leia a lista Configure uma vez.",
+              "see": "Ela diz qual grupo está sem ninguém, ou quantas pessoas estão sem grupo de pagamento. Pessoas sem grupo de pagamento não recebem salário, só o que lhes é devido, como trabalho na fazenda, gorjetas ou comissão."
+            },
+            {
+              "lead": "Dê às pessoas o grupo de pagamento e um salário,",
+              "rest": "na ficha de funcionário e em Estruturas salariais.",
+              "see": "O grupo mostra as pessoas dele."
+            },
+            {
+              "lead": "Abra a folha",
+              "rest": "e clique em Calcular de novo.",
+              "see": "O pagamento de cada pessoa aparece, e Aprovar esta folha é oferecido."
+            }
+          ],
+          "words": [
+            "nada a pagar",
+            "folha de pagamento zerada",
+            "folha paga com zero",
+            "folha de pagamento vazia"
+          ]
+        },
+        {
+          "key": "person-missing-from-run",
+          "symptom": "Uma pessoa está faltando na folha",
+          "cause": "Uma folha paga as pessoas do seu grupo de pagamento que têm uma estrutura salarial em vigor. Quem não tem estrutura, está em outro grupo ou saiu antes de o período começar não é pago.",
+          "steps": [
+            {
+              "lead": "Abra Estruturas salariais",
+              "rest": "",
+              "see": "O grupo de pagamento e o salário atual de cada pessoa aparecem, e quem não está configurado para receber."
+            },
+            {
+              "lead": "Dê à pessoa uma estrutura salarial",
+              "rest": "ou o grupo de pagamento certo.",
+              "see": "Ela aparece com um salário e um grupo."
+            },
+            {
+              "lead": "Abra a folha",
+              "rest": "e clique em Calcular de novo.",
+              "see": "A linha da pessoa aparece."
+            }
+          ],
+          "words": [
+            "funcionário faltando na folha de pagamento",
+            "fora da folha de pagamento",
+            "sem holerite"
+          ]
+        },
+        {
+          "key": "below-minimum-net",
+          "symptom": "Alguém está marcado abaixo do líquido mínimo",
+          "cause": "O grupo de pagamento tem um líquido mínimo, e o líquido desta pessoa está abaixo dele.",
+          "steps": [
+            {
+              "lead": "Abra a folha",
+              "rest": "e encontre a linha marcada.",
+              "see": "O salário base, o bruto, o imposto, os descontos e o líquido dela aparecem."
+            },
+            {
+              "lead": "Corrija o que estiver errado",
+              "rest": "na estrutura dela e clique em Calcular de novo.",
+              "see": "A marca some se o líquido ficar igual ou acima do mínimo."
+            }
+          ],
+          "words": [
+            "pagamento negativo",
+            "líquido muito baixo",
+            "líquido mínimo"
+          ]
+        },
+        {
+          "key": "cannot-pay-over",
+          "symptom": "A seção Repasses não aparece em uma folha",
+          "cause": "Só uma folha paga tem imposto, previdência e descontos a repassar, e cada linha precisa de um beneficiário informado no componente salarial ou na tabela de imposto.",
+          "steps": [
+            {
+              "lead": "Abra a folha",
+              "rest": "e confira se ela está paga.",
+              "see": "A seção Repasses aparece."
+            },
+            {
+              "lead": "Informe o beneficiário",
+              "rest": "no componente salarial ou na tabela de imposto.",
+              "see": "A linha oferece Repassar."
+            },
+            {
+              "lead": "Clique em Repassar",
+              "rest": "e crie a solicitação de pagamento.",
+              "see": "A linha mostra mais valor repassado."
+            }
+          ],
+          "words": [
+            "repassar imposto",
+            "repassar previdência",
+            "sem beneficiário"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/payslips",
+      "purpose": "Holerites de cada pessoa e período.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payslip-missing",
+          "symptom": "Uma pessoa não encontra o holerite dela",
+          "cause": "Um holerite é gerado para cada pessoa quando uma folha é paga. As pessoas encontram o seu no próprio perfil, em Meus holerites.",
+          "steps": [
+            {
+              "lead": "Abra Folhas de pagamento",
+              "rest": "e confira se a folha da pessoa está paga.",
+              "see": "A folha aparece como paga."
+            },
+            {
+              "lead": "Peça à pessoa",
+              "rest": "que abra o perfil e Meus holerites.",
+              "see": "O holerite dela aparece na lista."
+            }
+          ],
+          "words": [
+            "sem holerite",
+            "holerite não aparece"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/periods",
+      "purpose": "Os períodos de pagamento e suas datas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "period-overlap",
+          "symptom": "Diz que o período se sobrepõe a um existente",
+          "cause": "Os períodos de um mesmo grupo de pagamento não podem ter datas sobrepostas.",
+          "steps": [
+            {
+              "lead": "Abra Períodos da folha",
+              "rest": "e veja as datas dos períodos existentes.",
+              "see": "Cada período aparece na lista com suas datas."
+            },
+            {
+              "lead": "Dê ao novo período datas",
+              "rest": "que comecem depois do fim do último.",
+              "see": "O período é salvo."
+            }
+          ],
+          "words": [
+            "período sobreposto",
+            "datas da folha de pagamento"
+          ]
+        },
+        {
+          "key": "payroll-period-will-not-close",
+          "symptom": "Não consigo fechar nem reabrir um período da folha",
+          "cause": "Um período não pode ser fechado enquanto tiver folhas ainda não contabilizadas, e não pode ser reaberto depois que tiver folhas contabilizadas ou pagas.",
+          "steps": [
+            {
+              "lead": "Abra Folhas de pagamento",
+              "rest": "e veja as folhas do período.",
+              "see": "Cada uma mostra a situação dela."
+            },
+            {
+              "lead": "Conclua",
+              "rest": "cada folha ainda não contabilizada pagando-a, depois feche o período.",
+              "see": "O período aparece como fechado."
+            }
+          ],
+          "words": [
+            "fechar período da folha de pagamento",
+            "reabrir período da folha de pagamento"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/groups",
+      "purpose": "Grupos de pessoas pagas nas mesmas condições.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "group-locked",
+          "symptom": "Não consigo mudar a moeda de um grupo de pagamento nem a frequência de pagamento",
+          "cause": "A moeda e a frequência de pagamento de um grupo não podem mudar enquanto o grupo tiver períodos da folha ativos.",
+          "steps": [
+            {
+              "lead": "Abra Períodos da folha",
+              "rest": "e veja os períodos do grupo.",
+              "see": "Os ativos aparecem na lista."
+            },
+            {
+              "lead": "Feche-os",
+              "rest": "ou escolha um novo grupo para as pessoas.",
+              "see": "O grupo pode ser alterado quando nenhum período estiver ativo."
+            }
+          ],
+          "words": [
+            "mudar frequência de pagamento",
+            "mudar moeda da folha de pagamento"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/structures",
+      "purpose": "Como o pagamento é montado a partir do salário, dos adicionais e dos descontos.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "own-structure",
+          "symptom": "Não consigo alterar o meu próprio salário",
+          "cause": "Você não altera a sua própria estrutura salarial. Outra pessoa da folha de pagamento precisa fazer isso, ou você pede pelo autoatendimento de RH.",
+          "steps": [
+            {
+              "lead": "Peça a outra pessoa da folha de pagamento",
+              "rest": "que a altere.",
+              "see": "A nova estrutura aparece na lista a partir do dia em que começa."
+            },
+            {
+              "lead": "Ou peça ao RH",
+              "rest": "pelo seu perfil, em Meus dados, Sugerir uma alteração.",
+              "see": "O pedido fica aguardando o RH."
+            }
+          ],
+          "words": [
+            "editar o próprio pagamento",
+            "meu salário"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/components",
+      "purpose": "As partes do pagamento, como salário base, moradia ou previdência.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "employer-part-not-in-net",
+          "symptom": "Uma parte do pagamento paga pelo empregador não está no líquido da pessoa",
+          "cause": "Um componente pago pelo empregador, além do pagamento, nunca entra no bruto, no imposto nem no líquido da pessoa, mas chega à contabilidade.",
+          "steps": [
+            {
+              "lead": "Abra o componente",
+              "rest": "",
+              "see": "O tipo dele aparece."
+            },
+            {
+              "lead": "Confira o holerite",
+              "rest": "e o relatório do razão para ver o valor.",
+              "see": "O valor está na contabilidade e não no líquido da pessoa."
+            }
+          ],
+          "words": [
+            "contribuição do empregador",
+            "fora do holerite"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/grades",
+      "purpose": "Faixas salariais e os intervalos que elas cobrem.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/hr/payroll/tax-tables",
+      "purpose": "As faixas de imposto usadas para calcular o imposto retido na fonte sobre o pagamento.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/hr/commission",
+      "purpose": "O que cada pessoa ganhou nas vendas que atendeu, o que a folha de pagamento já pagou e o que ainda falta pagar.",
+      "questions": [
+        {
+          "key": "see-commission",
+          "question": "Ver quanto alguém ganhou de comissão",
+          "answer": "Pessoas › Folha de pagamento › Comissões ganhas: escolha as datas e todos ou uma pessoa. Cada linha mostra o que a pessoa ganhou nas vendas que atendeu, o que a folha já pagou e o que ainda falta pagar. A comissão vem do nome de quem atendeu, que o caixa registra em cada venda ou linha, e das regras em Regras de comissão. A próxima folha paga o que é devido até o fim do seu período.",
+          "words": [
+            "comissão",
+            "comissão de vendas",
+            "ganho",
+            "quem atendeu",
+            "incentivo da equipe",
+            "comissão devida"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    },
+    {
+      "page": "/hr/commission/rules",
+      "purpose": "Quanto de uma venda a pessoa que a atendeu ganha.",
+      "questions": [
+        {
+          "key": "set-commission-rule",
+          "question": "Definir quanto de comissão a equipe ganha",
+          "answer": "Pessoas › Folha de pagamento › Regras de comissão › Nova regra: dê um nome, escolha quem ganha (todos ou uma pessoa), o que ela cobre (tudo, uma categoria ou um item), o percentual sobre o valor líquido da linha e as datas de validade. Quando várias regras servem para uma linha, vale primeiro a da pessoa e do item, antes de uma mais ampla. Desative uma regra para encerrá-la; o que já foi ganho permanece.",
+          "words": [
+            "regra de comissão",
+            "percentual de comissão",
+            "taxa de comissão",
+            "definir comissão"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    },
+    {
+      "page": "/hr/compensation-reviews",
+      "purpose": "Aumentos propostos, para aprovar ou rejeitar.",
+      "lastChecked": "2026-12-06",
+      "troubles": [
+        {
+          "key": "open-proposal",
+          "symptom": "Já existe uma proposta aberta para esta pessoa",
+          "cause": "Só um aumento por pessoa pode aguardar decisão.",
+          "steps": [
+            {
+              "lead": "Abra a proposta aberta",
+              "rest": "na lista.",
+              "see": "O aumento, o dia de início e o motivo aparecem."
+            },
+            {
+              "lead": "Aprove, rejeite ou retire a proposta",
+              "rest": "e depois proponha de novo.",
+              "see": "A nova proposta pode ser criada."
+            }
+          ],
+          "words": [
+            "proposta já aberta",
+            "dois aumentos"
+          ]
+        },
+        {
+          "key": "pay-already-run",
+          "symptom": "O pagamento já foi processado até uma data",
+          "cause": "Um aumento não pode começar em um dia para o qual o pagamento já foi processado. Um pagamento já processado nunca é alterado.",
+          "steps": [
+            {
+              "lead": "Proponha de novo",
+              "rest": "com um dia de início depois da data que a mensagem informa.",
+              "see": "A proposta é salva."
+            }
+          ],
+          "words": [
+            "pagamento já processado",
+            "data de início recusada",
+            "aumento retroativo"
+          ]
+        },
+        {
+          "key": "pay-changed",
+          "symptom": "O pagamento dela mudou desde que isto foi proposto",
+          "cause": "Alguém alterou a estrutura salarial da pessoa depois da proposta, então o novo salário base já não se encaixa.",
+          "steps": [
+            {
+              "lead": "Rejeite ou retire",
+              "rest": "a proposta.",
+              "see": "Ela é encerrada."
+            },
+            {
+              "lead": "Proponha de novo",
+              "rest": "a partir do pagamento atual dela.",
+              "see": "A nova proposta mostra o salário base atual dela."
+            }
+          ],
+          "words": [
+            "pagamento mudou desde então",
+            "proposta desatualizada"
+          ]
+        },
+        {
+          "key": "no-structure",
+          "symptom": "Diz que não há estrutura salarial em vigor",
+          "cause": "Um aumento altera a estrutura salarial atual de uma pessoa. Quem não tem nenhuma não tem o que aumentar.",
+          "steps": [
+            {
+              "lead": "Abra Estruturas salariais",
+              "rest": "e inclua uma para a pessoa, a partir do dia em que começa.",
+              "see": "Ela aparece com o salário base."
+            },
+            {
+              "lead": "Volte",
+              "rest": "e proponha o aumento.",
+              "see": "A proposta é salva."
+            }
+          ],
+          "words": [
+            "sem estrutura salarial",
+            "nada a aumentar",
+            "não consigo propor"
+          ]
+        },
+        {
+          "key": "own-proposal",
+          "symptom": "Não consigo aprovar a minha própria proposta",
+          "cause": "Ninguém aprova a própria proposta nem define o próprio pagamento quando outra pessoa pode fazê-lo. Em um negócio de uma só pessoa isso é permitido, e a linha informa que foi decidido sozinho.",
+          "steps": [
+            {
+              "lead": "Peça a outra pessoa",
+              "rest": "com hr.compensation-reviews.approve que decida.",
+              "see": "A linha mostra quem decidiu."
+            }
+          ],
+          "words": [
+            "aprovar o próprio aumento",
+            "decidido sozinho",
+            "não consigo aprovar"
+          ]
+        }
+      ]
+    }
+  ]
+}

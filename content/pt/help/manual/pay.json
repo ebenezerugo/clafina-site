@@ -1,0 +1,323 @@
+{
+  "kind": "help-manual",
+  "module": "pay",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/spend/payment-requests",
+      "purpose": "Pedidos para pagar alguém, aguardando aprovação ou pagamento.",
+      "covers": [
+        "finance/spend/payment-requests/:id",
+        "finance/spend/payment-requests/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "request-needs-another-approver",
+          "symptom": "Minha solicitação de pagamento está aguardando e não consigo aprová-la",
+          "cause": "Você nunca aprova a sua própria solicitação. Outra pessoa decide na Caixa de entrada, e só então ela pode ser paga.",
+          "steps": [
+            {
+              "lead": "Abra Aprovações",
+              "rest": "e encontre a solicitação.",
+              "see": "A solicitação, aguardando o aprovador."
+            },
+            {
+              "lead": "Peça ao aprovador",
+              "rest": "que decida.",
+              "see": "A solicitação aparece como aprovada."
+            },
+            {
+              "lead": "Pague:",
+              "rest": "Pagar agora, Pagar em uma data… ou Registrar como pago à mão.",
+              "see": "O pagamento aparece como pago ou programado."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "não posso aprovar minha própria solicitação",
+            "pagamento aguardando",
+            "quem aprova pagamentos"
+          ]
+        },
+        {
+          "key": "request-no-account",
+          "symptom": "Um pagamento diz que a pessoa não tem conta aprovada",
+          "cause": "Uma pessoa ou um fornecedor recebe em uma conta aprovada na moeda do pagamento. Sem ela, o pagamento não pode ser feito.",
+          "steps": [
+            {
+              "lead": "Abra Beneficiários",
+              "rest": "e encontre a pessoa.",
+              "see": "As contas dela, com a indicação de cada uma estar aprovada ou não."
+            },
+            {
+              "lead": "Adicione uma conta nessa moeda",
+              "rest": "e peça a aprovação dela.",
+              "see": "A conta aparece como aprovada."
+            },
+            {
+              "lead": "Pague a solicitação de novo,",
+              "rest": "ou pague em dinheiro.",
+              "see": "O pagamento pode ser feito."
+            }
+          ],
+          "words": [
+            "sem conta aprovada",
+            "não consigo pagar o fornecedor",
+            "adicionar em beneficiários"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/batches",
+      "purpose": "Muitos pagamentos enviados juntos.",
+      "covers": [
+        "finance/spend/batches/:id",
+        "finance/spend/batches/new",
+        "finance/spend/batches/pay-bills"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "batch-no-line-paid",
+          "symptom": "Um lote não pagou nada",
+          "cause": "Um lote paga cada linha pela conta que ela indica, e a conta precisa estar aberta e ter a moeda do lote. Quando nenhuma linha pôde ser paga, cada linha diz o motivo.",
+          "steps": [
+            {
+              "lead": "Abra o lote",
+              "rest": "e leia cada linha.",
+              "see": "Por que cada linha não foi paga."
+            },
+            {
+              "lead": "Escolha uma conta aberta",
+              "rest": "na moeda do lote.",
+              "see": "A conta é aceita."
+            },
+            {
+              "lead": "Corrija cada linha",
+              "rest": "como ela indica e clique em Pagar.",
+              "see": "As linhas são pagas."
+            }
+          ],
+          "words": [
+            "lote não pago",
+            "arquivo do banco",
+            "lote de pagamento",
+            "moeda diferente"
+          ]
+        },
+        {
+          "key": "batch-cannot-change",
+          "symptom": "Não consigo alterar nem cancelar um lote",
+          "cause": "Um lote que está a caminho, com pagamentos já enviados, não pode ser alterado nem cancelado. Uma fatura pode estar em um lote uma só vez.",
+          "steps": [
+            {
+              "lead": "Abra o lote",
+              "rest": "e veja a situação dele.",
+              "see": "Rascunho, aprovado ou a caminho."
+            },
+            {
+              "lead": "Marque cada linha como Pago ou Não pago",
+              "rest": "conforme o banco informar.",
+              "see": "As linhas mostram a resposta do banco."
+            }
+          ],
+          "words": [
+            "lote bloqueado",
+            "cancelar lote",
+            "fatura escolhida uma vez"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/recurring",
+      "purpose": "Pagamentos que se repetem em uma programação.",
+      "covers": [
+        "finance/spend/recurring/:id",
+        "finance/spend/recurring/:id/edit",
+        "finance/spend/recurring/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-payment-not-paid",
+          "symptom": "Um pagamento recorrente não foi pago",
+          "cause": "Um pagamento recorrente cria uma solicitação em cada data depois de aprovado. O que acontece em seguida depende da sua escolha: cada solicitação espera revisão, é submetida ou é levada adiante com a aprovação.",
+          "steps": [
+            {
+              "lead": "Abra o pagamento recorrente",
+              "rest": "e veja a situação dele.",
+              "see": "Aguardando aprovação ou ativo, com a próxima data."
+            },
+            {
+              "lead": "Confira o que acontece em cada data.",
+              "rest": "",
+              "see": "Revisar, submeter ou levar adiante."
+            },
+            {
+              "lead": "Abra Solicitações de pagamento",
+              "rest": "e decida a solicitação que ele criou.",
+              "see": "A solicitação é aprovada e paga."
+            }
+          ],
+          "words": [
+            "aluguel não pago",
+            "assinatura não paga",
+            "recorrente não está rodando"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/schedules",
+      "purpose": "Todo pagamento, fatura e conta que se repete, em uma só lista.",
+      "covers": [
+        "finance/schedules/:id",
+        "finance/schedules/:id/edit",
+        "finance/schedules/calendar",
+        "finance/schedules/new"
+      ],
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/spend/expenses",
+      "purpose": "O dinheiro que os funcionários gastaram pelo negócio, para aprovar e reembolsar.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "claim-cannot-reimburse",
+          "symptom": "Não consigo reembolsar um pedido",
+          "cause": "Reembolsar um pedido exige que a pessoa tenha uma conta aprovada na moeda do pedido, uma conta escolhida para reembolsos nas configurações e a conta de contabilização de reembolsos a pagar na contabilidade.",
+          "steps": [
+            {
+              "lead": "Adicione uma conta aprovada",
+              "rest": "para a pessoa em Beneficiários.",
+              "see": "A conta aparece como aprovada."
+            },
+            {
+              "lead": "Escolha a conta de onde saem os reembolsos",
+              "rest": "em Configurações, Documentos, Reembolsos de despesas.",
+              "see": "A conta está escolhida."
+            },
+            {
+              "lead": "Defina a conta de contabilização",
+              "rest": "dos reembolsos a pagar em Finanças, Contas de lançamento. Depois escolha Pedir reembolso.",
+              "see": "Uma solicitação de pagamento reembolsa a pessoa."
+            }
+          ],
+          "words": [
+            "reembolso falha",
+            "despesa do funcionário não reembolsada",
+            "pedido aprovado mas não pago"
+          ]
+        },
+        {
+          "key": "claim-staff-only",
+          "symptom": "Não consigo fazer um pedido de reembolso de despesa",
+          "cause": "As despesas são pedidas por funcionários. Se você não está na lista de funcionários, peça ao RH que o adicione.",
+          "steps": [
+            {
+              "lead": "Peça ao RH",
+              "rest": "que adicione você à lista de funcionários.",
+              "see": "Você é um funcionário."
+            },
+            {
+              "lead": "Faça o pedido de novo.",
+              "rest": "",
+              "see": "O pedido é salvo."
+            }
+          ],
+          "words": [
+            "despesas indisponíveis",
+            "não sou funcionário",
+            "pedir reembolso de despesa"
+          ]
+        },
+        {
+          "key": "claim-maybe-duplicate",
+          "symptom": "Um pedido diz que talvez já tenha sido pedido",
+          "cause": "Uma linha se parece com uma já pedida, então ela é listada para você conferir antes do envio.",
+          "steps": [
+            {
+              "lead": "Leia as linhas listadas.",
+              "rest": "",
+              "see": "Os pedidos que parecem iguais."
+            },
+            {
+              "lead": "Remova a linha",
+              "rest": "se for duplicada, ou diga por que não é.",
+              "see": "O pedido pode ser enviado."
+            }
+          ],
+          "words": [
+            "despesa duplicada",
+            "já pedido",
+            "mesmo recibo duas vezes"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/beneficiaries",
+      "purpose": "As contas a que você paga, salvas e conferidas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-names-differ",
+          "symptom": "Uma conta nova está aguardando e não pode receber pagamentos",
+          "cause": "Uma conta só recebe pagamentos depois de aprovada. Se o nome que o banco tem for diferente do nome que você informou, ou se nenhum banco conseguiu conferir, você diz por que ela deve receber.",
+          "steps": [
+            {
+              "lead": "Clique em Conferir com o banco",
+              "rest": "na conta.",
+              "see": "O nome que o banco tem, ao lado do nome que você informou."
+            },
+            {
+              "lead": "Diga por que ela deve receber",
+              "rest": "se os nomes forem diferentes.",
+              "see": "O motivo fica guardado."
+            },
+            {
+              "lead": "Peça ao aprovador",
+              "rest": "que aprove a conta.",
+              "see": "A conta aparece como aprovada."
+            }
+          ],
+          "words": [
+            "conta não aprovada",
+            "nome não confere com o banco",
+            "não consigo verificar a conta"
+          ]
+        },
+        {
+          "key": "account-number-refused",
+          "symptom": "O número da conta é recusado",
+          "cause": "Um número de conta tem de seis a vinte dígitos. Um beneficiário desativado não aceita conta nova, e só uma conta ativa pode ser substituída ou desativada.",
+          "steps": [
+            {
+              "lead": "Confira os dígitos",
+              "rest": "com os dados do banco.",
+              "see": "Entre seis e vinte dígitos."
+            },
+            {
+              "lead": "Adicione a conta",
+              "rest": "a um beneficiário ativo.",
+              "see": "A conta aparece na lista."
+            }
+          ],
+          "words": [
+            "número de conta inválido",
+            "beneficiário desativado",
+            "substituir conta"
+          ]
+        }
+      ]
+    }
+  ]
+}

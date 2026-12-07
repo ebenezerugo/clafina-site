@@ -1,0 +1,417 @@
+{
+  "kind": "help-manual",
+  "module": "procurement",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/procurement/overview",
+      "purpose": "Como uma compra está andando, o que está atrasado e o que precisa de uma pessoa.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/procurement/requisitions",
+      "purpose": "Pedidos para comprar algo, esperando para virar um pedido de compra.",
+      "covers": [
+        "procurement/requisitions/:id",
+        "procurement/requisitions/:id/edit",
+        "procurement/requisitions/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "requisition-locked",
+          "symptom": "Não consigo alterar uma requisição",
+          "cause": "Uma requisição só pode ser alterada enquanto é um rascunho. Depois de enviada para aprovação ou aprovada, ela é mantida como estava.",
+          "steps": [
+            {
+              "lead": "Abra Aprovações",
+              "rest": "e encontre o pedido em Meus pedidos.",
+              "see": "O pedido mostra de quem ele está esperando."
+            },
+            {
+              "lead": "Retire o pedido",
+              "rest": "se ele ainda estiver esperando. A requisição volta ao que era antes de ser enviada.",
+              "see": "A requisição aparece como rascunho."
+            },
+            {
+              "lead": "Edite a requisição",
+              "rest": "e envie para aprovação de novo.",
+              "see": "Ela espera por aprovação."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "editar requisição",
+            "não consigo editar pedido de compra"
+          ]
+        },
+        {
+          "key": "requisition-waiting",
+          "symptom": "Minha requisição não andou",
+          "cause": "Sem política de aprovação e com mais de uma pessoa na organização, quem aprova é outra pessoa que não quem pediu. Ela espera por essa pessoa.",
+          "steps": [
+            {
+              "lead": "Abra Meus pedidos",
+              "rest": "em Aprovações.",
+              "see": "A linha diz de quem o pedido está esperando e há quanto tempo."
+            },
+            {
+              "lead": "Peça a essa pessoa",
+              "rest": "que aprove, ou retire o pedido e escolha outro caminho.",
+              "see": "A requisição aparece como aprovada."
+            }
+          ],
+          "words": [
+            "requisição parada",
+            "pedido de compra aguardando aprovação"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/rfqs",
+      "purpose": "Peça preços aos fornecedores antes de decidir de quem comprar.",
+      "covers": [
+        "procurement/rfqs/:id",
+        "procurement/rfqs/:id/edit",
+        "procurement/rfqs/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quote-cannot-award",
+          "symptom": "Não consigo escolher uma cotação",
+          "cause": "Um pedido de cotação só pode ter uma cotação escolhida depois de enviado aos fornecedores e de uma cotação ter sido selecionada. Se a cotação selecionada não for a menor, é preciso um motivo.",
+          "steps": [
+            {
+              "lead": "Abra o pedido",
+              "rest": "e confira se ele foi enviado aos fornecedores.",
+              "see": "Em Fornecedores consultados, cada fornecedor aparece com o link dele."
+            },
+            {
+              "lead": "Clique em Selecionar",
+              "rest": "na cotação que você quer.",
+              "see": "A cotação aparece como selecionada."
+            },
+            {
+              "lead": "Clique em Escolher",
+              "rest": "e dê um motivo se ela não for a menor.",
+              "see": "As outras cotações ficam de lado, e Criar o pedido é oferecido."
+            }
+          ],
+          "words": [
+            "escolher cotação",
+            "não consigo selecionar cotação de fornecedor",
+            "cotação não é a menor"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/orders",
+      "purpose": "O que você encomendou aos fornecedores e o que já chegou.",
+      "covers": [
+        "procurement/orders/:id",
+        "procurement/orders/:id/edit",
+        "procurement/orders/:id/receive",
+        "procurement/orders/new"
+      ],
+      "questions": [
+        {
+          "key": "purchase-order",
+          "question": "Fazer um pedido a um fornecedor e receber a mercadoria",
+          "answer": "Comprar › Compras › Pedidos de compra: envie-o; quando a mercadoria chegar, receba-a contra o pedido e a fatura vem em seguida.",
+          "words": [
+            "compra",
+            "fornecedor",
+            "pedido",
+            "receber",
+            "recebimento",
+            "mercadorias recebidas"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-late",
+          "symptom": "Meu pedido aparece como atrasado",
+          "cause": "Um pedido que ainda espera mercadoria depois da data prevista aparece como atrasado.",
+          "steps": [
+            {
+              "lead": "Abra o pedido",
+              "rest": "e leia a data prevista e o que já foi recebido.",
+              "see": "Cada linha mostra o recebido, o faturado e o que ainda vai chegar."
+            },
+            {
+              "lead": "Pergunte ao fornecedor",
+              "rest": "quando o restante vai chegar, ou receba a mercadoria se ela já chegou.",
+              "see": "A linha mostra o que foi recebido."
+            },
+            {
+              "lead": "Encerre o pedido",
+              "rest": "pelo menu dele se nada mais vai chegar.",
+              "see": "O pedido aparece como encerrado e não mais como atrasado."
+            }
+          ],
+          "words": [
+            "pedido de compra atrasado",
+            "pedido vencido",
+            "fornecedor não entregou"
+          ]
+        },
+        {
+          "key": "order-not-sent",
+          "symptom": "Meu pedido de compra não foi para o fornecedor",
+          "cause": "Com uma política de aprovação, ou uma segunda pessoa para aprovar, o pedido espera antes pela aprovação. Depois de aprovado, é enviado.",
+          "steps": [
+            {
+              "lead": "Abra Meus pedidos",
+              "rest": "em Aprovações.",
+              "see": "A linha diz de quem o pedido está esperando."
+            },
+            {
+              "lead": "Peça a essa pessoa",
+              "rest": "que o aprove.",
+              "see": "O pedido aparece como aprovado e enviado."
+            },
+            {
+              "lead": "Compartilhe o pedido",
+              "rest": "com o fornecedor como PDF, por e-mail ou como link.",
+              "see": "O fornecedor o tem."
+            }
+          ],
+          "words": [
+            "pedido de compra não enviado",
+            "pedido de compra parado",
+            "pedido aguardando aprovação"
+          ]
+        },
+        {
+          "key": "order-cannot-cancel",
+          "symptom": "Não consigo cancelar um pedido",
+          "cause": "Um pedido encerrado não pode ser cancelado. Encerre um pedido quando nada mais vai chegar; cancele-o só quando ele nunca devia ter saído.",
+          "steps": [
+            {
+              "lead": "Abra o pedido",
+              "rest": "e veja o estado dele.",
+              "see": "Ele aparece como encerrado ou aberto."
+            },
+            {
+              "lead": "Deixe um pedido encerrado como está.",
+              "rest": "Ele fica como registro do que foi encomendado."
+            }
+          ],
+          "words": [
+            "cancelar pedido de compra",
+            "cancelar pedido encerrado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/grns",
+      "purpose": "Mercadorias que chegaram dos fornecedores, conferidas contra o pedido.",
+      "covers": [
+        "procurement/grns/:id",
+        "procurement/grns/:id/edit",
+        "procurement/grns/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receive-too-many",
+          "symptom": "Ele não me deixa receber mais do que foi pedido",
+          "cause": "Você não pode receber mais do que o pedido pedia, além do limite nas suas configurações.",
+          "steps": [
+            {
+              "lead": "Conte a mercadoria de novo",
+              "rest": "e informe o que realmente chegou em cada linha.",
+              "see": "Cada linha mostra a quantidade contada."
+            },
+            {
+              "lead": "Se o fornecedor mandou mais de propósito,",
+              "rest": "peça a quem gerencia as suas configurações que aumente o limite, ou altere o pedido antes.",
+              "see": "O recebimento é salvo."
+            }
+          ],
+          "words": [
+            "recebimento a mais",
+            "recebi mais do que pedi",
+            "quantidade excede o pedido"
+          ]
+        },
+        {
+          "key": "goods-not-in-stock",
+          "symptom": "A mercadoria que recebi não está no estoque",
+          "cause": "Nada entra no estoque até você clicar em Salvar e receber. Com uma política de aprovação, o recebimento então espera por um aprovador.",
+          "steps": [
+            {
+              "lead": "Abra o recebimento",
+              "rest": "em Recebimentos e veja o status dele.",
+              "see": "Ele aparece como rascunho, aguardando aprovação ou aprovado."
+            },
+            {
+              "lead": "Clique em Salvar e receber",
+              "rest": "se ele ainda for um rascunho.",
+              "see": "O recebimento espera por aprovação ou é aprovado."
+            },
+            {
+              "lead": "Peça ao aprovador",
+              "rest": "se ele estiver esperando.",
+              "see": "A mercadoria está no estoque e o pedido a mostra como recebida."
+            }
+          ],
+          "words": [
+            "estoque não atualizado",
+            "recebimento não contado",
+            "recebimento pendente"
+          ]
+        },
+        {
+          "key": "no-for-use-box",
+          "symptom": "Não vejo a caixa Para uso em um recebimento",
+          "cause": "A caixa Para uso só aparece para quem pode colocar mercadoria em operação. Uma unidade que ainda não pode entrar em operação, como um número de série que já está registrado, fica em Prontos para entrar em operação, em Ativos.",
+          "steps": [
+            {
+              "lead": "Peça a alguém que pode colocar mercadoria em operação",
+              "rest": "que receba essas unidades.",
+              "see": "A caixa Para uso aparece no recebimento dessa pessoa."
+            },
+            {
+              "lead": "Abra Prontos para entrar em operação",
+              "rest": "em Ativos para ver uma unidade que ficou lá.",
+              "see": "A unidade aparece na lista com o que falta."
+            }
+          ],
+          "words": [
+            "ativos no recebimento",
+            "colocar em operação",
+            "número de série já usado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/inspections",
+      "purpose": "Verificações de qualidade da mercadoria que chegou.",
+      "covers": [
+        "procurement/inspections/:id",
+        "procurement/inspections/:id/edit",
+        "procurement/inspections/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rejected-still-in-stock",
+          "symptom": "A mercadoria rejeitada ainda está no meu estoque",
+          "cause": "Uma inspeção não movimenta estoque: o que foi recebido já está no estoque. A mercadoria rejeitada sai por uma devolução ao fornecedor, ou por um ajuste de estoque no caso de refugo.",
+          "steps": [
+            {
+              "lead": "Abra a inspeção concluída",
+              "rest": "e clique em Devolver mercadorias rejeitadas para mandá-las de volta.",
+              "see": "A devolução é preenchida a partir das linhas rejeitadas."
+            },
+            {
+              "lead": "No caso de refugo,",
+              "rest": "faça um ajuste de estoque no lugar.",
+              "see": "O estoque diminui pelo que virou refugo."
+            }
+          ],
+          "words": [
+            "estoque da inspeção",
+            "estoque de mercadoria rejeitada",
+            "estoque em quarentena"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/returns",
+      "purpose": "Mercadorias que você manda de volta a um fornecedor, com o motivo.",
+      "covers": [
+        "procurement/debit-notes/:id",
+        "procurement/returns/:id",
+        "procurement/returns/:id/edit",
+        "procurement/returns/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "return-stock-unchanged",
+          "symptom": "O estoque não mudou depois que fiz uma devolução",
+          "cause": "O estoque só muda quando a devolução é aprovada. Então a mercadoria sai do estoque, pelo que custou no recebimento.",
+          "steps": [
+            {
+              "lead": "Abra a devolução",
+              "rest": "e veja o status dela.",
+              "see": "Ela aparece como rascunho ou aguardando aprovação."
+            },
+            {
+              "lead": "Clique em Enviar para aprovação",
+              "rest": "se ela for um rascunho, e fale com o aprovador.",
+              "see": "Depois de aprovada, a mercadoria sai do estoque."
+            }
+          ],
+          "words": [
+            "estoque da devolução ao fornecedor",
+            "mercadoria não baixada",
+            "devolução pendente"
+          ]
+        },
+        {
+          "key": "return-too-many",
+          "symptom": "Não consigo devolver mais do que veio",
+          "cause": "Uma devolução não pode mandar de volta mais do que veio no recebimento, e precisa de pelo menos um item.",
+          "steps": [
+            {
+              "lead": "Abra a devolução",
+              "rest": "e veja a quantidade em cada linha.",
+              "see": "Cada linha mostra quantas unidades vieram."
+            },
+            {
+              "lead": "Reduza a quantidade",
+              "rest": "para o que veio ou menos.",
+              "see": "A devolução é salva."
+            }
+          ],
+          "words": [
+            "quantidade da devolução",
+            "devolvi unidades demais"
+          ]
+        },
+        {
+          "key": "debit-note-owed-same",
+          "symptom": "A nota de débito não reduziu o que devo",
+          "cause": "Uma nota de débito não lança nada. O que reduz o que você deve é a nota de crédito do fornecedor, registrada em Finanças › Contabilidade › Ajustes.",
+          "steps": [
+            {
+              "lead": "Clique em Vincular a nota de crédito deles",
+              "rest": "na nota de débito quando ela chegar.",
+              "see": "A nota de crédito aparece na lista da nota de débito."
+            },
+            {
+              "lead": "Registre a nota de crédito deles",
+              "rest": "em Finanças › Contabilidade › Ajustes, se ainda não fez isso.",
+              "see": "A nota de crédito é contabilizada e aplicada à fatura."
+            },
+            {
+              "lead": "Abra as faturas do fornecedor",
+              "rest": "",
+              "see": "O valor devido diminuiu."
+            }
+          ],
+          "words": [
+            "nota de débito sem efeito",
+            "nota de crédito do fornecedor",
+            "devo ao fornecedor depois da devolução"
+          ]
+        }
+      ]
+    }
+  ]
+}

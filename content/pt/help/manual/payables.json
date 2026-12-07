@@ -1,0 +1,516 @@
+{
+  "kind": "help-manual",
+  "module": "payables",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/payables/overview",
+      "purpose": "O que você deve aos fornecedores, o que vai vencer e quais faturas pagar primeiro.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/payables/bills",
+      "purpose": "Faturas dos fornecedores e se você já as pagou.",
+      "covers": [
+        "payables/bills/:id",
+        "payables/bills/:id/edit",
+        "payables/bills/new"
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Pagar uma fatura de fornecedor, toda ou em parte",
+          "answer": "Abra a fatura: na seção Pagamento dela, Pedir pagamento (ou Pagar da carteira, ou Pagar pelo provedor) cria uma solicitação de pagamento para aprovação. Depois de paga, ela quita a fatura; a seção mostra o pagamento a caminho e depois pago.",
+          "words": [
+            "pagar fornecedor",
+            "pagar fatura",
+            "pagamento parcial",
+            "carteira",
+            "pagar da carteira",
+            "solicitação de pagamento",
+            "aprovação",
+            "transferência"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-held",
+          "symptom": "Minha fatura não contabiliza: está retida",
+          "cause": "Quando você contabiliza, a fatura é conferida com o que foi recebido. Ela fica retida quando uma linha tem preço acima do que as mercadorias foram recebidas, por mais do que suas configurações permitem, quando fatura mais do que chegou, ou quando outra fatura tem o mesmo número de fatura do fornecedor ou a mesma data e o mesmo total.",
+          "steps": [
+            {
+              "lead": "Abra Faturas retidas",
+              "rest": "em Contas a pagar.",
+              "see": "As faturas retidas aparecem em abas por tipo de retenção, cada uma com uma contagem."
+            },
+            {
+              "lead": "Leia por que ela está retida",
+              "rest": "na linha da fatura e abra a fatura se precisar conferir a correspondência linha por linha.",
+              "see": "A fatura mostra o que foi pedido, recebido e faturado."
+            },
+            {
+              "lead": "Escolha Aceitar o preço, Aceitar a quantidade ou Não é duplicata",
+              "rest": "no menu Ações da linha e dê um motivo de pelo menos cinco caracteres.",
+              "see": "A fatura deixa de estar retida."
+            },
+            {
+              "lead": "Contabilize a fatura",
+              "rest": "de novo.",
+              "see": "A fatura está contabilizada e devida."
+            }
+          ],
+          "words": [
+            "fatura retida",
+            "não consigo contabilizar fatura",
+            "conferência em três vias",
+            "diferença de preço na fatura",
+            "fatura com mais do que o recebido"
+          ]
+        },
+        {
+          "key": "bill-same-person",
+          "symptom": "Não consigo contabilizar uma fatura que eu registrei",
+          "cause": "Sem política de aprovação para contabilizar faturas, as Configurações de documentos podem pedir que quem registrou ou enviou a fatura não a contabilize, para que uma segunda pessoa a coloque na contabilidade. Quando há uma política de aprovação, é ela que decide.",
+          "steps": [
+            {
+              "lead": "Peça a outra pessoa",
+              "rest": "que possa contabilizar faturas de fornecedores para abrir a fatura e clicar em Contabilizar.",
+              "see": "A fatura aparece como contabilizada e devida."
+            },
+            {
+              "lead": "Confira a configuração",
+              "rest": "chamada Quem registra uma fatura não a contabiliza, em Configurações de documentos, se a sua organização for uma só pessoa e mais ninguém puder contabilizar.",
+              "see": "A configuração aparece ativada ou desativada."
+            }
+          ],
+          "words": [
+            "não consigo contabilizar a própria fatura",
+            "botão contabilizar sumiu",
+            "fatura precisa de segunda pessoa"
+          ]
+        },
+        {
+          "key": "bill-number-used",
+          "symptom": "Diz que o número da fatura do fornecedor já foi usado",
+          "cause": "Suas configurações podem aceitar o número da fatura de um fornecedor uma vez só. Uma fatura com o mesmo número de outra fatura desse fornecedor que não esteja estornada é recusada, sem importar espaços, maiúsculas ou pontuação, para que uma mesma fatura nunca seja paga duas vezes.",
+          "steps": [
+            {
+              "lead": "Abra Faturas de fornecedores",
+              "rest": "e procure a fatura anterior desse fornecedor.",
+              "see": "A fatura anterior aparece na lista com o número dela."
+            },
+            {
+              "lead": "Se for a mesma fatura,",
+              "rest": "use aquela fatura e não a registre de novo.",
+              "see": "A fatura mostra a situação e o que é devido."
+            },
+            {
+              "lead": "Se for outra fatura,",
+              "rest": "confira o número impresso nela e informe esse número como o número da fatura dele.",
+              "see": "A fatura é salva."
+            }
+          ],
+          "words": [
+            "número de fatura duplicado",
+            "fatura já registrada",
+            "mesma fatura do fornecedor duas vezes"
+          ]
+        },
+        {
+          "key": "bill-no-posting-account",
+          "symptom": "A contabilização diz que nenhuma conta foi definida",
+          "cause": "Um documento contabiliza cada tipo de valor na conta definida para essa função em Contas de lançamento. Quando uma função não tem conta, a contabilização para e a mensagem cita a função.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem",
+              "rest": "e anote a função que ela cita, como mercadorias recebidas e não faturadas.",
+              "see": "A mensagem cita a função sem conta."
+            },
+            {
+              "lead": "Abra Contabilização",
+              "rest": "em Finanças e encontre Contas de lançamento.",
+              "see": "Cada função aparece com a conta em que contabiliza."
+            },
+            {
+              "lead": "Escolha uma conta",
+              "rest": "para a função citada na mensagem e salve.",
+              "see": "A função mostra a sua conta."
+            },
+            {
+              "lead": "Contabilize o documento de novo",
+              "rest": "",
+              "see": "Ele é contabilizado, e o valor cai na conta que você escolheu."
+            }
+          ],
+          "words": [
+            "nenhuma conta definida",
+            "conta de contabilização faltando",
+            "não consigo contabilizar sem conta no razão"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/recurring-bills",
+      "purpose": "Contas que se repetem em uma programação, como o aluguel.",
+      "covers": [
+        "payables/recurring-bills/:id",
+        "payables/recurring-bills/:id/edit",
+        "payables/recurring-bills/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-raises-nothing",
+          "symptom": "Minha conta recorrente não gerou nenhuma fatura",
+          "cause": "Uma conta recorrente só gera uma fatura depois que outra pessoa, e não você, a aprovou. Mudar o valor, as datas ou o fornecedor faz ela voltar para aprovação, e ela não gera nada até ser aprovada de novo. Uma conta recorrente pausada ou encerrada também não gera nada.",
+          "steps": [
+            {
+              "lead": "Abra a conta recorrente",
+              "rest": "em Contas recorrentes.",
+              "see": "A situação aparece: rascunho, aguardando aprovação, ativa, pausada ou encerrada."
+            },
+            {
+              "lead": "Clique em Enviar para aprovação",
+              "rest": "se ela for um rascunho ou tiver sido alterada, e peça a outra pessoa que a aprove.",
+              "see": "Ela aparece como aprovada, com as datas em que vai gerar faturas."
+            },
+            {
+              "lead": "Clique em Retomar",
+              "rest": "se ela estava pausada.",
+              "see": "A próxima data aparece de novo."
+            }
+          ],
+          "words": [
+            "conta recorrente não criada",
+            "fatura do aluguel não gerada",
+            "programação não está rodando",
+            "a fatura não apareceu"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/due",
+      "purpose": "O que você precisa pagar em breve e o que já está atrasado.",
+      "questions": [
+        {
+          "key": "pay-bills",
+          "question": "Pagar o que você deve aos fornecedores",
+          "answer": "Contas a pagar › Vencimentos: veja o que vence e pague, uma a uma ou em lote; a fatura mostra o que ainda é devido.",
+          "words": [
+            "fatura",
+            "contas a pagar",
+            "pagar fornecedor",
+            "dívida",
+            "pagamento em lote"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-not-offered",
+          "symptom": "Uma fatura que eu devo não é oferecida para pagamento",
+          "cause": "Só faturas contabilizadas com algo ainda a pagar podem ser pagas. Uma fatura que é rascunho, está aguardando aprovação, está retida ou já foi paga por inteiro não é oferecida.",
+          "steps": [
+            {
+              "lead": "Abra a fatura",
+              "rest": "em Faturas de fornecedores e veja a situação dela.",
+              "see": "A fatura aparece como rascunho, enviada, retida, contabilizada ou paga."
+            },
+            {
+              "lead": "Conclua a etapa que ela espera:",
+              "rest": "enviá-la, esperar o aprovador, liberar a retenção em Faturas retidas e depois clicar em Contabilizar.",
+              "see": "A fatura aparece como contabilizada e devida."
+            },
+            {
+              "lead": "Abra Vencimentos",
+              "rest": "de novo.",
+              "see": "A fatura aparece na lista com a data de vencimento."
+            }
+          ],
+          "words": [
+            "não consigo pagar fatura",
+            "fatura sumiu da lista de pagamento",
+            "pagar fornecedor indisponível"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/exceptions",
+      "purpose": "Faturas que a conferência ainda não deixa contabilizar e faturas que parecem duplicadas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "hold-reason-needed",
+          "symptom": "Ele não libera uma fatura retida",
+          "cause": "Liberar uma retenção exige um motivo de pelo menos cinco caracteres. Uma retenção por preço é liberada por quem pode aprovar faturas de fornecedores, então a opção não aparece para os outros.",
+          "steps": [
+            {
+              "lead": "Abra o menu Ações da linha",
+              "rest": "em Faturas retidas.",
+              "see": "Aceitar o preço, Aceitar a quantidade ou Não é duplicata aparecem na lista, conforme o tipo de retenção da fatura."
+            },
+            {
+              "lead": "Escreva um motivo",
+              "rest": "de pelo menos cinco caracteres e confirme.",
+              "see": "A fatura deixa de estar retida."
+            },
+            {
+              "lead": "Peça a alguém que possa aprovar faturas de fornecedores",
+              "rest": "se a opção não aparecer no seu menu.",
+              "see": "Essa pessoa a libera, e a fatura pode ser contabilizada."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "liberar fatura retida",
+            "aceitar preço",
+            "motivo da retenção",
+            "não consigo liberar a retenção"
+          ]
+        },
+        {
+          "key": "possible-duplicate",
+          "symptom": "Uma fatura está marcada como possível duplicata",
+          "cause": "Outra fatura tem o mesmo número de fatura do fornecedor ou a mesma data e o mesmo total, então o Clafina segura esta até que uma pessoa diga se é a mesma fatura.",
+          "steps": [
+            {
+              "lead": "Abra as duas faturas",
+              "rest": "em Faturas retidas e compare o fornecedor, a data e o total.",
+              "see": "Cada fatura mostra seu fornecedor, data e total."
+            },
+            {
+              "lead": "Se forem a mesma fatura,",
+              "rest": "não contabilize a nova.",
+              "see": "A fatura é devida uma só vez."
+            },
+            {
+              "lead": "Se forem diferentes,",
+              "rest": "escolha Não é duplicata no menu Ações da linha e dê um motivo.",
+              "see": "A fatura deixa de estar retida."
+            }
+          ],
+          "words": [
+            "fatura duplicada",
+            "mesma fatura duas vezes",
+            "fatura em dobro"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/received-not-billed",
+      "purpose": "Mercadorias que os fornecedores entregaram e não faturaram, por idade, confrontadas com o razão.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-billed-old",
+          "symptom": "Mercadorias aparecem como não faturadas há mais de 90 dias",
+          "cause": "As mercadorias chegaram e nenhuma fatura foi registrada para elas. Linhas antigas costumam indicar uma fatura do fornecedor que nunca foi registrada.",
+          "steps": [
+            {
+              "lead": "Abra Recebido não faturado",
+              "rest": "e escolha a Data-base.",
+              "see": "As idades aparecem: até 30 dias, de 31 a 60, de 61 a 90 e mais de 90."
+            },
+            {
+              "lead": "Pergunte ao fornecedor",
+              "rest": "pela fatura que ele lhe deve por essas mercadorias.",
+              "see": "Você tem a fatura dele."
+            },
+            {
+              "lead": "Clique em Faturar",
+              "rest": "no recebimento e registre nele a fatura do fornecedor.",
+              "see": "As mercadorias saem de Recebido não faturado depois de faturadas."
+            }
+          ],
+          "words": [
+            "mercadorias recebidas e não faturadas",
+            "grni",
+            "provisão",
+            "recebimentos sem fatura"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/statement-checks",
+      "purpose": "O extrato de um fornecedor conferido linha a linha com a sua contabilidade.",
+      "covers": [
+        "payables/statement-checks/:supplierId/:id",
+        "payables/statement-checks/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "statement-line-only-theirs",
+          "symptom": "Linhas aparecem como só no extrato dele",
+          "cause": "As linhas são conferidas primeiro pela referência e depois pelo mesmo valor dentro de uma semana. Uma linha que não bate por nenhum dos dois aparece como só no extrato dele: a fatura pode não ter sido registrada, ou foi registrada com outra referência.",
+          "steps": [
+            {
+              "lead": "Abra a conferência do extrato",
+              "rest": "e leia as linhas em só no extrato dele.",
+              "see": "Cada linha mostra a referência, a data e o valor dele."
+            },
+            {
+              "lead": "Procure a fatura",
+              "rest": "em Faturas de fornecedores, por valor e data.",
+              "see": "Você a encontra, ou descobre que ela nunca foi registrada."
+            },
+            {
+              "lead": "Registre a fatura que falta",
+              "rest": "ou corrija a referência dela e confira o extrato de novo.",
+              "see": "A linha passa para confere."
+            }
+          ],
+          "words": [
+            "extrato não bate",
+            "extrato do fornecedor diferente",
+            "fatura faltando no extrato"
+          ]
+        },
+        {
+          "key": "statement-file-unread",
+          "symptom": "O extrato do meu fornecedor não é conferido",
+          "cause": "O extrato deve ser uma planilha salva em CSV, com uma linha para cada fatura, pagamento ou nota de crédito, e o Clafina precisa saber qual é cada coluna e como as datas e os decimais são escritos.",
+          "steps": [
+            {
+              "lead": "Salve a planilha como CSV",
+              "rest": "com uma linha para cada fatura, pagamento ou nota de crédito.",
+              "see": "O arquivo tem uma linha de cabeçalho e uma linha para cada item."
+            },
+            {
+              "lead": "Diga qual é cada coluna:",
+              "rest": "a data, a referência dele e os valores, e como as datas e os decimais são escritos.",
+              "see": "Cada coluna recebe um nome."
+            },
+            {
+              "lead": "Defina a Data-base",
+              "rest": "e clique em Conferir extrato.",
+              "see": "As linhas são agrupadas por resultado."
+            }
+          ],
+          "words": [
+            "extrato em csv",
+            "não consigo enviar extrato do fornecedor",
+            "colunas erradas"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/payments",
+      "purpose": "Dinheiro que você pagou aos fornecedores.",
+      "covers": [
+        "payables/payments/:id",
+        "payables/payments/:id/edit",
+        "payables/payments/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payment-not-posted",
+          "symptom": "Meu pagamento está aprovado, mas não contabilizado",
+          "cause": "Quem enviou um pagamento não o contabiliza, e só um pagamento aprovado pode ser contabilizado. Ele espera outra pessoa.",
+          "steps": [
+            {
+              "lead": "Abra Aprovados, não contabilizados",
+              "rest": "em Pagamentos a fornecedores.",
+              "see": "Os pagamentos que esperam outra pessoa para contabilizá-los aparecem na lista."
+            },
+            {
+              "lead": "Peça a outra pessoa",
+              "rest": "que possa contabilizar pagamentos para abrir o pagamento e clicar em Contabilizar.",
+              "see": "O pagamento aparece como contabilizado."
+            },
+            {
+              "lead": "Abra a fatura",
+              "rest": "que ele quita.",
+              "see": "O valor devido nela diminuiu."
+            }
+          ],
+          "words": [
+            "não consigo contabilizar pagamento",
+            "pagamento parado",
+            "aprovado não contabilizado"
+          ]
+        },
+        {
+          "key": "payment-needs-account",
+          "symptom": "Um pagamento pergunta de qual conta ele saiu",
+          "cause": "Um pagamento que não seja em dinheiro deve informar a conta de onde sai, para que a contabilidade saiba para onde o dinheiro foi.",
+          "steps": [
+            {
+              "lead": "Abra o pagamento",
+              "rest": "e escolha a conta de onde ele saiu.",
+              "see": "A conta aparece no pagamento."
+            },
+            {
+              "lead": "Clique em Salvar e pagar",
+              "rest": "de novo.",
+              "see": "O pagamento é salvo. Com uma política de aprovação, ele espera um aprovador."
+            }
+          ],
+          "words": [
+            "pagamento sem conta bancária",
+            "conta obrigatória no pagamento"
+          ]
+        },
+        {
+          "key": "payment-approval-missing",
+          "symptom": "O pagamento diz que a solicitação de aprovação não foi encontrada",
+          "cause": "O pagamento está aguardando aprovação, mas a solicitação de aprovação dele está faltando, foi retirada ou pertence a outra pessoa.",
+          "steps": [
+            {
+              "lead": "Abra o pagamento",
+              "rest": "em Pagamentos a fornecedores e veja a situação dele.",
+              "see": "A situação aparece."
+            },
+            {
+              "lead": "Envie-o para aprovação de novo",
+              "rest": "se ele ainda estiver esperando sem solicitação.",
+              "see": "Uma nova solicitação é criada e aparece em Aprovações."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "solicitação de aprovação não encontrada",
+            "pagamento esperando sem aprovador"
+          ]
+        },
+        {
+          "key": "bill-owed-again",
+          "symptom": "Uma fatura que eu paguei voltou a aparecer como devida",
+          "cause": "Estornar um pagamento contabilizado faz cada fatura que ele pagou voltar a ser devida.",
+          "steps": [
+            {
+              "lead": "Abra o pagamento",
+              "rest": "e veja a situação dele.",
+              "see": "Ele aparece como estornado, se foi estornado."
+            },
+            {
+              "lead": "Pague a fatura de novo",
+              "rest": "com um novo pagamento, se a fatura ainda for devida.",
+              "see": "A fatura aparece como parcialmente paga ou paga."
+            }
+          ],
+          "words": [
+            "pagamento estornado",
+            "fatura voltou a ficar em aberto"
+          ]
+        }
+      ]
+    }
+  ]
+}

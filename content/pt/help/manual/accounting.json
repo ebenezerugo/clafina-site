@@ -1,0 +1,754 @@
+{
+  "kind": "help-manual",
+  "module": "accounting",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/accounts",
+      "purpose": "A lista das contas em que a sua contabilidade é mantida.",
+      "questions": [
+        {
+          "key": "chart-of-accounts-read",
+          "question": "Ver o seu plano de contas e o que cada conta guarda",
+          "answer": "Plano de contas lista todas as contas em que a contabilidade lança. Filtre Ativos, Passivos, Patrimônio líquido, Receitas ou Despesas, ou busque por código ou nome. Os saldos são de uma data, e um saldo credor aparece entre parênteses.",
+          "words": [
+            "razão",
+            "razão geral",
+            "código da conta",
+            "contabilidade",
+            "lista de contas",
+            "ativos",
+            "passivos",
+            "contas contábeis"
+          ]
+        },
+        {
+          "key": "chart-of-accounts-new-account",
+          "question": "Adicionar uma nova conta à sua contabilidade",
+          "answer": "Plano de contas › Nova conta: informe um Código (único no plano), um Nome, um Tipo e o Saldo normal dela, Débito ou Crédito. O código e o tipo ficam fixos quando há lançamentos apontando para a conta.",
+          "words": [
+            "nova conta contábil",
+            "código da conta",
+            "débito",
+            "crédito",
+            "adicionar conta",
+            "conta de despesa",
+            "conta de receita"
+          ]
+        },
+        {
+          "key": "chart-of-accounts-missing-account",
+          "question": "Por que uma conta não aparece no seu plano de contas",
+          "answer": "As contas inativas ficam ocultas até você clicar em Mostrar inativas, e Inativa e Bloqueada aparecem marcadas na linha. Se não houver nenhuma conta, abrir a contabilidade cria o plano a partir de um modelo.",
+          "words": [
+            "conta oculta",
+            "inativa",
+            "bloqueada",
+            "não encontro a conta",
+            "plano vazio",
+            "abrir a contabilidade"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-not-listed",
+          "symptom": "Uma conta não aparece no meu plano de contas",
+          "cause": "As contas inativas ficam ocultas até você mostrá-las, e um plano sem nenhuma conta significa que a contabilidade ainda não foi aberta.",
+          "steps": [
+            {
+              "lead": "Clique em Mostrar inativas",
+              "rest": "em Plano de contas.",
+              "see": "As contas Inativas e Bloqueadas aparecem listadas, marcadas na linha."
+            },
+            {
+              "lead": "Abra a contabilidade",
+              "rest": "em Finanças se não houver nenhuma conta.",
+              "see": "Abrir a contabilidade cria o plano a partir de um modelo."
+            }
+          ],
+          "words": [
+            "conta oculta",
+            "plano de contas vazio",
+            "conta contábil ausente"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/journals",
+      "purpose": "Lançamentos feitos direto na contabilidade.",
+      "covers": [
+        "finance/journals/:id",
+        "finance/journals/:id/edit",
+        "finance/journals/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "journal-not-balanced",
+          "symptom": "Não consigo enviar o meu lançamento contábil",
+          "cause": "Um lançamento precisa de pelo menos duas linhas, cada uma um débito ou um crédito e nunca os dois, e precisa estar equilibrado, em um período aberto e usar contas que aceitam lançamentos. Conferir antes de enviar diz o que não é verdade.",
+          "steps": [
+            {
+              "lead": "Leia Conferir antes de enviar",
+              "rest": "no lançamento.",
+              "see": "Ele diz se o lançamento está equilibrado, se o período está aberto e se todas as contas aceitam lançamentos."
+            },
+            {
+              "lead": "Corrija o que ele indicar:",
+              "rest": "acrescente a linha que falta, corrija um valor ou escolha outra conta.",
+              "see": "A conferência não mostra nenhum problema."
+            },
+            {
+              "lead": "Clique em Salvar e enviar para aprovação",
+              "rest": "",
+              "see": "O lançamento é enviado, ou aprovado no envio quando nenhum aprovador é necessário."
+            }
+          ],
+          "words": [
+            "lançamento não fecha",
+            "débitos e créditos diferentes",
+            "não consigo enviar lançamento"
+          ]
+        },
+        {
+          "key": "journal-period",
+          "symptom": "A contabilização diz que nenhum período tem a data, ou que o período está fechado",
+          "cause": "Todo lançamento cai em um período fiscal. A data que você informou está em um ano que não foi criado, ou em um período fechado, então nada pode ser contabilizado nele.",
+          "steps": [
+            {
+              "lead": "Abra Calendário fiscal",
+              "rest": "e procure a data do documento.",
+              "see": "O ano e os períodos dele aparecem listados, cada um aberto ou fechado."
+            },
+            {
+              "lead": "Crie o exercício fiscal",
+              "rest": "se nenhum período tiver a data.",
+              "see": "Os períodos do ano aparecem listados."
+            },
+            {
+              "lead": "Clique em Reabrir o período",
+              "rest": "se o período estiver fechado e puder ser reaberto. Um período bloqueado está fechado de vez, então mude a data do documento para um período aberto.",
+              "see": "O período aparece como aberto."
+            },
+            {
+              "lead": "Contabilize o documento de novo",
+              "rest": "",
+              "see": "Ele é contabilizado no período."
+            }
+          ],
+          "codes": [
+            "LOCKED"
+          ],
+          "words": [
+            "período fechado",
+            "sem período fiscal",
+            "não consigo contabilizar em período fechado",
+            "data em período errado"
+          ]
+        },
+        {
+          "key": "journal-waiting",
+          "symptom": "Ainda não consigo contabilizar o meu lançamento contábil",
+          "cause": "Só um lançamento aprovado pode ser contabilizado. Quando nenhuma política de aprovação pede aprovação para um lançamento como o seu, ele é aprovado no envio; do contrário, espera um aprovador.",
+          "steps": [
+            {
+              "lead": "Abra o lançamento",
+              "rest": "e veja a situação dele.",
+              "see": "Ele aparece como rascunho, aguardando aprovação ou aprovado."
+            },
+            {
+              "lead": "Envie-o para aprovação",
+              "rest": "se for um rascunho, ou pergunte ao aprovador se estiver aguardando.",
+              "see": "O lançamento aparece como aprovado."
+            },
+            {
+              "lead": "Clique em Contabilizar.",
+              "rest": "",
+              "see": "O lançamento está no razão e em todos os relatórios."
+            }
+          ],
+          "words": [
+            "lançamento pendente",
+            "não consigo contabilizar lançamento"
+          ]
+        },
+        {
+          "key": "journal-wrong",
+          "symptom": "Contabilizei um lançamento que está errado",
+          "cause": "Um lançamento contabilizado nunca é alterado. Ele é desfeito por outro lançamento com os débitos e os créditos trocados.",
+          "steps": [
+            {
+              "lead": "Abra o lançamento contabilizado",
+              "rest": "",
+              "see": "Ele aparece como contabilizado."
+            },
+            {
+              "lead": "Clique em Estornar o lançamento",
+              "rest": "",
+              "see": "Um novo lançamento com débitos e créditos trocados é criado."
+            },
+            {
+              "lead": "Faça o lançamento certo",
+              "rest": "como um novo e contabilize-o.",
+              "see": "O razão mostra os valores certos."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "corrigir lançamento contabilizado",
+            "desfazer lançamento",
+            "editar lançamento contabilizado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/adjustments",
+      "purpose": "Correções na contabilidade, com o motivo.",
+      "covers": [
+        "finance/adjustments/:id",
+        "finance/adjustments/new"
+      ],
+      "questions": [
+        {
+          "key": "refund-credit-note",
+          "question": "Devolver a um cliente o crédito de uma nota de crédito",
+          "answer": "Abra a nota de crédito contabilizada: a seção Pagamento pede o reembolso como uma solicitação de pagamento. Depois de pago, o reembolso é registrado automaticamente na nota de crédito. Um reembolso já pago em outro lugar também é registrado a partir de lá.",
+          "words": [
+            "reembolso",
+            "nota de crédito",
+            "devolver",
+            "crédito do cliente",
+            "dinheiro de volta"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "note-posted-edit",
+          "symptom": "Não consigo alterar uma nota de crédito ou de débito",
+          "cause": "Só um rascunho pode ser editado. Uma nota contabilizada faz parte da contabilidade e é desfeita por outro lançamento.",
+          "steps": [
+            {
+              "lead": "Abra a nota",
+              "rest": "e veja a situação dela.",
+              "see": "Ela aparece como rascunho ou contabilizada."
+            },
+            {
+              "lead": "Para um rascunho,",
+              "rest": "edite-o e salve.",
+              "see": "As alterações são guardadas."
+            },
+            {
+              "lead": "Para uma nota contabilizada,",
+              "rest": "clique em Estornar a nota e crie uma nova.",
+              "see": "O estorno e a nova nota aparecem listados."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "editar nota de crédito contabilizada",
+            "corrigir nota de crédito"
+          ]
+        },
+        {
+          "key": "note-no-effect",
+          "symptom": "Minha nota de crédito não diminuiu o que é devido",
+          "cause": "Uma nota só muda o que é devido depois de aprovada, contabilizada e aplicada às faturas. Uma nota de crédito tira do que é devido; uma nota de débito acrescenta.",
+          "steps": [
+            {
+              "lead": "Abra a nota",
+              "rest": "e veja a situação dela e as faturas às quais ela se aplica.",
+              "see": "Ela aparece como rascunho, aguardando aprovação ou contabilizada."
+            },
+            {
+              "lead": "Clique em Salvar e enviar para aprovação,",
+              "rest": "depois em Contabilizar e aplicar quando for aprovada.",
+              "see": "A nota aparece como contabilizada."
+            },
+            {
+              "lead": "Abra a fatura",
+              "rest": "",
+              "see": "O valor devido mudou."
+            }
+          ],
+          "words": [
+            "nota de crédito não aplicada",
+            "fatura ainda devida depois do crédito"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/books",
+      "purpose": "Quais contabilidades estão abertas, e quando a contabilização acontece.",
+      "lastChecked": "2026-12-06",
+      "questions": [
+        {
+          "key": "change-cost-method",
+          "question": "Como mudar o método de custo",
+          "answer": "Abra Contabilização em Finanças e clique em Alterar ao lado de Método de custo. Escolha todo o estoque ou um tipo de estoque, e depois o método: média móvel ou primeiro a entrar, primeiro a sair, conforme as suas normas contábeis permitirem. O painel lateral mostra o dia em que a mudança passa a valer e o valor em cada local antes e depois; mudar o método nunca muda o que o estoque vale naquele dia. Diga por que ele muda e confirme. Depois que algo foi contabilizado, uma mudança para todo o estoque passa a valer no primeiro dia do próximo período aberto; uma mudança para um tipo de estoque passa a valer na hora. Cada mudança fica guardada em Alterações, com o motivo, quem a fez e desde quando.",
+          "words": [
+            "método de custo",
+            "método de custeio",
+            "mudar para peps",
+            "primeiro a entrar primeiro a sair",
+            "média móvel",
+            "método de avaliação"
+          ]
+        },
+        {
+          "key": "change-accounting-rules",
+          "question": "Mudar as normas contábeis que a sua contabilidade segue",
+          "answer": "Contabilização: clique em Editar, escolha as normas em Normas contábeis, diga por quê e salve.",
+          "steps": [
+            {
+              "lead": "Abra Contabilização",
+              "rest": " em Finanças e clique em Editar."
+            },
+            {
+              "lead": "Escolha as normas",
+              "rest": " em Normas contábeis, como IFRS para PMEs, IFRS, US GAAP ou UK FRS 102. Uma contabilidade nova começa com as normas do seu país."
+            },
+            {
+              "lead": "Diga por que as normas mudam",
+              "rest": ". O motivo é guardado com o seu nome e a data, para as notas explicativas das demonstrações financeiras do exercício."
+            },
+            {
+              "lead": "Clique em Salvar",
+              "rest": ". As novas normas valem a partir de hoje se nada foi contabilizado ainda; do contrário, a partir do primeiro dia do próximo período aberto. A mudança aparece listada na contabilidade."
+            }
+          ],
+          "words": [
+            "normas contábeis",
+            "padrão contábil",
+            "IFRS",
+            "IFRS para PMEs",
+            "US GAAP",
+            "HGB",
+            "FRS 102",
+            "mudar política contábil"
+          ]
+        },
+        {
+          "key": "cost-methods-by-rules",
+          "question": "Por que algumas formas de custear o estoque não são oferecidas",
+          "answer": "Custo do estoque lista só os métodos que as suas normas contábeis permitem. Último a entrar, primeiro a sair não é permitido pelas normas IFRS, IFRS para PMEs ou UK FRS 102. Em normas que o permitem, como US GAAP ou HGB alemão, o estoque continua sendo custeado no dia a dia por média móvel ou primeiro a entrar, primeiro a sair, e o LIFO é calculado para grupos LIFO no fechamento de um período.",
+          "words": [
+            "LIFO",
+            "último a entrar primeiro a sair",
+            "PEPS",
+            "média móvel",
+            "método de custeio",
+            "custo do estoque"
+          ]
+        },
+        {
+          "key": "set-up-lifo-pools",
+          "question": "Avaliar o estoque como último a entrar, primeiro a sair (LIFO)",
+          "answer": "Em normas contábeis que permitem LIFO, crie um grupo LIFO em Grupos LIFO, em Contabilização, e escolha os tipos de estoque ou categorias que ele reúne. A primeira execução define a base dele.",
+          "steps": [
+            {
+              "lead": "Abra Contabilização",
+              "rest": " em Finanças. Grupos LIFO aparece quando as suas normas contábeis permitem LIFO."
+            },
+            {
+              "lead": "Clique em Novo grupo",
+              "rest": ", dê um nome a ele e escolha os tipos de estoque ou categorias de produtos que ele reúne. Cada um fica em no máximo um grupo; um item vai para o grupo do tipo de estoque dele antes do grupo da categoria."
+            },
+            {
+              "lead": "Clique em Salvar",
+              "rest": ". O grupo aparece listado com o que reúne."
+            },
+            {
+              "lead": "Calcule o LIFO",
+              "rest": " no próximo fechamento de período. A primeira execução define a base do grupo: o que ele reúne naquele momento, no índice 1."
+            }
+          ],
+          "words": [
+            "LIFO",
+            "último a entrar primeiro a sair",
+            "grupo LIFO",
+            "LIFO em valor monetário",
+            "LIFO US GAAP",
+            "LIFO HGB"
+          ]
+        },
+        {
+          "key": "work-out-lifo",
+          "question": "Calcular o LIFO no fechamento de um período",
+          "answer": "Clique em Calcular LIFO em Grupos LIFO, escolha o período que você está prestes a fechar e confirme. A reserva de cada grupo é calculada e a variação dela é contabilizada entre o custo das vendas e a conta de reserva LIFO.",
+          "steps": [
+            {
+              "lead": "Clique em Calcular LIFO",
+              "rest": " em Grupos LIFO, em Contabilização."
+            },
+            {
+              "lead": "Escolha o período",
+              "rest": ", o aberto que você está prestes a fechar. O último dia dele é o dia de referência. O estoque é tomado como está agora, então execute antes que o estoque se mova no próximo período."
+            },
+            {
+              "lead": "Confirme",
+              "rest": ". Cada grupo mostra o custo, o valor LIFO e a reserva; a variação desde a última execução é contabilizada: o custo das vendas sobe e a reserva LIFO sobe quando os preços subiram, e o contrário quando caíram."
+            },
+            {
+              "lead": "Execute o último período do ano",
+              "rest": " em cada fim de ano. Essa execução guarda a camada do ano e o custo de cada item, a partir dos quais o índice do ano seguinte é calculado."
+            }
+          ],
+          "words": [
+            "reserva LIFO",
+            "execução LIFO",
+            "LIFO no fechamento do período",
+            "índice em cadeia",
+            "camada LIFO"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "no-posting-account",
+          "symptom": "A contabilização diz que nenhuma conta está definida",
+          "cause": "Um documento contabiliza cada tipo de valor na conta definida para aquele papel em Contas de lançamento. Quando um papel não tem conta, a contabilização para e a mensagem cita o papel.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem",
+              "rest": "e anote o papel que ela cita, como mercadorias recebidas e não faturadas.",
+              "see": "A mensagem cita o papel sem conta."
+            },
+            {
+              "lead": "Abra Contabilização",
+              "rest": "em Finanças e procure Contas de lançamento.",
+              "see": "Cada papel aparece listado com a conta em que ele lança."
+            },
+            {
+              "lead": "Escolha uma conta",
+              "rest": "para o papel citado pela mensagem e salve.",
+              "see": "O papel mostra a conta dele."
+            },
+            {
+              "lead": "Contabilize o documento de novo",
+              "rest": "",
+              "see": "Ele é contabilizado, e o valor cai na conta que você escolheu."
+            }
+          ],
+          "words": [
+            "nenhuma conta definida",
+            "conta de lançamento ausente",
+            "não consigo contabilizar sem conta contábil"
+          ]
+        },
+        {
+          "key": "cost-method-change-refused",
+          "symptom": "O método de custo não pode ser alterado",
+          "cause": "Uma mudança é recusada enquanto uma contagem de estoque está aberta, enquanto lançamentos de estoque esperam na fila de contabilização, ou quando as normas contábeis não permitem o método.",
+          "steps": [
+            {
+              "lead": "Abra o painel Alterar",
+              "rest": "ao lado de Método de custo, em Contabilização.",
+              "see": "O motivo da recusa da mudança aparece em vermelho."
+            },
+            {
+              "lead": "Conclua ou cancele as contagens de estoque abertas",
+              "rest": "se ele as citar.",
+              "see": "Nenhuma contagem está aberta."
+            },
+            {
+              "lead": "Contabilize os lançamentos de estoque",
+              "rest": "que esperam em Fora do razão, se ele os citar.",
+              "see": "A fila não tem nenhum lançamento de estoque."
+            },
+            {
+              "lead": "Abra o painel de novo",
+              "rest": "e confirme a mudança com um motivo.",
+              "see": "O novo método aparece, ou o dia em que ele passa a valer."
+            }
+          ],
+          "words": [
+            "não consigo mudar o método de custo",
+            "método de custo recusado",
+            "mudança de método bloqueada"
+          ]
+        },
+        {
+          "key": "lifo-run-refused",
+          "symptom": "Calcular LIFO é recusado",
+          "cause": "Uma execução é recusada quando as normas contábeis não permitem LIFO, quando o período está fechado, ou quando ela voltaria no tempo: antes da última execução de um grupo, em um ano já guardado, ou além de um fim de ano que não foi executado.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem",
+              "rest": ". Ela cita o grupo, o período ou o ano.",
+              "see": "Você sabe o que está faltando."
+            },
+            {
+              "lead": "Escolha um período aberto",
+              "rest": " se o período estiver fechado.",
+              "see": "A execução mostra o dia de referência."
+            },
+            {
+              "lead": "Execute o fim de ano que falta",
+              "rest": ", o último período daquele ano, se a mensagem citar um.",
+              "see": "Aquele ano aparece como guardado, e a execução que você queria passa."
+            }
+          ],
+          "words": [
+            "LIFO recusado",
+            "não consigo calcular LIFO",
+            "execução LIFO bloqueada"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Normas contábeis",
+          "meaning": "O padrão que a sua contabilidade segue, como IFRS para PMEs ou US GAAP. Ele decide quais formas de custear o estoque você pode usar, e se uma redução de valor pode ser desfeita."
+        },
+        {
+          "word": "Custo do estoque",
+          "meaning": "Como se calcula o custo do que você vende quando comprou o mesmo item a preços diferentes: média móvel ou primeiro a entrar, primeiro a sair."
+        },
+        {
+          "word": "Grupo LIFO",
+          "meaning": "Um conjunto de estoque, por tipo de estoque ou categoria, avaliado junto como último a entrar, primeiro a sair em cada fechamento de período."
+        },
+        {
+          "word": "Reserva LIFO",
+          "meaning": "Quanto o valor LIFO do grupo está abaixo do que o estoque dele custou. A variação é contabilizada em cada execução entre o custo das vendas e a conta de reserva LIFO."
+        }
+      ]
+    },
+    {
+      "page": "/finance/fiscal-calendar",
+      "purpose": "Seus exercícios fiscais e períodos, abertos ou fechados.",
+      "lastChecked": "2026-12-06",
+      "questions": [
+        {
+          "key": "period-close-stock",
+          "question": "O que fechar um período guarda do meu estoque",
+          "answer": "Fechar um período guarda quanto cada item valia em cada local no último dia dele. O relatório Valor do estoque lê esses valores guardados para aquele dia, então um documento com data retroativa em um período fechado nunca muda o valor com que você fechou. Reabrir o período descarta os valores guardados; fechá-lo de novo os guarda outra vez. A linha do checklist Estoque confere com o razão compara o valor do seu estoque com as suas contas de estoque.",
+          "words": [
+            "estoque no fim do período",
+            "valor do estoque no fechamento",
+            "foto do estoque",
+            "estoque no fim do ano",
+            "estoque confere com o razão"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "period-closed-or-missing",
+          "symptom": "A contabilização diz que nenhum período tem a data, ou que o período está fechado",
+          "cause": "Todo lançamento cai em um período fiscal. A data que você informou está em um ano que não foi criado, ou em um período fechado, então nada pode ser contabilizado nele.",
+          "steps": [
+            {
+              "lead": "Abra Calendário fiscal",
+              "rest": "e procure a data do documento.",
+              "see": "O ano e os períodos dele aparecem listados, cada um aberto ou fechado."
+            },
+            {
+              "lead": "Crie o exercício fiscal",
+              "rest": "se nenhum período tiver a data.",
+              "see": "Os períodos do ano aparecem listados."
+            },
+            {
+              "lead": "Clique em Reabrir o período",
+              "rest": "se o período estiver fechado e puder ser reaberto. Um período bloqueado está fechado de vez, então mude a data do documento para um período aberto.",
+              "see": "O período aparece como aberto."
+            },
+            {
+              "lead": "Contabilize o documento de novo",
+              "rest": "",
+              "see": "Ele é contabilizado no período."
+            }
+          ],
+          "codes": [
+            "LOCKED"
+          ],
+          "words": [
+            "período fechado",
+            "sem período fiscal",
+            "não consigo contabilizar em período fechado",
+            "data em período errado"
+          ]
+        },
+        {
+          "key": "period-will-not-close",
+          "symptom": "Não consigo fechar um período",
+          "cause": "O checklist ao lado de cada período precisa mostrar Sim para que ele possa ser fechado, ou você o fecha mesmo assim, com um motivo. Para fechar o exercício, todos os períodos dele precisam estar fechados antes.",
+          "steps": [
+            {
+              "lead": "Abra Calendário fiscal",
+              "rest": "e escolha o período.",
+              "see": "O checklist mostra cada conferência como Sim ou Não."
+            },
+            {
+              "lead": "Clique em Corrigir",
+              "rest": "ao lado de cada Não.",
+              "see": "A tela que resolve abre."
+            },
+            {
+              "lead": "Clique em Fechar",
+              "rest": "com o nome do período quando aparecer Pronto para fechar. Ou clique em Fechar mesmo assim, com um motivo.",
+              "see": "Nada mais pode ser contabilizado no período."
+            },
+            {
+              "lead": "Feche todos os períodos",
+              "rest": "antes de clicar em Fechar o exercício.",
+              "see": "O lucro do ano passa para os lucros acumulados."
+            }
+          ],
+          "words": [
+            "fechar o mês",
+            "não consigo fechar o exercício",
+            "períodos abertos",
+            "fechar mesmo assim"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/dimensions",
+      "purpose": "Marcadores extras nos lançamentos, como departamento ou projeto.",
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "finance/cost-centers"
+      ]
+    },
+    {
+      "page": "/finance/currencies",
+      "purpose": "As moedas que você usa e as taxas de câmbio delas.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/tax",
+      "purpose": "Imposto cobrado e pago, pronto para declarar.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-taken-off-refused",
+          "symptom": "Ele não deixa tirar o imposto de uma linha",
+          "cause": "As configurações de imposto exigem uma aprovação antes de tirar o imposto de uma linha em que as regras o cobram. A aprovação cobre uma mudança, para um cliente ou fornecedor, item e imposto, e pode ser usada uma vez.",
+          "steps": [
+            {
+              "lead": "Peça uma aprovação",
+              "rest": "e diga por quê.",
+              "see": "O pedido aparece listado em Aprovações."
+            },
+            {
+              "lead": "Espere até que o pedido seja aprovado,",
+              "rest": "depois salve o documento.",
+              "see": "A linha é salva sem o imposto."
+            },
+            {
+              "lead": "Se aparecer um aviso de imposto,",
+              "rest": "leia-o e confirme que o viu se a escolha estiver certa.",
+              "see": "O documento é salvo."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "remover imposto",
+            "alterar imposto",
+            "linha sem imposto",
+            "aprovação de isenção de imposto"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/intercompany",
+      "purpose": "O que as suas empresas devem umas às outras.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/consolidation",
+      "purpose": "A contabilidade das suas empresas somada como um só grupo.",
+      "covers": [
+        "finance/consolidation/adjustments",
+        "finance/consolidation/rates",
+        "finance/consolidation/structure"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "not-in-group",
+          "symptom": "Consolidação diz que a minha organização não está em um grupo",
+          "cause": "As ferramentas de grupo, como a consolidação, só funcionam para organizações que pertencem a um grupo de empresas.",
+          "steps": [
+            {
+              "lead": "Abra Consolidação do grupo",
+              "rest": "em Finanças.",
+              "see": "A página diz que a organização não está em um grupo."
+            },
+            {
+              "lead": "Peça ao seu administrador",
+              "rest": "que vincule as empresas, ou use os relatórios da própria organização.",
+              "see": "As empresas do grupo aparecem listadas quando forem vinculadas."
+            }
+          ],
+          "codes": [
+            "NOT_IN_GROUP"
+          ],
+          "words": [
+            "sem grupo",
+            "consolidar empresas",
+            "relatórios do grupo"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/reports",
+      "purpose": "Demonstração do resultado, balanço patrimonial e os outros relatórios de finanças.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "export-too-large",
+          "symptom": "Uma exportação diz que há linhas demais",
+          "cause": "Uma única exportação comporta até 20.000 linhas, para que o arquivo continue completo e abra nas suas ferramentas. Nada foi exportado.",
+          "steps": [
+            {
+              "lead": "Reduza as datas",
+              "rest": "ou os filtros do relatório.",
+              "see": "O relatório mostra menos linhas."
+            },
+            {
+              "lead": "Exporte de novo.",
+              "rest": "Se precisar de mais, exporte em partes, por exemplo um mês de cada vez.",
+              "see": "O arquivo é baixado."
+            }
+          ],
+          "codes": [
+            "EXPORT_TOO_LARGE"
+          ],
+          "words": [
+            "download grande demais",
+            "limite de exportação",
+            "20000 linhas"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/audit",
+      "purpose": "Quem mudou o quê em finanças, e quando.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

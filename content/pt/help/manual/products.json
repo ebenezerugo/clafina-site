@@ -1,0 +1,602 @@
+{
+  "kind": "help-manual",
+  "module": "products",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/products",
+      "purpose": "Tudo o que você vende ou mantém em estoque, com preços e variantes.",
+      "covers": [
+        "products/:productId",
+        "products/:productId/configure",
+        "products/:productId/edit",
+        "products/:productId/variants/new",
+        "products/add",
+        "products/import",
+        "products/new"
+      ],
+      "questions": [
+        {
+          "key": "catalogue-add-product",
+          "question": "Adicionar um produto para vender",
+          "answer": "Produtos › Adicionar um produto: digite o Nome e o Preço de venda (de uma unidade, antes do imposto). Quantos você tem, um código de barras e uma foto são opcionais. Nada é salvo até você estar online.",
+          "words": [
+            "produto novo",
+            "item novo",
+            "adicionar item",
+            "código de barras",
+            "lista de preços",
+            "sku",
+            "mercadorias",
+            "catálogo"
+          ]
+        },
+        {
+          "key": "catalogue-open-price",
+          "question": "Deixar o caixa digitar o preço de um item na venda",
+          "answer": "Abra o produto e, na variante, marque Preço digitado no caixa. O item pode então ser vendido nos seus caixas sem preço em nenhuma tabela de preços: o operador de caixa informa o preço em cada venda (veja Venda um item cujo preço você digita no caixa). Desmarque para voltar ao preço da tabela de preços.",
+          "words": [
+            "preço aberto",
+            "preço digitado no caixa",
+            "sem preço",
+            "preço personalizado",
+            "preço variável"
+          ]
+        },
+        {
+          "key": "catalogue-minimum-age",
+          "question": "Pedir a idade do cliente antes de vender um item",
+          "answer": "Abra o produto e informe uma Idade mínima, de 1 a 99. Todo caixa passa então a pedir ao operador que confira a idade do cliente quando o item é adicionado (veja Confira a idade de um cliente para um item). Deixe vazio para itens que qualquer pessoa pode comprar.",
+          "words": [
+            "idade mínima",
+            "conferir idade",
+            "restrição de idade",
+            "álcool",
+            "cigarro",
+            "maiores de 18"
+          ]
+        },
+        {
+          "key": "catalogue-retire-product",
+          "question": "Parar de vender um produto sem excluí-lo",
+          "answer": "Abra as Ações da linha e escolha Desativar. O produto é mantido, aparece como Desativado, e Reativar o devolve. Para encontrar um, use Buscar produtos ou leia um código de barras.",
+          "words": [
+            "excluir produto",
+            "remover produto",
+            "descontinuar",
+            "ocultar produto",
+            "reativar",
+            "desativado",
+            "arquivar"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "item-not-on-the-till",
+          "symptom": "Meu item novo não aparece no caixa nem na loja",
+          "cause": "Salvar um item não o coloca em todos os canais. Um canal vende só o que o sortimento dele inclui, pelo preço da tabela de preços do local dele, e com o estoque que esse local tem. Cada um dos três mostra a própria palavra no caixa: Fora de venda, Sem preço ou Esgotado.",
+          "steps": [
+            {
+              "lead": "Abra Canais de venda",
+              "rest": "e abra o canal, depois Sortimento, e adicione o item ou a categoria dele.",
+              "see": "O item aparece na lista com o preço pelo qual será vendido."
+            },
+            {
+              "lead": "Abra Tabelas de preços",
+              "rest": "e confira se o item tem preço para o local do canal.",
+              "see": "O item e o preço dele."
+            },
+            {
+              "lead": "Abra Estoque",
+              "rest": "e confira se o local tem estoque dele.",
+              "see": "A quantidade em estoque nesse local."
+            }
+          ],
+          "words": [
+            "item não aparece no pdv",
+            "produto novo não aparece",
+            "não consigo vender item novo",
+            "produto fora da loja"
+          ]
+        },
+        {
+          "key": "import-rows-fail",
+          "symptom": "Minha importação diz que linhas precisam de correção e nada foi criado",
+          "cause": "A importação confere cada linha antes de criar qualquer coisa. Uma linha com problema aparece na lista, e as outras esperam até que ela seja corrigida. O local precisa existir, e a organização precisa de uma unidade para contar os itens.",
+          "steps": [
+            {
+              "lead": "Leia as linhas listadas",
+              "rest": "e o problema ao lado de cada uma.",
+              "see": "Cada linha com o que está errado."
+            },
+            {
+              "lead": "Corrija-as na grade",
+              "rest": "ou no seu arquivo e envie-o de novo.",
+              "see": "As linhas não mostram mais problema."
+            },
+            {
+              "lead": "Clique em Importar",
+              "rest": "de novo.",
+              "see": "Os itens são criados."
+            }
+          ],
+          "words": [
+            "importação falhou",
+            "linhas precisam de correção",
+            "erro na importação de planilha",
+            "problema ao enviar produtos"
+          ]
+        },
+        {
+          "key": "barcode-refused",
+          "symptom": "Meu código de barras foi recusado",
+          "cause": "Um código de barras deve ser um código válido de 13 dígitos com um dígito verificador correto, e nenhuma outra variante pode já tê-lo. Uma variante que já tem um código de barras o mantém até você mudá-lo.",
+          "steps": [
+            {
+              "lead": "Confira os dígitos",
+              "rest": "com o código impresso na embalagem.",
+              "see": "Treze dígitos."
+            },
+            {
+              "lead": "Busque o código de barras",
+              "rest": "em Produtos para encontrar a variante que já o tem.",
+              "see": "A variante que o carrega."
+            },
+            {
+              "lead": "Mude o código de barras",
+              "rest": "em uma delas e salve.",
+              "see": "O código de barras é salvo."
+            }
+          ],
+          "words": [
+            "ean inválido",
+            "código de barras já usado",
+            "código de barras duplicado"
+          ]
+        },
+        {
+          "key": "cannot-type-over-stock",
+          "symptom": "Não consigo digitar quantos eu tenho",
+          "cause": "Uma quantidade nunca é digitada por cima. O estoque só muda por meio de um documento: um recebimento, uma transferência, uma contagem ou uma correção que é pedida antes, se suas configurações exigem. Isso mantém cada mudança explicada.",
+          "steps": [
+            {
+              "lead": "Abra Estoque",
+              "rest": "e abra o Histórico do item.",
+              "see": "Cada mudança no estoque dele, com o documento por trás."
+            },
+            {
+              "lead": "Comece uma contagem de estoque",
+              "rest": "para lançar na contabilidade o que está na prateleira, ou use Ajustar quantidade na linha do item.",
+              "see": "Uma correção é contabilizada, ou pedida."
+            }
+          ],
+          "words": [
+            "mudar quantidade em estoque",
+            "editar quantidade disponível",
+            "não dá para definir o estoque"
+          ]
+        },
+        {
+          "key": "serial-tracking-stuck",
+          "symptom": "Não consigo desativar os números de série de um item",
+          "cause": "Algumas unidades do item já têm números de série, então ele continua controlado por número de série para que elas continuem fáceis de achar.",
+          "steps": [
+            {
+              "lead": "Abra o item",
+              "rest": "e olhe as unidades dele.",
+              "see": "As unidades com seus números de série."
+            },
+            {
+              "lead": "Mantenha o controle como está,",
+              "rest": "ou passe o estoque para um produto novo que não seja controlado por número de série.",
+              "see": "O produto novo tem o estoque."
+            }
+          ],
+          "codes": [
+            "SERIAL_UNITS_EXIST"
+          ],
+          "words": [
+            "não dá para remover números de série",
+            "parar de controlar série"
+          ]
+        },
+        {
+          "key": "retire-priced-by-answer",
+          "symptom": "Não consigo desativar um produto ou uma variante",
+          "cause": "Ele dá preço a uma resposta em um configurador, então desativá-lo deixaria essa resposta sem preço.",
+          "steps": [
+            {
+              "lead": "Abra o configurador",
+              "rest": "que a mensagem cita.",
+              "see": "A resposta que usa o item."
+            },
+            {
+              "lead": "Tire o item da resposta.",
+              "rest": "",
+              "see": "A resposta não cita mais o item."
+            },
+            {
+              "lead": "Desative o item",
+              "rest": "de novo.",
+              "see": "O item está desativado."
+            }
+          ],
+          "codes": [
+            "RETIRED"
+          ],
+          "words": [
+            "não consigo excluir produto",
+            "produto no configurador",
+            "arquivar item"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/service-items",
+      "purpose": "O que você vende sem manter em estoque, como entrega ou mão de obra.",
+      "covers": [
+        "products/service-items/:serviceId"
+      ],
+      "questions": [
+        {
+          "key": "catalogue-add-service",
+          "question": "Adicionar um serviço que você cobra",
+          "answer": "Serviços › Adicionar um serviço: dê o Nome e o Preço de venda, e diga por que unidade ele é Vendido por, se quiser.",
+          "words": [
+            "serviço",
+            "mão de obra",
+            "conserto",
+            "consultoria",
+            "por hora",
+            "taxa",
+            "trabalho que você cobra"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "service-cannot-delete",
+          "symptom": "Não consigo excluir um serviço",
+          "cause": "Documentos já citam este serviço, e um documento mantém o que diz. Um serviço que está em uso é marcado como inativo.",
+          "steps": [
+            {
+              "lead": "Abra o serviço",
+              "rest": "e desative Oferecido.",
+              "see": "Ele não pode mais ser escolhido em novos documentos."
+            },
+            {
+              "lead": "Deixe-o como está",
+              "rest": "nos documentos antigos.",
+              "see": "Orçamentos e faturas antigos mantêm as linhas deles."
+            }
+          ],
+          "words": [
+            "remover serviço",
+            "excluir serviço",
+            "serviço em uso"
+          ]
+        },
+        {
+          "key": "service-not-offered",
+          "symptom": "Um serviço não aparece em orçamentos e faturas",
+          "cause": "Só um serviço com Oferecido ativado pode ser escolhido em novos orçamentos e faturas.",
+          "steps": [
+            {
+              "lead": "Abra Serviços",
+              "rest": "e abra o serviço.",
+              "see": "As configurações dele."
+            },
+            {
+              "lead": "Ative Oferecido",
+              "rest": "e salve.",
+              "see": "Ele pode ser escolhido em novos documentos."
+            }
+          ],
+          "words": [
+            "serviço sumiu da fatura",
+            "não consigo escolher serviço",
+            "serviço indisponível"
+          ]
+        },
+        {
+          "key": "service-needs-setup",
+          "symptom": "Ao adicionar um serviço, aparece que a empresa não tem unidade ou conta",
+          "cause": "Um serviço precisa de uma unidade em que ser vendido, como uma hora ou uma visita, e a contabilidade precisa de uma conta em que contabilizá-lo.",
+          "steps": [
+            {
+              "lead": "Abra Unidades de medida",
+              "rest": "e adicione a unidade, como uma hora.",
+              "see": "A unidade aparece na lista."
+            },
+            {
+              "lead": "Abra a contabilidade em Finanças",
+              "rest": "e configure-a se a mensagem disser que não está aberta.",
+              "see": "A contabilidade está aberta."
+            },
+            {
+              "lead": "Adicione o serviço de novo.",
+              "rest": "",
+              "see": "O serviço aparece na lista."
+            }
+          ],
+          "words": [
+            "sem unidade para serviço",
+            "contabilidade sem conta",
+            "não consigo adicionar serviço"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/categories",
+      "purpose": "Grupos que mantêm seus produtos organizados.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "category-cannot-delete",
+          "symptom": "Não consigo excluir uma categoria",
+          "cause": "Ainda há produtos ou subcategorias nela. Uma categoria com qualquer coisa dentro não pode ser excluída até que eles sejam movidos para outra.",
+          "steps": [
+            {
+              "lead": "Abra a categoria",
+              "rest": "e veja quais produtos e subcategorias há nela.",
+              "see": "A lista que a mensagem menciona."
+            },
+            {
+              "lead": "Mova-os",
+              "rest": "para outra categoria.",
+              "see": "A categoria está vazia."
+            },
+            {
+              "lead": "Exclua-a",
+              "rest": "de novo.",
+              "see": "A categoria sumiu."
+            }
+          ],
+          "words": [
+            "remover categoria",
+            "categoria em uso",
+            "categoria não exclui"
+          ]
+        },
+        {
+          "key": "category-cannot-move",
+          "symptom": "Uma categoria não vai para onde eu quero",
+          "cause": "Uma categoria não pode ficar dentro de si mesma nem de uma das próprias subcategorias, e a árvore tem um limite de quantos níveis de profundidade ela pode ter.",
+          "steps": [
+            {
+              "lead": "Escolha outra categoria superior",
+              "rest": "que não esteja dentro da categoria que você está movendo.",
+              "see": "A categoria superior é aceita."
+            },
+            {
+              "lead": "Simplifique a árvore",
+              "rest": "se ela já estiver tão funda quanto pode.",
+              "see": "A categoria fica em um nível permitido."
+            }
+          ],
+          "words": [
+            "categoria superior",
+            "subcategoria não permitida",
+            "níveis demais"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/brands",
+      "purpose": "As marcas dos produtos que você vende.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "brand-cannot-delete",
+          "symptom": "Não consigo excluir uma marca",
+          "cause": "Ainda há produtos que a usam. Mova-os antes para outra marca.",
+          "steps": [
+            {
+              "lead": "Abra a marca",
+              "rest": "e veja quais produtos a usam.",
+              "see": "Os produtos, com uma contagem."
+            },
+            {
+              "lead": "Mude a marca deles",
+              "rest": "para outra.",
+              "see": "Nenhum produto a usa."
+            },
+            {
+              "lead": "Exclua a marca",
+              "rest": "de novo.",
+              "see": "A marca sumiu."
+            }
+          ],
+          "words": [
+            "remover marca",
+            "marca em uso"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/units",
+      "purpose": "Como as coisas são contadas: unidade, quilo, caixa, e como se convertem.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "unit-will-not-save",
+          "symptom": "Minha unidade não salva",
+          "cause": "Uma unidade é definida em relação à unidade base do seu tipo. O fator dela deve ser maior que zero, um pacote comporta um número inteiro de dois ou mais, a unidade base sempre tem fator um, e uma unidade não pode mudar de tipo depois que quantidades são registradas nela.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem",
+              "rest": "para ver qual regra está errada.",
+              "see": "A regra é citada."
+            },
+            {
+              "lead": "Diga a unidade de novo",
+              "rest": "em uma frase, como uma caixa com 20 peças.",
+              "see": "A conversão aparece."
+            },
+            {
+              "lead": "Use Testar uma conversão",
+              "rest": "antes de salvar.",
+              "see": "A quantidade convertida aparece."
+            }
+          ],
+          "words": [
+            "não consigo adicionar unidade",
+            "fator de conversão",
+            "unidade base não pode mudar",
+            "código de unidade já existe"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/price-books",
+      "purpose": "Listas de preços para um grupo de clientes, um local ou uma temporada.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-change-not-applied",
+          "symptom": "Mudei um preço e ele não mudou",
+          "cause": "Se suas configurações pedem, uma mudança de preço é enviada antes como um pedido. Ele espera um aprovador e passa a valer no dia dele, então a tabela de preços ainda mostra o preço antigo até lá.",
+          "steps": [
+            {
+              "lead": "Abra Pedidos de alteração de preço",
+              "rest": "e encontre o seu pedido.",
+              "see": "A situação dele: aguardando aprovação, aguardando o dia, aplicado, rejeitado ou cancelado."
+            },
+            {
+              "lead": "Peça ao aprovador que decida,",
+              "rest": "ou espere o dia que você definiu.",
+              "see": "O pedido aparece como aplicado."
+            },
+            {
+              "lead": "Abra Tabelas de preços",
+              "rest": "de novo.",
+              "see": "O novo preço aparece."
+            }
+          ],
+          "words": [
+            "preço não atualizou",
+            "preço continua antigo",
+            "mudança de preço pendente"
+          ]
+        },
+        {
+          "key": "price-needs-reason",
+          "symptom": "Uma mudança de preço me pede um motivo ou recusa um preço zero",
+          "cause": "Suas configurações podem pedir um motivo em toda mudança de preço, e um preço precisa ser maior que zero. Um corte de cem por cento ou mais não deixaria nada para cobrar.",
+          "steps": [
+            {
+              "lead": "Diga por que o preço muda",
+              "rest": "no campo de motivo.",
+              "see": "O motivo fica guardado com a mudança."
+            },
+            {
+              "lead": "Informe um preço maior que zero,",
+              "rest": "ou um corte menor.",
+              "see": "O novo preço é aceito."
+            }
+          ],
+          "words": [
+            "motivo obrigatório para preço",
+            "preço deve ser maior que zero",
+            "não consigo pôr preço zero"
+          ]
+        },
+        {
+          "key": "item-missing-from-price-book",
+          "symptom": "Um item não está na tabela de preços de um local",
+          "cause": "Um preço é definido para um item em um local. Sem uma linha ali, o item não tem preço nesse local e não pode ser vendido a partir dele.",
+          "steps": [
+            {
+              "lead": "Abra Tabelas de preços",
+              "rest": "e escolha o local.",
+              "see": "Os itens com preço ali."
+            },
+            {
+              "lead": "Adicione o item",
+              "rest": "com o preço de venda e salve.",
+              "see": "O item aparece na lista com o preço."
+            }
+          ],
+          "words": [
+            "sem preço no local",
+            "item sem preço",
+            "preço faltando"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/price-changes",
+      "purpose": "Pedidos para mudar o preço de venda de itens e a situação de cada um.",
+      "covers": [
+        "products/price-changes/:requestId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-change-clash",
+          "symptom": "Meu pedido de alteração de preço foi recusado porque já existe outro",
+          "cause": "Outro pedido já pede para mudar um destes preços. Um preço só pode esperar em um pedido de cada vez.",
+          "steps": [
+            {
+              "lead": "Abra o pedido que a mensagem cita.",
+              "rest": "",
+              "see": "Os preços que ele pede para mudar."
+            },
+            {
+              "lead": "Decida-o, ou cancele-o.",
+              "rest": "",
+              "see": "Ele aparece como aplicado ou cancelado."
+            },
+            {
+              "lead": "Envie o seu pedido",
+              "rest": "de novo.",
+              "see": "Ele vai para o aprovador."
+            }
+          ],
+          "words": [
+            "já pede para mudar",
+            "pedido de preço duplicado"
+          ]
+        },
+        {
+          "key": "price-change-cannot-send",
+          "symptom": "Não consigo enviar meu pedido de alteração de preço",
+          "cause": "Um pedido precisa de um motivo e de pelo menos uma linha, o dia em que a mudança passa a valer não pode estar no passado, e cada preço precisa existir e não estar desativado. O mesmo preço não pode ser pedido duas vezes, e um preço sem mudança é recusado.",
+          "steps": [
+            {
+              "lead": "Leia a mensagem",
+              "rest": "para ver a linha e o que está errado.",
+              "see": "A linha é citada."
+            },
+            {
+              "lead": "Corrija:",
+              "rest": "adicione o motivo, mude a data, ou dê antes um preço ao item em Tabelas de preços.",
+              "see": "A linha é aceita."
+            },
+            {
+              "lead": "Clique em Enviar o pedido.",
+              "rest": "",
+              "see": "Ele vai para o aprovador."
+            }
+          ],
+          "words": [
+            "data de vigência no passado",
+            "mudança de preço precisa de motivo",
+            "pedido precisa de linhas"
+          ]
+        }
+      ]
+    }
+  ]
+}
