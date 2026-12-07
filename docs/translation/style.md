@@ -1086,6 +1086,233 @@ Words that need care, and are not in `terms`:
 - Never `Commerce`. "Business" is `adwuma`; a company `adwumakuo`; the organisation (the account
   in Clafina) `ahyehyɛdeɛ`.
 
+## Zulu
+
+- Standard isiZulu as written in South Africa, for business owners and staff from KwaZulu-Natal to
+  Gauteng. Plain, modern written Zulu, the register of a bank or a government notice in Zulu, not
+  the deep vocabulary of praise poetry and not township slang.
+- Address the reader as `wena`, in the singular, as Zulu software and banking apps do: `Thumela
+  ikhotheshini`, `ibhizinisi lakho`, `okulindele wena`. Do not mix in the plural `nina` / `-enu`
+  (it reads as a speech to a crowd), except where the English itself speaks to a group (`nozakwenu`,
+  "your colleagues", is the normal word and stays).
+- Instructions use the imperative of the verb (`Khetha`, `Vula`, `Bala lokho okusesheluftini bese
+  ulungisa amabhuku`); a second instruction in the same sentence takes the subjunctive (`bese
+  ulungisa`, `futhi uvume`). Buttons, the site's calls to action and navigation controls take the
+  same bare imperative, with no `ngicela` or `sicela`: `Ngena` (sign in), `Qala mahhala`, `Bhukha
+  idemo`, `Landa ama-app`, `Qhathanisa izinhlelo`, `Iba ngumlingani`, `Vula imenyu`, `Vala imenyu`,
+  `Yeqela kokuqukethwe`, `Iya ekhasini lasekhaya`. Titles and page names that are things, not
+  actions, are nouns (`Ama-invoyisi`, `Ukuthengisa`, `Ikhefu`).
+- Orthography: the standard Zulu alphabet, no diacritics and no tone marks. Text is NFC. Write each
+  word conjunctively as the standard does (`ngebhizinisi`, `kumakhasimende`, `esitokweni`), never
+  `nge bhizinisi`.
+- Prefixes on Clafina, on other names and on tokens: a noun prefix or a particle that attaches to a
+  name written in English, a code or a token is joined with a hyphen, and the name keeps its capital
+  and its spelling: `i-Clafina`, `ku-Clafina`, `nge-Clafina`, `ne-Clafina`, `ye-Clafina`,
+  `i-API`, `ne-CRM`, `i-HR`, `ama-app`, `i-Storefront Studio`, `ku-⟦n:hotel⟧`, `e-⟦n:city⟧`,
+  `ka-⟦n:owner⟧`. Never fuse the prefix into the name (`kuClafina`, `iClafina`): the check counts the
+  name as a whole word, and a fused prefix also breaks a name token.
+- Clafina in grammar: a noun of class 9 (like `i-app`, `inkundla`), so its concords are `i-` / `yi-`
+  / `-yo`: `I-Clafina iyasebenza`, `Kungani i-Clafina`, `I-Clafina kwezinye izindawo`. Possessive
+  "of Clafina" is `ye-Clafina`; "in Clafina" is `ku-Clafina`; "with Clafina" is `nge-Clafina`
+  (instrument) or `ne-Clafina` (together with). Do not decline the name itself.
+- Before a person's name token use `ku-` for "to/at" and `ka-` for "of" (`ikhadi lika-⟦n:guest⟧`);
+  before a place token use `e-` (`e-⟦n:city⟧`). The token is never changed, only the prefix before it.
+- English loanwords: business Zulu takes many everyday words from English, and those loans are the
+  approved words, written in Zulu spelling with the noun prefix: `i-invoyisi` (ama-invoyisi),
+  `ikhotheshini`, `irisidi`, `i-akhawunti`, `ibhange`, `ikhasimende`, `isitoko`, `idokhumenti`,
+  `ideshibhodi`, `iphrojekthi`, `ikhalenda`, `i-imeyili`, `i-app`, `iwaranti`, `ilothi`, `ileja`,
+  `ithili` (till), `iveni`. Use a vowel-initial loan with a hyphen (`i-invoyisi`, `i-oda`,
+  `i-asethi`); a consonant-initial loan joins its prefix (`ikhasimende`). Keep an established Zulu
+  word where business people use it: `intela` (tax), `inkokhelo` (payment), `isaphulelo`
+  (discount), `umphakeli` (supplier), `izindleko` (expenses), `isabelomali` (budget), `amaholo`
+  (payroll), `ikhefu` (time off), `umkhiqizo` (product), `ukukhiqiza` (manufacturing).
+  Acronyms stay in capitals with a hyphenated prefix: `i-VAT`, `i-PAYE`, `i-CV`, `ikhodi ye-QR`.
+- Names of products and brands that the English keeps (Clafina, Storefront Studio, Meet, Capture,
+  Drive, Studio, App Store, Google Play, WhatsApp) stay in English; only the prefix is added.
+- Quotation marks “ ” (English style) and the English punctuation marks; no space before `:` `;`
+  `?` `%`. No exclamation marks.
+- Figures in prose as the English writes them: `12,400.50`, `7.5%`. South African school usage puts a
+  comma for decimals, but the site follows the plan's rule for Zulu. Naira figures are copied byte
+  for byte. A number agreeing with a noun takes the hyphenated prefix: `izinsuku ezingu-30`,
+  `amahora angu-8`.
+- Literal dates: day, month, year, with the English-derived month names, which South African Zulu
+  business writing uses: `6 Novemba 2026`. Months: Januwari, Februwari, Mashi, Ephreli, Meyi,
+  Juni, Julayi, Agasti, Septemba, Okthoba, Novemba, Disemba. Month names keep a capital (they are
+  names) and take a lower-case prefix in a sentence: `ngoNovemba`, `kuze kube nguDisemba`. Short
+  dates in screens: `17 Okt`, `3 Feb`, `9 Dis` (first three letters, no point). Days: uMsombuluko,
+  uLwesibili, uLwesithathu, uLwesine, uLwesihlanu, uMgqibelo, iSonto.
+- Sentence case: only the first word of a title, heading or label takes a capital, and in Zulu that
+  is the capital on the prefix: `Ama-invoyisi aphindaphindwayo`, `Izitatimende zabaphakeli`. A
+  country or month inside a sentence keeps its capital after the prefix (`eNigeria`,
+  `aseKenya`); at the start of a label write `I-Nigeria`.
+- The approved words in `terms.zu` are stems without the noun prefix (`invoyisi`, `khasimende`,
+  `celo sekhotheshini`), so that they match singular, plural and locative forms. Zulu changes the
+  possessive concord with number (`i-oda lokuthengisa` → `ama-oda okuthengisa`, `isicelo sekhefu`
+  → `izicelo zekhefu`), so two-word terms list their plural forms after `|`
+  (`oda lokuthengisa|oda okuthengisa|…`); the first form is the glossary word. A warning that
+  remains comes from a plural possessor (`amarekhodi amaklayenti`) or a locative and may be
+  ignored when the Zulu is right; a warning on a plain singular is a real miss.
+- Words that need care:
+  - **void** is `chitha` (`okuchithiwe`), kept apart from **cancel**, `khansela`. Never use
+    `khansela` for a posted document.
+  - **operations** is `ukusebenza` (the section); **performance** of staff is `ukusebenza kahle`;
+    **tasks** and **jobs** are `imisebenzi`, except Jobs in the directory, which is `izikhundla`
+    (positions).
+  - **groups** are `amaqembu`, **teams** are `amathimba`; do not swap them.
+  - **people**: the section is `Abantu`; staff are `abasebenzi`; the People page under People and
+    access is `Abasebenzisi` (users). `umsebenzi` is "work", `isisebenzi` "a worker".
+  - **tenant** is `umqashi`, which also means employer: write `umqashi wendlu` or `abaqashi` in
+    property text where an employer could be meant. The **landlord** is `umnikazi wendawo`.
+  - **Help** is `Usizo`; the customer **Support** module is `Usekelo`, so that the two never collide.
+  - **payables** are `izikweletu` (debts owed to suppliers); **receivables** are `okumele kuqoqwe`;
+    **loans** are `izimalimboleko`.
+  - **the books** are `amabhuku` (`ukugcina amabhuku` is the Zulu for bookkeeping, so the literal
+    word is right here, unlike French *livres*); **accounting** is `ubalimali`, an accountant
+    `umbalimali`.
+  - **place** (where stock is kept) is `indawo`; Locations in settings is `Izindawo zebhizinisi`
+    so that it is not the same label as Places.
+  - **guest** is `isivakashi` in hotels and restaurants; **client** is `iklayenti` (clinics,
+    salons), **customer** `ikhasimende`.
+  - **stock** is `isitoko`; the Stock group inside Inventory is `Impahla esitokweni` so that the
+    path does not read `Isitoko › Isitoko`.
+  - **Global** in the country switcher is `Emhlabeni jikelele`.
+
+## Igbo
+
+- Standard Igbo (Igbo Izugbe), for business owners and staff in south-east Nigeria and Igbo speakers
+  elsewhere. Write the plain Igbo a trader in Onitsha, Aba or Enugu reads without effort, not a
+  dialect (no Onitsha-only or Owerri-only words) and not a coinage only a linguist would know.
+- Address the reader as `gị` / `ị` (singular, the usual form in Igbo for one reader; it is not
+  rude). Never `unu` for one reader. Politeness comes from plain, calm wording, not from the pronoun;
+  do not add `biko` to instructions.
+- Instructions use the imperative (`Zipu nkọwa ọnụahịa ahụ`, `Lelee ndekọ`). Igbo has no
+  infinitive used as a label, so buttons, the site's calls to action and navigation controls take
+  the imperative too: `Malite n'efu`, `Debe oge ngosi`, `Budata ngwa`, `Bụrụ onye mmekọ`,
+  `Tụlee atụmatụ`, `Kpọtụrụ ndị ire ahịa`, `Banye` (sign in); `Mepee menu`, `Mechie menu`,
+  `Gaa na ọdịnaya`. Section names in the app may be a verb (`Ree`, `Zụta`, `Kwụọ ụgwọ`,
+  `Nata ụgwọ`) or a noun phrase (`Ego`, `Ndị ọrụ`, `Nhazi ọrụ`).
+- Ọnwụ orthography: the dotted vowels ị ọ ụ and ṅ, always written, as single precomposed letters
+  (NFC: U+1ECB, U+1ECD, U+1EE5, U+1E45; capitals Ị Ọ Ụ). Never `i.` or `o.` or an apostrophe for the
+  dot. Tone marks only where two words would otherwise be read alike: `ìgwè` (group, batch) against
+  `igwe` (machine), `òkè` (share) against `oke` (limit, boundary), `àgwà` (behaviour) against `agwa`
+  (beans).
+- Elision: `na` becomes `n'` only before a vowel (`n'ụlọ ahịa`, `n'akwụkwọ ụgwọ`, `n'ịntanetị`);
+  before a consonant it stays `na` (`na ndekọ`, `na ngalaba`). Use the straight apostrophe `'`.
+- Quotation marks “ ”, as English. Ordinary punctuation as English; no exclamation marks.
+- Figures in prose as the English writes them: `12,400.50`, `7.5%`. Naira is copied byte for byte
+  (`₦235,125`). Counts follow the noun (`ụbọchị 30`, `ugboro abụọ`); write figures, not number words,
+  wherever the English has a figure.
+- Literal dates: day, month, year, with the month as a capitalised loan: `6 Novemba 2026`. Months:
+  Jenụwarị, Febrụwarị, Maachị, Eprel, Mee, Jun, Julaị, Ọgọọst, Septemba, Ọktoba, Novemba, Disemba.
+  Short dates in screens: `17 Ọkt`, with Jen, Feb, Maa, Epr, Mee, Jun, Jul, Ọgọ, Sep, Ọkt, Nov, Dis.
+  Days of the week if needed: Mọnde, Tiuzdee, Wenezdee, Tọọzdee, Fraịdee, Satọdee, Sọnde.
+- Clafina is a name: no gender, no article, nothing attaches to it. It follows the Igbo noun it
+  qualifies (`akaụntụ Clafina gị`, `ngwa Clafina`) and takes `na` before it, never `n'`
+  (`na Clafina`, `n'ime Clafina`, `site na Clafina`). The same holds for Meet, Capture, Studio and
+  Drive (`Drive m`, `Drive a na-ekekọrịta`).
+- People: Igbo marks the plural only with `onye` / `ndị` (`onye ahịa`, `ndị ahịa`). `terms` gives
+  both forms of each person noun (`onye ahịa|ndị ahịa`, `onye na-eweta ngwaahịa|ndị na-eweta
+  ngwaahịa`); write the one the sentence needs. In labels a generic singular reads naturally
+  (`Akwụkwọ ụgwọ onye na-eweta ngwaahịa` for Supplier bills).
+- Loanwords. Where Igbo has a settled everyday word, use it: `ụlọ akụ` (bank), `ego` (money),
+  `ụtụ` (tax), `akwụkwọ ụgwọ` (invoice), `ngwaahịa` (product, goods), `ekwentị` (phone), `ngwa`
+  (app), `asambodo` (certificate). Where business Igbo uses an English word, write it in Igbo
+  spelling and keep that spelling everywhere: `akaụntụ`, `kọmputa`, `ịntanetị`, `faịlụ`, `kaadị`,
+  `tiketi`, `klaasị`, `kalenda`, `netwọk`, `platfọm`, `ọda` (an order), `kọmịshọn`, `inshọransị`,
+  `profaịlụ`, `paswọọdụ`. Acronyms and technical names stay as English writes them: `VAT`, `HR`,
+  `CRM`, `API`, `AI`, `PAYE`, `CV`, `QR`, `ZIP`, `email`, `data`, `endpoint`, `webhooks`,
+  `chargeback`, `proforma`, `franchise`, `stablecoin`.
+- Stock and products: `ngwaahịa` is a product or goods; stock and inventory are `ngwaahịa n'aka`
+  (goods on hand). Do not write `ngwaahịa` alone where the English means the quantity held.
+- **the books**: `ndekọ ego` (the money records); never a literal `akwụkwọ` (book, paper).
+- **cancel and void**: `kagbuo` (noun `nkagbu`) for something not yet posted; `mebie` (noun
+  `mmebi`, adjective `e mebiri`) for a posted document that stays on record. `mebie` also means to
+  damage; on asset pages `Mmebi` (Damage) is that sense, and the warning may be ignored.
+- **akụkọ** is a report and also a story: industry stories are `akụkọ ụdị azụmahịa`, reports in the
+  app `akụkọ`; the page makes the sense clear.
+- **ahịa** is a market, trade and a sale; `ụlọ ahịa` is a shop, `ire ahịa` selling, `ịzụ ahịa`
+  buying. A customer is `onye ahịa`, never `onye na-azụ` alone (that also means a trainer).
+- **izu** is the four-day Igbo market week; a calendar week is `izu ụka`.
+- **ọrụ** is work, a job and a service; a Clafina project is `ọrụ atụmatụ`, an employee
+  `onye ọrụ`, field service `ọrụ mpụga`. Where `ọrụ` alone could mislead, add the noun.
+- **phone**: a phone number is `nọmba ekwentị`; the phone app is `ngwa ekwentị`.
+- **owner**: the owner of a business is `onye nwe azụmahịa`, of a property `onye nwe ụlọ`, of a record
+  `onye nwe ndekọ`.
+- **Global** (the country switcher): `Mba ụwa niile`.
+
+## Hindi
+
+- Standard Hindi (मानक हिंदी) in Devanagari, for business owners and staff in India and for the Indian
+  community in East and South Africa, Nigeria and the Gulf. Write the plain Hindi of Indian business
+  apps, banks and newspapers, not Sanskritised officialese (`प्रयोक्ता`, `संगणक`) and not Urdu-heavy
+  Hindustani. Address the reader as `आप`, never `तुम` or `तू`.
+- Actions take the polite imperative in `-ें`, the form of Indian apps and banks: `कोटेशन भेजें`,
+  `खाता चुनें`. Use the same form on buttons, on the site's calls to action and on navigation controls:
+  `मुफ़्त में शुरू करें`, `डेमो बुक करें`, `साइन इन करें`, `मेनू खोलें`, `मेनू बंद करें`,
+  `सामग्री पर जाएँ`. Never the infinitive (`भेजना`) on a button, never the `-इए` form (`भेजिए`) in one
+  place and `-ें` in another.
+- Titles, headings and labels are short noun phrases: `स्टॉक और गोदाम`, `बिक्री के बाद`. Devanagari has
+  no capitals, so sentence case concerns only Latin names and acronyms inside a title.
+- The everyday Indian business word is often an English loan in Devanagari. Use it where Indian
+  owners say it and Indian apps print it, and a Hindi word where that is what they say. Loans:
+  `इनवॉइस`, `कोटेशन`, `स्टॉक`, `इन्वेंटरी`, `बिल`, `रिपोर्ट`, `डैशबोर्ड`, `ऐप`, `ईमेल`, `टैक्स`,
+  `पेरोल`, `सैलरी स्लिप`, `लेजर`, `एसेट`, `प्रोडक्ट`, `सप्लायर`, `बैलेंस शीट`, `डिलीवरी`, `बुकिंग`.
+  Hindi: `ग्राहक`, `भुगतान`, `बिक्री`, `खरीद`, `खाता`, `छूट`, `गोदाम`, `रसीद`, `कर्मचारी`, `वेतन`,
+  `मिलान` (reconciliation), `मूल्यह्रास`, `लाभ-हानि`, `लेनदारी` / `देनदारी` (receivables / payables),
+  `हिसाब-किताब` (the books). Take every term from `terms.hi`; do not swap a loan for a Hindi synonym
+  or back in running text.
+- Loanword spelling, fixed: `ऑ` for the English open o (`ऑर्डर`, `ऑनलाइन`, `कॉल`); nukta on `ज़` and
+  `फ़` only (`दस्तावेज़`, `फ़ाइल`, `मुफ़्त`, `ज़रूरत`), never on `क ख ग` (`खरीद`, `खत्म`, `गलत`, not
+  `ख़रीद`); anusvara in clusters (`संबंध`, `हिंदी`, `कंपनी`) and chandrabindu where the vowel alone is
+  nasal (`जाएँ`, `कहानियाँ`, `पहुँच`). Plural `-एँ` with chandrabindu: `भाषाएँ`, `नीतियाँ`.
+- Text is Unicode NFC. Type the nukta letters as the base letter plus U+093C (NFC keeps them so); never
+  mix in look-alike Latin or Urdu characters.
+- Acronyms and brand names stay in Latin capitals: API, AI, CRM, HR, VAT, PDF, QR, CV, OCR, WhatsApp
+  only where a screen or brand needs Latin (search words may write `व्हाट्सऐप`). Store names `App Store`,
+  `Google Play` stay Latin.
+- Clafina stays in Latin letters, never transliterated (no `क्लाफ़िना`). Treat it as masculine, like
+  `सॉफ़्टवेयर`: `Clafina तैयार है`, `Clafina हिसाब रखता है`. Postpositions are separate words after it,
+  with a space: `Clafina में`, `Clafina से`, `Clafina के साथ`, `Clafina की रिपोर्ट`. Nothing in Devanagari
+  attaches to the name. The same holds for Meet, Capture, Storefront Studio, and the module names
+  Drive and Studio, which stay Latin.
+- Full stop is the danda `।` (no space before it). Comma, colon, semicolon and question mark as in
+  English, with no space before them: `क्या आपने भुगतान किया?`. Quotation marks “ ”. Never `!`.
+- Figures in prose as English, `12,400.50` and `7.5%`, with Western digits; never lakh/crore grouping
+  (`12,40,000`) and never Devanagari digits (`१२`). Naira amounts are copied byte for byte.
+- Literal dates: day, month, year with no comma: `6 नवंबर 2026`. Months: जनवरी, फ़रवरी, मार्च,
+  अप्रैल, मई, जून, जुलाई, अगस्त, सितंबर, अक्टूबर, नवंबर, दिसंबर. Days: सोमवार, मंगलवार, बुधवार,
+  गुरुवार, शुक्रवार, शनिवार, रविवार. Short dates in screens use the CLDR abbreviations with `॰`:
+  `17 अक्टू॰`, `3 जन॰`, `9 फ़र॰`, `1 सित॰`, `5 नव॰`, `2 दिस॰`; short months (`मार्च`, `मई`, `जून`) are
+  written whole.
+- Word order follows Hindi: postpositions after the noun, verb at the end. Do not keep English order
+  for a label path (`Sell › Quotations` is `बेचें › कोटेशन`, a path of labels from the catalogue, not a
+  sentence).
+- Words that need care:
+  - **cancel / void**: `रद्द करें` (not yet posted, it simply stops) and `निरस्त करें` (posted, stays on
+    record with its reason). Never `रद्द` for a void.
+  - **delivery note / waybill**: `डिलीवरी चालान` / `वे-बिल`. In India `ई-वे बिल` is a GST document;
+    never write it.
+  - **invoice**: `इनवॉइस`. Do not write `टैक्स इनवॉइस` or `GST इनवॉइस`: those are Indian tax documents
+    and claim a compliance the site does not make. Likewise `VAT`, never `GST`, unless the English says GST.
+  - **withholding tax**: `स्रोत पर कर कटौती`, not `TDS`, which is the Indian scheme by name.
+  - **MRP** in Indian trade means maximum retail price; for material requirements planning write it out
+    (`मटेरियल की ज़रूरत`) except in search words.
+  - **account**: a ledger or bank account is `खाता`; the user's sign-in account (`आपका खाता`) shares the
+    word. A social media account is `खाता` too.
+  - **business**: `कारोबार` in prose (`आपका कारोबार`), `बिज़नेस` in labels and fixed names (`बिज़नेस ईमेल`,
+    `बिज़नेस विवरण`).
+  - **people**: the HR section is `कर्मचारी`; the users of the app are `उपयोगकर्ता`; people in general `लोग`.
+  - **place** (where stock or an asset is kept): `स्थान`; the Locations page (shops, warehouses, offices)
+    is `लोकेशन`.
+  - **comp** (restaurant): `कॉम्प्लिमेंटरी`; **covers**: `कवर`; **course** (dish): `कोर्स` only as a meal
+    course, `डिश` when it means a dish; a training course is also `कोर्स`, so name the sense if a sentence
+    could read both ways.
+  - **lot / batch**: `लॉट` for a lot of stock with one expiry, `बैच` for a farm batch or a payment batch.
+  - **Global** in the country switcher: `अंतरराष्ट्रीय`.
+  - Plan names Growth, Business, Enterprise stay English; Free is `मुफ़्त`.
+- Labels on screens may be at most about a third longer than the English. Prefer the short loan
+  (`डैशबोर्ड`, `चेक-इन`) to a Hindi circumlocution.
+
 ## Awaiting a native reviewer
 
 These choices are judgement calls. Use them as approved until a native reviewer decides; if a
