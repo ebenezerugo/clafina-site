@@ -102,8 +102,58 @@
       "covers": [
         "inventory/stock-items"
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-07",
       "troubles": [
+        {
+          "key": "stock-transfer-cannot-send",
+          "symptom": "Uma transferência de estoque não é enviada",
+          "cause": "Uma transferência precisa de um local em Para e de pelo menos uma linha, e cada linha precisa de uma quantidade acima de 0 e que não passe do que está disponível no local de onde sai.",
+          "steps": [
+            {
+              "lead": "Escolha um local em Para.",
+              "rest": "Precisa ser outro local.",
+              "see": "O local aparece em Para."
+            },
+            {
+              "lead": "Leia a linha marcada em vermelho",
+              "rest": "sob a quantidade.",
+              "see": "O que há de errado: sem quantidade, 0, mais do que há aqui ou nenhum aqui."
+            },
+            {
+              "lead": "Diminua a quantidade ou remova a linha",
+              "rest": "com o seu ×.",
+              "see": "Enviar, ou Enviar para aprovação, é concluído e a transferência abre."
+            }
+          ],
+          "words": [
+            "transferência não envia",
+            "não consigo enviar a transferência",
+            "só aqui",
+            "corrigir as linhas marcadas"
+          ]
+        },
+        {
+          "key": "stock-transfer-none-here",
+          "symptom": "Uma linha de uma transferência de estoque diz Nenhum aqui",
+          "cause": "O local em De não tem nenhuma unidade livre do item para enviar, então não há o que mover de lá.",
+          "steps": [
+            {
+              "lead": "Confira o local",
+              "rest": "em De.",
+              "see": "O local de onde o estoque sai e Disponível aqui em cada linha."
+            },
+            {
+              "lead": "Escolha o local que o tem",
+              "rest": "em De, ou remova a linha com o seu ×.",
+              "see": "A linha mostra o que está disponível lá."
+            }
+          ],
+          "words": [
+            "nenhum aqui",
+            "nenhum aqui para enviar",
+            "nada na transferência"
+          ]
+        },
         {
           "key": "stock-not-what-is-on-the-shelf",
           "symptom": "O estoque na tela não é o que está na prateleira",
@@ -270,12 +320,50 @@
         {
           "key": "stock-movements",
           "question": "Ver o que se moveu recentemente ou mover estoque para outro local",
-          "answer": "Estoque › Níveis de estoque: Ações › Movimentações recentes abre cada mudança aqui com o documento por trás. Mover estoque entre locais abre a transferência ao lado da lista.",
+          "answer": "Estoque › Níveis de estoque: Ações › Movimentações recentes abre cada mudança aqui com o documento por trás. Mover estoque entre locais abre uma transferência de estoque a partir deste local.",
           "words": [
             "movimentações",
             "histórico",
             "transferir estoque",
             "mover estoque"
+          ]
+        },
+        {
+          "key": "stock-transfer-lines",
+          "question": "Mover estoque deste local para outro",
+          "answer": "Estoque › Níveis de estoque: clique em Mover estoque entre locais. Uma transferência de estoque abre a partir deste local: escolha para onde ela vai em Para, adicione cada item, digite quantos e clique em Enviar ou Enviar para aprovação.",
+          "steps": [
+            {
+              "lead": "Clique em Mover estoque entre locais",
+              "rest": "em Níveis de estoque, no local de onde o estoque sai.",
+              "see": "Uma nova transferência de estoque, com este local em De, Numerada ao salvar e ainda sem linhas."
+            },
+            {
+              "lead": "Escolha o local em Para.",
+              "rest": "Só os seus outros locais aparecem na lista."
+            },
+            {
+              "lead": "Procure um item em Adicionar um item",
+              "rest": "pelo nome, SKU ou código de barras e escolha-o.",
+              "see": "Uma linha com o que está disponível aqui e o cursor na quantidade. Escolher um item que já está na lista leva à linha dele."
+            },
+            {
+              "lead": "Digite quantos enviar",
+              "rest": "e pressione Enter para procurar o próximo item.",
+              "see": "O rodapé soma as linhas e as unidades."
+            },
+            {
+              "lead": "Clique em Enviar,",
+              "rest": "ou em Enviar para aprovação, onde a sua organização aprova transferências. Salvar rascunho a guarda sem enviar.",
+              "see": "A transferência abre com o seu número. O estoque sai quando ela é enviada e chega quando o outro local a recebe."
+            }
+          ],
+          "words": [
+            "transferir estoque",
+            "mover estoque",
+            "enviar estoque para outra unidade",
+            "transferência de estoque",
+            "mover itens entre depósitos"
           ]
         }
       ]
@@ -435,12 +523,12 @@
         "inventory/transfers/:id/edit",
         "inventory/transfers/new"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "transfer-cannot-send",
           "symptom": "Não consigo enviar minha transferência",
-          "cause": "Uma transferência precisa de dois locais diferentes e de pelo menos uma linha. Suas configurações podem pedir a transportadora ou o veículo antes de ela sair, ou aprovação antes. Uma transferência que não precisa de aprovação é enviada direto.",
+          "cause": "Uma transferência precisa de dois locais diferentes e de pelo menos uma linha, cada uma com no máximo o que está disponível no local de onde sai. Suas configurações podem pedir a transportadora ou o veículo antes de ela sair. O botão diz Enviar para aprovação só quando suas configurações pedem aprovação e uma política de aprovação cobre transferências; caso contrário, ele diz Enviar e a transferência segue direto.",
           "steps": [
             {
               "lead": "Confira se os dois locais",
@@ -504,6 +592,30 @@
             }
           ]
         }
+      ],
+      "questions": [
+        {
+          "key": "transfer-number",
+          "question": "De onde vem o número de uma transferência",
+          "answer": "Toda transferência de estoque recebe o número da sua série de numeração quando é salva pela primeira vez; até lá, o formulário mostra Numerada ao salvar. Uma referência digitada em uma transferência mais antiga aparece nela como Referência antiga.",
+          "words": [
+            "número da transferência",
+            "referência",
+            "número do documento",
+            "referência antiga"
+          ]
+        },
+        {
+          "key": "transfer-send-or-approval",
+          "question": "Por que o botão diz Enviar, e não Enviar para aprovação",
+          "answer": "Uma transferência espera por aprovação só quando Estoque › Transferências pede isso e uma política de aprovação cobre transferências de estoque. Sem política, o botão diz Enviar e a transferência segue direto.",
+          "words": [
+            "enviar para aprovação",
+            "sem aprovação",
+            "política de aprovação",
+            "enviar transferência"
+          ]
+        }
       ]
     },
     {
@@ -512,7 +624,7 @@
       "covers": [
         "inventory/type-transfers/:id"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "type-transfer-refused",
@@ -543,24 +655,70 @@
         },
         {
           "key": "type-transfer-item-none",
-          "symptom": "Um item aparece esmaecido ao ser adicionado a uma transferência de tipo",
-          "cause": "O item não tem nada no tipo de onde você envia neste local, então não há o que mover dele. Enviar de lista o que cada tipo tem aqui, e tipos vazios não podem ser escolhidos.",
+          "symptom": "Falta um tipo em Enviar de, ou aparece Nada em estoque aqui",
+          "cause": "Enviar de lista só os tipos que têm estoque no local, com o que cada um tem. Quando nenhum tipo tem, aparece Nada em estoque aqui. Um rascunho mantém o tipo com que foi salvo.",
           "steps": [
             {
-              "lead": "Confira Enviar de",
-              "rest": "para achar um tipo que tenha o item neste local.",
-              "see": "O item mostra quanto está livre nesse tipo."
+              "lead": "Confira o local",
+              "rest": "no alto do formulário.",
+              "see": "Enviar de lista os tipos que têm estoque lá."
             },
             {
               "lead": "Mude o local",
-              "rest": "se o item fica guardado em outro lugar.",
-              "see": "Os números passam a ser os desse local."
+              "rest": "se o estoque fica guardado em outro lugar.",
+              "see": "Os tipos e os números passam a ser os desse local."
             }
           ],
           "words": [
-            "item esmaecido",
+            "tipo ausente",
+            "nada em estoque aqui",
             "nada para mover",
             "nenhum no tipo"
+          ]
+        },
+        {
+          "key": "type-transfer-receive-into-narrowed",
+          "symptom": "Receber em lista só tipos para venda",
+          "cause": "Estoque › Transferências de tipo define Receber em como tipos para venda. A linha sob Receber em leva a essa configuração.",
+          "steps": [
+            {
+              "lead": "Abra Estoque › Transferências de tipo",
+              "rest": "pelo link sob Receber em.",
+              "see": "Em quais tipos o estoque pode ser recebido."
+            },
+            {
+              "lead": "Escolha Qualquer tipo ou os tipos que você quer",
+              "rest": "e salve.",
+              "see": "Receber em os lista."
+            }
+          ],
+          "words": [
+            "receber em",
+            "só tipos para venda",
+            "tipo ausente em receber em"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "type-transfer-number",
+          "question": "De onde vem o número de uma transferência de tipo",
+          "answer": "Toda transferência de tipo recebe o número da sua série de numeração quando é salva pela primeira vez; até lá, o formulário mostra Numerada ao salvar. Um estorno indica a transferência que estorna, e uma referência digitada em uma mais antiga aparece como Referência antiga.",
+          "words": [
+            "número da transferência de tipo",
+            "referência",
+            "referência antiga",
+            "estorna"
+          ]
+        },
+        {
+          "key": "type-transfer-send-or-approval",
+          "question": "Por que o botão diz Mover o estoque, e não Enviar para aprovação",
+          "answer": "Uma transferência de tipo espera por aprovação só quando Estoque › Transferências de tipo pede isso e uma política de aprovação cobre transferências de tipo. Caso contrário, o botão diz Mover o estoque e o estoque se move na hora.",
+          "words": [
+            "enviar para aprovação",
+            "mover o estoque",
+            "política de aprovação"
           ]
         }
       ]

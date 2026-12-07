@@ -102,8 +102,58 @@
       "covers": [
         "inventory/stock-items"
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-07",
       "troubles": [
+        {
+          "key": "stock-transfer-cannot-send",
+          "symptom": "Una transferencia de inventario no se envía",
+          "cause": "Una transferencia necesita una ubicación en Hacia y al menos una línea, y cada línea necesita una cantidad mayor que 0 y que no supere lo disponible en la ubicación de la que sale.",
+          "steps": [
+            {
+              "lead": "Elija una ubicación en Hacia.",
+              "rest": "Debe ser otra ubicación.",
+              "see": "La ubicación aparece en Hacia."
+            },
+            {
+              "lead": "Lea la línea marcada en rojo",
+              "rest": "bajo su cantidad.",
+              "see": "Qué le pasa: sin cantidad, 0, más de lo que hay aquí, o nada aquí."
+            },
+            {
+              "lead": "Baje la cantidad o quite la línea",
+              "rest": "con su ×.",
+              "see": "Enviar, o Enviar a aprobación, se completa y la transferencia se abre."
+            }
+          ],
+          "words": [
+            "la transferencia no se envía",
+            "no puedo hacer la transferencia",
+            "solo aquí",
+            "corregir las líneas marcadas"
+          ]
+        },
+        {
+          "key": "stock-transfer-none-here",
+          "symptom": "Una línea de una transferencia de inventario dice Ninguno aquí",
+          "cause": "La ubicación en Desde no tiene nada libre del artículo para enviar, así que no hay nada que mover desde ahí.",
+          "steps": [
+            {
+              "lead": "Revise la ubicación",
+              "rest": "en Desde.",
+              "see": "La ubicación de la que sale el inventario, y Disponible aquí en cada línea."
+            },
+            {
+              "lead": "Elija la ubicación que lo tiene",
+              "rest": "en Desde, o quite la línea con su ×.",
+              "see": "La línea muestra lo que hay disponible ahí."
+            }
+          ],
+          "words": [
+            "ninguno aquí",
+            "nada aquí para enviar",
+            "nada para la transferencia"
+          ]
+        },
         {
           "key": "stock-not-what-is-on-the-shelf",
           "symptom": "El inventario en pantalla no es lo que hay en el estante",
@@ -270,12 +320,50 @@
         {
           "key": "stock-movements",
           "question": "Ver qué se movió recientemente, o pasar inventario a otra ubicación",
-          "answer": "Inventario › Niveles de inventario: Acciones › Movimientos recientes abre cada cambio de aquí con el documento que lo causó. Mover inventario entre ubicaciones abre la transferencia junto a la lista.",
+          "answer": "Inventario › Niveles de inventario: Acciones › Movimientos recientes abre cada cambio de aquí con el documento que lo causó. Mover inventario entre ubicaciones abre una transferencia de inventario desde esta ubicación.",
           "words": [
             "movimientos",
             "historial",
             "transferir inventario",
             "mover inventario"
+          ]
+        },
+        {
+          "key": "stock-transfer-lines",
+          "question": "Pasar inventario de esta ubicación a otra",
+          "answer": "Inventario › Niveles de inventario: pulse Mover inventario entre ubicaciones. Se abre una transferencia de inventario desde esta ubicación: elija a dónde va en Hacia, agregue cada artículo, escriba cuántos y pulse Enviar o Enviar a aprobación.",
+          "steps": [
+            {
+              "lead": "Pulse Mover inventario entre ubicaciones",
+              "rest": "en Niveles de inventario, en la ubicación de la que sale el inventario.",
+              "see": "Una transferencia de inventario nueva, con esta ubicación en Desde, Se numera al guardar y sin líneas todavía."
+            },
+            {
+              "lead": "Elija la ubicación en Hacia.",
+              "rest": "Solo aparecen sus otras ubicaciones."
+            },
+            {
+              "lead": "Busque un artículo en Agregar un artículo",
+              "rest": "por nombre, SKU o código de barras, y elíjalo.",
+              "see": "Una línea con lo que hay disponible aquí, y el cursor en su cantidad. Si elige un artículo que ya está en la lista, pasa a su línea."
+            },
+            {
+              "lead": "Escriba cuántos enviar",
+              "rest": "y pulse Enter para buscar el siguiente artículo.",
+              "see": "El pie suma las líneas y las unidades."
+            },
+            {
+              "lead": "Pulse Enviar,",
+              "rest": "o Enviar a aprobación si su organización aprueba las transferencias. Guardar borrador la conserva sin enviarla.",
+              "see": "La transferencia se abre con su número. El inventario sale cuando se envía y llega cuando la otra ubicación lo recibe."
+            }
+          ],
+          "words": [
+            "transferir inventario",
+            "mover inventario",
+            "enviar inventario a otra sucursal",
+            "transferencia de inventario",
+            "mover artículos entre almacenes"
           ]
         }
       ]
@@ -435,12 +523,12 @@
         "inventory/transfers/:id/edit",
         "inventory/transfers/new"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "transfer-cannot-send",
           "symptom": "No puedo enviar mi transferencia",
-          "cause": "Una transferencia necesita dos ubicaciones distintas y al menos una línea. Su configuración puede pedir el transportista o el vehículo antes de que salga, o una aprobación previa. Una transferencia que no necesita aprobación se envía directamente.",
+          "cause": "Una transferencia necesita dos ubicaciones distintas y al menos una línea, cada una con no más de lo disponible en la ubicación de la que sale. Su configuración puede pedir el transportista o el vehículo antes de que salga. El botón dice Enviar a aprobación solo cuando su configuración pide aprobación y una política de aprobación cubre las transferencias; si no, dice Enviar y la transferencia sigue su curso de inmediato.",
           "steps": [
             {
               "lead": "Revise que las dos ubicaciones",
@@ -504,6 +592,30 @@
             }
           ]
         }
+      ],
+      "questions": [
+        {
+          "key": "transfer-number",
+          "question": "De dónde sale el número de una transferencia",
+          "answer": "Cada transferencia de inventario toma su número de su serie de numeración cuando se guarda por primera vez; hasta entonces, el formulario muestra Se numera al guardar. Una referencia escrita en una transferencia anterior aparece en ella como Referencia anterior.",
+          "words": [
+            "número de transferencia",
+            "referencia",
+            "número de documento",
+            "referencia anterior"
+          ]
+        },
+        {
+          "key": "transfer-send-or-approval",
+          "question": "Por qué el botón dice Enviar y no Enviar a aprobación",
+          "answer": "Una transferencia espera aprobación solo cuando Configuración › Transferencias de inventario la pide y una política de aprobación cubre las transferencias de inventario. Sin política, el botón dice Enviar y la transferencia sigue su curso de inmediato.",
+          "words": [
+            "enviar a aprobación",
+            "sin aprobación",
+            "política de aprobación",
+            "enviar transferencia"
+          ]
+        }
       ]
     },
     {
@@ -512,7 +624,7 @@
       "covers": [
         "inventory/type-transfers/:id"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "type-transfer-refused",
@@ -543,24 +655,70 @@
         },
         {
           "key": "type-transfer-item-none",
-          "symptom": "Un artículo aparece en gris al agregarlo a una transferencia entre tipos",
-          "cause": "El artículo no tiene nada en el tipo del que envía en esta ubicación, así que no hay nada que mover. Enviar desde muestra lo que tiene cada tipo aquí, y los tipos vacíos no se pueden elegir.",
+          "symptom": "Falta un tipo en Enviar desde, o dice Nada en inventario aquí",
+          "cause": "Enviar desde muestra solo los tipos que tienen inventario en la ubicación, con lo que tiene cada uno. Cuando ningún tipo tiene nada, dice Nada en inventario aquí. Un borrador conserva el tipo con el que se guardó.",
           "steps": [
             {
-              "lead": "Revise Enviar desde",
-              "rest": "para ver un tipo que tenga el artículo en esta ubicación.",
-              "see": "El artículo muestra cuánto hay libre en ese tipo."
+              "lead": "Revise la ubicación",
+              "rest": "en la parte superior del formulario.",
+              "see": "Enviar desde muestra los tipos que tienen inventario ahí."
             },
             {
               "lead": "Cambie la ubicación",
-              "rest": "si el artículo se guarda en otro lugar.",
-              "see": "Los conteos pasan a esa ubicación."
+              "rest": "si el inventario se guarda en otro lugar.",
+              "see": "Los tipos y los conteos pasan a esa ubicación."
             }
           ],
           "words": [
-            "artículo en gris",
+            "falta un tipo",
+            "nada en inventario aquí",
             "nada que mover",
             "ninguno en el tipo"
+          ]
+        },
+        {
+          "key": "type-transfer-receive-into-narrowed",
+          "symptom": "Recibir en muestra solo tipos a la venta",
+          "cause": "Configuración › Transferencias entre tipos limita Recibir en a los tipos a la venta. La línea bajo Recibir en lleva a esa configuración.",
+          "steps": [
+            {
+              "lead": "Abra Configuración › Transferencias entre tipos",
+              "rest": "desde el enlace bajo Recibir en.",
+              "see": "En qué tipos se puede recibir inventario."
+            },
+            {
+              "lead": "Elija Cualquier tipo o los tipos que quiera",
+              "rest": "y guarde.",
+              "see": "Recibir en los muestra."
+            }
+          ],
+          "words": [
+            "recibir en",
+            "solo tipos a la venta",
+            "falta un tipo en recibir en"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "type-transfer-number",
+          "question": "De dónde sale el número de una transferencia entre tipos",
+          "answer": "Cada transferencia entre tipos toma su número de su serie de numeración cuando se guarda por primera vez; hasta entonces, el formulario muestra Se numera al guardar. Una reversión indica la transferencia que revierte, y una referencia escrita en una anterior aparece como Referencia anterior.",
+          "words": [
+            "número de transferencia entre tipos",
+            "referencia",
+            "referencia anterior",
+            "revierte"
+          ]
+        },
+        {
+          "key": "type-transfer-send-or-approval",
+          "question": "Por qué el botón dice Mover el inventario y no Enviar a aprobación",
+          "answer": "Una transferencia entre tipos espera aprobación solo cuando Configuración › Transferencias entre tipos la pide y una política de aprobación cubre las transferencias entre tipos. Si no, el botón dice Mover el inventario y el inventario se mueve de inmediato.",
+          "words": [
+            "enviar a aprobación",
+            "mover el inventario",
+            "política de aprobación"
           ]
         }
       ]

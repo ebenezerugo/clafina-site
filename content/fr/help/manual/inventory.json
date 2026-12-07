@@ -102,8 +102,58 @@
       "covers": [
         "inventory/stock-items"
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-07",
       "troubles": [
+        {
+          "key": "stock-transfer-cannot-send",
+          "symptom": "Un transfert de stock ne part pas",
+          "cause": "Un transfert demande un emplacement dans Vers et au moins une ligne, et chaque ligne demande une quantité supérieure à 0 qui ne dépasse pas ce qui est disponible à l'emplacement d'où elle part.",
+          "steps": [
+            {
+              "lead": "Choisissez un emplacement dans Vers.",
+              "rest": "Ce doit être un autre emplacement.",
+              "see": "L'emplacement est indiqué dans Vers."
+            },
+            {
+              "lead": "Lisez la ligne marquée en rouge",
+              "rest": "sous sa quantité.",
+              "see": "Ce qui ne va pas : pas de quantité, 0, plus que ce qu'il y a ici, ou aucun ici."
+            },
+            {
+              "lead": "Baissez la quantité ou retirez la ligne",
+              "rest": "avec son ×.",
+              "see": "Envoyer, ou Envoyer pour approbation, aboutit et le transfert s'ouvre."
+            }
+          ],
+          "words": [
+            "le transfert ne part pas",
+            "transfert impossible",
+            "seulement ici",
+            "corrigez les lignes marquées"
+          ]
+        },
+        {
+          "key": "stock-transfer-none-here",
+          "symptom": "Une ligne d'un transfert de stock indique Aucun ici",
+          "cause": "L'emplacement dans Depuis ne détient aucune unité libre de l'article à envoyer, donc il n'y a rien à en déplacer.",
+          "steps": [
+            {
+              "lead": "Vérifiez l'emplacement",
+              "rest": "dans Depuis.",
+              "see": "L'emplacement d'où part le stock, et Disponible ici sur chaque ligne."
+            },
+            {
+              "lead": "Choisissez l'emplacement qui le détient",
+              "rest": "dans Depuis, ou retirez la ligne avec son ×.",
+              "see": "La ligne indique ce qui est disponible là."
+            }
+          ],
+          "words": [
+            "aucun ici",
+            "aucun ici à envoyer",
+            "rien à transférer"
+          ]
+        },
         {
           "key": "stock-not-what-is-on-the-shelf",
           "symptom": "Le stock affiché n'est pas ce qu'il y a en rayon",
@@ -270,12 +320,50 @@
         {
           "key": "stock-movements",
           "question": "Voir ce qui a bougé récemment, ou déplacer du stock vers un autre emplacement",
-          "answer": "Stock › Niveaux de stock : Actions › Mouvements récents ouvre chaque changement ici avec le document qui l'explique. Déplacer du stock entre emplacements ouvre le transfert à côté de la liste.",
+          "answer": "Stock › Niveaux de stock : Actions › Mouvements récents ouvre chaque changement ici avec le document qui l'explique. Déplacer du stock entre emplacements ouvre un transfert de stock à partir de cet emplacement.",
           "words": [
             "mouvements",
             "historique",
             "transférer du stock",
             "déplacer du stock"
+          ]
+        },
+        {
+          "key": "stock-transfer-lines",
+          "question": "Déplacer du stock de cet emplacement vers un autre",
+          "answer": "Stock › Niveaux de stock : appuyez sur Déplacer du stock entre emplacements. Un transfert de stock s'ouvre à partir de cet emplacement : choisissez où il va dans Vers, ajoutez chaque article, saisissez la quantité, puis appuyez sur Envoyer ou Envoyer pour approbation.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Déplacer du stock entre emplacements",
+              "rest": "dans Niveaux de stock, à l'emplacement d'où part le stock.",
+              "see": "Un nouveau transfert de stock, avec cet emplacement dans Depuis, Numéroté à l'enregistrement, et encore aucune ligne."
+            },
+            {
+              "lead": "Choisissez l'emplacement dans Vers.",
+              "rest": "Seuls vos autres emplacements sont listés."
+            },
+            {
+              "lead": "Cherchez un article dans Ajouter un article",
+              "rest": "par nom, SKU ou code-barres, et choisissez-le.",
+              "see": "Une ligne avec ce qui est disponible ici, et le curseur dans sa quantité. Choisir un article déjà listé mène à sa ligne."
+            },
+            {
+              "lead": "Saisissez la quantité à envoyer",
+              "rest": "et appuyez sur Entrée pour chercher l'article suivant.",
+              "see": "Le pied du formulaire additionne les lignes et les unités."
+            },
+            {
+              "lead": "Appuyez sur Envoyer,",
+              "rest": "ou sur Envoyer pour approbation là où votre organisation approuve les transferts. Enregistrer en brouillon le garde sans l'envoyer.",
+              "see": "Le transfert s'ouvre avec son numéro. Le stock part quand il est envoyé, et arrive quand l'autre emplacement le réceptionne."
+            }
+          ],
+          "words": [
+            "transférer du stock",
+            "déplacer du stock",
+            "envoyer du stock à une autre succursale",
+            "transfert de stock",
+            "déplacer des articles entre entrepôts"
           ]
         }
       ]
@@ -435,12 +523,12 @@
         "inventory/transfers/:id/edit",
         "inventory/transfers/new"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "transfer-cannot-send",
           "symptom": "Je ne peux pas envoyer mon transfert",
-          "cause": "Un transfert demande deux emplacements différents et au moins une ligne. Vos paramètres peuvent exiger le transporteur ou le véhicule avant le départ, ou une approbation d'abord. Un transfert qui n'exige aucune approbation est envoyé directement.",
+          "cause": "Un transfert demande deux emplacements différents et au moins une ligne, chacune ne dépassant pas ce qui est disponible là où il part. Vos paramètres peuvent exiger le transporteur ou le véhicule avant le départ. Le bouton indique Envoyer pour approbation seulement quand vos paramètres demandent une approbation et qu'une politique d'approbation couvre les transferts ; sinon il indique Envoyer et le transfert part directement.",
           "steps": [
             {
               "lead": "Vérifiez que les deux emplacements",
@@ -504,6 +592,30 @@
             }
           ]
         }
+      ],
+      "questions": [
+        {
+          "key": "transfer-number",
+          "question": "D'où vient le numéro d'un transfert",
+          "answer": "Chaque transfert de stock prend son numéro dans votre série de numérotation à son premier enregistrement ; le formulaire indique Numéroté à l'enregistrement jusque-là. Une référence saisie sur un ancien transfert s'y affiche comme Ancienne référence.",
+          "words": [
+            "numéro de transfert",
+            "référence",
+            "numéro de document",
+            "ancienne référence"
+          ]
+        },
+        {
+          "key": "transfer-send-or-approval",
+          "question": "Pourquoi le bouton indique Envoyer et non Envoyer pour approbation",
+          "answer": "Un transfert n'attend une approbation que lorsque Opérations › Stock › Transferts le demande et qu'une politique d'approbation couvre les transferts de stock. Sans politique, le bouton indique Envoyer et le transfert part directement.",
+          "words": [
+            "envoyer pour approbation",
+            "sans approbation",
+            "politique d'approbation",
+            "envoyer le transfert"
+          ]
+        }
       ]
     },
     {
@@ -512,7 +624,7 @@
       "covers": [
         "inventory/type-transfers/:id"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "type-transfer-refused",
@@ -543,24 +655,70 @@
         },
         {
           "key": "type-transfer-item-none",
-          "symptom": "Un article est grisé quand vous l'ajoutez à un transfert entre types",
-          "cause": "L'article ne détient rien dans le type d'où vous envoyez à cet emplacement, donc il n'y a rien à déplacer. Envoyer depuis liste ce que chaque type détient ici, et les types vides ne peuvent pas être choisis.",
+          "symptom": "Un type manque dans Envoyer depuis, ou il indique Rien en stock ici",
+          "cause": "Envoyer depuis ne liste que les types qui détiennent du stock à l'emplacement, avec ce que chacun détient. Quand aucun type n'en détient, il indique Rien en stock ici. Un brouillon garde le type avec lequel il a été enregistré.",
           "steps": [
             {
-              "lead": "Vérifiez Envoyer depuis",
-              "rest": "pour trouver un type qui détient l'article à cet emplacement.",
-              "see": "L'article indique ce qui est disponible dans ce type."
+              "lead": "Vérifiez l'emplacement",
+              "rest": "en haut du formulaire.",
+              "see": "Envoyer depuis liste les types qui y détiennent du stock."
             },
             {
               "lead": "Changez d'emplacement",
-              "rest": "si l'article est gardé ailleurs.",
-              "see": "Les comptes passent à cet emplacement."
+              "rest": "si le stock est gardé ailleurs.",
+              "see": "Les types et les comptes passent à cet emplacement."
             }
           ],
           "words": [
-            "article grisé",
+            "type manquant",
+            "rien en stock ici",
             "rien à déplacer",
             "aucun dans le type"
+          ]
+        },
+        {
+          "key": "type-transfer-receive-into-narrowed",
+          "symptom": "Recevoir dans ne liste que les types à vendre",
+          "cause": "Opérations › Stock › Transferts entre types règle Recevoir dans sur les types à vendre. La ligne sous Recevoir dans renvoie à ce paramètre.",
+          "steps": [
+            {
+              "lead": "Ouvrez Opérations › Stock › Transferts entre types",
+              "rest": "depuis le lien sous Recevoir dans.",
+              "see": "Les types dans lesquels le stock peut être reçu."
+            },
+            {
+              "lead": "Choisissez N'importe quel type ou les types voulus",
+              "rest": "et enregistrez.",
+              "see": "Recevoir dans les liste."
+            }
+          ],
+          "words": [
+            "recevoir dans",
+            "seulement les types à vendre",
+            "type absent de recevoir dans"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "type-transfer-number",
+          "question": "D'où vient le numéro d'un transfert entre types",
+          "answer": "Chaque transfert entre types prend son numéro dans votre série de numérotation à son premier enregistrement ; le formulaire indique Numéroté à l'enregistrement jusque-là. Une inversion nomme le transfert qu'elle inverse, et une référence saisie sur un ancien transfert s'affiche comme Ancienne référence.",
+          "words": [
+            "numéro de transfert entre types",
+            "référence",
+            "ancienne référence",
+            "inverse"
+          ]
+        },
+        {
+          "key": "type-transfer-send-or-approval",
+          "question": "Pourquoi le bouton indique Déplacer le stock et non Envoyer pour approbation",
+          "answer": "Un transfert entre types n'attend une approbation que lorsque Opérations › Stock › Transferts entre types le demande et qu'une politique d'approbation couvre les transferts entre types. Sinon le bouton indique Déplacer le stock et le stock bouge aussitôt.",
+          "words": [
+            "envoyer pour approbation",
+            "déplacer le stock",
+            "politique d'approbation"
           ]
         }
       ]
