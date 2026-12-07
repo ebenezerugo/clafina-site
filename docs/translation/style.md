@@ -346,7 +346,7 @@ need the product owner, because the app, a screen or `terms` would have to chang
 
 - Grant is *subvenção* in Get paid and Overview; the approved word is *financiamento*, which beside
   *empréstimo* reads as a loan in Brazil. Fundraising keeps *financiamento* because the page is
-  called that. The check warns on six strings (owner).
+  called that. The check warns on these strings (owner).
 - Restaurant course is *etapa do serviço* in seven strings, against *prato* in the guide above.
 - *Escrever nota* (the button) and *nota* for the 1 to 5 interview rating in hiring and leaving can
   be confused. Article titles mix the infinitive and the imperative, so cross-references read
@@ -381,12 +381,16 @@ translated, none is stale, and no error is reported. It is not yet reviewed. A r
 ### What a reviewer gets
 
 - The preview. Drafts are built but kept out of search engines and sitemaps, and are reached by path:
-  `/fr/`, `/es/` and `/pt/` on the site. The home page is `/<locale>/`; every other page is
-  under it. To read it locally, run `npm run build` and `npm run serve:out`.
+  `/fr/`, `/es/` and `/pt/` on the site. The home page is `/<locale>/`, the help centre is
+  `/<locale>/help/`, and every other page is under `/<locale>/`. To read them locally, run
+  `npm run build` and `npm run serve:out`. French, Spanish and Portuguese are listed in
+  `HELP_LOCALES` (`src/lib/paths.ts`), so their help links stay in the language.
 - The check output for the language: `npm run check:translations -- fr`. It prints one line (`fr:
-  432/432 files, 0 errors, 0 stale, 7 to check by eye`), then the errors, the stale lines and the
-  warnings. The warnings are the places where an approved word is missing or a sentence is still
-  English. Most are read and accepted; a reviewer can ignore those the style guide names.
+  <translated>/<total> files, <n> errors, <n> stale, <n> to check by eye`), then the errors, the
+  stale lines and the warnings. The warnings are the places where an approved word is missing or a
+  sentence is still English. There are thousands for each language and most are accepted readings of
+  a word in another sense; a reviewer can ignore those the style guide names, and should look first
+  at the files that carry the items above.
 - This guide, the approved words in `content/protected-terms.json`, and the list above.
 
 ### What a reviewer sends back
@@ -409,9 +413,15 @@ When a named native speaker has read the language and the changes are in, one li
 draft('fr', 'Français', 'French', 'latin', { status: 'reviewed', reviewer: '<name>', reviewedAt: '<YYYY-MM-DD>' }),
 ```
 
-From then on the language is indexed and enters the sitemaps, and a missing file fails the production
-build. `reviewedProblems` fails a language marked reviewed without a reviewer and a date. Run
+From then on the language is indexed and enters the sitemaps (unless its switch in
+`SWITCHES.languages` is off), and a missing file fails the production build. `reviewedProblems` fails a language marked reviewed without a reviewer and a date. Run
 `npm run check:translations` and the full suite before the commit.
+
+The help centre is released separately. A language's help pages are published, linked and listed in
+the sitemaps only when its code is in `HELP_LOCALES` in `src/lib/paths.ts`. Add the code there once
+its `content/<code>/help/` files exist. Until then every help link from that language goes to
+`/en/help/`, and the language's help is not previewable. Marking a language reviewed does not do
+this.
 
 ### Known gaps in the build
 
@@ -421,7 +431,7 @@ Things only code can fix. Translators and reviewers cannot work round them.
   Dish names, `partyFamily` ("The Moraleses") and the like are English in every country profile, so a
   translated story can mix two languages in one sentence.
 - French elision before a name token (`de ⟦n:…⟧`) cannot be written correctly (*de Ada* but *d'Ibrahim*).
-  The nine places in `stories/quo-0221` stay as they are until the renderer can elide.
+  The places in `stories/quo-0221` (eight at the time of writing) stay as they are until the renderer can elide.
 - Help pictures show the English app. `pictures.json` marks are translated, but the images are
   captured from the English list.
 - `check:content` does not check the schema of `stories/*.json`, so a story that breaks its schema is
