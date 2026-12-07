@@ -17,7 +17,7 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return LOCALES.filter((l) => localeEnabled(l.code) && HELP_LOCALES.includes(l.code)).flatMap((l) =>
-    helpModules('en').flatMap((m) => helpArticles(helpGuide('en', m.slug)).map((a) => ({ locale: l.code, module: m.slug, article: a.slug }))),
+    helpModules(l.code).flatMap((m) => helpArticles(helpGuide(l.code, m.slug)).map((a) => ({ locale: l.code, module: m.slug, article: a.slug }))),
   );
 }
 

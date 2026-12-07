@@ -20,8 +20,11 @@ export const FIXED_KEYS: ReadonlySet<string> = new Set(
   ('kind claim prelaunch sources id slug screen surface href icon tone initials currency routes module article anchor related picture trouble lastChecked for phone story scene route modules surfaces industries frame type pill dir payIcons paper blink fx done key covers code codes img brand widths reference page avatar').split(' '),
 );
 
-/** Leaf paths whose key is in FIXED_KEYS but whose value is copy readers see (help.json: the use-cases column heading). */
-export const COPY_PATHS: readonly string[] = ['useCases.kind'];
+/**
+ * Leaf paths whose key is in FIXED_KEYS but whose value is copy readers see (help.json: the use-cases column heading,
+ * and the words a use case's {currency} reads as).
+ */
+export const COPY_PATHS: readonly string[] = ['useCases.kind', 'useCases.general.currency'];
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CLOCK = /^\d{1,2}:\d{2}$/;
@@ -44,6 +47,12 @@ export function isFixed(leaf: Leaf): boolean {
 /** Interface strings: keys are labels, so only the value decides (nav.industries is copy). */
 export function isFixedInMessages(leaf: Leaf): boolean {
   return isFixedValue(leaf.value);
+}
+
+/** True when every ⟦ and ⟧ in the text belongs to a well-formed token (a stray "⟦n:hotel" or "⟧⟧" does not). */
+export function tokensWellFormed(text: string): boolean {
+  const brackets = text.match(/[⟦⟧]/g)?.length ?? 0;
+  return brackets === [...text.matchAll(new RegExp(TOKEN.source, 'g'))].length * 2;
 }
 
 /** Sorted `kind:key` for each ⟦kind:key⟧ (k and u counted as n) plus `{name}` for each ICU argument. */
