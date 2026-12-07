@@ -106,8 +106,8 @@
       "troubles": [
         {
           "key": "stock-transfer-cannot-send",
-          "symptom": "Transfer stays greyed out when moving stock between places",
-          "cause": "A transfer needs a place in To and at least one line, and every line needs a quantity above 0 and no more than is available here.",
+          "symptom": "A stock transfer won't send",
+          "cause": "A transfer needs a place in To and at least one line, and every line needs a quantity above 0 and no more than is available at the place it leaves.",
           "steps": [
             {
               "lead": "Choose a place in To.",
@@ -117,40 +117,40 @@
             {
               "lead": "Read the line marked in red",
               "rest": "under its quantity.",
-              "see": "What is wrong with it: no quantity, 0, or more than is here."
+              "see": "What is wrong with it: no quantity, 0, more than is here, or none here."
             },
             {
               "lead": "Lower the quantity or remove the line",
               "rest": "with its ×.",
-              "see": "Transfer can be pressed."
+              "see": "Send, or Send for approval, goes through and the transfer opens."
             }
           ],
           "words": [
-            "transfer button disabled",
+            "transfer will not send",
             "cannot transfer",
             "only here",
-            "move stock greyed out"
+            "fix the lines marked"
           ]
         },
         {
           "key": "stock-transfer-none-here",
-          "symptom": "An item I add to a transfer is taken off again",
-          "cause": "This place holds none of it free to send, so there is nothing of it to move from here.",
+          "symptom": "A line on a stock transfer says None here",
+          "cause": "The place in From holds none of the item free to send, so there is nothing of it to move from there.",
           "steps": [
             {
               "lead": "Check the place",
               "rest": "in From.",
-              "see": "The place the stock leaves."
+              "see": "The place the stock leaves, and Available here on each line."
             },
             {
-              "lead": "Open the transfer from the place that holds it",
-              "rest": "by choosing that place on Stock levels first.",
-              "see": "The item's line, with what is available there."
+              "lead": "Choose the place that holds it",
+              "rest": "in From, or remove the line with its ×.",
+              "see": "The line shows what is available there."
             }
           ],
           "words": [
+            "none here",
             "none here to send",
-            "item removed from transfer",
             "nothing to transfer"
           ]
         },
@@ -320,7 +320,7 @@
         {
           "key": "stock-movements",
           "question": "See what moved recently, or move stock to another place",
-          "answer": "Inventory › Stock levels: Actions › Recent movements opens every change here with the document behind it. Move stock between places opens the transfer from this place.",
+          "answer": "Inventory › Stock levels: Actions › Recent movements opens every change here with the document behind it. Move stock between places opens a stock transfer from this place.",
           "words": [
             "movements",
             "history",
@@ -331,12 +331,12 @@
         {
           "key": "stock-transfer-lines",
           "question": "Move stock from this place to another",
-          "answer": "Inventory › Stock levels: press Move stock between places, choose where it goes in To, add each item and type how many to send.",
+          "answer": "Inventory › Stock levels: press Move stock between places. A stock transfer opens from this place: choose where it goes in To, add each item, type how many, then press Send or Send for approval.",
           "steps": [
             {
               "lead": "Press Move stock between places",
               "rest": "on Stock levels, at the place the stock leaves.",
-              "see": "The transfer, with this place in From and no lines yet."
+              "see": "A new stock transfer, with this place in From, Numbered when saved, and no lines yet."
             },
             {
               "lead": "Choose the place in To.",
@@ -345,7 +345,7 @@
             {
               "lead": "Search for an item in Add an item",
               "rest": "by name, SKU or barcode, and choose it.",
-              "see": "A line with what is available here, and the cursor in its quantity."
+              "see": "A line with what is available here, and the cursor in its quantity. Choosing an item already listed goes to its line."
             },
             {
               "lead": "Type how many to send",
@@ -353,9 +353,9 @@
               "see": "The footer adds up the lines and the units."
             },
             {
-              "lead": "Press Transfer.",
-              "rest": "Each line leaves this place and arrives at the other.",
-              "see": "Both places' stock changes, and the moves show in Recent movements."
+              "lead": "Press Send,",
+              "rest": "or Send for approval where your organisation approves transfers. Save draft keeps it without sending.",
+              "see": "The transfer opens with its number. Stock leaves when it is sent, and arrives when the other place receives it."
             }
           ],
           "words": [
@@ -523,12 +523,12 @@
         "inventory/transfers/:id/edit",
         "inventory/transfers/new"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "transfer-cannot-send",
           "symptom": "I cannot send my transfer",
-          "cause": "A transfer needs two different places and at least one line. Your settings can ask for the carrier or vehicle before it leaves, or for approval first. A transfer that needs no approval is sent directly.",
+          "cause": "A transfer needs two different places and at least one line, each with no more than is available where it leaves. Your settings can ask for the carrier or vehicle before it leaves. The button says Send for approval only when your settings ask for approval and an approval policy covers transfers; otherwise it says Send and the transfer goes straight on.",
           "steps": [
             {
               "lead": "Check the two places",
@@ -592,6 +592,30 @@
             }
           ]
         }
+      ],
+      "questions": [
+        {
+          "key": "transfer-number",
+          "question": "Where a transfer's number comes from",
+          "answer": "Every stock transfer takes its number from your numbering series when it is first saved; the form shows Numbered when saved until then. A reference typed on an older transfer shows on it as Old reference.",
+          "words": [
+            "transfer number",
+            "reference",
+            "document number",
+            "old reference"
+          ]
+        },
+        {
+          "key": "transfer-send-or-approval",
+          "question": "Why the button says Send, not Send for approval",
+          "answer": "A transfer waits for approval only when Settings › Stock transfers asks for it and an approval policy covers stock transfers. With no policy, the button says Send and the transfer goes straight on.",
+          "words": [
+            "send for approval",
+            "no approval",
+            "approval policy",
+            "send transfer"
+          ]
+        }
       ]
     },
     {
@@ -600,7 +624,7 @@
       "covers": [
         "inventory/type-transfers/:id"
       ],
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-07",
       "troubles": [
         {
           "key": "type-transfer-refused",
@@ -631,24 +655,70 @@
         },
         {
           "key": "type-transfer-item-none",
-          "symptom": "An item is greyed out when you add it to a type transfer",
-          "cause": "The item holds nothing in the type you are sending from at this place, so there is nothing of it to move. Send from lists what each type holds here, and empty types can't be picked.",
+          "symptom": "A type is missing from Send from, or it says Nothing in stock here",
+          "cause": "Send from lists only the types that hold stock at the place, with what each holds. When no type holds any, it says Nothing in stock here. A draft keeps the type it was saved with.",
           "steps": [
             {
-              "lead": "Check Send from",
-              "rest": "for a type that holds the item at this place.",
-              "see": "The item shows how much is free in that type."
+              "lead": "Check the place",
+              "rest": "at the top of the form.",
+              "see": "Send from lists the types holding stock there."
             },
             {
               "lead": "Change the place",
-              "rest": "if the item is kept somewhere else.",
-              "see": "The counts change to that place."
+              "rest": "if the stock is kept somewhere else.",
+              "see": "The types and counts change to that place."
             }
           ],
           "words": [
-            "item greyed out",
+            "type missing",
+            "nothing in stock here",
             "nothing to move",
             "none in type"
+          ]
+        },
+        {
+          "key": "type-transfer-receive-into-narrowed",
+          "symptom": "Receive into lists only types for sale",
+          "cause": "Settings › Type transfers sets Receive into to types for sale. The line under Receive into links to that setting.",
+          "steps": [
+            {
+              "lead": "Open Settings › Type transfers",
+              "rest": "from the link under Receive into.",
+              "see": "Which types stock may be received into."
+            },
+            {
+              "lead": "Choose Any type or the types you want",
+              "rest": "and save.",
+              "see": "Receive into lists them."
+            }
+          ],
+          "words": [
+            "receive into",
+            "only types for sale",
+            "type missing from receive into"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "type-transfer-number",
+          "question": "Where a type transfer's number comes from",
+          "answer": "Every type transfer takes its number from your numbering series when it is first saved; the form shows Numbered when saved until then. A reversal names the transfer it reverses, and a reference typed on an older one shows as Old reference.",
+          "words": [
+            "type transfer number",
+            "reference",
+            "old reference",
+            "reverses"
+          ]
+        },
+        {
+          "key": "type-transfer-send-or-approval",
+          "question": "Why the button says Move the stock, not Send for approval",
+          "answer": "A type transfer waits for approval only when Settings › Type transfers asks for it and an approval policy covers type transfers. Otherwise the button says Move the stock and it moves at once.",
+          "words": [
+            "send for approval",
+            "move the stock",
+            "approval policy"
           ]
         }
       ]
