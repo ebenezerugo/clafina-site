@@ -5,6 +5,7 @@ import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { ROUTES, routeById } from '@/config/routes';
 import { localeEnabled, mentionable, pageAvailable } from '@/config/switches';
 import { LazyScene } from '@/components/stories/LazyScene';
+import { ScenePhoto } from '@/components/stories/ScenePhoto';
 import { frameUrl } from '@/illustrations/frames';
 import { Tk } from '@/profiles/Tk';
 import { resolveText } from '@/profiles/tokens';
@@ -74,7 +75,7 @@ export default async function IndustryPage({ params }: Props) {
 
       <Section id="day" title={<Tk text={c.dayTitle} />} intro={<Tk text={`${c.business.name}, ${c.business.place}. ${c.business.about}`} />} tone="surface">
         <ol className="mt-10 grid gap-14">
-          {moments.map((m) => (
+          {moments.map((m, i) => (
             <li key={m.time} data-prelaunch={m.prelaunch} className={`grid gap-6 border-s-2 border-line ps-6 ${m.scene && c.story ? 'lg:grid-cols-[1fr_1.4fr]' : m.screen ? (isPhoneScreen(m.screen) ? 'lg:grid-cols-[1fr_300px]' : 'lg:grid-cols-[1fr_1.4fr]') : ''} lg:gap-10`}>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-3">
@@ -89,10 +90,7 @@ export default async function IndustryPage({ params }: Props) {
               </div>
               {m.scene && c.story ? (
                 <div className="min-w-0">
-                  {c.photos ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- static export: the photographs are already compressed AVIF in two sizes, chosen by srcset.
-                    <img className="aspect-video w-full rounded-2xl border border-line object-cover shadow-[0_24px_48px_-32px_rgb(11_16_32/0.55)]" src={`/stories/${c.photos}/${m.scene}-1280.avif`} srcSet={`/stories/${c.photos}/${m.scene}-640.avif 640w, /stories/${c.photos}/${m.scene}-1280.avif 1280w`} sizes="(min-width: 1024px) 55vw, 100vw" width={1280} height={720} alt={resolveText(`${m.time}. ${m.title}`)} loading="lazy" decoding="async" />
-                  ) : <LazyScene src={`${frameUrl(c.story)}/${m.scene}.svgf`} label={resolveText(`${m.time}. ${m.title}`)} />}
+                  {c.photos ? <ScenePhoto set={c.photos} scene={m.scene} label={resolveText(`${m.time}. ${m.title}`)} n={i} /> : <LazyScene src={`${frameUrl(c.story)}/${m.scene}.svgf`} label={resolveText(`${m.time}. ${m.title}`)} />}
                   {m.screen && (
                     <details className="group mt-4">
                       <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-line bg-raised px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">{t('industry.seeScreen')}<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg></summary>
