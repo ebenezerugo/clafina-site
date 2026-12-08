@@ -22,6 +22,7 @@
     "label": true,
     "about": "Ein Lebensmittel- und Getränkehersteller, der in seinem Werk in Ikeja Erdnussöl abfüllt, Pfeffermischung verpackt und Tafelwasser in Flaschen füllt."
   },
+  "photos": "manufacturing",
   "dayTitle": "Ein Tag bei Riverbend Foods",
   "moments": [
     {
@@ -29,7 +30,32 @@
       "title": "Die Abfüllmaschine auf Linie eins fällt aus",
       "problem": "Die Abfüllmaschine der Erdnussöllinie bleibt stehen, mit einem langen Lauf, der noch abzufüllen ist.",
       "handles": "Chidi meldet den Stillstand aus der Produktion mit einem Grundcode, und die Maschine wird als ausgefallen angezeigt. Die Ausfallautomatik pausiert die Arbeitsgänge auf ihr, nennt die anderen Maschinen in ihrem Arbeitsplatz, plant jeden Auftrag neu ein, der auf sie wartet, und informiert den Werksleiter. Die Arbeit auf eine andere Abfüllmaschine zu verlegen, bleibt die Entscheidung eines Menschen.",
-      "surface": "phone"
+      "surface": "phone",
+      "scene": "breakdown",
+      "card": {
+        "app": "Produktionshalle",
+        "kicker": "Abfüllmaschine · Linie eins",
+        "title": "Ausgefallen",
+        "rows": [
+          {
+            "label": "Gemeldet von",
+            "value": "Chidi, mit Ursachencode"
+          },
+          {
+            "label": "Arbeitsgänge darauf",
+            "value": "Pausiert",
+            "tone": "warn"
+          },
+          {
+            "label": "Aufträge, die darauf warten",
+            "value": "Neu eingeplant"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Der Werksleiter ist informiert"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -37,7 +63,33 @@
       "problem": "Tolu, die Schichtleiterin, muss wissen, was auf die Abfüllmaschine wartet und was sonst außer Betrieb ist.",
       "handles": "Der Arbeitsauftrag erklärt den gestoppten Arbeitsgang: die Maschine und seit wann, den Grund, wer daran arbeitet, die Arbeitsgänge, die dahinter warten, und den offenen Wartungsauftrag der Maschine. Der Maschinenstatus listet jede Maschine außer Betrieb und jede überfällige Wartung.",
       "surface": "web",
-      "screen": "manufacturing-machines"
+      "screen": "manufacturing-machines",
+      "scene": "held",
+      "card": {
+        "app": "Arbeitsauftrag",
+        "kicker": "Erdnussöl · Abfüllen",
+        "title": "Arbeitsgang gestoppt",
+        "rows": [
+          {
+            "label": "Maschine",
+            "value": "Abfüllmaschine, ausgefallen",
+            "tone": "bad"
+          },
+          {
+            "label": "Seit",
+            "value": "07:40"
+          },
+          {
+            "label": "Wartet dahinter",
+            "value": "Verschließen, Etikettieren"
+          },
+          {
+            "label": "Wartungsauftrag",
+            "value": "Offen",
+            "tone": "warn"
+          }
+        ]
+      }
     },
     {
       "time": "09:30",
@@ -45,14 +97,65 @@
       "problem": "Der Vertrieb fragt, ob ein neuer Auftrag für Pfeffermischung bis zum Wunschtermin des Kunden fertig sein kann.",
       "handles": "„Können wir bis … liefern?“ plant den Auftrag als Probelauf und antwortet mit Ja oder Nein, mit dem voraussichtlichen Fertigstellungstermin, den Tagen Puffer und dem, worauf es beruht: Material, Lieferanten, Kapazität, Wartung, Personal und Arbeitsplan.",
       "surface": "web",
-      "screen": "manufacturing-deliver-by"
+      "screen": "manufacturing-deliver-by",
+      "scene": "promise",
+      "card": {
+        "app": "Lieferbar bis …?",
+        "kicker": "Pfeffermischung · Testlauf",
+        "title": "Ja",
+        "rows": [
+          {
+            "label": "Erwartete Fertigstellung",
+            "value": "Am 27.",
+            "tone": "ok"
+          },
+          {
+            "label": "Tage Puffer",
+            "value": "3"
+          },
+          {
+            "label": "Beruht auf",
+            "value": "Material, Kapazität, Personal"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Ein Testlauf: Noch ist nichts eingeplant"
+        }
+      }
     },
     {
       "time": "10:00",
       "title": "Für Tomatenmark fehlen Dosen",
       "problem": "Ein Auftrag für Tomatenmark kann nicht starten, weil die Dosen nicht da sind.",
       "handles": "Die Planung reserviert das Material für jeden Auftrag, soweit der Bestand reicht. Ein Engpass erzeugt einen Entwurf einer Bedarfsanforderung und ein Risiko im Projekt des Auftrags, und die Beschaffung wird informiert.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "tins",
+      "card": {
+        "app": "Planung",
+        "kicker": "Auftrag Tomatenmark",
+        "title": "Dosen fehlen",
+        "rows": [
+          {
+            "label": "Übriges Material",
+            "value": "Für den Auftrag reserviert",
+            "tone": "ok"
+          },
+          {
+            "label": "Dosen",
+            "value": "Fehlmenge",
+            "tone": "bad"
+          },
+          {
+            "label": "Bedarfsanforderung",
+            "value": "Entwurf erstellt"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Die Beschaffung ist informiert"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -60,7 +163,30 @@
       "problem": "Yusuf füllt seit dem Morgen Pfeffermischung ab, und das Büro möchte wissen, wie weit er ist.",
       "handles": "Er hält eine beliebige Smartphone-Kamera auf das Etikett des Arbeitsauftrags, und der Auftrag öffnet sich. Er startet, pausiert, meldet Gut- und Ausschussmengen und schließt ab. Fällt das Netz aus, werden seine Meldungen gespeichert und synchronisiert und nie doppelt verbucht. Der Bestand bewegt sich mit der Arbeit.",
       "surface": "phone",
-      "screen": "manufacturing-operator-phone"
+      "screen": "manufacturing-operator-phone",
+      "scene": "floor",
+      "card": {
+        "app": "Bediener",
+        "kicker": "Arbeitsauftrag · Pfeffermischung",
+        "title": "Abfüllen",
+        "rows": [
+          {
+            "label": "Gutteile",
+            "value": "1,240",
+            "tone": "ok"
+          },
+          {
+            "label": "Ausschuss",
+            "value": "12",
+            "tone": "warn"
+          },
+          {
+            "label": "Offline erfasste Meldungen",
+            "value": "Gespeichert, einmal synchronisiert"
+          }
+        ],
+        "button": "Abschließen"
+      }
     },
     {
       "time": "13:00",
@@ -68,21 +194,95 @@
       "problem": "Ein Prüfer findet Flaschen Erdnussöl, die am Verschluss auslaufen.",
       "handles": "Die nicht bestandene Zwischenprüfung hält den nächsten Arbeitsgang an und öffnet einen Abweichungsbericht. Entschieden wird über Annahme, Nacharbeit, Ausschuss oder Rücksendung an Lieferanten, und jede Korrekturmaßnahme wird von jemand anderem geprüft als der Person, die sie umgesetzt hat.",
       "surface": "web",
-      "screen": "manufacturing-quality"
+      "screen": "manufacturing-quality",
+      "scene": "caps",
+      "card": {
+        "app": "Qualität",
+        "kicker": "Zwischenprüfung",
+        "title": "Nicht bestanden: undichte Verschlüsse",
+        "rows": [
+          {
+            "label": "Nächster Arbeitsgang",
+            "value": "Angehalten",
+            "tone": "bad"
+          },
+          {
+            "label": "Abweichungsbericht",
+            "value": "Eröffnet",
+            "tone": "warn"
+          },
+          {
+            "label": "Zu entscheiden",
+            "value": "Annahme, Nacharbeit, Ausschuss oder Rücksendung"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Jede Korrektur prüft jemand anderes"
+        }
+      }
     },
     {
       "time": "15:00",
       "title": "Der Lauf ist fertig, aber noch nicht verkäuflich",
       "problem": "Eine fertige Charge Tafelwasser darf nicht verkauft werden, bevor die Qualitätsprüfung sie angesehen hat.",
       "handles": "Bei eingeschalteter Einstellung wartet die fertige Ware unter „Ausstehende Freigabe“, wo sie nicht verkauft werden kann, bis jemand mit der passenden Berechtigung sie freigibt oder zurückweist.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "release",
+      "card": {
+        "app": "Bestand",
+        "kicker": "Tafelwasser · fertige Charge",
+        "title": "Wartet auf Freigabe",
+        "rows": [
+          {
+            "label": "Verkäuflich",
+            "value": "Noch nicht",
+            "tone": "bad"
+          },
+          {
+            "label": "Wartet auf",
+            "value": "Qualität"
+          }
+        ],
+        "button": "Freigeben"
+      }
     },
     {
       "time": "17:00",
       "title": "Wie liefen die Linien, und was hat es gekostet?",
       "problem": "Frau Bankole, die Inhaberin, möchte wissen, wie die Linien liefen und was jeder Auftrag wirklich gekostet hat.",
       "handles": "Das Produktions-Dashboard zeigt die OEE und ihre drei Bestandteile, den Durchsatz, die Ausschussquote und die Ausfallzeit nach Grund. Jeder Arbeitsauftrag wird nach dem kalkuliert, was tatsächlich geschah, unfertige Erzeugnisse stehen im Hauptbuch, und Abweichungen werden beim Abschluss eines Auftrags sichtbar.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "costs",
+      "card": {
+        "app": "Produktions-Dashboard",
+        "kicker": "Heute · alle Linien",
+        "title": "Wie die Linien liefen",
+        "rows": [
+          {
+            "label": "OEE",
+            "value": "In seinen drei Teilen"
+          },
+          {
+            "label": "Ausfallzeit",
+            "value": "Nach Ursache",
+            "tone": "warn"
+          },
+          {
+            "label": "Ausschussquote",
+            "value": "Nach Linie"
+          },
+          {
+            "label": "Jeder Auftrag",
+            "value": "Kalkuliert nach dem tatsächlichen Ablauf",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Abweichungen zeigen sich, wenn ein Auftrag abgeschlossen ist"
+        }
+      }
     }
   ],
   "wordsTitle": "Ihre Begriffe in Clafina",

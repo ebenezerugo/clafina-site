@@ -22,6 +22,7 @@
     "label": true,
     "about": "Un fabricante de alimentos y bebidas que envasa aceite de maní, empaca mezcla de pimientos y embotella agua de mesa en su planta de Ikeja."
   },
+  "photos": "manufacturing",
   "dayTitle": "Un día en Riverbend Foods",
   "moments": [
     {
@@ -29,7 +30,32 @@
       "title": "Se descompone la llenadora de la línea uno",
       "problem": "La llenadora de la línea de aceite de maní se detiene con una corrida larga todavía por llenar.",
       "handles": "Chidi reporta el paro desde la planta con un código de motivo, y la máquina aparece como descompuesta. La automatización de averías pausa las operaciones que corrían en ella, indica las otras máquinas de su centro de trabajo, reprograma cada orden que la espera y avisa al gerente de planta. Pasar el trabajo a otra llenadora sigue siendo decisión de una persona.",
-      "surface": "phone"
+      "surface": "phone",
+      "scene": "breakdown",
+      "card": {
+        "app": "Planta",
+        "kicker": "Llenadora · línea uno",
+        "title": "Averiada",
+        "rows": [
+          {
+            "label": "Reportado por",
+            "value": "Chidi, con código de motivo"
+          },
+          {
+            "label": "Operaciones en ella",
+            "value": "Pausadas",
+            "tone": "warn"
+          },
+          {
+            "label": "Órdenes que la esperan",
+            "value": "Reprogramadas"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Se avisó al gerente de planta"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -37,7 +63,33 @@
       "problem": "Tolu, el supervisor, necesita saber qué espera a la llenadora y qué más está fuera de uso.",
       "handles": "La orden de trabajo explica la operación detenida: la máquina y desde cuándo, el motivo, quién la atiende, las operaciones que esperan detrás y la orden de mantenimiento abierta de la máquina. El estado de máquinas lista cada máquina fuera de uso y cada servicio vencido.",
       "surface": "web",
-      "screen": "manufacturing-machines"
+      "screen": "manufacturing-machines",
+      "scene": "held",
+      "card": {
+        "app": "Orden de trabajo",
+        "kicker": "Aceite de maní · llenado",
+        "title": "Operación detenida",
+        "rows": [
+          {
+            "label": "Máquina",
+            "value": "Llenadora, averiada",
+            "tone": "bad"
+          },
+          {
+            "label": "Desde",
+            "value": "07:40"
+          },
+          {
+            "label": "Esperan detrás",
+            "value": "Tapado, etiquetado"
+          },
+          {
+            "label": "Trabajo de mantenimiento",
+            "value": "Abierto",
+            "tone": "warn"
+          }
+        ]
+      }
     },
     {
       "time": "09:30",
@@ -45,14 +97,65 @@
       "problem": "Ventas pregunta si un nuevo pedido de mezcla de pimientos puede estar listo para la fecha que quiere el cliente.",
       "handles": "“¿Podemos entregar para el…?” planifica el pedido como simulación y responde sí o no, con la fecha de término proyectada, los días de margen y aquello de lo que depende: materiales, proveedores, capacidad, mantenimiento, personal y la ruta de producción.",
       "surface": "web",
-      "screen": "manufacturing-deliver-by"
+      "screen": "manufacturing-deliver-by",
+      "scene": "promise",
+      "card": {
+        "app": "¿Podemos entregar para…?",
+        "kicker": "Mezcla de pimienta · simulación",
+        "title": "Sí",
+        "rows": [
+          {
+            "label": "Fin proyectado",
+            "value": "El día 27",
+            "tone": "ok"
+          },
+          {
+            "label": "Días de margen",
+            "value": "3"
+          },
+          {
+            "label": "Depende de",
+            "value": "Materiales, capacidad, personal"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Una simulación: aún no se planifica nada"
+        }
+      }
     },
     {
       "time": "10:00",
       "title": "Faltan latas para la pasta de tomate",
       "problem": "Una orden de pasta de tomate no puede empezar porque las latas no han llegado.",
       "handles": "La planificación aparta los materiales de cada orden hasta donde alcanza el inventario. Un faltante genera un borrador de requisición de compra y un riesgo en el proyecto de la orden, y se avisa a compras.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "tins",
+      "card": {
+        "app": "Planificación",
+        "kicker": "Orden de pasta de tomate",
+        "title": "Faltan latas",
+        "rows": [
+          {
+            "label": "Otros materiales",
+            "value": "Reservados para la orden",
+            "tone": "ok"
+          },
+          {
+            "label": "Latas",
+            "value": "Faltan",
+            "tone": "bad"
+          },
+          {
+            "label": "Requisición de compra",
+            "value": "Borrador creado"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Se avisó a compras"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -60,7 +163,30 @@
       "problem": "Yusuf lleva toda la mañana llenando mezcla de pimientos, y la oficina quiere saber cuánto avanzó.",
       "handles": "Apunta la cámara de cualquier celular a la etiqueta de la orden de trabajo y esta se abre. Inicia, pausa, reporta unidades buenas y defectuosas, y termina. Si se cae la red, sus reportes se guardan y se sincronizan, y nunca se aplican dos veces. El inventario se mueve con el trabajo.",
       "surface": "phone",
-      "screen": "manufacturing-operator-phone"
+      "screen": "manufacturing-operator-phone",
+      "scene": "floor",
+      "card": {
+        "app": "Operario",
+        "kicker": "Orden de trabajo · mezcla de pimienta",
+        "title": "Llenado",
+        "rows": [
+          {
+            "label": "Unidades buenas",
+            "value": "1,240",
+            "tone": "ok"
+          },
+          {
+            "label": "Unidades dañadas",
+            "value": "12",
+            "tone": "warn"
+          },
+          {
+            "label": "Reportes sin conexión",
+            "value": "Guardados, sincronizados una vez"
+          }
+        ],
+        "button": "Completar"
+      }
     },
     {
       "time": "13:00",
@@ -68,21 +194,95 @@
       "problem": "Una inspectora encuentra botellas de aceite de maní que gotean por la tapa.",
       "handles": "La inspección en proceso fallida retiene la siguiente operación y abre un reporte de no conformidad. Se resuelve como aceptación, reproceso, merma o devolución a proveedor, y cada acción correctiva la verifica alguien distinto de quien la hizo.",
       "surface": "web",
-      "screen": "manufacturing-quality"
+      "screen": "manufacturing-quality",
+      "scene": "caps",
+      "card": {
+        "app": "Calidad",
+        "kicker": "Inspección en proceso",
+        "title": "Fallida: tapas con fuga",
+        "rows": [
+          {
+            "label": "Siguiente operación",
+            "value": "Retenida",
+            "tone": "bad"
+          },
+          {
+            "label": "Reporte de no conformidad",
+            "value": "Abierto",
+            "tone": "warn"
+          },
+          {
+            "label": "Por decidir",
+            "value": "Aceptación, reproceso, merma o devolución"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Cada corrección la verifica otra persona"
+        }
+      }
     },
     {
       "time": "15:00",
       "title": "La corrida terminó, pero aún no está a la venta",
       "problem": "Un lote terminado de agua de mesa no se debe vender antes de que calidad lo revise.",
       "handles": "Con la opción activada, la producción terminada espera en Pendiente de liberación, que no se puede vender, hasta que alguien con el permiso adecuado la libera o la rechaza.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "release",
+      "card": {
+        "app": "Inventario",
+        "kicker": "Agua de mesa · lote terminado",
+        "title": "Pendiente de liberación",
+        "rows": [
+          {
+            "label": "Se puede vender",
+            "value": "Todavía no",
+            "tone": "bad"
+          },
+          {
+            "label": "Espera a",
+            "value": "Calidad"
+          }
+        ],
+        "button": "Liberar"
+      }
     },
     {
       "time": "17:00",
       "title": "¿Cómo les fue a las líneas, y cuánto costó?",
       "problem": "La Sra. Bankole, la dueña, quiere saber cómo funcionaron las líneas y cuánto costó realmente cada orden.",
       "handles": "El panel de producción muestra el OEE y sus tres componentes, el volumen de producción, la tasa de merma y el tiempo de inactividad por motivo. Cada orden de trabajo se costea según lo que realmente ocurrió, la producción en proceso está en el libro mayor y las variaciones aparecen cuando se termina una orden.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "costs",
+      "card": {
+        "app": "Panel de producción",
+        "kicker": "Hoy · todas las líneas",
+        "title": "Cómo funcionaron las líneas",
+        "rows": [
+          {
+            "label": "OEE",
+            "value": "En sus tres componentes"
+          },
+          {
+            "label": "Tiempo de inactividad",
+            "value": "Por motivo",
+            "tone": "warn"
+          },
+          {
+            "label": "Tasa de merma",
+            "value": "Por línea"
+          },
+          {
+            "label": "Cada orden",
+            "value": "Costeada según lo ocurrido",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Las variaciones aparecen al completar una orden"
+        }
+      }
     }
   ],
   "wordsTitle": "Sus palabras, en Clafina",

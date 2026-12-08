@@ -25,6 +25,7 @@
     "about": "Ein Restaurant mit einem Innenraum, einer Terrasse und einer Bar, werktags mit Mittagstisch und jeden Abend mit Abendessen."
   },
   "story": "restaurant",
+  "photos": "restaurant",
   "dayTitle": "Ein Montag bei ⟦n:restaurant⟧",
   "moments": [
     {
@@ -34,7 +35,32 @@
       "handles": "Die Speisenkalkulation berechnet eine Portion aus dem Rezept zu den heutigen Bestandskosten, stellt sie dem Preis ohne Steuer gegenüber und zeigt die Marge. Zwei Gerichte, die den Bestand doppelt abbuchen würden, werden markiert, und ein Klick behebt das.",
       "surface": "web",
       "screen": "restaurant-dish-costs",
-      "scene": "costing"
+      "scene": "costing",
+      "card": {
+        "app": "Speisenkalkulation",
+        "kicker": "Speisenkalkulation · heute",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Kosten je Portion",
+            "value": "Seit letzter Woche gestiegen",
+            "tone": "warn"
+          },
+          {
+            "label": "Preis ohne MwSt.",
+            "value": "Unverändert"
+          },
+          {
+            "label": "Marge",
+            "value": "Niedriger als geplant",
+            "tone": "warn"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "2 Gerichte werden doppelt vom Bestand abgebucht · ein Klick behebt das"
+        }
+      }
     },
     {
       "time": "11:30",
@@ -42,7 +68,31 @@
       "problem": "Die Lieferung ⟦n:fish⟧ ist nicht angekommen, und in einer halben Stunde beginnt der Mittagstisch.",
       "handles": "⟦k:floorManager⟧ markiert den gegrillten ⟦n:fish⟧ einmal als ausverkauft, mit Grund. Jede Kasse und jede Speisekarte zeigt es sofort. Bei eingeschalteter Einstellung wird ein Gericht, dessen Zutaten ausgehen, von selbst ausverkauft.",
       "surface": "web",
-      "scene": "nofish"
+      "scene": "nofish",
+      "card": {
+        "app": "Speisekarte",
+        "kicker": "Speisekarte · ausverkauft",
+        "title": "⟦n:fish⟧ vom Grill",
+        "rows": [
+          {
+            "label": "Status",
+            "value": "Ausverkauft",
+            "tone": "bad"
+          },
+          {
+            "label": "Grund",
+            "value": "Lieferung nicht angekommen"
+          },
+          {
+            "label": "Angezeigt auf",
+            "value": "Allen Kassen und Speisekarten"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Einmal markiert von ⟦n:floorManager⟧"
+        }
+      }
     },
     {
       "time": "12:30",
@@ -50,7 +100,31 @@
       "problem": "⟦k:partyFamily⟧ stehen an der Tür, und ⟦n:host⟧ muss wissen, welcher Tisch ihrer ist und welche frei sind.",
       "handles": "Der Gastraum zeigt jeden Tisch in der Farbe und den Worten seines Status und wie lange er schon so ist, mit Tisch 5, der für ihre Reservierung freigehalten wird. ⟦k:host⟧ setzt sie und öffnet die Tischrechnung.",
       "surface": "till",
-      "scene": "party"
+      "scene": "party",
+      "card": {
+        "app": "Gastraum",
+        "kicker": "Gastraum · Innenraum",
+        "title": "Tisch 5",
+        "rows": [
+          {
+            "label": "Buchung",
+            "value": "Gruppe mit 4 Personen"
+          },
+          {
+            "label": "Vorher",
+            "value": "Für die Buchung freigehalten"
+          },
+          {
+            "label": "Jetzt",
+            "value": "Platziert",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Tischrechnung eröffnet von ⟦n:host⟧"
+        }
+      }
     },
     {
       "time": "12:45",
@@ -59,7 +133,29 @@
       "handles": "Die Kasse fragt die Auswahlen ab, die beantwortet sein müssen, etwa wie ⟦n:dishGrill⟧ gegart sein soll, bevor sie sendet. Jedes Gericht geht nach Ihren Regeln an seine Station. Auf dem Küchenbildschirm werden Bons gelb und dann rot, je länger sie warten, und die Köche haken sie ab, wenn sie fertig sind.",
       "surface": "till",
       "screen": "pos-kitchen",
-      "scene": "stations"
+      "scene": "stations",
+      "card": {
+        "app": "Küchenbildschirm",
+        "kicker": "Tisch 5 · Bestellung gesendet",
+        "rows": [
+          {
+            "label": "⟦k:dishGrill⟧",
+            "value": "Grill"
+          },
+          {
+            "label": "Hauptgänge",
+            "value": "Küche"
+          },
+          {
+            "label": "Getränke",
+            "value": "Bar"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Bons werden erst gelb, dann rot, je länger sie warten"
+        }
+      }
     },
     {
       "time": "13:10",
@@ -67,7 +163,24 @@
       "problem": "Ein Tisch bestellt ⟦n:dishSide⟧, und in der Küche wird ⟦n:sideIngredient⟧ knapp.",
       "handles": "Mit der Einstellung „Bedienung warnen“ listet die Kasse, was fehlt, und ⟦n:host⟧ kann trotzdem senden. Sie wählen je Standort, ob erlaubt und markiert, gewarnt, das Senden gesperrt oder das Gericht als ausverkauft markiert wird.",
       "surface": "till",
-      "scene": "low"
+      "scene": "low",
+      "card": {
+        "app": "Kasse",
+        "kicker": "Bevor die Bestellung gesendet wird",
+        "title": "⟦k:dishSide⟧",
+        "rows": [
+          {
+            "label": "Knapp",
+            "value": "⟦k:sideIngredient⟧",
+            "tone": "warn"
+          },
+          {
+            "label": "Regel hier",
+            "value": "Bedienung warnen"
+          }
+        ],
+        "button": "Trotzdem senden"
+      }
     },
     {
       "time": "14:00",
@@ -75,7 +188,27 @@
       "problem": "Ein Kunde am Tresen möchte ⟦n:dishMain⟧ zum Mitnehmen, zum Mittagspreis unter der Woche.",
       "handles": "Die Tischrechnung wird als „Zum Mitnehmen“ markiert. Preisregeln nach Bestellart, Tag und Uhrzeit ändern den Preis aus der Preisliste, und die Kasse zeigt den Namen der angewendeten Regel.",
       "surface": "till",
-      "scene": "takeaway"
+      "scene": "takeaway",
+      "card": {
+        "app": "Kasse",
+        "kicker": "Tischrechnung · zum Mitnehmen",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Bestellart",
+            "value": "Zum Mitnehmen"
+          },
+          {
+            "label": "Preisregel",
+            "value": "Mittagsangebot unter der Woche",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Die Kasse nennt die angewandte Regel"
+        }
+      }
     },
     {
       "time": "15:00",
@@ -84,7 +217,26 @@
       "handles": "Das Gericht aufs Haus wird mit seinen Kosten und dem Preis erfasst, zu dem es verkauft worden wäre, getrennt von Stornos und von Hand ausgebuchtem Bestand.",
       "surface": "till",
       "screen": "restaurant-waste",
-      "scene": "comp"
+      "scene": "comp",
+      "card": {
+        "app": "Kasse",
+        "kicker": "Tisch 9 · aufs Haus",
+        "title": "⟦k:dishLate⟧",
+        "rows": [
+          {
+            "label": "Grund",
+            "value": "40 Minuten gewartet"
+          },
+          {
+            "label": "Erfasst",
+            "value": "Kosten und Verkaufspreis"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Getrennt von Stornos und Bestandsverlusten"
+        }
+      }
     },
     {
       "time": "16:30",
@@ -93,7 +245,26 @@
       "handles": "Eine Trinkgeldverteilung legt das Trinkgeld der Woche zusammen und verteilt es nach den Stunden aus der Stempeluhr und den Punkten jeder Rolle, auf die kleinste Münze genau. Mit der Freigabe wird sie verbucht. Baranteile werden ausgezahlt, der Rest geht in die nächste Lohnabrechnung.",
       "surface": "web",
       "screen": "restaurant-tips",
-      "scene": "tips"
+      "scene": "tips",
+      "card": {
+        "app": "Trinkgeld",
+        "kicker": "Trinkgeldverteilung · letzte Woche",
+        "rows": [
+          {
+            "label": "Verteilt nach",
+            "value": "Stunden und Rollenpunkten"
+          },
+          {
+            "label": "Baranteile",
+            "value": "Ausgezahlt"
+          },
+          {
+            "label": "Der Rest",
+            "value": "Nächste Lohnabrechnung"
+          }
+        ],
+        "button": "Trinkgeldverteilung freigeben"
+      }
     }
   ],
   "wordsTitle": "Ihre Begriffe in Clafina",

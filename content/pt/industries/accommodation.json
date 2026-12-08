@@ -24,6 +24,7 @@
     "about": "Um hotel de 24 quartos com restaurante e bar, que recebe hóspedes a lazer e a negócios."
   },
   "story": "hotel",
+  "photos": "accommodation",
   "dayTitle": "Um dia no ⟦n:hotel⟧",
   "moments": [
     {
@@ -32,7 +33,30 @@
       "problem": "Antes de o novo dia começar, cada hóspede na casa precisa ter a noite passada lançada na sua conta do hóspede.",
       "handles": "A auditoria noturna roda sozinha depois do horário de auditoria do hotel. Ela lança uma diária para cada hóspede na casa, marca como no-show quem tinha chegada prevista e não veio, aplicando a regra de taxa, faz a contagem das contas do hóspede ainda em aberto e fecha o dia.",
       "surface": "web",
-      "scene": "night"
+      "scene": "night",
+      "card": {
+        "app": "Auditoria noturna",
+        "kicker": "Auditoria noturna · 03:00",
+        "rows": [
+          {
+            "label": "Diárias",
+            "value": "Lançadas em cada conta do hóspede",
+            "tone": "ok"
+          },
+          {
+            "label": "Chegadas que não vieram",
+            "value": "No-show, regra de taxa aplicada"
+          },
+          {
+            "label": "Contas do hóspede em aberto",
+            "value": "Contadas"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "O dia anterior está fechado"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -41,7 +65,31 @@
       "handles": "O celular dela lista as tarefas de cada quarto no dia. O quarto 108 está no topo, marcado como prioridade de chegada antecipada porque ⟦n:earlyGuest⟧ chega às 11:00.",
       "surface": "phone",
       "screen": "accommodation-housekeeping-phone",
-      "scene": "housekeeping"
+      "scene": "housekeeping",
+      "card": {
+        "app": "Governança",
+        "kicker": "Hoje · 5 quartos",
+        "title": "Quarto 108",
+        "rows": [
+          {
+            "label": "Prioridade",
+            "value": "Chegada antecipada",
+            "tone": "warn"
+          },
+          {
+            "label": "Hóspede",
+            "value": "⟦n:earlyGuest⟧"
+          },
+          {
+            "label": "Chega",
+            "value": "11:00"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Primeiro na lista de ⟦n:housekeeper⟧"
+        }
+      }
     },
     {
       "time": "10:50",
@@ -49,7 +97,27 @@
       "problem": "A recepção fica ligando para o andar de cima para perguntar.",
       "handles": "Os quartos passam de sujo para limpo e para vistoriado. Cada mudança que ⟦n:housekeeper⟧ ou o supervisor faz chega à recepção na hora, sem precisar atualizar a tela.",
       "surface": "phone",
-      "scene": "ready"
+      "scene": "ready",
+      "card": {
+        "app": "Recepção",
+        "kicker": "Quartos · ao vivo",
+        "title": "Quarto 109",
+        "rows": [
+          {
+            "label": "Antes",
+            "value": "Limpo"
+          },
+          {
+            "label": "Agora",
+            "value": "Vistoriado",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Chega à recepção na hora, sem atualizar a tela"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -57,7 +125,28 @@
       "problem": "⟦n:earlyGuest⟧ está na recepção três horas antes do check-in, e o quarto 108 ainda está sendo limpo.",
       "handles": "O check-in só coloca um hóspede em um quarto vistoriado, ou em um quarto limpo se você permitir. A recepção vê que o 109 está vistoriado e livre esta noite, e o transfere para lá.",
       "surface": "web",
-      "scene": "arrive"
+      "scene": "arrive",
+      "card": {
+        "app": "Recepção",
+        "kicker": "Check-in · ⟦n:earlyGuest⟧",
+        "rows": [
+          {
+            "label": "Quarto 108",
+            "value": "Sendo limpo",
+            "tone": "warn"
+          },
+          {
+            "label": "Quarto 109",
+            "value": "Vistoriado",
+            "tone": "ok"
+          },
+          {
+            "label": "Esta noite",
+            "value": "O 109 está livre"
+          }
+        ],
+        "button": "Transferir para o 109"
+      }
     },
     {
       "time": "13:00",
@@ -65,7 +154,31 @@
       "problem": "⟦n:lunchGuest⟧ almoça no restaurante e pede para lançar no quarto.",
       "handles": "O caixa do restaurante lança a despesa, pelo número do quarto, na conta do hóspede aberta em nome dela, uma única vez. A despesa já aparece lá antes de a hóspede voltar ao quarto.",
       "surface": "till",
-      "scene": "lunch"
+      "scene": "lunch",
+      "card": {
+        "app": "Caixa",
+        "kicker": "Restaurante · lançar no quarto",
+        "title": "⟦n:lunchGuest⟧",
+        "rows": [
+          {
+            "label": "Conta",
+            "value": "Almoço"
+          },
+          {
+            "label": "Vai para",
+            "value": "A conta do hóspede aberta dela"
+          },
+          {
+            "label": "Lançado",
+            "value": "Uma única vez",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Na conta do hóspede antes de ela voltar ao quarto"
+        }
+      }
     },
     {
       "time": "14:00",
@@ -74,7 +187,27 @@
       "handles": "A conta do hóspede indica a empresa e o que ela cobre: as diárias ou tudo. Uma despesa pode ser transferida para a conta da empresa, e a parte da empresa vira uma única fatura de cliente. A hóspede paga o próprio almoço, o bar e a lavanderia.",
       "surface": "web",
       "screen": "accommodation-folio",
-      "scene": "company"
+      "scene": "company",
+      "card": {
+        "app": "Conta do hóspede",
+        "kicker": "Conta do hóspede · quem paga",
+        "title": "⟦n:company⟧",
+        "rows": [
+          {
+            "label": "Diárias",
+            "value": "Fatura da empresa",
+            "tone": "ok"
+          },
+          {
+            "label": "Almoço, bar, lavanderia",
+            "value": "A hóspede paga"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "A parte da empresa vira uma única fatura"
+        }
+      }
     },
     {
       "time": "16:00",
@@ -83,7 +216,23 @@
       "handles": "O gerente adiciona uma data especial com preço mais alto e estadia mínima de duas noites. A opção Simular preço mostra cada etapa, da tarifa base ao preço da noite.",
       "surface": "web",
       "screen": "accommodation-rates",
-      "scene": "weekend"
+      "scene": "weekend",
+      "card": {
+        "app": "Tarifas",
+        "kicker": "Data especial · feira de negócios",
+        "rows": [
+          {
+            "label": "Preço",
+            "value": "Acima da tarifa base",
+            "tone": "warn"
+          },
+          {
+            "label": "Estadia mínima",
+            "value": "2 noites"
+          }
+        ],
+        "button": "Simular preço"
+      }
     },
     {
       "time": "17:30",
@@ -91,7 +240,31 @@
       "problem": "⟦n:movingGuest⟧ gostaria de um quarto mais silencioso nas duas últimas noites.",
       "handles": "A estadia é arrastada no mapa de quartos. Uma troca para um quarto já ocupado nessas noites é recusada, então nenhum quarto é vendido duas vezes.",
       "surface": "web",
-      "scene": "move"
+      "scene": "move",
+      "card": {
+        "app": "Mapa de quartos",
+        "kicker": "Troca · ⟦n:movingGuest⟧",
+        "rows": [
+          {
+            "label": "Estadia",
+            "value": "Últimas 2 noites"
+          },
+          {
+            "label": "Para um quarto ocupado",
+            "value": "Recusada",
+            "tone": "bad"
+          },
+          {
+            "label": "Para um quarto livre",
+            "value": "Transferida",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Nenhum quarto é vendido duas vezes"
+        }
+      }
     }
   ],
   "wordsTitle": "As suas palavras, no Clafina",

@@ -24,6 +24,7 @@
     "about": "Un hôtel de 24 chambres avec un restaurant et un bar, qui accueille des clients en vacances et en voyage d'affaires."
   },
   "story": "hotel",
+  "photos": "accommodation",
   "dayTitle": "Une journée à ⟦n:hotel⟧",
   "moments": [
     {
@@ -32,7 +33,30 @@
       "problem": "Avant que la nouvelle journée commence, chaque client présent doit avoir la nuit passée sur son folio.",
       "handles": "L'audit de nuit se lance seul après l'heure d'audit de l'hôtel. Il passe une nuitée sur le folio de chaque client présent, marque en no-show les arrivées qui ne sont jamais venues en appliquant la règle de frais, compte les folios encore dus et clôture la journée.",
       "surface": "web",
-      "scene": "night"
+      "scene": "night",
+      "card": {
+        "app": "Audit de nuit",
+        "kicker": "Audit de nuit · 03:00",
+        "rows": [
+          {
+            "label": "Nuitées",
+            "value": "Passées sur chaque folio",
+            "tone": "ok"
+          },
+          {
+            "label": "Arrivées jamais venues",
+            "value": "No-show, règle de frais appliquée"
+          },
+          {
+            "label": "Folios encore dus",
+            "value": "Comptés"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "La veille est clôturée"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -41,7 +65,31 @@
       "handles": "Son téléphone liste les tâches du jour pour chaque chambre. La chambre 108 est en tête, marquée prioritaire pour arrivée anticipée, car ⟦n:earlyGuest⟧ arrive à 11:00.",
       "surface": "phone",
       "screen": "accommodation-housekeeping-phone",
-      "scene": "housekeeping"
+      "scene": "housekeeping",
+      "card": {
+        "app": "Ménage",
+        "kicker": "Aujourd'hui · 5 chambres",
+        "title": "Chambre 108",
+        "rows": [
+          {
+            "label": "Priorité",
+            "value": "Arrivée anticipée",
+            "tone": "warn"
+          },
+          {
+            "label": "Client",
+            "value": "⟦n:earlyGuest⟧"
+          },
+          {
+            "label": "Arrivée",
+            "value": "11:00"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "En tête de la liste de ⟦n:housekeeper⟧"
+        }
+      }
     },
     {
       "time": "10:50",
@@ -49,7 +97,27 @@
       "problem": "La réception n'arrête pas d'appeler les étages pour le demander.",
       "handles": "Les chambres passent de sale à propre puis à contrôlée. Chaque changement fait par ⟦n:housekeeper⟧ ou par la gouvernante arrive aussitôt à la réception, sans actualiser la page.",
       "surface": "phone",
-      "scene": "ready"
+      "scene": "ready",
+      "card": {
+        "app": "Réception",
+        "kicker": "Chambres · en direct",
+        "title": "Chambre 109",
+        "rows": [
+          {
+            "label": "Avant",
+            "value": "Propre"
+          },
+          {
+            "label": "Maintenant",
+            "value": "Contrôlée",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Arrive aussitôt à la réception, sans actualiser"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -57,7 +125,28 @@
       "problem": "⟦k:earlyGuest⟧ est à la réception trois heures avant l'heure d'arrivée, et la chambre 108 est encore en cours de ménage.",
       "handles": "L'arrivée n'installe un client que dans une chambre contrôlée, ou propre si vous l'autorisez. La réception voit que la 109 est contrôlée et libre ce soir, et l'y installe.",
       "surface": "web",
-      "scene": "arrive"
+      "scene": "arrive",
+      "card": {
+        "app": "Réception",
+        "kicker": "Arrivée · ⟦n:earlyGuest⟧",
+        "rows": [
+          {
+            "label": "Chambre 108",
+            "value": "En cours de nettoyage",
+            "tone": "warn"
+          },
+          {
+            "label": "Chambre 109",
+            "value": "Contrôlée",
+            "tone": "ok"
+          },
+          {
+            "label": "Ce soir",
+            "value": "La 109 est libre"
+          }
+        ],
+        "button": "Déplacer en 109"
+      }
     },
     {
       "time": "13:00",
@@ -65,7 +154,31 @@
       "problem": "⟦k:lunchGuest⟧ déjeune au restaurant et demande que ce soit mis sur sa chambre.",
       "handles": "La caisse du restaurant passe l'addition sur son folio ouvert, par numéro de chambre, une seule fois. Elle y est avant que la cliente soit remontée.",
       "surface": "till",
-      "scene": "lunch"
+      "scene": "lunch",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Restaurant · sur la chambre",
+        "title": "⟦n:lunchGuest⟧",
+        "rows": [
+          {
+            "label": "Addition",
+            "value": "Déjeuner"
+          },
+          {
+            "label": "Imputée sur",
+            "value": "Son folio ouvert"
+          },
+          {
+            "label": "Passée",
+            "value": "Une seule fois",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Sur le folio avant qu'elle soit remontée"
+        }
+      }
     },
     {
       "time": "14:00",
@@ -74,7 +187,27 @@
       "handles": "Le folio nomme l'entreprise et ce qu'elle prend en charge : les nuitées ou tout. Une consommation peut être transférée sur le compte de l'entreprise, et sa part devient une seule facture client. La cliente paie elle-même son déjeuner, le bar et la blanchisserie.",
       "surface": "web",
       "screen": "accommodation-folio",
-      "scene": "company"
+      "scene": "company",
+      "card": {
+        "app": "Folio",
+        "kicker": "Folio · qui paie",
+        "title": "⟦n:company⟧",
+        "rows": [
+          {
+            "label": "Nuitées",
+            "value": "Facturées à l'entreprise",
+            "tone": "ok"
+          },
+          {
+            "label": "Déjeuner, bar, blanchisserie",
+            "value": "La cliente paie"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La part de l'entreprise devient une seule facture"
+        }
+      }
     },
     {
       "time": "16:00",
@@ -83,7 +216,23 @@
       "handles": "Le gérant ajoute une date spéciale avec un prix plus élevé et un séjour minimum de deux nuits. Tester un prix montre chaque étape, du tarif de base au prix de la nuit.",
       "surface": "web",
       "screen": "accommodation-rates",
-      "scene": "weekend"
+      "scene": "weekend",
+      "card": {
+        "app": "Tarifs",
+        "kicker": "Date spéciale · salon professionnel",
+        "rows": [
+          {
+            "label": "Prix",
+            "value": "Au-dessus du tarif de base",
+            "tone": "warn"
+          },
+          {
+            "label": "Séjour minimum",
+            "value": "2 nuits"
+          }
+        ],
+        "button": "Simuler un prix"
+      }
     },
     {
       "time": "17:30",
@@ -91,7 +240,31 @@
       "problem": "⟦k:movingGuest⟧ aimerait une chambre plus calme pour ses deux dernières nuits.",
       "handles": "Le séjour est glissé sur le planning des chambres. Un déplacement vers une chambre déjà réservée pour ces nuits est refusé : aucune chambre n'est jamais vendue deux fois.",
       "surface": "web",
-      "scene": "move"
+      "scene": "move",
+      "card": {
+        "app": "Planning des chambres",
+        "kicker": "Déplacement · ⟦n:movingGuest⟧",
+        "rows": [
+          {
+            "label": "Séjour",
+            "value": "2 dernières nuits"
+          },
+          {
+            "label": "Vers une chambre réservée",
+            "value": "Refusé",
+            "tone": "bad"
+          },
+          {
+            "label": "Vers une chambre libre",
+            "value": "Déplacé",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Aucune chambre n'est jamais vendue deux fois"
+        }
+      }
     }
   ],
   "wordsTitle": "Vos mots, dans Clafina",

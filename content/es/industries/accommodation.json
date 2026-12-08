@@ -24,6 +24,7 @@
     "about": "Un hotel de 24 habitaciones con restaurante y bar, que recibe huéspedes de vacaciones y de negocios."
   },
   "story": "hotel",
+  "photos": "accommodation",
   "dayTitle": "Un día en ⟦n:hotel⟧",
   "moments": [
     {
@@ -32,7 +33,30 @@
       "problem": "Antes de que empiece el nuevo día, cada huésped alojado necesita la noche de ayer en su folio.",
       "handles": "La auditoría nocturna se ejecuta sola después de la hora de auditoría del hotel. Carga una noche de habitación a cada huésped alojado, marca como no-show, aplicando la regla de cargo, a las llegadas que nunca se presentaron, cuenta los folios con saldo pendiente y cierra el día.",
       "surface": "web",
-      "scene": "night"
+      "scene": "night",
+      "card": {
+        "app": "Auditoría nocturna",
+        "kicker": "Auditoría nocturna · 03:00",
+        "rows": [
+          {
+            "label": "Noches de habitación",
+            "value": "Cargadas en cada folio",
+            "tone": "ok"
+          },
+          {
+            "label": "Llegadas que no se presentaron",
+            "value": "No-show, regla de cargo aplicada"
+          },
+          {
+            "label": "Folios con saldo pendiente",
+            "value": "Contados"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "El día de ayer quedó cerrado"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -41,7 +65,31 @@
       "handles": "Su celular muestra las tareas de cada habitación para el día. La habitación 108 está arriba, marcada como prioridad por llegada anticipada porque ⟦n:earlyGuest⟧ llega a las 11:00.",
       "surface": "phone",
       "screen": "accommodation-housekeeping-phone",
-      "scene": "housekeeping"
+      "scene": "housekeeping",
+      "card": {
+        "app": "Limpieza",
+        "kicker": "Hoy · 5 habitaciones",
+        "title": "Hab. 108",
+        "rows": [
+          {
+            "label": "Prioridad",
+            "value": "Llegada anticipada",
+            "tone": "warn"
+          },
+          {
+            "label": "Huésped",
+            "value": "⟦n:earlyGuest⟧"
+          },
+          {
+            "label": "Llega",
+            "value": "11:00"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Primera en la lista de ⟦n:housekeeper⟧"
+        }
+      }
     },
     {
       "time": "10:50",
@@ -49,7 +97,27 @@
       "problem": "La recepción no deja de llamar al piso de arriba para preguntar.",
       "handles": "Las habitaciones pasan de sucia a limpia a inspeccionada. Cada cambio que hacen ⟦n:housekeeper⟧ o quien inspecciona llega a recepción al instante, sin actualizar la página.",
       "surface": "phone",
-      "scene": "ready"
+      "scene": "ready",
+      "card": {
+        "app": "Recepción",
+        "kicker": "Habitaciones · en vivo",
+        "title": "Hab. 109",
+        "rows": [
+          {
+            "label": "Antes",
+            "value": "Limpia"
+          },
+          {
+            "label": "Ahora",
+            "value": "Inspeccionada",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Llega a recepción al instante, sin actualizar"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -57,7 +125,28 @@
       "problem": "⟦k:earlyGuest⟧ está en recepción tres horas antes del check-in, y todavía están limpiando la habitación 108.",
       "handles": "El check-in solo asigna a un huésped una habitación inspeccionada, o una limpia si usted lo permite. Recepción ve que la 109 está inspeccionada y libre esta noche, y lo pasa allí.",
       "surface": "web",
-      "scene": "arrive"
+      "scene": "arrive",
+      "card": {
+        "app": "Recepción",
+        "kicker": "Check-in · ⟦n:earlyGuest⟧",
+        "rows": [
+          {
+            "label": "Hab. 108",
+            "value": "En limpieza",
+            "tone": "warn"
+          },
+          {
+            "label": "Hab. 109",
+            "value": "Inspeccionada",
+            "tone": "ok"
+          },
+          {
+            "label": "Esta noche",
+            "value": "La 109 está libre"
+          }
+        ],
+        "button": "Pasar a la 109"
+      }
     },
     {
       "time": "13:00",
@@ -65,7 +154,31 @@
       "problem": "⟦k:lunchGuest⟧ almuerza en el restaurante y pide que se cargue a su habitación.",
       "handles": "La caja del restaurante registra la cuenta por número de habitación en su folio abierto, una sola vez. Ya está allí antes de que ella vuelva a subir.",
       "surface": "till",
-      "scene": "lunch"
+      "scene": "lunch",
+      "card": {
+        "app": "Caja",
+        "kicker": "Restaurante · cargo a la habitación",
+        "title": "⟦n:lunchGuest⟧",
+        "rows": [
+          {
+            "label": "Cuenta",
+            "value": "Almuerzo"
+          },
+          {
+            "label": "Va a",
+            "value": "Su folio abierto"
+          },
+          {
+            "label": "Contabilizado",
+            "value": "Una sola vez",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "En el folio antes de que ella suba"
+        }
+      }
     },
     {
       "time": "14:00",
@@ -74,7 +187,27 @@
       "handles": "El folio indica la empresa y lo que cubre: las noches de habitación o todo. Un cargo se puede pasar a la cuenta de la empresa, y la parte de la empresa se convierte en una sola factura de cliente. La huésped paga su propio almuerzo, el bar y la lavandería.",
       "surface": "web",
       "screen": "accommodation-folio",
-      "scene": "company"
+      "scene": "company",
+      "card": {
+        "app": "Folio",
+        "kicker": "Folio · quién paga",
+        "title": "⟦n:company⟧",
+        "rows": [
+          {
+            "label": "Noches de habitación",
+            "value": "Cuenta de la empresa",
+            "tone": "ok"
+          },
+          {
+            "label": "Almuerzo, bar, lavandería",
+            "value": "Paga la huésped"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La parte de la empresa se convierte en una sola factura"
+        }
+      }
     },
     {
       "time": "16:00",
@@ -83,7 +216,23 @@
       "handles": "El gerente agrega una fecha especial con un precio más alto y una estancia mínima de dos noches. Probar un precio muestra cada paso desde la tarifa base hasta el precio de la noche.",
       "surface": "web",
       "screen": "accommodation-rates",
-      "scene": "weekend"
+      "scene": "weekend",
+      "card": {
+        "app": "Tarifas",
+        "kicker": "Fecha especial · feria comercial",
+        "rows": [
+          {
+            "label": "Precio",
+            "value": "Más alto que la tarifa base",
+            "tone": "warn"
+          },
+          {
+            "label": "Estancia mínima",
+            "value": "2 noches"
+          }
+        ],
+        "button": "Probar un precio"
+      }
     },
     {
       "time": "17:30",
@@ -91,7 +240,31 @@
       "problem": "⟦k:movingGuest⟧ quiere una habitación más tranquila para sus dos últimas noches.",
       "handles": "La estancia se arrastra en el rack de habitaciones. Un cambio a una habitación ya ocupada para esas noches se rechaza, así que ninguna habitación se vende dos veces.",
       "surface": "web",
-      "scene": "move"
+      "scene": "move",
+      "card": {
+        "app": "Rack de habitaciones",
+        "kicker": "Cambio · ⟦n:movingGuest⟧",
+        "rows": [
+          {
+            "label": "Estancia",
+            "value": "Últimas 2 noches"
+          },
+          {
+            "label": "A una habitación ocupada",
+            "value": "Rechazado",
+            "tone": "bad"
+          },
+          {
+            "label": "A una habitación libre",
+            "value": "Cambiado",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Ninguna habitación se vende dos veces"
+        }
+      }
     }
   ],
   "wordsTitle": "Sus palabras, en Clafina",

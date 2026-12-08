@@ -25,6 +25,7 @@
     "about": "Un restaurante con un salón interior, una terraza y un bar, que sirve almuerzos entre semana y cenas todas las noches."
   },
   "story": "restaurant",
+  "photos": "restaurant",
   "dayTitle": "Un lunes en ⟦n:restaurant⟧",
   "moments": [
     {
@@ -34,7 +35,32 @@
       "handles": "Costo de platos calcula una porción a partir de la receta al costo de inventario de hoy, la compara con el precio sin impuestos y muestra el margen. Dos platos configurados para descontar inventario dos veces se señalan, y un clic los corrige.",
       "surface": "web",
       "screen": "restaurant-dish-costs",
-      "scene": "costing"
+      "scene": "costing",
+      "card": {
+        "app": "Costo de platos",
+        "kicker": "Costo de platos · hoy",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Costo por porción",
+            "value": "Subió desde la semana pasada",
+            "tone": "warn"
+          },
+          {
+            "label": "Precio sin impuestos",
+            "value": "Sin cambios"
+          },
+          {
+            "label": "Margen",
+            "value": "Menor que lo planeado",
+            "tone": "warn"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "2 platos descuentan inventario dos veces · un clic los corrige"
+        }
+      }
     },
     {
       "time": "11:30",
@@ -42,7 +68,31 @@
       "problem": "La entrega de ⟦n:fish⟧ no ha llegado, y el almuerzo abre en media hora.",
       "handles": "⟦k:floorManager⟧ marca el plato de ⟦n:fish⟧ a la parrilla como agotado una sola vez, con un motivo. Todas las cajas y todos los menús lo muestran al instante. Con la opción activada, un plato cuyos ingredientes se acaban queda agotado solo.",
       "surface": "web",
-      "scene": "nofish"
+      "scene": "nofish",
+      "card": {
+        "app": "Menú",
+        "kicker": "Menú · agotado",
+        "title": "⟦k:fish⟧ a la parrilla",
+        "rows": [
+          {
+            "label": "Estado",
+            "value": "Agotado",
+            "tone": "bad"
+          },
+          {
+            "label": "Motivo",
+            "value": "La entrega no llegó"
+          },
+          {
+            "label": "Se muestra en",
+            "value": "Todas las cajas y menús"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Marcado una sola vez por ⟦n:floorManager⟧"
+        }
+      }
     },
     {
       "time": "12:30",
@@ -50,7 +100,31 @@
       "problem": "⟦k:partyFamily⟧ están en la puerta, y ⟦n:host⟧ necesita saber qué mesa es la suya y cuáles están libres.",
       "handles": "El salón muestra cada mesa con el color y el nombre de su estado y cuánto tiempo lleva así, con la mesa 5 apartada para su reserva. ⟦k:host⟧ los sienta y abre la cuenta.",
       "surface": "till",
-      "scene": "party"
+      "scene": "party",
+      "card": {
+        "app": "Salón",
+        "kicker": "Salón · sala interior",
+        "title": "Mesa 5",
+        "rows": [
+          {
+            "label": "Reserva",
+            "value": "Grupo de 4"
+          },
+          {
+            "label": "Antes",
+            "value": "Apartada para la reserva"
+          },
+          {
+            "label": "Ahora",
+            "value": "Sentados",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Cuenta abierta por ⟦n:host⟧"
+        }
+      }
     },
     {
       "time": "12:45",
@@ -59,7 +133,29 @@
       "handles": "La caja pide las opciones que hay que responder, como el término de cocción de ⟦n:dishGrill⟧, antes de enviar. Cada plato va a su estación según las reglas que usted defina. En la pantalla de cocina, las comandas se ponen ámbar y luego rojas mientras esperan, y los cocineros las despachan cuando están listas.",
       "surface": "till",
       "screen": "pos-kitchen",
-      "scene": "stations"
+      "scene": "stations",
+      "card": {
+        "app": "Pantalla de cocina",
+        "kicker": "Mesa 5 · pedido enviado",
+        "rows": [
+          {
+            "label": "⟦k:dishGrill⟧",
+            "value": "Parrilla"
+          },
+          {
+            "label": "Fuertes",
+            "value": "Cocina"
+          },
+          {
+            "label": "Bebidas",
+            "value": "Barra"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Las comandas se ponen ámbar y luego rojas mientras esperan"
+        }
+      }
     },
     {
       "time": "13:10",
@@ -67,7 +163,24 @@
       "problem": "Una mesa pide ⟦n:dishSide⟧, y en la cocina quedan pocas existencias de ⟦n:sideIngredient⟧.",
       "handles": "Con la opción de avisar al mesero activada, la caja lista lo que falta y ⟦n:host⟧ puede enviarlo de todos modos. Usted elige para cada ubicación si permitir y señalar, avisar, bloquear el envío o marcar el plato como agotado.",
       "surface": "till",
-      "scene": "low"
+      "scene": "low",
+      "card": {
+        "app": "Caja",
+        "kicker": "Antes de enviar el pedido",
+        "title": "⟦k:dishSide⟧",
+        "rows": [
+          {
+            "label": "Falta",
+            "value": "⟦k:sideIngredient⟧",
+            "tone": "warn"
+          },
+          {
+            "label": "Regla aquí",
+            "value": "Avisar al mesero"
+          }
+        ],
+        "button": "Enviar de todos modos"
+      }
     },
     {
       "time": "14:00",
@@ -75,7 +188,27 @@
       "problem": "Un cliente en el mostrador quiere un plato de ⟦n:dishMain⟧ para llevar, al precio de almuerzo entre semana.",
       "handles": "La cuenta se marca como para llevar. Las reglas de precios por tipo de pedido, día y hora cambian el precio de la lista de precios, y la caja muestra el nombre de la regla que se aplicó.",
       "surface": "till",
-      "scene": "takeaway"
+      "scene": "takeaway",
+      "card": {
+        "app": "Caja",
+        "kicker": "Cuenta · para llevar",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Tipo de pedido",
+            "value": "Para llevar"
+          },
+          {
+            "label": "Regla de precios",
+            "value": "Almuerzo entre semana",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La caja muestra la regla que se aplicó"
+        }
+      }
     },
     {
       "time": "15:00",
@@ -84,7 +217,26 @@
       "handles": "La cortesía se registra con lo que costó el plato y el precio al que se habría vendido, aparte de las anulaciones y del inventario dado de baja a mano.",
       "surface": "till",
       "screen": "restaurant-waste",
-      "scene": "comp"
+      "scene": "comp",
+      "card": {
+        "app": "Caja",
+        "kicker": "Mesa 9 · cortesía",
+        "title": "⟦k:dishLate⟧",
+        "rows": [
+          {
+            "label": "Motivo",
+            "value": "Esperó 40 minutos"
+          },
+          {
+            "label": "Registrado",
+            "value": "Costo y precio de venta"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Aparte de las anulaciones y del inventario perdido"
+        }
+      }
     },
     {
       "time": "16:30",
@@ -93,7 +245,26 @@
       "handles": "Un reparto de propinas junta las propinas de la semana según las horas del reloj de asistencia y los puntos de cada rol, hasta la moneda más pequeña. Al aprobarlo se contabiliza. Las partes en efectivo se pagan, y el resto va en la siguiente nómina.",
       "surface": "web",
       "screen": "restaurant-tips",
-      "scene": "tips"
+      "scene": "tips",
+      "card": {
+        "app": "Propinas",
+        "kicker": "Reparto de propinas · semana pasada",
+        "rows": [
+          {
+            "label": "Repartidas por",
+            "value": "Horas y puntos por rol"
+          },
+          {
+            "label": "Partes en efectivo",
+            "value": "Pagadas"
+          },
+          {
+            "label": "El resto",
+            "value": "Próxima nómina"
+          }
+        ],
+        "button": "Aprobar reparto de propinas"
+      }
     }
   ],
   "wordsTitle": "Sus palabras, en Clafina",

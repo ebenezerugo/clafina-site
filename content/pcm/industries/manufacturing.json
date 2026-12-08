@@ -22,6 +22,7 @@
     "label": true,
     "about": "Food and drinks maker wey dey fill groundnut oil, pack pepper mix and bottle table water for im plant for Ikeja."
   },
+  "photos": "manufacturing",
   "dayTitle": "One day for Riverbend Foods",
   "moments": [
     {
@@ -29,7 +30,32 @@
       "title": "Di filler for line one spoil",
       "problem": "Di filler for di groundnut oil line stop, and long run still remain to fill.",
       "handles": "Chidi dey report di stop from di floor wit reason code, and di machine dey show as broken down. Di breakdown automation dey pause di operations wey dey run on am, e dey name di oda machines for im work centre, e dey schedule again every order wey dey wait for am and e dey tell di plant manager. To move work go anoda filler na still pesin decision.",
-      "surface": "phone"
+      "surface": "phone",
+      "scene": "breakdown",
+      "card": {
+        "app": "Shop floor",
+        "kicker": "Filler · line one",
+        "title": "Broken down",
+        "rows": [
+          {
+            "label": "Who report am",
+            "value": "Chidi, wit reason code"
+          },
+          {
+            "label": "Operations wey dey run on am",
+            "value": "Dem don pause",
+            "tone": "warn"
+          },
+          {
+            "label": "Orders wey dey wait for am",
+            "value": "Dem don schedule dem again"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Dem don tell di plant manager"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -37,7 +63,33 @@
       "problem": "Tolu, di supervisor, need to know wetin dey wait for di filler and wetin else no dey work.",
       "handles": "Di work order dey explain di operation wey stop: di machine and since wen, di reason, who dey on am, di operations wey dey wait behind am and di open maintenance job of di machine. Machine status dey list every machine wey no dey work and every service wey don overdue.",
       "surface": "web",
-      "screen": "manufacturing-machines"
+      "screen": "manufacturing-machines",
+      "scene": "held",
+      "card": {
+        "app": "Work order",
+        "kicker": "Groundnut oil · filling",
+        "title": "Operation don stop",
+        "rows": [
+          {
+            "label": "Machine",
+            "value": "Filler, broken down",
+            "tone": "bad"
+          },
+          {
+            "label": "Since",
+            "value": "07:40"
+          },
+          {
+            "label": "Wetin dey wait behind am",
+            "value": "Capping, labelling"
+          },
+          {
+            "label": "Maintenance job",
+            "value": "Open",
+            "tone": "warn"
+          }
+        ]
+      }
     },
     {
       "time": "09:30",
@@ -45,14 +97,65 @@
       "problem": "Sales dey ask weda new pepper mix order fit ready by di date wey di customer want.",
       "handles": "\"We fit deliver by…?\" dey plan di order as dry run and e dey answer yes or no, wit di projected finish, di days wey remain to spare and wetin e depend on: materials, suppliers, capacity, maintenance, pipo and di routing.",
       "surface": "web",
-      "screen": "manufacturing-deliver-by"
+      "screen": "manufacturing-deliver-by",
+      "scene": "promise",
+      "card": {
+        "app": "We fit deliver by…?",
+        "kicker": "Pepper mix · dry run",
+        "title": "Yes",
+        "rows": [
+          {
+            "label": "Projected finish",
+            "value": "Di 27th",
+            "tone": "ok"
+          },
+          {
+            "label": "Days to spare",
+            "value": "3"
+          },
+          {
+            "label": "E depend on",
+            "value": "Materials, capacity, pipo"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Na dry run: dem neva plan anytin"
+        }
+      }
     },
     {
       "time": "10:00",
       "title": "Tins no reach for tomato paste",
       "problem": "One order for tomato paste no fit start becos di tins no dey.",
       "handles": "Planning dey hold di materials for each order wia stock allow. Shortage dey raise draft purchase requisition and risk on di order project, and dem dey tell procurement.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "tins",
+      "card": {
+        "app": "Planning",
+        "kicker": "Tomato paste order",
+        "title": "Tins no reach",
+        "rows": [
+          {
+            "label": "Oda materials",
+            "value": "Dem hold dem for di order",
+            "tone": "ok"
+          },
+          {
+            "label": "Tins",
+            "value": "Short",
+            "tone": "bad"
+          },
+          {
+            "label": "Purchase requisition",
+            "value": "Draft don raise"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Dem don tell procurement"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -60,7 +163,30 @@
       "problem": "Yusuf don dey fill pepper mix all morning, and di office want know how far e don reach.",
       "handles": "E dey point any phone camera at di work order label and e go open. E dey start, pause, report good and spoilt units and complete. If network drop, dem go keep im reports and sync dem, and dem no go ever apply dem two times. Stock dey move wit di work.",
       "surface": "phone",
-      "screen": "manufacturing-operator-phone"
+      "screen": "manufacturing-operator-phone",
+      "scene": "floor",
+      "card": {
+        "app": "Operator",
+        "kicker": "Work order · pepper mix",
+        "title": "Filling",
+        "rows": [
+          {
+            "label": "Good units",
+            "value": "1,240",
+            "tone": "ok"
+          },
+          {
+            "label": "Spoilt units",
+            "value": "12",
+            "tone": "warn"
+          },
+          {
+            "label": "Reports wey dem make offline",
+            "value": "Dem keep dem, sync once"
+          }
+        ],
+        "button": "Complete"
+      }
     },
     {
       "time": "13:00",
@@ -68,21 +194,95 @@
       "problem": "One inspector find bottles of groundnut oil wey dey leak for di cap.",
       "handles": "Di in-process inspection wey fail dey hold di next operation and e dey open non-conformance report. Dem go decide am as accept, rework, scrap or return to supplier, and anoda pesin, no be di one wey do am, go check each corrective action.",
       "surface": "web",
-      "screen": "manufacturing-quality"
+      "screen": "manufacturing-quality",
+      "scene": "caps",
+      "card": {
+        "app": "Quality",
+        "kicker": "In-process inspection",
+        "title": "E fail: caps dey leak",
+        "rows": [
+          {
+            "label": "Next operation",
+            "value": "Dem hold am",
+            "tone": "bad"
+          },
+          {
+            "label": "Non-conformance report",
+            "value": "Dem don open am",
+            "tone": "warn"
+          },
+          {
+            "label": "Wetin to decide",
+            "value": "Accept, rework, scrap or return"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Anoda pesin dey check each fix"
+        }
+      }
     },
     {
       "time": "15:00",
       "title": "Di run don finish, but e neva ready for sale",
       "problem": "Dem no suppose sell one finished batch of table water bifor quality look am.",
       "handles": "Wen di setting dey on, finished output dey wait for Awaiting release, wia dem no fit sell am, until pesin wey get di correct permission release am or reject am.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "release",
+      "card": {
+        "app": "Stock",
+        "kicker": "Table water · finished batch",
+        "title": "Awaiting release",
+        "rows": [
+          {
+            "label": "Dem fit sell am",
+            "value": "No, neva",
+            "tone": "bad"
+          },
+          {
+            "label": "E dey wait for",
+            "value": "Quality"
+          }
+        ],
+        "button": "Release"
+      }
     },
     {
       "time": "17:00",
       "title": "How di lines take do, and wetin e cost?",
       "problem": "Mrs Bankole, di owner, want know how di lines run and wetin each order really cost.",
       "handles": "Di production dashboard dey show OEE and im three parts, throughput, scrap rate and downtime by reason. Dem dey cost each work order from wetin really happen, work in progress dey sit for di ledger, and variances dey show wen order complete.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "costs",
+      "card": {
+        "app": "Production dashboard",
+        "kicker": "Today · all di lines",
+        "title": "How di lines run",
+        "rows": [
+          {
+            "label": "OEE",
+            "value": "For im three parts"
+          },
+          {
+            "label": "Downtime",
+            "value": "By reason",
+            "tone": "warn"
+          },
+          {
+            "label": "Scrap rate",
+            "value": "By line"
+          },
+          {
+            "label": "Each order",
+            "value": "Dem cost am from wetin happen",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Variances dey show wen order complete"
+        }
+      }
     }
   ],
   "wordsTitle": "Your words, inside Clafina",

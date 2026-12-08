@@ -25,6 +25,7 @@
     "about": "Un restaurant avec une salle, une terrasse et un bar, ouvert le midi en semaine et le soir tous les jours."
   },
   "story": "restaurant",
+  "photos": "restaurant",
   "dayTitle": "Un lundi chez ⟦n:restaurant⟧",
   "moments": [
     {
@@ -34,7 +35,32 @@
       "handles": "Le coût des plats calcule une portion à partir de la recette au coût de stock du jour, la compare au prix hors taxe et affiche la marge. Deux plats configurés pour sortir du stock deux fois sont signalés, et un clic les corrige.",
       "surface": "web",
       "screen": "restaurant-dish-costs",
-      "scene": "costing"
+      "scene": "costing",
+      "card": {
+        "app": "Coûts des plats",
+        "kicker": "Coûts des plats · aujourd'hui",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Coût par portion",
+            "value": "En hausse depuis la semaine dernière",
+            "tone": "warn"
+          },
+          {
+            "label": "Prix hors taxe",
+            "value": "Inchangé"
+          },
+          {
+            "label": "Marge",
+            "value": "Plus basse que prévu",
+            "tone": "warn"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "2 plats sortent deux fois du stock · un clic les corrige"
+        }
+      }
     },
     {
       "time": "11:30",
@@ -42,7 +68,31 @@
       "problem": "La livraison de ⟦n:fish⟧ n'est pas arrivée, et le service du midi commence dans une demi-heure.",
       "handles": "⟦k:floorManager⟧ marque une fois le plat de ⟦n:fish⟧ grillé comme épuisé, avec un motif. Toutes les caisses et tous les menus l'affichent aussitôt. Avec le réglage activé, un plat dont les ingrédients manquent passe seul en épuisé.",
       "surface": "web",
-      "scene": "nofish"
+      "scene": "nofish",
+      "card": {
+        "app": "Menu",
+        "kicker": "Menu · épuisé",
+        "title": "⟦k:fish⟧ grillé",
+        "rows": [
+          {
+            "label": "État",
+            "value": "Épuisé",
+            "tone": "bad"
+          },
+          {
+            "label": "Motif",
+            "value": "Livraison pas arrivée"
+          },
+          {
+            "label": "Affiché sur",
+            "value": "Toutes les caisses et tous les menus"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Marqué une fois par ⟦n:floorManager⟧"
+        }
+      }
     },
     {
       "time": "12:30",
@@ -50,7 +100,31 @@
       "problem": "⟦k:partyFamily⟧ sont à la porte, et ⟦n:host⟧ doit savoir quelle table est la leur et lesquelles sont libres.",
       "handles": "Le plan de salle montre chaque table avec la couleur et le libellé de son état et depuis combien de temps elle y est, avec la table 5 retenue pour leur réservation. ⟦k:host⟧ les installe et ouvre l'addition.",
       "surface": "till",
-      "scene": "party"
+      "scene": "party",
+      "card": {
+        "app": "Salle",
+        "kicker": "Salle · salle intérieure",
+        "title": "Table 5",
+        "rows": [
+          {
+            "label": "Réservation",
+            "value": "Groupe de 4"
+          },
+          {
+            "label": "Avant",
+            "value": "Retenue pour la réservation"
+          },
+          {
+            "label": "Maintenant",
+            "value": "Installée",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Addition ouverte par ⟦n:host⟧"
+        }
+      }
     },
     {
       "time": "12:45",
@@ -59,7 +133,29 @@
       "handles": "Avant d'envoyer, la caisse pose les questions obligatoires, comme la cuisson souhaitée pour le plat ⟦n:dishGrill⟧. Chaque plat part à son poste selon vos règles. Sur l'écran de cuisine, les bons passent à l'orange puis au rouge à mesure qu'ils attendent, et les cuisiniers les valident une fois prêts.",
       "surface": "till",
       "screen": "pos-kitchen",
-      "scene": "stations"
+      "scene": "stations",
+      "card": {
+        "app": "Écran de cuisine",
+        "kicker": "Table 5 · commande envoyée",
+        "rows": [
+          {
+            "label": "⟦k:dishGrill⟧",
+            "value": "Grill"
+          },
+          {
+            "label": "Plats",
+            "value": "Cuisine"
+          },
+          {
+            "label": "Boissons",
+            "value": "Bar"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Les bons passent à l'orange, puis au rouge, à mesure qu'ils attendent"
+        }
+      }
     },
     {
       "time": "13:10",
@@ -67,7 +163,24 @@
       "problem": "Une table commande des ⟦n:dishSide⟧, et la cuisine manque de ⟦n:sideIngredient⟧.",
       "handles": "Avec le réglage « avertir le serveur », la caisse liste ce qui manque et ⟦n:host⟧ peut envoyer quand même. Vous choisissez, pour chaque établissement, d'autoriser et signaler, d'avertir, de bloquer l'envoi ou de passer le plat en épuisé.",
       "surface": "till",
-      "scene": "low"
+      "scene": "low",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Avant l'envoi de la commande",
+        "title": "⟦k:dishSide⟧",
+        "rows": [
+          {
+            "label": "Manque",
+            "value": "⟦k:sideIngredient⟧",
+            "tone": "warn"
+          },
+          {
+            "label": "Règle ici",
+            "value": "Avertir le serveur"
+          }
+        ],
+        "button": "Envoyer quand même"
+      }
     },
     {
       "time": "14:00",
@@ -75,7 +188,27 @@
       "problem": "Un client au comptoir veut un plat de ⟦n:dishMain⟧ à emporter, au prix du midi en semaine.",
       "handles": "L'addition est marquée à emporter. Les règles de prix par type de commande, jour et heure modifient le prix de la grille tarifaire, et la caisse affiche le nom de la règle appliquée.",
       "surface": "till",
-      "scene": "takeaway"
+      "scene": "takeaway",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Addition · à emporter",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Type de commande",
+            "value": "À emporter"
+          },
+          {
+            "label": "Règle de prix",
+            "value": "Midi en semaine",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La caisse affiche la règle appliquée"
+        }
+      }
     },
     {
       "time": "15:00",
@@ -84,7 +217,26 @@
       "handles": "Le plat offert est enregistré avec ce qu'il a coûté et le prix auquel il aurait été vendu, à part des invalidations et des pertes de stock saisies à la main.",
       "surface": "till",
       "screen": "restaurant-waste",
-      "scene": "comp"
+      "scene": "comp",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Table 9 · offert",
+        "title": "⟦k:dishLate⟧",
+        "rows": [
+          {
+            "label": "Motif",
+            "value": "40 minutes d'attente"
+          },
+          {
+            "label": "Enregistré",
+            "value": "Coût et prix de vente"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "À part des invalidations et des pertes de stock"
+        }
+      }
     },
     {
       "time": "16:30",
@@ -93,7 +245,26 @@
       "handles": "Une répartition met en commun les pourboires de la semaine selon les heures de la pointeuse et les points de chaque fonction, à la plus petite pièce près. L'approuver la comptabilise. Les parts en espèces sont versées, et les autres passent dans la prochaine paie.",
       "surface": "web",
       "screen": "restaurant-tips",
-      "scene": "tips"
+      "scene": "tips",
+      "card": {
+        "app": "Pourboires",
+        "kicker": "Répartition · semaine dernière",
+        "rows": [
+          {
+            "label": "Réparti selon",
+            "value": "Heures et points par poste"
+          },
+          {
+            "label": "Parts en espèces",
+            "value": "Versées"
+          },
+          {
+            "label": "Le reste",
+            "value": "Prochaine paie"
+          }
+        ],
+        "button": "Approuver la répartition"
+      }
     }
   ],
   "wordsTitle": "Vos mots, dans Clafina",

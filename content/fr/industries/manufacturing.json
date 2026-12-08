@@ -22,6 +22,7 @@
     "label": true,
     "about": "Un fabricant d'aliments et de boissons qui conditionne de l'huile d'arachide, ensache du mélange de piment et met en bouteille de l'eau de table dans son usine d'Ikeja."
   },
+  "photos": "manufacturing",
   "dayTitle": "Une journée chez Riverbend Foods",
   "moments": [
     {
@@ -29,7 +30,32 @@
       "title": "La remplisseuse de la ligne un tombe en panne",
       "problem": "La remplisseuse de la ligne d'huile d'arachide s'arrête alors qu'il reste une longue série à remplir.",
       "handles": "Chidi déclare l'arrêt depuis l'atelier avec un code motif, et la machine apparaît en panne. L'automatisation de panne met en pause les opérations en cours sur la machine, indique les autres machines de son poste de charge, replanifie chaque ordre qui l'attend et prévient le directeur d'usine. Déplacer le travail vers une autre remplisseuse reste une décision humaine.",
-      "surface": "phone"
+      "surface": "phone",
+      "scene": "breakdown",
+      "card": {
+        "app": "Atelier",
+        "kicker": "Remplisseuse · ligne un",
+        "title": "En panne",
+        "rows": [
+          {
+            "label": "Déclarée par",
+            "value": "Chidi, avec un code motif"
+          },
+          {
+            "label": "Opérations en cours",
+            "value": "En pause",
+            "tone": "warn"
+          },
+          {
+            "label": "Ordres qui l'attendent",
+            "value": "Replanifiés"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Le directeur d'usine a été prévenu"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -37,7 +63,33 @@
       "problem": "Tolu, la superviseuse, doit savoir ce qui attend la remplisseuse et ce qui est hors service par ailleurs.",
       "handles": "L'ordre de travail explique l'opération arrêtée : la machine et depuis quand, le motif, qui s'en occupe, les opérations qui attendent derrière elle et l'intervention de maintenance ouverte sur la machine. L'état des machines liste chaque machine hors service et chaque entretien en retard.",
       "surface": "web",
-      "screen": "manufacturing-machines"
+      "screen": "manufacturing-machines",
+      "scene": "held",
+      "card": {
+        "app": "Ordre de travail",
+        "kicker": "Huile d'arachide · remplissage",
+        "title": "Opération arrêtée",
+        "rows": [
+          {
+            "label": "Machine",
+            "value": "Remplisseuse, en panne",
+            "tone": "bad"
+          },
+          {
+            "label": "Depuis",
+            "value": "07:40"
+          },
+          {
+            "label": "En attente derrière",
+            "value": "Bouchage, étiquetage"
+          },
+          {
+            "label": "Ordre de maintenance",
+            "value": "Ouvert",
+            "tone": "warn"
+          }
+        ]
+      }
     },
     {
       "time": "09:30",
@@ -45,14 +97,65 @@
       "problem": "Le service commercial demande si une nouvelle commande de mélange de piment peut être prête à la date voulue par le client.",
       "handles": "« Pouvons-nous livrer d'ici le… ? » planifie la commande à blanc et répond oui ou non, avec la date de fin prévue, les jours de marge et ce sur quoi repose la réponse : matières, fournisseurs, capacité, maintenance, personnel et gamme.",
       "surface": "web",
-      "screen": "manufacturing-deliver-by"
+      "screen": "manufacturing-deliver-by",
+      "scene": "promise",
+      "card": {
+        "app": "Pouvons-nous livrer d'ici le… ?",
+        "kicker": "Mélange de piment · simulation",
+        "title": "Oui",
+        "rows": [
+          {
+            "label": "Fin prévue",
+            "value": "Le 27",
+            "tone": "ok"
+          },
+          {
+            "label": "Jours de marge",
+            "value": "3"
+          },
+          {
+            "label": "Repose sur",
+            "value": "Matières, capacité, personnel"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Simulation : rien n'est encore planifié"
+        }
+      }
     },
     {
       "time": "10:00",
       "title": "Il manque des boîtes pour le concentré de tomate",
       "problem": "Une commande de concentré de tomate ne peut pas démarrer parce que les boîtes ne sont pas là.",
       "handles": "La planification réserve les matières de chaque ordre là où le stock le permet. Une pénurie crée une demande d'achat en brouillon et un risque sur le projet de l'ordre, et le service achats est prévenu.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "tins",
+      "card": {
+        "app": "Planification",
+        "kicker": "Commande de concentré de tomate",
+        "title": "Manque de boîtes",
+        "rows": [
+          {
+            "label": "Autres matières",
+            "value": "Réservées pour la commande",
+            "tone": "ok"
+          },
+          {
+            "label": "Boîtes",
+            "value": "Manquantes",
+            "tone": "bad"
+          },
+          {
+            "label": "Demande d'achat",
+            "value": "Brouillon créé"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Le service achats a été prévenu"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -60,7 +163,30 @@
       "problem": "Yusuf ensache du mélange de piment depuis ce matin, et le bureau veut savoir où il en est.",
       "handles": "Il pointe l'appareil photo de n'importe quel téléphone vers l'étiquette de l'ordre de travail, et l'ordre s'ouvre. Il démarre, met en pause, déclare les unités bonnes et les rebuts, et termine. Si le réseau tombe, ses déclarations sont gardées puis synchronisées, et jamais appliquées deux fois. Le stock bouge avec le travail.",
       "surface": "phone",
-      "screen": "manufacturing-operator-phone"
+      "screen": "manufacturing-operator-phone",
+      "scene": "floor",
+      "card": {
+        "app": "Opérateur",
+        "kicker": "Ordre de travail · mélange de piment",
+        "title": "Remplissage",
+        "rows": [
+          {
+            "label": "Bonnes unités",
+            "value": "1,240",
+            "tone": "ok"
+          },
+          {
+            "label": "Unités défectueuses",
+            "value": "12",
+            "tone": "warn"
+          },
+          {
+            "label": "Déclarations hors ligne",
+            "value": "Gardées, synchronisées une fois"
+          }
+        ],
+        "button": "Terminer"
+      }
     },
     {
       "time": "13:00",
@@ -68,21 +194,95 @@
       "problem": "Un contrôleur trouve des bouteilles d'huile d'arachide qui fuient au bouchon.",
       "handles": "Le contrôle en cours de fabrication échoué bloque l'opération suivante et ouvre un rapport de non-conformité. La décision est d'accepter, de retoucher, de mettre au rebut ou de faire un retour fournisseur, et chaque action corrective est vérifiée par une autre personne que celle qui l'a faite.",
       "surface": "web",
-      "screen": "manufacturing-quality"
+      "screen": "manufacturing-quality",
+      "scene": "caps",
+      "card": {
+        "app": "Qualité",
+        "kicker": "Contrôle en cours de fabrication",
+        "title": "Échec : bouchons qui fuient",
+        "rows": [
+          {
+            "label": "Opération suivante",
+            "value": "Bloquée",
+            "tone": "bad"
+          },
+          {
+            "label": "Rapport de non-conformité",
+            "value": "Ouvert",
+            "tone": "warn"
+          },
+          {
+            "label": "À décider",
+            "value": "Accepter, retoucher, mettre au rebut ou retourner"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Chaque correction est vérifiée par quelqu'un d'autre"
+        }
+      }
     },
     {
       "time": "15:00",
       "title": "La série est finie, mais pas encore vendable",
       "problem": "Un lot fini d'eau de table ne doit pas être vendu avant que la qualité l'ait examiné.",
       "handles": "Avec le réglage activé, la production finie attend au statut « En attente de libération », où elle ne peut pas être vendue, jusqu'à ce qu'une personne ayant l'autorisation voulue la libère ou la rejette.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "release",
+      "card": {
+        "app": "Stock",
+        "kicker": "Eau de table · lot fini",
+        "title": "En attente de libération",
+        "rows": [
+          {
+            "label": "Vendable",
+            "value": "Pas encore",
+            "tone": "bad"
+          },
+          {
+            "label": "En attente de",
+            "value": "Qualité"
+          }
+        ],
+        "button": "Libérer"
+      }
     },
     {
       "time": "17:00",
       "title": "Comment ont tourné les lignes, et combien cela a-t-il coûté ?",
       "problem": "Mme Bankole, la propriétaire, veut savoir comment les lignes ont tourné et ce que chaque ordre a vraiment coûté.",
       "handles": "Le tableau de bord de production montre le TRS et ses trois composantes, le débit, le taux de rebut et les temps d'arrêt par motif. Chaque ordre de travail est valorisé à partir de ce qui s'est réellement passé, les travaux en cours figurent au grand livre, et les écarts apparaissent quand un ordre se termine.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "costs",
+      "card": {
+        "app": "Tableau de bord de production",
+        "kicker": "Aujourd'hui · toutes les lignes",
+        "title": "Comment ont tourné les lignes",
+        "rows": [
+          {
+            "label": "TRS",
+            "value": "En trois composantes"
+          },
+          {
+            "label": "Temps d'arrêt",
+            "value": "Par motif",
+            "tone": "warn"
+          },
+          {
+            "label": "Taux de rebut",
+            "value": "Par ligne"
+          },
+          {
+            "label": "Chaque ordre",
+            "value": "Valorisé d'après le réel",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Les écarts apparaissent quand un ordre se termine"
+        }
+      }
     }
   ],
   "wordsTitle": "Vos mots, dans Clafina",

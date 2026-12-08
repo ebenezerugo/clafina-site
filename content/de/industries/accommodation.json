@@ -24,6 +24,7 @@
     "about": "Ein Hotel mit 24 Zimmern, einem Restaurant und einer Bar, für Gäste im Urlaub und auf Geschäftsreise."
   },
   "story": "hotel",
+  "photos": "accommodation",
   "dayTitle": "Ein Tag bei ⟦n:hotel⟧",
   "moments": [
     {
@@ -32,7 +33,30 @@
       "problem": "Bevor der neue Tag beginnt, braucht jeder Gast im Haus die letzte Nacht auf seinem Folio.",
       "handles": "Der Nachtabschluss läuft nach der Abschlusszeit des Hotels von selbst. Er bucht jedem Gast im Haus eine Übernachtung, markiert Anreisen, die nie kamen, mit der Gebührenregel als No-Show, zählt die Folios mit offenem Betrag und schließt den Tag.",
       "surface": "web",
-      "scene": "night"
+      "scene": "night",
+      "card": {
+        "app": "Nachtabschluss",
+        "kicker": "Nachtabschluss · 03:00",
+        "rows": [
+          {
+            "label": "Übernachtungen",
+            "value": "Auf jedes Folio verbucht",
+            "tone": "ok"
+          },
+          {
+            "label": "Nicht angereiste Gäste",
+            "value": "No-Show, Gebührenregel angewandt"
+          },
+          {
+            "label": "Folios mit offenem Betrag",
+            "value": "Gezählt"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Der gestrige Tag ist abgeschlossen"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -41,7 +65,31 @@
       "handles": "Ihr Smartphone zeigt die Aufgaben jedes Zimmers für den Tag. Zimmer 108 steht oben, als Vorrang für eine frühe Anreise markiert, weil ⟦n:earlyGuest⟧ um 11:00 ankommt.",
       "surface": "phone",
       "screen": "accommodation-housekeeping-phone",
-      "scene": "housekeeping"
+      "scene": "housekeeping",
+      "card": {
+        "app": "Housekeeping",
+        "kicker": "Heute · 5 Zimmer",
+        "title": "Zimmer 108",
+        "rows": [
+          {
+            "label": "Priorität",
+            "value": "Frühe Anreise",
+            "tone": "warn"
+          },
+          {
+            "label": "Gast",
+            "value": "⟦n:earlyGuest⟧"
+          },
+          {
+            "label": "Ankunft",
+            "value": "11:00"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Zuerst auf der Liste von ⟦n:housekeeper⟧"
+        }
+      }
     },
     {
       "time": "10:50",
@@ -49,7 +97,27 @@
       "problem": "Die Rezeption ruft immer wieder oben an, um nachzufragen.",
       "handles": "Zimmer wechseln von schmutzig zu gereinigt zu geprüft. Jede Änderung, die ⟦n:housekeeper⟧ oder der Prüfer vornimmt, erreicht die Rezeption sofort, ohne Neuladen.",
       "surface": "phone",
-      "scene": "ready"
+      "scene": "ready",
+      "card": {
+        "app": "Rezeption",
+        "kicker": "Zimmer · live",
+        "title": "Zimmer 109",
+        "rows": [
+          {
+            "label": "Vorher",
+            "value": "Sauber"
+          },
+          {
+            "label": "Jetzt",
+            "value": "Abgenommen",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Erscheint sofort an der Rezeption, ohne Neuladen"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -57,7 +125,28 @@
       "problem": "⟦k:earlyGuest⟧ steht drei Stunden vor dem Check-in an der Rezeption, und Zimmer 108 wird noch gereinigt.",
       "handles": "Beim Check-in kommt ein Gast nur in ein geprüftes Zimmer, oder in ein gereinigtes, wenn Sie es zulassen. Die Rezeption sieht, dass 109 geprüft und heute Nacht frei ist, und gibt ihm dieses Zimmer.",
       "surface": "web",
-      "scene": "arrive"
+      "scene": "arrive",
+      "card": {
+        "app": "Rezeption",
+        "kicker": "Check-in · ⟦n:earlyGuest⟧",
+        "rows": [
+          {
+            "label": "Zimmer 108",
+            "value": "Wird gereinigt",
+            "tone": "warn"
+          },
+          {
+            "label": "Zimmer 109",
+            "value": "Abgenommen",
+            "tone": "ok"
+          },
+          {
+            "label": "Heute Nacht",
+            "value": "109 ist frei"
+          }
+        ],
+        "button": "In 109 verlegen"
+      }
     },
     {
       "time": "13:00",
@@ -65,7 +154,31 @@
       "problem": "⟦k:lunchGuest⟧ isst im Restaurant zu Mittag und bittet, es auf ihr Zimmer zu schreiben.",
       "handles": "Die Restaurantkasse bucht die Rechnung über die Zimmernummer auf ihr offenes Folio, genau einmal. Der Posten ist dort, bevor sie wieder oben ist.",
       "surface": "till",
-      "scene": "lunch"
+      "scene": "lunch",
+      "card": {
+        "app": "Kasse",
+        "kicker": "Restaurant · aufs Zimmer buchen",
+        "title": "⟦n:lunchGuest⟧",
+        "rows": [
+          {
+            "label": "Rechnung",
+            "value": "Mittagessen"
+          },
+          {
+            "label": "Geht auf",
+            "value": "Ihr offenes Folio"
+          },
+          {
+            "label": "Verbucht",
+            "value": "Nur einmal",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Auf dem Folio, bevor sie oben ist"
+        }
+      }
     },
     {
       "time": "14:00",
@@ -74,7 +187,27 @@
       "handles": "Das Folio nennt die Firma und was sie übernimmt, Übernachtungen oder alles. Ein Posten lässt sich auf die Firmenrechnung verschieben, und der Anteil der Firma wird zu einer Kundenrechnung. Mittagessen, Bar und Wäsche zahlt der Gast selbst.",
       "surface": "web",
       "screen": "accommodation-folio",
-      "scene": "company"
+      "scene": "company",
+      "card": {
+        "app": "Folio",
+        "kicker": "Folio · wer zahlt",
+        "title": "⟦n:company⟧",
+        "rows": [
+          {
+            "label": "Übernachtungen",
+            "value": "Rechnung an die Firma",
+            "tone": "ok"
+          },
+          {
+            "label": "Mittagessen, Bar, Wäsche",
+            "value": "Zahlt der Gast"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Der Anteil der Firma wird zu einer Rechnung"
+        }
+      }
     },
     {
       "time": "16:00",
@@ -83,7 +216,23 @@
       "handles": "Die Hotelleitung legt ein Sonderdatum mit höherem Preis und einem Mindestaufenthalt von zwei Nächten an. „Preis testen“ zeigt jeden Schritt vom Grundpreis bis zum Preis der Nacht.",
       "surface": "web",
       "screen": "accommodation-rates",
-      "scene": "weekend"
+      "scene": "weekend",
+      "card": {
+        "app": "Tarife",
+        "kicker": "Sonderdatum · Messe",
+        "rows": [
+          {
+            "label": "Preis",
+            "value": "Über dem Basispreis",
+            "tone": "warn"
+          },
+          {
+            "label": "Mindestaufenthalt",
+            "value": "2 Nächte"
+          }
+        ],
+        "button": "Preis testen"
+      }
     },
     {
       "time": "17:30",
@@ -91,7 +240,31 @@
       "problem": "⟦k:movingGuest⟧ hätte für ihre letzten zwei Nächte gern ein ruhigeres Zimmer.",
       "handles": "Der Aufenthalt wird im Zimmerplan verschoben. Ein Wechsel auf ein Zimmer, das für diese Nächte schon belegt ist, wird abgelehnt, so wird kein Zimmer je doppelt verkauft.",
       "surface": "web",
-      "scene": "move"
+      "scene": "move",
+      "card": {
+        "app": "Zimmerplan",
+        "kicker": "Zimmerwechsel · ⟦n:movingGuest⟧",
+        "rows": [
+          {
+            "label": "Aufenthalt",
+            "value": "Letzte 2 Nächte"
+          },
+          {
+            "label": "Auf ein reserviertes Zimmer",
+            "value": "Abgelehnt",
+            "tone": "bad"
+          },
+          {
+            "label": "Auf ein freies Zimmer",
+            "value": "Verlegt",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Kein Zimmer wird je doppelt verkauft"
+        }
+      }
     }
   ],
   "wordsTitle": "Ihre Begriffe in Clafina",
