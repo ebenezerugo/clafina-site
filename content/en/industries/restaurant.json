@@ -25,6 +25,7 @@
     "about": "A restaurant with an inside room, a terrace and a bar, serving lunch on weekdays and dinner every night."
   },
   "story": "restaurant",
+  "photos": "restaurant",
   "dayTitle": "A Monday at ⟦n:restaurant⟧",
   "moments": [
     {
@@ -34,7 +35,32 @@
       "handles": "Dish costs works out a portion from the recipe at today's stock cost, sets it against the price without tax and shows the margin. Two dishes set up to leave stock twice are flagged, and one click fixes them.",
       "surface": "web",
       "screen": "restaurant-dish-costs",
-      "scene": "costing"
+      "scene": "costing",
+      "card": {
+        "app": "Dish costs",
+        "kicker": "Dish costs · today",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Portion cost",
+            "value": "Up since last week",
+            "tone": "warn"
+          },
+          {
+            "label": "Price without tax",
+            "value": "Unchanged"
+          },
+          {
+            "label": "Margin",
+            "value": "Lower than planned",
+            "tone": "warn"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "2 dishes leave stock twice · one click fixes them"
+        }
+      }
     },
     {
       "time": "11:30",
@@ -42,7 +68,31 @@
       "problem": "The ⟦n:fish⟧ delivery has not arrived, and lunch opens in half an hour.",
       "handles": "⟦n:floorManager⟧ marks the grilled ⟦n:fish⟧ sold out once, with a reason. Every till and menu shows it straight away. With the setting on, a dish whose ingredients run out is sold out by itself.",
       "surface": "web",
-      "scene": "nofish"
+      "scene": "nofish",
+      "card": {
+        "app": "Menu",
+        "kicker": "Menu · sold out",
+        "title": "Grilled ⟦n:fish⟧",
+        "rows": [
+          {
+            "label": "Status",
+            "value": "Sold out",
+            "tone": "bad"
+          },
+          {
+            "label": "Reason",
+            "value": "Delivery not arrived"
+          },
+          {
+            "label": "Shown on",
+            "value": "Every till and menu"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Marked once by ⟦n:floorManager⟧"
+        }
+      }
     },
     {
       "time": "12:30",
@@ -50,7 +100,31 @@
       "problem": "⟦k:partyFamily⟧ are at the door, and ⟦n:host⟧ needs to know which table is theirs and which are free.",
       "handles": "The floor shows every table in the colour and words of its state and how long it has been there, with table 5 held for their booking. ⟦n:host⟧ seats them and opens the tab.",
       "surface": "till",
-      "scene": "party"
+      "scene": "party",
+      "card": {
+        "app": "Floor",
+        "kicker": "Floor · inside room",
+        "title": "Table 5",
+        "rows": [
+          {
+            "label": "Booking",
+            "value": "Party of 4"
+          },
+          {
+            "label": "Before",
+            "value": "Held for the booking"
+          },
+          {
+            "label": "Now",
+            "value": "Seated",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Tab opened by ⟦n:host⟧"
+        }
+      }
     },
     {
       "time": "12:45",
@@ -59,7 +133,29 @@
       "handles": "The till asks the choices that must be answered, such as how the ⟦n:dishGrill⟧ should be done, before it sends. Each dish goes to its station by your rules. On the kitchen screen, tickets turn amber and then red as they wait, and the cooks bump them when they are done.",
       "surface": "till",
       "screen": "pos-kitchen",
-      "scene": "stations"
+      "scene": "stations",
+      "card": {
+        "app": "Kitchen screen",
+        "kicker": "Table 5 · order sent",
+        "rows": [
+          {
+            "label": "⟦k:dishGrill⟧",
+            "value": "Grill"
+          },
+          {
+            "label": "Mains",
+            "value": "Kitchen"
+          },
+          {
+            "label": "Drinks",
+            "value": "Bar"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Tickets turn amber, then red, as they wait"
+        }
+      }
     },
     {
       "time": "13:10",
@@ -67,7 +163,24 @@
       "problem": "A table orders ⟦n:dishSide⟧, and the kitchen is low on ⟦n:sideIngredient⟧.",
       "handles": "With warn the waiter set, the till lists what is short and ⟦n:host⟧ can send it anyway. You choose per place whether to allow and flag, warn, block the send or mark the dish sold out.",
       "surface": "till",
-      "scene": "low"
+      "scene": "low",
+      "card": {
+        "app": "Till",
+        "kicker": "Before the order is sent",
+        "title": "⟦k:dishSide⟧",
+        "rows": [
+          {
+            "label": "Short",
+            "value": "⟦k:sideIngredient⟧",
+            "tone": "warn"
+          },
+          {
+            "label": "Rule here",
+            "value": "Warn the waiter"
+          }
+        ],
+        "button": "Send anyway"
+      }
     },
     {
       "time": "14:00",
@@ -75,7 +188,27 @@
       "problem": "A customer at the counter wants a ⟦n:dishMain⟧ to take away, at the weekday lunch price.",
       "handles": "The tab is marked takeaway. Price rules by order type, day and hour change the price book's price, and the till shows the name of the rule that applied.",
       "surface": "till",
-      "scene": "takeaway"
+      "scene": "takeaway",
+      "card": {
+        "app": "Till",
+        "kicker": "Tab · takeaway",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Order type",
+            "value": "Takeaway"
+          },
+          {
+            "label": "Price rule",
+            "value": "Weekday lunch",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "The till names the rule that applied"
+        }
+      }
     },
     {
       "time": "15:00",
@@ -84,7 +217,26 @@
       "handles": "The comp is recorded with what the dish cost and what it would have sold for, kept apart from voids and from stock lost by hand.",
       "surface": "till",
       "screen": "restaurant-waste",
-      "scene": "comp"
+      "scene": "comp",
+      "card": {
+        "app": "Till",
+        "kicker": "Table 9 · comp",
+        "title": "⟦k:dishLate⟧",
+        "rows": [
+          {
+            "label": "Reason",
+            "value": "Waited 40 minutes"
+          },
+          {
+            "label": "Recorded",
+            "value": "Cost and selling price"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Kept apart from voids and lost stock"
+        }
+      }
     },
     {
       "time": "16:30",
@@ -93,7 +245,26 @@
       "handles": "A tip run pools the week's tips by the hours on the timeclock and each role's points, to the smallest coin. Approving it books it. Cash shares are paid out, and the rest go into the next payroll.",
       "surface": "web",
       "screen": "restaurant-tips",
-      "scene": "tips"
+      "scene": "tips",
+      "card": {
+        "app": "Tips",
+        "kicker": "Tip run · last week",
+        "rows": [
+          {
+            "label": "Shared by",
+            "value": "Hours and role points"
+          },
+          {
+            "label": "Cash shares",
+            "value": "Paid out"
+          },
+          {
+            "label": "The rest",
+            "value": "Next payroll"
+          }
+        ],
+        "button": "Approve tip run"
+      }
     }
   ],
   "wordsTitle": "Your words, in Clafina",
