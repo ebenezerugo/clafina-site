@@ -77,7 +77,7 @@ export function SceneCard({ card, className = '' }: { card: MomentCard; classNam
           <div className="sp-body">
             <p className="sp-kicker"><Tk text={card.kicker} /></p>
             {card.title && <p className="sp-title"><Tk text={card.title} /></p>}
-            <dl>{card.rows.map((r) => <div key={r.label} className={r.tone ? `t-${r.tone}` : undefined}><dt>{r.label}</dt><dd><Tk text={r.value} /></dd></div>)}</dl>
+            <dl>{card.rows.map((r) => <div key={r.label} className={r.tone ? `t-${r.tone}` : undefined}><dt><Tk text={r.label} /></dt><dd><Tk text={r.value} /></dd></div>)}</dl>
             {card.note && <p className={`sp-note t-${card.note.tone}`}><Tk text={card.note.text} /></p>}
             {card.button && <p className="sp-button">{card.button}</p>}
           </div>
