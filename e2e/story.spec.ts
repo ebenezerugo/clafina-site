@@ -52,16 +52,20 @@ test('the home page shows the story poster and links to the story', async ({ pag
   await expect(page.locator('#one-record').getByRole('link', { name: /Watch the full story/ })).toHaveAttribute('href', URL);
 });
 
-test('each moment on the Farm page shows its drawn scene as it scrolls into view', async ({ page }) => {
+/* The first frame of a moment's picture: the later frames (sp-more) dissolve over it and are hidden from readers. */
+const PICTURE = '.sp > img.sp-img:not(.sp-more)';
+
+test('each moment on the Farm page shows its picture and product card as it scrolls into view', async ({ page }) => {
   await page.goto('/en/industries/farm/');
-  const scenes = page.locator('#day .ill > svg');
+  const pictures = page.locator(`#day ${PICTURE}`);
   const moments = page.locator('#day ol > li');
   for (let i = 0; i < await moments.count(); i++) {
     await moments.nth(i).scrollIntoViewIfNeeded();
-    await expect(moments.nth(i).locator('.ill > svg')).toBeVisible();
+    await expect(moments.nth(i).locator(PICTURE)).toBeVisible();
+    await expect(moments.nth(i).locator('.sp-card')).toBeVisible();
   }
-  await expect(scenes).toHaveCount(8);
-  await expect(scenes.first()).toHaveAttribute('aria-label', /^06:00\. /);
+  await expect(pictures).toHaveCount(8);
+  await expect(pictures.first()).toHaveAttribute('alt', /^06:00\. /);
   await expect(page.locator('#day').getByText('Greenvale Family Farms', { exact: false }).first()).toBeVisible();
 });
 
@@ -79,7 +83,21 @@ test('names, money and tax follow the visitor\'s country', async ({ page }) => {
   await expect(page.locator('#day h2')).toHaveText('A day at Cotswold Family Farms');
 });
 
-for (const [slug, first] of [['accommodation', '03:00'], ['restaurant', '10:00'], ['retail', '08:30']] as const) {
+for (const [slug, first] of [['accommodation', '03:00'], ['restaurant', '10:00'], ['manufacturing', '07:40']] as const) {
+  test(`every moment on the ${slug} page shows its picture and product card`, async ({ page }) => {
+    await page.goto(`/en/industries/${slug}/`);
+    const moments = page.locator('#day ol > li');
+    for (let i = 0; i < await moments.count(); i++) {
+      await moments.nth(i).scrollIntoViewIfNeeded();
+      await expect(moments.nth(i).locator(PICTURE)).toBeVisible();
+      await expect(moments.nth(i).locator('.sp-card')).toBeVisible();
+    }
+    await expect(page.locator(`#day ${PICTURE}`).first()).toHaveAttribute('alt', new RegExp(`^${first}\\. `));
+    expect(await page.locator('main').textContent()).not.toContain('⟦');
+  });
+}
+
+for (const [slug, first] of [['retail', '08:30']] as const) {
   test(`every moment on the ${slug} page shows its drawn scene`, async ({ page }) => {
     await page.goto(`/en/industries/${slug}/`);
     const moments = page.locator('#day ol > li');
