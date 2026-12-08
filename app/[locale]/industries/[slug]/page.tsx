@@ -75,7 +75,7 @@ export default async function IndustryPage({ params }: Props) {
 
       <Section id="day" title={<Tk text={c.dayTitle} />} intro={<Tk text={`${c.business.name}, ${c.business.place}. ${c.business.about}`} />} tone="surface">
         <ol className="mt-10 grid gap-14">
-          {moments.map((m, i) => c.photos && c.story && m.scene && m.card ? (
+          {moments.map((m, i) => c.photos && m.scene && m.card ? (
             /* A moment with a picture: the picture takes a little over half the width and the words stand beside it, with
                the product's card under them. The picture changes side from one moment to the next, so the day reads as a
                rhythm and not as a stack. Nothing lies on the picture. On a narrow page: heading, picture, words, card. */
