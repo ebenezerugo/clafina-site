@@ -22,6 +22,7 @@
     "label": true,
     "about": "A food and drinks maker that fills groundnut oil, packs pepper mix and bottles table water at its plant in Ikeja."
   },
+  "photos": "manufacturing",
   "dayTitle": "A day at Riverbend Foods",
   "moments": [
     {
@@ -29,7 +30,32 @@
       "title": "The filler on line one breaks down",
       "problem": "The filler on the groundnut oil line stops with a long run still to fill.",
       "handles": "Chidi reports the stop from the floor with a reason code, and the machine shows as broken down. The breakdown automation pauses the operations running on it, names the other machines in its work centre, schedules again every order waiting for it and tells the plant manager. Moving work to another filler stays a person's decision.",
-      "surface": "phone"
+      "surface": "phone",
+      "scene": "breakdown",
+      "card": {
+        "app": "Shop floor",
+        "kicker": "Filler · line one",
+        "title": "Broken down",
+        "rows": [
+          {
+            "label": "Reported by",
+            "value": "Chidi, with a reason code"
+          },
+          {
+            "label": "Operations on it",
+            "value": "Paused",
+            "tone": "warn"
+          },
+          {
+            "label": "Orders waiting for it",
+            "value": "Scheduled again"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "The plant manager has been told"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -37,7 +63,33 @@
       "problem": "Tolu, the supervisor, needs to know what is waiting on the filler and what else is out of use.",
       "handles": "The work order explains the stopped operation: the machine and since when, the reason, who is on it, the operations waiting behind it and the machine's open maintenance job. Machine status lists every machine out of use and every service overdue.",
       "surface": "web",
-      "screen": "manufacturing-machines"
+      "screen": "manufacturing-machines",
+      "scene": "held",
+      "card": {
+        "app": "Work order",
+        "kicker": "Groundnut oil · filling",
+        "title": "Operation stopped",
+        "rows": [
+          {
+            "label": "Machine",
+            "value": "Filler, broken down",
+            "tone": "bad"
+          },
+          {
+            "label": "Since",
+            "value": "07:40"
+          },
+          {
+            "label": "Waiting behind it",
+            "value": "Capping, labelling"
+          },
+          {
+            "label": "Maintenance job",
+            "value": "Open",
+            "tone": "warn"
+          }
+        ]
+      }
     },
     {
       "time": "09:30",
@@ -45,14 +97,65 @@
       "problem": "Sales asks whether a new pepper mix order can be ready by the date the customer wants.",
       "handles": "\"Can we deliver by…?\" plans the order as a dry run and answers yes or no, with the projected finish, the days to spare and what it rests on: materials, suppliers, capacity, maintenance, people and the routing.",
       "surface": "web",
-      "screen": "manufacturing-deliver-by"
+      "screen": "manufacturing-deliver-by",
+      "scene": "promise",
+      "card": {
+        "app": "Can we deliver by…?",
+        "kicker": "Pepper mix · dry run",
+        "title": "Yes",
+        "rows": [
+          {
+            "label": "Projected finish",
+            "value": "The 27th",
+            "tone": "ok"
+          },
+          {
+            "label": "Days to spare",
+            "value": "3"
+          },
+          {
+            "label": "Rests on",
+            "value": "Materials, capacity, people"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "A dry run: nothing is planned yet"
+        }
+      }
     },
     {
       "time": "10:00",
       "title": "Tomato paste is short of tins",
       "problem": "An order for tomato paste can't start because the tins aren't there.",
       "handles": "Planning holds the materials for each order where stock allows. A shortage raises a draft purchase requisition and a risk on the order's project, and procurement is told.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "tins",
+      "card": {
+        "app": "Planning",
+        "kicker": "Tomato paste order",
+        "title": "Short of tins",
+        "rows": [
+          {
+            "label": "Other materials",
+            "value": "Held for the order",
+            "tone": "ok"
+          },
+          {
+            "label": "Tins",
+            "value": "Short",
+            "tone": "bad"
+          },
+          {
+            "label": "Purchase requisition",
+            "value": "Draft raised"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Procurement has been told"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -60,7 +163,30 @@
       "problem": "Yusuf has been filling pepper mix all morning, and the office wants to know how far he has got.",
       "handles": "He points any phone camera at the work order's label and it opens. He starts, pauses, reports good and spoilt units and completes. If the network drops, his reports are kept and synced, and never applied twice. Stock moves with the work.",
       "surface": "phone",
-      "screen": "manufacturing-operator-phone"
+      "screen": "manufacturing-operator-phone",
+      "scene": "floor",
+      "card": {
+        "app": "Operator",
+        "kicker": "Work order · pepper mix",
+        "title": "Filling",
+        "rows": [
+          {
+            "label": "Good units",
+            "value": "1,240",
+            "tone": "ok"
+          },
+          {
+            "label": "Spoilt units",
+            "value": "12",
+            "tone": "warn"
+          },
+          {
+            "label": "Reports made offline",
+            "value": "Kept, synced once"
+          }
+        ],
+        "button": "Complete"
+      }
     },
     {
       "time": "13:00",
@@ -68,21 +194,95 @@
       "problem": "An inspector finds bottles of groundnut oil leaking at the cap.",
       "handles": "The failed in-process inspection holds the next operation and opens a non-conformance report. It is decided as accept, rework, scrap or return to supplier, and each corrective action is checked by someone other than the person who did it.",
       "surface": "web",
-      "screen": "manufacturing-quality"
+      "screen": "manufacturing-quality",
+      "scene": "caps",
+      "card": {
+        "app": "Quality",
+        "kicker": "In-process inspection",
+        "title": "Failed: leaking caps",
+        "rows": [
+          {
+            "label": "Next operation",
+            "value": "Held",
+            "tone": "bad"
+          },
+          {
+            "label": "Non-conformance report",
+            "value": "Opened",
+            "tone": "warn"
+          },
+          {
+            "label": "To decide",
+            "value": "Accept, rework, scrap or return"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Each fix is checked by someone else"
+        }
+      }
     },
     {
       "time": "15:00",
       "title": "The run is done, but not yet for sale",
       "problem": "A finished batch of table water must not be sold before quality has looked at it.",
       "handles": "With the setting on, finished output waits in Awaiting release, which can't be sold, until someone with the right permission releases or rejects it.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "release",
+      "card": {
+        "app": "Stock",
+        "kicker": "Table water · finished batch",
+        "title": "Awaiting release",
+        "rows": [
+          {
+            "label": "Can be sold",
+            "value": "Not yet",
+            "tone": "bad"
+          },
+          {
+            "label": "Waiting for",
+            "value": "Quality"
+          }
+        ],
+        "button": "Release"
+      }
     },
     {
       "time": "17:00",
       "title": "How did the lines do, and what did it cost?",
       "problem": "Mrs Bankole, the owner, wants to know how the lines ran and what each order really cost.",
       "handles": "The production dashboard shows OEE and its three parts, throughput, scrap rate and downtime by reason. Each work order is costed from what actually happened, work in progress sits in the ledger, and variances show when an order completes.",
-      "surface": "web"
+      "surface": "web",
+      "scene": "costs",
+      "card": {
+        "app": "Production dashboard",
+        "kicker": "Today · all lines",
+        "title": "How the lines ran",
+        "rows": [
+          {
+            "label": "OEE",
+            "value": "In its three parts"
+          },
+          {
+            "label": "Downtime",
+            "value": "By reason",
+            "tone": "warn"
+          },
+          {
+            "label": "Scrap rate",
+            "value": "By line"
+          },
+          {
+            "label": "Each order",
+            "value": "Costed from what happened",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Variances show when an order completes"
+        }
+      }
     }
   ],
   "wordsTitle": "Your words, in Clafina",
