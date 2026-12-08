@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "¿Por qué usar Ventas?",
+    "title": "Toda venta es una promesa, luego una deuda y luego dinero en el banco",
+    "rule": "Un cliente solo le debe lo que usted puede demostrar: lo que pidió, lo que usted entregó y lo que cobró. Sin ese rastro en papel, el dinero cuesta cobrarlo y la autoridad fiscal no tiene motivo para creer en sus cifras.",
+    "why": "Ventas guarda cada paso de una venta como un documento propio, así que nada se acuerda de memoria. Un precio que ofreció (una cotización) se convierte en orden, la orden se convierte en entrega y en factura, y la factura se cierra con un recibo cuando llega el dinero.",
+    "steps": [
+      "Usted ofrece un precio con una cotización, o empieza directamente por una orden de venta o una factura.",
+      "Cada documento empieza como borrador que puede cambiar. Una vez contabilizado, se cancela o se anula, para que el registro siga siendo fiel.",
+      "Contabilizar una factura registra de inmediato en su contabilidad lo que el cliente le debe y el impuesto correspondiente.",
+      "Cuando llega el dinero, un recibo paga la factura y el saldo del cliente baja."
+    ],
+    "forYou": {
+      "any": "{name} puede ver, en cualquier momento, quién le debe dinero, por qué concepto y desde cuándo, en {places}, en {currency}.",
+      "retail": "La mayoría de sus ventas se hacen en la caja y se contabilizan solas. Use Ventas para lo que la caja no cubre: órdenes con entrega, ventas a crédito a clientes habituales y reembolsos.",
+      "wholesale": "Sus clientes son otros negocios que compran a crédito. Ventas convierte cada orden en una nota de entrega y una factura con el precio acordado para ese cliente, y muestra quién se atrasa en el pago antes de que le vuelva a entregar.",
+      "restaurant": "Las ventas de mesa y de mostrador pasan por la caja. Use Ventas para los servicios de banquetes, las cuentas de empresas que pagan cada mes y las reservas de eventos que piden un anticipo primero.",
+      "hotel": "Los cargos de la habitación se acumulan en el folio del huésped. Ventas sirve para reservas de grupos, cuentas de empresas y paquetes de conferencias facturados a un negocio.",
+      "construction": "Usted factura por etapas. Ventas guarda la proforma del anticipo y luego una factura por cada etapa de la obra, para que el cliente pague según lo acordado.",
+      "healthcare": "Los pacientes casi siempre pagan en recepción. Ventas sirve para las cuentas enviadas a empresas y aseguradoras que pagan después, para que pueda dar seguimiento a cada una.",
+      "services": "Usted vende tiempo y conocimientos. Cotice el trabajo, facture al terminarlo o cada mes con una factura recurrente, y vea qué clientes no han pagado.",
+      "manufacturing": "Las órdenes suelen llegar antes de fabricar la mercancía. Una orden de venta guarda la promesa del cliente mientras corre la producción, y luego se convierte en la entrega y la factura."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Envíe una cotización por enlace y conviértala en orden con una sola pulsación cuando el cliente diga que sí.", "example": "Cualquier negocio · Lagos" },
+      { "for": "any", "text": "Configure una factura recurrente para una cuota mensual, para que nadie tenga que acordarse de enviarla.", "example": "Negocio de servicios · Abuja" },
+      { "for": "wholesale", "text": "Dé a cada cliente mayorista un límite de crédito y vea las órdenes que lo superarían antes de confirmarlas.", "example": "Distribuidor · Onitsha" },
+      { "for": "construction", "text": "Pida un anticipo de movilización con una factura proforma antes de que empiece la obra.", "example": "Constructora · Port Harcourt" },
+      { "for": "restaurant", "text": "Facture a una empresa en una sola factura los almuerzos de personal que pidió durante el mes.", "example": "Restaurante · Victoria Island" },
+      { "for": "retail", "text": "Tome por teléfono una orden con entrega y facture cuando el repartidor la entregue.", "example": "Tienda de electrónica · Ikeja" },
+      { "for": "hotel", "text": "Facture a la empresa que lo reservó un paquete de conferencia, con un anticipo primero.", "example": "Hotel · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "¿Por qué enviar facturas desde aquí?",
+      "title": "Una factura es el papel que dice qué debe un cliente y por qué",
+      "rule": "Un cliente solo está obligado a pagar lo acordado y facturado, y las autoridades fiscales esperan que toda venta gravada esté respaldada por una factura que muestre el impuesto.",
+      "why": "Las facturas convierten una venta en una deuda que puede cobrar. Cada una indica el cliente, lo que se entregó, el precio y el impuesto, y recibe su propio número, que nunca se repite, para que nada se pierda ni se cambie en silencio.",
+      "steps": [
+        "Usted hace la factura a partir de una orden o por separado, como borrador que aún puede cambiar.",
+        "La envía a aprobación. Con una política de aprobación espera a un aprobador; sin ella, se aprueba al instante.",
+        "La contabiliza. El cliente ya la debe, y su contabilidad registra la venta y el impuesto por pagar.",
+        "La envía por correo o como enlace, y el cliente puede pagar en línea donde usted acepte pagos en línea.",
+        "Cuando llega dinero, un recibo la paga y la factura aparece como pagada."
+      ],
+      "forYou": {
+        "any": "{name} ve cada factura sin pagar con el tiempo que lleva esperando, para que sepa a quién llamar primero.",
+        "wholesale": "Los clientes mayoristas compran a crédito. Las facturas hechas desde aquí llevan los precios y las condiciones de pago propios de cada cliente, y las vencidas se muestran antes de volver a entregarle.",
+        "construction": "Facture cada etapa de la obra a medida que se termina, según el contrato, para que el cliente pague por el avance y usted nunca tenga que adelantar demasiado dinero.",
+        "services": "Facture el trabajo al terminarlo, o cada mes con una factura recurrente, y vea qué clientes no han pagado.",
+        "healthcare": "Facture en una sola factura al mes a las empresas y aseguradoras que pagan la atención de los pacientes, y dé seguimiento a lo que no se ha pagado.",
+        "hotel": "Facture aquí las cuentas de empresas y las reservas de grupos; la estancia de cada huésped se liquida en su folio."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envíe una factura como enlace que el cliente abre en su celular y paga de inmediato.", "example": "Cualquier negocio · Lagos" },
+        { "for": "any", "text": "Anule una factura hecha por error en lugar de borrarla, para que la numeración siga en orden.", "example": "Tienda · Kano" },
+        { "for": "wholesale", "text": "Facture a una cadena de supermercados con los precios mayoristas acordados, con 30 días para pagar.", "example": "Distribuidor · Aba" },
+        { "for": "construction", "text": "Facture al cliente cada piso terminado de un edificio, según el monto del contrato.", "example": "Contratista · Abuja" },
+        { "for": "services", "text": "Facture una cuota fija cada mes y, además, las horas adicionales.", "example": "Consultoría · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "¿Por qué enviar una cotización?",
+      "title": "Una cotización fija el precio antes de que nadie se comprometa",
+      "why": "Los clientes comparan precios, y un precio dicho por teléfono se discute fácilmente después. Una cotización deja por escrito lo que ofreció, por cuánto tiempo y en qué condiciones. Cuando el cliente acepta, se convierte en la orden de venta con las mismas líneas y precios, así que nada se escribe dos veces.",
+      "steps": [
+        "Usted hace la cotización con el cliente, la ubicación desde la que vende y los artículos. Los precios vienen de la lista de precios de esa ubicación.",
+        "La envía a aprobación; con una política de aprobación, un descuento grande espera a un aprobador.",
+        "La envía por correo, enlace o PDF, y aparece como enviada.",
+        "Usted marca lo que respondió el cliente. Una cotización aceptada se convierte en orden de venta con una sola pulsación."
+      ],
+      "forYou": {
+        "any": "{name} conserva cada precio que ha ofrecido, así que un cliente que vuelve meses después recibe la misma respuesta de cualquier persona del equipo.",
+        "construction": "Cotice el trabajo a partir de su presupuesto de obra, para que el cliente acepte una cifra antes de comprar los materiales.",
+        "wholesale": "Cotice precios por volumen a un cliente mayorista nuevo y conserve la oferta archivada cuando haga el pedido.",
+        "manufacturing": "Cotice un trabajo bajo pedido con su plazo de entrega, antes de planificar la producción.",
+        "events": "Cotice un paquete completo de evento (salón, banquete, equipo) y conviértalo en la reserva cuando el cliente acepte."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envíe tres opciones como tres cotizaciones y convierta la elegida en la orden.", "example": "Cualquier negocio · Ibadan" },
+        { "for": "construction", "text": "Cotice una remodelación, consiga que la acepten y luego genere la factura del anticipo a partir de la orden.", "example": "Contratista · Lekki" },
+        { "for": "wholesale", "text": "Cotice el precio de una tarima a un supermercado nuevo y mantenga la oferta vigente 14 días.", "example": "Distribuidor · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "¿Por qué registrar recibos?",
+      "title": "Un recibo dice que el dinero llegó y qué factura paga",
+      "why": "El dinero que llega a su banco no dice para qué es. Un recibo vincula cada pago con el cliente y con las facturas que salda, para que los saldos sean correctos y nadie reciba cobros por dinero que ya pagó.",
+      "steps": [
+        "Usted registra un pago recibido, o llega solo desde un pago en línea.",
+        "Lo aplica a las facturas abiertas del cliente, las más antiguas primero o como el cliente lo pidió.",
+        "Lo que sobra se guarda como saldo a favor del cliente, para usarlo en una factura posterior.",
+        "Su contabilidad muestra el dinero en la cuenta donde se depositó."
+      ],
+      "forYou": {
+        "any": "{name} nunca cobra a un cliente dinero que ya pagó, y ve el saldo a favor de un cliente antes de que vuelva a comprar.",
+        "wholesale": "Los clientes mayoristas suelen pagar varias facturas en una sola transferencia. Reparta un recibo entre ellas y conserve el sobrante como saldo a favor.",
+        "services": "Los clientes que pagan una parte ahora y otra después son fáciles de seguir: cada parte es un recibo de la misma factura."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Aplique una transferencia bancaria a tres facturas y conserve el excedente como saldo a favor.", "example": "Cualquier negocio · Lagos" },
+        { "for": "wholesale", "text": "Registre, factura por factura, el efectivo que un vendedor cobró en su ruta.", "example": "Distribuidor · Onitsha" },
+        { "for": "services", "text": "Reciba un anticipo por un trabajo y aplíquelo a la factura final.", "example": "Diseñadora de interiores · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "¿Por qué definir los impuestos aquí?",
+      "title": "El impuesto que cobra pertenece al gobierno, así que hay que cobrarlo bien",
+      "rule": "Donde un negocio está registrado para el impuesto sobre ventas o el IVA, debe cobrarlo en las ventas gravadas, mostrarlo en la factura y entregarlo a la autoridad fiscal.",
+      "why": "Equivocarse con el impuesto cuesta doble: si cobra de menos, la diferencia la paga usted; si cobra de más, los clientes pagan de más. Definir cada impuesto una sola vez aquí hace que cada factura, venta en caja y pedido en línea lo cobre de la misma manera.",
+      "steps": [
+        "Usted define los impuestos que cobra y cómo se calcula cada uno.",
+        "Los artículos y los clientes llevan el impuesto que les corresponde, incluidos los artículos exentos y con tasa cero.",
+        "Cada factura y cada venta en caja cobra el impuesto por sí sola y lo muestra en el documento.",
+        "Su contabilidad guarda lo que debe a la autoridad fiscal, listo para su declaración."
+      ],
+      "forYou": {
+        "any": "{name} cobra el mismo impuesto por el mismo artículo en todos los lugares donde vende, y ve lo que debe a la autoridad fiscal en {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (antes FIRS)", "role": "Autoridad tributaria de Nigeria", "status": "info", "says": "Las empresas registradas cobran el IVA sobre los bienes y servicios gravados y lo entregan cada mes.", "forYou": "Defina aquí el IVA que cobra en Nigeria; las facturas de {name} lo mostrarán y su contabilidad guardará lo que se debe cada mes." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "Autoridad tributaria de Kenia", "status": "info", "says": "Los vendedores registrados para el IVA cobran IVA, y los negocios reportan sus ventas a través del sistema electrónico de la autoridad.", "forYou": "Defina aquí su IVA y asigne los artículos en los Códigos de artículo de sus cajas, para que cada venta llegue a la autoridad con el tipo de impuesto correcto." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "Autoridad tributaria de Ghana", "status": "info", "says": "Los vendedores registrados para el IVA cobran IVA junto con los gravámenes que la ley le suma.", "forYou": "Defina aquí el IVA y cada gravamen para que las facturas los muestren línea por línea, como la autoridad espera." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Marque los alimentos básicos con tasa cero para que la caja no les cobre IVA.", "example": "Supermercado · Nairobi" },
+        { "for": "any", "text": "Cobre a un cliente exento de impuestos sin cambiar el impuesto propio del artículo.", "example": "Proveedor de una embajada · Abuja" },
+        { "for": "services", "text": "Defina el impuesto de los servicios por separado del de los bienes cuando sean distintos.", "example": "Taller de reparaciones · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "¿Por qué asignar los artículos?",
+      "title": "Algunos países quieren que cada venta se reporte a la autoridad fiscal en el momento en que ocurre",
+      "rule": "En algunos países, una caja debe enviar cada venta a la autoridad fiscal en cuestión de segundos, y el recibo debe llevar la referencia propia de la autoridad. Esto se llama reporte fiscal.",
+      "why": "La autoridad no lee los nombres de sus productos: para ella, “Arroz jollof, grande” no significa nada. Quiere cada artículo bajo su propio código de clasificación (un número de su lista para ese tipo de bienes) y un tipo de impuesto (qué tratamiento de IVA se aplica), para poder verificar el impuesto de cada venta.",
+      "steps": [
+        "En esta página usted da a un artículo, o a toda una categoría a la vez, el código de la autoridad y el tipo de impuesto. La asignación propia de un artículo prevalece sobre la de su categoría.",
+        "Un artículo que no ha asignado usa los valores predeterminados de la configuración fiscal del país.",
+        "Cada venta en caja se envía con esos códigos al pagarse.",
+        "El recibo imprime el número de referencia de la autoridad y un código QR que el cliente puede escanear para verificarlo."
+      ],
+      "forYou": {
+        "any": "Asignar una vez, por categoría, cubre la mayor parte de lo que vende {name}; solo las excepciones necesitan su propia línea.",
+        "restaurant": "Asigne el menú una sola vez por tiempo o categoría, y mantenga las bebidas con su propio tipo de impuesto donde la ley las trate de otra forma.",
+        "retail": "Asigne por departamento: una asignación cubre un estante completo, y solo los artículos con otro impuesto necesitan la suya.",
+        "wholesale": "Asigne por gama de productos y revise los tamaños de empaque: la autoridad también pide cómo se empaca y se cuenta un artículo."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "Autoridad tributaria de Kenia", "status": "live", "says": "Los negocios reportan sus ventas a través del sistema electrónico de la autoridad, con sus códigos de artículo y los tipos de impuesto A a E.", "forYou": "Cada venta en caja en {places} se envía a la autoridad con estos códigos. Un artículo sin ningún código se rechaza hasta que se asigne, así que asígnelo antes de venderlo." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "Autoridad tributaria de Ghana", "status": "live", "says": "Los negocios registrados para el IVA que se incorporaron al sistema electrónico de la autoridad reportan cada venta a través de él; un artículo sin impuesto debe indicar si está exento o con tasa cero.", "forYou": "Cada venta en caja en {places} se reporta con su tipo de impuesto. Indique, para cada artículo sin impuesto, si está exento o con tasa cero." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, antes FIRS)", "scheme": "facturación electrónica", "role": "Autoridad tributaria de Nigeria", "status": "not-yet", "says": "La facturación electrónica se aplica ahora a las grandes empresas y se está extendiendo por fases a las más pequeñas. La conexión de Clafina con ella está en preparación.", "forYou": "Clafina aún no envía las ventas de su caja a la autoridad fiscal. Si {name} es una empresa grande, la facturación electrónica ya se le aplica; mantenga sus artículos asignados, para que sus ventas lleven los códigos correctos desde el día en que la conexión esté lista. Las empresas más pequeñas se van incorporando por fases. Una sucursal que abra en Kenia o Ghana debe reportar desde su primera venta." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Asigne todo el menú una sola vez por tiempo, para que un plato nuevo solo necesite su categoría.", "example": "Cadena de 3 restaurantes · Nairobi" },
+        { "for": "restaurant", "text": "Mantenga las bebidas y la comida con tipos de impuesto distintos, porque la autoridad las trata de forma diferente.", "example": "Bar y parrilla · Accra" },
+        { "for": "retail", "text": "Ponga los productos básicos con tasa cero en su propio tipo de impuesto y deje el resto de la tienda en el tipo estándar.", "example": "Supermercado · Mombasa" },
+        { "for": "any", "text": "Asigne primero categorías completas y luego corrija los pocos artículos que la autoridad rechaza.", "example": "Cualquier negocio · Nairobi" }
+      ]
+    }
+  ]
+}

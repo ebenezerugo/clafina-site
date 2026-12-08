@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Reciba un aviso cuando algo sucede en Clafina: los eventos que puede elegir, cómo se firma cada envío, cómo funcionan los reintentos y el registro de envíos."
+  },
+  "hero": {
+    "eyebrow": "Desarrolladores",
+    "title": "Webhooks: entérese en el momento en que sucede.",
+    "lede": "Dele a Clafina una dirección y elija los eventos. Cada vez que uno sucede, lo enviamos ahí, firmado, y seguimos intentando hasta que su sistema responda."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Endpoints",
+      "paragraphs": [
+        "Un endpoint es una dirección suya que recibe eventos. Agregue todos los que quiera, en Integraciones: un nombre, la dirección, los eventos que necesita y si está activo o en pausa.",
+        "La dirección debe ser HTTPS en internet pública. Se verifica cuando la guarda y otra vez en cada llamada, y no se siguen redirecciones. Como una dirección suele llevar un token, se guarda sellada y se muestra sin sus parámetros de consulta.",
+        "Cuando agrega un endpoint, recibe su secreto de firma. Se muestra una sola vez, así que guárdelo en un lugar seguro."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Eventos",
+      "paragraphs": [
+        "Cada tipo de registro tiene cuatro eventos: creado, actualizado, cambio de estado (una actualización que cambió su estado) y eliminado. Elija los que necesita cada endpoint.",
+        "Los eventos son mínimos a propósito. Cada uno lleva su id, su tipo, cuándo sucedió, su organización y el tipo, id, estado, estado anterior y ubicación del registro. Su sistema lee el resto a través de la API con su propia clave, así que un webhook nunca entrega más de lo que esa clave puede leer."
+      ],
+      "list": [
+        "Cotizaciones, órdenes de venta, facturas, pagos y guías de remisión",
+        "Órdenes de compra, recepciones de mercancía, facturas de proveedor y pagos a proveedores",
+        "Clientes, proveedores y productos",
+        "Oportunidades y tickets de soporte"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "Cómo se envían los eventos",
+      "paragraphs": [
+        "Un evento se envía solo después de que se guardó el cambio que describe. Un cambio que falla nunca envía uno.",
+        "Cada evento se envía una vez a cada endpoint que lo solicita. El id del evento es el mismo para todos los endpoints y todos los reintentos, así que si ve un id dos veces, ya lo procesó."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "Verificar la firma",
+      "paragraphs": [
+        "Cada envío se firma con HMAC-SHA256 usando el secreto del endpoint. Un encabezado de firma lleva la hora de envío, en segundos, y la firma, con el formato t=<seconds>,v1=<hex>. Otros encabezados llevan el id del evento, el tipo de evento y el id del envío.",
+        "Para verificar un envío, tome los segundos, un punto y el cuerpo sin procesar exactamente como lo recibió, calcule el HMAC-SHA256 con su secreto y compárelo con v1. Rechace un envío cuya hora tenga más de cinco minutos de antigüedad, para que un mensaje viejo no se pueda volver a enviar."
+      ],
+      "list": [
+        "Use el cuerpo sin procesar, antes de cualquier análisis, o la firma no coincidirá.",
+        "Compare las firmas en tiempo constante.",
+        "Pulse Nuevo secreto para cambiarlo: a partir de ese momento, los envíos se firman con el nuevo."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Reintentos y pausas",
+      "paragraphs": [
+        "Responda con un estado 2xx en cuanto tenga el evento. Si su sistema no lo hace, el envío se vuelve a intentar, hasta ocho intentos en total: al principio con un minuto de diferencia, luego duplicando el intervalo, a lo largo de unas cuatro horas.",
+        "Si un endpoint falla 15 veces seguidas, se pausa y se muestra el motivo. Reanúdelo cuando su sistema esté listo. Mientras un endpoint está en pausa o eliminado, sus envíos se omiten, no se guardan para después."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "El registro de envíos",
+      "paragraphs": [
+        "Cada endpoint guarda un registro de sus envíos más recientes: el evento, el estado, cuántos intentos, cuándo toca el siguiente y lo que respondió su sistema, incluida la primera parte de su respuesta y cualquier error.",
+        "Desde el registro puede reenviar cualquier envío, exactamente como fue. Probar envía un ping y muestra la respuesta de inmediato. Eliminar un endpoint lo retira y conserva su registro."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Tiendas en línea y plataformas de integración",
+      "paragraphs": [
+        "Una tienda en línea que funciona fuera de Clafina puede tener su propio webhook para su canal de venta, firmado y reintentado de la misma forma, con su propio registro de envíos y reenvío.",
+        "Las plataformas de integración se suscriben con una clave de API: listan los tipos de evento, obtienen un ejemplo de cada uno y activan o desactivan una suscripción. Cada una aparece como un endpoint común que sus administradores pueden probar, pausar o eliminar."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "¿Listo para conectarse?",
+    "body": "Regístrese para obtener acceso de desarrollador, o vuelva a la descripción general de la API para ver las claves y los límites.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}

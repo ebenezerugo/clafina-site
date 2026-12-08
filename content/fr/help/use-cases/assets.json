@@ -1,0 +1,1233 @@
+{
+  "kind": "help-use-cases",
+  "module": "assets",
+  "sources": [
+    "content/en/help/guides/assets.json (the articles for categories, places, register, import, assignment, transfers, maintenance, schedules, damage, warranties, put into service, depreciation, valuations, insurance, counts, returns, losses, disposals, construction, fleet)",
+    "commerce-web src/app/features/assets/presentation: bundles, budgets, replacement-plan, predictions, anomalies, telemetry-devices, utilisation, ask, documents, photo-checks, statuses, classes, reinstatements, floor-findings, assets-overview components"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Immobilisations ?",
+    "title": "Savoir ce que vous possédez, qui l'a, où c'est, dans quel état c'est et ce que ça vaut",
+    "rule": "Ce qu'une entreprise possède doit être écrit une fois, avec un nom à côté de chaque article, sinon il est perdu, laissé sans entretien ou mal compté dans la comptabilité.",
+    "why": "Immobilisations est un seul registre de tout ce que l'entreprise possède et entretient : véhicules, machines, ordinateurs, outils, mobilier. Chaque immobilisation a un détenteur (la personne ou l'emplacement qui l'a), un emplacement, un statut, un entretien et une valeur comptable (ce qu'elle vaut dans vos comptes après amortissement, qui répartit son coût sur sa durée d'utilité). Le registre la suit du jour de sa mise en service au jour où elle sort.",
+    "steps": [
+      "Vous configurez des catégories et des classes, qui portent la durée d'utilité et la méthode d'amortissement dont part une nouvelle immobilisation, ainsi que les emplacements où se trouvent les immobilisations.",
+      "Vous enregistrez les immobilisations une par une ou depuis un fichier, et vous imprimez une étiquette avec un code que chacun peut scanner.",
+      "Vous affectez chaque immobilisation à une personne ou à un emplacement, vous la déplacez au besoin, et vous demandez une maintenance quand elle a besoin d'entretien.",
+      "Chaque mois, un calcul d'amortissement baisse la valeur de chaque immobilisation et comptabilise une écriture au grand livre. Les inventaires vérifient que les immobilisations sont là où le registre le dit.",
+      "Quand une immobilisation sort, une cession, une perte ou une restitution l'enregistre et comptabilise le gain ou la perte."
+    ],
+    "forYou": {
+      "any": "{name} peut répondre à qui a chaque immobilisation, où elle se trouve, si elle est couverte et ce qu'elle vaut, sur {places}.",
+      "retail": "Les caisses, les scanners, les rayonnages, les camionnettes de livraison et les agencements du magasin restent sur une seule liste avec leurs détenteurs : un scanner perdu se remarque.",
+      "wholesale": "Les chariots élévateurs, les camions et les rayonnages ont des plans de maintenance par heures ou par kilomètres, si bien que l'entretien est fait avant la panne.",
+      "restaurant": "Les fours, les réfrigérateurs et le mobilier sont suivis par cuisine ou par succursale. Les garanties et les contrats d'entretien sont au même endroit.",
+      "hotel": "Le mobilier, les appareils et les véhicules sont suivis par chambre, par étage et par bâtiment, et inventoriés selon un calendrier.",
+      "construction": "Les machines, les véhicules et les outils circulent entre les chantiers. Affectez chacun à un projet et demandez son déplacement quand il part vers un autre.",
+      "healthcare": "Le matériel est suivi par pièce, avec son contrat d'entretien, sa garantie et ses ordres d'entretien.",
+      "services": "Les ordinateurs portables, les téléphones et les outils sont remis au personnel et repris quand il part.",
+      "manufacturing": "Les machines, les moules et les outils ont des plans d'entretien, des compteurs et des garanties. Les pièces de rechange utilisées en réparation sortent du stock à leur coût.",
+      "farming": "Les tracteurs, les pompes et les remorques sont suivis avec le carburant, les compteurs et les dates d'entretien.",
+      "education": "Les ordinateurs, le matériel de laboratoire et le mobilier sont inventoriés par salle, avec un responsable pour chacun.",
+      "property": "Les ascenseurs, les groupes électrogènes et les installations de chaque bâtiment sont suivis par emplacement, avec les contrats d'entretien et l'assurance.",
+      "events": "La scène, le son et l'éclairage circulent entre les lieux, avec départ et retour enregistrés par personne."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Enregistrer chaque véhicule et chaque machine avec un numéro de série et une étiquette imprimée pour que le registre puisse être inventorié par scan",
+        "example": "Société de logistique · Lagos"
+      },
+      {
+        "for": "services",
+        "text": "Remettre un ordinateur portable et un téléphone à une nouvelle recrue en une seule étape et les reprendre à son départ",
+        "example": "Cabinet de conseil · Nairobi"
+      },
+      {
+        "for": "construction",
+        "text": "Déplacer un groupe électrogène d'un chantier à un autre et le faire confirmer par le chantier qui le reçoit",
+        "example": "Entrepreneur · Johannesburg"
+      },
+      {
+        "for": "hotel",
+        "text": "Inventorier chaque trimestre le mobilier et les appareils de chaque étage et régler les écarts",
+        "example": "Hôtel · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/assets/register",
+      "question": "Pourquoi tenir un registre des immobilisations ?",
+      "title": "Une seule liste de tout ce que vous possédez, avec qui l'a et ce que ça vaut",
+      "rule": "Si elle n'est pas écrite avec une identité, une immobilisation ne peut être ni retrouvée, ni entretenue, ni assurée, ni comptabilisée.",
+      "why": "Le registre contient chaque immobilisation avec sa catégorie, son numéro de série, son code-barres ou son étiquette, son fabricant et son modèle, son emplacement, son type de propriétaire, son coût, sa durée et son statut. Aucun identifiant ne peut servir à deux immobilisations. Vous en enregistrez une par une ou vous importez un fichier, et vous imprimez une étiquette avec un code QR qui ouvre la page de l'immobilisation. L'étiquette ne porte rien sur l'argent ni sur les personnes. Une immobilisation qui est une unité d'un produit garde son produit et son numéro de série.",
+      "steps": [
+        "Appuyez sur Nouvelle immobilisation et dites de quel produit il s'agit, s'il est dans votre catalogue, puis son nom et sa catégorie. La durée, la méthode et la valeur résiduelle se remplissent d'après la classe ou la catégorie.",
+        "Ajoutez ce qui permet de l'identifier : numéro de série, code-barres, étiquette RFID ou NFC, fabricant et modèle.",
+        "Ajoutez où elle se trouve, comment elle est détenue et ce qu'elle a coûté, puis appuyez sur Nouvelle immobilisation. Elle reçoit le numéro d'immobilisation suivant.",
+        "Choisissez Afficher l'étiquette dans ses Actions et imprimez-la, ou importez-en beaucoup depuis un fichier CSV ou Excel et vérifiez chaque ligne avant que quoi que ce soit soit enregistré."
+      ],
+      "forYou": {
+        "any": "Affectez, reprenez, déplacez, signalez un dommage ou demandez une maintenance depuis les Actions d'une immobilisation. Chaque affectation est conservée dans son historique.",
+        "retail": "Enregistrez chaque caisse, chaque scanner et chaque camionnette, et affectez-les à la succursale qui les a.",
+        "services": "Affectez les ordinateurs portables au personnel et voyez sur une seule liste qui détient quoi.",
+        "construction": "Affectez le matériel à un projet ou à un chantier, et voyez où se trouve chaque machine."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Importer 300 immobilisations depuis un tableur et corriger les lignes que la vérification liste comme erronées",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Imprimer une étiquette pour chaque ordinateur portable et la scanner à l'inventaire annuel",
+          "example": "Agence · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Affecter une pelleteuse à un projet avec la date à laquelle elle doit revenir",
+          "example": "Entrepreneur · Kigali"
+        },
+        {
+          "for": "retail",
+          "text": "Filtrer par produit pour voir toutes les caisses d'un même modèle",
+          "example": "Chaîne de magasins · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/places",
+      "question": "Pourquoi ajouter des emplacements ?",
+      "title": "Construire une arborescence de bâtiments, d'étages et de pièces sous chaque implantation",
+      "rule": "Une immobilisation se retrouve plus facilement quand vous savez dans quelle pièce ou quelle cour elle est, pas seulement dans quelle ville.",
+      "why": "Un emplacement se trouve sous l'une de vos implantations. Ce peut être un bâtiment, un étage, une pièce, un entrepôt, une cour ou un site, et un emplacement peut se trouver dans un autre : une étagère dans une pièce. Déplacer un emplacement emporte avec lui tout ce qui se trouve en dessous. Un emplacement est mis hors service quand plus rien ne s'y trouve, jamais supprimé.",
+      "steps": [
+        "Appuyez sur Nouvel emplacement et choisissez son implantation.",
+        "Donnez-lui un nom et dites ce que c'est : bâtiment, étage, pièce, entrepôt, cour ou site.",
+        "Choisissez Ajouter un emplacement dans pour mettre une pièce dans un étage.",
+        "Utilisez ces emplacements quand vous enregistrez, déplacez et inventoriez des immobilisations."
+      ],
+      "forYou": {
+        "any": "Un inventaire peut être planifié pour un seul emplacement, si bien que chaque équipe ne compte que sa propre pièce.",
+        "hotel": "Créez un étage, puis chaque chambre, pour retrouver le mobilier et les appareils par chambre.",
+        "education": "Créez des blocs, des salles de classe et des laboratoires, et inventoriez le matériel par salle.",
+        "construction": "Faites de chaque chantier et de chaque cour un emplacement pour retrouver les machines là où elles travaillent."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Créer un bâtiment de trois étages avec une réserve à chacun",
+          "example": "Bureau · Lagos"
+        },
+        {
+          "for": "hotel",
+          "text": "Ajouter chaque chambre comme emplacement dans son étage et y enregistrer les appareils",
+          "example": "Hôtel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Ajouter une cour de matériel et deux chantiers comme emplacements et déplacer une grue entre eux",
+          "example": "Entrepreneur · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/bundles",
+      "question": "Qu'est-ce qu'un ensemble ?",
+      "title": "Remettre un groupe d'immobilisations ensemble, en une seule étape",
+      "rule": "On remet à quelqu'un un ordinateur portable, un écran et une station d'accueil ensemble : ils doivent donc être suivis et repris ensemble.",
+      "why": "Un ensemble est un groupe d'immobilisations remises ensemble, comme un poste de travail complet. Vous créez un ensemble, vous y ajoutez les immobilisations qui vont ensemble, et vous affectez tout l'ensemble en une seule étape avec Affecter tout l'ensemble.",
+      "steps": [
+        "Appuyez sur Nouvel ensemble et donnez-lui un nom et une description.",
+        "Ajoutez les immobilisations qui vont ensemble.",
+        "Affectez tout l'ensemble à une personne ou à un emplacement depuis les Actions de l'immobilisation.",
+        "Reprenez-le d'un seul bloc quand elle a fini."
+      ],
+      "forYou": {
+        "any": "Une seule action remet le groupe et l'enregistre sur chaque immobilisation.",
+        "services": "Créez un ensemble pour les nouveaux arrivants avec un ordinateur portable, un téléphone et un chargeur.",
+        "education": "Créez un ensemble pour un poste de laboratoire avec un ordinateur, un écran et un casque."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Affecter un ensemble poste de travail à un nouveau salarié en une seule étape",
+          "example": "Cabinet de conseil · Johannesburg"
+        },
+        {
+          "for": "education",
+          "text": "Remettre à un enseignant un ordinateur portable et un projecteur comme un seul ensemble",
+          "example": "École · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Mettre hors service un ensemble qui n'est plus utilisé et garder son historique",
+          "example": "Distributeur · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/transfers",
+      "question": "Comment fonctionnent les transferts ?",
+      "title": "Demander le déplacement d'une immobilisation, le faire approuver, l'expédier et la réceptionner à l'arrivée",
+      "rule": "Une immobilisation en transit n'appartient à personne tant que le déplacement n'est pas enregistré aux deux bouts.",
+      "why": "Un transfert est une demande de déplacer une immobilisation vers un autre emplacement. Avec une politique d'approbation, il attend un approbateur. Une fois approuvé, vous l'expédiez, et une personne de la destination la réceptionne. L'emplacement de l'immobilisation change à la réception. Un déplacement peut être annulé avant le départ. Si vos paramètres déplacent les immobilisations en une seule étape, l'immobilisation se déplace dès qu'il est approuvé.",
+      "steps": [
+        "Appuyez sur Demander le déplacement d'une immobilisation et dites où elle va et pourquoi.",
+        "Attendez l'approbation là où votre politique la demande.",
+        "Choisissez Expédier, puis Réceptionner à l'arrivée. Seule une personne de la destination peut la réceptionner.",
+        "L'emplacement de l'immobilisation change à la réception."
+      ],
+      "forYou": {
+        "any": "Vous savez où se trouve une immobilisation, y compris quand elle est sur la route.",
+        "construction": "Utilisez-le quand une machine passe d'un chantier au suivant.",
+        "retail": "Utilisez-le quand du matériel passe d'une succursale à une autre."
+      },
+      "scenarios": [
+        {
+          "for": "construction",
+          "text": "Envoyer un compresseur sur un nouveau chantier et le faire réceptionner par le chef de chantier",
+          "example": "Entrepreneur · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Déplacer une imprimante de rechange du siège vers une succursale",
+          "example": "Chaîne de magasins · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Annuler un déplacement avant le départ quand le plan change",
+          "example": "Distributeur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/fleet",
+      "question": "Que contient Flotte ?",
+      "title": "Garder avec l'immobilisation les papiers, le carburant et les trajets de chaque véhicule",
+      "rule": "Un véhicule dont la licence ou la visite technique a expiré est un risque pour le conducteur et pour l'entreprise.",
+      "why": "Un véhicule est une immobilisation avec une immatriculation, un carburant, un réservoir, une charge, des places, un chauffeur habituel et les dates d'expiration de sa visite technique et de sa licence. Vous saisissez le carburant avec les litres, le coût et le compteur kilométrique. Les kilomètres au litre sont calculés entre deux pleins complets. Vous pouvez connecter un traceur pour que ses trajets et sa position s'affichent sur le véhicule. Flotte montre les papiers expirés ou qui expirent bientôt.",
+      "steps": [
+        "Appuyez sur Ajouter un véhicule, ou sur En faire un véhicule sur la page d'une immobilisation.",
+        "Indiquez son immatriculation, son carburant, son réservoir, sa charge, ses places, son chauffeur habituel et ses dates d'expiration.",
+        "Appuyez sur Saisir le carburant à chaque plein, avec les litres, le coût, le compteur kilométrique et si vous avez rempli le réservoir.",
+        "Appuyez sur Connecter un traceur avec son identifiant chez le fournisseur et le compteur qu'il alimente."
+      ],
+      "forYou": {
+        "any": "Vous voyez les papiers qui arrivent à échéance avant qu'ils expirent, et la consommation de carburant de chaque véhicule.",
+        "wholesale": "Les camions peuvent être mis sur un plan de maintenance par kilomètres.",
+        "farming": "Les tracteurs et les pick-up sont suivis par carburant et par heures.",
+        "construction": "Les camions et les engins sont suivis avec le carburant et les papiers, et affectés à des projets."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Trouver les trois camions dont la licence expire ce mois-ci",
+          "example": "Distributeur · Onitsha"
+        },
+        {
+          "for": "any",
+          "text": "Saisir le carburant à chaque plein et voir quel véhicule consomme le plus par kilomètre",
+          "example": "Coursier · Nairobi"
+        },
+        {
+          "for": "farming",
+          "text": "Connecter un traceur à un pick-up et voir ses trajets",
+          "example": "Ferme · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/assets/telemetry",
+      "question": "Que sont les traceurs et les capteurs ?",
+      "title": "Connecter un appareil à une immobilisation et alimenter son compteur",
+      "rule": "Des relevés qui arrivent tout seuls sont plus fiables que des relevés que quelqu'un doit penser à saisir.",
+      "why": "Cette page liste les appareils connectés aux immobilisations : sur quoi se trouve chacun, quel compteur il alimente et ce qu'il a dit en dernier. La passerelle de votre organisation se connecte comme un compte de service et envoie ce que disent les appareils. Un appareil qui n'est plus utilisé est mis hors service, jamais supprimé. Ses relevés peuvent rendre un plan de maintenance échu, et l'analyse de la nuit signale un traceur devenu muet.",
+      "steps": [
+        "Connectez un traceur à un véhicule ou un capteur à une machine, en nommant le compteur qu'il alimente.",
+        "La passerelle envoie ce que dit l'appareil.",
+        "Lisez ici quand chaque appareil a parlé pour la dernière fois. Filtrez par connecté ou mis hors service.",
+        "Mettez-le hors service quand il n'est plus utilisé."
+      ],
+      "forYou": {
+        "any": "Les compteurs restent à jour sans saisie, si bien que l'entretien par compteur arrive à échéance à temps.",
+        "wholesale": "Un traceur sur un camion alimente en kilomètres son plan d'entretien.",
+        "manufacturing": "Un capteur sur une machine peut alimenter ses heures de marche."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Alimenter les kilomètres d'un camion depuis son traceur pour que sa révision arrive à échéance selon la distance",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Connecter un capteur d'heures à une presse et voir son dernier relevé",
+          "example": "Usine de plastique · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Mettre un traceur hors service après la vente du véhicule",
+          "example": "Coursier · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/work-orders",
+      "question": "Comment fonctionnent les ordres de maintenance ?",
+      "title": "Créer un ordre de réparation ou d'entretien, le suivre jusqu'au bout et noter ce qu'il a coûté",
+      "rule": "Une réparation sans trace est payée deux fois : une fois pour la faire, une fois pour savoir ce qui a été fait.",
+      "why": "Un ordre de maintenance est une demande de réparer ou d'entretenir une immobilisation. Vous dites ce qu'il faut faire, sa priorité et pour quand il le faut. Vous affectez votre propre technicien ou un prestataire extérieur et vous le planifiez. L'immobilisation apparaît en maintenance pendant les travaux. Vous ajoutez les heures et les pièces : une pièce prise en stock est sortie à son coût. Quand vous le terminez, le statut de l'immobilisation revient à ce qu'il était. Votre organisation peut demander que les travaux soient vérifiés et clôturés.",
+      "steps": [
+        "Appuyez sur Demander une maintenance, depuis cette page ou les Actions de l'immobilisation, et dites ce qu'il faut et sa priorité. Une urgence est approuvée dès sa création.",
+        "Appuyez sur Affecter et choisissez un technicien ou un prestataire. Planifier lui donne un jour.",
+        "Appuyez sur Démarrer les travaux, puis sur Ajouter des heures et Ajouter une pièce au fil des travaux.",
+        "Appuyez sur Terminer avec ce qui a été fait et l'état de l'immobilisation. Puis Vérifier et Clôturer là où votre organisation le demande."
+      ],
+      "forYou": {
+        "any": "Comptabiliser les travaux décide si des travaux terminés sont une charge ou s'ajoutent à l'immobilisation comme une remise en état, avec les mois de durée qu'ils ajoutent.",
+        "wholesale": "Les réparations des camions et des chariots élévateurs sont saisies avec les heures et les pièces, pour que vous sachiez ce que coûte chacun à faire fonctionner.",
+        "healthcare": "L'entretien du matériel est saisi avec le technicien et l'état après intervention.",
+        "manufacturing": "Remplacer un composant échange une pièce qui est elle-même une immobilisation, en gardant les deux historiques."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Créer un ordre d'urgence pour un groupe électrogène en panne et l'affecter à un prestataire extérieur",
+          "example": "Hôtel · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Ajouter des heures et une pièce prise en stock à la réparation d'un camion et voir son coût",
+          "example": "Distributeur · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Saisir une remise en état qui ajoute 12 mois à la durée d'une presse",
+          "example": "Usine de plastique · Mombasa"
+        },
+        {
+          "for": "healthcare",
+          "text": "Terminer un ordre d'entretien et fixer l'état de l'immobilisation après intervention",
+          "example": "Clinique · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/maintenance/schedules",
+      "question": "Pourquoi définir des plans de maintenance ?",
+      "title": "Créer l'entretien selon la date ou l'usage, avant que quelque chose ne casse",
+      "rule": "Un entretien régulier coûte moins cher qu'une panne.",
+      "why": "Un plan crée un ordre de maintenance tous les tant de jours, ou toutes les tant d'heures de marche ou de kilomètres sur un compteur. Vous dites ce qui est fait, combien de jours à l'avance créer l'ordre, sa priorité et la date de la dernière fois. Les ordres échus par date sont créés chaque matin. Un relevé qui rend un plan par compteur échu crée son ordre. Terminer l'ordre fait avancer le plan. Vous pouvez mettre un plan en pause, le relancer ou l'arrêter.",
+      "steps": [
+        "Ouvrez l'immobilisation et appuyez sur Nouveau plan dans son onglet maintenance.",
+        "Choisissez Par date ou Par compteur et dites ce qui est fait.",
+        "Fixez combien de jours à l'avance créer l'ordre, sa priorité et la date de la dernière fois.",
+        "Saisissez les relevés de compteur avec Saisir un relevé de compteur. Créer l'ordre maintenant crée un ordre avant sa date."
+      ],
+      "forYou": {
+        "any": "Pour un plan par compteur, la date d'échéance est calculée d'après les relevés des 30 derniers jours.",
+        "wholesale": "Faites réviser les camions tous les 10 000 kilomètres, pas selon le calendrier.",
+        "manufacturing": "Faites réviser les machines selon leurs heures de marche.",
+        "property": "Faites réviser les ascenseurs et les groupes électrogènes par date."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Créer une révision tous les 10 000 kilomètres pour chaque camion",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Créer un ordre de révision annuel pour chaque ascenseur 30 jours à l'avance",
+          "example": "Gestionnaire immobilier · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Réviser une presse toutes les 500 heures de marche et saisir les relevés chaque jour",
+          "example": "Usine de plastique · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/damage",
+      "question": "Comment fonctionne le signalement des dommages ?",
+      "title": "Dire ce qui ne va pas sur une immobilisation, et décider de ce qu'on fait",
+      "rule": "Un dommage que personne ne signale s'aggrave et n'est jamais réclamé.",
+      "why": "Toute personne qui peut voir une immobilisation peut signaler un dommage et dire sa gravité. Un dommage élevé ou critique peut marquer l'immobilisation et ouvrir un ordre de réparation, selon vos paramètres. Ici, vous ouvrez un ordre de travail pour le réparer, vous le marquez comme résolu ou vous l'écartez. Terminer l'ordre de réparation résout le signalement.",
+      "steps": [
+        "Choisissez Signaler un dommage dans les Actions de l'immobilisation et dites ce qui ne va pas et sa gravité.",
+        "Appuyez sur Signaler le dommage.",
+        "Traitez-le dans Dommages : ouvrez un ordre de travail, Marquer comme résolu, ou Écarter.",
+        "Terminer l'ordre de réparation résout le signalement."
+      ],
+      "forYou": {
+        "any": "Le personnel n'a pas besoin d'accès à la maintenance pour dire que quelque chose est cassé.",
+        "hotel": "Le service du ménage peut signaler le mobilier et les appareils abîmés chambre par chambre.",
+        "education": "Les enseignants peuvent signaler le matériel cassé dans une salle de classe."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Signaler une tête de lit fissurée dans une chambre et ouvrir un ordre de réparation",
+          "example": "Hôtel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Signaler un projecteur cassé et voir l'ordre de réparation s'ouvrir tout seul",
+          "example": "École · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Écarter avec une note un signalement fait par erreur",
+          "example": "Bureau · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/warranties",
+      "question": "Pourquoi suivre les garanties ?",
+      "title": "Voir ce qui est sous garantie et ce qui est sur le point de se terminer",
+      "rule": "Une garantie est de l'argent que vous pouvez réclamer, seulement si vous savez qu'elle existe et qu'elle n'a pas expiré.",
+      "why": "Une garantie note le prestataire, ce qu'elle couvre et les dates, pour une immobilisation. Cette page montre où en est chacune, et vous pouvez filtrer celles qui se terminent sous 30 ou 90 jours. Les rappels de fin de garantie viennent de vos règles de notification, trente jours avant par défaut.",
+      "steps": [
+        "Choisissez Ajouter une garantie dans les Actions de l'immobilisation. Indiquez le prestataire, ce qu'elle couvre et les dates.",
+        "Appuyez sur Ajouter la garantie.",
+        "Ouvrez Garanties pour voir où en est chacune.",
+        "Filtrez celles qui se terminent sous 30 ou 90 jours."
+      ],
+      "forYou": {
+        "any": "Vous apprenez qu'une garantie se termine à temps pour réclamer un défaut.",
+        "retail": "Vérifiez le matériel d'une succursale avant de payer une réparation.",
+        "healthcare": "Suivez les garanties du matériel à côté des contrats d'entretien."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Filtrer les garanties qui se terminent dans 30 jours et réclamer d'abord les défauts ouverts",
+          "example": "Clinique · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Vérifier si un congélateur en panne est encore sous garantie avant de payer la réparation",
+          "example": "Supermarché · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ajouter une garantie de deux ans à un ordinateur portable le jour de sa réception",
+          "example": "Agence · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/contracts",
+      "question": "Comment fonctionnent les contrats d'entretien ?",
+      "title": "Noter qui entretient quoi, et quand le contrat se termine",
+      "rule": "Un contrat d'entretien ne vaut que ce qu'il couvre : vous devez donc savoir quelles immobilisations y figurent.",
+      "why": "Un contrat d'entretien est un accord avec un prestataire pour entretenir des immobilisations. Vous appuyez sur Nouveau contrat, puis vous l'ouvrez et vous y ajoutez les immobilisations qu'il couvre. Les rappels de fin de contrat viennent de vos règles de notification.",
+      "steps": [
+        "Appuyez sur Nouveau contrat dans Contrats d'entretien.",
+        "Ouvrez-le et ajoutez les immobilisations qu'il couvre.",
+        "Surveillez les contrats qui se terminent pour les renouveler à temps.",
+        "Regardez la page d'une immobilisation pour voir ce qui la couvre."
+      ],
+      "forYou": {
+        "any": "Vous voyez tout de suite si une immobilisation est sous contrat avant de créer une réparation.",
+        "healthcare": "Les contrats d'entretien du matériel peuvent couvrir de nombreuses immobilisations dans une pièce.",
+        "property": "Les ascenseurs, les groupes électrogènes et la climatisation sont sous des contrats que vous pouvez renouveler à temps."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Ajouter tous les ascenseurs d'un bâtiment à un seul contrat d'entretien",
+          "example": "Gestionnaire immobilier · Lagos"
+        },
+        {
+          "for": "healthcare",
+          "text": "Vérifier si un appareil de radiologie est couvert avant de commander une réparation",
+          "example": "Clinique · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Renouveler un contrat avant sa date de fin après le rappel",
+          "example": "Bureau · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/construction",
+      "question": "Que sont les Immobilisations en cours ?",
+      "title": "Rassembler le coût d'une immobilisation que vous construisez, puis la mettre en exploitation",
+      "rule": "Une immobilisation que vous construisez a un coût réparti sur de nombreuses factures et sorties de stock. Il vous faut tout.",
+      "why": "Une immobilisation en cours rassemble le stock, les factures fournisseur et le travail qui y entrent. Le stock qui lui est sorti est pris à son coût. Une facture fournisseur comptabilisée fait passer son montant des achats à l'immobilisation. Un composant peut être ajouté là où une pièce doit avoir sa propre durée. Elle n'est jamais amortie avant sa mise en exploitation. Les ordres de maintenance qui la concernent et ce qu'un ordre de fabrication produit pour elle sont rassemblés dans son coût.",
+      "steps": [
+        "Appuyez sur Démarrer une immobilisation et dites ce qui est construit, sa catégorie et où.",
+        "Appuyez sur Sortir du stock pour elle pour les matériaux qu'elle utilise.",
+        "Appuyez sur Rattacher une facture fournisseur pour une facture comptabilisée qui lui appartient, et sur Ajouter un composant pour chaque pièce ayant sa propre durée.",
+        "Appuyez sur Mettre en exploitation avec le jour de sa mise en service."
+      ],
+      "forYou": {
+        "any": "Le coût final comprend tout ce qui y est entré, si bien que son amortissement est juste dès le premier jour.",
+        "construction": "Utilisez-le pour un bâtiment, une cour ou un engin que vous construisez pour vous-même.",
+        "manufacturing": "Utilisez-le pour une machine ou une ligne que vous construisez vous-même, avec des ordres de fabrication qui produisent des pièces pour elle.",
+        "property": "Utilisez-le pour une rénovation ou un aménagement que vous immobilisez."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rassembler le ciment, les factures et la main-d'œuvre dans un bureau de chantier que vous construisez pour vous-même, puis le mettre en exploitation",
+          "example": "Entrepreneur · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Construire une ligne de conditionnement, rassembler les factures fournisseur et la mettre en exploitation le jour de son démarrage",
+          "example": "Transformateur agroalimentaire · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Rassembler le coût d'un aménagement et ajouter son ascenseur comme composant avec sa propre durée",
+          "example": "Propriétaire immobilier · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/acquisition",
+      "question": "Comment mettre des marchandises en service ?",
+      "title": "Transformer des marchandises reçues ou du stock en immobilisations à leur coût",
+      "rule": "Ce que vous achetez pour l'utiliser doit figurer dans la comptabilité comme une immobilisation, pas comme du stock ni comme une charge.",
+      "why": "Mise en service liste les marchandises reçues qui restent à mettre en service. Pour chaque ligne, vous indiquez le nombre d'unités, et une ligne apparaît pour chacune : son numéro de série, son étiquette, son emplacement, son responsable et son état. Chaque unité devient une immobilisation avec sa part du coût, et le coût passe dans les immobilisations de la comptabilité. Vous pouvez mettre trois unités sur dix en service et en laisser sept en stock. Une immobilisation qui coûte moins que votre seuil d'immobilisation est passée en charges : suivie, jamais amortie.",
+      "steps": [
+        "Ouvrez Mise en service et lisez les marchandises reçues qui restent à mettre en service.",
+        "Choisissez Mettre en service sur la ligne de réception, ou Mettre du stock en service pour des marchandises déjà en rayon.",
+        "Indiquez le nombre d'unités, puis remplissez pour chacune son numéro de série, son étiquette, son emplacement, son responsable et son état.",
+        "Appuyez sur Mettre en service."
+      ],
+      "forYou": {
+        "any": "La page d'une immobilisation permet de remonter à sa réception de marchandises, à la commande, au fournisseur et à la facture.",
+        "retail": "Achetez dix caisses et mettez chacune en service avec sa succursale.",
+        "services": "Achetez des ordinateurs portables et mettez chacun en service avec la personne qui le reçoit.",
+        "manufacturing": "Achetez des machines et mettez-les en service par ligne."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Recevoir dix ordinateurs portables et mettre chacun en service avec le nom d'une personne et son numéro de série",
+          "example": "Agence · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Mettre trois chaises sur dix reçues en service et en laisser sept en stock",
+          "example": "Bureau · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Mettre de nouveaux scanners en service dans trois succursales en une seule fois",
+          "example": "Chaîne de magasins · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/depreciation",
+      "question": "À quoi sert l'amortissement ?",
+      "title": "Calculer ce que chaque immobilisation a perdu en valeur ce mois-ci et comptabiliser une écriture",
+      "rule": "Le matériel s'use. Votre comptabilité doit le montrer perdre de la valeur au fil de sa durée.",
+      "why": "L'amortissement répartit le coût d'une immobilisation sur sa durée d'utilité. Un calcul établit la perte de chaque immobilisation pour un mois : sa valeur avant, le montant et sa valeur après, sous forme de brouillon avec une ligne par immobilisation. Une personne autre que celle qui a lancé le calcul l'examine là où vos paramètres le demandent. La comptabilisation produit une écriture équilibrée datée du dernier jour du mois et baisse la valeur de chaque immobilisation. Les mois se traitent dans l'ordre.",
+      "steps": [
+        "Appuyez sur Lancer un calcul, choisissez le mois et appuyez sur Lancer le calcul.",
+        "Attendez la fin du calcul. Il devient un brouillon avec une ligne par immobilisation.",
+        "Appuyez sur Examiner.",
+        "Appuyez sur Comptabiliser au grand livre."
+      ],
+      "forYou": {
+        "any": "Si des immobilisations ont changé après le lancement du calcul, il est refusé. Appuyez sur Annuler le calcul et lancez-le de nouveau. Vos paramètres peuvent lancer le calcul chaque mois tout seuls.",
+        "manufacturing": "Les machines suivent la méthode et la durée de leur classe, si bien que chaque ligne est calculée selon les mêmes règles.",
+        "services": "Les ordinateurs portables et les téléphones perdent de la valeur dans le même calcul que le reste."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Lancer le calcul du mois, l'examiner et comptabiliser une écriture",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Annuler un calcul après l'enregistrement d'une nouvelle immobilisation et le lancer de nouveau",
+          "example": "Agence · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Examiner un brouillon où une ligne est bien plus grande que les autres et trouver l'immobilisation qui a été réévaluée",
+          "example": "Usine de plastique · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/valuations",
+      "question": "Qu'est-ce qu'une réévaluation ?",
+      "title": "Noter qu'une immobilisation vaut plus ou moins que ne le dit la comptabilité",
+      "rule": "Si une immobilisation vaut moins que ne le disent vos comptes, ou plus, la comptabilité doit le dire, une fois que quelqu'un l'a approuvé.",
+      "why": "Une réévaluation note une nouvelle valeur pour une immobilisation. Le type peut être réévaluation, dépréciation ou ajustement, avec la raison. Avec une politique d'approbation, elle attend un approbateur. Une fois approuvée, la différence est comptabilisée. L'amortissement du mois suivant est calculé à partir de la nouvelle valeur.",
+      "steps": [
+        "Appuyez sur Réévaluer ou déprécier une immobilisation, ou utilisez l'onglet Valeur de l'immobilisation.",
+        "Choisissez le type, donnez sa nouvelle valeur et la raison. La raison peut être mise en forme et mentionner un collègue.",
+        "Appuyez sur Demander la réévaluation.",
+        "Elle est approuvée par l'approbateur, ou tout de suite là où il n'y a pas de politique, et comptabilisée."
+      ],
+      "forYou": {
+        "any": "La raison est conservée avec la réévaluation, si bien que chacun peut voir pourquoi le chiffre a bougé.",
+        "property": "Saisissez la réévaluation d'un bâtiment.",
+        "manufacturing": "Saisissez la dépréciation d'une machine qui n'est plus utilisée."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Relever la valeur d'un bâtiment après une expertise indépendante et comptabiliser la différence",
+          "example": "Propriétaire immobilier · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Déprécier une machine endommagée par un incendie et comptabiliser la perte",
+          "example": "Usine · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ajuster une valeur jugée erronée après un inventaire",
+          "example": "Distributeur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/insurance",
+      "question": "Comment fonctionne l'assurance des immobilisations ?",
+      "title": "Enregistrer une police, y placer des immobilisations et suivre un sinistre jusqu'au règlement",
+      "rule": "Une perte non assurée sort de votre poche. Un sinistre déclaré sans justificatifs est lent à traiter.",
+      "why": "Une police note l'assureur, le numéro de police, la couverture, la prime, les dates et la franchise. Vous y placez chaque immobilisation qu'elle couvre. Un sinistre commence par ce qui s'est passé et pour combien, et passe par transmis, en examen, approuvé, réglé et clos. Vous ajoutez le numéro de sinistre de l'assureur au moment de l'examen et le paiement au règlement. L'argent d'un sinistre réglé est enregistré comme un reçu dans Finances. Un rappel part trente jours avant l'expiration d'une police.",
+      "steps": [
+        "Appuyez sur Enregistrer une police et donnez ses détails.",
+        "Ouvrez la police et appuyez sur Ajouter une immobilisation à cette police pour chaque immobilisation qu'elle couvre.",
+        "Appuyez sur Ouvrir un sinistre quand quelque chose arrive, avec quoi et pour combien.",
+        "Appuyez sur Faire avancer au fil du dossier."
+      ],
+      "forYou": {
+        "any": "Une immobilisation perdue ou volée peut mentionner une demande aux assureurs, si bien que les papiers sont au même endroit.",
+        "wholesale": "Placez les véhicules et le matériel de manutention sur une police et déclarez les dommages d'accident.",
+        "property": "Placez les ascenseurs, les groupes électrogènes et les agencements sur la police d'un bâtiment."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Placer tous les camions sur une police flotte et ouvrir un sinistre après un accident",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Enregistrer la police d'un bâtiment avec sa franchise et sa date d'expiration",
+          "example": "Gestionnaire immobilier · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Faire passer un sinistre à réglé et enregistrer le paiement",
+          "example": "Agence · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/budgets",
+      "question": "Pourquoi fixer des budgets d'investissement ?",
+      "title": "Décider de ce qui peut être dépensé en nouvelles immobilisations chaque année, par catégorie",
+      "rule": "Si vous ne fixez pas de limite à ce que vous dépensez en matériel, vous ne le découvrez qu'une fois l'argent parti.",
+      "why": "Un budget d'investissement est ce qui peut être dépensé en nouvelles immobilisations sur une année, par catégorie. Cette page le place à côté de ce qui a été acquis, de ce qui reste, de la part utilisée, de ce que coûterait le remplacement des immobilisations qui arrivent en fin de vie, et du propre budget de la finance. Choisissez l'année et appuyez sur Définir un budget.",
+      "steps": [
+        "Choisissez l'année.",
+        "Appuyez sur Définir un budget et donnez un montant pour une catégorie.",
+        "Lisez le tableau : Budget, Acquis, Restant, Utilisé, À remplacer et Budget de la finance.",
+        "Revenez-y à mesure que des immobilisations sont mises en service."
+      ],
+      "forYou": {
+        "any": "Vous voyez quelle part du budget de matériel est utilisée, et ce qu'ajouterait le remplacement des immobilisations les plus anciennes.",
+        "wholesale": "Budgétez chaque année les camions et le matériel de manutention.",
+        "healthcare": "Budgétez le matériel par catégorie."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Fixer le budget de matériel informatique de l'an prochain et le voir se remplir à mesure que des ordinateurs portables sont mis en service",
+          "example": "Agence · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Comparer le budget des véhicules avec ce que coûterait le remplacement des camions les plus anciens",
+          "example": "Distributeur · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Vérifier ce qui reste du budget de mobilier avant l'aménagement d'un bureau",
+          "example": "Bureau · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/replacement",
+      "question": "Qu'est-ce que le plan de remplacement ?",
+      "title": "Voir quelles immobilisations justifient le mieux un remplacement, et ce que cela coûterait",
+      "rule": "Remplacer une immobilisation trop tard coûte en réparations et en temps d'arrêt. La remplacer trop tôt gaspille de l'argent.",
+      "why": "Chaque immobilisation reçoit une note sur 100 selon son âge par rapport à sa durée d'utilité, ce que son entretien a coûté, le temps hors service, son état, sa garantie et sa valeur comptable. Celles qui atteignent ou dépassent le seuil de votre organisation sont recommandées. La page montre les raisons et le coût de leur remplacement, par année. Vous pouvez afficher toutes les immobilisations évaluées.",
+      "steps": [
+        "Ouvrez Plan de remplacement et lisez combien sont recommandées.",
+        "Lisez la note de chaque immobilisation et pourquoi.",
+        "Lisez ce que coûte leur remplacement : celles qui ont déjà dépassé leur durée, puis année par année.",
+        "Cochez Afficher toutes les immobilisations évaluées pour voir les autres."
+      ],
+      "forYou": {
+        "any": "C'est un guide avec des raisons, pas un verdict. C'est vous qui décidez.",
+        "wholesale": "Trouvez les camions qui coûtent plus cher à faire rouler qu'ils ne valent.",
+        "manufacturing": "Trouvez les machines qui passent plus de temps à l'arrêt qu'au travail."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Trouver les camionnettes dont la réparation coûte cher et planifier leur remplacement sur deux ans",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Lire les raisons derrière la note d'une immobilisation avant d'approuver un achat",
+          "example": "Bureau · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Voir ce que coûterait année par année le remplacement des presses les plus anciennes",
+          "example": "Usine de plastique · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/verification",
+      "question": "Comment fonctionnent les inventaires ?",
+      "title": "Vérifier que les immobilisations sont là où le registre le dit, à la main ou par scan",
+      "rule": "Un registre que personne ne vérifie s'éloigne de la réalité.",
+      "why": "Un inventaire est planifié pour une implantation, un emplacement, une catégorie ou une classe. Les immobilisations que le registre attend à cet endroit sont listées. Vous saisissez ce qui a été trouvé pour chaque immobilisation, ou vous scannez leurs étiquettes. Trouvée là où elle devrait être, elle est vérifiée ; trouvée ailleurs, elle est déplacée. Vous marquez le reste comme manquant, puis vous traitez chaque écart : corriger le registre, la déclarer manquante, signaler un dommage, ou l'accepter. L'inventaire ne se clôture que lorsque plus rien n'est en attente.",
+      "steps": [
+        "Appuyez sur Planifier un inventaire et choisissez ce qu'il faut compter.",
+        "Appuyez sur Commencer le comptage.",
+        "Saisissez ce qui a été trouvé, ou scannez les étiquettes.",
+        "Appuyez sur Marquer le reste comme manquant, traitez chaque écart et clôturez l'inventaire."
+      ],
+      "forYou": {
+        "any": "Les constats venus du téléphone attendent dans Constats sur le terrain. Accepter corrige le registre ; Mettre de côté le laisse tel quel.",
+        "hotel": "Inventoriez chaque étage séparément.",
+        "education": "Inventoriez chaque salle de classe et chaque laboratoire.",
+        "retail": "Inventoriez chaque succursale."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Inventorier le mobilier étage par étage le premier lundi du trimestre",
+          "example": "Hôtel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Scanner tous les ordinateurs d'un laboratoire et marquer le reste comme manquant",
+          "example": "École · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Inventorier le matériel de chaque succursale et déclarer deux scanners manquants",
+          "example": "Chaîne de magasins · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Clôturer un inventaire après avoir traité chaque écart",
+          "example": "Bureau · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/utilisation",
+      "question": "Que montre Utilisation ?",
+      "title": "Voir combien chaque immobilisation a servi sur un compteur, et pendant combien de temps elle est restée hors service",
+      "rule": "Une immobilisation à l'arrêt coûte de l'argent. Une immobilisation trop sollicitée s'use plus vite.",
+      "why": "Utilisation montre ce que chaque immobilisation dotée d'un compteur a utilisé sur les 30, 90 ou 180 derniers jours, d'après ses relevés, et la part de la période pendant laquelle elle était disponible. Le dernier relevé et le temps hors service sont affichés.",
+      "steps": [
+        "Choisissez le compteur et la période.",
+        "Lisez l'usage de chaque immobilisation, son dernier relevé et son temps hors service.",
+        "Saisissez des relevés depuis la page d'une immobilisation s'il en manque.",
+        "Servez-vous de ce que vous constatez pour décider où déplacer, réparer ou mettre hors service."
+      ],
+      "forYou": {
+        "any": "Les immobilisations sans relevé sur ce compteur ne s'affichent pas : saisissez d'abord des relevés.",
+        "wholesale": "Comparez les kilomètres de chaque camion.",
+        "construction": "Comparez les heures de machine d'un chantier à l'autre."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Comparer les kilomètres parcourus par chaque camion sur 90 jours et faire tourner les plus sollicités",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Trouver une pelleteuse qui a peu d'heures et la déplacer là où on en a besoin",
+          "example": "Entrepreneur · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Trouver une immobilisation hors service la moitié de la période et décider de la garder ou non",
+          "example": "Bureau · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/floor",
+      "question": "Que sont les constats sur le terrain ?",
+      "title": "Examiner ce que le téléphone a envoyé du terrain",
+      "rule": "Le registre n'est jamais modifié en silence. Les personnes qui inventorient avec le téléphone envoient des constats, et quelqu'un les accepte.",
+      "why": "Les constats sur le terrain sont ce qu'a envoyé l'application sur téléphone : confirmations, relevés et signalements de dommages. Une confirmation qui diffère du registre attend ici d'être acceptée, ce qui corrige le registre, ou mise de côté. Chacun montre l'immobilisation, ce qui a été envoyé, qui l'a envoyé et qui a décidé.",
+      "steps": [
+        "Ouvrez Constats sur le terrain et filtrez par statut ou par type.",
+        "Lisez ce qui a été envoyé en regard du registre.",
+        "Choisissez Accepter pour corriger le registre, ou Mettre de côté.",
+        "Voyez qui a décidé."
+      ],
+      "forYou": {
+        "any": "Le registre ne change que lorsqu'une personne le décide.",
+        "hotel": "Le service du ménage compte les chambres sur le téléphone et vous examinez les écarts.",
+        "construction": "Le personnel de chantier confirme les machines et signale les relevés."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Accepter un constat disant qu'une chaise est dans une autre chambre et laisser le registre la déplacer",
+          "example": "Hôtel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Mettre de côté un constat envoyé du mauvais chantier",
+          "example": "Entrepreneur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Accepter un relevé de compteur envoyé depuis le téléphone",
+          "example": "Distributeur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/returns",
+      "question": "Comment fonctionnent les restitutions des partants ?",
+      "title": "Lister tout ce que détient une personne qui part et reprendre chaque article",
+      "rule": "Quand quelqu'un part, l'entreprise ne devrait pas avoir à lui courir après pour un ordinateur portable.",
+      "why": "Une liste de contrôle s'ouvre toute seule quand un membre du personnel qui détient des immobilisations est marqué comme partant sous Personnel. Vous pouvez aussi en ouvrir une à la main. Reprenez chaque immobilisation à mesure qu'elle revient. Pour une qui ne revient pas, déclarez-la non restituée, ou choisissez Ne pas le réclamer, avec une raison. Clôturez la liste de contrôle quand plus rien n'est à rendre.",
+      "steps": [
+        "Une liste de contrôle s'ouvre quand un membre du personnel est marqué comme partant, ou appuyez sur Ouvrir une liste de contrôle.",
+        "Appuyez sur Reprendre sur chaque immobilisation à mesure qu'elle revient.",
+        "Choisissez Non restitué : le déclarer, ou Ne pas le réclamer, avec une raison.",
+        "Appuyez sur Clôturer la liste de contrôle."
+      ],
+      "forYou": {
+        "any": "Vous savez le dernier jour ce qui a été rendu et ce qui ne l'a pas été.",
+        "services": "Reprenez les ordinateurs portables, les téléphones et les cartes d'accès.",
+        "retail": "Reprenez les clés de caisse et les terminaux portables."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Reprendre un ordinateur portable, un téléphone et un chargeur et clôturer la liste de contrôle",
+          "example": "Agence · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Déclarer un ordinateur portable non restitué et le laisser passer en perte",
+          "example": "Bureau · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Reprendre un scanner portable à un caissier qui part",
+          "example": "Chaîne de magasins · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/losses",
+      "question": "Comment déclarer une immobilisation perdue ?",
+      "title": "Marquer une immobilisation comme manquante, consigner l'enquête et la terminer en retrouvée ou passée en perte",
+      "rule": "Une perte demande une trace : quand, où, et ce qui a été fait.",
+      "why": "Une déclaration dit quand c'est arrivé, où l'immobilisation a été vue pour la dernière fois et le numéro du procès-verbal de police, s'il y en a un. Vous consignez l'enquête à mesure que vous en apprenez davantage. Vous la résolvez en retrouvée, ou passée en perte. Une perte passée en perte peut mentionner une demande aux assureurs. Retirer annule une déclaration faite par erreur.",
+      "steps": [
+        "Appuyez sur Déclarer une immobilisation perdue ou volée et donnez les détails.",
+        "Appuyez sur Consigner l'enquête à mesure que vous en apprenez davantage.",
+        "Appuyez sur Résoudre et choisissez retrouvée ou passée en perte.",
+        "Appuyez sur Résoudre la déclaration."
+      ],
+      "forYou": {
+        "any": "Une immobilisation passée en perte quitte le registre, la perte restant enregistrée.",
+        "wholesale": "Déclarez un chariot élévateur volé et mentionnez la demande aux assureurs."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Déclarer un ordinateur portable volé avec un numéro de procès-verbal de police",
+          "example": "Agence · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Résoudre la disparition d'un transpalette comme retrouvé dans un autre entrepôt",
+          "example": "Distributeur · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Retirer une déclaration faite sur la mauvaise immobilisation",
+          "example": "Bureau · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/reinstatements",
+      "question": "Qu'est-ce qu'une remise en service ?",
+      "title": "Remettre en service une immobilisation mise hors service, avec approbation",
+      "rule": "Remettre quelque chose en service doit être une décision, pas une modification.",
+      "why": "Une immobilisation mise hors service, ou en attente de cession, ne reprend du service que par une remise en service approuvée. Vous la demandez depuis l'onglet Valeur de l'immobilisation et elle est approuvée. Une immobilisation qui a été cédée ou passée en perte ne revient pas. Une remise en service peut être annulée.",
+      "steps": [
+        "Ouvrez l'onglet Valeur de l'immobilisation et appuyez sur Remettre en service.",
+        "Dites pourquoi et sous quel statut elle revient.",
+        "Attendez l'approbateur.",
+        "Voyez ici chaque demande."
+      ],
+      "forYou": {
+        "any": "La raison et la décision restent sur l'immobilisation.",
+        "manufacturing": "Remettez en service une machine stockée pour une saison chargée."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Remettre en service une presse stockée pour une grosse commande",
+          "example": "Usine de plastique · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Annuler une remise en service demandée pour la mauvaise immobilisation",
+          "example": "Bureau · Nairobi"
+        },
+        {
+          "for": "services",
+          "text": "Remettre en service un ordinateur portable de rechange après une réparation",
+          "example": "Agence · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/disposals",
+      "question": "Comment fonctionnent les cessions ?",
+      "title": "Vendre, mettre au rebut ou donner une immobilisation, avec approbation, et comptabiliser le gain ou la perte",
+      "rule": "Vendre une immobilisation moins que sa valeur comptable est une perte, et plus est un gain. La comptabilité doit montrer lequel.",
+      "why": "Une cession note comment et pourquoi une immobilisation sort : vente, mise au rebut, don, retour, etc., et ce que vous comptez en tirer. L'immobilisation apparaît en attente de cession. Une inspection peut être consignée d'abord là où vos paramètres le demandent. Une fois approuvée, vous l'exécutez avec ce qu'elle a rapporté, et le gain ou la perte est comptabilisé. Une cession peut être annulée avant d'être exécutée.",
+      "steps": [
+        "Appuyez sur Céder une immobilisation, ou sur Céder dans l'onglet Valeur de l'immobilisation.",
+        "Choisissez comment et pourquoi, et dites ce que vous comptez en tirer.",
+        "Consignez l'inspection si vos paramètres en demandent une.",
+        "Appuyez sur Exécuter, avec ce qu'elle a rapporté."
+      ],
+      "forYou": {
+        "any": "Une immobilisation peut aussi être remise en stock comme Occasion, avec une qualité, pour être revendue.",
+        "retail": "Vendez du vieux matériel et voyez le gain ou la perte.",
+        "wholesale": "Vendez un camion hors service et notez ce qu'il a rapporté."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Vendre un camion hors service moins que sa valeur comptable et comptabiliser la perte",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Mettre au rebut une imprimante cassée et noter qu'elle n'a rien rapporté",
+          "example": "Bureau · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Remettre une perceuse d'occasion en stock comme Occasion, qualité B",
+          "example": "Entrepreneur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/ask",
+      "question": "Comment fonctionne Interroger le registre ?",
+      "title": "Poser une question avec des mots et obtenir une réponse tirée de votre propre registre",
+      "rule": "Tout le monde ne sait pas quel rapport contient la réponse.",
+      "why": "Vous saisissez une question, par exemple quelles garanties se terminent dans les 60 prochains jours. Le fournisseur d'IA de votre organisation choisit seulement à quelle question le registre répond. Il ne voit jamais vos immobilisations. La réponse est calculée comme si c'était vous, dans les limites de ce que vous pouvez voir. Si aucun fournisseur n'est configuré, un administrateur en choisit un dans Intégrations.",
+      "steps": [
+        "Saisissez une question.",
+        "Lisez la réponse.",
+        "Ouvrez Ce que le registre a trouvé pour le détail.",
+        "Voyez à quelle question le registre a répondu."
+      ],
+      "forYou": {
+        "any": "Vous obtenez une réponse dans le cadre de vos propres autorisations et de vos implantations.",
+        "healthcare": "Demandez quel matériel n'a pas de contrat d'entretien."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Demander quelles garanties se terminent dans les 60 prochains jours",
+          "example": "Clinique · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Demander quelles immobilisations sont manquantes",
+          "example": "Bureau · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Demander combien a été budgété pour de nouvelles immobilisations et combien est dépensé",
+          "example": "Distributeur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/predictions",
+      "question": "Que montrent les prédictions ?",
+      "title": "Voir quelles immobilisations risquent le plus de tomber en panne, et quand les ordres arrivent à échéance",
+      "rule": "Se préparer à l'avance à une panne coûte moins cher que d'y réagir.",
+      "why": "Les prédictions regardent ce que le registre contient déjà. Elles classent les immobilisations les plus susceptibles de tomber en panne avec les raisons et la date prévue de la prochaine panne, montrent quand les ordres basés sur un compteur arrivent à échéance au rythme où avancent les compteurs, et montrent ce que coûtera année par année le remplacement des immobilisations vieillissantes, face aux budgets d'investissement. Chacune est une règle empirique avec ses raisons : une date pour planifier, jamais une promesse.",
+      "steps": [
+        "Lisez Les plus susceptibles de tomber en panne, avec les raisons et la date prévue.",
+        "Cochez Afficher aussi le risque faible pour voir le reste.",
+        "Lisez quand les ordres basés sur un compteur arrivent à échéance.",
+        "Lisez le coût du remplacement des immobilisations vieillissantes, par année."
+      ],
+      "forYou": {
+        "any": "Une date pour planifier, jamais une promesse.",
+        "wholesale": "Planifiez l'entretien des camions avant la haute saison.",
+        "manufacturing": "Planifiez le temps d'arrêt des machines avant une panne."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Réviser les camions les plus susceptibles de tomber en panne avant la haute saison",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Planifier le temps d'arrêt d'une presse qui tombe en panne tous les 90 jours environ",
+          "example": "Usine de plastique · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Voir quand les ordres basés sur un compteur arriveront à échéance le mois prochain",
+          "example": "Coursier · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/anomalies",
+      "question": "Que sont les anomalies ?",
+      "title": "Voir ce que l'analyse de la nuit a trouvé qui mérite un coup d'œil",
+      "rule": "Un problème repéré tôt coûte moins cher qu'un problème repéré tard.",
+      "why": "Une analyse de nuit trouve des choses comme une immobilisation déplacée trop souvent, des coûts hors norme, un inventaire en désaccord, un compteur qui a fait un bond, un traceur devenu muet ou plus de carburant que n'en contient un réservoir. Un constat reste jusqu'à ce que quelqu'un l'écarte (le registre est juste) ou le résolve (quelque chose a été fait). Vous pouvez lancer l'analyse maintenant.",
+      "steps": [
+        "Ouvrez Anomalies et filtrez par statut ou par type.",
+        "Lisez le constat, sa gravité et le détail.",
+        "Choisissez Consigner ce qui a été fait, ou Mettre de côté : le registre est juste.",
+        "Appuyez sur Analyser maintenant pour lancer l'analyse."
+      ],
+      "forYou": {
+        "any": "Vous voyez des choses étranges que vous n'auriez pas cherchées.",
+        "wholesale": "Un plein de carburant plus grand que le réservoir est signalé.",
+        "construction": "Une machine déplacée de nombreuses fois est signalée."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Vérifier un plein de carburant signalé comme plus grand que ce que contient le réservoir",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Regarder une machine déplacée quatre fois en une semaine",
+          "example": "Entrepreneur · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Mettre de côté un constat après avoir vérifié que le registre est juste",
+          "example": "Bureau · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/documents",
+      "question": "Que sont les documents lus ?",
+      "title": "Faire lire une facture, une garantie ou un certificat d'assurance dans des champs",
+      "rule": "Saisir à la main les détails d'un papier est lent et sujet aux erreurs.",
+      "why": "Une facture, une garantie ou un certificat d'assurance est lu dans des champs par le fournisseur d'IA de votre organisation. Ce qui a été lu n'est que proposé tant que quelqu'un ne l'a pas vérifié et accepté, ou rejeté. Vous collez le texte d'un document et vous voyez ce qu'il dit.",
+      "steps": [
+        "Collez le texte d'un document.",
+        "Lisez ce qui a été lu.",
+        "Choisissez Examiner et accepter, ou Rejeter.",
+        "Filtrez par statut ou par type."
+      ],
+      "forYou": {
+        "any": "Rien n'est enregistré tant qu'une personne ne l'a pas accepté.",
+        "healthcare": "Faites lire dans des champs le certificat de garantie d'un équipement.",
+        "property": "Faites lire un certificat d'assurance dans une police."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Coller une garantie et accepter ce qui a été lu",
+          "example": "Bureau · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Lire un certificat d'assurance et corriger la date de fin avant d'accepter",
+          "example": "Gestionnaire immobilier · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Rejeter un document lu qui vient du mauvais fournisseur",
+          "example": "Distributeur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/photo-checks",
+      "question": "Que sont les vérifications de photos ?",
+      "title": "Vérifier qu'une photo d'inventaire est exploitable et n'est pas une copie",
+      "rule": "Une photo prise lors d'un inventaire ne prouve quelque chose que si elle est nette et si elle appartient à cette immobilisation.",
+      "why": "La page vérifie qu'une image est assez grande, nette, ni trop sombre ni délavée, et qu'elle n'est pas la copie d'une image déjà envoyée pour une autre immobilisation. Rien n'est modifié sur l'immobilisation. Les photos envoyées depuis le terrain sont vérifiées à mesure qu'elles arrivent, et celles qui demandent un second regard sont listées.",
+      "steps": [
+        "Saisissez le numéro de l'immobilisation et choisissez la photo.",
+        "Lisez le verdict.",
+        "Si elle correspond à une image envoyée pour une autre immobilisation, on vous dit laquelle.",
+        "Filtrez par verdict."
+      ],
+      "forYou": {
+        "any": "Les relecteurs ne regardent que les images qui demandent un second regard.",
+        "hotel": "Vérifiez les photos de chambres prises lors d'un inventaire."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Vérifier une photo prise lors d'un inventaire et découvrir qu'elle correspond à une autre immobilisation",
+          "example": "Hôtel · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Examiner les images marquées comme demandant un second regard",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Confirmer qu'une image nette convient",
+          "example": "Bureau · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/assets/categories",
+      "question": "Pourquoi définir des catégories ?",
+      "title": "Regrouper les immobilisations et donner à chaque groupe la durée, la méthode et les comptes dont part une nouvelle immobilisation",
+      "rule": "Chaque immobilisation d'un même type doit être configurée de la même façon, une seule fois.",
+      "why": "Une catégorie regroupe des immobilisations, comme le matériel informatique, et peut se trouver dans une autre. Elle donne la durée d'utilité, la méthode d'amortissement et la valeur résiduelle (ce qui reste à la fin de sa vie), ainsi que les comptes comptables du coût, des amortissements cumulés et de la dotation aux amortissements. Une catégorie sans chiffre reprend celui de sa catégorie parente. Vous pouvez exiger un numéro de série pour chaque immobilisation qu'elle contient.",
+      "steps": [
+        "Ajoutez une catégorie avec un code. Placez-la dans une autre si besoin.",
+        "Donnez sa durée d'utilité, sa méthode et sa valeur résiduelle.",
+        "Choisissez ses comptes comptables, ou laissez les comptes de comptabilisation de l'organisation.",
+        "Cochez Chaque immobilisation exige un numéro de série si elle doit toujours en porter un."
+      ],
+      "forYou": {
+        "any": "Les nouvelles immobilisations se remplissent d'après leur catégorie, si bien que personne n'a à les ressaisir.",
+        "retail": "Informatique, agencements et véhicules sont des catégories courantes.",
+        "construction": "Engins, véhicules et outils sont des catégories courantes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Créer Matériel informatique avec les ordinateurs dedans et donner aux ordinateurs une durée de trois ans",
+          "example": "Agence · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Créer Véhicules et Engins avec leurs comptes comptables",
+          "example": "Entrepreneur · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Exiger des numéros de série pour l'électronique",
+          "example": "Chaîne de magasins · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/classes",
+      "question": "Qu'est-ce qu'une classe d'immobilisations ?",
+      "title": "Fixer une fois les règles d'un type d'immobilisation, comme les ordinateurs portables",
+      "rule": "La durée et l'amortissement d'un ordinateur portable ne changent pas d'un ordinateur à l'autre.",
+      "why": "Une classe contient les règles d'un type d'immobilisation : durée d'utilité, méthode, valeur résiduelle, le coût à partir duquel elle est immobilisée (en dessous, un article est une charge) et la fréquence de son inventaire. Les chiffres d'une classe l'emportent sur ceux de sa catégorie.",
+      "steps": [
+        "Ajoutez une classe avec un nom et un code.",
+        "Choisissez sa catégorie.",
+        "Donnez sa durée, sa méthode, sa valeur résiduelle, le coût à partir duquel elle est immobilisée et la fréquence de son inventaire.",
+        "Mettez-la hors service quand elle n'est plus utilisée."
+      ],
+      "forYou": {
+        "any": "Les immobilisations de cette classe démarrent avec la bonne durée et la bonne méthode.",
+        "services": "Créez ordinateurs portables, téléphones et écrans.",
+        "wholesale": "Créez chariots élévateurs et camionnettes de livraison."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Créer une classe Ordinateur portable inventoriée tous les 12 mois",
+          "example": "Agence · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Créer une classe Chariot élévateur avec une durée plus longue que celle d'une camionnette",
+          "example": "Distributeur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Fixer le coût en dessous duquel un article est une charge",
+          "example": "Bureau · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/statuses",
+      "question": "Que sont les statuts d'immobilisations ?",
+      "title": "Ajouter votre propre mot pour ce qui arrive à une immobilisation",
+      "rule": "Vos équipes ont leurs propres mots pour l'état d'une immobilisation, et le registre doit les employer sans casser ses règles.",
+      "why": "Il existe des statuts intégrés, et vous pouvez ajouter les vôtres, comme Prêté à un client. Chacun des vôtres se comporte comme l'un des statuts intégrés de fonctionnement, si bien que les règles restent valables : une immobilisation cédée n'est jamais affectée, quel que soit le nom que vous lui donnez. Les statuts intégrés que les gens peuvent choisir se règlent dans Paramètres, Immobilisations.",
+      "steps": [
+        "Lisez les statuts intégrés.",
+        "Ajoutez un statut avec un nom.",
+        "Choisissez comme quel statut intégré il se comporte.",
+        "Le registre et ses rapports le comptent comme celui-là."
+      ],
+      "forYou": {
+        "any": "Vos propres mots, sans perdre les règles.",
+        "events": "Utilisez Sur site ou En stockage."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ajouter Prêté à un client qui se comporte comme affecté",
+          "example": "Agence · Nairobi"
+        },
+        {
+          "for": "events",
+          "text": "Ajouter En stockage qui se comporte comme disponible",
+          "example": "Société d'événementiel · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ajouter En attente de pièces qui se comporte comme en maintenance",
+          "example": "Distributeur · Accra"
+        }
+      ]
+    }
+  ]
+}

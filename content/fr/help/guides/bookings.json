@@ -1,0 +1,461 @@
+{
+  "kind": "help-module",
+  "module": "bookings",
+  "sources": [
+    "commerce-api/documentation/BOOKINGS.md",
+    "commerce-web/src/app/features/bookings/presentation"
+  ],
+  "intro": "Un seul endroit pour tout ce qui se réserve : chambres, tables, le fauteuil d'un coiffeur, un rendez-vous, une machine ou un véhicule. Réservations n'est pas un pack à part : c'est le moteur de réservation que partagent les packs restaurant, hébergement et autres, et il ne laisse jamais réserver deux fois la même chose.",
+  "start": [
+    "Ajoutez ce qui peut être réservé dans Chambres, tables et personnel, groupé en types de chambres, zones ou équipes.",
+    "Créez dans Offres et tarifs les offres que les clients réservent, avec la durée de chacune et son prix.",
+    "Fixez vos horaires d'ouverture et les jours de fermeture dans Horaires et fermetures.",
+    "Vérifiez les Règles de réservation : annulation, no-shows, ce que les clients peuvent modifier eux-mêmes et la liste d'attente.",
+    "Créez une page de réservation et partagez son lien, pour que les clients réservent sans compte."
+  ],
+  "articles": [
+    {
+      "slug": "add-what-can-be-booked",
+      "title": "Ajouter les chambres, les tables et le personnel réservables",
+      "summary": "Une ressource est tout ce qu'une réservation utilise : une chambre, une table, une personne, un véhicule. Groupez-les en types de chambres, zones de restauration ou équipes.",
+      "page": "/bookings/setup/resources",
+      "steps": [
+        {
+          "lead": "Appuyez sur Ajouter",
+          "rest": "à côté de Types de chambres, zones et équipes, nommez le groupe et choisissez ce qu'il est, par exemple un type de chambre ou une zone de restauration. Appuyez sur Enregistrer.",
+          "see": "Le groupe est listé à côté de Types de chambres, zones et équipes."
+        },
+        {
+          "lead": "Appuyez sur Ajouter",
+          "rest": "au-dessus des ressources pour en ajouter une : son nom, son type et le groupe auquel elle appartient.",
+          "see": "La ressource est listée dans son groupe."
+        },
+        {
+          "lead": "Indiquez combien de personnes elle accueille,",
+          "rest": "et pour une table le minimum pour lequel elle est dressée et les tables auxquelles elle peut être jointe. Appuyez sur Enregistrer.",
+          "see": "La ressource affiche sa capacité et, pour une table, le minimum pour lequel elle est dressée et les tables auxquelles elle peut être jointe."
+        }
+      ],
+      "tips": [
+        "Retirez une ressource plutôt que de la supprimer. Une ressource qui a encore des réservations à venir ne peut pas être retirée.",
+        "Une fois la ressource enregistrée, choisissez Modifier dans ses Actions pour ajouter des photos et des documents."
+      ],
+      "related": [
+        "make-an-offer"
+      ]
+    },
+    {
+      "slug": "make-an-offer",
+      "title": "Créer ce que les clients peuvent réserver",
+      "summary": "Une offre est ce qu'un client réserve : un service, une table, un séjour ou une location, tirée de vos ressources, avec sa durée et son prix.",
+      "page": "/bookings/setup/offers",
+      "before": [
+        "Les ressources dont elle dépend, dans Chambres, tables et personnel."
+      ],
+      "steps": [
+        {
+          "lead": "Appuyez sur Ajouter une offre",
+          "rest": "dans Offres et tarifs.",
+          "see": "Le formulaire de nouvelle offre s'ouvre."
+        },
+        {
+          "lead": "Dites ce que c'est :",
+          "rest": "son type, un code, le nom que voient les clients et le groupe dont elle est tirée.",
+          "see": "L'offre affiche son type, son code, le nom que voient les clients et le groupe dont elle est tirée."
+        },
+        {
+          "lead": "Dites quand et combien de temps :",
+          "rest": "arrivée et départ pour un séjour, ou heures de début, durée maximale et marges pour une offre horaire. Ajoutez le préavis minimal et jusqu'à combien de temps à l'avance on peut réserver.",
+          "see": "L'offre affiche ses horaires, sa durée, le préavis minimal et jusqu'à combien de temps à l'avance on peut réserver."
+        },
+        {
+          "lead": "Dites ce qu'elle coûte :",
+          "rest": "tarifée d'après la grille tarifaire d'un article du catalogue, ou avec son propre tarif. Appuyez sur Enregistrer.",
+          "see": "L'offre est enregistrée et listée dans Offres et tarifs avec son prix."
+        },
+        {
+          "lead": "Appuyez sur Ajouter un plan",
+          "rest": "sous Plans tarifaires pour faire varier le tarif, pour modifier le tarif certains jours ou durant une saison.",
+          "see": "Le plan est listé sous Plans tarifaires, et il fait varier le tarif ces jours-là ou durant cette saison."
+        }
+      ],
+      "tips": [
+        "Les plans ne se cumulent jamais : la priorité la plus haute qui s'applique fixe le prix de la réservation.",
+        "Un prix tiré de la grille tarifaire signifie que les prix et promotions propres à un client s'appliquent."
+      ],
+      "related": [
+        "add-what-can-be-booked",
+        "set-opening-hours"
+      ]
+    },
+    {
+      "slug": "set-opening-hours",
+      "title": "Fixer les horaires d'ouverture et les fermetures",
+      "summary": "Indiquez quand vous prenez des réservations chaque jour de la semaine, et ajoutez les jours où vous êtes fermé ou ouvert à d'autres heures.",
+      "page": "/bookings/setup/hours",
+      "steps": [
+        {
+          "lead": "Choisissez le fuseau horaire",
+          "rest": "et fixez les horaires de chaque jour. Un jour sans horaires est fermé.",
+          "see": "Chaque jour affiche ses horaires. Un jour sans horaires est fermé."
+        },
+        {
+          "lead": "Appuyez sur Ajouter une coupure",
+          "rest": "pour un jour avec une pause, puis sur Enregistrer les horaires.",
+          "see": "Le jour affiche la pause, et les horaires sont enregistrés."
+        },
+        {
+          "lead": "Sous Fermetures et jours spéciaux, saisissez les dates,",
+          "rest": "si vous êtes fermé toute la journée ou ouvert à vos propres horaires, pour tout l'établissement ou une seule ressource, et pourquoi. Appuyez sur Ajouter.",
+          "see": "La fermeture est listée sous Fermetures et jours spéciaux."
+        }
+      ],
+      "tips": [
+        "Une fermeture indique combien de réservations elle touche. Elle ne les déplace pas, donc contactez ces clients.",
+        "Les séjours ignorent les horaires d'ouverture, car une chambre se loue toute la nuit, mais pas les fermetures."
+      ]
+    },
+    {
+      "slug": "take-a-reservation",
+      "title": "Prendre une réservation",
+      "summary": "Choisissez ce qui est réservé, quand et pour qui. La meilleure chambre, table ou personne disponible est choisie pour vous, sauf si vous en nommez une.",
+      "page": "/bookings/reservations",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvelle réservation",
+          "rest": "dans Réservations, la Chronologie ou la Feuille du jour.",
+          "see": "Le formulaire de nouvelle réservation s'ouvre."
+        },
+        {
+          "lead": "Choisissez ce qui est réservé",
+          "rest": "et les clients, puis les dates ou le jour et l'heure.",
+          "see": "Le formulaire affiche ce qui est réservé, les clients et l'heure."
+        },
+        {
+          "lead": "Laissez Attribuer à sur La meilleure option,",
+          "rest": "ou choisissez vous-même les chambres ou les ressources.",
+          "see": "Le formulaire affiche à qui elle est attribuée."
+        },
+        {
+          "lead": "Trouvez le client",
+          "rest": "ou saisissez son nom, son e-mail et son téléphone.",
+          "see": "Le client apparaît sur la réservation."
+        },
+        {
+          "lead": "Appuyez sur Réserver.",
+          "rest": "Ou cochez La retenir pour le client au lieu de la confirmer, et appuyez sur Retenir.",
+          "see": "La réservation est faite et listée, ou retenue pour le client si vous avez coché La retenir."
+        }
+      ],
+      "tips": [
+        "Si quelqu'un réserve le même créneau un instant avant vous, on vous dit qu'il vient d'être pris, et rien n'est enregistré.",
+        "Une réservation retenue expire quand sa retenue se termine, et sa chambre ou sa table redevient libre."
+      ],
+      "related": [
+        "run-the-day",
+        "change-or-cancel-a-reservation"
+      ]
+    },
+    {
+      "slug": "run-the-day",
+      "title": "Gérer la journée à la réception ou au pupitre d'accueil",
+      "summary": "La feuille du jour montre qui arrive, qui est là et qui part aujourd'hui, chacun avec la prochaine action dont il a besoin.",
+      "page": "/bookings/day-sheet",
+      "steps": [
+        {
+          "lead": "Ouvrez la Feuille du jour.",
+          "rest": "Utilisez les flèches ou Aujourd'hui pour changer de jour.",
+          "see": "La Feuille du jour s'ouvre sur le jour choisi."
+        },
+        {
+          "lead": "Appuyez sur Confirmer",
+          "rest": "sur une réservation en attente de réponse.",
+          "see": "La réservation passe d'en attente à confirmée."
+        },
+        {
+          "lead": "Appuyez sur Arrivée, Installer ou Arrivé",
+          "rest": "quand le client arrive, selon ce qu'il a réservé.",
+          "see": "Le client apparaît comme arrivé, enregistré ou installé."
+        },
+        {
+          "lead": "Appuyez sur Départ ou Terminer",
+          "rest": "quand il part. Terminer plus tôt libère la chambre ou la table dès cet instant.",
+          "see": "La réservation est terminée, et la chambre ou la table est libre dès cet instant."
+        },
+        {
+          "lead": "Choisissez Marquer no-show",
+          "rest": "dans Actions pour une personne qui n'est jamais venue, une fois le délai de grâce de vos règles écoulé.",
+          "see": "La réservation est marquée comme no-show, une fois le délai de grâce de vos règles écoulé."
+        }
+      ],
+      "related": [
+        "take-a-reservation",
+        "change-or-cancel-a-reservation"
+      ]
+    },
+    {
+      "slug": "change-or-cancel-a-reservation",
+      "title": "Déplacer, annuler ou facturer une réservation",
+      "summary": "Déplacez une réservation à une autre heure ou dans une autre chambre, annulez-la en annonçant d'abord les frais, ou établissez la facture une fois qu'elle est terminée.",
+      "page": "/bookings/reservations",
+      "steps": [
+        {
+          "lead": "Ouvrez la réservation",
+          "rest": "depuis la liste. Cherchez par client, e-mail, téléphone ou numéro.",
+          "see": "La réservation s'ouvre."
+        },
+        {
+          "lead": "Appuyez sur Déplacer ou modifier",
+          "rest": "pour une autre heure, d'autres dates, un autre groupe ou une autre chambre, puis appuyez sur Déplacer. Si le nouveau créneau n'est pas disponible, rien ne change.",
+          "see": "La réservation passe au nouveau créneau, ou rien ne change s'il n'est pas disponible."
+        },
+        {
+          "lead": "Pour annuler, appuyez sur Annuler…",
+          "rest": "Les frais, s'il y en a, s'affichent d'abord. Appuyez sur Annuler la réservation.",
+          "see": "Les frais, s'il y en a, s'affichent d'abord, puis la réservation est annulée."
+        },
+        {
+          "lead": "Appuyez sur Créer la facture",
+          "rest": "sur une réservation terminée. La facture se remplit à partir d'elle.",
+          "see": "Une facture s'ouvre, remplie à partir de la réservation."
+        }
+      ],
+      "tips": [
+        "Dans la Chronologie, vous pouvez faire glisser une barre vers une autre heure ou une autre ligne. Un refus est expliqué en toutes lettres et rien ne change.",
+        "Une personne autorisée à annuler des réservations peut supprimer les frais."
+      ],
+      "related": [
+        "take-a-reservation"
+      ]
+    },
+    {
+      "slug": "use-the-waiting-list",
+      "title": "Tenir une liste d'attente quand vous êtes complet",
+      "summary": "Des clients attendent des dates ou des heures complètes. Quand une place se libère, la première personne de la file la voit retenue pour un court moment.",
+      "page": "/bookings/waitlist",
+      "steps": [
+        {
+          "lead": "Appuyez sur Ajouter un client",
+          "rest": "dans Liste d'attente.",
+          "see": "Le formulaire d'un client en attente s'ouvre."
+        },
+        {
+          "lead": "Indiquez ce qu'il veut",
+          "rest": "et quand, avec son nom, son e-mail et son téléphone. Appuyez sur Ajouter.",
+          "see": "Le client est listé dans la liste d'attente, dans l'ordre."
+        },
+        {
+          "lead": "Quand une place se libère,",
+          "rest": "la première personne de la file la voit retenue et en est informée. Vous pouvez aussi appuyer vous-même sur Proposer une place, dans l'ordre de la file.",
+          "see": "La première personne de la file voit la place retenue et en est informée, ou la place que vous proposez va au client suivant dans l'ordre de la file."
+        },
+        {
+          "lead": "Appuyez sur Passer",
+          "rest": "pour transmettre une place proposée à la personne suivante.",
+          "see": "La place passe à la personne suivante."
+        }
+      ],
+      "tips": [
+        "Une place libérée est retenue 15 minutes, sauf si vos règles de réservation disent autre chose."
+      ],
+      "related": [
+        "set-booking-rules"
+      ]
+    },
+    {
+      "slug": "share-a-booking-page",
+      "title": "Laisser les clients réserver en ligne",
+      "summary": "Une page de réservation est un lien que les clients ouvrent sans compte, pour réserver, déplacer ou annuler leur propre réservation.",
+      "page": "/bookings/setup/pages",
+      "steps": [
+        {
+          "lead": "Appuyez sur Créer une page",
+          "rest": "dans Pages de réservation.",
+          "see": "Le formulaire de la page s'ouvre."
+        },
+        {
+          "lead": "Donnez-lui un titre,",
+          "rest": "quelques mots pour les clients et ce qu'ils lisent après avoir réservé.",
+          "see": "La page affiche son titre, ses quelques mots et ce que les clients lisent après avoir réservé."
+        },
+        {
+          "lead": "Cochez les offres de la page",
+          "rest": "et appuyez sur Enregistrer.",
+          "see": "La page liste les offres que vous avez cochées."
+        },
+        {
+          "lead": "Appuyez sur Copier le lien",
+          "rest": "et partagez-le là où les clients vous trouvent.",
+          "see": "Le lien est copié, prêt à être partagé."
+        }
+      ],
+      "tips": [
+        "Appuyez sur Retirer pour que le lien cesse de fonctionner. Les réservations faites par ce lien restent.",
+        "Les clients reçoivent un e-mail quand ils réservent, quand la réservation change et avant qu'elle commence."
+      ],
+      "related": [
+        "set-booking-rules"
+      ]
+    },
+    {
+      "slug": "set-booking-rules",
+      "title": "Fixer les frais d'annulation et de no-show",
+      "summary": "Les règles de réservation décident quand l'annulation est gratuite, ce que coûte une annulation tardive ou un no-show, ce que les clients peuvent modifier et comment la liste d'attente fonctionne.",
+      "page": "/bookings/setup/rules",
+      "steps": [
+        {
+          "lead": "Ouvrez Règles de réservation",
+          "rest": "et choisissez Tous les établissements ou Cet établissement.",
+          "see": "Les règles s'ouvrent pour tous les établissements, ou pour cet établissement."
+        },
+        {
+          "lead": "Fixez Annulation gratuite jusqu'à",
+          "rest": "et les frais d'annulation après ce moment.",
+          "see": "L'heure d'annulation gratuite et les frais qui suivent s'affichent."
+        },
+        {
+          "lead": "Fixez les frais de no-show",
+          "rest": "et combien de temps après le début un client peut être marqué no-show.",
+          "see": "Les frais de no-show et le délai après le début s'affichent."
+        },
+        {
+          "lead": "Indiquez si les clients peuvent déplacer ou annuler leur propre réservation,",
+          "rest": "et jusqu'à quand, et si la liste d'attente est activée.",
+          "see": "Les règles indiquent si les clients peuvent déplacer ou annuler leur propre réservation, jusqu'à quand, et si la liste d'attente est activée."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer.",
+          "rest": "Revenir au standard remet une règle comme elle était.",
+          "see": "Les règles sont enregistrées. Revenir au standard remet une règle comme elle était."
+        }
+      ],
+      "related": [
+        "change-or-cancel-a-reservation",
+        "use-the-waiting-list"
+      ]
+    },
+    {
+      "slug": "hold-rooms-for-a-group",
+      "title": "Retenir des chambres pour un groupe",
+      "summary": "Gardez des chambres pour un mariage, une conférence ou un partenaire jusqu'à une date de libération.",
+      "page": "/bookings/blocks",
+      "before": [
+        "Un séjour à réserver, créé dans Offres et tarifs."
+      ],
+      "steps": [
+        {
+          "lead": "Appuyez sur Retenir des chambres pour un groupe",
+          "rest": "en haut de Blocs de groupe.",
+          "see": "Le formulaire du groupe s'ouvre en haut de Blocs de groupe."
+        },
+        {
+          "lead": "Choisissez le Type :",
+          "rest": "Groupe ou Contingent.",
+          "see": "Le type apparaît comme Groupe ou Contingent."
+        },
+        {
+          "lead": "Saisissez le Nom,",
+          "rest": "par exemple Mariage Okafor–Mensah.",
+          "see": "Le nom apparaît dans le formulaire."
+        },
+        {
+          "lead": "Choisissez le Type de chambre,",
+          "rest": "le séjour dont retenir des chambres.",
+          "see": "Le type de chambre apparaît dans le formulaire."
+        },
+        {
+          "lead": "Choisissez la Première nuit,",
+          "rest": "la première nuit retenue.",
+          "see": "La première nuit apparaît dans le formulaire."
+        },
+        {
+          "lead": "Choisissez la Dernière nuit,",
+          "rest": "la dernière nuit retenue.",
+          "see": "La dernière nuit apparaît dans le formulaire."
+        },
+        {
+          "lead": "Saisissez Chambres par nuit,",
+          "rest": "combien de chambres retenir.",
+          "see": "Le nombre de chambres par nuit apparaît dans le formulaire."
+        },
+        {
+          "lead": "Choisissez la Date de libération,",
+          "rest": "le jour où les chambres inutilisées retournent à la vente.",
+          "see": "La date de libération apparaît, le jour où les chambres inutilisées retournent à la vente."
+        },
+        {
+          "lead": "Saisissez un Code client",
+          "rest": "si les clients doivent réserver eux-mêmes depuis le bloc. C'est facultatif.",
+          "see": "Le code client apparaît dans le formulaire, si vous en avez donné un."
+        },
+        {
+          "lead": "Appuyez sur Retenir les chambres",
+          "rest": "pour l'enregistrer.",
+          "see": "Les chambres sont retenues, et le bloc est listé."
+        }
+      ],
+      "after": "Le bloc apparaît sous Chambres retenues, avec le nombre de nuits prises.",
+      "tips": [
+        "Les chambres que personne n'a prises à la date de libération retournent à la vente.",
+        "Un code client demande 8 lettres et chiffres ou plus, pour qu'on ne puisse pas le deviner.",
+        "Cochez Retenir ce qui est libre si une nuit ne peut pas avoir toutes les chambres, sinon rien n'est retenu et on vous indique quelles nuits manquent."
+      ]
+    },
+    {
+      "slug": "book-a-guest-from-a-block",
+      "title": "Réserver un client depuis un bloc de groupe",
+      "summary": "Créez une réservation pour un client à partir des chambres d'un bloc, au tarif du bloc.",
+      "page": "/bookings/blocks",
+      "before": [
+        "Un bloc qui retient encore des chambres."
+      ],
+      "steps": [
+        {
+          "lead": "Choisissez le nom du bloc",
+          "rest": "dans la liste pour l'ouvrir.",
+          "see": "Le bloc s'ouvre."
+        },
+        {
+          "lead": "Appuyez sur Réserver un client",
+          "rest": "en haut du bloc.",
+          "see": "Le formulaire de réservation s'ouvre."
+        },
+        {
+          "lead": "Choisissez le jour d'Arrivée.",
+          "rest": "",
+          "see": "Le jour d'arrivée apparaît dans le formulaire."
+        },
+        {
+          "lead": "Choisissez le jour de Départ.",
+          "rest": "",
+          "see": "Le jour de départ apparaît dans le formulaire."
+        },
+        {
+          "lead": "Saisissez Chambres,",
+          "rest": "combien de chambres.",
+          "see": "Le nombre de chambres apparaît dans le formulaire."
+        },
+        {
+          "lead": "Saisissez Clients,",
+          "rest": "combien de personnes.",
+          "see": "Le nombre de clients apparaît dans le formulaire."
+        },
+        {
+          "lead": "Saisissez le Nom",
+          "rest": "du client. Ajoutez son E-mail et son Téléphone si vous les avez.",
+          "see": "Les coordonnées du client apparaissent dans le formulaire."
+        },
+        {
+          "lead": "Appuyez sur Réserver",
+          "rest": "pour créer la réservation.",
+          "see": "La réservation est créée à partir du bloc."
+        }
+      ],
+      "after": "La réservation apparaît sous Réservations du bloc, et le décompte Prises de la nuit augmente.",
+      "tips": [
+        "La réservation suit vos règles de réservation : son acompte, sa confirmation et ses messages.",
+        "Appuyez sur Libérer maintenant pour remettre à la vente les chambres inutilisées avant la date de libération."
+      ]
+    }
+  ]
+}

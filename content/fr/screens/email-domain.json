@@ -1,0 +1,28 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Le raccordement du domaine d'une entreprise à l'e-mail Clafina. Quatre enregistrements sont validés, un manque encore, et le domaine est actif quand tous les enregistrements requis sont validés.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Lagos" },
+  "nav": [
+    { "label": "E-mail", "items": [{ "label": "Boîtes e-mail" }, { "label": "Alias" }, { "label": "Domaines", "active": true }, { "label": "Règles" }, { "label": "Journal d'audit" }] }
+  ],
+  "title": "brightharbour.example",
+  "subtitle": "Publiez ces enregistrements là où votre domaine est géré, puis appuyez sur Vérifier.",
+  "actions": [{ "label": "Copier tous les enregistrements" }, { "label": "Vérifier", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Ajouter le domaine", "Publier les enregistrements", "Vérifier", "Actif"], "current": 2 },
+    { "type": "table", "title": "Enregistrements", "columns": [{ "label": "Enregistrement" }, { "label": "À quoi il sert" }, { "label": "Nécessaire" }, { "label": "Contrôle" }], "rows": [
+      ["TXT _commerce-mail", "Prouve que le domaine est à vous", "Requis", { "pill": "good", "text": "Trouvé" }],
+      ["MX", "Le courrier du domaine arrive dans vos boîtes", "Requis", { "pill": "good", "text": "Trouvé" }],
+      ["TXT (SPF)", "Les destinataires font confiance aux serveurs qui envoient pour vous", "Requis", { "pill": "good", "text": "Trouvé" }],
+      ["TXT (DKIM)", "Chaque message envoyé est signé", "Requis", { "pill": "good", "text": "Trouvé" }],
+      ["TXT _dmarc", "Indique aux destinataires que faire du courrier qui échoue aux contrôles", "Requis", { "pill": "bad", "text": "Manquant" }],
+      ["CNAME autoconfig", "Les applications de messagerie se configurent seules", "Conseillé", { "pill": "warn", "text": "Non ajouté" }]
+    ] },
+    { "type": "attention", "title": "Un enregistrement requis à ajouter", "items": [
+      { "tone": "warn", "icon": "alert", "title": "Ajoutez l'enregistrement DMARC, puis appuyez sur Vérifier", "body": "Le domaine devient actif quand chaque enregistrement requis est validé, pour que vos premiers messages arrivent déjà correctement en boîte de réception.", "action": "Afficher l'enregistrement" }
+    ] }
+  ]
+}

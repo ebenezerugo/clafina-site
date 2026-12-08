@@ -1,0 +1,49 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "O painel de produção de uma fábrica de alimentos, com o OEE e suas três partes, volume produzido, refugo, o que está parado e onde o tempo se perdeu.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Fábrica de Ikeja" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar ordens, produtos, máquinas…",
+  "nav": [
+    { "items": [{ "label": "Painel", "active": true }, { "label": "Caixa de entrada", "badge": "6" }] },
+    { "label": "Produzir", "items": [{ "label": "Ordens de produção" }, { "label": "Ordens de serviço" }, { "label": "Materiais" }, { "label": "Programação" }, { "label": "Chão de fábrica" }, { "label": "Máquinas" }, { "label": "Qualidade" }] }
+  ],
+  "title": "Painel de produção",
+  "subtitle": "Como a produção está indo: o quanto as linhas são usadas, o que está atrasado e o que falta. Últimos 30 dias, contra os 30 dias anteriores.",
+  "actions": [{ "label": "Nova ordem de produção", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "Disponibilidade", "value": "91%", "change": { "tone": "good", "text": "2 p.p. a mais", "dir": "up" }, "note": "Tempo de operação ÷ (operação + paradas não planejadas)" },
+      { "icon": "chart", "label": "Desempenho", "value": "92%", "change": { "tone": "good", "text": "1 p.p. a mais", "dir": "up" }, "note": "Minutos-padrão das unidades feitas ÷ tempo de operação" },
+      { "icon": "check", "label": "Taxa de qualidade", "value": "98%", "change": { "tone": "good", "text": "0,4 p.p. a mais", "dir": "up" }, "note": "Unidades boas ÷ (boas + refugo)" },
+      { "icon": "up", "label": "OEE", "value": "82%", "change": { "tone": "good", "text": "3 p.p. a mais", "dir": "up" }, "note": "91% × 92% × 98%" }
+    ] },
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Produção", "value": "18.420 un. boas", "change": { "tone": "good", "text": "8% a mais", "dir": "up" } },
+      { "icon": "down", "label": "Taxa de refugo", "value": "2.0%", "change": { "tone": "good", "text": "0,4 ponto a menos", "dir": "down" }, "note": "380 refugadas ÷ 18.800 feitas" },
+      { "icon": "alert", "label": "Ordens fora do prazo", "value": "3", "change": { "tone": "bad", "text": "Atrasadas" }, "note": "De 12 ordens em carteira" },
+      { "icon": "table", "label": "Máquinas paradas", "value": "2", "note": "1 quebrada, 1 em manutenção" }
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "attention", "title": "Onde a produção está parada agora", "items": [
+        { "tone": "bad", "icon": "alert", "title": "A envasadora FL-01 quebrou às 07:40", "body": "O óleo de amendoim 1 L na linha de envase 1 está parado. A WO-2026-0148 depende dela, e a PRO-2026-0061 pode terminar um dia depois de 23 out.", "action": "Abrir a máquina" },
+        { "tone": "warn", "icon": "box", "title": "3 ordens de produção sem material suficiente", "body": "A pasta de tomate precisa de 3.000 latas; não há nenhuma em estoque nem pedida.", "action": "Ver o que falta" },
+        { "tone": "warn", "icon": "clock", "title": "PRO-2026-0058 Mistura de pimenta 200 g está 3 dias atrasada", "body": "Era para 16 out. Agora deve terminar em 20 out.", "action": "Abrir a ordem" }
+      ] },
+      { "type": "table", "title": "Onde o tempo se perdeu: 25,5 h paradas, 18,5 h não planejadas", "columns": [{ "label": "Motivo" }, { "label": "Horas", "numeric": true }, { "label": "Tipo" }], "rows": [
+        ["Quebras", "11 h", { "pill": "bad", "text": "Não planejada" }],
+        ["Trocas de produto", "7 h", { "pill": "neutral", "text": "Planejada" }],
+        ["Espera de material", "5 h", { "pill": "bad", "text": "Não planejada" }],
+        ["Sem operador", "2,5 h", { "pill": "bad", "text": "Não planejada" }]
+      ] }
+    ] },
+    { "type": "kv", "title": "No chão de fábrica", "items": [
+      { "label": "Ordens em carteira", "value": "12, ainda não concluídas" },
+      { "label": "Ordens de serviço em andamento", "value": "7" },
+      { "label": "Liberadas, ninguém começou", "value": "4" }
+    ] }
+  ]
+}

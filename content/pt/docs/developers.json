@@ -1,0 +1,108 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/MCP_CATALOG.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Desenvolvedores · Clafina",
+    "description": "Construa sobre o Clafina: a API e suas chaves, o que uma chave pode fazer, limites de requisições, eventos e webhooks, e o servidor MCP para assistentes de IA."
+  },
+  "hero": {
+    "eyebrow": "Desenvolvedores",
+    "title": "Construa sobre o mesmo registro com que você administra o seu negócio.",
+    "lede": "Tudo o que uma tela do Clafina faz passa pela API. Seus scripts, seus sistemas e seus assistentes de IA também podem usá-la, sujeitos às mesmas permissões da pessoa que os conecta."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "api",
+      "heading": "A API",
+      "paragraphs": [
+        "A API do Clafina é a mesma que as próprias telas usam: JSON sobre HTTPS, em um caminho com versão. Todos os módulos estão lá, de faturas e estoque a folha de pagamento e projetos, então quase tudo o que você faz em uma tela, um script também pode fazer.",
+        "Cada chamada é verificada em relação à permissão de que precisa, na organização em nome da qual age. Uma recusa volta em palavras, citando o campo ou a regra, como a tela mostraria."
+      ],
+      "list": [
+        "Requisições que movimentam dinheiro levam uma chave de idempotência, então uma nova tentativa nunca faz o trabalho duas vezes.",
+        "Cada valor leva a sua moeda."
+      ]
+    },
+    {
+      "id": "keys",
+      "heading": "Chaves de API",
+      "paragraphs": [
+        "Uma chave é criada por quem gerencia as configurações da sua organização, em Integrações → Chaves de API. Dê a ela um nome, as permissões de que precisa e uma validade: nunca expira, 30 ou 90 dias, ou um ano.",
+        "A chave é mostrada uma vez. Guardamos apenas um hash dela, com uma dica dos últimos caracteres para que você possa distinguir as chaves. Você vê quando cada uma foi usada pela última vez, e de onde.",
+        "Revogar uma chave a interrompe na hora. A chave fica guardada com quem a revogou e quando."
+      ]
+    },
+    {
+      "id": "scopes",
+      "heading": "O que uma chave pode fazer",
+      "paragraphs": [
+        "Uma chave age como a pessoa que a criou, naquela organização, com apenas as permissões que recebeu. Ela nunca pode fazer mais do que quem a criou ainda pode: se essa pessoa sai ou perde uma função, a chave também perde.",
+        "Uma chave não tem acesso ao perfil, à senha nem às sessões de uma pessoa, e não pode criar nem gerenciar outras chaves.",
+        "Além das permissões, cada chave traz uma política para ferramentas de IA: se pode apenas ler, também criar rascunhos ou também confirmar ações que chegam a pessoas ou movimentam dinheiro; se uma confirmação é pedida antes à pessoa, salva como proposta que ela confirma no Clafina ou simplesmente executada; e quais módulos pode usar."
+      ]
+    },
+    {
+      "id": "rate-limits",
+      "heading": "Limites de requisições",
+      "paragraphs": [
+        "Tudo o que é acessível sem login tem limites por endereço, para que ninguém consiga adivinhar uma senha ou um código tentando todos, nem lotar uma caixa de entrada. Páginas em que algo é adivinhado contam só as respostas erradas.",
+        "A chave de canal de uma loja virtual tem o seu próprio limite de chamadas por minuto, que você pode definir para aquele canal.",
+        "Quando um limite é atingido, a resposta é 429, com um cabeçalho Retry-After e uma frase dizendo quanto tempo esperar. Espere esse tempo e tente de novo."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Eventos e webhooks",
+      "paragraphs": [
+        "O Clafina pode avisar o seu sistema quando algo acontece: uma fatura é criada, um pagamento entra, um pedido de venda muda de status, um chamado é encerrado. Você escolhe os eventos, informa um endereço HTTPS, e cada evento é enviado para lá, assinado, e reenviado se o seu sistema não responder.",
+        "Plataformas de integração podem se inscrever do mesmo jeito com uma chave de API: elas leem os tipos de evento e eventos de exemplo, e depois ligam e desligam um gatilho. Cada inscrição é um webhook comum que os seus administradores podem ver, testar, pausar ou remover.",
+        "A página de webhooks traz os eventos, como verificar uma assinatura e como funcionam as novas tentativas."
+      ]
+    },
+    {
+      "id": "mcp",
+      "heading": "O servidor MCP para assistentes de IA",
+      "paragraphs": [
+        "O Clafina mantém um servidor Model Context Protocol, para que um assistente de IA que fale MCP possa trabalhar com o seu negócio: consultar faturas vencidas, verificar o estoque, preparar um rascunho de orçamento com preços da sua tabela de preços.",
+        "O assistente entra com OAuth. Você o aprova no navegador, escolhe a organização e marca o que ele pode fazer. Nada é colado em lugar nenhum. A partir daí ele age como você, dentro das suas permissões, reduzidas ainda mais pelo que você marcou, e verificadas de novo a cada chamada. Para uma ferramenta sem OAuth, use uma chave de API com uma política.",
+        "Cada ferramenta é marcada como leitura, rascunho ou confirmação. Tudo o que chega a pessoas, movimenta dinheiro ou estoque, é lançado na contabilidade ou não pode ser desfeito é uma confirmação, e por padrão a pessoa é consultada antes da execução. Um assistente encontra o que precisa percorrendo os módulos e buscando por palavras, em vez de receber todas as ferramentas de uma vez."
+      ],
+      "list": [
+        "Só aparece na lista o que quem chama pode usar.",
+        "As configurações de segurança ficam de fora: chaves, conexões de agentes, consentimento, acesso do suporte e alterações em webhooks ou provedores de pagamento nunca são ferramentas.",
+        "Ferramentas de escrita levam uma chave de idempotência, então uma nova tentativa faz o trabalho uma única vez.",
+        "Trabalhos longos informam o progresso, ou rodam como uma tarefa que o assistente pode consultar.",
+        "Cada chamada é gravada em uma trilha de auditoria com o seu resultado.",
+        "Você vê e desconecta seus assistentes em Integrações → Conexões de agentes, e sua organização pode desativar os assistentes."
+      ]
+    },
+    {
+      "id": "single-sign-on",
+      "heading": "Login único",
+      "paragraphs": [
+        "Conecte o seu provedor de identidade por OpenID Connect ou SAML 2.0 em Integrações. Comprove cada domínio de e-mail com um registro DNS; depois disso, os membros cujo e-mail está em um domínio comprovado entram pelo seu provedor."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Comece a construir",
+    "body": "Cadastre-se para ter acesso de desenvolvedor, ou leia como os webhooks funcionam. Para ajuda com uma chamada que não se comporta como esperado, escreva para o suporte.",
+    "email": "support",
+    "routes": [
+      "developers-signup",
+      "developers-webhooks",
+      "product-integrations",
+      "help"
+    ]
+  }
+}

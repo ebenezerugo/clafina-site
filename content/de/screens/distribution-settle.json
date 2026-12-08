@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Abrechnung eines Transporters am Ende seiner Tour. Zahlungen, Bestand und Leergut werden mit dem Gezählten abgeglichen, und jede Differenz wird erklärt.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Lager Ikeja" },
+  "nav": [
+    { "label": "Großhandel", "items": [{ "label": "Touren und Ladungen" }, { "label": "Transporter abrechnen", "active": true, "badge": "1" }, { "label": "Leergut und Pfand" }, { "label": "Lagergeldabrechnung" }] }
+  ],
+  "title": "Transporter LND-551 abrechnen",
+  "subtitle": "Chika Obi · Tour R5, Ajah · los 06:30, zurück 16:12 · 12 Halte · beladen von Aisha Bello",
+  "actions": [{ "label": "Speichern, später abrechnen" }, { "label": "Transporter abrechnen", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Zahlungen gegen Verkäufe", "columns": [{ "label": "Zahlungsart" }, { "label": "Verkauft", "numeric": true }, { "label": "Gezählt", "numeric": true }, { "label": "Differenz", "numeric": true }], "rows": [
+        ["Bargeld", { "money": 1200000 }, { "money": 1196500 }, { "money": -3500 }],
+        ["Überweisung", { "money": 2100000 }, { "money": 2100000 }, { "money": 0 }],
+        ["Karte", { "money": 900000 }, { "money": 900000 }, { "money": 0 }],
+        ["Auf Rechnung", { "money": 420000 }, { "money": 420000 }, { "money": 0 }],
+        [{ "strong": "Summe" }, { "money": 4620000 }, { "money": 4616500 }, { "money": -3500 }]
+      ] },
+      { "type": "table", "title": "Bestand: geladen minus verkauft, gegen Gezähltes", "columns": [{ "label": "Artikel" }, { "label": "Geladen", "numeric": true }, { "label": "Verkauft", "numeric": true }, { "label": "Soll", "numeric": true }, { "label": "Gezählt", "numeric": true }, { "label": "Fehlt", "numeric": true }], "rows": [
+        ["Lagerbier 60 cl", "80", "72", "8", "8", "0"],
+        ["Premium-Cola 50 cl", "60", "51", "9", "9", "0"],
+        ["Malzgetränk 33 cl", "70", "64", "6", "4", "2"],
+        ["Wasser in Flaschen 75 cl", "40", "36", "4", "4", "0"]
+      ] }
+    ] },
+    { "type": "row", "widths": "1fr 2fr", "blocks": [
+      { "type": "kv", "title": "Abgeholtes Leergut", "items": [
+        { "label": "Erwartet von den Halten", "value": "64 Kisten" },
+        { "label": "Gezählt", "value": "61 Kisten" },
+        { "label": "Fehlt", "value": { "pill": "warn", "text": "3 Kisten" } },
+        { "label": "Wo", "value": "Halt 7 meldet abgeholt, aber die Kisten sind nicht hier" }
+      ] },
+      { "type": "attention", "title": "Was die Differenzen bedeuten", "items": [
+        { "tone": "good", "icon": "check", "title": "Kassenfehlbetrag ₦3,500 wird ausgeglichen", "body": "Er liegt unter der Toleranz von ₦5,000." },
+        { "tone": "warn", "icon": "box", "title": "Bestand fehlt: 2 Kisten Malzgetränk, ₦20,500", "body": "Geht zur Klärung durch eine Führungskraft auf das Konto von Chika Obi." },
+        { "tone": "warn", "icon": "alert", "title": "Leergut fehlt: 3 Kisten, ₦30,000 Pfand", "body": "Geht zur Klärung durch eine Führungskraft auf das Konto von Chika Obi." },
+        { "tone": "info", "icon": "users", "title": "₦50,500 zu prüfen", "body": "Eine Führungskraft gleicht es aus, belastet den Fahrer oder schreibt es ab.", "action": "Fahrerkonto öffnen" }
+      ] }
+    ] }
+  ]
+}

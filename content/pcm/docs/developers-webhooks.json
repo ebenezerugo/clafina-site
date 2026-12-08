@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Make dem tell you wen sometin happen for Clafina: di events wey you fit choose, how dem dey sign each delivery, how retries dey work and di delivery log."
+  },
+  "hero": {
+    "eyebrow": "Developers",
+    "title": "Webhooks: hear am as e dey happen.",
+    "lede": "Give Clafina one address and choose di events. Each time one happen, we go send am go dia, signed, and we go dey try until your system answer."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Endpoints",
+      "paragraphs": [
+        "Endpoint na your own address wey dey receive events. Add as many as you want, for Integrations: one name, di address, di events wey e want, and weda e dey active or e dey paused.",
+        "Di address must be HTTPS for di public internet. Dem go check am wen you save am and again for every call, and dem no dey follow redirects. Becos address dey often carry token, dem dey seal am and show am witout im query.",
+        "Wen you add endpoint, you go get im signing secret. Dem go show am only once, so keep am for safe place."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Events",
+      "paragraphs": [
+        "Each kain record get four events: created, updated, status changed (update wey move im status) and deleted. Choose di ones wey each endpoint need.",
+        "We dey keep events small on purpose. Each one carry im id, im type, wen e happen, your organisation, and di kain record, im id, im status, di status wey e get bifor, and im place. Your system go read di rest thru di API wit im own key, so webhook no go ever give out pass wetin dat key fit read."
+      ],
+      "list": [
+        "Quotations, sales orders, invoices, payments and waybills",
+        "Purchase orders, goods receipts, supplier bills and supplier payments",
+        "Customers, suppliers and products",
+        "Deals and support tickets"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "How dem dey send events",
+      "paragraphs": [
+        "Dem dey send event only afta di change wey e describe don save. Change wey fail no go ever send event.",
+        "Each event dey go once to each endpoint wey want am. Di event id na di same for every endpoint and every retry, so if you see one id two times, you don already handle am."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "How to check di signature",
+      "paragraphs": [
+        "Every delivery dey signed wit HMAC-SHA256 wey use di endpoint secret. One signature header dey carry di time wey dem send am, for seconds, and di signature, for dis form: t=<seconds>,v1=<hex>. Oda headers dey carry di event id, di event type and di delivery id.",
+        "To check delivery, take di seconds, one full stop and di raw body exactly as e land, work out di HMAC-SHA256 wit your secret, and compare am wit v1. Refuse any delivery wey im time pass five minutes, so nobody fit send old message again."
+      ],
+      "list": [
+        "Use di raw body, bifor any parsing, or di signature no go match.",
+        "Compare signatures for constant time.",
+        "Press New secret to change am: from dat time, dem go sign deliveries wit di new one."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Retries and pausing",
+      "paragraphs": [
+        "Answer wit 2xx status as soon as di event reach you. If your system no answer, dem go try di delivery again, reach eight attempts in all: one minute apart for di start, den e go dey double, for about four hours.",
+        "If one endpoint fail 15 times one afta di oda, dem go pause am, and show di reason. Resume am wen your system ready. While one endpoint dey paused or dem don remove am, dem go skip im deliveries, dem no go save dem for later."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "Di delivery log",
+      "paragraphs": [
+        "Each endpoint dey keep log of im latest deliveries: di event, di status, how many attempts, wen di next one go happen, and wetin your system answer, plus di first part of im reply and any error.",
+        "From di log you fit send any delivery again, exactly as e be. Test dey send ping and show di answer at once. If you remove endpoint, e go retire am and keep im log."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Online shops and integration platforms",
+      "paragraphs": [
+        "Online shop wey dey run outside Clafina fit get im own webhook for im sales channel, signed and retried di same way, wit im own delivery log and replay.",
+        "Integration platforms dey subscribe wit API key: dem go list di event types, fetch one sample of each, and on or off subscription. Each one dey show as ordinary endpoint wey your admins fit test, pause or remove."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "You ready to connect?",
+    "body": "Sign up for developer access, or go back to di API overview for keys and limits.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "kind": "help-manual",
+  "module": "wallets",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/wallets",
+      "purpose": "Carteiras que guardam dinheiro para pagar e receber.",
+      "covers": [
+        "finance/wallets/:id",
+        "finance/wallets/activity",
+        "finance/wallets/fundings",
+        "finance/wallets/payouts",
+        "finance/wallets/transfers"
+      ],
+      "questions": [
+        {
+          "key": "wallets",
+          "question": "Conferir uma carteira e mover dinheiro entre carteiras",
+          "answer": "Finanças › Carteiras: o dinheiro que o serviço de carteiras guarda para você, carteira por carteira, com o que cada uma pode gastar (o saldo menos o que está retido para pagamentos a caminho). Mova dinheiro entre as suas carteiras; acima do limite de uma carteira, a operação espera aprovação, com o dinheiro retido. No celular isso só funciona online, e outra moeda abre a versão web.",
+          "words": [
+            "carteira",
+            "carteiras",
+            "mover dinheiro",
+            "transferência",
+            "transferir dinheiro",
+            "pode gastar",
+            "retido",
+            "limites",
+            "número da conta",
+            "depósito"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "wallets-not-set-up",
+          "symptom": "As carteiras dizem que não estão configuradas",
+          "cause": "As carteiras são ativadas para a organização nas configurações dela, e o serviço de carteiras precisa responder. Até lá, nenhuma carteira pode ser mostrada nem usada para pagar.",
+          "steps": [
+            {
+              "lead": "Abra Configurações, depois Integrações, depois Carteiras",
+              "rest": "e ative as carteiras.",
+              "see": "As carteiras estão ativadas."
+            },
+            {
+              "lead": "Tente de novo",
+              "rest": "daqui a pouco se o serviço de carteiras não foi alcançado.",
+              "see": "Suas carteiras aparecem na lista."
+            }
+          ],
+          "codes": [
+            "UNAVAILABLE"
+          ],
+          "words": [
+            "serviço de carteiras inacessível",
+            "não vejo as carteiras",
+            "carteiras indisponíveis"
+          ]
+        },
+        {
+          "key": "wallet-not-in-books",
+          "symptom": "Não consigo pagar com uma carteira porque ela não está na contabilidade",
+          "cause": "Uma carteira só paga quando a moeda dela é uma das suas moedas e a contabilidade está aberta, para que todo pagamento possa ser registrado.",
+          "steps": [
+            {
+              "lead": "Abra a contabilidade em Finanças",
+              "rest": "e confira se está aberta.",
+              "see": "A contabilidade está aberta."
+            },
+            {
+              "lead": "Adicione a moeda da carteira",
+              "rest": "às suas moedas.",
+              "see": "A moeda aparece na lista."
+            },
+            {
+              "lead": "Pague de novo.",
+              "rest": "",
+              "see": "O pagamento pode ser feito com a carteira."
+            }
+          ],
+          "words": [
+            "moeda da carteira fora da contabilidade",
+            "não consigo pagar com a carteira",
+            "contabilização da carteira"
+          ]
+        },
+        {
+          "key": "wallet-needs-another-approver",
+          "symptom": "O dinheiro não sai da carteira até outra pessoa aprovar",
+          "cause": "O dinheiro que sai de uma carteira precisa de aprovação, e quem pediu não pode aprová-lo. Uma aprovação já decidida não pode ser cancelada, e uma mudança é recusada enquanto há itens aguardando aprovação.",
+          "steps": [
+            {
+              "lead": "Abra Aprovações",
+              "rest": "e encontre o item.",
+              "see": "O item da carteira, aguardando."
+            },
+            {
+              "lead": "Peça a outro aprovador",
+              "rest": "que o aprove.",
+              "see": "O item aparece como aprovado."
+            },
+            {
+              "lead": "Aprove ou cancele os itens em espera",
+              "rest": "antes de uma mudança que a mensagem recusa.",
+              "see": "Nenhum item da carteira está aguardando."
+            }
+          ],
+          "codes": [
+            "WALLET_SELF_APPROVAL",
+            "APPROVALS_OPEN",
+            "WALLET_APPROVAL_DECIDED",
+            "WALLET_APPROVAL_NOT_FOUND",
+            "WALLET_APPROVAL_NOT_RAISED",
+            "WALLET_APPROVAL_NOT_RETRYABLE",
+            "APPROVAL_AUTHORITY"
+          ],
+          "words": [
+            "aprovação da carteira",
+            "não posso aprovar meu próprio pagamento",
+            "pagamento aguardando aprovação"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/bills",
+      "purpose": "Pague crédito de celular, dados, energia, TV a cabo e pagamentos ao governo com uma carteira, e guarde cada recibo. A tarifa aparece antes de você confirmar.",
+      "words": [
+        {
+          "word": "Em processamento",
+          "meaning": "A rede ainda não disse sim nem não. O dinheiro fica retido na carteira e esta tela se atualiza sozinha. Não é uma falha: não pague de novo."
+        },
+        {
+          "word": "Não foi concluído",
+          "meaning": "A conta não foi paga e o dinheiro voltou para a carteira."
+        }
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Pagar uma conta",
+          "answer": "Clique em Pagar uma conta  e escolha a carteira e o que você vai pagar.",
+          "steps": [
+            {
+              "lead": "Clique em Pagar uma conta",
+              "rest": " e escolha a carteira e o que você vai pagar."
+            },
+            {
+              "lead": "Preencha os dados.",
+              "rest": " Para energia e pagamentos ao governo, clique em Verificar para ver de quem é o número e o que está em aberto."
+            },
+            {
+              "lead": "Revise.",
+              "rest": " Você vê o valor, a tarifa, o total e o que a carteira terá depois."
+            },
+            {
+              "lead": "Clique em Pagar.",
+              "rest": " Se a conexão cair, clique em Verificar situação: a conta nunca é paga duas vezes."
+            }
+          ]
+        },
+        {
+          "key": "find-an-electricity-token",
+          "question": "Achar um token de energia",
+          "answer": "Abra Ações  na linha e escolha Ver recibo.",
+          "steps": [
+            {
+              "lead": "Abra Ações na linha",
+              "rest": " e escolha Ver recibo."
+            },
+            {
+              "lead": "Copie o token",
+              "rest": " ou use Compartilhar ou Baixar. Só quem pode pagar contas o vê."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-processing",
+          "symptom": "Uma conta aparece como Em processamento",
+          "cause": "A rede ainda não disse sim nem não. O dinheiro fica retido na carteira até que diga. Não é uma falha.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "e não pague de novo.",
+              "see": "A tela se atualiza sozinha."
+            },
+            {
+              "lead": "Clique em Verificar situação",
+              "rest": "se a conexão caiu.",
+              "see": "A conta aparece como paga, ou como Não foi concluído, com o dinheiro de volta na carteira."
+            },
+            {
+              "lead": "Abra Ações na linha e escolha Ver recibo",
+              "rest": "depois que estiver paga.",
+              "see": "O recibo, com o token no caso de uma conta de energia."
+            }
+          ],
+          "words": [
+            "conta pendente",
+            "crédito de celular não chegou",
+            "token de energia ausente",
+            "pagamento em processamento"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/cards",
+      "purpose": "Cartões virtuais para a sua equipe. Emita um cartão para um membro, para um orçamento, coloque dinheiro nele, defina os limites e congele-o. Cada pagamento em um cartão vira uma despesa a categorizar.",
+      "covers": [
+        "finance/spend/cards/:cardId"
+      ],
+      "words": [
+        {
+          "word": "Em processamento",
+          "meaning": "O emissor do cartão ainda não disse sim nem não. Qualquer dinheiro fica retido na carteira e esta tela se atualiza sozinha. Não é uma falha: não comece de novo."
+        },
+        {
+          "word": "Aguardando revisão",
+          "meaning": "Um pagamento no cartão que precisa ser conferido antes de ser lançado. Ele vira uma despesa depois disso."
+        }
+      ],
+      "questions": [
+        {
+          "key": "issue-a-card",
+          "question": "Emitir um cartão",
+          "answer": "Clique em Emitir um cartão  e escolha a carteira da qual o cartão usa o saldo e o membro que o terá.",
+          "steps": [
+            {
+              "lead": "Clique em Emitir um cartão",
+              "rest": " e escolha a carteira da qual o cartão usa o saldo e o membro que o terá."
+            },
+            {
+              "lead": "Informe para que ele serve",
+              "rest": ", uma linha de orçamento, se você usa uma, e os limites."
+            },
+            {
+              "lead": "Revise.",
+              "rest": " Você vê a tarifa, o total e o que a carteira terá depois."
+            },
+            {
+              "lead": "Clique em Emitir o cartão.",
+              "rest": " Se a conexão cair, clique em Verificar situação: o cartão nunca é emitido duas vezes."
+            }
+          ]
+        },
+        {
+          "key": "put-money-on-a-card-or-take-it-back",
+          "question": "Colocar dinheiro em um cartão, ou retirá-lo",
+          "answer": "Abra Ações  na linha e escolha Colocar dinheiro ou Retirar dinheiro.",
+          "steps": [
+            {
+              "lead": "Abra Ações na linha",
+              "rest": " e escolha Colocar dinheiro ou Retirar dinheiro."
+            },
+            {
+              "lead": "Digite o valor e revise.",
+              "rest": " A tarifa aparece antes de qualquer movimentação."
+            }
+          ]
+        },
+        {
+          "key": "see-a-card-s-number-code-and-expiry",
+          "question": "Ver o número, o código e a validade de um cartão",
+          "answer": "Abra o cartão  e clique em Mostrar dados do cartão, depois confirme.",
+          "steps": [
+            {
+              "lead": "Abra o cartão",
+              "rest": " e clique em Mostrar dados do cartão, depois confirme."
+            },
+            {
+              "lead": "Copie o que precisar.",
+              "rest": " Os dados se escondem sozinhos após um minuto, e quando você sai da página."
+            }
+          ]
+        },
+        {
+          "key": "freeze-a-lost-card",
+          "question": "Congelar um cartão perdido",
+          "answer": "Abra Ações  na linha e escolha Congelar. Escolha Descongelar para usá-lo de novo.",
+          "steps": [
+            {
+              "lead": "Abra Ações na linha",
+              "rest": " e escolha Congelar. Escolha Descongelar para usá-lo de novo."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "card-payment-processing",
+          "symptom": "Um pagamento no cartão aparece como Em processamento ou Aguardando revisão",
+          "cause": "Em processamento quer dizer que o emissor do cartão ainda não respondeu, e qualquer dinheiro fica retido. Aguardando revisão é um pagamento que precisa ser conferido antes de ser lançado. Nenhum dos dois é uma falha.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "a tela se atualizar.",
+              "see": "O pagamento aparece como concluído ou não."
+            },
+            {
+              "lead": "Abra a despesa",
+              "rest": "de um pagamento que está aguardando revisão.",
+              "see": "Ela vira uma despesa depois de conferida."
+            }
+          ],
+          "words": [
+            "pagamento no cartão pendente",
+            "transação do cartão não aparece",
+            "pagamento no cartão em revisão"
+          ]
+        },
+        {
+          "key": "card-details-not-showing",
+          "symptom": "Não consigo ver o número de um cartão",
+          "cause": "Os dados vêm do serviço de cartões, e ele não respondeu. Mostrá-los também pede que você confirme antes.",
+          "steps": [
+            {
+              "lead": "Abra o cartão",
+              "rest": "e clique em Mostrar dados do cartão, depois confirme.",
+              "see": "O número, o código e a validade."
+            },
+            {
+              "lead": "Tente de novo",
+              "rest": "daqui a pouco.",
+              "see": "Os dados aparecem."
+            }
+          ],
+          "codes": [
+            "CARD_DETAILS_UNAVAILABLE",
+            "CARD_NOT_FOUND"
+          ],
+          "words": [
+            "número do cartão",
+            "cvv",
+            "validade do cartão"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/company-expenses",
+      "purpose": "O que cartões e contas gastaram, cada gasto uma despesa a lançar em uma conta de despesa e com um recibo a guardar. Cada pessoa da equipe vê as suas.",
+      "words": [
+        {
+          "word": "A categorizar",
+          "meaning": "Gasto, mas ainda não lançado em uma conta de despesa."
+        }
+      ],
+      "questions": [
+        {
+          "key": "categorise-an-expense",
+          "question": "Categorizar uma despesa",
+          "answer": "Abra Ações  na linha e escolha Categorizar.",
+          "steps": [
+            {
+              "lead": "Abra Ações na linha",
+              "rest": " e escolha Categorizar."
+            },
+            {
+              "lead": "Escolha a conta de despesa",
+              "rest": " e, se quiser, acrescente uma observação."
+            },
+            {
+              "lead": "Anexe o recibo.",
+              "rest": " Envie um arquivo ou anexe um do Drive."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "expense-to-categorise",
+          "symptom": "Uma despesa fica parada em A categorizar",
+          "cause": "O gasto de cartões e contas é lançado quando é colocado em uma conta de despesa. Até lá, aparece como A categorizar, e um recibo é guardado com ele.",
+          "steps": [
+            {
+              "lead": "Abra Ações na linha",
+              "rest": "e escolha Categorizar.",
+              "see": "Um formulário para a conta de despesa."
+            },
+            {
+              "lead": "Escolha a conta de despesa",
+              "rest": "e anexe o recibo.",
+              "see": "A despesa sai de A categorizar."
+            }
+          ],
+          "words": [
+            "despesa sem categoria",
+            "recibo ausente",
+            "categorizar gasto do cartão"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/foreign-accounts",
+      "purpose": "Contas que recebem dólares americanos, euros, libras, cedis e xelins quenianos, para que pessoas e empresas no exterior possam pagar você na moeda delas. O dinheiro chega em uma carteira nessa moeda.",
+      "words": [
+        {
+          "word": "Em abertura",
+          "meaning": "A conta está sendo configurada. Os dados aparecem aqui sozinhos; não há nada a fazer."
+        }
+      ],
+      "questions": [
+        {
+          "key": "open-a-foreign-account",
+          "question": "Abrir uma conta em moeda estrangeira",
+          "answer": "Clique em Abrir conta em moeda estrangeira  e escolha a moeda.",
+          "steps": [
+            {
+              "lead": "Clique em Abrir conta em moeda estrangeira",
+              "rest": " e escolha a moeda."
+            },
+            {
+              "lead": "Escolha a carteira que a guarda.",
+              "rest": " Ela precisa ser uma carteira nessa moeda. Para euros, escolha também o país."
+            },
+            {
+              "lead": "Revise e abra.",
+              "rest": " Os dados para compartilhar aparecem assim que a conta é aberta."
+            }
+          ]
+        },
+        {
+          "key": "send-your-details-to-a-payer",
+          "question": "Enviar seus dados a quem vai pagar",
+          "answer": "Abra Ações  na linha e escolha Mostrar dados para compartilhar.",
+          "steps": [
+            {
+              "lead": "Abra Ações na linha",
+              "rest": " e escolha Mostrar dados para compartilhar."
+            },
+            {
+              "lead": "Copie uma linha, Copiar tudo ou Compartilhar.",
+              "rest": " São dados para receber: foram feitos para ser compartilhados."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "foreign-account-opening",
+          "symptom": "Uma conta em moeda estrangeira fica em Em abertura",
+          "cause": "A conta está sendo configurada. Os dados dela aparecem sozinhos, e não há nada a fazer.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "e mantenha a tela aberta.",
+              "see": "A conta mostra os dados dela."
+            },
+            {
+              "lead": "Abra Ações na linha e escolha Mostrar dados para compartilhar",
+              "rest": "depois que ela estiver aberta.",
+              "see": "Seus dados, para copiar ou compartilhar."
+            }
+          ],
+          "words": [
+            "conta pendente",
+            "conta em dólar não ficou pronta",
+            "dados não aparecem"
+          ]
+        },
+        {
+          "key": "foreign-wallet-currency",
+          "symptom": "Não consigo abrir uma conta em moeda estrangeira em uma moeda",
+          "cause": "Uma conta em moeda estrangeira fica em uma carteira nessa moeda, e o serviço de carteiras precisa manter a moeda. Para euros, você também escolhe o país.",
+          "steps": [
+            {
+              "lead": "Escolha uma carteira",
+              "rest": "que esteja nessa moeda.",
+              "see": "A carteira é aceita."
+            },
+            {
+              "lead": "Escolha o país",
+              "rest": "no caso de euros.",
+              "see": "O país aparece."
+            }
+          ],
+          "words": [
+            "serviço de carteiras não mantém a moeda",
+            "falha ao abrir conta",
+            "país da conta em euro"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/stablecoin",
+      "purpose": "Uma carteira que guarda USDT ou USDC. Gere um endereço de depósito em uma rede para receber, saque para um endereço em outro lugar ou converta em naira ou dólares americanos. Tarifas e taxas aparecem antes de qualquer envio.",
+      "words": [
+        {
+          "word": "Rede",
+          "meaning": "A blockchain em que uma moeda circula, como Tron ou Polygon. Quem envia e quem recebe precisam usar a mesma."
+        },
+        {
+          "word": "Aguardando confirmação",
+          "meaning": "O depósito chegou à rede, mas ainda não foi creditado. Ele não está no seu saldo."
+        },
+        {
+          "word": "Ainda não ativado",
+          "meaning": "Sua organização poderá usar isto depois que for ativado."
+        }
+      ],
+      "questions": [
+        {
+          "key": "receive-usdt-or-usdc",
+          "question": "Receber USDT ou USDC",
+          "answer": "Clique em Gerar endereço de depósito  na rede que quem envia vai usar.",
+          "steps": [
+            {
+              "lead": "Clique em Gerar endereço de depósito",
+              "rest": " na rede que quem envia vai usar."
+            },
+            {
+              "lead": "Copie o endereço e envie só essa moeda nessa rede.",
+              "rest": " Qualquer outra coisa enviada a ele pode ser perdida para sempre."
+            },
+            {
+              "lead": "Espere o depósito ser creditado.",
+              "rest": " Até lá, ele aparece como Aguardando confirmação e não está no seu saldo."
+            }
+          ]
+        },
+        {
+          "key": "withdraw-to-another-address",
+          "question": "Sacar para outro endereço",
+          "answer": "Clique em Sacar  e escolha a rede que quem recebe usa.",
+          "steps": [
+            {
+              "lead": "Clique em Sacar",
+              "rest": " e escolha a rede que quem recebe usa."
+            },
+            {
+              "lead": "Digite o endereço e o valor.",
+              "rest": " Confira o endereço com quem vai receber."
+            },
+            {
+              "lead": "Revise a tarifa e o saldo depois do saque, e clique em Sacar.",
+              "rest": " Se aparecer Em processamento, ele está sendo confirmado: veja a situação, não comece outro."
+            }
+          ]
+        },
+        {
+          "key": "convert-to-naira-or-dollars",
+          "question": "Converter em naira ou dólares",
+          "answer": "Clique em Converter  e escolha a carteira do outro lado.",
+          "steps": [
+            {
+              "lead": "Clique em Converter",
+              "rest": " e escolha a carteira do outro lado."
+            },
+            {
+              "lead": "Digite o valor que você vende.",
+              "rest": " A taxa e o que você recebe aparecem em seguida."
+            },
+            {
+              "lead": "Clique em Converter antes que a taxa expire.",
+              "rest": " Se ela expirou, uma nova taxa aparece primeiro."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "stablecoin-deposit-not-credited",
+          "symptom": "Um depósito não chegou ao meu saldo",
+          "cause": "Um depósito que aparece como Aguardando confirmação chegou à rede, mas ainda não foi creditado, então não está no seu saldo. Quem envia e quem recebe também precisam usar a mesma rede.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "a rede confirmar.",
+              "see": "O depósito é creditado."
+            },
+            {
+              "lead": "Confira a rede",
+              "rest": "com quem enviou.",
+              "see": "Quem enviou usou a rede do seu endereço de depósito."
+            }
+          ],
+          "words": [
+            "usdt não aparece",
+            "depósito de usdc ausente",
+            "rede errada",
+            "aguardando confirmação"
+          ]
+        },
+        {
+          "key": "stablecoin-not-enabled",
+          "symptom": "Stablecoin aparece como Ainda não ativado",
+          "cause": "Sua organização só pode usar carteiras de stablecoin depois que elas forem ativadas para ela.",
+          "steps": [
+            {
+              "lead": "Peça a quem cuida das configurações da sua organização",
+              "rest": "que a ative.",
+              "see": "A carteira mostra o endereço de depósito."
+            }
+          ],
+          "words": [
+            "usdt indisponível",
+            "stablecoin desativada",
+            "carteira cripto desligada"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,801 @@
+{
+  "kind": "help-module",
+  "module": "assets",
+  "sources": [
+    "commerce-api/documentation/ASSETS.md",
+    "commerce-web/src/app/features/assets/presentation"
+  ],
+  "intro": "Um único registro de tudo o que a empresa possui e mantém: quem está com cada ativo, onde ele está, em que estado se encontra, como é cuidado e quanto vale na contabilidade, do dia em que entra em operação ao dia em que sai.",
+  "start": [
+    "Configure suas categorias e classes de ativos, com a vida útil e a depreciação que cada uma segue.",
+    "Cadastre os locais onde os ativos ficam, do terreno à sala.",
+    "Registre seus ativos, um a um ou importando um arquivo, e imprima as etiquetas deles.",
+    "Atribua cada ativo à pessoa ou ao local que está com ele.",
+    "Defina programações de manutenção para o que precisa de cuidado regular e gere uma rodada de depreciação no fim de cada mês."
+  ],
+  "articles": [
+    {
+      "slug": "set-up-categories-and-classes",
+      "title": "Configurar categorias e classes de ativos",
+      "summary": "Agrupe seus ativos e dê a cada grupo a vida útil, o método de depreciação e o valor residual de que um ativo novo parte.",
+      "page": "/assets/categories",
+      "steps": [
+        {
+          "lead": "Abra Categorias de ativos",
+          "rest": "e adicione uma categoria, como Equipamentos de TI, com um código. Uma categoria pode ficar dentro de outra: computadores dentro de Equipamentos de TI.",
+          "see": "A categoria aparece na lista com seu código, e a que está dentro de outra aparece sob a categoria principal."
+        },
+        {
+          "lead": "Informe a vida útil,",
+          "rest": "o método de depreciação e o valor residual. Uma categoria sem valores próprios usa os da categoria principal.",
+          "see": "A categoria mostra a vida útil, o método e o valor residual. Uma sem valores próprios mostra os da categoria principal."
+        },
+        {
+          "lead": "Escolha as contas contábeis",
+          "rest": "de custo, depreciação acumulada e despesa de depreciação, ou deixe com as contas de lançamento da organização.",
+          "see": "A categoria mostra suas contas contábeis ou as contas de lançamento da organização."
+        },
+        {
+          "lead": "Abra Classes de ativos",
+          "rest": "para definir as regras de um tipo de ativo, como notebooks: a vida útil, o método, o custo a partir do qual ele é capitalizado e com que frequência é contado.",
+          "see": "A classe mostra a vida útil, o método, o custo a partir do qual é capitalizada e a frequência de contagem."
+        }
+      ],
+      "tips": [
+        "Os valores de uma classe prevalecem sobre os da categoria dela.",
+        "Marque Todo ativo precisa de número de série em uma categoria que deve sempre ter um.",
+        "Status de ativos permite adicionar status próprios. Cada um se comporta como um dos status nativos, então as regras continuam valendo."
+      ],
+      "related": [
+        "register-an-asset",
+        "set-up-places"
+      ]
+    },
+    {
+      "slug": "set-up-places",
+      "title": "Cadastrar os locais onde os ativos ficam",
+      "summary": "Monte uma árvore de prédios, andares, salas e pátios abaixo de cada uma de suas localidades.",
+      "page": "/assets/places",
+      "steps": [
+        {
+          "lead": "Clique em Novo local",
+          "rest": "em Locais e escolha a localidade dele.",
+          "see": "O formulário do novo local abre com a localidade."
+        },
+        {
+          "lead": "Dê um nome e diga o que ele é:",
+          "rest": "prédio, andar, sala, depósito, pátio ou terreno.",
+          "see": "O local mostra seu nome e seu tipo."
+        },
+        {
+          "lead": "Escolha Incluir um local dentro de",
+          "rest": "para colocar uma sala dentro de um andar, ou uma prateleira dentro de uma sala.",
+          "see": "O local aparece na lista dentro do que você escolheu."
+        }
+      ],
+      "tips": [
+        "Mover um local leva junto tudo o que está abaixo dele.",
+        "Um local é desativado quando não há mais nada nele, nunca excluído."
+      ],
+      "related": [
+        "register-an-asset"
+      ]
+    },
+    {
+      "slug": "register-an-asset",
+      "title": "Registrar um ativo e imprimir sua etiqueta",
+      "summary": "Adicione um ativo ao registro com categoria, identificadores e custo e imprima uma etiqueta que qualquer pessoa pode ler para abri-lo.",
+      "page": "/assets/register",
+      "before": [
+        "Mercadorias compradas e mantidas em estoque entram em operação por Entrada em operação, para que o custo delas vá para a contabilidade."
+      ],
+      "steps": [
+        {
+          "lead": "Clique em Registrar ativo",
+          "rest": "no Registro de ativos ou na Visão geral.",
+          "see": "O formulário de registro abre."
+        },
+        {
+          "lead": "Diga qual é o produto,",
+          "rest": "se for um que você mantém no catálogo, e depois informe o nome e a categoria. A vida útil, o método e o valor residual vêm da classe ou da categoria.",
+          "see": "A vida útil, o método e o valor residual são preenchidos a partir da classe ou da categoria."
+        },
+        {
+          "lead": "Informe como você o identifica:",
+          "rest": "número de série, código de barras, etiqueta RFID ou NFC, fabricante e modelo. Nenhum desses dados pode ser usado por dois ativos. Um produto controlado por número de série precisa de um para cada ativo.",
+          "see": "Os dados de identificação aparecem no formulário."
+        },
+        {
+          "lead": "Informe onde ele está, de quem é e quanto custou,",
+          "rest": "e clique em Registrar ativo. Ele recebe o próximo número de ativo.",
+          "see": "O ativo é registrado e recebe o próximo número de ativo."
+        },
+        {
+          "lead": "Escolha Mostrar etiqueta",
+          "rest": "nas Ações do ativo e depois Imprimir a etiqueta.",
+          "see": "A etiqueta abre, pronta para imprimir."
+        }
+      ],
+      "tips": [
+        "O QR code da etiqueta abre a página do ativo. Ele não traz nada sobre dinheiro nem sobre pessoas.",
+        "Só um rascunho sem alterações pode ser excluído. Qualquer outro ativo é desativado e mantém seu histórico.",
+        "Um ativo que é uma unidade de um produto mostra a foto do produto na própria página e mantém o produto e o número de série. No registro, filtre por produto para ver todos os ativos de um mesmo tipo."
+      ],
+      "related": [
+        "import-assets",
+        "assign-an-asset"
+      ]
+    },
+    {
+      "slug": "import-assets",
+      "title": "Importar ativos de uma planilha",
+      "summary": "Traga um arquivo CSV ou Excel com ativos. Cada linha é conferida antes de qualquer coisa ser salva.",
+      "page": "/assets/register",
+      "steps": [
+        {
+          "lead": "Clique em Importar",
+          "rest": "no Registro de ativos.",
+          "see": "A importação abre."
+        },
+        {
+          "lead": "Clique em Baixar o modelo",
+          "rest": "e preencha, com um ativo por linha.",
+          "see": "O modelo é baixado, com um ativo por linha."
+        },
+        {
+          "lead": "Escolha seu arquivo",
+          "rest": "e clique em Conferir o arquivo. As linhas com problema aparecem em uma lista, com o que está errado.",
+          "see": "As linhas com problema aparecem em uma lista, com o que está errado."
+        },
+        {
+          "lead": "Registre as linhas corretas",
+          "rest": "ou corrija o arquivo e tente de novo. Descartar este arquivo recomeça do zero.",
+          "see": "As linhas corretas são registradas, ou o arquivo é descartado e você recomeça."
+        }
+      ],
+      "after": "Os ativos são registrados em segundo plano. A página mostra o andamento.",
+      "tips": [
+        "O registro é exportado para CSV ou Excel com as mesmas colunas, então um arquivo pode sair e voltar."
+      ],
+      "related": [
+        "register-an-asset"
+      ]
+    },
+    {
+      "slug": "assign-an-asset",
+      "title": "Atribuir um ativo a alguém e receber de volta",
+      "summary": "Entregue um ativo a um funcionário, um departamento, um projeto, um cliente ou outro local e receba de volta quando a pessoa terminar de usar.",
+      "page": "/assets/register",
+      "steps": [
+        {
+          "lead": "Abra o ativo",
+          "rest": "e escolha Atribuir em Ações.",
+          "see": "A lista de Ações do ativo abre."
+        },
+        {
+          "lead": "Escolha quem fica com ele:",
+          "rest": "um funcionário, departamento, equipe, unidade, localidade, projeto, cliente ou uma parte externa. Informe quando ele deve voltar.",
+          "see": "Quem está com o ativo aparece, junto com a data prevista de devolução."
+        },
+        {
+          "lead": "Clique em Atribuir.",
+          "rest": "O registro passa a mostrar quem está com ele.",
+          "see": "O registro mostra quem está com o ativo."
+        },
+        {
+          "lead": "Escolha Receber de volta",
+          "rest": "quando ele voltar. Toda atribuição fica guardada no histórico do ativo.",
+          "see": "A atribuição fica guardada no histórico do ativo."
+        }
+      ],
+      "tips": [
+        "Um ativo tem uma só pessoa responsável por vez. Se duas pessoas tentarem pegar o mesmo, só a primeira consegue.",
+        "Para atribuir vários de uma vez, selecione-os no registro. Cada um que não puder ser atribuído aparece na lista com o motivo.",
+        "Um conjunto, como uma estação de trabalho, é atribuído em um só passo com Atribuir o conjunto todo."
+      ],
+      "related": [
+        "move-an-asset",
+        "collect-assets-from-a-leaver"
+      ]
+    },
+    {
+      "slug": "move-an-asset",
+      "title": "Mover um ativo para outro local",
+      "summary": "Peça para mover um ativo, faça com que seja aprovado, envie-o e receba-o do outro lado.",
+      "page": "/assets/transfers",
+      "steps": [
+        {
+          "lead": "Clique em Pedir para mover um ativo",
+          "rest": "em Transferências de ativos, ou escolha Pedir para mover nas Ações do ativo.",
+          "see": "O formulário do pedido abre."
+        },
+        {
+          "lead": "Diga para onde ele vai",
+          "rest": "e por quê, e clique em Pedir para mover. Com uma política de aprovação, o pedido espera por um aprovador.",
+          "see": "O pedido é feito. Com uma política de aprovação, ele espera por um aprovador."
+        },
+        {
+          "lead": "Escolha Enviar",
+          "rest": "depois que for aprovado. O ativo está a caminho.",
+          "see": "O ativo aparece como a caminho."
+        },
+        {
+          "lead": "Escolha Receber",
+          "rest": "do outro lado. Só alguém do destino pode receber. O local do ativo muda nesse momento.",
+          "see": "O local do ativo muda para o destino."
+        }
+      ],
+      "tips": [
+        "Se suas configurações movem os ativos em um só passo, o ativo é movido assim que o pedido é aprovado.",
+        "Mover, nas Ações do ativo, move-o na hora, se suas configurações permitirem.",
+        "Uma movimentação pode ser cancelada antes de sair."
+      ],
+      "related": [
+        "assign-an-asset",
+        "count-your-assets"
+      ]
+    },
+    {
+      "slug": "run-a-maintenance-job",
+      "title": "Pedir manutenção e acompanhar o serviço até o fim",
+      "summary": "Abra um serviço de reparo ou de manutenção, passe-o a um técnico ou prestador, registre as horas e as peças e encerre.",
+      "page": "/assets/work-orders",
+      "steps": [
+        {
+          "lead": "Clique em Pedir manutenção",
+          "rest": "em Serviços de manutenção ou nas Ações do ativo.",
+          "see": "O formulário do pedido abre."
+        },
+        {
+          "lead": "Diga o que é preciso,",
+          "rest": "a prioridade e para quando, e clique em Pedir o serviço. Uma emergência é aprovada assim que é aberta.",
+          "see": "O serviço é aberto com a prioridade e o dia em que é necessário. Uma emergência é aprovada assim que é aberta."
+        },
+        {
+          "lead": "Clique em Atribuir",
+          "rest": "e escolha seu técnico ou um prestador externo. Agendar dá um dia ao serviço.",
+          "see": "O serviço mostra a quem foi atribuído e o dia, se você agendou."
+        },
+        {
+          "lead": "Clique em Iniciar o serviço.",
+          "rest": "O ativo aparece como em manutenção.",
+          "see": "O ativo aparece como em manutenção."
+        },
+        {
+          "lead": "Clique em Incluir horas e em Incluir peça",
+          "rest": "conforme o trabalho avança. Uma peça do estoque sai do estoque pelo que custou.",
+          "see": "As horas e as peças aparecem na lista do serviço. Uma peça do estoque sai do estoque pelo que custou."
+        },
+        {
+          "lead": "Clique em Concluir,",
+          "rest": "com o que foi feito e o estado do ativo agora. O status dele volta ao que era.",
+          "see": "O serviço aparece como concluído e o status do ativo volta ao que era."
+        },
+        {
+          "lead": "Clique em Verificar e depois em Encerrar,",
+          "rest": "onde sua organização pede que o trabalho seja conferido.",
+          "see": "O serviço é verificado e encerrado."
+        }
+      ],
+      "tips": [
+        "Contabilizar o serviço decide se o trabalho concluído é uma despesa ou se é somado ao ativo como reforma, com os meses de vida que acrescenta.",
+        "Trocar componente substitui uma peça que é um ativo por si mesma, mantendo os dois históricos.",
+        "Devolver ao estoque devolve uma peça não usada ao estoque pelo que custou.",
+        "O problema e o que foi feito podem ser formatados e levar fotos. Veja Escreva uma nota com negrito, listas, @menções e imagens, no guia da Caixa de entrada."
+      ],
+      "related": [
+        "set-a-maintenance-schedule",
+        "report-damage"
+      ]
+    },
+    {
+      "slug": "set-a-maintenance-schedule",
+      "title": "Definir manutenção que se repete por data ou por uso",
+      "summary": "Abra um serviço de manutenção a cada tantos dias, ou a cada tantas horas ou quilômetros em um medidor.",
+      "page": "/assets/maintenance/schedules",
+      "steps": [
+        {
+          "lead": "Abra o ativo",
+          "rest": "e clique em Nova programação na aba de manutenção dele.",
+          "see": "O formulário da programação abre na aba de manutenção do ativo."
+        },
+        {
+          "lead": "Escolha Por data ou Por medidor.",
+          "rest": "Por data repete a cada tantos dias; por medidor, a cada tantas horas de uso ou quilômetros.",
+          "see": "A programação mostra se se repete por data ou por medidor."
+        },
+        {
+          "lead": "Diga o que é feito,",
+          "rest": "com quantos dias de antecedência abrir o serviço, a prioridade e quando foi feito pela última vez, e clique em Salvar.",
+          "see": "A programação é salva e aparece na lista."
+        },
+        {
+          "lead": "Registre as leituras do medidor",
+          "rest": "com Registrar leitura do medidor. Uma leitura que faz uma programação vencer abre o serviço dela.",
+          "see": "Uma leitura que faz uma programação vencer abre o serviço dela."
+        }
+      ],
+      "after": "Os serviços que vencem por data são abertos toda manhã. Concluir o serviço leva a programação para a próxima vez.",
+      "tips": [
+        "Abrir o serviço agora abre o serviço antes da data dele.",
+        "Em uma programação por medidor, o dia em que ela vence é calculado a partir das leituras dos últimos 30 dias.",
+        "Pausar, Retomar e Encerrar ficam em cada programação."
+      ],
+      "related": [
+        "run-a-maintenance-job"
+      ]
+    },
+    {
+      "slug": "report-damage",
+      "title": "Informar um dano em um ativo",
+      "summary": "Diga o que há de errado com um ativo. Um dano grave pode abrir automaticamente um serviço de reparo.",
+      "page": "/assets/damage",
+      "steps": [
+        {
+          "lead": "Escolha Informar dano",
+          "rest": "nas Ações do ativo. Qualquer pessoa que consiga ver o ativo pode informar.",
+          "see": "O formulário do informe abre."
+        },
+        {
+          "lead": "Diga o que há de errado",
+          "rest": "e qual é a gravidade, e clique em Informar o dano.",
+          "see": "O dano aparece em Danos."
+        },
+        {
+          "lead": "Resolva em Danos.",
+          "rest": "Abra uma ordem de serviço para o reparo, Marque como resolvido ou Dispense.",
+          "see": "O informe é tratado: uma ordem de serviço é aberta, ou ele aparece como resolvido ou dispensado."
+        }
+      ],
+      "tips": [
+        "Um dano alto ou crítico pode marcar o ativo e abrir um serviço de reparo, conforme suas configurações. Concluir esse serviço resolve o informe."
+      ],
+      "related": [
+        "run-a-maintenance-job"
+      ]
+    },
+    {
+      "slug": "keep-warranties-and-contracts",
+      "title": "Guardar garantias e contratos de serviço",
+      "summary": "Registre o que está na garantia ou coberto por um contrato e veja o que está para terminar.",
+      "page": "/assets/warranties",
+      "steps": [
+        {
+          "lead": "Escolha Incluir garantia",
+          "rest": "nas Ações do ativo. Informe o fornecedor da garantia, o que ela cobre e as datas, e clique em Incluir a garantia.",
+          "see": "A garantia aparece na lista com o fornecedor e as datas."
+        },
+        {
+          "lead": "Abra Garantias",
+          "rest": "para ver a situação de cada uma. Filtre as que terminam em até 30 ou 90 dias.",
+          "see": "Cada garantia mostra sua situação, e o filtro mostra as que terminam em até 30 ou 90 dias."
+        },
+        {
+          "lead": "Para um contrato de serviço,",
+          "rest": "clique em Novo contrato em Contratos de serviço, abra-o e adicione os ativos que ele cobre.",
+          "see": "O contrato aparece em Contratos de serviço, com os ativos que cobre."
+        }
+      ],
+      "tips": [
+        "Os lembretes de garantias e contratos que terminam vêm das suas regras de notificação, trinta dias antes por padrão."
+      ],
+      "related": [
+        "insure-an-asset"
+      ]
+    },
+    {
+      "slug": "put-stock-into-service",
+      "title": "Colocar mercadorias recebidas ou estoque em operação como ativos",
+      "summary": "Transforme mercadorias recebidas ou mantidas em estoque em ativos, um por unidade, pelo que custaram, com o lançamento feito para você.",
+      "page": "/assets/acquisition",
+      "before": [
+        "Você precisa da permissão para colocar mercadorias em operação."
+      ],
+      "steps": [
+        {
+          "lead": "Abra Entrada em operação.",
+          "rest": "As mercadorias recebidas que ainda faltam entrar em operação aparecem na lista. Ative Pronto para entrar em operação para ver só as linhas marcadas para uso em um recebimento.",
+          "see": "As mercadorias recebidas que ainda faltam entrar em operação aparecem na lista."
+        },
+        {
+          "lead": "Escolha Colocar em operação",
+          "rest": "na linha do recebimento, ou Colocar estoque em operação para mercadorias que já estão na prateleira.",
+          "see": "O formulário para colocar em operação abre."
+        },
+        {
+          "lead": "Diga quantas unidades.",
+          "rest": "Uma linha aparece para cada unidade: número de série, etiqueta, local, responsável e estado. Abra Categoria, classe e vida útil em uma linha quando aquela unidade for diferente.",
+          "see": "Uma linha aparece para cada unidade."
+        },
+        {
+          "lead": "Clique em Colocar em operação.",
+          "rest": "Cada unidade vira um ativo, com sua parte do custo, e o custo passa para o imobilizado na contabilidade.",
+          "see": "Cada unidade vira um ativo, com sua parte do custo, e o custo passa para o imobilizado na contabilidade."
+        }
+      ],
+      "tips": [
+        "De dez unidades recebidas, você pode colocar três em operação e deixar sete no estoque: as outras sete ficam para venda ou para o passo seguinte.",
+        "Um produto controlado por número de série precisa de um número de série para cada unidade.",
+        "Um ativo que custa menos que seu limite de capitalização é lançado como despesa: ele é mantido e acompanhado, mas nunca depreciado.",
+        "A página de um ativo pode rastreá-lo até o recebimento de mercadorias, o pedido, o fornecedor e a fatura."
+      ],
+      "related": [
+        "run-depreciation",
+        "build-an-asset"
+      ]
+    },
+    {
+      "slug": "run-depreciation",
+      "title": "Gerar a depreciação do mês",
+      "summary": "Calcule quanto cada ativo perdeu de valor neste mês, mande revisar e lance um único lançamento no razão.",
+      "page": "/assets/depreciation",
+      "steps": [
+        {
+          "lead": "Clique em Gerar rodada",
+          "rest": "em Depreciação, escolha o mês e clique em Gerar a rodada.",
+          "see": "A rodada é gerada e aparece na lista."
+        },
+        {
+          "lead": "Espere o cálculo.",
+          "rest": "A rodada vira um rascunho com uma linha por ativo: o valor antes, o montante e o valor depois.",
+          "see": "A rodada vira um rascunho com uma linha por ativo: o valor antes, o montante e o valor depois."
+        },
+        {
+          "lead": "Clique em Revisar.",
+          "rest": "Quem revisa é outra pessoa, que não a que gerou a rodada, se suas configurações pedirem.",
+          "see": "A rodada aparece como revisada."
+        },
+        {
+          "lead": "Clique em Lançar no razão.",
+          "rest": "Um lançamento equilibrado é feito, com a data do último dia do mês, e o valor de cada ativo diminui.",
+          "see": "Um lançamento equilibrado é feito, com a data do último dia do mês, e o valor de cada ativo diminui."
+        }
+      ],
+      "tips": [
+        "Os meses são gerados em ordem: um mês só depois que o anterior foi lançado.",
+        "Se os ativos mudaram depois que a rodada foi gerada, ela é recusada. Clique em Cancelar a rodada e gere de novo.",
+        "Suas configurações podem gerar a rodada sozinhas a cada mês."
+      ],
+      "related": [
+        "revalue-an-asset",
+        "put-stock-into-service"
+      ]
+    },
+    {
+      "slug": "revalue-an-asset",
+      "title": "Reavaliar um ativo ou reconhecer perda de valor",
+      "summary": "Registre que um ativo vale mais ou menos do que a contabilidade diz e lance a diferença depois de aprovada.",
+      "page": "/assets/valuations",
+      "steps": [
+        {
+          "lead": "Clique em Reavaliar ou reduzir o valor de um ativo",
+          "rest": "em Reavaliações, ou o mesmo botão na aba de valor do ativo.",
+          "see": "O formulário da avaliação abre."
+        },
+        {
+          "lead": "Escolha o tipo:",
+          "rest": "reavaliação, perda de valor ou ajuste. Informe o novo valor e o motivo.",
+          "see": "O formulário mostra o tipo, o novo valor e o motivo."
+        },
+        {
+          "lead": "Clique em Pedir a avaliação.",
+          "rest": "Com uma política de aprovação, ela espera por um aprovador; sem política, é aprovada na hora e lançada.",
+          "see": "A avaliação é pedida. Com uma política de aprovação, ela espera por um aprovador; sem política, é aprovada na hora e lançada."
+        }
+      ],
+      "after": "A depreciação a partir do mês seguinte é calculada sobre o novo valor.",
+      "related": [
+        "run-depreciation",
+        "dispose-of-an-asset"
+      ],
+      "tips": [
+        "O motivo pode ser formatado e pode @mencionar um colega. Veja Escreva uma nota com negrito, listas, @menções e imagens, no guia da Caixa de entrada."
+      ]
+    },
+    {
+      "slug": "insure-an-asset",
+      "title": "Segurar ativos e abrir um sinistro",
+      "summary": "Registre uma apólice, inclua ativos nela e acompanhe um sinistro do rascunho até o pagamento.",
+      "page": "/assets/insurance",
+      "steps": [
+        {
+          "lead": "Clique em Registrar apólice",
+          "rest": "em Seguros. Informe a seguradora, o número da apólice, a cobertura, o prêmio, as datas e a franquia e clique em Registrar a apólice.",
+          "see": "A apólice é registrada e aparece em Seguros."
+        },
+        {
+          "lead": "Abra a apólice",
+          "rest": "e clique em Incluir um ativo nesta apólice para cada ativo que ela cobre.",
+          "see": "Cada ativo que você incluiu aparece na apólice."
+        },
+        {
+          "lead": "Clique em Abrir sinistro",
+          "rest": "quando algo acontecer, diga o que foi e quanto, e clique em Abrir o sinistro.",
+          "see": "O sinistro é aberto e aparece na lista."
+        },
+        {
+          "lead": "Clique em Avançar",
+          "rest": "conforme ele anda: enviado, em análise, aprovado, pago e encerrado. Inclua o número do sinistro na seguradora na etapa de análise e o pagamento quando for pago.",
+          "see": "O sinistro mostra em que etapa está: enviado, em análise, aprovado, pago ou encerrado."
+        }
+      ],
+      "tips": [
+        "O dinheiro de um sinistro pago é registrado como um recibo em Finanças.",
+        "Um lembrete é enviado trinta dias antes de uma apólice vencer."
+      ],
+      "related": [
+        "keep-warranties-and-contracts",
+        "report-a-lost-asset"
+      ]
+    },
+    {
+      "slug": "count-your-assets",
+      "title": "Contar seus ativos",
+      "summary": "Confira se os ativos estão onde o registro diz, à mão ou lendo as etiquetas, e resolva o que não bate.",
+      "page": "/assets/verification",
+      "steps": [
+        {
+          "lead": "Clique em Planejar uma contagem",
+          "rest": "em Verificação. Escolha o que contar: uma localidade, um local, uma categoria ou uma classe. Clique em Planejar a contagem.",
+          "see": "A contagem é planejada para o que você escolheu."
+        },
+        {
+          "lead": "Clique em Iniciar a contagem.",
+          "rest": "Os ativos que o registro espera encontrar ali aparecem na lista.",
+          "see": "Os ativos que o registro espera encontrar ali aparecem na lista."
+        },
+        {
+          "lead": "Registre o que foi encontrado",
+          "rest": "para cada ativo, ou leia as etiquetas. O que é encontrado onde deveria estar fica verificado; o que é encontrado em outro lugar é movido.",
+          "see": "Um ativo encontrado onde deveria estar fica verificado, e um encontrado em outro lugar é movido."
+        },
+        {
+          "lead": "Clique em Marcar o restante como desaparecido",
+          "rest": "quando você tiver procurado em todo lugar.",
+          "see": "Os ativos não encontrados são marcados como desaparecidos."
+        },
+        {
+          "lead": "Clique em Resolver",
+          "rest": "em cada diferença: corrigir o registro, informar como desaparecido, informar dano ou aceitar.",
+          "see": "Cada diferença é resolvida."
+        },
+        {
+          "lead": "Clique em Encerrar a contagem.",
+          "rest": "Ela só encerra quando nada está pendente e toda diferença foi resolvida.",
+          "see": "A contagem é encerrada."
+        }
+      ],
+      "tips": [
+        "Os achados enviados do celular esperam em Achados em campo. Aceitar corrige o registro; Deixar de lado mantém como está."
+      ],
+      "related": [
+        "report-a-lost-asset",
+        "move-an-asset"
+      ]
+    },
+    {
+      "slug": "collect-assets-from-a-leaver",
+      "title": "Recuperar os ativos de quem está saindo da empresa",
+      "summary": "Liste tudo o que quem está saindo tem em mãos, receba cada item de volta ou informe que sumiu e encerre o checklist.",
+      "page": "/assets/returns",
+      "steps": [
+        {
+          "lead": "Abra Devoluções de desligados.",
+          "rest": "Um checklist abre sozinho quando um funcionário que tem ativos é marcado como desligado em Pessoas.",
+          "see": "Os checklists aparecem na lista. Um abre sozinho quando um funcionário que tem ativos é marcado como desligado em Pessoas."
+        },
+        {
+          "lead": "Clique em Abrir um checklist",
+          "rest": "para abrir um à mão, escolha a pessoa e clique em Abrir o checklist.",
+          "see": "O checklist abre para a pessoa."
+        },
+        {
+          "lead": "Clique em Receber de volta",
+          "rest": "em cada ativo conforme ele volta.",
+          "see": "O ativo aparece como recebido de volta."
+        },
+        {
+          "lead": "Escolha Não devolvido: informar",
+          "rest": "para um que não volta, ou Não pedir de volta, com um motivo.",
+          "see": "O ativo é informado ou liberado, com um motivo."
+        },
+        {
+          "lead": "Clique em Encerrar o checklist",
+          "rest": "quando nada mais estiver para voltar.",
+          "see": "O checklist é encerrado."
+        }
+      ],
+      "related": [
+        "assign-an-asset",
+        "report-a-lost-asset"
+      ]
+    },
+    {
+      "slug": "report-a-lost-asset",
+      "title": "Informar um ativo perdido ou roubado",
+      "summary": "Marque um ativo como desaparecido, registre a apuração e encerre como encontrado ou baixado.",
+      "page": "/assets/losses",
+      "steps": [
+        {
+          "lead": "Clique em Informar ativo perdido ou roubado",
+          "rest": "em Perdidos e roubados. Diga quando aconteceu, onde foi visto pela última vez e o número do boletim de ocorrência, se houver, e clique em Informar.",
+          "see": "O informe é feito e aparece em Perdidos e roubados."
+        },
+        {
+          "lead": "Clique em Registrar a apuração",
+          "rest": "conforme você souber mais.",
+          "see": "A apuração fica registrada no informe."
+        },
+        {
+          "lead": "Clique em Resolver",
+          "rest": "e escolha como terminou: encontrado ou baixado. Depois clique em Resolver o informe.",
+          "see": "O informe mostra como terminou: encontrado ou baixado."
+        }
+      ],
+      "after": "Se for encontrado, o status do ativo volta ao que era. Se for baixado, depois de aprovado, o valor contábil dele é lançado como perda.",
+      "tips": [
+        "Uma perda baixada pode citar um sinistro de seguro.",
+        "Retirar (feito por engano) cancela um informe que não deveria ter sido feito."
+      ],
+      "related": [
+        "insure-an-asset",
+        "dispose-of-an-asset"
+      ]
+    },
+    {
+      "slug": "dispose-of-an-asset",
+      "title": "Vender, sucatear ou dar baixa em um ativo",
+      "summary": "Peça a baixa de um ativo, faça com que seja aprovada, execute-a e o ganho ou a perda é lançado.",
+      "page": "/assets/disposals",
+      "steps": [
+        {
+          "lead": "Clique em Dar baixa em um ativo",
+          "rest": "em Baixas, ou em Dar baixa na aba de valor do ativo.",
+          "see": "O formulário da baixa abre."
+        },
+        {
+          "lead": "Escolha como e por quê:",
+          "rest": "venda, sucata, doação, devolução e assim por diante. Diga quanto você espera receber e clique em Pedir a baixa. O ativo aparece como aguardando descarte.",
+          "see": "A baixa é pedida e o ativo aparece como aguardando descarte."
+        },
+        {
+          "lead": "Clique em Registrar a inspeção",
+          "rest": "se suas configurações pedirem uma antes da aprovação.",
+          "see": "A inspeção é registrada se suas configurações pedirem uma."
+        },
+        {
+          "lead": "Clique em Executar",
+          "rest": "depois de aprovada, com o valor obtido, e depois em Executar a baixa.",
+          "see": "A baixa é executada com o valor obtido e aparece em Baixas com o ganho ou a perda."
+        }
+      ],
+      "after": "O ativo sai da contabilidade e o ganho ou a perda é lançado. Ele aparece como baixado.",
+      "tips": [
+        "Uma baixa pode ser cancelada antes de ser executada. O ativo recupera o status que tinha.",
+        "Um ativo desativado, ou aguardando descarte, volta a ser usado só por uma reintegração aprovada: Colocar de volta em operação, na aba de valor dele. Um ativo que já teve baixa não volta.",
+        "As observações de uma baixa podem ser formatadas e levar fotos. Veja Escreva uma nota com negrito, listas, @menções e imagens, no guia da Caixa de entrada."
+      ],
+      "related": [
+        "revalue-an-asset",
+        "report-a-lost-asset"
+      ]
+    },
+    {
+      "slug": "put-an-asset-back-to-stock-as-used",
+      "title": "Devolver um ativo ao estoque como Usado",
+      "summary": "Devolva ao estoque uma unidade de que você não precisa mais, como a versão usada do produto, com estoque e preço próprios.",
+      "page": "/assets/register",
+      "before": [
+        "O ativo é uma unidade de um produto do seu catálogo e ninguém está com ele agora."
+      ],
+      "steps": [
+        {
+          "lead": "Abra o ativo",
+          "rest": "e vá para a aba Valor.",
+          "see": "A aba Valor do ativo abre."
+        },
+        {
+          "lead": "Clique em Valor e vida útil e depois em Devolver ao estoque.",
+          "rest": "Escolha Usado, informe um grau (A, B ou C) se você classifica seus itens usados e inclua uma observação, se ajudar.",
+          "see": "O formulário mostra Usado e o grau que você escolheu."
+        },
+        {
+          "lead": "Clique em Devolver ao estoque.",
+          "rest": "O resultado diz em qual estoque ele entrou, por exemplo Furadeira 18V (Usado, grau B), ou que ele espera uma inspeção ou uma aprovação.",
+          "see": "O resultado diz em qual estoque o ativo entrou, ou que ele espera uma inspeção ou uma aprovação."
+        },
+        {
+          "lead": "Abra a página do produto",
+          "rest": "para ver o novo e o usado lado a lado. Onde o item usado não tem preço em um local, clique em Definir preço e informe um.",
+          "see": "A página do produto mostra o novo e o usado lado a lado."
+        }
+      ],
+      "after": "A unidade está no estoque como a versão usada do produto, com código, contagem e preço próprios. Nada é vendido por um preço até você definir um.",
+      "tips": [
+        "Escolha Novo para devolver a unidade como estoque novo comum.",
+        "Os itens usados mostram uma etiqueta Usado, com o grau, quando você escolhe um produto em um orçamento, pedido ou fatura.",
+        "Você precisa do direito de aprovar baixas para devolver um ativo ao estoque."
+      ],
+      "related": [
+        "dispose-of-an-asset",
+        "assign-an-asset"
+      ]
+    },
+    {
+      "slug": "build-an-asset",
+      "title": "Construir um ativo e reunir o custo dele",
+      "summary": "Reúna o estoque, as faturas e o trabalho que entram em um ativo enquanto ele é construído e depois comissione-o.",
+      "page": "/assets/construction",
+      "steps": [
+        {
+          "lead": "Clique em Iniciar um ativo",
+          "rest": "em Em construção. Diga o que está sendo construído, a categoria e onde, e clique em Iniciar um ativo em construção.",
+          "see": "O ativo é iniciado e aparece em Em construção."
+        },
+        {
+          "lead": "Clique em Dar saída de estoque para ele",
+          "rest": "para os materiais que ele usa, pelo que custaram no estoque.",
+          "see": "Os materiais saem do estoque pelo que custaram."
+        },
+        {
+          "lead": "Clique em Reunir uma fatura de fornecedor",
+          "rest": "para uma fatura lançada que pertence a ele. O valor dela passa das compras para o ativo.",
+          "see": "O valor da fatura passa das compras para o ativo."
+        },
+        {
+          "lead": "Clique em Incluir componente",
+          "rest": "para cada parte que deve ter vida útil própria e distribua custos para ela.",
+          "see": "Cada componente aparece na lista, e os custos são distribuídos para ele."
+        },
+        {
+          "lead": "Clique em Comissionar",
+          "rest": "quando ele estiver pronto, com o dia em que entra em operação, e depois em Comissionar o ativo.",
+          "see": "O ativo é comissionado e entra em operação no dia que você informou."
+        }
+      ],
+      "after": "O custo passa para a categoria do ativo, cada componente é registrado abaixo dele e a depreciação começa.",
+      "tips": [
+        "Um ativo em construção nunca é depreciado antes de ser comissionado.",
+        "Os serviços de manutenção abertos nele entram no custo dele, e também o que uma ordem de produção fabrica para ele."
+      ],
+      "related": [
+        "put-stock-into-service"
+      ]
+    },
+    {
+      "slug": "add-a-vehicle",
+      "title": "Incluir um veículo e registrar o combustível",
+      "summary": "Transforme um ativo em veículo, guarde os documentos dele, registre os abastecimentos e conecte um rastreador para as viagens.",
+      "page": "/assets/fleet",
+      "steps": [
+        {
+          "lead": "Clique em Incluir veículo",
+          "rest": "em Frota, ou em Transformar em veículo na página do ativo.",
+          "see": "O formulário do veículo abre."
+        },
+        {
+          "lead": "Informe a placa,",
+          "rest": "o tipo de combustível, o tanque, a carga, os assentos, o motorista habitual e quando vencem a vistoria e o licenciamento. Clique em Incluir o veículo.",
+          "see": "O veículo é incluído com placa, combustível, tanque, carga e assentos."
+        },
+        {
+          "lead": "Clique em Registrar abastecimento",
+          "rest": "a cada abastecimento: litros, custo, hodômetro e se você encheu o tanque.",
+          "see": "Cada abastecimento aparece na lista com litros, custo e hodômetro."
+        },
+        {
+          "lead": "Clique em Conectar rastreador",
+          "rest": "com o id dele no fornecedor e o medidor que ele alimenta. As viagens e a posição passam a aparecer no veículo.",
+          "see": "As viagens e a posição do veículo aparecem nele."
+        }
+      ],
+      "tips": [
+        "Os quilômetros por litro são calculados entre tanques cheios.",
+        "Frota mostra os documentos vencidos ou que vencem em breve."
+      ],
+      "related": [
+        "set-a-maintenance-schedule"
+      ]
+    }
+  ]
+}

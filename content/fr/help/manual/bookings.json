@@ -1,0 +1,382 @@
+{
+  "kind": "help-manual",
+  "module": "bookings",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/bookings/timeline",
+      "purpose": "Ce qui occupe chaque salle, table, personne ou machine, maintenant et à venir.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/bookings/day-sheet",
+      "purpose": "Qui arrive, qui part et qui est là aujourd'hui.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-show-too-early",
+          "symptom": "Marquer no-show ne fonctionne pas encore",
+          "cause": "Un no-show ne peut être marqué qu'une fois écoulé, depuis le début, le délai de grâce de vos règles de réservation.",
+          "steps": [
+            {
+              "lead": "Ouvrez Règles de réservation",
+              "rest": "et regardez combien de temps après le début un client peut être marqué no-show.",
+              "see": "Les règles affichent le délai de grâce."
+            },
+            {
+              "lead": "Marquez de nouveau no-show",
+              "rest": "depuis Actions une fois ce délai écoulé.",
+              "see": "La réservation apparaît comme no-show."
+            }
+          ],
+          "words": [
+            "impossible de marquer no-show",
+            "no-show trop tôt",
+            "délai de grâce"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/bookings/reservations",
+      "purpose": "Toutes les réservations de cet établissement, dans l'ordre où elles commencent.",
+      "covers": [
+        "bookings/reservations/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "time-just-taken",
+          "symptom": "On me dit que ce créneau vient d'être pris",
+          "cause": "Une autre réservation a pris la dernière place libre entre le moment où vous avez regardé et celui où vous avez appuyé sur Réserver, ou ce que vous avez choisi n'est pas libre à ce moment-là.",
+          "steps": [
+            {
+              "lead": "Choisissez un autre créneau",
+              "rest": "ou d'autres dates, et appuyez de nouveau sur Réserver.",
+              "see": "La réservation est faite si une place est libre."
+            },
+            {
+              "lead": "Laissez Attribuer à sur La meilleure option",
+              "rest": "pour que la réservation soit attribuée à ce qui est libre.",
+              "see": "La réservation reçoit une chambre ou une table libre."
+            }
+          ],
+          "words": [
+            "ces dates viennent d'être prises",
+            "complet",
+            "impossible de réserver",
+            "double réservation"
+          ]
+        },
+        {
+          "key": "hold-lapsed",
+          "symptom": "Je ne peux pas confirmer une réservation retenue",
+          "cause": "Une retenue ne dure qu'un temps. Quand elle a expiré, les chambres ou les tables sont de nouveau libres, et la retenue ne peut plus être confirmée.",
+          "steps": [
+            {
+              "lead": "Refaites la réservation",
+              "rest": "avec Nouvelle réservation.",
+              "see": "La nouvelle réservation est faite si une place est libre."
+            }
+          ],
+          "words": [
+            "retenue expirée",
+            "réservation retenue disparue",
+            "impossible de confirmer la retenue"
+          ]
+        },
+        {
+          "key": "cannot-make-invoice",
+          "symptom": "Je ne peux pas créer de facture pour une réservation",
+          "cause": "Seule une réservation terminée est facturée, et chacune a une seule facture. Une réservation retenue, ou sans rien à facturer, n'en génère aucune.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Départ ou Terminer",
+              "rest": "dans la Feuille du jour quand le client part.",
+              "see": "La réservation est terminée."
+            },
+            {
+              "lead": "Ouvrez la réservation",
+              "rest": "et appuyez sur Créer la facture.",
+              "see": "La facture se remplit à partir de la réservation."
+            }
+          ],
+          "words": [
+            "pas de facture pour la réservation",
+            "créer la facture absent",
+            "la facture de la réservation existe déjà"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/bookings/waitlist",
+      "purpose": "Les clients qui voulaient réserver ce qui était complet.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waitlist-nobody-offered",
+          "symptom": "Aucune place n'est proposée à la liste d'attente",
+          "cause": "La liste d'attente ne fonctionne que là où elle est activée dans les règles de réservation. Quand une place se libère, la première personne de la file la voit retenue et en est informée.",
+          "steps": [
+            {
+              "lead": "Ouvrez Règles de réservation",
+              "rest": "et vérifiez que la liste d'attente est activée.",
+              "see": "Les règles affichent le réglage de la liste d'attente."
+            },
+            {
+              "lead": "Appuyez sur Proposer une place",
+              "rest": "à côté d'un client, pour en proposer une vous-même dans l'ordre de la file.",
+              "see": "La place est proposée au client."
+            }
+          ],
+          "words": [
+            "liste d'attente inactive",
+            "liste d'attente sans notification",
+            "table non proposée au client"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/bookings/blocks",
+      "purpose": "Les chambres bloquées pour des groupes et des partenaires jusqu'à leur date de libération.",
+      "covers": [
+        "bookings/blocks/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "block-release-date-passed",
+          "symptom": "Un bloc de groupe ne s'enregistre pas parce que la date de libération est passée",
+          "cause": "La date de libération est le jour où les chambres inutilisées retournent à la vente, et un bloc ne peut pas être créé avec une date déjà passée.",
+          "steps": [
+            {
+              "lead": "Choisissez une Date de libération plus tardive",
+              "rest": "dans Retenir des chambres pour un groupe.",
+              "see": "Le formulaire accepte la date."
+            },
+            {
+              "lead": "Appuyez sur Retenir les chambres",
+              "rest": "",
+              "see": "Le bloc est enregistré et listé."
+            }
+          ],
+          "words": [
+            "date de libération passée",
+            "impossible de retenir des chambres pour un groupe",
+            "libération du contingent"
+          ]
+        },
+        {
+          "key": "block-not-enough-rooms",
+          "symptom": "Le bloc indique qu'il n'y a pas assez de chambres libres",
+          "cause": "Le bloc retient des chambres pour chaque nuit, et une nuit où il y en a moins de libres, il est refusé. Le message indique combien il en manque chaque nuit.",
+          "steps": [
+            {
+              "lead": "Lisez quelles nuits manquent",
+              "rest": "dans le message.",
+              "see": "Chaque nuit indique combien de chambres manquent."
+            },
+            {
+              "lead": "Choisissez d'autres nuits",
+              "rest": "ou ne retenez que ce qui est libre.",
+              "see": "Le bloc est enregistré avec les chambres libres."
+            }
+          ],
+          "words": [
+            "pas assez de chambres libres",
+            "bloc de groupe insuffisant",
+            "impossible de retenir toutes les chambres"
+          ]
+        },
+        {
+          "key": "block-released",
+          "symptom": "Un bloc indique qu'il est libéré ou annulé",
+          "cause": "Après la date de libération, ou une fois annulé, les chambres inutilisées d'un bloc sont de nouveau en vente et plus aucune réservation ne peut en être tirée.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Retenir des chambres pour un groupe",
+              "rest": "en haut de Blocs de groupe.",
+              "see": "Le formulaire d'un nouveau bloc s'ouvre."
+            },
+            {
+              "lead": "Choisissez une date de libération plus tardive",
+              "rest": "et les nuits dont vous avez besoin.",
+              "see": "Le nouveau bloc est enregistré."
+            }
+          ],
+          "words": [
+            "bloc libéré",
+            "chambres de nouveau en vente",
+            "impossible de réserver depuis le bloc"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/bookings/setup/resources",
+      "purpose": "Les chambres, tables et membres du personnel réservables.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/bookings/setup/offers",
+      "purpose": "Ce que les clients peuvent réserver, dans quelles chambres ou à quelles tables, et à quel prix.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "offer-not-bookable",
+          "symptom": "Les clients ne peuvent pas réserver une offre au moment voulu",
+          "cause": "Une offre a un préavis minimal et une limite de réservation à l'avance, et les clients ne peuvent réserver qu'à l'intérieur.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'offre",
+              "rest": "dans Offres et tarifs.",
+              "see": "L'offre affiche son préavis et jusqu'à combien de temps à l'avance on peut la réserver."
+            },
+            {
+              "lead": "Modifiez le préavis minimal ou le délai maximal",
+              "rest": "et appuyez sur Enregistrer.",
+              "see": "Les clients peuvent réserver dans les nouvelles limites."
+            }
+          ],
+          "words": [
+            "impossible de réserver longtemps à l'avance",
+            "réservation le jour même interdite",
+            "préavis minimal"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/bookings/setup/hours",
+      "purpose": "Quand vous prenez des réservations, et les jours de fermeture.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "day-not-bookable",
+          "symptom": "Les clients ne peuvent pas réserver un jour",
+          "cause": "Un jour sans horaires est fermé, et une fermeture ferme tout l'établissement, ou une seule ressource, aux dates que vous avez données.",
+          "steps": [
+            {
+              "lead": "Vérifiez les horaires",
+              "rest": "de ce jour.",
+              "see": "Le jour affiche ses horaires, ou aucun s'il est fermé."
+            },
+            {
+              "lead": "Regardez sous Fermetures et jours spéciaux",
+              "rest": "pour cette date.",
+              "see": "Toute fermeture affiche ses dates et pourquoi."
+            }
+          ],
+          "words": [
+            "jour fermé",
+            "impossible de réserver le dimanche",
+            "horaires d'ouverture",
+            "fermeture pour jour férié"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/bookings/setup/pages",
+      "purpose": "Partagez le lien ; les clients choisissent, réservent et gèrent leur réservation sans compte.",
+      "covers": [
+        "book/:token",
+        "book/manage/:token",
+        "reserve/:token",
+        "reserve/manage/:token"
+      ],
+      "questions": [
+        {
+          "key": "what-guest-sees",
+          "question": "Que voient mes clients quand ils réservent en ligne ?",
+          "answer": "Votre page de réservation : ce qui peut être réservé, les créneaux libres et un formulaire pour réserver. Ils reçoivent un lien pour consulter, modifier ou annuler leur réservation, dans le cadre de vos règles.",
+          "words": [
+            "page de réservation",
+            "réservation en ligne",
+            "réserver en ligne"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "offer-not-on-page",
+          "symptom": "Une offre n'est pas sur ma page de réservation",
+          "cause": "La page ne liste que les offres qui y sont cochées.",
+          "steps": [
+            {
+              "lead": "Ouvrez la page",
+              "rest": "dans Pages de réservation.",
+              "see": "La page affiche ses offres."
+            },
+            {
+              "lead": "Cochez l'offre",
+              "rest": "et appuyez sur Enregistrer.",
+              "see": "La page liste l'offre pour les clients."
+            }
+          ],
+          "words": [
+            "offre absente de la page de réservation",
+            "les clients ne voient pas le type de chambre",
+            "page de réservation en ligne"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/bookings/setup/rules",
+      "purpose": "Acomptes, annulations, no-shows, ce que les clients modifient eux-mêmes et la liste d'attente.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "guest-cannot-change",
+          "symptom": "Un client ne peut pas déplacer ou annuler sa propre réservation",
+          "cause": "Vos règles indiquent si les clients peuvent déplacer ou annuler leur propre réservation, et jusqu'à quand.",
+          "steps": [
+            {
+              "lead": "Ouvrez Règles de réservation",
+              "rest": "et choisissez Tous les établissements ou Cet établissement.",
+              "see": "Les règles s'affichent pour ce choix."
+            },
+            {
+              "lead": "Indiquez si les clients peuvent déplacer ou annuler",
+              "rest": "et jusqu'à quand, puis appuyez sur Enregistrer.",
+              "see": "Les clients peuvent modifier leur réservation dans le délai que vous avez fixé."
+            }
+          ],
+          "words": [
+            "le client annule sa réservation",
+            "impossible de reporter en ligne",
+            "lien de gestion de la réservation"
+          ]
+        },
+        {
+          "key": "cancellation-fee",
+          "symptom": "Les frais d'annulation ne sont pas ceux que j'attendais",
+          "cause": "Une réservation est gratuite à annuler jusqu'à l'heure fixée dans vos règles, et les frais s'appliquent après. La règle d'un établissement peut différer de la règle de tous les établissements.",
+          "steps": [
+            {
+              "lead": "Ouvrez Règles de réservation",
+              "rest": "et choisissez Cet établissement.",
+              "see": "Les règles affichent les valeurs propres à l'établissement, ou celles de tous les établissements."
+            },
+            {
+              "lead": "Vérifiez Annulation gratuite jusqu'à",
+              "rest": "et les frais d'annulation.",
+              "see": "Les deux valeurs s'affichent."
+            }
+          ],
+          "words": [
+            "frais d'annulation erronés",
+            "frais après l'échéance",
+            "frais de no-show"
+          ]
+        }
+      ]
+    }
+  ]
+}

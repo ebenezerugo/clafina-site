@@ -1,0 +1,975 @@
+{
+  "kind": "help-manual",
+  "module": "manufacturing",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "purpose": "Was für wen bis wann hergestellt werden soll, und wie weit jeder Auftrag geplant ist.",
+      "covers": [
+        "manufacturing/production-orders/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfo-cannot-make-alone",
+          "symptom": "„Neuer Fertigungsauftrag“ legt keinen Auftrag ohne Quelle an",
+          "cause": "Je nach den Regeln Ihrer Organisation muss ein Fertigungsauftrag aus einem Projekt, einem Kundenauftrag oder einer Planung kommen und kann nicht für nichts Bestimmtes angelegt werden.",
+          "steps": [
+            {
+              "lead": "Legen Sie ihn aus der Quelle an:",
+              "rest": "aus einem Liefergegenstand eines Projekts oder einer Position eines Kundenauftrags.",
+              "see": "Produkt, Menge und Termin werden ausgefüllt."
+            },
+            {
+              "lead": "Prüfen Sie die Menge, den Bedarfstermin und das Werk",
+              "rest": "und klicken Sie dann auf „Fertigungsauftrag hinzufügen“.",
+              "see": "Er beginnt als Entwurf."
+            },
+            {
+              "lead": "Wenden Sie sich an einen Administrator,",
+              "rest": "wenn Sie Aufträge ohne Quelle anlegen müssen."
+            }
+          ],
+          "words": [
+            "fertigungsauftrag nicht anlegbar",
+            "fertigungsauftrag braucht projekt",
+            "auftrag ohne kundenauftrag",
+            "lagerfertigung auftrag"
+          ]
+        },
+        {
+          "key": "mfo-not-planned",
+          "symptom": "„Für die Fertigung freigeben“ wird abgelehnt",
+          "cause": "Die Halle erhält die Arbeit eines Auftrags erst, wenn er geplant ist. Für einen Auftrag ohne Werk kann kein Bestand reserviert werden.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie, ob das Werk",
+              "rest": "im Auftrag angegeben ist.",
+              "see": "Das Werk steht im Auftrag."
+            },
+            {
+              "lead": "Klicken Sie auf „Planen“.",
+              "rest": "",
+              "see": "Arbeitsaufträge entstehen, freier Bestand wird reserviert und die Termine werden berechnet."
+            },
+            {
+              "lead": "Klicken Sie auf „Für die Fertigung freigeben“.",
+              "rest": "",
+              "see": "Seine Arbeitsaufträge erscheinen in der Produktionshalle."
+            }
+          ],
+          "words": [
+            "fertigungsauftrag nicht freigeben",
+            "für die fertigung freigeben",
+            "auftrag nicht geplant",
+            "vor freigabe planen"
+          ]
+        },
+        {
+          "key": "mfo-late-or-short",
+          "symptom": "Laut Planung wird der Auftrag zu spät fertig oder es fehlt Material",
+          "cause": "„Planen“ berechnet die Termine aus dem, was der Bestand deckt, und aus der Zeit der Arbeitsplätze. „Zum Plan“ sagt Ihnen, wann es zu spät fertig würde oder Material fehlt.",
+          "steps": [
+            {
+              "lead": "Lesen Sie „Zum Plan“",
+              "rest": "im Auftrag.",
+              "see": "Dort steht, was verspätet ist oder fehlt."
+            },
+            {
+              "lead": "Beschaffen Sie das fehlende Material",
+              "rest": "durch Wareneingang oder Kauf, unter Bestand oder Beschaffung.",
+              "see": "Bei der nächsten Planung deckt freier Bestand den Auftrag."
+            },
+            {
+              "lead": "Klicken Sie auf „Neu planen“.",
+              "rest": "",
+              "see": "Termine und Warnungen werden neu berechnet."
+            }
+          ],
+          "words": [
+            "fertigungsauftrag verspätet",
+            "material fehlt",
+            "nicht rechtzeitig fertig",
+            "materialmangel"
+          ]
+        },
+        {
+          "key": "mfo-released-locked",
+          "symptom": "Ich kann einen freigegebenen Auftrag nicht ändern",
+          "cause": "Ein freigegebener Auftrag wird nicht geändert. Brechen Sie ihn ab und legen Sie einen neuen an.",
+          "steps": [
+            {
+              "lead": "Wählen Sie „Abbrechen“",
+              "rest": "im Auftrag.",
+              "see": "Er wird als abgebrochen angezeigt."
+            },
+            {
+              "lead": "Legen Sie einen neuen Fertigungsauftrag",
+              "rest": "mit den richtigen Angaben an, planen Sie ihn und geben Sie ihn frei.",
+              "see": "Der neue Auftrag ist ein Entwurf, dann geplant, dann freigegeben."
+            }
+          ],
+          "words": [
+            "freigegebenen auftrag bearbeiten",
+            "fertigungsauftrag ändern",
+            "menge nicht änderbar",
+            "auftrag gesperrt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "purpose": "Die Schritte jedes Fertigungsauftrags, verteilt auf Menschen und Maschinen.",
+      "covers": [
+        "manufacturing/work-orders/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfw-last-operation-blocked",
+          "symptom": "Ich kann den letzten Arbeitsgang eines Arbeitsauftrags nicht abschließen",
+          "cause": "Ein Arbeitsauftrag kann nicht fertig werden, solange eine Baugruppe, die er entnimmt, noch offen ist.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung.",
+              "rest": "Sie nennt den Arbeitsauftrag der Baugruppe."
+            },
+            {
+              "lead": "Öffnen Sie diesen Arbeitsauftrag",
+              "rest": "und schließen Sie ihn zuerst ab.",
+              "see": "Er wird als abgeschlossen angezeigt."
+            },
+            {
+              "lead": "Schließen Sie den letzten Arbeitsgang erneut ab.",
+              "rest": "",
+              "see": "Der Arbeitsgang wird abgeschlossen, und die Gutteile gehen ins Lager."
+            }
+          ],
+          "words": [
+            "arbeitsauftrag nicht abschließbar",
+            "baugruppe nicht fertig",
+            "letzter arbeitsgang blockiert"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "purpose": "Was Sie herstellen und kaufen müssen, um den Bedarf zu decken.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfn-cannot-deliver",
+          "symptom": "„Können wir liefern?“ sagt Nein",
+          "cause": "Die Antwort wägt Material, Lieferanten, Kapazität, Wartung, Personal und Arbeitspläne ab, und jeder Faktor sagt, was den Termin aufhält.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Faktoren",
+              "rest": "unter der Antwort.",
+              "see": "Jeder sagt, was den Termin aufhält."
+            },
+            {
+              "lead": "Beheben Sie den Faktor, der ihn aufhält:",
+              "rest": "Material zugehen lassen, Kapazität freimachen oder einen Arbeitsplan fertigstellen.",
+              "see": "Eine erneute Terminprüfung zeigt einen früheren Tag."
+            },
+            {
+              "lead": "Klicken Sie erneut auf „Termin prüfen“.",
+              "rest": "",
+              "see": "Die Antwort lautet Ja oder Nein, mit dem Tag, an dem es fertig wäre."
+            }
+          ],
+          "words": [
+            "liefertermin nicht haltbar",
+            "liefertermin nein",
+            "kapazitätsprüfung",
+            "können wir liefern"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "purpose": "Der Produktionsplan auf einer Tafel, die Sie verschieben können.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfs-cannot-move",
+          "symptom": "Ein Balken lässt sich auf der Plantafel nicht verschieben",
+          "cause": "Ein Verschieben wird abgelehnt, wenn die Maschine außer Betrieb ist oder eine Verknüpfung verletzt würde: Ein Schritt kann nicht früher beginnen, als der vorhergehende es zulässt.",
+          "steps": [
+            {
+              "lead": "Lesen Sie den Grund,",
+              "rest": "der beim Ablegen des Balkens erscheint.",
+              "see": "Er sagt, warum er nicht dorthin kann."
+            },
+            {
+              "lead": "Wählen Sie „Verschieben und den Rest neu einplanen“,",
+              "rest": "wenn er trotzdem dorthin soll.",
+              "see": "Die nachfolgenden Arbeitsgänge werden neu eingeplant."
+            },
+            {
+              "lead": "Oder wählen Sie „Wieder in Betrieb nehmen“",
+              "rest": "im Menü „Aktionen“ der Maschine, auf der Seite Maschinen.",
+              "see": "Die Maschine ist wieder verfügbar."
+            }
+          ],
+          "words": [
+            "umplanen nicht möglich",
+            "verschieben abgelehnt",
+            "maschine außer betrieb zeitplan",
+            "balken lässt sich nicht ziehen"
+          ]
+        },
+        {
+          "key": "mfs-not-scheduled",
+          "symptom": "Ein Arbeitsgang hat im Zeitplan keine Zeit oder keine Menschen",
+          "cause": "Ein Arbeitsgang bekommt erst Menschen, wenn er einen Platz im Zeitplan hat.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „Braucht Aufmerksamkeit“",
+              "rest": "auf der Seite Zeitplan.",
+              "see": "Was noch nicht eingeplant ist, wird aufgelistet."
+            },
+            {
+              "lead": "Klicken Sie auf „Auftrag einplanen“",
+              "rest": "oder auf „Zeitplanung ausführen“.",
+              "see": "Jeder Arbeitsgang liegt auf einer Maschine."
+            },
+            {
+              "lead": "Teilen Sie ihm Menschen zu,",
+              "rest": "sobald er eine Zeit hat.",
+              "see": "Sie sehen ihn unter Meine Arbeit."
+            }
+          ],
+          "words": [
+            "auftrag nicht eingeplant",
+            "nicht eingeplante arbeitsgänge",
+            "keine personen zuweisbar",
+            "braucht aufmerksamkeit"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "purpose": "Was gerade in der Produktionshalle läuft.",
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "manufacturing/scan/:code"
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "purpose": "Die Aufträge, die Ihnen heute zugeteilt sind.",
+      "covers": [
+        "manufacturing/shop-floor/work/:operationId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mff-cannot-start",
+          "symptom": "Ich kann einen Arbeitsgang nicht starten",
+          "cause": "Ein Arbeitsgang wird von der Person gestartet, der er zugeteilt ist, auf einer Maschine, die keinen anderen Arbeitsgang ausführt. Wer keine Rolle in der Fertigung hat, muss zuerst auf der Seite Mitarbeiter zur Fertigung hinzugefügt werden.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung.",
+              "rest": "Sie sagt, dass der Arbeitsgang Ihnen nicht zugeteilt ist, oder nennt den Arbeitsgang, den die Maschine gerade ausführt."
+            },
+            {
+              "lead": "Pausieren oder beenden Sie zuerst den anderen Arbeitsgang,",
+              "rest": "oder bitten Sie einen Vorarbeiter, Ihnen diesen zuzuteilen.",
+              "see": "Er erscheint in Ihrer Liste."
+            },
+            {
+              "lead": "Klicken Sie auf „Starten“.",
+              "rest": "",
+              "see": "Die Maschine wird als laufend angezeigt, und Ihre Zeit beginnt."
+            }
+          ],
+          "words": [
+            "arbeitsgang nicht startbar",
+            "arbeitsgang nicht zugeteilt",
+            "maschine läuft bereits",
+            "keine aufträge in meine arbeit"
+          ]
+        },
+        {
+          "key": "mff-cannot-complete",
+          "symptom": "„Abschließen“ wird abgelehnt",
+          "cause": "Ein Arbeitsgang muss gestartet sein, bevor er abgeschlossen werden kann.",
+          "steps": [
+            {
+              "lead": "Klicken Sie zuerst auf „Starten“,",
+              "rest": "falls der Arbeitsgang noch nicht begonnen hat.",
+              "see": "Der Arbeitsgang wird als laufend angezeigt."
+            },
+            {
+              "lead": "Melden Sie die Gutteile und den Ausschuss",
+              "rest": "und klicken Sie dann auf „Abschließen“.",
+              "see": "Der Arbeitsgang wird als abgeschlossen angezeigt. Wurde weniger als verlangt gefertigt, wird nach dem Grund gefragt."
+            }
+          ],
+          "words": [
+            "arbeitsgang nicht abschließbar",
+            "zuerst arbeitsgang starten",
+            "abschließen funktioniert nicht"
+          ]
+        },
+        {
+          "key": "mff-problem-open",
+          "symptom": "„Problem melden“ sagt, die Maschine stehe bereits",
+          "cause": "Eine Maschine kann nur einmal gleichzeitig angehalten sein. Der frühere Stillstand muss enden, bevor ein neuer gemeldet wird.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Problem behoben“",
+              "rest": "beim früheren Stillstand.",
+              "see": "Die Maschine ist wieder verfügbar, und die Minuten zählen als Ausfallzeit."
+            },
+            {
+              "lead": "Melden Sie das neue Problem.",
+              "rest": "",
+              "see": "Der Arbeitsgang pausiert."
+            }
+          ],
+          "words": [
+            "maschine steht bereits",
+            "stillstand melden abgelehnt",
+            "ausfallzeit offen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "purpose": "Produkte in Entwicklung, freigegeben oder ausgelaufen.",
+      "covers": [
+        "manufacturing/products/:variantId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfp-released-locked",
+          "symptom": "Ein freigegebenes Produkt lässt sich nicht ändern",
+          "cause": "Ein freigegebenes Produkt ändert sich nur über einen technischen Änderungsantrag, und eine Revision kann erst angelegt werden, wenn das Produkt die Freigabe erreicht hat.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Technische Änderungen",
+              "rest": "und klicken Sie für das Produkt auf „Neuer Änderungsantrag“.",
+              "see": "Das Antragsformular öffnet sich."
+            },
+            {
+              "lead": "Lassen Sie ihn freigeben",
+              "rest": "und legen Sie dann die Revision an, die ihn nennt.",
+              "see": "Die Entwurfsversion des Produkts ändert sich."
+            },
+            {
+              "lead": "Führen Sie das Produkt",
+              "rest": "vor der Freigabe durch Konstruktion, Stückliste und Arbeitsplan.",
+              "see": "Die Stufen werden nacheinander als erledigt angezeigt."
+            }
+          ],
+          "words": [
+            "freigegebenes produkt nicht bearbeitbar",
+            "produkt gesperrt",
+            "technische änderung nötig",
+            "produkt überarbeiten"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "purpose": "Was in ein Produkt eingeht, und wie viel davon.",
+      "covers": [
+        "manufacturing/boms/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfb-released-locked",
+          "symptom": "Ich kann eine freigegebene Stückliste nicht ändern",
+          "cause": "Eine freigegebene Version bleibt, wie sie war. Nur ein Entwurf lässt sich ändern, und eine freigegebene Stückliste behält ihre Art und die Menge, für die sie gilt.",
+          "steps": [
+            {
+              "lead": "Legen Sie eine neue Version",
+              "rest": "der Positionen der Stückliste an."
+            },
+            {
+              "lead": "Ändern Sie die Positionen,",
+              "rest": "klicken Sie auf „Positionen speichern“ und dann auf „Prüfen“.",
+              "see": "Alles, was die Freigabe verhindern würde, wird aufgelistet."
+            },
+            {
+              "lead": "Klicken Sie auf „Freigeben…“",
+              "rest": "und wählen Sie den Tag, ab dem sie gilt. Ein vergangener Tag wird abgelehnt.",
+              "see": "„Diese Version freigeben“ macht sie zur gültigen Stückliste."
+            }
+          ],
+          "words": [
+            "stückliste bearbeiten",
+            "freigegebene stückliste gesperrt",
+            "stückliste nicht änderbar",
+            "neue stücklistenversion"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "purpose": "Die Schritte und Maschinen, die ein Produkt durchläuft.",
+      "covers": [
+        "manufacturing/routings/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfr-release-blocked",
+          "symptom": "Ich kann einen Arbeitsplan nicht freigeben",
+          "cause": "Ein Arbeitsplan kann nicht freigegeben werden, wenn zwei Schritte dieselbe Nummer haben, wenn eine genannte Maschine oder ein genanntes Werkzeug außer Betrieb ist oder wenn eine Maschine nicht zum Arbeitsplatz des Schritts gehört.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Prüfen“.",
+              "rest": "",
+              "see": "Alles, was die Freigabe verhindern würde, wird mit dem Schritt aufgelistet."
+            },
+            {
+              "lead": "Korrigieren Sie jeden Schritt:",
+              "rest": "seine Nummer ändern, eine Maschine im Arbeitsplatz des Schritts wählen oder die Maschine bzw. das Werkzeug wieder in Betrieb nehmen.",
+              "see": "Der Eintrag verschwindet aus der Liste."
+            },
+            {
+              "lead": "Klicken Sie auf „Freigeben…“",
+              "rest": "und dann auf „Diese Version freigeben“.",
+              "see": "Der Arbeitsplan ist der gültige."
+            }
+          ],
+          "words": [
+            "arbeitsplan freigabe blockiert",
+            "maschine nicht im arbeitsplatz",
+            "werkzeug außer betrieb",
+            "arbeitsgang doppelt nummeriert"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "purpose": "Änderungen an einer Produktkonstruktion, mit der Person, die sie freigegeben hat.",
+      "covers": [
+        "manufacturing/changes/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfc-not-carried-out",
+          "symptom": "Eine freigegebene Änderung hat nichts verändert",
+          "cause": "Eine freigegebene Änderung wird von der Revision umgesetzt, die sie nennt, außer einer Änderung nur an Zeichnungen: Die markieren Sie als erledigt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Änderung.",
+              "rest": "",
+              "see": "Sie zeigt, ob sie freigegeben ist oder noch auf eine Entscheidung wartet."
+            },
+            {
+              "lead": "Bei einer Änderung nur an Zeichnungen",
+              "rest": "klicken Sie auf „Als erledigt markieren“.",
+              "see": "Sie wird als erledigt angezeigt."
+            },
+            {
+              "lead": "Bei jeder anderen",
+              "rest": "legen Sie auf der Seite des Produkts die Revision an, die diese Änderung nennt.",
+              "see": "Die Revision zeigt die Änderung, die sie umsetzt."
+            }
+          ],
+          "words": [
+            "änderungsantrag nicht umgesetzt",
+            "technische änderung erledigt",
+            "änderung nicht umgesetzt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "purpose": "Große Fertigungsaufträge aus vielen Aufgaben, mit einem Budget.",
+      "covers": [
+        "manufacturing/projects/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfj-approved-locked",
+          "symptom": "Ich kann Termine oder Budget eines freigegebenen Projekts nicht ändern",
+          "cause": "Ist ein Projekt freigegeben, ändern sich Budget, Termine und Plan über eine Projektänderung, die den Verlauf festhält. Die Menge eines abgenommenen Liefergegenstands ändert sich genauso.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Registerkarte „Änderungen“ des Projekts",
+              "rest": "und klicken Sie auf „Änderung beantragen“.",
+              "see": "Das Antragsformular öffnet sich."
+            },
+            {
+              "lead": "Geben Sie an, was sie verschiebt,",
+              "rest": "und klicken Sie auf „Zur Entscheidung senden“.",
+              "see": "Sie wartet auf die Entscheidung."
+            },
+            {
+              "lead": "Klicken Sie auf „Auf das Projekt anwenden“,",
+              "rest": "sobald sie freigegeben ist.",
+              "see": "Die Version des Projekts steigt, und die alte wird aufbewahrt."
+            }
+          ],
+          "words": [
+            "freigegebenes projekt bearbeiten",
+            "projektbudget gesperrt",
+            "projekttermin ändern",
+            "menge abgenommener liefergegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "purpose": "Die Aufgaben Ihrer Projekte, wer sie hat und wann sie fällig sind.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mft-dates-locked",
+          "symptom": "Ich kann Termine, Aufwand oder Kosten einer Aufgabe nicht ändern",
+          "cause": "Eine Aufgabe aus Unteraufgaben übernimmt Termine, Aufwand und Kosten von diesen. Eine Aufgabe kann nicht vor ihrem Beginn enden, und eine erledigte Aufgabe nimmt keine neuen Unteraufgaben an.",
+          "steps": [
+            {
+              "lead": "Ändern Sie stattdessen",
+              "rest": "die Unteraufgaben.",
+              "see": "Die übergeordnete Aufgabe summiert sie."
+            },
+            {
+              "lead": "Tragen Sie Abhängigkeiten",
+              "rest": "bei der Aufgabe ein, die warten muss.",
+              "see": "Die Aufgabe wartet auf das, was vor ihr kommt."
+            }
+          ],
+          "words": [
+            "aufgabentermine nicht bearbeitbar",
+            "übergeordnete aufgabe",
+            "aufwand gesperrt",
+            "unteraufgaben"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "purpose": "Was in einem Projekt schiefgehen kann, und was Sie dann tun.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "purpose": "Änderungen an Umfang, Kosten oder Terminen eines Projekts.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/quality",
+      "purpose": "Prüfungen, Fehler und die Probleme, die sie aufgedeckt haben.",
+      "covers": [
+        "manufacturing/quality/inspections/:id",
+        "manufacturing/quality/ncrs/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfq-record-refused",
+          "symptom": "„Ergebnis erfassen“ wird abgelehnt",
+          "cause": "Ein Ergebnis braucht einen Messwert für jedes Prüfmerkmal an jeder geprüften Einheit, und eine Messung braucht einen unteren oder oberen Grenzwert.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung.",
+              "rest": "Sie nennt die Einheit und das Prüfmerkmal, für das ein Messwert fehlt."
+            },
+            {
+              "lead": "Tragen Sie jeden fehlenden Messwert ein",
+              "rest": "und klicken Sie dann auf „Ergebnis erfassen“.",
+              "see": "Sie besteht oder fällt durch, mit den Gründen in Worten."
+            },
+            {
+              "lead": "Hat ein Prüfmerkmal keinen Grenzwert,",
+              "rest": "öffnen Sie seinen Plan und geben Sie einen unteren oder oberen Grenzwert an.",
+              "see": "Der Plan wird gespeichert."
+            }
+          ],
+          "words": [
+            "prüfung lässt sich nicht erfassen",
+            "messwert fehlt",
+            "prüfmerkmal braucht grenzwert",
+            "qualitätsergebnis abgelehnt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "purpose": "Fertigware, die zurückgehalten wird, bis die Qualitätsprüfung sie freigibt.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfh-cannot-release",
+          "symptom": "Ich kann zurückgehaltene Ware weder freigeben noch ablehnen",
+          "cause": "Die Freigabe verlangt, dass der Arbeitsauftrag beim letzten Arbeitsgang noch so viele Gutteile ausweist. „Ablehnen und verschrotten“ verlangt, dass die Einheiten noch im Bestand des Werks liegen und die Meldung den Arbeitsgang nennt, in dem sie gefertigt wurden.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung.",
+              "rest": "Sie sagt, welche Zahl oder welcher Bestand nicht mehr übereinstimmt."
+            },
+            {
+              "lead": "Klären Sie zuerst die Zahlen des Arbeitsauftrags",
+              "rest": "oder den Verbleib des Bestands.",
+              "see": "Die zurückgehaltene Menge stimmt wieder."
+            },
+            {
+              "lead": "Wählen Sie „Zum Verkauf freigeben“ oder „Ablehnen“",
+              "rest": "und geben Sie die Menge an.",
+              "see": "Die Einheiten gehen in den verkaufsfähigen Bestand oder werden zu ihren Kosten verschrottet."
+            }
+          ],
+          "words": [
+            "zurückgehaltene ausbringung freigeben",
+            "ablehnen und verschrotten abgelehnt",
+            "ausstehende freigabe",
+            "ware gesperrt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "purpose": "Was jeder Auftrag in der Herstellung gekostet und was er eingebracht hat.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfx-cannot-record-cost",
+          "symptom": "Ich kann keine Kosten zu einem Arbeitsauftrag erfassen",
+          "cause": "Ein abgebrochener Arbeitsauftrag nimmt keine Kosten mehr auf, und ein abgeschlossener nur, wenn die Kosteneinstellungen Ihrer Organisation es erlauben.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Registerkarte „Kosten“ des Arbeitsauftrags.",
+              "rest": "",
+              "see": "Sein Status wird angezeigt."
+            },
+            {
+              "lead": "Erfassen Sie die Kosten stattdessen beim Auftrag oder Projekt",
+              "rest": "unter „Erfasste Kosten“.",
+              "see": "Die Kosten erscheinen auf der Seite Kosten und Gewinn."
+            },
+            {
+              "lead": "Wenden Sie sich an einen Administrator,",
+              "rest": "wenn abgeschlossene Aufträge Kosten aufnehmen sollen.",
+              "see": "Die Einstellung erlaubt es."
+            }
+          ],
+          "words": [
+            "kosten nicht erfasst",
+            "kosten abgeschlossener arbeitsauftrag",
+            "kosten nicht hinzufügbar",
+            "abgebrochener arbeitsauftrag"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "purpose": "Die Fabriken und Werkstätten, in denen Sie herstellen.",
+      "covers": [
+        "manufacturing/plants/:locationId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfl-cannot-retire",
+          "symptom": "Ich kann ein Werk nicht deaktivieren",
+          "cause": "Ein Werk, das noch Linien, Arbeitsplätze oder Maschinen hat, kann nicht deaktiviert werden. Ein deaktiviertes Werk stellt nichts Neues her.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie das Werk.",
+              "rest": "",
+              "see": "Seine Linien, Arbeitsplätze und Maschinen werden als Baum angezeigt."
+            },
+            {
+              "lead": "Deaktivieren oder verschieben Sie",
+              "rest": "zuerst jedes davon.",
+              "see": "Das Werk hat keine mehr."
+            },
+            {
+              "lead": "Deaktivieren Sie das Werk.",
+              "rest": "",
+              "see": "Es wird als deaktiviert angezeigt."
+            }
+          ],
+          "words": [
+            "werk deaktivieren",
+            "werk hat noch maschinen",
+            "werkstatt schließen nicht möglich"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "purpose": "Die Bereiche eines Werks, in denen gearbeitet wird.",
+      "covers": [
+        "manufacturing/work-centres/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfk-hours-refused",
+          "symptom": "Arbeitszeiten werden abgelehnt",
+          "cause": "Arbeitszeiten müssen nach ihrem Beginn enden und dürfen sich an einem Tag nicht überschneiden, und eine Pause kann nicht so lang sein wie die Zeit, in der sie liegt. Eine Nachtschicht wird als Schicht unter Personal in der Zeiterfassung geführt.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie das Zeitfenster jedes Tages",
+              "rest": "im Kalender.",
+              "see": "Jedes Zeitfenster endet nach seinem Beginn."
+            },
+            {
+              "lead": "Klicken Sie auf „Zeiten speichern“.",
+              "rest": "",
+              "see": "Die nächsten zwei Wochen werden darunter berechnet."
+            },
+            {
+              "lead": "Für eine Nachtschicht",
+              "rest": "wählen Sie die Schichten, in denen er arbeitet, wenn Ihre Schichten unter Personal in der Zeiterfassung geführt werden, und klicken Sie auf „Schichten speichern“.",
+              "see": "Die Schichten erscheinen im Kalender."
+            }
+          ],
+          "words": [
+            "fehler arbeitszeiten",
+            "zeiten überschneiden sich",
+            "nachtschicht",
+            "pause zu lang"
+          ]
+        },
+        {
+          "key": "mfk-cannot-retire",
+          "symptom": "Ich kann einen Arbeitsplatz nicht deaktivieren",
+          "cause": "Ein Arbeitsplatz, in dem noch Maschinen stehen, bleibt bestehen, bis sie verschoben oder deaktiviert sind.",
+          "steps": [
+            {
+              "lead": "Verschieben oder deaktivieren Sie",
+              "rest": "die Maschinen des Arbeitsplatzes.",
+              "see": "Der Arbeitsplatz hat keine mehr."
+            },
+            {
+              "lead": "Deaktivieren Sie den Arbeitsplatz.",
+              "rest": "",
+              "see": "Er wird als deaktiviert angezeigt, wie er war."
+            }
+          ],
+          "words": [
+            "arbeitsplatz deaktivieren",
+            "maschinen noch im arbeitsplatz"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "purpose": "Ihre Maschinen, ihre Stunden und ihre Instandhaltung.",
+      "covers": [
+        "manufacturing/machines/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfm-cannot-leave-use",
+          "symptom": "Ich kann eine Maschine nicht außer Betrieb nehmen",
+          "cause": "Eine laufende Maschine muss angehalten werden, bevor sie außer Betrieb genommen wird.",
+          "steps": [
+            {
+              "lead": "Pausieren oder beenden Sie",
+              "rest": "den Arbeitsgang, den sie ausführt.",
+              "see": "Die Maschine läuft nicht mehr."
+            },
+            {
+              "lead": "Wählen Sie im Menü „Aktionen“ „Außer Betrieb nehmen“.",
+              "rest": "",
+              "see": "Die Maschine wird als außer Betrieb angezeigt."
+            }
+          ],
+          "words": [
+            "maschine außer betrieb",
+            "maschine läuft",
+            "maschine deaktivieren",
+            "maschine nicht in anderes werk verschiebbar"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "purpose": "Werkzeuge und Vorrichtungen, und wer sie hat.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/people",
+      "purpose": "Die Menschen, die in der Produktionshalle arbeiten, und was sie können.",
+      "covers": [
+        "manufacturing/people/:staffId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "mfu-person-not-found",
+          "symptom": "Ich finde keine Person zum Hinzufügen",
+          "cause": "Nur ein aktiver Mitarbeiter kann zur Produktionshalle hinzugefügt werden. Wer ausgeschieden ist oder nie in die Mitarbeiterliste aufgenommen wurde, wird nicht angeboten.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie, ob die Person",
+              "rest": "in der Mitarbeiterliste steht und aktiv ist, unter Personal › Verzeichnis › Mitarbeiter.",
+              "see": "Sie wird als aktiv angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Person hinzufügen“",
+              "rest": "und wählen Sie die Person aus.",
+              "see": "Sie steht mit der vergebenen Rolle in der Produktionshalle."
+            }
+          ],
+          "words": [
+            "person zur produktionshalle hinzufügen",
+            "mitarbeiter nicht aufgeführt",
+            "arbeiter nicht hinzufügbar",
+            "person nicht aktiv"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/reports/dashboards/manufacturing",
+      "purpose": "Wie die Produktion läuft: wie gut die Linien ausgelastet sind, was verspätet ist und was fehlt.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/project",
+      "purpose": "Wie Ihre Fertigungsprojekte im Verhältnis zu Budget und Zeit stehen.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/quality",
+      "purpose": "Wie gut Ihre Produkte die Prüfungen bestehen, und was offen ist, weil sie es nicht taten.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/maintenance",
+      "purpose": "Welche Maschinen laufen, welche stehen und welche Wartungen fällig sind.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/materials",
+      "purpose": "Ob die Produktion das nötige Material hat, und was unterwegs ist.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/automation",
+      "purpose": "Regeln, die in der Produktion handeln, ohne dass jemand einen Knopf drückt.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/audit",
+      "purpose": "Wer in der Fertigung was geändert hat, und wann.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/manufacturing/search",
+      "purpose": "Suchen Sie in allem, was zur Fertigung gehört.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/production-orders",
+      "purpose": "Fertigungsaufträge mit Status, Menge und Terminen.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/operation-efficiency",
+      "purpose": "Wie lange jeder Schritt gedauert hat, im Vergleich zur Sollzeit.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/machine-time",
+      "purpose": "Wie viele Stunden jede Maschine lief und wie viele sie stillstand.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/manufacturing/automation-log",
+      "purpose": "Was die Fertigungsregeln getan haben, und wann.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/status",
+      "purpose": "Wo jedes Projekt im Verhältnis zu seinem Plan steht.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/cost",
+      "purpose": "Was jedes Projekt im Verhältnis zu seinem Budget gekostet hat.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/profitability",
+      "purpose": "Was jedes Projekt nach Abzug seiner Kosten eingebracht hat.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/project/risk",
+      "purpose": "Offene Projektrisiken, nach Schwere geordnet.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/inspections",
+      "purpose": "Durchgeführte, bestandene und nicht bestandene Prüfungen.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/defects",
+      "purpose": "Gefundene Fehler, nach Produkt und Ursache.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/ncrs",
+      "purpose": "Abweichungsberichte, und wie sie abgeschlossen wurden.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/quality/scrap",
+      "purpose": "Was als Ausschuss aussortiert wurde, wie viel und warum.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/downtime",
+      "purpose": "Die Zeit, in der Maschinen stillstanden, und die Gründe.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/breakdowns",
+      "purpose": "Störungen nach Maschine, mit Reparaturzeit und Kosten.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/maintenance/preventive",
+      "purpose": "Geplante Instandhaltung, pünktlich oder verspätet erledigt.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/materials/requirements",
+      "purpose": "Das Material, das Ihr Produktionsplan braucht.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/materials/late-deliveries",
+      "purpose": "Material, das verspätet oder gar nicht angekommen ist.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

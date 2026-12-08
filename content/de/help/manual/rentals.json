@@ -1,0 +1,202 @@
+{
+  "kind": "help-manual",
+  "module": "rentals",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/rentals/items",
+      "purpose": "Artikel, die Sie vermieten, ihre Einheiten, welche vermietet und welche frei sind.",
+      "covers": [
+        "rentals/items/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-not-free",
+          "symptom": "„Ist es frei?“ zeigt „Nicht frei“ für die Anzahl, die ich brauche",
+          "cause": "Als frei zählen nur die Einheiten, die in diesem Zeitraum nicht in einer anderen Vermietung ausgegeben sind. Eine beschädigt zurückgegebene Einheit ist bis zur Reparatur gesperrt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Artikel",
+              "rest": "und nutzen Sie „Ist es frei?“.",
+              "see": "Ein Feld für Von, Zurück bis und die Anzahl."
+            },
+            {
+              "lead": "Geben Sie Zeitraum und Anzahl ein",
+              "rest": "und klicken Sie auf „Abfragen“.",
+              "see": "„Frei“ mit der Anzahl der Einheiten, oder „Nicht frei“ mit der Anzahl, die in diesem Zeitraum frei ist."
+            },
+            {
+              "lead": "Fügen Sie weitere Einheiten",
+              "rest": "unter „Einheiten“ hinzu, wenn Sie mehr besitzen.",
+              "see": "Die neue Einheit steht in der Liste und zählt als frei."
+            }
+          ],
+          "words": [
+            "keine einheiten verfügbar",
+            "artikel nicht mietbar",
+            "vermietung lässt sich nicht reservieren",
+            "einheit nicht verfügbar"
+          ]
+        },
+        {
+          "key": "rental-unit-tagged",
+          "symptom": "„Einheit hinzufügen“ meldet, eine Einheit habe dieses Etikett schon",
+          "cause": "Jede Einheit hat ihren eigenen Etikettcode, und ein Code kann nur auf einer Einheit sein.",
+          "steps": [
+            {
+              "lead": "Sehen Sie sich die Einheiten an,",
+              "rest": "die schon unter „Einheiten“ stehen.",
+              "see": "Jede Einheit mit ihrem Etikettcode."
+            },
+            {
+              "lead": "Verwenden Sie einen Code, der noch frei ist,",
+              "rest": "oder wählen Sie die vorhandene Anlage, statt eine neue anzulegen.",
+              "see": "Die Einheit ist einmal hinzugefügt."
+            }
+          ],
+          "words": [
+            "doppeltes etikett",
+            "etikettcode vergeben",
+            "einheit lässt sich nicht anlegen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/agreements",
+      "purpose": "Mietverträge: Ausgabe, Rückgabe, Gebühren und die Kaution.",
+      "covers": [
+        "rentals/agreements/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-handout-refused",
+          "symptom": "„Ausgeben“ geht nicht durch",
+          "cause": "Eine Vermietung wird nur ausgegeben, wenn jede Einheit gescannt ist, keine Einheit in Reparatur oder ausgemustert ist, die Kaution hinterlegt ist, wo Ihre Regeln sie vorher verlangen, und der Kunde für den Zustand unterschrieben hat.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung",
+              "rest": "beim Klick auf „Ausgeben“.",
+              "see": "Was fehlt: nicht gescannte Einheiten, eine Einheit in Reparatur, die noch zu hinterlegende Kaution oder die Unterschrift."
+            },
+            {
+              "lead": "Scannen Sie das Etikett jeder Einheit",
+              "rest": "und notieren Sie ihren Zustand.",
+              "see": "Jede Einheit der Vermietung ist abgehakt."
+            },
+            {
+              "lead": "Geben Sie die hinterlegte Kaution",
+              "rest": "mit einer Referenz ein und lassen Sie den Kunden unterschreiben.",
+              "see": "„Ausgeben“ wird angenommen."
+            },
+            {
+              "lead": "Klicken Sie auf „Ausgeben“.",
+              "rest": "",
+              "see": "Die Vermietung wird als ausgegeben angezeigt."
+            }
+          ],
+          "words": [
+            "vermietung lässt sich nicht ausgeben",
+            "jede einheit scannen",
+            "kaution zuerst",
+            "unterschrift des kunden fehlt"
+          ]
+        },
+        {
+          "key": "rental-reserve-refused",
+          "symptom": "„Reservieren“ meldet, eine Einheit sei gerade vergeben worden",
+          "cause": "Zwei Personen haben dieselbe Einheit gleichzeitig reserviert, oder die Einheit ist für einen Teil dieses Zeitraums schon gebucht.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie den Zeitraum",
+              "rest": "mit „Ist es frei?“ beim Artikel.",
+              "see": "Wie viele Einheiten dann frei sind."
+            },
+            {
+              "lead": "Reservieren Sie erneut",
+              "rest": "mit anderem Zeitraum oder einem anderen Artikel.",
+              "see": "Die Vermietung ist reserviert."
+            }
+          ],
+          "words": [
+            "vermietung doppelt gebucht",
+            "einheit vergeben",
+            "reservieren nicht möglich"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/returns-due",
+      "purpose": "Was überfällig, heute fällig und später fällig ist, und die bisherige Verspätungsgebühr.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-cannot-settle",
+          "symptom": "„Vermietung abrechnen“ geht nicht durch",
+          "cause": "Eine Vermietung wird erst abgerechnet, wenn alles zurück ist und jede Schadensgebühr bestätigt oder erlassen ist.",
+          "steps": [
+            {
+              "lead": "Nehmen Sie zuerst alles zurück,",
+              "rest": "mit „Zurücknehmen“ bei der Vermietung.",
+              "see": "Jede Einheit ist abgehakt, und die Vermietung wird als zurückgegeben angezeigt."
+            },
+            {
+              "lead": "Öffnen Sie „Gebühren“",
+              "rest": "und bestätigen oder erlassen Sie jede Schadensgebühr.",
+              "see": "Keine Gebühr wartet mehr."
+            },
+            {
+              "lead": "Klicken Sie auf „Abrechnen“",
+              "rest": "und geben Sie an, wohin der Rest der Kaution ging.",
+              "see": "Die Vermietung wird als abgerechnet angezeigt."
+            }
+          ],
+          "words": [
+            "vermietung lässt sich nicht abrechnen",
+            "schadensgebühr nicht bestätigt",
+            "kaution nicht abgerechnet"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/driver-runs",
+      "purpose": "Der Tag des Fahrers: was er ausliefert und was er abholt, nach Uhrzeit, mit Adresse.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-not-on-runs",
+          "symptom": "Eine Vermietung fehlt im Tagesplan des Fahrers",
+          "cause": "Hier erscheinen nur Vermietungen, die unser Fahrer ausliefert oder unser Abholer zurückholt, an ihrem Tag, und jede braucht eine Adresse.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Vermietung",
+              "rest": "auf der Seite Mietverträge.",
+              "see": "Ausgabeart und wer sie zurückbringt."
+            },
+            {
+              "lead": "Prüfen Sie, ob „Ausgabeart“",
+              "rest": "„Unser Fahrer liefert“ zeigt oder „Rückgabe durch“ „Unser Abholer“, mit einer Adresse.",
+              "see": "Die Adresse ist ausgefüllt."
+            },
+            {
+              "lead": "Wählen Sie den Tag",
+              "rest": "auf der Seite Fahrertouren aus.",
+              "see": "Die Vermietung steht nach Uhrzeit mit ihrer Adresse in der Liste."
+            }
+          ],
+          "words": [
+            "fahrerliste leer",
+            "lieferung wird nicht angezeigt",
+            "abholung ohne fahrer"
+          ]
+        }
+      ]
+    }
+  ]
+}

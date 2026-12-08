@@ -1,0 +1,542 @@
+{
+  "kind": "help-manual",
+  "module": "customers",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/customers/home",
+      "purpose": "Tous ceux à qui vous vendez : ce qu'ils doivent, la date de leur dernier achat et qui a besoin d'un appel.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/customers/contacts",
+      "purpose": "Tous ceux à qui vous vendez, particuliers et entreprises, dans une seule liste.",
+      "covers": [
+        "customers/contacts/:id",
+        "customers/contacts/:id/edit",
+        "customers/contacts/import",
+        "customers/contacts/new"
+      ],
+      "questions": [
+        {
+          "key": "customer-record",
+          "question": "Trouver un client et voir ce qu'il doit",
+          "answer": "Vendre › Clients : tous ceux à qui vous vendez, particuliers et entreprises, avec ce que chacun doit et la date de son dernier achat. Ouvrez-en un pour voir son relevé, ses documents, son activité et son plafond de crédit. Un nouveau client qui ressemble à l'un de vos clients est signalé. Sur téléphone, appelez, écrivez sur une application de messagerie ou envoyez un e-mail depuis sa page.",
+          "words": [
+            "client",
+            "clients",
+            "contact",
+            "contacts",
+            "entreprise",
+            "organisation",
+            "ajouter un client",
+            "nouveau client",
+            "relevé",
+            "doit",
+            "plafond de crédit",
+            "doublon"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "customer-not-found",
+          "symptom": "Je ne trouve pas un client qui existe",
+          "cause": "Un client à accès restreint n'est visible que de ses gestionnaires et des personnes qui voient tous les clients : pour tous les autres, il n'est ni dans la liste ni dans la recherche. Un client supprimé reste dans la corbeille jusqu'à sa restauration.",
+          "steps": [
+            {
+              "lead": "Demandez à un gestionnaire du client,",
+              "rest": "ou à quelqu'un qui voit tous les clients, de l'ouvrir.",
+              "see": "Le client s'ouvre pour lui."
+            },
+            {
+              "lead": "Ouvrez Clients à accès restreint",
+              "rest": "pour voir qui le gère, si vous y êtes autorisé.",
+              "see": "Les gestionnaires de chaque client à accès restreint."
+            },
+            {
+              "lead": "Regardez dans la corbeille",
+              "rest": "si le client a été supprimé.",
+              "see": "Le client, avec un moyen de le restaurer."
+            }
+          ],
+          "codes": [
+            "NOT_FOUND",
+            "IN_TRASH"
+          ],
+          "words": [
+            "client manquant",
+            "client disparu",
+            "client introuvable",
+            "client absent de la liste"
+          ]
+        },
+        {
+          "key": "customer-duplicate",
+          "symptom": "Un client est saisi deux fois, ou le message dit qu'il existe déjà",
+          "cause": "Clafina cherche un client qui correspond par le nom, ou par le numéro d'identification fiscale ou d'immatriculation, et l'affiche sous Est-ce un client que vous avez déjà ? Deux fiches pour un même client séparent ses documents et ce qu'il doit.",
+          "steps": [
+            {
+              "lead": "Ouvrez la correspondance",
+              "rest": "si c'est le même client.",
+              "see": "Le client existant."
+            },
+            {
+              "lead": "Appuyez sur Fusionner un doublon",
+              "rest": "sur le client que vous voulez garder, et choisissez l'autre.",
+              "see": "Une confirmation de ce qui est transféré."
+            },
+            {
+              "lead": "Confirmez avec Fusionner.",
+              "rest": "",
+              "see": "Les documents, activités, listes, tickets et points sont réunis sur un seul client."
+            }
+          ],
+          "words": [
+            "client en double",
+            "même client deux fois",
+            "numéro fiscal déjà utilisé",
+            "ressemble à la même organisation"
+          ]
+        },
+        {
+          "key": "organisation-needs-details",
+          "symptom": "La création d'un client organisation indique qu'il manque quelque chose",
+          "cause": "Une organisation est facturée sous sa raison sociale : il lui faut donc les informations que ses factures impriment. Le message nomme ce qui manque.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "pour voir les informations qu'il nomme.",
+              "see": "Les informations sont nommées."
+            },
+            {
+              "lead": "Renseignez-les",
+              "rest": "sur le client.",
+              "see": "L'organisation est enregistrée."
+            }
+          ],
+          "words": [
+            "impossible d'enregistrer l'organisation",
+            "raison sociale manquante",
+            "numéro d'immatriculation requis"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/customers/organisations",
+      "purpose": "Les entreprises que vous facturez sous leur raison sociale.",
+      "covers": [
+        "customers/organisations/:id",
+        "customers/organisations/approvals",
+        "customers/organisations/move-documents"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "organisation-order-waits",
+          "symptom": "Une commande pour une entreprise est en attente",
+          "cause": "Certaines entreprises ont un approbateur pour leurs commandes. Une commande de leur part attend que cette personne décide, et le message indique qui et pourquoi.",
+          "steps": [
+            {
+              "lead": "Ouvrez Approbations",
+              "rest": "sous Organisations.",
+              "see": "Les commandes en attente, avec les raisons."
+            },
+            {
+              "lead": "Demandez à l'approbateur de l'entreprise",
+              "rest": "de décider.",
+              "see": "La commande est approuvée, ou refusée avec une note."
+            }
+          ],
+          "words": [
+            "l'approbateur a refusé cette commande",
+            "attend l'approbateur",
+            "approbation de l'entreprise"
+          ]
+        },
+        {
+          "key": "organisation-set-aside",
+          "symptom": "Je ne peux pas facturer une entreprise mise de côté",
+          "cause": "Une entreprise suspendue n'accepte aucun nouveau document. Elle a été mise de côté avec un motif, et il faut lever la suspension avant de pouvoir la facturer.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'entreprise",
+              "rest": "et lisez pourquoi elle est suspendue.",
+              "see": "Le motif et la date."
+            },
+            {
+              "lead": "Levez la suspension.",
+              "rest": "",
+              "see": "L'entreprise peut de nouveau être choisie sur les documents."
+            }
+          ],
+          "words": [
+            "client suspendu",
+            "impossible de facturer le client",
+            "mis de côté"
+          ]
+        },
+        {
+          "key": "organisation-document-details",
+          "symptom": "Un document pour une entreprise demande qui a commandé ou quel site",
+          "cause": "Les documents d'une organisation nomment la personne qui a commandé et le site de livraison, quand l'entreprise en a. Cette personne doit agir pour cette organisation.",
+          "steps": [
+            {
+              "lead": "Choisissez qui a commandé",
+              "rest": "parmi les personnes de l'entreprise.",
+              "see": "La personne figure sur le document."
+            },
+            {
+              "lead": "Choisissez le site",
+              "rest": "parmi les sites de l'entreprise.",
+              "see": "Le site figure sur le document."
+            }
+          ],
+          "words": [
+            "dire lequel de leurs collaborateurs a commandé",
+            "site non choisi",
+            "commandé par"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/customers/restricted",
+      "purpose": "Les clients visibles par leurs seuls gestionnaires, et qui gère chacun.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "restricted-needs-manager",
+          "symptom": "Je ne peux pas restreindre l'accès à un client",
+          "cause": "Un client à accès restreint a besoin d'au moins un gestionnaire, et les gestionnaires doivent être des membres du personnel ou des équipes de votre organisation.",
+          "steps": [
+            {
+              "lead": "Choisissez au moins un gestionnaire",
+              "rest": "parmi votre personnel ou vos équipes.",
+              "see": "Les gestionnaires sont listés."
+            },
+            {
+              "lead": "Enregistrez.",
+              "rest": "",
+              "see": "Le client apparaît comme restreint, et seuls ses gestionnaires et les personnes qui voient tous les clients peuvent le voir."
+            }
+          ],
+          "words": [
+            "restreindre un client",
+            "gestionnaires du client",
+            "client privé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/customers/accounts",
+      "purpose": "Ce que chaque client vous doit et de combien il peut encore s'endetter.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "customer-over-limit",
+          "symptom": "Un client a dépassé son plafond de crédit",
+          "cause": "Le plafond de crédit d'un client est fixé sur sa page. Les ventes à crédit au-delà sont signalées, et une commande en ligne qui le dépasse peut demander un acompte si la boutique est réglée ainsi.",
+          "steps": [
+            {
+              "lead": "Ouvrez le client",
+              "rest": "et regardez ce qu'il doit et son plafond.",
+              "see": "Le solde, ce qui est en retard et le plafond."
+            },
+            {
+              "lead": "Encaissez ce qui est en retard",
+              "rest": "avec un lien de paiement ou une relance.",
+              "see": "Ce qu'il doit diminue."
+            },
+            {
+              "lead": "Appuyez sur Modifier le plafond",
+              "rest": "si vous décidez d'en autoriser davantage.",
+              "see": "Le nouveau plafond est enregistré."
+            }
+          ],
+          "words": [
+            "plafond de crédit dépassé",
+            "vente à crédit au-dessus du plafond",
+            "acompte requis"
+          ]
+        },
+        {
+          "key": "customer-owes-but-paid",
+          "symptom": "Un client doit de l'argent mais dit qu'il a payé",
+          "cause": "Un paiement ne réduit ce qui est dû qu'une fois rapproché de la facture. L'argent arrivé et non rapproché reste à identifier, ou figure comme crédit sur le compte du client.",
+          "steps": [
+            {
+              "lead": "Ouvrez Fonds à identifier",
+              "rest": "sous Encaisser.",
+              "see": "L'argent arrivé qui n'a pas été rapproché."
+            },
+            {
+              "lead": "Identifiez-le comme celui du client",
+              "rest": "et indiquez quelles factures il règle.",
+              "see": "Le reçu du client est créé et comptabilisé."
+            },
+            {
+              "lead": "Rouvrez le client.",
+              "rest": "",
+              "see": "Ce qu'il doit a diminué."
+            }
+          ],
+          "words": [
+            "solde erroné",
+            "paiement non affecté",
+            "client a payé mais facture ouverte"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/customers/activities",
+      "purpose": "Appels, visites et relances auprès des clients.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/customers/lists",
+      "purpose": "Des groupes de clients enregistrés, prêts pour une campagne.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/customers/deals",
+      "purpose": "Les ventes en cours de négociation, par étape.",
+      "questions": [
+        {
+          "key": "deals-pipeline",
+          "question": "Suivre une affaire dans votre pipeline",
+          "answer": "Vendre › Affaires : une colonne par étape d'un pipeline, avec la valeur de ses affaires. Choisissez l'étape d'une affaire ou faites-la glisser, et ajoutez une nouvelle affaire à n'importe quelle étape. Sur téléphone, faites avancer une affaire depuis sa ligne ; une affaire perdue demande pourquoi, et une affaire gagnée propose de créer la commande.",
+          "words": [
+            "affaire",
+            "affaires",
+            "pipeline",
+            "étape",
+            "opportunité",
+            "gagnée",
+            "perdue",
+            "piste",
+            "entonnoir"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "deal-no-pipeline",
+          "symptom": "Je ne peux pas ajouter d'affaire parce qu'il n'y a pas de pipeline",
+          "cause": "Une affaire se place dans une étape d'un pipeline. Sans pipeline, ou avec un pipeline sans étapes, il n'y a nulle part où la mettre.",
+          "steps": [
+            {
+              "lead": "Ouvrez Pipelines",
+              "rest": "et créez un pipeline.",
+              "see": "Le pipeline est listé."
+            },
+            {
+              "lead": "Ajoutez ses étapes dans l'ordre.",
+              "rest": "",
+              "see": "Les étapes sont listées."
+            },
+            {
+              "lead": "Ouvrez Affaires",
+              "rest": "et choisissez le pipeline.",
+              "see": "Une colonne par étape."
+            }
+          ],
+          "words": [
+            "aucune étape",
+            "affaires vides",
+            "pipeline par défaut"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/customers/pipelines",
+      "purpose": "Les étapes que franchit une affaire avant de devenir une vente.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "pipeline-no-stages",
+          "symptom": "Le tableau des affaires n'affiche aucune colonne",
+          "cause": "Les colonnes sont les étapes du pipeline. Un pipeline sans étapes n'en affiche aucune, et chaque étape est ajoutée à la fin.",
+          "steps": [
+            {
+              "lead": "Ouvrez le pipeline",
+              "rest": "et appuyez sur Ajouter une étape.",
+              "see": "Un formulaire pour l'étape."
+            },
+            {
+              "lead": "Donnez son nom, ses chances de réussite et ce qu'elle signifie :",
+              "rest": "toujours en cours, gagnée ou perdue.",
+              "see": "L'étape est ajoutée à la fin."
+            }
+          ],
+          "words": [
+            "aucune colonne",
+            "pipeline vide",
+            "ordre des étapes"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/loyalty/scheme",
+      "purpose": "Les clients gagnent des points sur leurs achats et les dépensent pour régler ce qu'ils doivent.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "pay-with-points-refused",
+          "symptom": "Un client ne peut pas payer avec ses points",
+          "cause": "Payer avec des points demande que le programme de fidélité soit activé, qu'un point ait une valeur, et que le client soit membre et détienne assez de points. Le message dit ce qui manque.",
+          "steps": [
+            {
+              "lead": "Ouvrez Programme de fidélité",
+              "rest": "et activez le paiement en points pour les clients, et donnez une valeur à un point.",
+              "see": "L'exemple exprime la règle en mots."
+            },
+            {
+              "lead": "Inscrivez le client",
+              "rest": "dans Membres s'il n'est pas membre.",
+              "see": "Le client est listé avec ses points."
+            },
+            {
+              "lead": "Encaissez de nouveau le paiement",
+              "rest": "pour un montant moindre si le client détient trop peu de points.",
+              "see": "Le paiement est accepté."
+            }
+          ],
+          "words": [
+            "utiliser des points",
+            "pas assez de points",
+            "pas membre du programme de fidélité"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/loyalty/tiers",
+      "purpose": "Argent, or et ce que rapporte chaque palier.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "member-wrong-tier",
+          "symptom": "Un membre est dans le mauvais palier",
+          "cause": "Un membre est placé dans le palier le plus élevé que ses points gagnés atteignent, mais seulement quand les paliers sont recalculés. Après une modification d'un palier, les membres restent où ils étaient jusqu'au recalcul.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Recalculer",
+              "rest": "dans Paliers.",
+              "see": "Chaque membre est placé dans le palier que ses points gagnés atteignent."
+            },
+            {
+              "lead": "Ouvrez Membres",
+              "rest": "pour vérifier.",
+              "see": "Chaque membre avec son palier."
+            }
+          ],
+          "words": [
+            "palier non mis à jour",
+            "argent or erroné",
+            "seuils des paliers modifiés"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/loyalty/enrollments",
+      "purpose": "Les clients inscrits au programme, leur palier et les points qu'ils détiennent.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "points-not-earned",
+          "symptom": "Un client ne gagne pas de points",
+          "cause": "Les points sont gagnés sur les factures comptabilisées, une fois le programme activé et le client membre. Il gagne des points à partir de la prochaine facture comptabilisée après son inscription, pas sur les précédentes.",
+          "steps": [
+            {
+              "lead": "Ouvrez Programme de fidélité",
+              "rest": "et vérifiez que les factures rapportent des points.",
+              "see": "L'interrupteur est activé, avec les points pour chaque unité dépensée."
+            },
+            {
+              "lead": "Ouvrez Membres",
+              "rest": "et vérifiez que le client est inscrit.",
+              "see": "Le client, son palier et ses points."
+            },
+            {
+              "lead": "Comptabilisez la facture.",
+              "rest": "",
+              "see": "Ses points augmentent dans le registre des points."
+            }
+          ],
+          "words": [
+            "aucun point de fidélité",
+            "points manquants",
+            "client non inscrit"
+          ]
+        },
+        {
+          "key": "points-adjust-minus",
+          "symptom": "Je dois retirer des points",
+          "cause": "Les points se modifient à la main avec Ajuster les points. Un moins retire des points, et le motif est conservé dans le registre des points avec toutes les autres modifications.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Ajuster les points",
+              "rest": "sur le membre.",
+              "see": "Un formulaire pour les points et le motif."
+            },
+            {
+              "lead": "Saisissez un moins",
+              "rest": "avant le nombre et indiquez pourquoi.",
+              "see": "Les points diminuent."
+            }
+          ],
+          "words": [
+            "retirer des points",
+            "corriger les points",
+            "déduire des points"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/loyalty/points",
+      "purpose": "Chaque point gagné ou dépensé, avec la vente correspondante.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "points-do-not-add-up",
+          "symptom": "Les points d'un client semblent faux",
+          "cause": "Le registre liste chaque point gagné ou dépensé avec la vente correspondante, et chaque modification à la main avec son motif. La fusion de deux clients reporte leurs points sur celui que vous gardez.",
+          "steps": [
+            {
+              "lead": "Ouvrez les lignes du client",
+              "rest": "dans le registre des points.",
+              "see": "Chaque modification, avec la vente ou le motif correspondant."
+            },
+            {
+              "lead": "Cherchez une modification à la main",
+              "rest": "ou un client fusionné.",
+              "see": "La ligne qui explique l'écart."
+            },
+            {
+              "lead": "Ajustez les points",
+              "rest": "dans Membres s'ils sont faux.",
+              "see": "La correction figure dans le registre avec son motif."
+            }
+          ],
+          "words": [
+            "solde de points",
+            "points manquants",
+            "historique des points"
+          ]
+        }
+      ]
+    }
+  ]
+}

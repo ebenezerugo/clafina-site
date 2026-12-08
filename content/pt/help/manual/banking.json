@@ -1,0 +1,443 @@
+{
+  "kind": "help-manual",
+  "module": "banking",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "purpose": "Suas contas de banco, de dinheiro e de carteira, e os saldos delas.",
+      "questions": [
+        {
+          "key": "cash-and-banks",
+          "question": "Ver os seus saldos em dinheiro e em bancos",
+          "answer": "Finanças › Bancos › Contas financeiras: todas as contas de banco, de dinheiro e de dinheiro móvel, com o saldo contábil, o último saldo do banco e o que está disponível. Importe extratos e concilie-os; Transferências move dinheiro entre as suas próprias contas. No celular, Caixa mostra o dinheiro disponível, as entradas e saídas dos últimos 7 dias e onde o dinheiro está.",
+          "words": [
+            "dinheiro",
+            "banco",
+            "bancos",
+            "saldo",
+            "saldo do banco",
+            "dinheiro disponível",
+            "conta financeira",
+            "extrato",
+            "conciliar",
+            "sem conciliação",
+            "caixa pequeno"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "available-below-book",
+          "symptom": "O disponível é menor que o saldo contábil",
+          "cause": "Disponível é o saldo contábil, menos o que é restrito e o que está de saída.",
+          "steps": [
+            {
+              "lead": "Abra o quadro da conta",
+              "rest": "",
+              "see": "Ele mostra o saldo contábil, o que é restrito e o que está disponível."
+            },
+            {
+              "lead": "Veja o que está de saída",
+              "rest": "em Transferências.",
+              "see": "As transferências enviadas e ainda não chegadas aparecem listadas."
+            }
+          ],
+          "words": [
+            "saldo diferente",
+            "saldo disponível",
+            "valor restrito"
+          ]
+        },
+        {
+          "key": "account-change-reason",
+          "symptom": "Ele pede um motivo quando altero uma conta",
+          "cause": "Um valor restrito ou um mínimo alterado exige um motivo, e ele vai para a trilha de auditoria.",
+          "steps": [
+            {
+              "lead": "Escreva o motivo",
+              "rest": "no campo pedido.",
+              "see": "O motivo aparece no formulário."
+            },
+            {
+              "lead": "Salve de novo.",
+              "rest": "",
+              "see": "A alteração aparece na conta e na trilha de auditoria."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "motivo do saldo mínimo",
+            "motivo do valor restrito"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "purpose": "Seus bancos conectados e os extratos deles.",
+      "covers": [
+        "finance/banks/connected",
+        "finance/banks/statements/:id"
+      ],
+      "questions": [
+        {
+          "key": "bring-in-bank-statement",
+          "question": "Trazer um extrato bancário",
+          "answer": "Finanças › Bancos › Bancos: abra a conta, escolha Trazer um extrato e envie o arquivo do banco (CSV, Excel, OFX, MT940 ou CAMT.053) ou cole as linhas. Mapeie as colunas uma vez, confira as linhas (novas, já existentes, parecidas, ilegíveis) e depois traga as novas; elas esperam a conciliação com a contabilidade.",
+          "words": [
+            "extrato",
+            "extrato bancário",
+            "enviar extrato",
+            "importar extrato",
+            "csv",
+            "excel",
+            "ofx",
+            "mt940",
+            "camt"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "connect-account-first",
+          "symptom": "Aparece que é preciso conectar antes a conta ao banco dela",
+          "cause": "O extrato da conta está configurado para vir de um banco conectado, mas a conta ainda não está conectada ao banco dela.",
+          "steps": [
+            {
+              "lead": "Abra Fontes de extrato",
+              "rest": "em Bancos e abra a Fonte de extrato da conta.",
+              "see": "As configurações da fonte aparecem."
+            },
+            {
+              "lead": "Escolha O banco, conectado",
+              "rest": "e dê o seu consentimento na página do banco.",
+              "see": "A conta aparece como conectada."
+            },
+            {
+              "lead": "Clique em Buscar agora",
+              "rest": "ou espere o horário programado.",
+              "see": "As linhas são trazidas e esperam a conciliação."
+            }
+          ],
+          "words": [
+            "banco não conectado",
+            "conectar conta bancária",
+            "sem fonte do banco"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "purpose": "Dinheiro movido entre as suas próprias contas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "transfer-never-arrived",
+          "symptom": "Uma transferência que enviei nunca chegou",
+          "cause": "Só uma transferência enviada e que ainda não chegou pode ser marcada como falha. Marcá-la como falha devolve o dinheiro à conta de onde ele saiu.",
+          "steps": [
+            {
+              "lead": "Abra a transferência",
+              "rest": "em Transferências.",
+              "see": "Ela aparece como enviada."
+            },
+            {
+              "lead": "Marque-a como falha",
+              "rest": "na própria transferência.",
+              "see": "A transferência aparece como falha e o dinheiro voltou para a conta de onde saiu."
+            }
+          ],
+          "words": [
+            "transferência parada em trânsito",
+            "dinheiro em trânsito",
+            "transferência falhou"
+          ]
+        },
+        {
+          "key": "transfer-account-missing",
+          "symptom": "Uma conta não é oferecida para uma transferência",
+          "cause": "As duas contas de uma transferência precisam estar ativas, então uma conta desativada não é oferecida.",
+          "steps": [
+            {
+              "lead": "Abra Contas financeiras",
+              "rest": "e procure a conta.",
+              "see": "Ela aparece como ativa ou desativada."
+            },
+            {
+              "lead": "Escolha uma conta ativa",
+              "rest": "para a transferência.",
+              "see": "A transferência é salva."
+            }
+          ],
+          "words": [
+            "não consigo escolher conta na transferência",
+            "conta desativada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "purpose": "O dinheiro que você espera que entre e saia nas próximas semanas.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/statements",
+      "purpose": "Extratos bancários trazidos para conferir com a sua contabilidade.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "lines-left-out",
+          "symptom": "Algumas linhas ficaram de fora quando importei um extrato",
+          "cause": "As linhas já trazidas são deixadas de fora, então um arquivo que se sobrepõe a outro anterior é seguro de importar.",
+          "steps": [
+            {
+              "lead": "Abra a prévia",
+              "rest": "antes de importar.",
+              "see": "Ela mostra quais linhas são novas e quais já estão lá."
+            },
+            {
+              "lead": "Clique em Importar as linhas",
+              "rest": "",
+              "see": "Só as linhas novas são trazidas."
+            }
+          ],
+          "words": [
+            "linhas duplicadas",
+            "importação pulou linhas",
+            "extrato sobreposto"
+          ]
+        },
+        {
+          "key": "closing-balance-asked",
+          "symptom": "A importação me pede um saldo final",
+          "cause": "O arquivo não tem saldo final, então o Clafina não consegue saber sem ele se as linhas fecham.",
+          "steps": [
+            {
+              "lead": "Copie o saldo final",
+              "rest": "do extrato do banco para o campo pedido.",
+              "see": "A prévia mostra se as linhas fecham."
+            },
+            {
+              "lead": "Clique em Importar as linhas",
+              "rest": "",
+              "see": "As linhas são trazidas."
+            }
+          ],
+          "words": [
+            "extrato não fecha",
+            "saldo ausente"
+          ]
+        },
+        {
+          "key": "statement-columns-wrong",
+          "symptom": "Os valores ou as datas vieram errados",
+          "cause": "Um arquivo de planilha precisa de um mapeamento de colunas que diga qual coluna tem a data, a descrição e os valores.",
+          "steps": [
+            {
+              "lead": "Comece a importação de novo",
+              "rest": "e escolha a conta e o arquivo.",
+              "see": "A prévia mostra as linhas."
+            },
+            {
+              "lead": "Escolha o mapeamento de colunas dele",
+              "rest": "ou clique em Adicionar um mapeamento de colunas e diga qual coluna é qual.",
+              "see": "A prévia mostra as datas e os valores nos lugares certos."
+            }
+          ],
+          "words": [
+            "colunas do csv",
+            "mapeamento de importação",
+            "valores errados no extrato"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "purpose": "De onde vem o extrato de cada conta: um envio, um banco, a API dele ou a carteira.",
+      "questions": [
+        {
+          "key": "connect-bank-statement-feed",
+          "question": "Receber o extrato de uma conta bancária automaticamente",
+          "answer": "Finanças › Bancos › Fontes de extrato: abra a Fonte de extrato da conta e escolha de onde vem o extrato — o banco conectado (você dá o consentimento na página do banco; o extrato é buscado em horários programados ou com Buscar agora), o banco enviando linhas para a API, ou envios de arquivos. O extrato de uma carteira chega sozinho.",
+          "words": [
+            "open banking",
+            "conectar banco",
+            "fonte do banco",
+            "fonte de extrato",
+            "extrato automático",
+            "buscar extrato",
+            "sincronizar banco"
+          ]
+        },
+        {
+          "key": "statement-api-key",
+          "question": "Deixar um banco ou sistema enviar linhas de extrato ao Clafina",
+          "answer": "Finanças › Bancos › Fontes de extrato › Chaves de API de extrato: crie uma chave (mostrada uma vez) para o banco ou sistema e configure a fonte da conta como “O banco envia (API)”. Cada linha é aceita uma só vez, pelo id da transação do banco; acrescente um segredo de assinatura para exigir envios assinados. Rotacione ou revogue uma chave ali mesmo.",
+          "words": [
+            "chave de api",
+            "webhook",
+            "enviar extrato",
+            "api de extrato",
+            "api do banco",
+            "rotacionar chave",
+            "revogar chave"
+          ]
+        },
+        {
+          "key": "statement-feed-settings",
+          "question": "Escolher como as linhas de extrato são tratadas quando chegam",
+          "answer": "Finanças › Bancos › Fontes de extrato: com que frequência as contas conectadas são buscadas, o que fazer com uma linha parecida com outra que já existe (sinalizar, manter, deixar de fora), se as linhas são conciliadas com a contabilidade quando chegam e quem é avisado quando uma fonte falha. Uma conta pode fazer a própria escolha na fonte dela.",
+          "words": [
+            "duplicada",
+            "duplicadas",
+            "conciliação automática",
+            "fonte falhou",
+            "configurações de extrato",
+            "intervalo de busca"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-new-lines",
+          "symptom": "Nenhuma linha nova de extrato chega",
+          "cause": "Cada conta recebe o extrato de um só lugar: um envio de arquivo, o banco conectado, o banco enviando linhas pela API ou a carteira. As linhas só chegam pela forma escolhida.",
+          "steps": [
+            {
+              "lead": "Abra Fontes de extrato",
+              "rest": "e veja de onde vem o extrato da conta e quando chegou o último.",
+              "see": "A conta mostra a forma de entrada e a última chegada."
+            },
+            {
+              "lead": "Para envios de arquivo,",
+              "rest": "use Trazer um extrato em Ações.",
+              "see": "As linhas são trazidas."
+            },
+            {
+              "lead": "Para um banco conectado,",
+              "rest": "abra a fonte e clique em Buscar agora.",
+              "see": "As linhas novas são buscadas."
+            },
+            {
+              "lead": "Para a API,",
+              "rest": "confira em Chaves de API de extrato se a chave não foi revogada.",
+              "see": "A chave mostra quando foi usada pela última vez."
+            }
+          ],
+          "words": [
+            "extrato não atualiza",
+            "linhas do banco faltando",
+            "fonte não funciona"
+          ]
+        },
+        {
+          "key": "api-key-lost",
+          "symptom": "Perdi uma chave de API de extrato",
+          "cause": "Uma chave é mostrada uma vez, quando é criada, e não pode ser mostrada de novo.",
+          "steps": [
+            {
+              "lead": "Abra Chaves de API de extrato",
+              "rest": "no alto de Fontes de extrato.",
+              "see": "As chaves aparecem listadas com a data do último uso de cada uma."
+            },
+            {
+              "lead": "Escolha Rotacionar",
+              "rest": "no menu Ações da chave.",
+              "see": "Uma chave nova é mostrada uma vez."
+            },
+            {
+              "lead": "Copie-a",
+              "rest": "para as configurações do banco ou do sistema e clique em Concluir.",
+              "see": "A chave nova aparece na lista."
+            }
+          ],
+          "words": [
+            "esqueci a chave de api",
+            "chave não é mostrada de novo",
+            "rotacionar chave"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "purpose": "Compare a sua contabilidade com o banco, linha a linha.",
+      "covers": [
+        "finance/reconciliation/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "reconciliation-cannot-approve",
+          "symptom": "Não consigo aprovar a minha conciliação",
+          "cause": "Quem aprova uma conciliação é outra pessoa, não quem a preparou, e ela só pode ser enviada quando a diferença for zero.",
+          "steps": [
+            {
+              "lead": "Resolva o que sobrou",
+              "rest": "com Achar exceções: contabilize um ajuste, como tarifas bancárias, registre o valor em Valores a identificar, ou marque-a como diferença de prazo ou como aceita.",
+              "see": "A diferença aparece como zero."
+            },
+            {
+              "lead": "Clique em Enviar para aprovação.",
+              "rest": "",
+              "see": "A conciliação aparece como enviada."
+            },
+            {
+              "lead": "Peça a outra pessoa",
+              "rest": "que clique em Aprovar e bloquear.",
+              "see": "Os lançamentos da conta até esse dia, inclusive, ficam bloqueados."
+            }
+          ],
+          "words": [
+            "aprovar e bloquear",
+            "diferença não é zero",
+            "aprovação de conciliação"
+          ]
+        },
+        {
+          "key": "reconciliation-locked",
+          "symptom": "Não consigo alterar uma linha que foi conciliada",
+          "cause": "Quando uma conciliação é aprovada, os lançamentos da conta até o último dia dela, inclusive, ficam bloqueados. Reabri-la, com um motivo, tira o bloqueio.",
+          "steps": [
+            {
+              "lead": "Abra a conciliação",
+              "rest": "em Conciliação.",
+              "see": "Ela aparece como aprovada e bloqueada."
+            },
+            {
+              "lead": "Reabra-a",
+              "rest": "e dê um motivo.",
+              "see": "O bloqueio é retirado."
+            },
+            {
+              "lead": "Faça a alteração",
+              "rest": "e envie-a de novo.",
+              "see": "A conciliação espera aprovação."
+            }
+          ],
+          "words": [
+            "reabrir conciliação",
+            "linhas bancárias bloqueadas",
+            "desfazer conciliação"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "purpose": "Todas as movimentações de dinheiro, em ordem.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "kind": "industry-story",
+  "sources": [
+    "ACCOMMODATION.md",
+    "BOOKINGS.md",
+    "INDUSTRY_PACKS.md",
+    "docs/industry-facts.md#industry-accommodation"
+  ],
+  "meta": {
+    "title": "Hôtels et maisons d'hôtes : la réception et le folio · Clafina",
+    "description": "Une réception, un planning des chambres, le ménage sur le téléphone et un folio qui reçoit les consommations de chaque caisse. Le pack Hébergement pour Clafina."
+  },
+  "core": false,
+  "hero": {
+    "eyebrow": "Hébergement",
+    "title": "Chaque client, chaque chambre et chaque folio, au même endroit.",
+    "lede": "La réception sait quelles chambres sont prêtes, le restaurant facture sur la chambre et l'audit de nuit clôture la journée pendant que vous dormez.",
+    "screen": "accommodation-front-desk"
+  },
+  "business": {
+    "name": "⟦n:hotel⟧",
+    "place": "⟦n:hotelCity⟧",
+    "label": true,
+    "about": "Un hôtel de 24 chambres avec un restaurant et un bar, qui accueille des clients en vacances et en voyage d'affaires."
+  },
+  "story": "hotel",
+  "photos": "accommodation",
+  "dayTitle": "Une journée à ⟦n:hotel⟧",
+  "moments": [
+    {
+      "time": "03:00",
+      "title": "Clôturer la veille",
+      "problem": "Avant que la nouvelle journée commence, chaque client présent doit avoir la nuit passée sur son folio.",
+      "handles": "L'audit de nuit se lance seul après l'heure d'audit de l'hôtel. Il passe une nuitée sur le folio de chaque client présent, marque en no-show les arrivées qui ne sont jamais venues en appliquant la règle de frais, compte les folios encore dus et clôture la journée.",
+      "surface": "web",
+      "scene": "night",
+      "card": {
+        "app": "Audit de nuit",
+        "kicker": "Audit de nuit · 03:00",
+        "rows": [
+          {
+            "label": "Nuitées",
+            "value": "Passées sur chaque folio",
+            "tone": "ok"
+          },
+          {
+            "label": "Arrivées jamais venues",
+            "value": "No-show, règle de frais appliquée"
+          },
+          {
+            "label": "Folios encore dus",
+            "value": "Comptés"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "La veille est clôturée"
+        }
+      }
+    },
+    {
+      "time": "08:00",
+      "title": "Quelle chambre d'abord ?",
+      "problem": "⟦k:housekeeper⟧ a cinq chambres à faire, et un client arrive tôt dans l'une d'elles.",
+      "handles": "Son téléphone liste les tâches du jour pour chaque chambre. La chambre 108 est en tête, marquée prioritaire pour arrivée anticipée, car ⟦n:earlyGuest⟧ arrive à 11:00.",
+      "surface": "phone",
+      "screen": "accommodation-housekeeping-phone",
+      "scene": "housekeeping",
+      "card": {
+        "app": "Ménage",
+        "kicker": "Aujourd'hui · 5 chambres",
+        "title": "Chambre 108",
+        "rows": [
+          {
+            "label": "Priorité",
+            "value": "Arrivée anticipée",
+            "tone": "warn"
+          },
+          {
+            "label": "Client",
+            "value": "⟦n:earlyGuest⟧"
+          },
+          {
+            "label": "Arrivée",
+            "value": "11:00"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "En tête de la liste de ⟦n:housekeeper⟧"
+        }
+      }
+    },
+    {
+      "time": "10:50",
+      "title": "La chambre est-elle prête ?",
+      "problem": "La réception n'arrête pas d'appeler les étages pour le demander.",
+      "handles": "Les chambres passent de sale à propre puis à contrôlée. Chaque changement fait par ⟦n:housekeeper⟧ ou par la gouvernante arrive aussitôt à la réception, sans actualiser la page.",
+      "surface": "phone",
+      "scene": "ready",
+      "card": {
+        "app": "Réception",
+        "kicker": "Chambres · en direct",
+        "title": "Chambre 109",
+        "rows": [
+          {
+            "label": "Avant",
+            "value": "Propre"
+          },
+          {
+            "label": "Maintenant",
+            "value": "Contrôlée",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Arrive aussitôt à la réception, sans actualiser"
+        }
+      }
+    },
+    {
+      "time": "11:00",
+      "title": "Un client arrive en avance",
+      "problem": "⟦k:earlyGuest⟧ est à la réception trois heures avant l'heure d'arrivée, et la chambre 108 est encore en cours de ménage.",
+      "handles": "L'arrivée n'installe un client que dans une chambre contrôlée, ou propre si vous l'autorisez. La réception voit que la 109 est contrôlée et libre ce soir, et l'y installe.",
+      "surface": "web",
+      "scene": "arrive",
+      "card": {
+        "app": "Réception",
+        "kicker": "Arrivée · ⟦n:earlyGuest⟧",
+        "rows": [
+          {
+            "label": "Chambre 108",
+            "value": "En cours de nettoyage",
+            "tone": "warn"
+          },
+          {
+            "label": "Chambre 109",
+            "value": "Contrôlée",
+            "tone": "ok"
+          },
+          {
+            "label": "Ce soir",
+            "value": "La 109 est libre"
+          }
+        ],
+        "button": "Déplacer en 109"
+      }
+    },
+    {
+      "time": "13:00",
+      "title": "Le déjeuner sur la chambre",
+      "problem": "⟦k:lunchGuest⟧ déjeune au restaurant et demande que ce soit mis sur sa chambre.",
+      "handles": "La caisse du restaurant passe l'addition sur son folio ouvert, par numéro de chambre, une seule fois. Elle y est avant que la cliente soit remontée.",
+      "surface": "till",
+      "scene": "lunch",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Restaurant · sur la chambre",
+        "title": "⟦n:lunchGuest⟧",
+        "rows": [
+          {
+            "label": "Addition",
+            "value": "Déjeuner"
+          },
+          {
+            "label": "Imputée sur",
+            "value": "Son folio ouvert"
+          },
+          {
+            "label": "Passée",
+            "value": "Une seule fois",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Sur le folio avant qu'elle soit remontée"
+        }
+      }
+    },
+    {
+      "time": "14:00",
+      "title": "L'entreprise paie les chambres, pas le bar",
+      "problem": "⟦k:company⟧ paie trois chambres cette semaine, mais pas les boissons.",
+      "handles": "Le folio nomme l'entreprise et ce qu'elle prend en charge : les nuitées ou tout. Une consommation peut être transférée sur le compte de l'entreprise, et sa part devient une seule facture client. La cliente paie elle-même son déjeuner, le bar et la blanchisserie.",
+      "surface": "web",
+      "screen": "accommodation-folio",
+      "scene": "company",
+      "card": {
+        "app": "Folio",
+        "kicker": "Folio · qui paie",
+        "title": "⟦n:company⟧",
+        "rows": [
+          {
+            "label": "Nuitées",
+            "value": "Facturées à l'entreprise",
+            "tone": "ok"
+          },
+          {
+            "label": "Déjeuner, bar, blanchisserie",
+            "value": "La cliente paie"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La part de l'entreprise devient une seule facture"
+        }
+      }
+    },
+    {
+      "time": "16:00",
+      "title": "Un week-end chargé approche",
+      "problem": "Un salon professionnel en ville fin novembre va remplir l'hôtel.",
+      "handles": "Le gérant ajoute une date spéciale avec un prix plus élevé et un séjour minimum de deux nuits. Tester un prix montre chaque étape, du tarif de base au prix de la nuit.",
+      "surface": "web",
+      "screen": "accommodation-rates",
+      "scene": "weekend",
+      "card": {
+        "app": "Tarifs",
+        "kicker": "Date spéciale · salon professionnel",
+        "rows": [
+          {
+            "label": "Prix",
+            "value": "Au-dessus du tarif de base",
+            "tone": "warn"
+          },
+          {
+            "label": "Séjour minimum",
+            "value": "2 nuits"
+          }
+        ],
+        "button": "Simuler un prix"
+      }
+    },
+    {
+      "time": "17:30",
+      "title": "Une cliente demande à changer de chambre",
+      "problem": "⟦k:movingGuest⟧ aimerait une chambre plus calme pour ses deux dernières nuits.",
+      "handles": "Le séjour est glissé sur le planning des chambres. Un déplacement vers une chambre déjà réservée pour ces nuits est refusé : aucune chambre n'est jamais vendue deux fois.",
+      "surface": "web",
+      "scene": "move",
+      "card": {
+        "app": "Planning des chambres",
+        "kicker": "Déplacement · ⟦n:movingGuest⟧",
+        "rows": [
+          {
+            "label": "Séjour",
+            "value": "2 dernières nuits"
+          },
+          {
+            "label": "Vers une chambre réservée",
+            "value": "Refusé",
+            "tone": "bad"
+          },
+          {
+            "label": "Vers une chambre libre",
+            "value": "Déplacé",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Aucune chambre n'est jamais vendue deux fois"
+        }
+      }
+    }
+  ],
+  "wordsTitle": "Vos mots, dans Clafina",
+  "words": [
+    {
+      "word": "Client",
+      "meaning": "La personne qui séjourne. Dans ce pack, « client » désigne le client de l'hôtel."
+    },
+    {
+      "word": "Séjour",
+      "meaning": "Les nuits d'un client dans une chambre, de l'arrivée au départ."
+    },
+    {
+      "word": "Réception",
+      "meaning": "Les arrivées du jour, les clients présents et les départs, avec arrivée, départ et changements de chambre."
+    },
+    {
+      "word": "Planning des chambres",
+      "meaning": "Chaque chambre, nuit par nuit, avec qui l'occupe."
+    },
+    {
+      "word": "Folio",
+      "meaning": "Le compte courant d'un client. Une ligne n'est jamais modifiée, seulement corrigée par une nouvelle ligne."
+    },
+    {
+      "word": "Imputation sur la chambre",
+      "meaning": "Une addition de n'importe quelle caisse de l'hôtel, passée sur le folio du client."
+    },
+    {
+      "word": "Plan tarifaire",
+      "meaning": "Un prix en plus du tarif de base, comme la chambre avec petit-déjeuner ou le tarif non remboursable."
+    },
+    {
+      "word": "Saison et date spéciale",
+      "meaning": "Une saison revient chaque année. Une date spéciale fixe un prix, un séjour minimum ou ferme la nuit à la vente."
+    },
+    {
+      "word": "Audit de nuit",
+      "meaning": "La clôture de la journée de l'hôtel : nuitées passées et no-shows marqués."
+    },
+    {
+      "word": "Hors service",
+      "meaning": "Une chambre retirée de la vente, avec un motif, que la réception ne peut pas réserver."
+    }
+  ],
+  "switchesTitle": "Ce que le pack Hébergement active",
+  "switchesOn": [
+    {
+      "text": "Une réception avec les arrivées, les clients présents et les départs, l'arrivée, le départ et les changements de chambre"
+    },
+    {
+      "text": "Un planning des chambres, nuit par nuit, qui refuse un déplacement vers une chambre déjà réservée"
+    },
+    {
+      "text": "Le ménage avec les états sale, propre, contrôlée et hors service, en direct à la réception et sur le téléphone"
+    },
+    {
+      "text": "Des folios avec frais de service, TVA et une seconde taxe sur la consommation, selon les réglages de l'établissement"
+    },
+    {
+      "text": "L'imputation sur la chambre depuis n'importe quelle caisse de l'hôtel, une seule fois"
+    },
+    {
+      "text": "Des additions séparées, et la part d'une entreprise en une seule facture client"
+    },
+    {
+      "text": "Des plans tarifaires, des saisons qui reviennent chaque année, des prix de week-end et des dates spéciales"
+    },
+    {
+      "text": "Un seul compte des chambres restantes pour chaque canal de vente, avec Stop pour fermer une nuit"
+    },
+    {
+      "text": "Un audit de nuit qui se lance seul, ou à la main"
+    },
+    {
+      "text": "Acomptes, frais d'annulation et de no-show, et une liste d'attente issue du moteur de réservation"
+    },
+    {
+      "text": "Des connexions en direct aux sites de réservation externes",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Cartes-clés et serrures de porte",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Les réservations de groupe avec une liste de répartition des chambres",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Un tableau de bord du taux d'occupation",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Une page publique de réservation des chambres",
+      "prelaunch": "industry-accommodation"
+    }
+  ],
+  "sharesTitle": "Ce qu'il partage avec le reste de Clafina",
+  "shares": [
+    {
+      "route": "product-bookings",
+      "text": "Les chambres, les types de chambre et les séjours appartiennent au moteur de réservation, sur une seule grille de disponibilité, sans double réservation."
+    },
+    {
+      "route": "product-pos",
+      "text": "Les caisses du restaurant et du bar facturent sur la chambre."
+    },
+    {
+      "route": "product-sales",
+      "text": "La part d'un séjour payée par une entreprise devient une seule facture client."
+    },
+    {
+      "route": "product-crm",
+      "text": "Les clients de l'hôtel et les entreprises ont leur fiche client, avec leur historique."
+    },
+    {
+      "route": "product-payments",
+      "text": "Espèces, carte, virement, portefeuille et acomptes encaissés sur le folio, ainsi que les remboursements."
+    },
+    {
+      "route": "product-tax",
+      "text": "Les réglages de documents de chaque établissement, sur chaque folio et chaque facture."
+    }
+  ],
+  "modulesTitle": "Les modules de Clafina qu'utilise un hôtel",
+  "modules": [
+    "product-bookings",
+    "product-pos",
+    "product-sales",
+    "product-crm",
+    "product-payments",
+    "product-finance",
+    "product-mobile"
+  ],
+  "faqTitle": "Questions des hôtels",
+  "faq": [
+    {
+      "q": "Est-ce aussi pour les maisons d'hôtes et les locations de courte durée ?",
+      "a": "Oui. Hôtels, maisons d'hôtes et locations de courte durée sont chacun un type d'établissement que le pack sait configurer."
+    },
+    {
+      "q": "Une chambre peut-elle être vendue deux fois ?",
+      "a": "Non. Les chambres et les séjours sont sur la grille de disponibilité unique du moteur de réservation, et un déplacement vers une chambre déjà réservée est refusé."
+    },
+    {
+      "q": "Comment le restaurant facture-t-il un client de l'hôtel ?",
+      "a": "La caisse passe l'addition sur le folio ouvert du client, par numéro de chambre, une seule fois."
+    },
+    {
+      "q": "Une entreprise peut-elle payer la chambre mais pas le bar ?",
+      "a": "Oui. Le folio nomme ce que l'entreprise prend en charge, une consommation peut lui être transférée, et sa part devient une seule facture."
+    },
+    {
+      "q": "Que fait l'audit de nuit ?",
+      "a": "Il passe une nuitée sur le folio de chaque client présent, marque les no-shows avec la règle de frais, compte les folios encore dus et clôture la journée."
+    },
+    {
+      "q": "Peut-on connecter les sites de réservation sur lesquels nous vendons ?",
+      "a": "Oui. Chaque connexion utilise votre propre compte sur ce site, et chaque site voit le même nombre de chambres restantes.",
+      "prelaunch": "industry-accommodation"
+    }
+  ],
+  "relatedTitle": "Des métiers proches du vôtre",
+  "related": [
+    "industry-restaurant",
+    "industry-events",
+    "industry-property"
+  ],
+  "cta": {
+    "title": "Ouvrez votre réception dès aujourd'hui.",
+    "body": "Commencez gratuitement, activez le pack Hébergement dans votre hôtel, et vos chambres sont considérées comme propres jusqu'à ce que le ménage dise le contraire."
+  }
+}

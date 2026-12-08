@@ -1,0 +1,307 @@
+{
+  "kind": "help-use-cases",
+  "module": "get-paid",
+  "sources": [
+    "content/en/help/guides/get-paid.json (identify money, tips on classify and return)",
+    "commerce-web src/app/features/receive/presentation/*.component.ts (receipts register, unidentified, virtual accounts, other receipts: descriptions)",
+    "commerce-web src/app/features/payments/presentation/payment-links.component.ts, payments-overview.component.ts"
+  ],
+  "story": {
+    "question": "Por que usar Receber?",
+    "title": "Receber garante que cada pagamento que chega fique ligado a um cliente e a uma fatura",
+    "rule": "Dinheiro que você não consegue associar a um cliente é um risco: você pode cobrar quem já pagou, ou deixar passar quem não pagou.",
+    "why": "O dinheiro muitas vezes chega antes que alguém saiba de quem é: uma transferência com descrição curta, um pagamento parcial, um pagamento de duas faturas de uma vez. Receber registra cada pagamento, associa-o às faturas que ele quita e mantém o resto como crédito na conta do cliente, para que você nunca cobre quem já pagou.",
+    "steps": [
+      "O dinheiro chega por cartão, link, transferência ou pelo número de conta do próprio cliente.",
+      "O Clafina o registra como um recibo. Se o pagador é conhecido, ele quita primeiro as faturas mais antigas.",
+      "Se o pagador não é conhecido, o dinheiro espera em Valores a identificar até que alguém o associe.",
+      "O que sobrar continua como crédito na conta do cliente."
+    ],
+    "forYou": {
+      "any": "{name} vê o que foi pago, o que ainda é devido e o que chegou sem nome, em {currency}.",
+      "retail": "Clientes que pagam por transferência depois são associados aos pedidos deles, sem adivinhação.",
+      "wholesale": "Um cliente do atacado paga uma transferência por quatro faturas. Receber divide o valor entre elas, das mais antigas para as mais novas.",
+      "restaurant": "Contas de empresas que pagam por mês são associadas à fatura delas, e os pagamentos parciais são mantidos.",
+      "hotel": "Sinais e saldos de empresas chegam por transferência e ficam ligados à reserva a que pertencem.",
+      "construction": "Os clientes pagam as faturas das etapas com atraso e em partes. Cada parte é registrada na etapa certa.",
+      "healthcare": "As seguradoras pagam muitos pedidos em uma só transferência. Receber divide o valor entre as faturas dos pacientes.",
+      "services": "Os clientes pagam a mensalidade e horas extras em uma só transferência. Cada parte cai na própria fatura.",
+      "property": "Os inquilinos pagam por transferência com referências próprias. O dinheiro sem referência espera para ser identificado.",
+      "events": "Os clientes pagam um sinal e depois o saldo. Os dois ficam ligados à mesma reserva."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Envie a um cliente um link com o valor exato que ele deve e deixe que ele pague pelo celular.",
+        "example": "Qualquer negócio · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Associe uma transferência sem nome ao cliente que a enviou, pelo valor e pela referência.",
+        "example": "Loja · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Divida uma transferência grande entre as faturas de um cliente, das mais antigas para as mais novas.",
+        "example": "Distribuidora · Onitsha"
+      },
+      {
+        "for": "property",
+        "text": "Dê a cada inquilino um número de conta próprio para que o aluguel encontre o contrato de locação certo.",
+        "example": "Proprietário · Nairobi"
+      },
+      {
+        "for": "services",
+        "text": "Receba um pagamento parcial agora e mantenha o restante da fatura em aberto.",
+        "example": "Consultoria · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/receive/receipts",
+      "question": "Por que conferir os recibos?",
+      "title": "O recibo é a prova de que um cliente pagou, e de quais faturas",
+      "why": "Um recibo registra um pagamento recebido e o que ele quitou. Mostra se o dinheiro foi aplicado a faturas, mantido como crédito, conciliado com o banco, reembolsado ou contestado. Assim você responde em segundos ao “já paguei” de um cliente.",
+      "steps": [
+        "O dinheiro chega e um recibo é criado, a partir de um cartão, um link, uma transferência ou à mão.",
+        "O recibo é aplicado às faturas do cliente, das mais antigas para as mais novas, a menos que você escolha outras.",
+        "O que sobrar continua como crédito na conta do cliente.",
+        "Depois o recibo é associado ao extrato do banco e pode ser reembolsado ou contestado."
+      ],
+      "forYou": {
+        "any": "{name} pode abrir qualquer recibo e ver quem pagou, quanto, quais faturas ele quitou e se o banco já o tem.",
+        "retail": "Quite o saldo da conta de um cliente com um só recibo quando ele pagar no balcão pedidos anteriores.",
+        "wholesale": "Veja quais faturas cada pagamento quitou quando um cliente contesta o extrato dele.",
+        "services": "Mostre a um cliente o recibo da mensalidade que ele diz ter pago."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Encontre o recibo sobre o qual um cliente está perguntando e envie-o de novo.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Reembolse um pagamento cobrado duas vezes, mantendo o recibo como registro.",
+          "example": "Loja · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Confira quais faturas um pagamento de valor único quitou antes de responder a uma dúvida sobre o extrato.",
+          "example": "Distribuidora · Aba"
+        },
+        {
+          "for": "services",
+          "text": "Mantenha um pagamento a mais como crédito e use-o na fatura do mês seguinte.",
+          "example": "Agência · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/unidentified",
+      "question": "Por que identificar o dinheiro?",
+      "title": "O dinheiro que você ainda não consegue situar fica guardado com segurança até que alguém o associe",
+      "why": "As transferências bancárias muitas vezes chegam com uma descrição curta ou sem descrição. Até você saber quem enviou o dinheiro, ele não pode quitar nenhuma fatura. Valores a identificar mantém cada pagamento assim em uma só lista, mostra de quem ele pode ser, do mais provável ao menos provável, com os motivos, e registra quem cuidou dele.",
+      "steps": [
+        "O dinheiro chega e não pode ser associado a um cliente, então aparece listado aqui.",
+        "Você o abre e vê os clientes a quem ele pode pertencer, do mais provável ao menos provável, com os motivos.",
+        "Você escolhe um, diz quais faturas ele quita e acrescenta o imposto retido, uma pequena baixa ou uma tarifa bancária, se houver.",
+        "O que sobrar vira crédito na conta do cliente. Se não for de um cliente, você o classifica ou o devolve ao pagador."
+      ],
+      "forYou": {
+        "any": "{name} nunca deixa dinheiro sem explicação parado no banco. Cada pagamento tem um responsável para acompanhar e uma nota do que foi tentado.",
+        "retail": "Um cliente paga por transferência um pedido com apenas o primeiro nome como descrição. Associe-o pelo valor e pela data.",
+        "wholesale": "Clientes do atacado pagam várias faturas em uma só transferência. Associe-a uma vez e as faturas mais antigas são quitadas.",
+        "property": "Os inquilinos pagam o aluguel sem o número da unidade. As sugestões apontam para o inquilino que costuma pagar aquele valor.",
+        "healthcare": "Uma seguradora paga um lote só com a referência dela. Identifique-o e quite os pedidos que ele cobre."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Associe uma transferência sem nome do remetente ao cliente cuja fatura tem o mesmo valor.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Devolva ao pagador o dinheiro enviado por engano, com a referência da transferência de volta.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Passe um pagamento difícil de situar a um colega que conhece o cliente, com uma nota.",
+          "example": "Distribuidora · Kano"
+        },
+        {
+          "for": "property",
+          "text": "Registre no inquilino certo o aluguel que chegou sem referência.",
+          "example": "Proprietário · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/virtual-accounts",
+      "question": "Por que dar aos clientes um número de conta?",
+      "title": "Dê a cada cliente um número de conta próprio para que os pagamentos dele encontrem você",
+      "why": "Uma conta virtual é um número de conta bancária que pertence a um só cliente, mantido em seu nome. Quando o cliente envia dinheiro para ela, o Clafina sabe quem pagou sem que ninguém leia uma descrição. O pagamento vira o recibo dele e paga as faturas dele.",
+      "steps": [
+        "Você abre Dar uma conta a um cliente e escolhe o cliente.",
+        "O cliente recebe um número de conta próprio.",
+        "Você o compartilha nas faturas dele ou o informa diretamente.",
+        "O dinheiro enviado a ele é registrado como recibo do cliente e quita as faturas dele."
+      ],
+      "forYou": {
+        "any": "{name} deixa de associar transferências à mão. O número da conta diz quem pagou.",
+        "wholesale": "Cada cliente do atacado paga no próprio número, e as faturas dele são quitadas sem uma ligação.",
+        "property": "Cada inquilino tem um número de conta, e o aluguel é associado ao contrato de locação certo no mesmo dia.",
+        "education": "Cada responsável paga as mensalidades em um número de conta ligado ao filho dele, e elas são associadas sem a ajuda de um atendente.",
+        "services": "Os clientes com mensalidade pagam todo mês no próprio número."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Imprima o número de conta do cliente em cada fatura para que os pagamentos se associem sozinhos.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Dê a cada inquilino um número de conta e associe o aluguel sem ler descrições.",
+          "example": "Proprietário · Lekki"
+        },
+        {
+          "for": "education",
+          "text": "Dê a cada responsável um número de conta para as mensalidades do semestre.",
+          "example": "Escola · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Dê a um cliente grande um número próprio e pare de cobrar comprovantes de pagamento.",
+          "example": "Distribuidora · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/other",
+      "question": "Quando o dinheiro não é uma venda?",
+      "title": "Nem todo dinheiro que entra é uma venda, e ele nunca deve ser contado como uma",
+      "why": "Um empréstimo, um aporte do dono, uma subvenção, um reembolso de fornecedor e outras receitas são dinheiro de verdade, mas não são receita de clientes. Se entrassem como vendas, o seu lucro pareceria melhor do que é. Outros recibos registra cada um na própria conta, para que o financiamento nunca seja contado como receita.",
+      "steps": [
+        "Você clica em Registrar e diz o que era o dinheiro: empréstimo, aporte, subvenção, reembolso de fornecedor ou outra receita.",
+        "Você escolhe a conta a que ele pertence e onde ele entrou.",
+        "Você o contabiliza. Ele aparece na contabilidade sob um título próprio.",
+        "Mais tarde ele é associado ao extrato do banco, como qualquer outro recibo."
+      ],
+      "forYou": {
+        "any": "O lucro de {name} continua honesto. Um empréstimo aumenta o seu caixa e a sua dívida, não as suas vendas.",
+        "farming": "Registre uma subvenção ou um subsídio de insumos como subvenção, não como receita da venda da colheita.",
+        "education": "Registre doações e subvenções separadas das mensalidades.",
+        "construction": "Registre o reembolso de um fornecedor por material devolvido contra os custos, não como uma venda.",
+        "events": "Registre o dinheiro de patrocínios separado da venda de ingressos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre um empréstimo bancário que chegou, para que apareça como dívida e não como receita.",
+          "example": "Loja · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Registre um dono colocando mais dinheiro próprio na empresa.",
+          "example": "Fundador · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Registre uma subvenção de um programa de desenvolvimento sob um título próprio.",
+          "example": "Cooperativa agrícola · Kaduna"
+        },
+        {
+          "for": "construction",
+          "text": "Registre o reembolso de um fornecedor por cimento devolvido contra o custo de onde ele veio.",
+          "example": "Empreiteiro · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payment-links",
+      "question": "Por que enviar um link de pagamento?",
+      "title": "Um link de pagamento permite que qualquer pessoa pague você pelo celular, sem precisar entrar em uma conta",
+      "why": "Um link de pagamento é um endereço web que abre uma página de pagamento com um valor que você define. Serve para quem ainda não é cliente, ou está longe. Você escolhe um valor fixo, um valor que o pagador escolhe, ou um link ligado a uma fatura.",
+      "steps": [
+        "Você cria um link e escolhe o valor: fixo, escolhido pelo pagador ou o saldo de uma fatura.",
+        "Você o envia por e-mail, chat ou mensagem de texto, ou o imprime em uma fatura.",
+        "O pagador o abre e paga por cartão ou transferência.",
+        "O pagamento é registrado com a tarifa e a situação, e quita a fatura para a qual foi criado."
+      ],
+      "forYou": {
+        "any": "{name} pode pedir dinheiro em uma só mensagem, sem ditar dados bancários pelo telefone.",
+        "retail": "Receba o pagamento de um pedido por telefone antes de o entregador sair.",
+        "restaurant": "Receba um sinal pela reserva de uma mesa ou de um serviço de buffet.",
+        "services": "Envie um link com a fatura para que os clientes paguem no mesmo dia.",
+        "events": "Compartilhe com os convidados um link para o pagamento de ingressos ou de sinal.",
+        "education": "Envie aos responsáveis um link para as mensalidades ou um passeio."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Envie um link com o valor exato de uma fatura e veja-a ser quitada assim que for paga.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Compartilhe um link em que o pagador escolhe o valor, para doações ou pagamentos parciais.",
+          "example": "Igreja · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Receba um sinal pelo pedido de buffet de um casamento.",
+          "example": "Buffet · Port Harcourt"
+        },
+        {
+          "for": "events",
+          "text": "Envie aos convidados um link para um ingresso e veja quem já pagou.",
+          "example": "Organizador de eventos · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payments",
+      "question": "Por que acompanhar Pagamentos?",
+      "title": "Pagamentos mostra cada tentativa de cartão e transferência, separando as que deram certo",
+      "why": "Nem toda tentativa dá certo: cartões são recusados, transferências expiram, clientes fecham a página. Pagamentos conta o dinheiro recebido separado das tentativas, e o recebido separado do reembolsado e do repassado. Você vê a tarifa que cada pagamento custou e a situação dele, para que a sua contabilidade bata com o que o seu provedor de pagamentos repassou.",
+      "steps": [
+        "Um pagador tenta pagar por cartão ou transferência, a partir de um link ou de uma fatura.",
+        "Cada tentativa aparece listada com o valor, a tarifa e a situação.",
+        "A que deu certo vira um recibo na fatura do cliente.",
+        "Você pode acompanhar um reembolso, uma disputa ou o que já foi repassado à sua conta."
+      ],
+      "forYou": {
+        "any": "{name} sabe distinguir o dinheiro recebido de uma tentativa que falhou, e ver o que cada um custou em tarifas.",
+        "retail": "Confira por que um cliente diz que pagou mas o pedido ainda aparece como não pago.",
+        "restaurant": "Veja quais pedidos online foram pagos e quais tentativas foram abandonadas.",
+        "services": "Veja as tarifas de cartão dos pagamentos dos clientes ao longo do mês."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Confira um pagamento que um cliente diz que passou, mas a fatura ainda aparece como não paga.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Compare as tarifas pagas neste mês com o que você recebeu.",
+          "example": "Loja · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Reembolse um pagamento por cartão de um pedido devolvido e veja o repasse.",
+          "example": "Loja de eletrônicos · Ikeja"
+        },
+        {
+          "for": "services",
+          "text": "Acompanhe um pagamento por cartão contestado até que seja resolvido.",
+          "example": "Agência · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

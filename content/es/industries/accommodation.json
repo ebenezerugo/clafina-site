@@ -1,0 +1,441 @@
+{
+  "kind": "industry-story",
+  "sources": [
+    "ACCOMMODATION.md",
+    "BOOKINGS.md",
+    "INDUSTRY_PACKS.md",
+    "docs/industry-facts.md#industry-accommodation"
+  ],
+  "meta": {
+    "title": "Hoteles y casas de huéspedes: la recepción y el folio · Clafina",
+    "description": "Una recepción, un rack de habitaciones, la limpieza en el celular y un folio que recibe cargos de todas las cajas. El paquete de Hospedaje para Clafina."
+  },
+  "core": false,
+  "hero": {
+    "eyebrow": "Hospedaje",
+    "title": "Cada huésped, cada habitación y cada folio, en un solo lugar.",
+    "lede": "La recepción sabe qué habitaciones están listas, el restaurante carga a la habitación y la auditoría nocturna cierra el día mientras usted duerme.",
+    "screen": "accommodation-front-desk"
+  },
+  "business": {
+    "name": "⟦n:hotel⟧",
+    "place": "⟦n:hotelCity⟧",
+    "label": true,
+    "about": "Un hotel de 24 habitaciones con restaurante y bar, que recibe huéspedes de vacaciones y de negocios."
+  },
+  "story": "hotel",
+  "photos": "accommodation",
+  "dayTitle": "Un día en ⟦n:hotel⟧",
+  "moments": [
+    {
+      "time": "03:00",
+      "title": "Cerrar el día anterior",
+      "problem": "Antes de que empiece el nuevo día, cada huésped alojado necesita la noche de ayer en su folio.",
+      "handles": "La auditoría nocturna se ejecuta sola después de la hora de auditoría del hotel. Carga una noche de habitación a cada huésped alojado, marca como no-show, aplicando la regla de cargo, a las llegadas que nunca se presentaron, cuenta los folios con saldo pendiente y cierra el día.",
+      "surface": "web",
+      "scene": "night",
+      "card": {
+        "app": "Auditoría nocturna",
+        "kicker": "Auditoría nocturna · 03:00",
+        "rows": [
+          {
+            "label": "Noches de habitación",
+            "value": "Cargadas en cada folio",
+            "tone": "ok"
+          },
+          {
+            "label": "Llegadas que no se presentaron",
+            "value": "No-show, regla de cargo aplicada"
+          },
+          {
+            "label": "Folios con saldo pendiente",
+            "value": "Contados"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "El día de ayer quedó cerrado"
+        }
+      }
+    },
+    {
+      "time": "08:00",
+      "title": "¿Qué habitación primero?",
+      "problem": "⟦k:housekeeper⟧ tiene cinco habitaciones por limpiar, y un huésped llega temprano a una de ellas.",
+      "handles": "Su celular muestra las tareas de cada habitación para el día. La habitación 108 está arriba, marcada como prioridad por llegada anticipada porque ⟦n:earlyGuest⟧ llega a las 11:00.",
+      "surface": "phone",
+      "screen": "accommodation-housekeeping-phone",
+      "scene": "housekeeping",
+      "card": {
+        "app": "Limpieza",
+        "kicker": "Hoy · 5 habitaciones",
+        "title": "Hab. 108",
+        "rows": [
+          {
+            "label": "Prioridad",
+            "value": "Llegada anticipada",
+            "tone": "warn"
+          },
+          {
+            "label": "Huésped",
+            "value": "⟦n:earlyGuest⟧"
+          },
+          {
+            "label": "Llega",
+            "value": "11:00"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Primera en la lista de ⟦n:housekeeper⟧"
+        }
+      }
+    },
+    {
+      "time": "10:50",
+      "title": "¿Ya está lista la habitación?",
+      "problem": "La recepción no deja de llamar al piso de arriba para preguntar.",
+      "handles": "Las habitaciones pasan de sucia a limpia a inspeccionada. Cada cambio que hacen ⟦n:housekeeper⟧ o quien inspecciona llega a recepción al instante, sin actualizar la página.",
+      "surface": "phone",
+      "scene": "ready",
+      "card": {
+        "app": "Recepción",
+        "kicker": "Habitaciones · en vivo",
+        "title": "Hab. 109",
+        "rows": [
+          {
+            "label": "Antes",
+            "value": "Limpia"
+          },
+          {
+            "label": "Ahora",
+            "value": "Inspeccionada",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Llega a recepción al instante, sin actualizar"
+        }
+      }
+    },
+    {
+      "time": "11:00",
+      "title": "Un huésped llega temprano",
+      "problem": "⟦k:earlyGuest⟧ está en recepción tres horas antes del check-in, y todavía están limpiando la habitación 108.",
+      "handles": "El check-in solo asigna a un huésped una habitación inspeccionada, o una limpia si usted lo permite. Recepción ve que la 109 está inspeccionada y libre esta noche, y lo pasa allí.",
+      "surface": "web",
+      "scene": "arrive",
+      "card": {
+        "app": "Recepción",
+        "kicker": "Check-in · ⟦n:earlyGuest⟧",
+        "rows": [
+          {
+            "label": "Hab. 108",
+            "value": "En limpieza",
+            "tone": "warn"
+          },
+          {
+            "label": "Hab. 109",
+            "value": "Inspeccionada",
+            "tone": "ok"
+          },
+          {
+            "label": "Esta noche",
+            "value": "La 109 está libre"
+          }
+        ],
+        "button": "Pasar a la 109"
+      }
+    },
+    {
+      "time": "13:00",
+      "title": "Almuerzo con cargo a la habitación",
+      "problem": "⟦k:lunchGuest⟧ almuerza en el restaurante y pide que se cargue a su habitación.",
+      "handles": "La caja del restaurante registra la cuenta por número de habitación en su folio abierto, una sola vez. Ya está allí antes de que ella vuelva a subir.",
+      "surface": "till",
+      "scene": "lunch",
+      "card": {
+        "app": "Caja",
+        "kicker": "Restaurante · cargo a la habitación",
+        "title": "⟦n:lunchGuest⟧",
+        "rows": [
+          {
+            "label": "Cuenta",
+            "value": "Almuerzo"
+          },
+          {
+            "label": "Va a",
+            "value": "Su folio abierto"
+          },
+          {
+            "label": "Contabilizado",
+            "value": "Una sola vez",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "En el folio antes de que ella suba"
+        }
+      }
+    },
+    {
+      "time": "14:00",
+      "title": "La empresa paga las habitaciones, no el bar",
+      "problem": "⟦k:company⟧ paga tres habitaciones esta semana, pero no las bebidas.",
+      "handles": "El folio indica la empresa y lo que cubre: las noches de habitación o todo. Un cargo se puede pasar a la cuenta de la empresa, y la parte de la empresa se convierte en una sola factura de cliente. La huésped paga su propio almuerzo, el bar y la lavandería.",
+      "surface": "web",
+      "screen": "accommodation-folio",
+      "scene": "company",
+      "card": {
+        "app": "Folio",
+        "kicker": "Folio · quién paga",
+        "title": "⟦n:company⟧",
+        "rows": [
+          {
+            "label": "Noches de habitación",
+            "value": "Cuenta de la empresa",
+            "tone": "ok"
+          },
+          {
+            "label": "Almuerzo, bar, lavandería",
+            "value": "Paga la huésped"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La parte de la empresa se convierte en una sola factura"
+        }
+      }
+    },
+    {
+      "time": "16:00",
+      "title": "Se acerca un fin de semana con mucha demanda",
+      "problem": "Una feria comercial en la ciudad a finales de noviembre va a llenar el hotel.",
+      "handles": "El gerente agrega una fecha especial con un precio más alto y una estancia mínima de dos noches. Probar un precio muestra cada paso desde la tarifa base hasta el precio de la noche.",
+      "surface": "web",
+      "screen": "accommodation-rates",
+      "scene": "weekend",
+      "card": {
+        "app": "Tarifas",
+        "kicker": "Fecha especial · feria comercial",
+        "rows": [
+          {
+            "label": "Precio",
+            "value": "Más alto que la tarifa base",
+            "tone": "warn"
+          },
+          {
+            "label": "Estancia mínima",
+            "value": "2 noches"
+          }
+        ],
+        "button": "Probar un precio"
+      }
+    },
+    {
+      "time": "17:30",
+      "title": "Una huésped pide cambiar de habitación",
+      "problem": "⟦k:movingGuest⟧ quiere una habitación más tranquila para sus dos últimas noches.",
+      "handles": "La estancia se arrastra en el rack de habitaciones. Un cambio a una habitación ya ocupada para esas noches se rechaza, así que ninguna habitación se vende dos veces.",
+      "surface": "web",
+      "scene": "move",
+      "card": {
+        "app": "Rack de habitaciones",
+        "kicker": "Cambio · ⟦n:movingGuest⟧",
+        "rows": [
+          {
+            "label": "Estancia",
+            "value": "Últimas 2 noches"
+          },
+          {
+            "label": "A una habitación ocupada",
+            "value": "Rechazado",
+            "tone": "bad"
+          },
+          {
+            "label": "A una habitación libre",
+            "value": "Cambiado",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Ninguna habitación se vende dos veces"
+        }
+      }
+    }
+  ],
+  "wordsTitle": "Sus palabras, en Clafina",
+  "words": [
+    {
+      "word": "Huésped",
+      "meaning": "La persona que se aloja. El paquete usa Huésped en lugar de cliente."
+    },
+    {
+      "word": "Estancia",
+      "meaning": "Las noches de un huésped en una habitación, desde la llegada hasta la salida."
+    },
+    {
+      "word": "Recepción",
+      "meaning": "Las llegadas de hoy, los huéspedes alojados y las salidas, con check-in, check-out y cambios de habitación."
+    },
+    {
+      "word": "Rack de habitaciones",
+      "meaning": "Todas las habitaciones por noche, con quién ocupa cada una."
+    },
+    {
+      "word": "Folio",
+      "meaning": "La cuenta abierta de un huésped. Las líneas nunca se modifican; solo se corrigen con una línea nueva."
+    },
+    {
+      "word": "Cargo a la habitación",
+      "meaning": "Una cuenta de cualquier caja del hotel, registrada en el folio del huésped."
+    },
+    {
+      "word": "Plan de tarifas",
+      "meaning": "Un precio aparte de la tarifa base, como alojamiento con desayuno o no reembolsable."
+    },
+    {
+      "word": "Temporada y fecha especial",
+      "meaning": "Una temporada se repite cada año. Una fecha especial fija un precio, una estancia mínima o cierra la noche."
+    },
+    {
+      "word": "Auditoría nocturna",
+      "meaning": "El cierre del día del hotel: noches de habitación cargadas y no-shows marcados."
+    },
+    {
+      "word": "Fuera de servicio",
+      "meaning": "Una habitación retirada de la venta, con un motivo, que recepción no puede reservar."
+    }
+  ],
+  "switchesTitle": "Lo que activa el paquete de Hospedaje",
+  "switchesOn": [
+    {
+      "text": "Una recepción con llegadas, huéspedes alojados y salidas, check-in, check-out y cambios de habitación"
+    },
+    {
+      "text": "Un rack de habitaciones con cada habitación por noche, que rechaza un cambio a una habitación ya ocupada"
+    },
+    {
+      "text": "Limpieza con sucia, limpia, inspeccionada y fuera de servicio, en vivo en recepción y en el celular"
+    },
+    {
+      "text": "Folios con cargo por servicio, IVA y un segundo impuesto al consumo, según la configuración de la ubicación"
+    },
+    {
+      "text": "Cargo a la habitación desde cualquier caja del hotel, una sola vez"
+    },
+    {
+      "text": "Cuentas divididas, y la parte de una empresa como una sola factura de cliente"
+    },
+    {
+      "text": "Planes de tarifas, temporadas que se repiten cada año, precios de fin de semana y fechas especiales"
+    },
+    {
+      "text": "Un solo conteo de habitaciones disponibles para cada canal donde vende, con Detener para cerrar una noche"
+    },
+    {
+      "text": "Una auditoría nocturna que se ejecuta sola, o a mano"
+    },
+    {
+      "text": "Depósitos, cargos por cancelación y por no-show, y una lista de espera desde el motor de reservas"
+    },
+    {
+      "text": "Conexiones en vivo con sitios de reservas externos",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Tarjetas llave y cerraduras",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Reservas de grupo con lista de habitaciones",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Un panel de ocupación",
+      "prelaunch": "industry-accommodation"
+    },
+    {
+      "text": "Una página pública de reservas de habitaciones",
+      "prelaunch": "industry-accommodation"
+    }
+  ],
+  "sharesTitle": "Lo que comparte con el resto de Clafina",
+  "shares": [
+    {
+      "route": "product-bookings",
+      "text": "Las habitaciones, los tipos de habitación y las estancias pertenecen al motor de reservas, en una sola cuadrícula de disponibilidad sin reservas duplicadas."
+    },
+    {
+      "route": "product-pos",
+      "text": "Las cajas del restaurante y del bar cargan a la habitación."
+    },
+    {
+      "route": "product-sales",
+      "text": "La parte de una estancia que paga una empresa se convierte en una sola factura de cliente."
+    },
+    {
+      "route": "product-crm",
+      "text": "Los huéspedes y las empresas son clientes, con su historial."
+    },
+    {
+      "route": "product-payments",
+      "text": "Efectivo, tarjeta, transferencia, billetera y depósitos cobrados en el folio, y reembolsos."
+    },
+    {
+      "route": "product-tax",
+      "text": "La configuración de documentos de cada ubicación, en cada folio y cada factura."
+    }
+  ],
+  "modulesTitle": "Las partes de Clafina que usa un hotel",
+  "modules": [
+    "product-bookings",
+    "product-pos",
+    "product-sales",
+    "product-crm",
+    "product-payments",
+    "product-finance",
+    "product-mobile"
+  ],
+  "faqTitle": "Preguntas que hacen los hoteles",
+  "faq": [
+    {
+      "q": "¿Sirve también para casas de huéspedes y alquileres de corta estancia?",
+      "a": "Sí. Los hoteles, las casas de huéspedes y los alquileres de corta estancia son cada uno un tipo de ubicación que el paquete configura."
+    },
+    {
+      "q": "¿Se puede vender una habitación dos veces?",
+      "a": "No. Las habitaciones y las estancias están en la única cuadrícula de disponibilidad del motor de reservas, y un cambio a una habitación ya ocupada se rechaza."
+    },
+    {
+      "q": "¿Cómo le cobra el restaurante a un huésped?",
+      "a": "La caja registra la cuenta por número de habitación en el folio abierto del huésped, una sola vez."
+    },
+    {
+      "q": "¿Puede una empresa pagar la habitación pero no el bar?",
+      "a": "Sí. El folio indica lo que cubre la empresa, un cargo se puede pasar a ella y su parte se convierte en una sola factura."
+    },
+    {
+      "q": "¿Qué hace la auditoría nocturna?",
+      "a": "Carga una noche de habitación a cada huésped alojado, marca los no-shows aplicando la regla de cargo, cuenta los folios con saldo pendiente y cierra el día."
+    },
+    {
+      "q": "¿Podemos conectar los sitios de reservas donde vendemos?",
+      "a": "Sí. Cada conexión usa su propia cuenta en ese sitio, y todos los sitios ven el mismo conteo de habitaciones disponibles.",
+      "prelaunch": "industry-accommodation"
+    }
+  ],
+  "relatedTitle": "Rubros cercanos al suyo",
+  "related": [
+    "industry-restaurant",
+    "industry-events",
+    "industry-property"
+  ],
+  "cta": {
+    "title": "Abra su recepción hoy.",
+    "body": "Comience gratis, active el paquete de Hospedaje en su hotel, y sus habitaciones figurarán como limpias hasta que el personal de limpieza diga lo contrario."
+  }
+}

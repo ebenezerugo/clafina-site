@@ -1,0 +1,240 @@
+{
+  "kind": "help-use-cases",
+  "module": "inventory",
+  "sources": [
+    "content/en/help/guides/inventory.json (see stock, reorder levels, transfers, counts, corrections, type transfers, stock classes)",
+    "content/en/help/catalogue.json (description of Inventory types)"
+  ],
+  "story": {
+    "question": "¿Por qué llevar el inventario aquí?",
+    "title": "Sepa qué tiene, dónde está y por qué cambió",
+    "rule": "El inventario es dinero sentado en un estante. Una cantidad que alguien puede sobrescribir sin dar un motivo es una cantidad en la que nadie puede confiar.",
+    "why": "Inventario muestra lo que tiene cada una de sus ubicaciones y todas las formas en que cambia. Una cantidad nunca se escribe encima de otra. Cada cambio es un movimiento, con el documento que lo causó: una venta, una recepción, una transferencia, un conteo o una corrección. Así, cuando una cifra parece incorrecta, puede seguirla hasta su causa.",
+    "steps": [
+      "Abra Niveles de inventario, elija una ubicación y vea lo que hay disponible frente al punto de reorden.",
+      "El inventario cambia solo mediante documentos: las recepciones lo suman, las ventas lo restan, las transferencias lo pasan entre ubicaciones.",
+      "De vez en cuando cuenta el estante. Al aprobar un conteo se registra una corrección por cada línea que difiere, con el motivo que indicó.",
+      "Cuando el inventario baja a su punto de reorden, Clafina puede redactar en borrador las requisiciones de compra para que las revise."
+    ],
+    "forYou": {
+      "any": "{name} ve el inventario de cada una de {places} y puede seguir cualquier cifra hasta el documento que la causó.",
+      "retail": "Mantenga honestos los estantes de cada tienda, pase inventario del almacén a las tiendas y entérese antes de que se agote lo que más se vende.",
+      "wholesale": "Mantenga contados el almacén y las camionetas, y pase inventario entre ellos con un registro de quién envió y quién recibió.",
+      "restaurant": "Cuente la cocina y la barra, y vea qué ingredientes se están acabando antes del servicio.",
+      "hotel": "Cuente los minibares, la lencería y las bodegas de cocina, y vea qué ha usado cada piso o cada bodega.",
+      "construction": "Pase materiales del patio a cada obra y cuente lo que queda en cada una.",
+      "healthcare": "Cuente medicinas e insumos, y mantenga lo retenido o dañado aparte de lo que se puede entregar.",
+      "manufacturing": "Mantenga separados las materias primas, los productos en proceso y los productos terminados, y pase inventario entre ellos por un motivo.",
+      "farming": "Cuente lo que hay en la bodega y en el cuarto frío, y lleve la producción al mercado con un registro."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Abra el historial de un artículo para ver cada cambio de su inventario en una ubicación, y el documento detrás de cada uno.", "example": "Cualquier negocio · Lagos" },
+      { "for": "any", "text": "Cuente un estante a fin de mes, ingrese lo que encuentre y apruébelo, para que la contabilidad coincida con el estante.", "example": "Tienda · Nairobi" },
+      { "for": "retail", "text": "Envíe inventario del almacén a una tienda y recíbalo ahí con el conteo de lo que llegó.", "example": "Comercio minorista · Accra" },
+      { "for": "wholesale", "text": "Defina un punto de reorden para cada artículo y genere de una vez las requisiciones de todos los que cayeron por debajo.", "example": "Distribuidor · Onitsha" },
+      { "for": "restaurant", "text": "Dé de baja el inventario echado a perder con un motivo, para que la merma aparezca en las cifras.", "example": "Restaurante · Johannesburg" },
+      { "for": "healthcare", "text": "Saque la mercancía dañada de lo vendible, para que nunca se entregue por error.", "example": "Farmacia · Kigali" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/inventory/stock",
+      "question": "¿Cómo veo mi inventario?",
+      "title": "Vea qué tiene cada ubicación y cómo llegó ahí",
+      "rule": "No puede vender, comprar ni contar lo que no ve.",
+      "why": "Niveles de inventario muestra lo que tiene cada ubicación. Cada fila muestra lo que hay disponible, el punto de reorden y el precio en esa ubicación. Elija Historial en una fila para ver cada cambio del inventario de ese artículo en esa ubicación, y el documento que lo causó.",
+      "steps": [
+        "Abra Niveles de inventario y elija la ubicación.",
+        "Busque un artículo por nombre o por SKU, el código que lo identifica.",
+        "Lea lo que hay disponible frente al punto de reorden.",
+        "Elija Historial en una fila para ver cada movimiento y el documento detrás de él."
+      ],
+      "forYou": {
+        "any": "{name} puede responder cuántas unidades tiene y dónde, sin recorrer los estantes.",
+        "retail": "Revise el inventario de una tienda antes de prometerle un artículo a un cliente.",
+        "wholesale": "Revise el almacén antes de confirmar un pedido grande.",
+        "restaurant": "Revise lo que hay en la cocina antes de que llame el proveedor.",
+        "construction": "Revise lo que hay en el patio antes de mandar un camión a la obra."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Busque un artículo y vea lo que tiene cada ubicación.", "example": "Tienda · Lagos" },
+        { "for": "any", "text": "Abra Historial para saber por qué bajó una cantidad en un día que nadie recuerda.", "example": "Empresa comercial · Abuja" },
+        { "for": "retail", "text": "Dígale a un cliente en la caja si la otra tienda tiene su talla.", "example": "Zapatería · Nairobi" }
+      ]
+    },
+    {
+      "page": "/inventory/levels",
+      "question": "¿Cómo ayudan los puntos de reorden?",
+      "title": "Reciba un aviso de cuándo comprar más, y deje listo el borrador del pedido",
+      "rule": "Quedarse sin inventario hace perder ventas. Comprar demasiado pronto inmoviliza dinero.",
+      "why": "Un punto de reorden es la cantidad a la que quiere comprar más. Para cada artículo en cada ubicación define un mínimo, un nivel de seguridad, un punto de reorden y una cantidad a pedir. Cada fila muestra entonces su situación: agotado, bajo el mínimo, bajo el nivel de seguridad, en el punto de reorden o en orden.",
+      "steps": [
+        "Abra Puntos de reorden. Los registros de inventario aparecen junto a sus niveles, los peores primero.",
+        "Marque artículos y pulse Definir niveles, y luego ingrese las cuatro cifras, cada una igual o mayor que la anterior.",
+        "Pulse Pedir lo necesario. Verá qué se pediría para cada ubicación y más o menos cuánto costaría.",
+        "Pulse Generar, y se crea un borrador de requisición de compra para cada ubicación. Nada llega a un proveedor: un comprador lo revisa y lo envía."
+      ],
+      "forYou": {
+        "any": "{name} deja de enterarse de que un artículo se acabó cuando un cliente lo pide.",
+        "retail": "Defina niveles más altos para lo que se vende rápido, y deje que el sistema redacte el borrador del pedido de la semana.",
+        "wholesale": "Defina niveles para cada artículo en el almacén, para que la compra empiece antes de rechazar a un cliente.",
+        "restaurant": "Defina niveles para los básicos, como el aceite y el arroz, para que la cocina nunca se detenga por ellos.",
+        "healthcare": "Defina niveles para los medicamentos esenciales, para ver pronto una escasez."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Defina un punto de reorden en cada artículo que se vende cada semana y luego genere las requisiciones con un solo clic.", "example": "Tienda · Lagos" },
+        { "for": "wholesale", "text": "Ordene empezando por los peores y compre lo agotado antes que cualquier otra cosa.", "example": "Distribuidor · Aba" },
+        { "for": "healthcare", "text": "Defina un nivel de seguridad en los medicamentos esenciales para tener tiempo de reordenar.", "example": "Farmacia · Nairobi" },
+        { "for": "restaurant", "text": "Genere una requisición con lo que se está acabando en la barra todos los jueves.", "example": "Bar · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/transfers",
+      "question": "¿Para qué sirven las transferencias entre ubicaciones?",
+      "title": "Pase inventario de una ubicación a otra, con un registro en ambos extremos",
+      "rule": "El inventario que sale de un lugar debe llegar a otro, o alguien tiene que decir adónde fue.",
+      "why": "Una transferencia envía inventario de una de sus ubicaciones a otra. Mientras viaja se cuenta, pero no se puede vender, así que nadie vende lo que va en camino. En el otro extremo alguien lo recibe e indica cuánto llegó. Lo que falte se deja en camino por ahora, o se da de baja como perdido en tránsito.",
+      "steps": [
+        "Pulse Nueva transferencia y elija de dónde sale y adónde va, y el día en que se espera.",
+        "Agregue lo que se envía y cuántas unidades de cada uno.",
+        "Pulse Guardar y enviar. Si su configuración pide aprobación, queda en espera, y usted pulsa Enviar cuando se apruebe.",
+        "En el otro extremo, alguien pulsa Recibir e indica quién contó y cuánto llegó de cada artículo.",
+        "Indique qué pasa con lo que falte."
+      ],
+      "forYou": {
+        "any": "{name} puede ver el inventario en tránsito, así que no se cuenta dos veces ni se vende por error.",
+        "retail": "Reabastezca cada tienda desde el almacén, y entérese el mismo día si una caja no llegó.",
+        "wholesale": "Cargue las camionetas desde el almacén con un registro de lo que lleva cada una.",
+        "construction": "Pase materiales del patio a una obra, y anote lo que llegó.",
+        "restaurant": "Pase inventario de la cocina central a cada sucursal."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envíe veinte cajas a otra sucursal y recíbalas ahí con el conteo de lo que llegó.", "example": "Empresa comercial · Lagos" },
+        { "for": "retail", "text": "Registre que faltan dos cajas en una tienda y dé de baja ese faltante como perdido en tránsito.", "example": "Comercio minorista · Nairobi" },
+        { "for": "construction", "text": "Pase cemento del patio a una obra, anotando el transportista y el vehículo.", "example": "Contratista · Kumasi" },
+        { "for": "restaurant", "text": "Reabastezca tres sucursales desde la cocina central cada mañana.", "example": "Cadena de restaurantes · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/counts",
+      "question": "¿Por qué contar el inventario?",
+      "title": "Cuente el estante y corrija la contabilidad",
+      "rule": "En todo negocio se pierde, se daña y se cuenta mal el inventario. Un conteo es la forma de que la contabilidad se ponga al día con el estante.",
+      "why": "Un conteo de inventario compara lo que dice la contabilidad con lo que realmente hay en el estante. Lo empieza frente al estante, así que la cifra de la contabilidad queda fija en ese momento. Usted ingresa lo que cuenta. Al aprobar el conteo, se registra una corrección por cada línea que difiere, con el motivo que indicó. No se puede deshacer.",
+      "steps": [
+        "Pulse Iniciar un conteo y elija dónde, qué contar y por qué, por ejemplo un conteo de fin de mes.",
+        "Pulse Empezar a contar cuando esté frente al estante.",
+        "Ingrese lo que cuente en cada línea, o use Contar en un celular para ir artículo por artículo.",
+        "Guarde sus conteos y luego pulse Aprobar. Se registra una corrección por cada línea que difiere."
+      ],
+      "forYou": {
+        "any": "{name} puede descubrir dónde se está perdiendo inventario, y corregir su contabilidad.",
+        "retail": "Cuente una tienda después del cierre y vea qué artículos faltan.",
+        "wholesale": "Cuente el almacén por pasillo a fin de mes.",
+        "restaurant": "Cuente la barra y la despensa seca antes de que cierre el mes.",
+        "healthcare": "Cuente las medicinas y vea las diferencias antes de una inspección."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Haga un conteo de fin de mes y apruébelo para que cada corrección lleve su motivo.", "example": "Tienda · Lagos" },
+        { "for": "retail", "text": "Cuente en un celular mientras recorre los estantes y apruebe después en el escritorio.", "example": "Supermercado · Nairobi" },
+        { "for": "wholesale", "text": "Cuente una zona del almacén cada semana en lugar de cerrar un día entero.", "example": "Distribuidor · Onitsha" }
+      ]
+    },
+    {
+      "page": "/inventory/adjustment-requests",
+      "question": "¿Por qué pedir permiso antes de corregir el inventario?",
+      "title": "Una corrección a mano necesita un motivo, y a veces una segunda persona",
+      "rule": "Cambiar a mano una cifra de inventario es la forma de esconder errores y robos. Debe dejar un rastro.",
+      "why": "Puede corregir una cantidad indicando cuál es, o cuánto agregar o quitar, con un motivo. El panel lateral muestra lo que tiene el sistema y lo que tendrá después. Si su configuración lo pide, la corrección espera a los aprobadores, y la cantidad cambia solo cuando ellos están de acuerdo.",
+      "steps": [
+        "En Niveles de inventario, elija Ajustar cantidad en la fila del artículo.",
+        "Indique cuál es la cantidad, o agregue o quite, y elija un motivo.",
+        "Pulse Guardar la corrección, o Solicitar la corrección si primero hay que pedirla.",
+        "Siga la solicitud en Solicitudes de ajuste."
+      ],
+      "forYou": {
+        "any": "En {name}, cada cambio de inventario hecho a mano tiene un motivo al lado y, cuando hace falta, el sí de una segunda persona.",
+        "retail": "Dé de baja un artículo dañado con su motivo, para que la merma aparezca en las cifras.",
+        "restaurant": "Dé de baja cada noche la comida echada a perder, con un motivo.",
+        "healthcare": "Dé de baja la medicina vencida con su motivo.",
+        "wholesale": "Corrija un error de conteo, con la aprobación de un gerente."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Quite dos unidades rotas con el motivo dañado.", "example": "Tienda · Lagos" },
+        { "for": "any", "text": "Espere a que el gerente apruebe una corrección grande antes de que cambie la cantidad.", "example": "Almacén · Abuja" },
+        { "for": "restaurant", "text": "Dé de baja una caja de tomates echados a perder al final del día.", "example": "Restaurante · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/type-transfers",
+      "question": "¿Qué es una transferencia entre tipos?",
+      "title": "Pase mercancía de un tipo de inventario a otro sin cambiar su valor",
+      "rule": "No todo el inventario de un estante se puede vender. La mercancía pendiente de liberación, dañada o reservada para producción no debe contarse como vendible.",
+      "why": "Un tipo de inventario es una clase de inventario, como vendible, dañado o reservado para producción. Una transferencia entre tipos pasa mercancía de una ubicación de un tipo a otro, por ejemplo de pendiente de liberación a vendible, por un motivo que usted elige. Su valor no cambia.",
+      "steps": [
+        "Pulse Nueva transferencia entre tipos y elija la ubicación, y el tipo del que sale y al que entra la mercancía.",
+        "Agregue los artículos y cuántas unidades de cada uno, con el motivo.",
+        "Pulse Guardar borrador y luego Mover el inventario.",
+        "Si su configuración pide aprobación, el botón dice Enviar a aprobación y queda en espera."
+      ],
+      "forYou": {
+        "any": "{name} vende solo lo que de verdad se puede vender, y aun así sabe lo que tiene en los demás tipos.",
+        "retail": "Pase los artículos devueltos a dañado hasta que se inspeccionen.",
+        "manufacturing": "Pase los materiales al tipo reservado para producción.",
+        "healthcare": "Pase la mercancía en inspección a vendible una vez que se apruebe.",
+        "wholesale": "Libere a vendible la mercancía que llegó retenida cuando la apruebe."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Pase una entrega de pendiente de liberación a vendible después de revisarla.", "example": "Tienda · Lagos" },
+        { "for": "retail", "text": "Pase un artículo devuelto a dañado para que no se venda.", "example": "Comercio minorista · Nairobi" },
+        { "for": "manufacturing", "text": "Pase materiales a reservado para producción cuando empiece un trabajo.", "example": "Fábrica · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/types",
+      "question": "¿Qué son los tipos de inventario?",
+      "title": "Mantenga el inventario vendible aparte del que no se puede vender",
+      "rule": "Una cifra que mezcla inventario bueno y malo es una cifra que engaña.",
+      "why": "Los tipos de inventario son clases de inventario, como vendible, dañado o reservado para producción. Le permiten tener mercancía en sus ubicaciones sin contarla como disponible para vender.",
+      "steps": [
+        "Vea los tipos que usa su negocio.",
+        "El inventario está en un solo tipo en cada ubicación.",
+        "Use una transferencia entre tipos para pasar mercancía de un tipo a otro."
+      ],
+      "forYou": {
+        "any": "{name} puede tener mercancía dañada o en espera sin que se ofrezca a los clientes.",
+        "retail": "Mantenga las devoluciones dañadas aparte de lo que está en el estante.",
+        "manufacturing": "Mantenga los materiales para producción aparte de los productos terminados.",
+        "healthcare": "Mantenga la mercancía retenida aparte de lo que se puede entregar."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Mantenga una entrega como pendiente de liberación hasta que se revise.", "example": "Tienda · Lagos" },
+        { "for": "retail", "text": "Mantenga las devoluciones en dañado hasta que se decida qué hacer.", "example": "Comercio minorista · Nairobi" },
+        { "for": "manufacturing", "text": "Mantenga los materiales como reservados para producción.", "example": "Fábrica · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/classes",
+      "question": "¿Por qué contar más seguido lo más valioso?",
+      "title": "Cuente más seguido lo que más importa",
+      "rule": "Una pequeña parte de los artículos suele concentrar la mayor parte del valor. Esos artículos merecen más atención que el resto.",
+      "why": "Las clases de inventario ordenan los artículos por el valor que sale del inventario e indican a cuáles les toca conteo. Los artículos que más importan se cuentan con más frecuencia, y los demás con menos, para que el tiempo de conteo se dedique a donde está el dinero.",
+      "steps": [
+        "Abra Clases de inventario y vea los artículos ordenados por el valor que sale del inventario.",
+        "Vea a cuáles les toca conteo.",
+        "Cuéntelos en Conteos de inventario."
+      ],
+      "forYou": {
+        "any": "{name} dedica su tiempo de conteo a donde las pérdidas dolerían más.",
+        "retail": "Cuente los artículos caros cada semana y los baratos cada trimestre.",
+        "wholesale": "Cuente más seguido las líneas rápidas y de alto valor que las lentas y baratas.",
+        "manufacturing": "Cuente más seguido los materiales costosos."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Cuente cada semana los artículos que encabezan la lista y deje los más lentos para el cierre del trimestre.", "example": "Empresa comercial · Lagos" },
+        { "for": "retail", "text": "Cuente celulares y tabletas cada semana y los accesorios cada mes.", "example": "Tienda de electrónica · Nairobi" },
+        { "for": "wholesale", "text": "Cuente primero en el almacén las líneas más vendidas.", "example": "Distribuidor · Aba" }
+      ]
+    }
+  ]
+}

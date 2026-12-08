@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "Why you go use Sales?",
+    "title": "Every sale na promise first, den debt, den moni for bank",
+    "rule": "Customer go owe you only wetin you fit show: wetin dem ask for, wetin you deliver and wetin you charge. Witout dat paper trail, e go hard to collect moni and di tax office no go get reason to believe your figures.",
+    "why": "Sales dey keep every step of one sale as im own document, so notin dey agreed by memory. Price wey you give (quotation) go turn order, di order go turn delivery and invoice, and receipt go close di invoice wen di moni enter.",
+    "steps": [
+      "You go give price wit quotation, or you go start straight from sales order or invoice.",
+      "Every document dey start as draft wey you fit change. Once e don post, you go cancel or void am instead, so di record go stay honest.",
+      "Di posting of invoice go record wetin di customer owe you and di tax wey dey on top, for your books, at once.",
+      "Wen di moni enter, receipt go pay di invoice, and di customer balance go come down."
+    ],
+    "forYou": {
+      "any": "{name} fit see, any time, who dey owe am moni, for wetin and since wen, across {places}, in {currency}.",
+      "retail": "Most of your sales dey happen for di till and dem dey post by demsef. Use Sales for wetin di till no dey cover: orders for delivery, sales on credit to your regular customers, and refunds.",
+      "wholesale": "Your customers na oda businesses wey dey buy on credit. Sales dey turn every order to delivery note and invoice wit di price wey you agree wit dat customer, and e dey show who don late to pay bifor you supply dem again.",
+      "restaurant": "Table and counter sales dey pass thru di till. Use Sales for catering jobs, company accounts wey dey pay every month, and event bookings wey need deposit first.",
+      "hotel": "Room charges dey collect for di guest folio. Sales na for group bookings, company accounts and conference packages wey you invoice to one business.",
+      "construction": "You dey bill in stages. Sales dey hold di proforma for di advance payment, den invoice for every stage of di work, so di client go pay against wetin you and di client agree.",
+      "healthcare": "Patients dey mostly pay for di desk. Sales na for bills wey you send to companies and insurers wey dey pay later, so you fit follow up each one.",
+      "services": "You dey sell time and skills. Quote di job, invoice wen e don finish or every month wit recurring invoice, and see which clients neva pay.",
+      "manufacturing": "Orders dey often come bifor dem make di goods. Sales order dey hold di customer promise while production dey run, den e go turn di delivery and di invoice."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Send quotation by link, den turn am to order wit one press wen di customer say yes.", "example": "Any business · Lagos" },
+      { "for": "any", "text": "Set up recurring invoice for monthly fee, so dat nobody go need remember to send am.", "example": "Service business · Abuja" },
+      { "for": "wholesale", "text": "Give every trade customer credit limit and see di orders wey go pass am bifor dem confirm dem.", "example": "Distributor · Onitsha" },
+      { "for": "construction", "text": "Ask for mobilisation advance wit proforma invoice bifor work start for site.", "example": "Building contractor · Port Harcourt" },
+      { "for": "restaurant", "text": "Invoice one company for di staff lunch wey e order for di whole month, for one invoice.", "example": "Restaurant · Victoria Island" },
+      { "for": "retail", "text": "Take order for delivery by phone and invoice am wen di rider hand am over.", "example": "Electronics shop · Ikeja" },
+      { "for": "hotel", "text": "Invoice conference package to di company wey book am, wit deposit first.", "example": "Hotel · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "Why you go send invoices from here?",
+      "title": "Invoice na di paper wey dey tok wetin customer owe and why",
+      "rule": "Customer must pay only wetin you and di customer agree and wetin you bill, and tax offices expect say invoice wey show di tax go back every sale wey get tax.",
+      "why": "Invoices dey turn sale to debt wey you fit collect. Each one dey name di customer, wetin dem supply, di price and di tax, and e dey get im own number wey no dey ever repeat, so notin fit loss or change quietly.",
+      "steps": [
+        "You go make di invoice from order or on im own, as draft wey you still fit change.",
+        "You go submit am. If approval policy dey, e go wait for approver; if none dey, e go dey approved at once.",
+        "You go post am. Now di customer dey owe am, and your books go record di sale and di tax wey dey due.",
+        "You go send am by email or as link, and di customer fit pay online if you dey take online payments.",
+        "Wen moni enter, receipt go pay am, and di invoice go show as paid."
+      ],
+      "forYou": {
+        "any": "{name} dey see every invoice wey dem neva pay wit how long e don dey wait, so you go know who to call first.",
+        "wholesale": "Trade customers dey buy on credit. Invoices from here dey carry each customer own prices and payment terms, and di ones wey don late go show bifor you supply dat customer again.",
+        "construction": "Invoice every stage of work as e dey finish, against di contract, so di client go pay for progress and you no go ever dey far out of pocket.",
+        "services": "Invoice di job wen e don finish, or every month wit recurring invoice, and see which clients neva pay.",
+        "healthcare": "Bill di companies and insurers wey dey pay for patients care wit one invoice every month, and follow up wetin dem neva pay.",
+        "hotel": "Invoice company accounts and group bookings here; guest own stay dey settle for dia folio."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Send invoice as link wey di customer go open for dia phone and pay straight away.", "example": "Any business · Lagos" },
+        { "for": "any", "text": "Void invoice wey you raise by mistake instead of to delete am, so di numbers go still run in order.", "example": "Shop · Kano" },
+        { "for": "wholesale", "text": "Invoice supermarket chain wit di trade prices wey you and dem agree, wit 30 days to pay.", "example": "Distributor · Aba" },
+        { "for": "construction", "text": "Bill client for every floor of building wey don finish, against di contract sum.", "example": "Contractor · Abuja" },
+        { "for": "services", "text": "Bill retainer every month and di extra hours on top.", "example": "Consultancy · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "Why you go send quotation?",
+      "title": "Quotation dey fix di price bifor anybody commit",
+      "why": "Customers dey compare prices, and price wey you tok for phone fit easily cause argument later. Quotation dey write down wetin you offer, for how long, and on which terms. Wen di customer agree, e go turn di sales order wit di same lines and prices, so you no go type anytin two times.",
+      "steps": [
+        "You go make di quotation wit di customer, wia you dey sell from and di items. Di prices dey come from di price book of dat place.",
+        "You go submit am; if approval policy dey, big discount go wait for approver.",
+        "You go send am by email, link or PDF, and e go show as sent.",
+        "You go mark wetin di customer tok. Quotation wey dem accept go turn sales order wit one press."
+      ],
+      "forYou": {
+        "any": "{name} dey keep every price wey e don offer, so customer wey come back months later go get di same answer from anybody for di team.",
+        "construction": "Quote di job from your bill of quantities, so di client go agree to one figure bifor you buy materials.",
+        "wholesale": "Quote bulk prices to new trade customer and keep di offer for file wen dem order.",
+        "manufacturing": "Quote made-to-order job wit im lead time, bifor you plan production.",
+        "events": "Quote full event package (hall, catering, equipment), and turn am to di booking wen di client agree."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Send three options as three quotations and turn di one wey dem choose to di order.", "example": "Any business · Ibadan" },
+        { "for": "construction", "text": "Quote renovation, make dem accept am, den raise di advance invoice from di order.", "example": "Contractor · Lekki" },
+        { "for": "wholesale", "text": "Quote pallet price to new supermarket and keep am valid for 14 days.", "example": "Distributor · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "Why you go record receipts?",
+      "title": "Receipt dey tok say di moni don enter, and which invoice e dey pay",
+      "why": "Moni wey land for your bank no dey tok wetin e be for. Receipt dey tie every payment to di customer and to di invoices wey e settle, so di balances go correct and nobody go dey chase anybody for moni wey dem don pay.",
+      "steps": [
+        "You go record payment wey you receive, or e go come by imsef from online payment.",
+        "You go apply am to di customer open invoices, di oldest first or as di customer ask.",
+        "Anytin wey remain go stay as di customer credit, to use for anoda invoice later.",
+        "Your books go show di moni for di account wey dem pay am enter."
+      ],
+      "forYou": {
+        "any": "{name} no go ever chase customer for moni wey dem don pay, and e go see di credit wey customer get bifor dem buy again.",
+        "wholesale": "Trade customers dey often pay plenti invoices for one transfer. Share one receipt across dem, and keep di change as credit.",
+        "services": "Clients wey dey pay part now and part later dey easy to follow: each part na receipt for di same invoice."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Apply one bank transfer to three invoices and keep di extra as credit.", "example": "Any business · Lagos" },
+        { "for": "wholesale", "text": "Record cash wey sales rep collect for im round, invoice by invoice.", "example": "Distributor · Onitsha" },
+        { "for": "services", "text": "Take deposit for one job and apply am to di final invoice.", "example": "Interior designer · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "Why you go set taxes here?",
+      "title": "Tax wey you charge na goment own, so you must charge am correct",
+      "rule": "If business don register for sales tax or VAT, e must charge am for sales wey get tax, show am for di invoice and pay am over to di tax authority.",
+      "why": "If you get di tax wrong, e go cost you two times: if e too small, you go pay di difference yoursef, if e too much, customers go pay pass wetin dem suppose pay. If you set every tax once here, every invoice, till sale and online order go charge am di same way.",
+      "steps": [
+        "You go set di taxes wey you dey charge and how dem go calculate each one.",
+        "Items and customers dey carry di tax wey apply to dem, plus exempt and zero-rated items.",
+        "Every invoice and till sale go charge di tax by imsef and show am for di document.",
+        "Your books go keep wetin you owe di tax office, ready for your return."
+      ],
+      "forYou": {
+        "any": "{name} dey charge di same tax for di same item for evriwia wey e dey sell, and e dey see wetin e owe di tax office in {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (formerly FIRS)", "role": "Nigeria tax authority", "status": "info", "says": "Businesses wey don register dey charge VAT for goods and services wey get tax, and dem dey pay am over every month.", "forYou": "Set di VAT wey you dey charge for Nigeria here; den {name} invoices go show am and your books go keep wetin dey due every month." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "Kenya tax authority", "status": "info", "says": "Sellers wey register for VAT dey charge VAT, and businesses dey report dia sales thru di authority electronic system.", "forYou": "Set your VAT here, and map items for di Item codes of your tills so dat every sale go reach di authority wit di correct tax type." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "Ghana tax authority", "status": "info", "says": "Sellers wey register for VAT dey charge VAT togeda wit di levies wey di law add to am.", "forYou": "Set VAT and every levy here so dat invoices go show dem line by line, as di authority expect." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Mark basic food items as zero-rated so dat di till no go charge VAT on dem.", "example": "Supermarket · Nairobi" },
+        { "for": "any", "text": "Charge customer wey dey exempt from tax witout changing di item own tax.", "example": "Supplier to one embassy · Abuja" },
+        { "for": "services", "text": "Set di tax for services separate from goods wen dem no be di same.", "example": "Repair shop · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "Why you go map items?",
+      "title": "Some kontris want make you report every sale to di tax office as e dey happen",
+      "rule": "For some kontris, till must send every sale to di tax authority inside small time, and di receipt must carry di authority own reference. Dem dey call dis fiscal reporting.",
+      "why": "Di authority no dey read your product names: to dem, \"Jollof rice, large\" no mean anytin. Dem want every item under dia own classification code (number from dia list for dat kain goods) and tax type (which VAT treatment apply), so dem fit check di tax for every sale.",
+      "steps": [
+        "You go give one item, or one whole category at once, di authority code and tax type for dis page. Di item own mapping dey win over di one for im category.",
+        "Item wey you neva map go use di defaults wey dey di kontri fiscal settings.",
+        "Every till sale dey go wit dose codes as dem dey pay am.",
+        "Di receipt go print di authority reference number and QR code wey di customer fit scan to check am."
+      ],
+      "forYou": {
+        "any": "If you map once, by category, e go cover most of wetin {name} dey sell; na only di exceptions need dia own line.",
+        "restaurant": "Map di menu by course or category once, and keep drinks for dia own tax type wia di law dey treat dem different.",
+        "retail": "Map by department: one mapping go cover one whole shelf, and na only items wey get different tax need dia own.",
+        "wholesale": "Map by product range, and check pack sizes: di authority still dey ask how dem pack and count one item."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "Kenya tax authority", "status": "live", "says": "Businesses dey report dia sales thru di authority electronic system, wit im item codes and tax types A to E.", "forYou": "Every till sale for {places} dey go di authority wit dis codes. Item wey no get any code at all go dey refused until you map am, so map am bifor you sell am." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "Ghana tax authority", "status": "live", "says": "Businesses wey register for VAT wey dem don bring enter di authority electronic system dey report every sale thru am; item wey no get tax must tok weda e dey exempt or zero-rated.", "forYou": "Every till sale for {places} dey reported wit im tax type. For every item wey no get tax, tok weda e dey exempt or zero-rated." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, formerly FIRS)", "scheme": "e-invoicing", "role": "Nigeria tax authority", "status": "not-yet", "says": "E-invoicing dey apply to big businesses now and dem dey extend am to smaller businesses in phases. Dem dey prepare di connection wey Clafina go get to am.", "forYou": "Clafina neva dey send your till sales to di tax authority yet. If {name} na big business, e-invoicing don already apply to you; keep your items mapped, so your sales go carry di correct codes from di day wey di connection ready. Dem dey bring smaller businesses in, in phases. Branch wey you open for Kenya or Ghana must report from im first sale." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Map di whole menu once by course, so new dish go need only im category.", "example": "Restaurant chain of 3 · Nairobi" },
+        { "for": "restaurant", "text": "Keep drinks and food for different tax types, as di authority dey treat dem different.", "example": "Bar and grill · Accra" },
+        { "for": "retail", "text": "Put zero-rated staples for dia own tax type and leave di rest of di shop for di standard one.", "example": "Supermarket · Mombasa" },
+        { "for": "any", "text": "Map whole categories first, den fix di few items wey di authority refuse.", "example": "Any business · Nairobi" }
+      ]
+    }
+  ]
+}

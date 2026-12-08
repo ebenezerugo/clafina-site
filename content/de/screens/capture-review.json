@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Prüfung einer Lieferantenrechnung aus einem per E-Mail gesendeten PDF, mit zugeordnetem Lieferanten, der Sicherheit jedes Felds und den zwei Punkten, die vor dem Rechnungsentwurf zu prüfen sind.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Hauptgeschäft" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Erfassungen suchen",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "9" }] },
+    { "label": "Einkaufen", "items": [{ "label": "Bestellungen" }, { "label": "Rechnungen" }, { "label": "Ausgaben" }, { "label": "Capture", "badge": "3", "active": true }] }
+  ],
+  "title": "RRH-Sept-invoice.pdf",
+  "subtitle": "E-Mail von Kemi, Montag, 19. Oktober 09:12 · 1 Seite · als Lieferantenrechnung gelesen",
+  "actions": [{ "label": "Original öffnen" }, { "label": "Rechnungsentwurf erstellen", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Das Original: aus dem Bild gelesene Zeilen", "columns": [{ "label": "Beschreibung" }, { "label": "Menge", "numeric": true }, { "label": "Betrag", "numeric": true }], "rows": [
+        ["Transport, 14 Fahrten", "14", { "money": 1190000 }],
+        ["Treibstoffzuschlag, September", "1", { "money": 160000 }],
+        ["Be- und Entladen", "14", { "money": 105000 }],
+        ["Rundungsrabatt", "", { "money": -5000 }],
+        [{ "strong": "Fälliger Betrag" }, "", { "money": 1450000 }]
+      ] },
+      { "type": "kv", "title": "Was gelesen wurde", "items": [
+        { "label": "Lieferant", "value": { "strong": "Ring Road Haulage" } },
+        { "label": "Warum dieser Lieferant", "value": "Gleiche Steuernummer · Lieferant seit 2024" },
+        { "label": "Deren Rechnungsnummer", "value": "RRH-2210 · sicher" },
+        { "label": "Datiert", "value": "30. Sept. 2026 · sicher" },
+        { "label": "Fällig", "value": { "pill": "warn", "text": "14. Okt. 2026 · bitte prüfen" } },
+        { "label": "MwSt.", "value": { "pill": "warn", "text": "₦0.00 · bitte prüfen" } },
+        { "label": "Summe", "value": { "money": 1450000 } }
+      ] }
+    ] },
+    { "type": "attention", "title": "2 Punkte vor dem Entwurf prüfen", "items": [
+      { "tone": "warn", "icon": "clock", "title": "Fälligkeit wurde berechnet", "body": "Auf der Rechnung steht „14 Tage“, daher ergibt sich das Datum aus dem Rechnungsdatum. Bitte prüfen." },
+      { "tone": "warn", "icon": "alert", "title": "MwSt. als befreit gelesen", "body": "Auf der Rechnung steht „steuerbefreite Leistung“. Falls nicht, ändert sich die Steuer auf der Rechnung um ₦109,125." },
+      { "tone": "good", "icon": "check", "title": "Die Zeilen gehen auf", "body": "4 Zeilen ergeben ₦1,455,000, abzüglich ₦5,000 Rabatt ₦1,450,000." },
+      { "tone": "good", "icon": "check", "title": "Kein mögliches Duplikat", "body": "Keine andere Rechnung von Ring Road Haulage hat diese Nummer oder diesen Betrag. Nichts wird verbucht: Daraus entsteht ein Rechnungsentwurf, den Sie öffnen, prüfen und einreichen." }
+    ] }
+  ]
+}

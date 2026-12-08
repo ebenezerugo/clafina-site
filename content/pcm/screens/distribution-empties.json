@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Di crates and bottles wey each customer hold, di deposit wey follow dem, and who don pass im limit.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Ikeja warehouse" },
+  "nav": [
+    { "label": "Distribution", "items": [{ "label": "Routes and van loads" }, { "label": "Settle one van", "badge": "1" }, { "label": "Empties and deposits", "active": true }, { "label": "Storage billing" }] },
+    { "label": "Customers", "items": [{ "label": "All", "badge": "312" }, { "label": "Over limit", "badge": "9" }, { "label": "No return for 60 days", "badge": "21" }, { "label": "Balanced", "badge": "190" }] }
+  ],
+  "search": "Find customer",
+  "title": "Empties and deposits",
+  "subtitle": "E dey read from di empties ledger, oldest crate first. Dem dey count am for crates of 24 × 60 cl; bottles and kegs get dia own lines.",
+  "actions": [{ "label": "Record empties wey return", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Crates outside", "value": "14,820", "note": "Wit 312 customers" },
+      { "icon": "money", "label": "Deposits wey we hold", "value": { "money": 148200000 }, "note": "₦10,000 one crate" },
+      { "icon": "alert", "label": "Don pass dia limit", "value": "9", "change": { "tone": "bad", "text": "Next delivery dey held" } },
+      { "icon": "up", "label": "Collected today", "value": "812", "note": "By 6 vans so far" }
+    ] },
+    { "type": "table", "columns": [{ "label": "Customer" }, { "label": "Area and route" }, { "label": "Out", "numeric": true }, { "label": "Deposit held", "numeric": true }, { "label": "Limit", "numeric": true }, { "label": "State" }, { "label": "Oldest crate" }], "rows": [
+      ["Mama Tola Stores", "Ikeja · R1", "184", { "money": 1840000 }, "200", { "pill": "good", "text": "Inside limit" }, "34 days"],
+      ["Okechukwu Bar", "Agege · R1", "420", { "money": 4200000 }, "400", { "pill": "bad", "text": "Pass by 20" }, "71 days"],
+      ["Ajibola Supermarket", "Surulere · R2", "96", { "money": 960000 }, "150", { "pill": "good", "text": "Inside limit" }, "12 days"],
+      ["Mushin Cash and Carry", "Mushin · R6", "612", { "money": 6120000 }, "600", { "pill": "bad", "text": "Pass by 12" }, "58 days"],
+      ["Alade Wholesale", "Mushin · R6", "380", { "money": 3800000 }, "500", { "pill": "warn", "text": "Old crates" }, "88 days"],
+      ["Ikorodu Bakeries", "Ikorodu · R4", "210", { "money": 2100000 }, "250", { "pill": "good", "text": "Inside limit" }, "22 days"]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Okechukwu Bar · movements, latest first", "columns": [{ "label": "Date" }, { "label": "Movement" }, { "label": "Crates", "numeric": true }, { "label": "Out afta", "numeric": true }], "rows": [
+        ["17 Oct", "Delivered, van load VLD-1015", "+ 40", "420"],
+        ["15 Oct", "Segun collect am", "− 36", "380"],
+        ["12 Oct", "Delivered, van load VLD-1004", "+ 60", "416"],
+        ["10 Oct", "Segun collect am", "− 24", "356"]
+      ] },
+      { "type": "attention", "title": "Okechukwu Bar · terms 14 days · limit 400", "items": [
+        { "tone": "bad", "icon": "alert", "title": "Di next delivery dey held", "body": "E don pass im limit by 20 crates. Today order go add 30, so di driver fit deliver if 50 empties come back for di stop.", "action": "Open di customer" }
+      ] }
+    ] }
+  ]
+}

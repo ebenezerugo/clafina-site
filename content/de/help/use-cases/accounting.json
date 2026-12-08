@@ -1,0 +1,539 @@
+{
+  "kind": "help-use-cases",
+  "module": "accounting",
+  "sources": [
+    "content/en/help/guides/accounting.json (journals, notes, closing, reports, VAT return note)",
+    "commerce-web src/app/features/finance/presentation/books.component.ts, dimensions.component.ts, currencies.component.ts; tax/presentation (tabs: presets, rules, filing calendar, withholding certificates); intercompany.component.ts; consolidation.models.ts (full, proportional, equity)"
+  ],
+  "story": {
+    "question": "Warum „Buchhaltung“ nutzen?",
+    "title": "Die Buchhaltung führt eine ehrliche Aufzeichnung über jede Naira, jeden Dollar und jeden Schilling, die das Unternehmen einnimmt und ausgibt",
+    "rule": "Einer Buchhaltung, die sich unbemerkt ändern lässt, kann man nicht trauen. Eine Aufzeichnung muss zeigen, wer was geändert hat und warum.",
+    "why": "Jeder Verkauf, jede Rechnung, jede Zahlung und jeder Lohn landet hier als Buchung in Ihrer Buchhaltung, in einer Form, die ein Steuerberater, eine Bank oder ein Finanzamt lesen kann. Die Buchhaltung wird so geführt, dass nichts gelöscht wird: Ein Fehler wird storniert, mit gespeichertem Grund, nicht gelöscht. Der Monatsabschluss sperrt den Monat, damit sich die Zahlen nicht mehr bewegen, nachdem Sie sie gemeldet haben.",
+    "steps": [
+      "Dokumente und Zahlungen verbuchen Buchungen in Ihre Buchhaltung, sobald sie anfallen.",
+      "Sie ergänzen eigene Buchungssätze sowie Gutschriften oder Belastungsanzeigen, wo etwas korrigiert werden muss.",
+      "Jeden Monat arbeiten Sie eine Checkliste ab und schließen die Periode ab.",
+      "Sie erstellen Berichte aus der Buchhaltung, und jede Änderung bleibt im Prüfpfad erhalten."
+    ],
+    "forYou": {
+      "any": "{name} hat eine einzige Buchhaltung über {places}, sodass der Gewinn, den Sie lesen, der Gewinn ist, den Ihr Steuerberater sieht.",
+      "retail": "Einnahmen, Wareneinsatz und Ausgaben fließen in eine Gewinn- und Verlustrechnung, die Sie jeden Monat lesen können.",
+      "wholesale": "Forderungen, Verbindlichkeiten und Bestandswert stehen in derselben Buchhaltung wie Ihre Verkäufe.",
+      "restaurant": "Wareneinsatz, Löhne und Miete stehen den Umsätzen gegenüber, sodass Sie die echte Marge sehen.",
+      "construction": "Kosten werden nach Projekt gekennzeichnet, sodass der Gewinn jedes Auftrags klar ist.",
+      "healthcare": "Einnahmen von Patienten und Versicherern stehen getrennt von Kosten für Arzneimittel und Geräte.",
+      "services": "Zeit und Ausgaben fließen in den Gewinn je Klient.",
+      "manufacturing": "Material-, Lohn- und Gemeinkosten stehen dem gegenüber, was Sie verkaufen.",
+      "farming": "Kosten werden nach Saison und Kultur gekennzeichnet, sodass sich der Gewinn einer Ernte ablesen lässt.",
+      "property": "Einnahmen und Kosten je Gebäude, sodass die Rendite jeder Immobilie klar ist.",
+      "education": "Schulgeldeinnahmen je Halbjahr und Kosten je Abteilung.",
+      "events": "Kosten und Einnahmen je Veranstaltung, sodass jede ihren eigenen Gewinn zeigt."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Den Monat abschließen, nachdem die Checkliste bestanden ist, damit gemeldete Zahlen feststehen.",
+        "example": "Jedes Unternehmen · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Einen falschen Buchungssatz stornieren statt löschen, damit die Aufzeichnung ehrlich bleibt.",
+        "example": "Laden · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Einem Steuerberater Summen- und Saldenliste und Gewinn- und Verlustrechnung ohne Tabelle übergeben.",
+        "example": "Elektronikgeschäft · Ikeja"
+      },
+      {
+        "for": "construction",
+        "text": "Jede Kostenposition nach Projekt kennzeichnen und den Gewinn jedes Auftrags ablesen.",
+        "example": "Bauunternehmen · Abuja"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/accounts",
+      "question": "Warum einen Kontenplan führen?",
+      "title": "Der Kontenplan ist die Liste der Positionen, nach denen Ihr Geld sortiert wird",
+      "why": "Ein Konto in Ihrer Buchhaltung ist eine Position wie Umsatz, Miete oder Bank. Zusammen bilden sie den Kontenplan. Jede Buchung berührt mindestens zwei davon, sodass Geld immer danach sortiert ist, woher es kam und wohin es ging. Ein guter Kontenplan ist kurz genug zum Lesen und genau genug für die Berichte, die Sie brauchen.",
+      "steps": [
+        "Sie öffnen den Kontenplan und sehen jedes Konto nach Typ: Aktiva, Passiva, Eigenkapital, Erträge und Aufwendungen.",
+        "Sie legen ein Konto an, wenn Sie eine neue Position brauchen, etwa eine neue Bank oder eine neue Kostenart.",
+        "Sie verwenden ein nicht mehr benötigtes Konto nicht weiter, ohne seine Historie zu löschen.",
+        "Jeder Bericht liest aus diesen Konten."
+      ],
+      "forYou": {
+        "any": "Die Berichte von {name} sagen nur, was der Kontenplan zulässt. Benennen Sie die Konten nach dem, was Sie sehen wollen.",
+        "retail": "Eigene Konten für Ladenmiete, Schwund und Lieferung zeigen, wo die Marge versickert.",
+        "restaurant": "Trennen Sie Kosten für Speisen, Getränke und Verpackung, um den echten Rohertrag zu sehen.",
+        "construction": "Eigene Konten für Material, Lohn und Subunternehmer nach Kostenart.",
+        "farming": "Eigene Konten für Saatgut, Dünger, Arbeit und Treibstoff.",
+        "property": "Trennen Sie Mieteinnahmen, Instandhaltung und Grundsteuer."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Konto für eine neue Bank anlegen, damit ihre Zahlungen an der richtigen Stelle verbucht werden.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ein Konto so umbenennen, wie Ihr Steuerberater es nennt.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Speisen- und Getränkekosten trennen, damit jede ihre eigene Marge hat.",
+          "example": "Restaurant · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Konten für die Betriebsmittel jeder Kultur anlegen.",
+          "example": "Farm · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/finance/journals",
+      "question": "Wann schreibe ich einen Buchungssatz?",
+      "title": "Ein Buchungssatz bringt eine Soll- und eine Habenbuchung direkt in die Buchhaltung, für Vorgänge, die kein Dokument abdeckt",
+      "why": "Soll und Haben sind die beiden Seiten einer Buchung: wohin Geld ging und woher es kam. Ein Buchungssatz erfasst etwas, das keine eigene Rechnung oder Zahlung hat, etwa eine Korrektur, eine Abschreibung oder einen Eröffnungssaldo. Jeder hat ein Datum und einen Grund in einem Satz, den die freigebende Person liest. Einmal verbucht, wird er nie geändert. Um ihn rückgängig zu machen, stornieren Sie ihn: ein neuer Buchungssatz mit vertauschtem Soll und Haben.",
+      "steps": [
+        "Sie klicken auf „Neuer Buchungssatz“ und geben Datum und Grund an.",
+        "Sie fügen Zeilen hinzu. Jede ist eine Soll- oder Habenbuchung auf einem Konto, nie beides, und es sind mindestens zwei.",
+        "Sie lesen „Vor dem Senden prüfen“: Dort steht, ob der Buchungssatz ausgeglichen ist, die Periode offen ist und die Konten bebuchbar sind.",
+        "Sie senden ihn zur Freigabe und verbuchen ihn nach der Freigabe. Danach steht er im Hauptbuch und in jedem Bericht."
+      ],
+      "forYou": {
+        "any": "Der Steuerberater von {name} kann korrigieren, was das System nicht wissen kann, und jede Korrektur hat einen Grund und eine freigebende Person.",
+        "retail": "Erfassen Sie Schwund oder eine Bestandsabschreibung, die das System nicht gesehen hat.",
+        "construction": "Verschieben Sie Kosten von einem Projekt auf ein anderes, wenn sie falsch verbucht wurden.",
+        "services": "Grenzen Sie Kosten ab (erfassen Sie sie im Voraus), für die noch keine Rechnung vorliegt.",
+        "manufacturing": "Erfassen Sie jeden Monat die Abschreibung auf Maschinen und richten Sie sie als Dauerbuchung ein."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen falschen verbuchten Buchungssatz mit Begründung stornieren.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen monatlichen Buchungssatz als Dauerbuchung einrichten, damit er sich nach der ersten Freigabe selbst verbucht.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Kosten auf das richtige Projekt umbuchen und den Grund erklären.",
+          "example": "Bauunternehmen · Port Harcourt"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Die monatliche Abschreibung auf eine Maschine verbuchen.",
+          "example": "Fabrik · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/adjustments",
+      "question": "Warum Gutschriften und Belastungsanzeigen nutzen?",
+      "title": "Eine Gutschrift zieht etwas vom offenen Betrag ab, eine Belastungsanzeige schlägt etwas auf, jeweils mit Grund",
+      "why": "Kommt Ware zurück oder war ein Preis falsch, lässt sich die ursprüngliche Rechnung nicht ändern. Eine Gutschrift senkt, was ein Kunde schuldet, oder was Sie einem Lieferanten schulden. Eine Belastungsanzeige erhöht es. Jede nennt ihren Grund, wird auf bestimmte Rechnungen angerechnet und trägt ihre eigene Steuer, sodass die Buchhaltung und die andere Seite übereinstimmen.",
+      "steps": [
+        "Sie klicken auf „Neue Korrektur“ und wählen die Art und mit wem: einen Kunden oder Lieferanten, und den Grund.",
+        "Sie fügen die Zeilen mit Steuer hinzu. Die Summen werden für Sie berechnet.",
+        "Sie geben an, auf welche Rechnungen sie angerechnet wird und wie viel auf jede.",
+        "Sie senden sie zur Freigabe und verbuchen sie nach der Freigabe und rechnen sie an."
+      ],
+      "forYou": {
+        "any": "{name} korrigiert einen Fehler mit einem Beleg, den die andere Seite sieht, nicht mit einer stillen Änderung.",
+        "retail": "Schreiben Sie einem Kunden zurückgegebene Ware gut.",
+        "wholesale": "Schreiben Sie einem Geschäftskunden beschädigte Kartons gut, angerechnet auf seine offene Rechnung.",
+        "construction": "Belasten Sie einen Lieferanten für eine Minderlieferung.",
+        "services": "Schreiben Sie einem Klienten einen korrigierten Preis gut."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einem Kunden einen zurückgegebenen Artikel gutschreiben und die Gutschrift auf seine Rechnung anrechnen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einem Kunden das verbleibende Guthaben aus einer Gutschrift auszahlen.",
+          "example": "Laden · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Einem Supermarkt beschädigte Ware auf drei Rechnungen gutschreiben.",
+          "example": "Großhändler · Aba"
+        },
+        {
+          "for": "construction",
+          "text": "Einen Lieferanten belasten, der zu wenige Steine geliefert hat.",
+          "example": "Bauunternehmen · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/books",
+      "question": "Was macht die Seite Verbuchung?",
+      "title": "„Verbuchung“ legt fest, welche Perioden offen sind, und eröffnet die Buchhaltung mit den richtigen Salden",
+      "why": "Verbuchen heißt, dass eine Buchung Teil der Buchhaltung wird. Hier sehen Sie, welche Perioden offen sind und wann verbucht wird. Außerdem können Sie Eröffnungssalden übernehmen: die Zahlen, mit denen Sie beim Wechsel von einem anderen System oder von Papier beginnen. Sie fügen eine Tabelle mit Kontonummer, Soll und Haben ein, ein Konto pro Zeile, und ein einziger Eröffnungsbuchungssatz wird an dem von Ihnen gewählten Tag verbucht.",
+      "steps": [
+        "Sie öffnen „Verbuchung“ und sehen, welche Perioden offen sind.",
+        "Sie wählen den Tag, an dem Ihre Buchhaltung beginnt.",
+        "Sie fügen Ihre Eröffnungssalden ein: Kontonummer, Soll und Haben für jedes Konto.",
+        "Sie verbuchen. An diesem Tag wird ein einziger Eröffnungsbuchungssatz erstellt, und Ihre Buchhaltung beginnt damit."
+      ],
+      "forYou": {
+        "any": "{name} kann dort anfangen, wo es stand, nicht bei null, und die Eröffnungsbilanz ist ein einziger Buchungssatz, den jeder sehen kann.",
+        "retail": "Beginnen Sie mit dem Bestandswert, den Bankständen und den Kundenforderungen des Vorjahres.",
+        "wholesale": "Übernehmen Sie aus Ihren alten Unterlagen, was Kunden Ihnen und was Sie Lieferanten schulden.",
+        "property": "Beginnen Sie mit den Salden jedes Gebäudes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eröffnungssalden aus der letzten Summen- und Saldenliste Ihres alten Systems übernehmen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Die Buchhaltung am ersten Tag eines Monats beginnen, damit der erste Bericht sauber ist.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Von Tabellen umsteigen: die Schlusssalden einmal einfügen und neu beginnen.",
+          "example": "Großhändler · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/fiscal-calendar",
+      "question": "Warum den Monat abschließen?",
+      "title": "Der Monatsabschluss sperrt den Monat, damit sich die Zahlen nach Ihrer Meldung nicht mehr ändern",
+      "why": "Haben Sie einer Bank, einem Partner oder dem Finanzamt eine Gewinnzahl genannt, darf sie sich nicht mehr verschieben. Jede Periode hat eine Checkliste dessen, was vorher stimmen muss, etwa noch nicht verbuchte Buchungssätze oder noch nicht neu bewertete Fremdwährungssalden (zum heutigen Kurs umgerechnet). Sind alle Prüfungen bestanden, schließen Sie die Periode ab, und es kann nichts mehr in sie verbucht werden. Am Jahresende überträgt der Jahresabschluss den Gewinn in den Gewinnvortrag, den über die Zeit im Unternehmen behaltenen Gewinn.",
+      "steps": [
+        "Sie öffnen den Geschäftskalender und wählen die Periode.",
+        "Sie lesen die Checkliste. Jedes „Nein“ sagt, was zu beheben ist.",
+        "Sie klicken neben jedem Punkt auf „Beheben“, um die Ansicht zu öffnen, in der er behoben wird.",
+        "Sie bewerten Fremdwährungssalden neu, falls Sie welche führen.",
+        "Sie schließen die Periode ab, wenn dort „Bereit zum Abschluss“ steht. Sind alle Perioden abgeschlossen, schließen Sie das Jahr ab."
+      ],
+      "forYou": {
+        "any": "{name} meldet Zahlen, die sich danach nicht unbemerkt ändern können.",
+        "retail": "Schließen Sie jeden Monat ab, nachdem Bestand und Bank geprüft sind.",
+        "wholesale": "Bewerten Sie Fremdwährungssalden zum Monatsende neu, wenn Sie importieren.",
+        "services": "Schließen Sie den Monat ab, sobald alle Zeiten und Ausgaben verbucht sind."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen Monat abschließen, nachdem jedes „Nein“ auf der Checkliste behoben ist.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Das Jahr abschließen und den Gewinn in den Gewinnvortrag übertragen.",
+          "example": "Laden · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Lieferantensalden in Dollar vor dem Monatsabschluss neu bewerten.",
+          "example": "Importeur · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Mit schriftlicher Begründung trotzdem abschließen, wenn sich eine Prüfung noch nicht beheben lässt.",
+          "example": "Agentur · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/dimensions",
+      "question": "Warum Buchungen mit Dimensionen kennzeichnen?",
+      "title": "Mit Dimensionen werten Sie dieselbe Buchhaltung nach Abteilung, Projekt oder Filiale aus",
+      "why": "Eine Dimension ist ein zusätzliches Merkmal an einer Buchung, etwa eine Kostenstelle, ein Projekt oder eine Abteilung. Jede Dimension hat Werte, und ein Wert kann unter einem anderen stehen, wie eine Filiale unter einer Region. Sobald Buchungen Merkmale tragen, lässt sich jeder Bericht danach aufschlüsseln, sodass eine einzige Buchhaltung beantwortet, was dieses Projekt eingebracht und was diese Filiale gekostet hat.",
+      "steps": [
+        "Sie legen eine Dimension an: eine Sicht auf die Buchhaltung, etwa Projekt oder Abteilung.",
+        "Danach legen Sie ihre Werte an und ordnen einen unter einem anderen an, wo es hilft.",
+        "Sie kennzeichnen Buchungen mit einem Wert.",
+        "Sie schlüsseln Berichte nach dem Merkmal auf."
+      ],
+      "forYou": {
+        "any": "{name} sieht den Gewinn nach Projekt, Filiale oder Team, ohne getrennte Buchhaltungen zu führen.",
+        "construction": "Kennzeichnen Sie jede Kostenposition mit einem Projekt und lesen Sie den Gewinn jedes Projekts ab.",
+        "restaurant": "Kennzeichnen Sie nach Betrieb, um Filialen zu vergleichen.",
+        "retail": "Kennzeichnen Sie nach Laden und nach Region.",
+        "education": "Kennzeichnen Sie nach Abteilung und nach Bildungsgang.",
+        "events": "Kennzeichnen Sie nach Veranstaltung."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Dimension Projekt anlegen und die Kosten dieses Monats kennzeichnen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Filialen unter Regionen anordnen und den Gewinn je Region ablesen.",
+          "example": "Kette · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Den Gewinn von drei Bauprojekten vergleichen.",
+          "example": "Bauunternehmen · Abuja"
+        },
+        {
+          "for": "events",
+          "text": "Kosten jeder Veranstaltung zuordnen und den Gewinn je Veranstaltung ablesen.",
+          "example": "Veranstaltungsagentur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/currencies",
+      "question": "Warum Währungen und Kurse verwalten?",
+      "title": "Wenn Sie in einer anderen Währung kaufen oder verkaufen, lässt sich ein Dokument darin erst mit einem Kurs verbuchen",
+      "why": "Ihre Buchhaltung wird in einer Währung geführt, der Basiswährung. Ein Dokument in einer anderen Währung wird zum Kurs seines Tages umgerechnet. Sie wählen jede Währung aus der Standardliste und legen dann ihren Kurs gegenüber Ihrer Basiswährung fest. Kurse geben an, wie viele Einheiten der Basiswährung eine Einheit der jeweiligen Währung kostet, ab dem angegebenen Tag. Salden in anderen Währungen werden beim Monatsabschluss neu bewertet.",
+      "steps": [
+        "Sie fügen eine Währung aus der Liste hinzu. Name und Symbol werden ausgefüllt.",
+        "Sie legen ihren Kurs gegenüber der Basiswährung fest, mit dem Tag, ab dem er gilt.",
+        "Dokumente in dieser Währung lassen sich nun verbuchen.",
+        "Jeden Monat aktualisieren Sie den Kurs und bewerten offene Salden neu."
+      ],
+      "forYou": {
+        "any": "{name} kann in anderen Währungen verkaufen und einkaufen und trotzdem einen Gewinn in {currency} ablesen.",
+        "wholesale": "Importieren Sie von Lieferanten, die in Dollar abrechnen, und sehen Sie die tatsächlichen Kosten in {currency}.",
+        "hotel": "Erstellen Sie Angebote und Rechnungen für ausländische Gäste in deren Währung.",
+        "services": "Stellen Sie Klienten im Ausland Rechnungen in ihrer Währung.",
+        "farming": "Verkaufen Sie Exporterzeugnisse in Dollar und Euro."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Dollar hinzufügen und den heutigen Kurs festlegen, damit die Rechnung eines Lieferanten verbucht werden kann.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Den Kurs jeden Monat vor dem Abschluss aktualisieren.",
+          "example": "Laden · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Einen Lieferantensaldo in Dollar zum Monatsende neu bewerten.",
+          "example": "Importeur · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Einem Exportkunden eine Rechnung in Euro stellen.",
+          "example": "Exporteur · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/tax",
+      "question": "Was macht die Seite Steuern?",
+      "title": "„Steuern“ zeigt, was Sie eingenommen und was Sie gezahlt haben, damit die Erklärung keine Schätzung ist",
+      "why": "Wenn Sie verkaufen, nehmen Sie oft Steuern für das Finanzamt ein. Wenn Sie einkaufen, zahlen Sie unter Umständen Steuern, die Sie zurückfordern können. „Steuern“ führt beides aus Ihren verbuchten Dokumenten zusammen, sodass sich aus der Buchhaltung ablesen lässt, was Sie schulden oder erstattet bekommen. Clafina reicht nichts für Sie ein: Sie reichen die Erklärung selbst beim Finanzamt ein, und sie prüft sich vorher gegen Ihre Steuerkonten. Regeln und Sätze werden je Land, je Artikel und je Ort festgelegt.",
+      "steps": [
+        "Sie öffnen „Steuern“ und sehen, was in der Periode eingenommen und gezahlt wurde.",
+        "Sie prüfen die geltenden Sätze, Gruppen und Regeln sowie den Abgabekalender.",
+        "Sie bewahren Quellensteuerbescheinigungen auf, den Nachweis, dass von einer Zahlung an Sie Steuer einbehalten wurde.",
+        "Sie reichen die Erklärung selbst beim Finanzamt ein und erfassen den Tag, dessen Aktenzeichen und den gezahlten Betrag."
+      ],
+      "forYou": {
+        "any": "{name} erhält seine Steuerzahlen aus derselben Buchhaltung wie alles andere, sodass Erklärung und Abschluss nicht voneinander abweichen.",
+        "retail": "Legen Sie die Steuer nach Artikelkategorie fest, damit jeder Verkauf die richtige Steuer trägt.",
+        "wholesale": "Steuern auf Einkäufe und Verkäufe werden festgehalten, sodass Sie die Zahllast sehen.",
+        "services": "Erfassen Sie die Steuer, die Klienten von Ihren Rechnungen einbehalten haben, mit den Bescheinigungen.",
+        "construction": "Verfolgen Sie die auf freigegebene Leistungen einbehaltene Steuer und bewahren Sie den Nachweis auf."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen Verkauf testen, um zu sehen, welche Steuer er tragen würde, bevor ein Satz geändert wird.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Erfassen, dass eine Erklärung eingereicht wurde, mit Tag und Aktenzeichen.",
+          "example": "Laden · Accra"
+        },
+        {
+          "for": "services",
+          "text": "Die Bescheinigungen für Steuer aufbewahren, die ein Klient einbehalten hat.",
+          "example": "Beratungsfirma · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Lebensmitteln und anderen Artikeln eigene Steuerkategorien geben.",
+          "example": "Supermarkt · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/intercompany",
+      "question": "Warum Konzernverrechnung nutzen?",
+      "title": "Wenn zwei Gesellschaften einer Gruppe miteinander handeln oder sich Geld leihen, muss jede Seite dasselbe erfassen",
+      "why": "Die Konzernverrechnung umfasst Geld und Belastungen zwischen Gesellschaften desselben Eigentümers. Eine Gesellschaft stellt eine Weiterbelastung, ein Darlehen oder einen Ausgleich ein. Die andere nimmt es an, und es wird auf beiden Seiten gleichzeitig verbucht. So zeigt die eine Gesellschaft als Forderung genau das, was die andere als Verbindlichkeit zeigt.",
+      "steps": [
+        "Eine Gesellschaft stellt einer anderen eine Weiterbelastung, ein Darlehen oder einen Ausgleich ein.",
+        "Die andere Gesellschaft nimmt es an.",
+        "Es wird auf beiden Seiten im selben Moment verbucht.",
+        "Der Saldo zwischen ihnen wird festgehalten, und die Konzernbuchhaltung rechnet ihn heraus."
+      ],
+      "forYou": {
+        "any": "{name} vermeidet den Widerspruch, bei dem eine Gesellschaft eine Forderung sieht und die andere nicht.",
+        "retail": "Eine Zentrale belastet gemeinsame Kosten an jede Ladengesellschaft weiter.",
+        "hotel": "Die Managementgesellschaft belastet die Hotelgesellschaften.",
+        "property": "Eine Holding gewährt den Objektgesellschaften Darlehen.",
+        "healthcare": "Eine Gruppe belastet gemeinsame Labor- und Verwaltungskosten an jede Praxisgesellschaft weiter."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine gemeinsame Miete von der Muttergesellschaft an eine Filialgesellschaft weiterbelasten.",
+          "example": "Gruppe · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ein Darlehen von einer Gruppengesellschaft an eine andere und seine Rückzahlung erfassen.",
+          "example": "Gruppe · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Gemeinsame Marketingkosten an jede Hotelgesellschaft weiterbelasten.",
+          "example": "Hotelgruppe · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Ausgleichen, was die Objektgesellschaften der Holding schulden.",
+          "example": "Immobiliengruppe · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/consolidation",
+      "question": "Warum eine Gruppe konsolidieren?",
+      "title": "Die Konsolidierung fasst die Buchhaltungen mehrerer Gesellschaften so zusammen, als wären sie eine",
+      "why": "Wenn Sie mehrere Gesellschaften besitzen, ist die tatsächliche Größe der Gruppe nicht die Summe ihrer Buchhaltungen: Was sie einander schulden, muss herausgerechnet werden. Die Konsolidierung fasst die Buchhaltungen der Gesellschaften zusammen, eliminiert, was zwischen ihnen besteht, und zeigt die Gruppe. Sie legen fest, wie jede Beteiligung einbezogen wird: voll (jede Zeile, mit Ausweis der Minderheiten), anteilig (nur der gehaltene Anteil, Zeile für Zeile) oder at equity (der Anteil an Gewinn und Nettovermögen, je eine Zeile).",
+      "steps": [
+        "Sie erfassen die Gesellschaften der Gruppe und den Anteil, der an jeder gehalten wird.",
+        "Sie wählen, wie jede Beteiligung einbezogen wird: voll, anteilig oder at equity.",
+        "Sie legen Wechselkurse fest, wo Gesellschaften andere Währungen verwenden.",
+        "Sie lesen die Abschlüsse der Gruppe, mit eliminierten gegenseitigen Schulden, und ergänzen bei Bedarf Korrekturen."
+      ],
+      "forYou": {
+        "any": "{name} liest die Gruppe als ein Unternehmen, nicht als vier Zahlenwerke.",
+        "retail": "Eine Gruppe von Ladengesellschaften liest Umsatz und Gewinn als eine Kette.",
+        "hotel": "Hotels in mehreren Ländern lesen sich als eine Gruppe in einer Währung.",
+        "property": "Objektgesellschaften und Holding lesen sich als ein Portfolio.",
+        "healthcare": "Mehrere Praxisgesellschaften lesen sich als ein Netzwerk."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Gewinn der gesamten Gruppe in einer Währung ablesen.",
+          "example": "Gruppe · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine Gesellschaft, an der Sie nur einen Teil halten, nach ihrem Anteil einbeziehen.",
+          "example": "Holding · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Hotels in zwei Ländern zusammenfassen, mit Kursen für jedes.",
+          "example": "Hotelgruppe · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Die Bilanz des Portfolios nach Eliminierung der Darlehen zwischen den Gesellschaften sehen.",
+          "example": "Immobiliengruppe · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reports",
+      "question": "Warum Finanzberichte erstellen?",
+      "title": "Finanzberichte machen aus der Buchhaltung die fünf Aufstellungen, nach denen gefragt wird",
+      "why": "Gewinn- und Verlustrechnung, Bilanz, Cashflow, Summen- und Saldenliste und offene Posten sind die Standardberichte jedes Unternehmens. Sie lesen direkt aus Ihrer verbuchten Buchhaltung für jeden gewählten Zeitraum, lassen sich mit einem anderen Zeitraum vergleichen und als PDF oder Tabelle herunterladen. Noch nicht verbuchte Buchungssätze im Zeitraum werden getrennt gezählt, mit dem Gewinn, der sich nach ihrer Verbuchung ergäbe. Die Umsatzsteuer-Voranmeldung prüft sich gegen Ihre Steuerkonten, und Sie reichen sie selbst ein.",
+      "steps": [
+        "Sie öffnen „Finanzberichte“ und wählen den Bericht.",
+        "Sie wählen den Zeitraum oder den Stichtag und womit verglichen werden soll.",
+        "Sie lesen ihn. Nicht verbuchte Buchungssätze werden getrennt gezeigt.",
+        "Sie laden ihn als PDF oder Tabelle herunter."
+      ],
+      "forYou": {
+        "any": "{name} übergibt einem Steuerberater, einer Bank oder einem Partner die Standardaufstellungen, ohne etwas abzutippen.",
+        "retail": "Vergleichen Sie die Gewinn- und Verlustrechnung dieses Monats mit dem Vormonat.",
+        "wholesale": "Lesen Sie zum Monatsende ab, was Kunden Ihnen und was Sie Lieferanten schulden.",
+        "services": "Vergleichen Sie den Gewinn jedes Quartals mit demselben Quartal des Vorjahres."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Gewinn- und Verlustrechnung für einen Kreditantrag bei der Bank herunterladen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Dieses Quartal mit dem letzten vergleichen.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Die Bilanz zum letzten Tag des Monats ablesen.",
+          "example": "Großhändler · Kano"
+        },
+        {
+          "for": "services",
+          "text": "Die Summen- und Saldenliste vor der Jahresabschlussbesprechung erstellen.",
+          "example": "Beratungsfirma · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/audit",
+      "question": "Warum einen Prüfpfad führen?",
+      "title": "Der Prüfpfad zeigt, wer in den Finanzen was geändert hat, und wann",
+      "why": "Einer Buchhaltung, die man prüfen kann, vertraut man. Der Prüfpfad ist eine nicht bearbeitbare Aufzeichnung jeder Änderung an den Finanzdaten: wer sie vorgenommen hat, was es war und wann. Sieht eine Zahl falsch aus, finden Sie heraus, wer sie angefasst hat. Er unterstützt die Arbeit eines Prüfers ohne Suche in E-Mails.",
+      "steps": [
+        "Sie öffnen „Prüfpfad“ und sehen die Änderungen nach Datum.",
+        "Sie filtern nach Person, Datum oder Art des Datensatzes.",
+        "Sie öffnen eine Änderung und sehen den Stand davor und danach.",
+        "Sie übergeben ihn einem Prüfer, wenn er danach fragt."
+      ],
+      "forYou": {
+        "any": "{name} kann in einer Minute beantworten, wer das geändert hat.",
+        "retail": "Sehen Sie, wer eine verbuchte Zahl nach dem Abschluss geändert hat.",
+        "construction": "Zeigen Sie einem Bauherrn oder Kreditgeber, wer jede Zahlung freigegeben hat.",
+        "healthcare": "Zeigen Sie, wer einen Datensatz eines Patientenkontos geändert hat."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Herausfinden, wer letzte Woche einen Buchungssatz storniert hat und warum.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einem Prüfer eine Liste aller Änderungen an der Buchhaltung in einem Quartal geben.",
+          "example": "Laden · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Einem Geldgeber zeigen, wer jede Abschlagszahlung freigegeben hat.",
+          "example": "Bauunternehmen · Abuja"
+        }
+      ]
+    }
+  ]
+}

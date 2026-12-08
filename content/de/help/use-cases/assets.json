@@ -1,0 +1,1233 @@
+{
+  "kind": "help-use-cases",
+  "module": "assets",
+  "sources": [
+    "content/en/help/guides/assets.json (the articles for categories, places, register, import, assignment, transfers, maintenance, schedules, damage, warranties, put into service, depreciation, valuations, insurance, counts, returns, losses, disposals, construction, fleet)",
+    "commerce-web src/app/features/assets/presentation: bundles, budgets, replacement-plan, predictions, anomalies, telemetry-devices, utilisation, ask, documents, photo-checks, statuses, classes, reinstatements, floor-findings, assets-overview components"
+  ],
+  "story": {
+    "question": "Warum Anlagen nutzen?",
+    "title": "Wissen, was Sie besitzen, wer es hat, wo es ist, in welchem Zustand es ist und was es wert ist",
+    "rule": "Was ein Unternehmen besitzt, sollte einmal erfasst werden, mit einem Namen neben jedem Stück, sonst geht es verloren, wird nicht gewartet oder in der Buchhaltung falsch gezählt.",
+    "why": "Anlagen ist ein Verzeichnis für alles, was das Unternehmen besitzt und verwahrt: Fahrzeuge, Maschinen, Computer, Werkzeuge, Möbel. Jede Anlage hat einen Verwahrer (die Person oder den Standort, bei dem sie ist), einen Standort, einen Status, ihre Instandhaltung und einen Buchwert (was sie in Ihrer Buchhaltung nach Abschreibung wert ist; die Abschreibung verteilt ihre Kosten über die Nutzungsdauer). Das Verzeichnis begleitet sie vom Tag der Inbetriebnahme bis zum Tag ihres Abgangs.",
+    "steps": [
+      "Sie richten Kategorien und Klassen ein, die Nutzungsdauer und Abschreibungsmethode für neue Anlagen vorgeben, und die Standorte, an denen Anlagen aufbewahrt werden.",
+      "Sie erfassen Anlagen einzeln oder aus einer Datei und drucken ein Etikett mit einem Code, den jeder scannen kann.",
+      "Sie weisen jede Anlage einer Person oder einem Standort zu, setzen sie bei Bedarf um und fordern Wartung an, wenn sie Pflege braucht.",
+      "Jeden Monat senkt ein Abschreibungslauf den Wert jeder Anlage und verbucht einen Buchungssatz im Hauptbuch. Bestandsaufnahmen prüfen, ob Anlagen dort sind, wo das Verzeichnis sie führt.",
+      "Verlässt eine Anlage das Unternehmen, erfasst ein Abgang, ein Verlust oder eine Rückgabe das und verbucht den Gewinn oder Verlust."
+    ],
+    "forYou": {
+      "any": "{name} kann für {places} sagen, wer jede Anlage hat, wo sie ist, ob sie versichert ist und was sie wert ist.",
+      "retail": "Kassen, Scanner, Regale, Transporter und Ladeneinrichtung stehen mit ihren Verwahrern auf einer Liste, sodass ein verlorener Scanner auffällt.",
+      "wholesale": "Gabelstapler, Lkw und Regalanlagen bekommen Wartungspläne nach Stunden oder Kilometern, sodass die Wartung vor einer Panne erledigt ist.",
+      "restaurant": "Öfen, Kühlschränke und Möbel werden nach Küche oder Filiale geführt. Garantien und Wartungsverträge liegen an einem Ort.",
+      "hotel": "Möbel, Geräte und Fahrzeuge werden nach Zimmer, Etage und Gebäude geführt und nach Plan gezählt.",
+      "construction": "Maschinen, Fahrzeuge und Werkzeuge wechseln zwischen Baustellen. Weisen Sie jede einem Projekt zu und beantragen Sie die Umsetzung, wenn sie zu einem anderen geht.",
+      "healthcare": "Geräte werden nach Raum geführt, mit Wartungsvertrag, Garantie und Wartungsaufträgen.",
+      "services": "Laptops, Telefone und Werkzeuge werden an Mitarbeiter ausgegeben und zurückgenommen, wenn sie gehen.",
+      "manufacturing": "Maschinen, Formen und Werkzeuge haben Wartungspläne, Zähler und Garantien. Ersatzteile für Reparaturen kommen zu ihren Kosten aus dem Bestand.",
+      "farming": "Traktoren, Pumpen und Anhänger werden mit Kraftstoff, Zählern und Wartungsterminen geführt.",
+      "education": "Computer, Laborgeräte und Möbel werden nach Raum gezählt, mit einem Verantwortlichen für jedes Stück.",
+      "property": "Aufzüge, Generatoren und technische Anlagen in jedem Gebäude werden nach Standort geführt, mit Wartungsverträgen und Versicherung.",
+      "events": "Bühnen-, Ton- und Lichttechnik wechselt zwischen Veranstaltungsorten, mit Aus- und Rückgabe pro Person."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Jedes Fahrzeug und jede Maschine mit Seriennummer und gedrucktem Etikett erfassen, damit das Verzeichnis per Scan gezählt werden kann",
+        "example": "Logistikunternehmen · Lagos"
+      },
+      {
+        "for": "services",
+        "text": "Einem neuen Mitarbeiter Laptop und Telefon in einem Schritt übergeben und beides zurücknehmen, wenn er geht",
+        "example": "Beratungsfirma · Nairobi"
+      },
+      {
+        "for": "construction",
+        "text": "Einen Generator von einer Baustelle zur anderen umsetzen und den Empfang dort bestätigen lassen",
+        "example": "Bauunternehmen · Johannesburg"
+      },
+      {
+        "for": "hotel",
+        "text": "Jedes Quartal die Möbel und Geräte auf jeder Etage zählen und die Abweichungen klären",
+        "example": "Hotel · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/assets/register",
+      "question": "Warum ein Anlagenverzeichnis führen?",
+      "title": "Eine Liste von allem, was Sie besitzen, mit Verwahrer und Wert",
+      "rule": "Was nicht mit einer Kennung erfasst ist, kann weder gefunden noch gewartet, versichert oder verbucht werden.",
+      "why": "Das Verzeichnis führt jede Anlage mit Kategorie, Seriennummer, Barcode oder Tag, Hersteller und Modell, Standort, Eigentumsart, Kosten, Nutzungsdauer und Status. Keine Kennung darf zu zwei Anlagen gehören. Sie erfassen Anlagen einzeln oder importieren eine Datei und drucken ein Etikett mit einem QR-Code, der die Seite der Anlage öffnet. Das Etikett enthält nichts über Geld oder Personen. Eine Anlage, die ein Exemplar eines Produkts ist, behält Produkt und Seriennummer.",
+      "steps": [
+        "Sie klicken auf „Anlage erfassen“ und geben an, welches Produkt es ist, falls es in Ihrem Katalog steht, dann Name und Kategorie. Nutzungsdauer, Methode und Restwert werden aus der Klasse oder der Kategorie übernommen.",
+        "Sie geben an, woran Sie sie erkennen: Seriennummer, Barcode, RFID- oder NFC-Tag, Hersteller und Modell.",
+        "Sie geben Standort, Eigentumsart und Kosten an und klicken dann auf „Anlage erfassen“. Sie erhält die nächste Anlagennummer.",
+        "Sie wählen „Etikett anzeigen“ unter „Aktionen“ und drucken es, oder Sie importieren viele aus einer CSV- oder Excel-Datei und prüfen jede Zeile, bevor etwas gespeichert wird."
+      ],
+      "forYou": {
+        "any": "Zuweisen, zurücknehmen, umsetzen, Schaden melden oder Wartung anfordern: alles über das Menü „Aktionen“ einer Anlage. Jede Zuweisung bleibt in ihrem Verlauf erhalten.",
+        "retail": "Erfassen Sie jede Kasse, jeden Scanner und jeden Transporter und weisen Sie sie der Filiale zu, die sie hat.",
+        "services": "Weisen Sie Mitarbeitern Laptops zu und sehen Sie auf einer Liste, wer was verwahrt.",
+        "construction": "Weisen Sie Geräte einem Projekt oder einer Baustelle zu und sehen Sie, wo jede Maschine steht."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "300 Anlagen aus einer Tabelle importieren und die Zeilen korrigieren, die die Prüfung als fehlerhaft meldet",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Für jeden Laptop ein Etikett drucken und es bei der jährlichen Bestandsaufnahme scannen",
+          "example": "Agentur · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Einen Bagger einem Projekt zuweisen, mit dem Datum der erwarteten Rückgabe",
+          "example": "Bauunternehmen · Kigali"
+        },
+        {
+          "for": "retail",
+          "text": "Nach Produkt filtern, um jede Kasse eines Modells zu sehen",
+          "example": "Einzelhandelskette · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/places",
+      "question": "Warum Standorte anlegen?",
+      "title": "Eine Struktur aus Gebäuden, Etagen und Räumen unter jeder Niederlassung aufbauen",
+      "rule": "Eine Anlage ist leichter zu finden, wenn Sie wissen, in welchem Raum oder auf welcher Freifläche sie steht, nicht nur in welcher Stadt.",
+      "why": "Ein Standort liegt unter einer Ihrer Niederlassungen. Er kann ein Gebäude, eine Etage, ein Raum, ein Lager, eine Freifläche oder ein Gelände sein, und ein Standort kann in einem anderen liegen: ein Regal in einem Raum. Wird ein Standort verschoben, wandert alles darunter mit. Ein Standort wird deaktiviert, sobald dort nichts mehr steht, aber nie gelöscht.",
+      "steps": [
+        "Sie klicken auf „Neuer Standort“ und wählen die Niederlassung.",
+        "Sie geben ihm einen Namen und sagen, was er ist: Gebäude, Etage, Raum, Lager, Freifläche oder Gelände.",
+        "Sie wählen „Standort darin hinzufügen“, um einen Raum einer Etage unterzuordnen.",
+        "Sie verwenden diese Standorte, wenn Sie Anlagen erfassen, umsetzen und zählen."
+      ],
+      "forYou": {
+        "any": "Eine Bestandsaufnahme lässt sich für einen einzelnen Standort planen, sodass jedes Team nur seinen eigenen Raum zählt.",
+        "hotel": "Legen Sie eine Etage an und dann jedes Zimmer, sodass Möbel und Geräte nach Zimmer gefunden werden.",
+        "education": "Legen Sie Gebäudeteile, Klassenzimmer und Labore an und zählen Sie die Ausstattung nach Raum.",
+        "construction": "Legen Sie jede Baustelle und jeden Bauhof als Standort an, sodass Maschinen danach gefunden werden, wo sie arbeiten."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Gebäude mit drei Etagen und einem Lagerraum auf jeder anlegen",
+          "example": "Büro · Lagos"
+        },
+        {
+          "for": "hotel",
+          "text": "Jedes Zimmer als Standort in seiner Etage anlegen und die Geräte dort erfassen",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Einen Bauhof und zwei Baustellen als Standorte anlegen und einen Kran zwischen ihnen umsetzen",
+          "example": "Bauunternehmen · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/bundles",
+      "question": "Was ist ein Bündel?",
+      "title": "Mehrere Anlagen zusammen in einem Schritt ausgeben",
+      "rule": "Mitarbeiter bekommen Laptop, Bildschirm und Dockingstation zusammen, also sollten diese auch zusammen verfolgt und zurückgenommen werden.",
+      "why": "Ein Bündel ist eine Gruppe von Anlagen, die zusammen ausgegeben werden, etwa eine Arbeitsplatzausstattung. Sie legen ein Bündel an, fügen die zusammengehörenden Anlagen hinzu und weisen das ganze Bündel mit „Ganzes Bündel zuweisen“ in einem Schritt zu.",
+      "steps": [
+        "Sie klicken auf „Neues Bündel“ und geben ihm einen Namen und eine Beschreibung.",
+        "Sie fügen die zusammengehörenden Anlagen hinzu.",
+        "Sie weisen das ganze Bündel über das Menü „Aktionen“ der Anlage einer Person oder einem Standort zu.",
+        "Sie nehmen es als Ganzes zurück, wenn es nicht mehr gebraucht wird."
+      ],
+      "forYou": {
+        "any": "Eine Aktion übergibt die ganze Gruppe und vermerkt das bei jeder Anlage.",
+        "services": "Stellen Sie ein Bündel für neue Mitarbeiter aus Laptop, Telefon und Ladegerät zusammen.",
+        "education": "Stellen Sie ein Bündel für einen Laborplatz aus Computer, Bildschirm und Headset zusammen."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Einem neuen Mitarbeiter ein Arbeitsplatzbündel in einem Schritt zuweisen",
+          "example": "Beratungsfirma · Johannesburg"
+        },
+        {
+          "for": "education",
+          "text": "Einer Lehrkraft Laptop und Beamer als ein Bündel übergeben",
+          "example": "Schule · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Ein nicht mehr genutztes Bündel deaktivieren und seinen Verlauf behalten",
+          "example": "Großhändler · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/transfers",
+      "question": "Wie funktionieren Übertragungen?",
+      "title": "Die Umsetzung einer Anlage beantragen, freigeben lassen, absenden und am anderen Ende annehmen",
+      "rule": "Eine Anlage unterwegs gehört niemandem, wenn die Umsetzung nicht an beiden Enden erfasst wird.",
+      "why": "Eine Übertragung ist ein Antrag, eine Anlage an einen anderen Standort umzusetzen. Bei einer Freigaberichtlinie wartet sie auf die freigebende Person. Nach der Freigabe senden Sie die Anlage ab, und jemand am Zielort nimmt sie an. Der Standort der Anlage ändert sich mit der Annahme. Eine Umsetzung kann abgebrochen werden, bevor die Anlage losgeschickt wird. Wenn Ihre Einstellungen Anlagen in einem Schritt umsetzen, wechselt die Anlage den Standort, sobald die Umsetzung freigegeben ist.",
+      "steps": [
+        "Sie klicken auf „Umsetzung einer Anlage beantragen“ und geben an, wohin sie geht und warum.",
+        "Sie warten auf die Freigabe, wo Ihre Richtlinie sie verlangt.",
+        "Sie wählen „Absenden“, und am anderen Ende wird „Annehmen“ gewählt. Nur jemand am Zielort kann sie annehmen.",
+        "Der Standort der Anlage ändert sich mit der Annahme."
+      ],
+      "forYou": {
+        "any": "Sie wissen, wo eine Anlage ist, auch während sie unterwegs ist.",
+        "construction": "Nutzen Sie es, wenn eine Maschine von einer Baustelle zur nächsten geht.",
+        "retail": "Nutzen Sie es, wenn Ausstattung von einer Filiale in eine andere geht."
+      },
+      "scenarios": [
+        {
+          "for": "construction",
+          "text": "Einen Kompressor an eine neue Baustelle senden und vom Polier annehmen lassen",
+          "example": "Bauunternehmen · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Einen Ersatzdrucker von der Zentrale in eine Filiale umsetzen",
+          "example": "Einzelhandelskette · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine Umsetzung abbrechen, bevor die Anlage losgeschickt wird, wenn sich der Plan ändert",
+          "example": "Großhändler · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/fleet",
+      "question": "Was gehört zum Fuhrpark?",
+      "title": "Papiere, Kraftstoff und Fahrten jedes Fahrzeugs bei der Anlage führen",
+      "rule": "Ein Fahrzeug mit abgelaufener Zulassung oder Hauptuntersuchung ist ein Risiko für den Fahrer und das Unternehmen.",
+      "why": "Ein Fahrzeug ist eine Anlage mit Kennzeichen, Kraftstoffart, Tankgröße, Zuladung, Sitzen, üblichem Fahrer und den Ablaufdaten von Hauptuntersuchung und Zulassung. Sie erfassen Kraftstoff mit Litern, Kosten und Kilometerstand. Der Verbrauch in Kilometern pro Liter wird zwischen zwei vollen Tankfüllungen berechnet. Sie können einen Tracker verbinden, sodass Fahrten und Position am Fahrzeug erscheinen. Die Seite Fuhrpark zeigt Papiere, die abgelaufen sind oder bald ablaufen.",
+      "steps": [
+        "Sie klicken auf „Fahrzeug hinzufügen“ oder auf „Zum Fahrzeug machen“ auf der Seite einer Anlage.",
+        "Sie geben Kennzeichen, Kraftstoffart, Tankgröße, Zuladung, Sitze, den üblichen Fahrer und die Ablaufdaten an.",
+        "Sie klicken bei jedem Tanken auf „Tankung erfassen“, mit Litern, Kosten, Kilometerstand und der Angabe, ob vollgetankt wurde.",
+        "Sie klicken auf „Tracker verbinden“, mit seiner ID beim Anbieter und dem Zähler, den er speist."
+      ],
+      "forYou": {
+        "any": "Sie sehen Papiere, die fällig werden, bevor sie ablaufen, und den Kraftstoffverbrauch jedes Fahrzeugs.",
+        "wholesale": "Lkw können einen Wartungsplan nach Kilometern bekommen.",
+        "farming": "Traktoren und Pick-ups werden nach Kraftstoff und Betriebsstunden geführt.",
+        "construction": "Lkw und Baumaschinen werden mit Kraftstoff und Papieren geführt und Projekten zugewiesen."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Die drei Lkw finden, deren Zulassung diesen Monat abläuft",
+          "example": "Großhändler · Onitsha"
+        },
+        {
+          "for": "any",
+          "text": "Bei jedem Tanken den Kraftstoff erfassen und sehen, welches Fahrzeug am meisten pro Kilometer verbraucht",
+          "example": "Kurierdienst · Nairobi"
+        },
+        {
+          "for": "farming",
+          "text": "Einen Tracker mit einem Pick-up verbinden und seine Fahrten sehen",
+          "example": "Farm · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/assets/telemetry",
+      "question": "Was sind Tracker und Sensoren?",
+      "title": "Ein Gerät mit einer Anlage verbinden und ihren Zähler speisen",
+      "rule": "Messwerte, die von selbst eintreffen, sind verlässlicher als Messwerte, an deren Eingabe jemand denken muss.",
+      "why": "Hier stehen die Geräte, die mit Anlagen verbunden sind: woran jedes hängt, welchen Zähler es speist und was es zuletzt gemeldet hat. Das Gateway Ihrer Organisation meldet sich als Dienstkonto an und überträgt, was die Geräte melden. Ein Gerät, das nicht mehr genutzt wird, wird deaktiviert, nie gelöscht. Seine Messwerte können einen Wartungsplan fällig machen, und die nächtliche Prüfung markiert einen Tracker, der verstummt ist.",
+      "steps": [
+        "Sie verbinden einen Tracker mit einem Fahrzeug oder einen Sensor mit einer Maschine und nennen den Zähler, den er speist.",
+        "Das Gateway überträgt, was das Gerät meldet.",
+        "Sie sehen hier, wann sich jedes Gerät zuletzt gemeldet hat. Sie filtern nach verbunden oder deaktiviert.",
+        "Sie deaktivieren es, wenn es nicht mehr genutzt wird."
+      ],
+      "forYou": {
+        "any": "Zählerstände bleiben ohne Dateneingabe aktuell, sodass Wartung nach Zähler pünktlich fällig wird.",
+        "wholesale": "Ein Tracker im Lkw speist die Kilometer in seinen Wartungsplan ein.",
+        "manufacturing": "Ein Sensor an einer Maschine kann ihre Betriebsstunden einspeisen."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Die Kilometer eines Lkw aus seinem Tracker einspeisen, damit seine Wartung nach Strecke fällig wird",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Einen Betriebsstundensensor mit einer Presse verbinden und ihren letzten Messwert sehen",
+          "example": "Kunststofffabrik · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Einen Tracker deaktivieren, nachdem das Fahrzeug verkauft ist",
+          "example": "Kurierdienst · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/work-orders",
+      "question": "Wie funktionieren Wartungsaufträge?",
+      "title": "Einen Reparatur- oder Wartungsauftrag anlegen, bis zum Ende begleiten und die Kosten erfassen",
+      "rule": "Eine Reparatur ohne Nachweis wird zweimal bezahlt: einmal für die Arbeit und einmal, um herauszufinden, was getan wurde.",
+      "why": "Ein Wartungsauftrag ist ein Antrag, eine Anlage zu reparieren oder zu warten. Sie geben an, was nötig ist, mit Priorität und Termin. Sie weisen einen eigenen Techniker oder einen externen Dienstleister zu und planen den Auftrag ein. Die Anlage wird als „In Wartung“ angezeigt, solange daran gearbeitet wird. Sie fügen Stunden und Teile hinzu: Ein Teil aus dem Bestand wird zu seinen Kosten entnommen. Wenn Sie den Auftrag abschließen, springt der Status der Anlage zurück. Ihre Organisation kann verlangen, dass die Arbeit geprüft und der Auftrag geschlossen wird.",
+      "steps": [
+        "Sie klicken auf dieser Seite oder im Menü „Aktionen“ der Anlage auf „Wartung anfordern“ und geben an, was nötig ist und mit welcher Priorität. Ein Notfall ist schon beim Anlegen freigegeben.",
+        "Sie klicken auf „Zuweisen“ und wählen einen Techniker oder Dienstleister. „Einplanen“ gibt dem Auftrag einen Termin.",
+        "Sie klicken auf „Arbeit starten“ und dann, während die Arbeit läuft, auf „Stunden hinzufügen“ und „Teil hinzufügen“.",
+        "Sie klicken auf „Abschließen“ und geben an, was getan wurde und in welchem Zustand die Anlage ist. Wo Ihre Organisation es verlangt, folgen „Prüfen“ und „Schließen“."
+      ],
+      "forYou": {
+        "any": "„Arbeit verbuchen“ legt fest, ob erledigte Arbeit Aufwand ist oder der Anlage als Generalüberholung zugeschlagen wird, mit den Monaten Nutzungsdauer, die sie hinzufügt.",
+        "wholesale": "Reparaturen an Lkw und Gabelstaplern werden mit Stunden und Teilen erfasst, sodass Sie wissen, was jeder Betrieb kostet.",
+        "healthcare": "Gerätewartungen werden mit dem Techniker und dem Zustand danach erfasst.",
+        "manufacturing": "„Komponente ersetzen“ tauscht ein Teil aus, das selbst eine Anlage ist, und behält beide Verläufe."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Für einen ausgefallenen Generator einen Notfallauftrag anlegen und einem externen Dienstleister zuweisen",
+          "example": "Hotel · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Einer Lkw-Reparatur Stunden und ein Teil aus dem Bestand hinzufügen und ihre Kosten sehen",
+          "example": "Großhändler · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Generalüberholung erfassen, die der Nutzungsdauer einer Presse 12 Monate hinzufügt",
+          "example": "Kunststofffabrik · Mombasa"
+        },
+        {
+          "for": "healthcare",
+          "text": "Einen Wartungsauftrag abschließen und den Zustand der Anlage danach festhalten",
+          "example": "Praxis · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/maintenance/schedules",
+      "question": "Warum Wartungspläne festlegen?",
+      "title": "Wartung nach Datum oder Nutzung anlegen lassen, bevor etwas kaputtgeht",
+      "rule": "Regelmäßige Wartung kostet weniger als eine Panne.",
+      "why": "Ein Plan legt in festen Abständen einen Wartungsauftrag an: nach einer Zahl von Tagen oder nach Betriebsstunden oder Kilometern auf einem Zähler. Sie geben an, was getan wird, wie viele Tage vorher der Auftrag angelegt wird, seine Priorität und wann die Arbeit zuletzt erledigt wurde. Nach Datum fällige Aufträge werden jeden Morgen angelegt. Ein Zählerstand, der einen Plan nach Zähler fällig macht, legt dessen Auftrag an. Mit dem Abschluss des Auftrags rückt der Plan weiter. Sie können einen Plan pausieren, fortsetzen oder beenden.",
+      "steps": [
+        "Sie öffnen die Anlage und klicken auf der Registerkarte „Wartung“ auf „Neuer Plan“.",
+        "Sie wählen „Nach Datum“ oder „Nach Zähler“ und geben an, was getan wird.",
+        "Sie legen fest, wie viele Tage vorher der Auftrag angelegt wird, seine Priorität und wann die Arbeit zuletzt erledigt wurde.",
+        "Sie erfassen Zählerstände mit „Zählerstand erfassen“. „Auftrag jetzt anlegen“ legt einen Auftrag vor seinem Termin an."
+      ],
+      "forYou": {
+        "any": "Bei einem Plan nach Zähler wird der Fälligkeitstag aus den Zählerständen der letzten 30 Tage berechnet.",
+        "wholesale": "Warten Sie Lkw alle 10.000 Kilometer, nicht nach dem Kalender.",
+        "manufacturing": "Warten Sie Maschinen nach Betriebsstunden.",
+        "property": "Warten Sie Aufzüge und Generatoren nach Datum."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Für jeden Lkw alle 10.000 Kilometer eine Wartung anlegen lassen",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Für jeden Aufzug 30 Tage im Voraus einen jährlichen Wartungsauftrag anlegen lassen",
+          "example": "Immobilienverwaltung · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Presse alle 500 Betriebsstunden warten und täglich Zählerstände erfassen",
+          "example": "Kunststofffabrik · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/damage",
+      "question": "Wie funktioniert die Schadensmeldung?",
+      "title": "Melden, was mit einer Anlage nicht stimmt, und entscheiden, was geschieht",
+      "rule": "Ein Schaden, den niemand meldet, wird schlimmer und wird nie geltend gemacht.",
+      "why": "Jeder, der eine Anlage sehen kann, kann einen Schaden melden und angeben, wie schwer er ist. Hohe und kritische Schäden können je nach Ihren Einstellungen die Anlage kennzeichnen und einen Reparaturauftrag öffnen. Hier öffnen Sie einen Arbeitsauftrag zur Reparatur, markieren die Meldung als behoben oder verwerfen sie. Mit dem Abschluss des Reparaturauftrags ist die Meldung behoben.",
+      "steps": [
+        "Sie wählen „Schaden melden“ im Menü „Aktionen“ der Anlage und geben an, was nicht stimmt und wie schwer es ist.",
+        "Sie klicken auf „Meldung absenden“.",
+        "Sie bearbeiten die Meldung auf der Seite Schäden: „Arbeitsauftrag öffnen“, „Als behoben markieren“ oder „Verwerfen“.",
+        "Mit dem Abschluss des Reparaturauftrags ist die Meldung behoben."
+      ],
+      "forYou": {
+        "any": "Mitarbeiter brauchen keinen Zugriff auf die Wartung, um zu melden, dass etwas kaputt ist.",
+        "hotel": "Das Housekeeping kann beschädigte Möbel und Geräte Zimmer für Zimmer melden.",
+        "education": "Lehrkräfte können kaputte Ausstattung in einem Klassenzimmer melden."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Ein gerissenes Kopfteil in einem Zimmer melden und einen Reparaturauftrag öffnen",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Einen kaputten Beamer melden und sehen, wie sich der Reparaturauftrag von selbst öffnet",
+          "example": "Schule · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Eine irrtümliche Meldung mit einer Notiz verwerfen",
+          "example": "Büro · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/warranties",
+      "question": "Warum Garantien verfolgen?",
+      "title": "Sehen, was unter Garantie steht und was bald endet",
+      "rule": "Eine Garantie ist Geld, das Sie einfordern können, aber nur, wenn Sie wissen, dass es sie gibt und sie nicht abgelaufen ist.",
+      "why": "Eine Garantie hält für eine Anlage den Anbieter, den Umfang und die Daten fest. Diese Seite zeigt den Stand jeder Garantie, und Sie können nach denen filtern, die innerhalb von 30 oder 90 Tagen enden. Erinnerungen an auslaufende Garantien kommen aus Ihren Benachrichtigungsregeln, standardmäßig dreißig Tage vorher.",
+      "steps": [
+        "Sie wählen „Garantie hinzufügen“ im Menü „Aktionen“ der Anlage und geben Anbieter, Umfang und Daten an.",
+        "Sie klicken auf „Garantie anlegen“.",
+        "Sie öffnen die Seite Garantien, um den Stand jeder Garantie zu sehen.",
+        "Sie filtern nach Garantien, die innerhalb von 30 oder 90 Tagen enden."
+      ],
+      "forYou": {
+        "any": "Sie erfahren rechtzeitig, dass eine Garantie endet, um einen Mangel noch geltend zu machen.",
+        "retail": "Prüfen Sie die Ausstattung einer Filiale, bevor Sie für eine Reparatur bezahlen.",
+        "healthcare": "Verfolgen Sie Gerätegarantien neben den Wartungsverträgen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nach Garantien filtern, die in 30 Tagen enden, und offene Mängel zuerst geltend machen",
+          "example": "Praxis · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Prüfen, ob eine kaputte Tiefkühltruhe noch Garantie hat, bevor die Reparatur bezahlt wird",
+          "example": "Supermarkt · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einem Laptop am Tag seines Eingangs eine zweijährige Garantie hinzufügen",
+          "example": "Agentur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/contracts",
+      "question": "Wie funktionieren Wartungsverträge?",
+      "title": "Erfassen, wer was wartet und wann der Vertrag endet",
+      "rule": "Ein Wartungsvertrag ist nur so viel wert wie das, was er abdeckt, also müssen Sie wissen, welche Anlagen dazugehören.",
+      "why": "Ein Wartungsvertrag ist eine Vereinbarung mit einem Dienstleister über die Wartung von Anlagen. Sie klicken auf „Neuer Vertrag“, öffnen ihn dann und fügen die Anlagen hinzu, die er abdeckt. Erinnerungen an auslaufende Verträge kommen aus Ihren Benachrichtigungsregeln.",
+      "steps": [
+        "Sie klicken auf der Seite Wartungsverträge auf „Neuer Vertrag“.",
+        "Sie öffnen ihn und fügen die Anlagen hinzu, die er abdeckt.",
+        "Sie achten auf auslaufende Verträge, um sie rechtzeitig zu verlängern.",
+        "Auf der Seite einer Anlage sehen Sie, was sie abdeckt."
+      ],
+      "forYou": {
+        "any": "Sie sehen sofort, ob eine Anlage unter einen Vertrag fällt, bevor Sie eine Reparatur anlegen.",
+        "healthcare": "Wartungsverträge für Geräte können viele Anlagen in einem Raum abdecken.",
+        "property": "Aufzüge, Generatoren und Klimaanlagen laufen über Verträge, die Sie rechtzeitig verlängern können."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Alle Aufzüge eines Gebäudes in einen Wartungsvertrag aufnehmen",
+          "example": "Immobilienverwaltung · Lagos"
+        },
+        {
+          "for": "healthcare",
+          "text": "Prüfen, ob ein Röntgengerät abgedeckt ist, bevor eine Reparatur bestellt wird",
+          "example": "Praxis · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Einen Vertrag nach der Erinnerung vor seinem Enddatum verlängern",
+          "example": "Büro · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/construction",
+      "question": "Was ist Im Bau?",
+      "title": "Die Kosten einer Anlage im Bau sammeln und sie dann fertigstellen",
+      "rule": "Eine Anlage, die Sie selbst bauen, hat Kosten, die über viele Rechnungen und Materialausgaben verteilt sind. Sie brauchen sie alle.",
+      "why": "Eine Anlage im Bau sammelt den Bestand, die Lieferantenrechnungen und die Arbeit, die in sie eingehen. Ausgegebener Bestand wird zu seinen Kosten übernommen. Eine verbuchte Lieferantenrechnung verschiebt ihren Betrag vom Einkauf in die Anlage. Eine Komponente lässt sich hinzufügen, wo ein Teil eine eigene Nutzungsdauer haben soll. Vor der Fertigstellung wird nie abgeschrieben. Wartungsaufträge an ihr und das, was ein Fertigungsauftrag für sie herstellt, fließen in ihre Kosten ein.",
+      "steps": [
+        "Sie klicken auf „Anlage beginnen“ und geben an, was wo gebaut wird und in welche Kategorie es gehört.",
+        "Sie klicken auf „Bestand ausgeben“ für Material, das sie verbraucht.",
+        "Sie klicken auf „Lieferantenrechnung zuordnen“ für eine verbuchte Rechnung, die zu ihr gehört, und auf „Komponente hinzufügen“ für jedes Teil mit eigener Nutzungsdauer.",
+        "Sie klicken auf „Fertigstellen“ und geben den Tag der Inbetriebnahme an."
+      ],
+      "forYou": {
+        "any": "Die Endkosten enthalten alles, was eingeflossen ist, sodass die Abschreibung vom ersten Tag an stimmt.",
+        "construction": "Nutzen Sie es für ein Gebäude, einen Bauhof oder Anlagen, die Sie für sich selbst bauen.",
+        "manufacturing": "Nutzen Sie es für eine Maschine oder Linie, die Sie selbst bauen, mit Fertigungsaufträgen, die Teile dafür herstellen.",
+        "property": "Nutzen Sie es für eine Renovierung oder einen Ausbau, den Sie aktivieren."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Zement, Rechnungen und Arbeit für ein Baustellenbüro sammeln, das Sie für sich selbst bauen, und es dann fertigstellen",
+          "example": "Bauunternehmen · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine Verpackungslinie bauen, die Lieferantenrechnungen sammeln und sie am Tag des Anlaufs fertigstellen",
+          "example": "Lebensmittelverarbeiter · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Die Kosten eines Ausbaus sammeln und seinen Aufzug als Komponente mit eigener Nutzungsdauer hinzufügen",
+          "example": "Immobilieneigentümer · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/acquisition",
+      "question": "Wie nehme ich Waren in Betrieb?",
+      "title": "Eingegangene Waren oder Bestand zu ihren Kosten in Anlagen umwandeln",
+      "rule": "Was Sie zur Nutzung kaufen, muss in der Buchhaltung als Anlage stehen, nicht als Bestand oder Aufwand.",
+      "why": "Die Seite Inbetriebnahme listet eingegangene Waren auf, die noch in Betrieb zu nehmen sind. Für jede Position geben Sie die Zahl der Einheiten an, und für jede erscheint eine Zeile: Seriennummer, Etikett, Standort, Verwahrer und Zustand. Jede Einheit wird zu einer Anlage mit ihrem Anteil an den Kosten, und die Kosten gehen in der Buchhaltung ins Anlagevermögen über. Sie können drei von zehn in Betrieb nehmen und sieben im Bestand lassen. Eine Anlage, die weniger kostet als Ihre Aktivierungsgrenze, wird sofort als Aufwand gebucht: geführt, aber nie abgeschrieben.",
+      "steps": [
+        "Sie öffnen die Seite Inbetriebnahme und sehen die eingegangenen Waren, die noch in Betrieb zu nehmen sind.",
+        "Sie wählen „In Betrieb nehmen“ bei der Position des Wareneingangs oder „Bestand in Betrieb nehmen“ für Waren, die schon im Regal liegen.",
+        "Sie geben die Zahl der Einheiten an und füllen für jede Einheit Seriennummer, Etikett, Standort, Verwahrer und Zustand aus.",
+        "Klicken Sie auf „In Betrieb nehmen“."
+      ],
+      "forYou": {
+        "any": "Über die Seite einer Anlage lässt sie sich bis zu Wareneingang, Bestellung, Lieferant und Rechnung zurückverfolgen.",
+        "retail": "Kaufen Sie zehn Kassen und nehmen Sie jede mit ihrer Filiale in Betrieb.",
+        "services": "Kaufen Sie Laptops und nehmen Sie jeden mit der Person in Betrieb, die ihn bekommt.",
+        "manufacturing": "Kaufen Sie Maschinen und nehmen Sie sie nach Linie in Betrieb."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Zehn Laptops annehmen und jeden mit dem Namen einer Person und seiner Seriennummer in Betrieb nehmen",
+          "example": "Agentur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Drei von zehn eingegangenen Stühlen in Betrieb nehmen und sieben im Bestand lassen",
+          "example": "Büro · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Neue Scanner in drei Filialen in einem Durchgang in Betrieb nehmen",
+          "example": "Einzelhandelskette · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/depreciation",
+      "question": "Was bewirkt die Abschreibung?",
+      "title": "Berechnen, wie viel Wert jede Anlage in diesem Monat verloren hat, und einen Buchungssatz verbuchen",
+      "rule": "Geräte nutzen sich ab. Ihre Buchhaltung sollte zeigen, wie sie über ihre Nutzungsdauer an Wert verlieren.",
+      "why": "Die Abschreibung verteilt die Kosten einer Anlage über ihre Nutzungsdauer. Ein Lauf berechnet den Wertverlust jeder Anlage für einen Monat: Wert vorher, Betrag und Wert danach, als Entwurf mit einer Zeile pro Anlage. Wo Ihre Einstellungen es verlangen, prüft ihn jemand anderes als die Person, die den Lauf angelegt hat. Das Verbuchen erzeugt einen ausgeglichenen Buchungssatz zum letzten Tag des Monats und senkt den Wert jeder Anlage. Die Monate werden der Reihe nach abgeschrieben.",
+      "steps": [
+        "Sie klicken auf „Lauf anlegen“, wählen den Monat und klicken auf „Lauf starten“.",
+        "Sie warten, bis er berechnet ist. Er wird zu einem Entwurf mit einer Zeile pro Anlage.",
+        "Klicken Sie auf „Prüfen“.",
+        "Klicken Sie auf „Ins Hauptbuch verbuchen“."
+      ],
+      "forYou": {
+        "any": "Haben sich Anlagen geändert, nachdem der Lauf angelegt wurde, wird er abgelehnt. Klicken Sie auf „Lauf abbrechen“ und legen Sie ihn neu an. Ihre Einstellungen können den Lauf jeden Monat automatisch anlegen.",
+        "manufacturing": "Maschinen folgen Methode und Nutzungsdauer ihrer Klasse, sodass jede Zeile nach denselben Regeln berechnet wird.",
+        "services": "Laptops und Telefone verlieren im selben Lauf an Wert wie alles andere."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Lauf für den Monat anlegen, prüfen und einen Buchungssatz verbuchen",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen Lauf abbrechen, nachdem eine neue Anlage erfasst wurde, und ihn neu anlegen",
+          "example": "Agentur · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Einen Entwurf prüfen, in dem eine Zeile viel größer ist als die anderen, und die neu bewertete Anlage finden",
+          "example": "Kunststofffabrik · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/valuations",
+      "question": "Was ist eine Bewertung?",
+      "title": "Erfassen, dass eine Anlage mehr oder weniger wert ist, als die Buchhaltung ausweist",
+      "rule": "Ist eine Anlage weniger oder mehr wert, als Ihre Buchhaltung ausweist, sollte die Buchhaltung das zeigen, sobald jemand es freigegeben hat.",
+      "why": "Eine Bewertung erfasst einen neuen Wert für eine Anlage. Die Art kann Neubewertung, Wertminderung oder Korrektur sein, mit dem Grund. Bei einer Freigaberichtlinie wartet sie auf die freigebende Person. Nach der Freigabe wird die Differenz verbucht. Die Abschreibung ab dem nächsten Monat wird aus dem neuen Wert berechnet.",
+      "steps": [
+        "Sie klicken auf „Anlage neu bewerten oder wertmindern“ oder nutzen die Registerkarte „Wert“ der Anlage.",
+        "Sie wählen die Art und geben den neuen Wert und den Grund an. Der Grund kann formatiert werden und einen Kollegen nennen.",
+        "Klicken Sie auf „Bewertung beantragen“.",
+        "Die freigebende Person gibt sie frei, oder ohne Richtlinie wird sie sofort freigegeben, und sie wird verbucht."
+      ],
+      "forYou": {
+        "any": "Der Grund bleibt bei der Bewertung, sodass jeder sehen kann, warum sich die Zahl geändert hat.",
+        "property": "Erfassen Sie die Neubewertung eines Gebäudes.",
+        "manufacturing": "Erfassen Sie eine Wertminderung für eine Maschine, die nicht mehr genutzt wird."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Den Wert eines Gebäudes nach einem unabhängigen Gutachten erhöhen und die Differenz verbuchen",
+          "example": "Immobilieneigentümer · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Eine bei einem Brand beschädigte Maschine wertmindern und den Verlust verbuchen",
+          "example": "Fabrik · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen Wert korrigieren, der sich bei einer Bestandsaufnahme als falsch erwiesen hat",
+          "example": "Großhändler · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/insurance",
+      "question": "Wie funktioniert die Anlagenversicherung?",
+      "title": "Eine Police erfassen, Anlagen aufnehmen und einen Versicherungsfall bis zur Regulierung verfolgen",
+      "rule": "Ein nicht versicherter Verlust geht aus Ihrer eigenen Tasche. Ein Versicherungsfall ohne Unterlagen zieht sich hin.",
+      "why": "Eine Police hält Versicherer, Policennummer, Deckung, Prämie, Daten und Selbstbehalt fest. Sie nehmen jede Anlage auf, die sie abdeckt. Ein Versicherungsfall beginnt mit dem, was geschehen ist, und dem Betrag, und durchläuft eingereicht, in Prüfung, anerkannt, reguliert und abgeschlossen. Sie tragen bis zur Prüfung die Schadennummer des Versicherers ein und bei der Regulierung die Zahlung. Das Geld aus einem regulierten Fall wird unter Finanzen als Zahlungseingang erfasst. Dreißig Tage vor Ablauf einer Police geht eine Erinnerung hinaus.",
+      "steps": [
+        "Sie klicken auf „Police erfassen“ und geben die Angaben ein.",
+        "Sie öffnen die Police und klicken für jede Anlage, die sie abdeckt, auf „Anlage in diese Police aufnehmen“.",
+        "Sie klicken auf „Versicherungsfall melden“, wenn etwas passiert, und geben an, was geschehen ist und um welchen Betrag es geht.",
+        "Sie klicken auf „Weiterschalten“, sobald der Fall vorankommt."
+      ],
+      "forYou": {
+        "any": "Eine verlorene oder gestohlene Anlage kann auf einen Versicherungsfall verweisen, sodass die Unterlagen an einem Ort liegen.",
+        "wholesale": "Nehmen Sie Fahrzeuge und Lagertechnik in eine Police auf und machen Sie Unfallschäden geltend.",
+        "property": "Nehmen Sie Aufzüge, Generatoren und Einbauten in eine Gebäudepolice auf."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Alle Lkw in eine Flottenpolice aufnehmen und nach einem Unfall einen Versicherungsfall melden",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Eine Gebäudepolice mit Selbstbehalt und Ablaufdatum erfassen",
+          "example": "Immobilienverwaltung · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Einen Versicherungsfall auf „reguliert“ setzen und die Zahlung erfassen",
+          "example": "Agentur · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/budgets",
+      "question": "Warum Investitionsbudgets festlegen?",
+      "title": "Festlegen, was jedes Jahr nach Kategorie für neue Anlagen ausgegeben werden darf",
+      "rule": "Wenn Sie keine Grenze für Ausgaben an Ausstattung setzen, merken Sie es erst, wenn das Geld weg ist.",
+      "why": "Ein Investitionsbudget ist das, was in einem Jahr nach Kategorie für neue Anlagen ausgegeben werden darf. Diese Seite stellt es neben das Angeschaffte, den Rest, den verbrauchten Anteil, die Kosten für den Ersatz von Anlagen am Ende ihrer Nutzungsdauer und das Budget der Finanzabteilung. Wählen Sie das Jahr und klicken Sie auf „Budget festlegen“.",
+      "steps": [
+        "Sie wählen das Jahr.",
+        "Sie klicken auf „Budget festlegen“ und geben einen Betrag für eine Kategorie an.",
+        "Sie lesen die Tabelle: „Budget“, „Angeschafft“, „Verbleibend“, „Verbraucht“, „Zu ersetzen“ und „Finanzbudget“.",
+        "Sie sehen sie erneut an, wenn Anlagen in Betrieb genommen werden."
+      ],
+      "forYou": {
+        "any": "Sie sehen, wie viel vom Ausstattungsbudget verbraucht ist und was der Ersatz der ältesten Anlagen hinzufügen würde.",
+        "wholesale": "Planen Sie das Budget für Lkw und Fördertechnik nach Jahr.",
+        "healthcare": "Planen Sie das Budget für Geräte nach Kategorie."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Das Budget für IT-Ausstattung für nächstes Jahr festlegen und zusehen, wie es sich mit in Betrieb genommenen Laptops füllt",
+          "example": "Agentur · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Das Fahrzeugbudget mit den Kosten für den Ersatz der ältesten Lkw vergleichen",
+          "example": "Großhändler · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Vor einem Büroausbau prüfen, was im Möbelbudget übrig ist",
+          "example": "Büro · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/replacement",
+      "question": "Was ist der Ersatzplan?",
+      "title": "Sehen, welche Anlagen am dringendsten ersetzt werden sollten, und was es kosten würde",
+      "rule": "Eine Anlage zu spät zu ersetzen kostet Reparaturen und Ausfallzeit. Sie zu früh zu ersetzen verschwendet Geld.",
+      "why": "Jede Anlage erhält eine Punktzahl von 100 nach ihrem Alter im Verhältnis zur Nutzungsdauer, ihren bisherigen Wartungskosten, ihrer Ausfallzeit, ihrem Zustand, ihrer Garantie und ihrem Buchwert. Anlagen, die den Schwellenwert Ihrer Organisation erreichen oder überschreiten, werden empfohlen. Die Seite zeigt die Gründe und die Kosten für ihren Ersatz nach Jahr. Sie können alle bewerteten Anlagen anzeigen.",
+      "steps": [
+        "Sie öffnen die Seite Ersatzplan und lesen, wie viele empfohlen werden.",
+        "Sie lesen die Punktzahl jeder Anlage und den Grund.",
+        "Sie lesen, was ihr Ersatz kostet: erst die Anlagen, deren Nutzungsdauer schon abgelaufen ist, dann Jahr für Jahr.",
+        "Sie setzen das Häkchen bei „Alle bewerteten Anlagen anzeigen“, um den Rest zu sehen."
+      ],
+      "forYou": {
+        "any": "Es ist eine Orientierung mit Gründen, kein Urteil. Sie entscheiden.",
+        "wholesale": "Finden Sie die Lkw, deren Betrieb mehr kostet, als sie wert sind.",
+        "manufacturing": "Finden Sie Maschinen, die mehr Zeit außer Betrieb verbringen als im Einsatz."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Die Transporter mit hohen Reparaturkosten finden und ihren Ersatz über zwei Jahre planen",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Vor der Freigabe eines Kaufs die Gründe hinter der Punktzahl einer Anlage lesen",
+          "example": "Büro · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Sehen, was der Ersatz der ältesten Pressen Jahr für Jahr kosten würde",
+          "example": "Kunststofffabrik · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/verification",
+      "question": "Wie funktionieren Bestandsaufnahmen?",
+      "title": "Von Hand oder per Scan prüfen, ob Anlagen dort sind, wo das Verzeichnis sie führt",
+      "rule": "Ein Verzeichnis, das niemand prüft, entfernt sich von der Wirklichkeit.",
+      "why": "Eine Bestandsaufnahme wird für eine Niederlassung, einen Standort, eine Kategorie oder eine Klasse geplant. Die Anlagen, die laut Verzeichnis dort sein sollten, werden aufgeführt. Sie erfassen für jede Anlage, was gefunden wurde, oder scannen ihre Etiketten. Am richtigen Ort gefunden heißt geprüft, anderswo gefunden heißt umgesetzt. Sie markieren den Rest als vermisst und klären dann jede Abweichung: Verzeichnis berichtigen, als vermisst melden, Schaden melden oder akzeptieren. Die Bestandsaufnahme wird nur abgeschlossen, wenn nichts mehr offen ist.",
+      "steps": [
+        "Sie klicken auf „Bestandsaufnahme planen“ und wählen, was gezählt wird.",
+        "Klicken Sie auf „Zählung starten“.",
+        "Sie erfassen, was gefunden wurde, oder scannen die Etiketten.",
+        "Sie klicken auf „Rest als vermisst markieren“, klären jede Abweichung und schließen die Bestandsaufnahme ab."
+      ],
+      "forYou": {
+        "any": "Funde vom Smartphone warten auf der Seite Vor-Ort-Funde. „Übernehmen“ berichtigt das Verzeichnis, „Zurückstellen“ lässt es, wie es ist.",
+        "hotel": "Zählen Sie jede Etage für sich.",
+        "education": "Zählen Sie jedes Klassenzimmer und jedes Labor.",
+        "retail": "Zählen Sie jede Filiale."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Am ersten Montag des Quartals die Möbel Etage für Etage zählen",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Jeden Computer in einem Labor scannen und den Rest als vermisst markieren",
+          "example": "Schule · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Die Ausstattung jeder Filiale zählen und zwei Scanner als vermisst melden",
+          "example": "Einzelhandelskette · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine Bestandsaufnahme abschließen, nachdem jede Abweichung geklärt ist",
+          "example": "Büro · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/utilisation",
+      "question": "Was zeigt die Auslastung?",
+      "title": "Sehen, wie stark jede Anlage laut Zähler genutzt wurde und wie lange sie außer Betrieb war",
+      "rule": "Eine Anlage, die ungenutzt herumsteht, kostet Geld. Eine, die zu stark genutzt wird, verschleißt früh.",
+      "why": "Die Auslastung zeigt, was jede Anlage mit Zähler in den letzten 30, 90 oder 180 Tagen laut ihren Zählerständen verbraucht hat, und den Anteil des Zeitraums, in dem sie verfügbar war. Der letzte Zählerstand und die Ausfallzeit werden angezeigt.",
+      "steps": [
+        "Sie wählen den Zähler und den Zeitraum.",
+        "Sie lesen Nutzung, letzten Zählerstand und Ausfallzeit jeder Anlage.",
+        "Sie erfassen Zählerstände auf der Seite einer Anlage, wenn welche fehlen.",
+        "Sie entscheiden anhand der Ergebnisse, was umgesetzt, repariert oder ausgemustert wird."
+      ],
+      "forYou": {
+        "any": "Anlagen ohne Zählerstände für diesen Zähler erscheinen nicht, also erfassen Sie zuerst Zählerstände.",
+        "wholesale": "Vergleichen Sie die Kilometer jedes Lkw.",
+        "construction": "Vergleichen Sie Maschinenstunden über die Baustellen hinweg."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Die gefahrenen Kilometer jedes Lkw über 90 Tage vergleichen und die am stärksten genutzten wechseln",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Einen Bagger mit wenigen Betriebsstunden finden und dorthin umsetzen, wo er gebraucht wird",
+          "example": "Bauunternehmen · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Eine Anlage finden, die den halben Zeitraum außer Betrieb war, und entscheiden, ob sie behalten wird",
+          "example": "Büro · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/floor",
+      "question": "Was sind Vor-Ort-Funde?",
+      "title": "Prüfen, was das Smartphone vor Ort gesendet hat",
+      "rule": "Das Verzeichnis wird nie stillschweigend geändert. Wer mit dem Smartphone zählt, sendet Funde, und jemand übernimmt sie.",
+      "why": "Vor-Ort-Funde sind das, was die Smartphone-App gesendet hat: Bestätigungen, Zählerstände und Schadensmeldungen. Eine Bestätigung, die vom Verzeichnis abweicht, wartet hier darauf, übernommen zu werden, was das Verzeichnis berichtigt, oder zurückgestellt zu werden. Jeder Fund zeigt die Anlage, was gesendet wurde, wer es gesendet hat und wer entschieden hat.",
+      "steps": [
+        "Sie öffnen die Seite Vor-Ort-Funde und filtern nach Status oder Art.",
+        "Sie vergleichen, was gesendet wurde, mit dem Verzeichnis.",
+        "Sie wählen „Übernehmen“, um das Verzeichnis zu berichtigen, oder „Zurückstellen“.",
+        "Sie sehen, wer entschieden hat."
+      ],
+      "forYou": {
+        "any": "Das Verzeichnis ändert sich nur, wenn eine Person es so festlegt.",
+        "hotel": "Das Housekeeping zählt Zimmer mit dem Smartphone, und Sie prüfen die Abweichungen.",
+        "construction": "Mitarbeiter auf der Baustelle bestätigen Maschinen und melden Zählerstände."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Einen Fund übernehmen, laut dem ein Stuhl in einem anderen Raum steht, und das Verzeichnis ihn umsetzen lassen",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Einen Fund zurückstellen, der von der falschen Baustelle gesendet wurde",
+          "example": "Bauunternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen vom Smartphone gesendeten Zählerstand übernehmen",
+          "example": "Großhändler · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/returns",
+      "question": "Wie funktionieren Rückgaben beim Austritt?",
+      "title": "Alles auflisten, was eine ausscheidende Person verwahrt, und jedes Stück zurücknehmen",
+      "rule": "Wenn jemand geht, sollte das Unternehmen keinem Laptop hinterherlaufen müssen.",
+      "why": "Eine Checkliste öffnet sich von selbst, wenn ein Mitarbeiter, der Anlagen verwahrt, unter Personal als ausscheidend markiert wird. Sie können auch von Hand eine anlegen. Nehmen Sie jede Anlage zurück, sobald sie kommt. Für eine, die nicht zurückkommt, melden Sie sie als nicht zurückgegeben oder wählen „Nicht zurückfordern“, jeweils mit Grund. Schließen Sie die Checkliste, sobald nichts mehr aussteht.",
+      "steps": [
+        "Eine Checkliste öffnet sich, wenn Mitarbeiter als ausscheidend markiert werden, oder Sie klicken auf „Checkliste öffnen“.",
+        "Sie klicken bei jeder Anlage auf „Zurücknehmen“, sobald sie zurückkommt.",
+        "Sie wählen „Nicht zurückgegeben: melden“ oder „Nicht zurückfordern“, jeweils mit Grund.",
+        "Sie klicken auf „Checkliste schließen“."
+      ],
+      "forYou": {
+        "any": "Sie wissen am letzten Tag, was zurückgegeben wurde und was nicht.",
+        "services": "Nehmen Sie Laptops, Telefone und Zugangskarten zurück.",
+        "retail": "Nehmen Sie Kassenschlüssel und Handgeräte zurück."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Laptop, Telefon und Ladegerät zurücknehmen und die Checkliste schließen",
+          "example": "Agentur · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Einen nicht zurückgegebenen Laptop melden und ausbuchen lassen",
+          "example": "Büro · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Von einem ausscheidenden Kassierer einen Handscanner zurücknehmen",
+          "example": "Einzelhandelskette · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/losses",
+      "question": "Wie melde ich eine verlorene Anlage?",
+      "title": "Eine Anlage als vermisst markieren, die Untersuchung erfassen und den Fall als gefunden oder ausgebucht abschließen",
+      "rule": "Ein Verlust braucht einen Nachweis: wann, wo und was unternommen wurde.",
+      "why": "Eine Meldung gibt an, wann es geschah, wo die Anlage zuletzt gesehen wurde und gegebenenfalls das Aktenzeichen der Polizei. Sie erfassen die Untersuchung, sobald Sie mehr erfahren. Sie erledigen die Meldung als gefunden oder ausgebucht. Ein ausgebuchter Verlust kann auf einen Versicherungsfall verweisen. „Zurückziehen“ nimmt eine irrtümliche Meldung zurück.",
+      "steps": [
+        "Sie klicken auf „Anlage als verloren oder gestohlen melden“ und geben die Angaben ein.",
+        "Sie klicken auf „Untersuchung erfassen“, sobald Sie mehr erfahren.",
+        "Sie klicken auf „Erledigen“ und wählen gefunden oder ausgebucht.",
+        "Sie klicken auf „Meldung erledigen“."
+      ],
+      "forYou": {
+        "any": "Eine ausgebuchte Anlage verlässt das Verzeichnis, und der Verlust bleibt nachgewiesen.",
+        "wholesale": "Melden Sie einen gestohlenen Gabelstapler und verweisen Sie auf den Versicherungsfall."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen gestohlenen Laptop mit dem Aktenzeichen der Polizei melden",
+          "example": "Agentur · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Einen vermissten Hubwagen als in einem anderen Lager gefunden erledigen",
+          "example": "Großhändler · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Eine Meldung zur falschen Anlage zurückziehen",
+          "example": "Büro · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/reinstatements",
+      "question": "Was ist eine Wiederaufnahme?",
+      "title": "Eine ausgemusterte Anlage mit Freigabe wieder in Betrieb nehmen",
+      "rule": "Etwas zurückzuholen sollte eine Entscheidung sein, keine Bearbeitung.",
+      "why": "Eine ausgemusterte Anlage oder eine vor dem Abgang kommt nur durch eine freigegebene Wiederaufnahme wieder in Gebrauch. Sie beantragen sie auf der Registerkarte „Wert“ der Anlage, und sie wird freigegeben. Eine Anlage, die abgegangen oder ausgebucht ist, kommt nicht zurück. Eine Wiederaufnahme kann abgebrochen werden.",
+      "steps": [
+        "Sie öffnen die Registerkarte „Wert“ der Anlage und klicken auf „Wieder in Betrieb nehmen“.",
+        "Sie geben den Grund an und mit welchem Status sie zurückkommt.",
+        "Sie warten auf die freigebende Person.",
+        "Sie sehen hier jeden Antrag."
+      ],
+      "forYou": {
+        "any": "Grund und Entscheidung bleiben bei der Anlage.",
+        "manufacturing": "Holen Sie eine eingelagerte Maschine für eine Hochsaison zurück."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Eine eingelagerte Presse für einen großen Auftrag wieder in Betrieb nehmen",
+          "example": "Kunststofffabrik · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine für die falsche Anlage beantragte Wiederaufnahme abbrechen",
+          "example": "Büro · Nairobi"
+        },
+        {
+          "for": "services",
+          "text": "Einen Ersatzlaptop nach einer Reparatur zurückholen",
+          "example": "Agentur · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/disposals",
+      "question": "Wie funktionieren Abgänge?",
+      "title": "Eine Anlage mit Freigabe verkaufen, verschrotten oder abgeben und den Gewinn oder Verlust verbuchen",
+      "rule": "Wird eine Anlage unter ihrem Buchwert verkauft, ist das ein Verlust, darüber ein Gewinn. Die Buchhaltung sollte zeigen, was davon zutrifft.",
+      "why": "Ein Abgang hält fest, wie und warum eine Anlage das Unternehmen verlässt: Verkauf, Verschrottung, Spende, Rückgabe und so weiter, und welchen Erlös Sie erwarten. Die Anlage wird als „vor Abgang“ angezeigt. Wo Ihre Einstellungen es verlangen, kann zuerst eine Begutachtung erfasst werden. Nach der Freigabe führen Sie den Abgang mit dem erzielten Erlös durch, und der Gewinn oder Verlust wird verbucht. Ein Abgang kann abgebrochen werden, bevor er durchgeführt ist.",
+      "steps": [
+        "Sie klicken auf „Abgang einer Anlage erfassen“ oder auf „Abgang erfassen“ auf der Registerkarte „Wert“ der Anlage.",
+        "Sie wählen Art und Grund und geben den erwarteten Erlös an.",
+        "Sie erfassen die Begutachtung, wenn Ihre Einstellungen eine verlangen.",
+        "Sie klicken auf „Durchführen“ und geben den erzielten Erlös an."
+      ],
+      "forYou": {
+        "any": "Eine Anlage kann auch als „Gebraucht“ mit einer Güteklasse in den Bestand zurückgegeben werden, um erneut verkauft zu werden.",
+        "retail": "Verkaufen Sie alte Ausstattung und sehen Sie den Gewinn oder Verlust.",
+        "wholesale": "Verkaufen Sie einen ausgemusterten Lkw und erfassen Sie den Erlös."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Einen ausgemusterten Lkw unter seinem Buchwert verkaufen und den Verlust verbuchen",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen kaputten Drucker verschrotten und erfassen, dass er nichts eingebracht hat",
+          "example": "Büro · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Eine gebrauchte Bohrmaschine als „Gebraucht“, Güteklasse B, in den Bestand zurückgeben",
+          "example": "Bauunternehmen · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/ask",
+      "question": "Wie funktioniert „Verzeichnis fragen“?",
+      "title": "Eine Frage in Worten stellen und eine Antwort aus Ihrem eigenen Verzeichnis erhalten",
+      "rule": "Nicht jeder weiß, welcher Bericht die Antwort enthält.",
+      "why": "Sie geben eine Frage ein, etwa welche Garantien in den nächsten 60 Tagen enden. Der KI-Anbieter Ihrer Organisation wählt nur aus, welche Frage das Verzeichnis beantwortet. Ihre Anlagen sieht er nie. Die Antwort wird in Ihrem Namen berechnet, im Rahmen dessen, was Sie sehen dürfen. Ist kein Anbieter eingerichtet, wählt ein Administrator unter Integrationen einen aus.",
+      "steps": [
+        "Sie geben eine Frage ein.",
+        "Sie lesen die Antwort.",
+        "Sie öffnen „Was das Verzeichnis gefunden hat“, um die Einzelheiten zu sehen.",
+        "Sie sehen, welche Frage das Verzeichnis beantwortet hat."
+      ],
+      "forYou": {
+        "any": "Sie erhalten eine Antwort im Rahmen Ihrer eigenen Berechtigungen und Niederlassungen.",
+        "healthcare": "Fragen Sie, welche Geräte keinen Wartungsvertrag haben."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Fragen, welche Garantien in den nächsten 60 Tagen enden",
+          "example": "Praxis · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Fragen, welche Anlagen vermisst werden",
+          "example": "Büro · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Fragen, wie viel für neue Anlagen budgetiert und wie viel ausgegeben ist",
+          "example": "Großhändler · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/predictions",
+      "question": "Was zeigen die Prognosen?",
+      "title": "Sehen, welche Anlagen als Nächstes am ehesten ausfallen und wann Aufträge fällig werden",
+      "rule": "Für einen Ausfall vorauszuplanen ist günstiger, als nur zu reagieren.",
+      "why": "Prognosen werten aus, was das Verzeichnis bereits enthält. Sie reihen die Anlagen, die als Nächstes am ehesten ausfallen, mit den Gründen und dem erwarteten Zeitpunkt des nächsten Ausfalls, zeigen, wann zählerbasierte Aufträge beim aktuellen Tempo der Zähler fällig werden, und zeigen, was der Ersatz alternder Anlagen Jahr für Jahr im Vergleich zu den Investitionsbudgets kostet. Jede ist eine Faustregel mit ihren Gründen: ein Datum zum Planen, nie ein Versprechen.",
+      "steps": [
+        "Sie lesen „Fallen als Nächstes am ehesten aus“, mit den Gründen und dem erwarteten Datum.",
+        "Sie setzen das Häkchen bei „Auch geringes Risiko anzeigen“, um den Rest zu sehen.",
+        "Sie lesen, wann zählerbasierte Aufträge fällig werden.",
+        "Sie lesen die Kosten für den Ersatz alternder Anlagen nach Jahr."
+      ],
+      "forYou": {
+        "any": "Ein Datum zum Planen, nie ein Versprechen.",
+        "wholesale": "Planen Sie die Lkw-Wartung vor der Hochsaison.",
+        "manufacturing": "Planen Sie Maschinenstillstände vor einer Panne."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Die Lkw, die am ehesten ausfallen, vor der Hochsaison warten",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Stillstand für eine Presse planen, die etwa alle 90 Tage ausfällt",
+          "example": "Kunststofffabrik · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Sehen, wann zählerbasierte Aufträge nächsten Monat fällig werden",
+          "example": "Kurierdienst · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/anomalies",
+      "question": "Was sind Auffälligkeiten?",
+      "title": "Sehen, was die nächtliche Prüfung als prüfenswert gefunden hat",
+      "rule": "Ein Problem, das früh bemerkt wird, ist günstiger als eines, das spät bemerkt wird.",
+      "why": "Eine nächtliche Prüfung findet etwa eine Anlage, die zu oft umgesetzt wurde, Kosten, die aus dem Rahmen fallen, eine Bestandsaufnahme mit Abweichungen, einen Zähler, der gesprungen ist, einen verstummten Tracker oder mehr Kraftstoff, als ein Tank fasst. Ein Fund bleibt, bis jemand ihn zurückstellt (das Verzeichnis stimmt) oder erledigt (es wurde etwas unternommen). Sie können sofort prüfen lassen.",
+      "steps": [
+        "Sie öffnen die Seite Auffälligkeiten und filtern nach Status oder Art.",
+        "Sie lesen den Fund, wie schwer er wiegt, und die Einzelheiten.",
+        "Sie wählen „Maßnahme erfassen“ oder „Zurückstellen“: Das Verzeichnis stimmt.",
+        "Sie klicken auf „Jetzt prüfen“, um die Prüfung auszuführen."
+      ],
+      "forYou": {
+        "any": "Sie sehen Ungewöhnliches, nach dem Sie nicht gesucht hätten.",
+        "wholesale": "Eine Tankung, die größer ist als der Tank, wird markiert.",
+        "construction": "Eine Maschine, die oft umgesetzt wurde, wird markiert."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Eine markierte Tankung prüfen, die mehr ist, als der Tank fasst",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Eine Maschine ansehen, die in einer Woche viermal umgesetzt wurde",
+          "example": "Bauunternehmen · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Einen Fund zurückstellen, nachdem geprüft ist, dass das Verzeichnis stimmt",
+          "example": "Büro · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/documents",
+      "question": "Was sind gelesene Dokumente?",
+      "title": "Eine Rechnung, Garantie oder Versicherungsbestätigung in Felder einlesen lassen",
+      "rule": "Angaben vom Papier abzutippen ist langsam und fehleranfällig.",
+      "why": "Eine Rechnung, eine Garantie oder eine Versicherungsbestätigung wird vom KI-Anbieter Ihrer Organisation in Felder eingelesen. Das Gelesene ist nur ein Vorschlag, bis jemand es prüft und übernimmt oder ablehnt. Sie fügen den Text eines Dokuments ein und sehen, was darin steht.",
+      "steps": [
+        "Sie fügen den Text eines Dokuments ein.",
+        "Sie lesen, was eingelesen wurde.",
+        "Sie wählen „Prüfen und übernehmen“ oder „Ablehnen“.",
+        "Sie filtern nach Status oder Art."
+      ],
+      "forYou": {
+        "any": "Nichts wird gespeichert, bevor eine Person es übernimmt.",
+        "healthcare": "Lesen Sie ein Garantiezertifikat für ein Gerät in Felder ein.",
+        "property": "Lesen Sie eine Versicherungsbestätigung in eine Police ein."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Garantie einfügen und das Gelesene übernehmen",
+          "example": "Büro · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Eine Versicherungsbestätigung einlesen und das Enddatum vor dem Übernehmen korrigieren",
+          "example": "Immobilienverwaltung · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ein Dokument ablehnen, das vom falschen Lieferanten eingelesen wurde",
+          "example": "Großhändler · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/photo-checks",
+      "question": "Was sind Fotoprüfungen?",
+      "title": "Prüfen, ob ein Foto von einer Bestandsaufnahme brauchbar und keine Kopie ist",
+      "rule": "Ein Foto von einer Bestandsaufnahme ist nur ein Nachweis, wenn es scharf ist und zu dieser Anlage gehört.",
+      "why": "Die Seite prüft, ob ein Bild groß genug ist, scharf, weder zu dunkel noch überbelichtet, und keine Kopie eines Bildes, das bereits für eine andere Anlage gesendet wurde. An der Anlage wird nichts geändert. Vor Ort gesendete Fotos werden beim Senden geprüft, und die, die einen zweiten Blick brauchen, werden aufgeführt.",
+      "steps": [
+        "Sie geben die Anlagennummer ein und wählen das Foto.",
+        "Sie lesen das Ergebnis.",
+        "Stimmt es mit einem Bild überein, das für eine andere Anlage gesendet wurde, erfahren Sie, mit welchem.",
+        "Sie filtern nach Ergebnis."
+      ],
+      "forYou": {
+        "any": "Prüfer sehen sich nur Bilder an, die einen zweiten Blick brauchen.",
+        "hotel": "Prüfen Sie Zimmerfotos, die bei einer Bestandsaufnahme aufgenommen wurden."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Foto von einer Bestandsaufnahme prüfen und feststellen, dass es zu einer anderen Anlage passt",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Bilder prüfen, die einen zweiten Blick brauchen",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Bestätigen, dass ein scharfes Bild in Ordnung ist",
+          "example": "Büro · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/assets/categories",
+      "question": "Warum Kategorien festlegen?",
+      "title": "Anlagen gruppieren und jeder Gruppe Nutzungsdauer, Methode und Konten geben, mit denen eine neue Anlage beginnt",
+      "rule": "Jede Anlage einer Art sollte einmal und auf dieselbe Weise eingerichtet werden.",
+      "why": "Eine Kategorie gruppiert Anlagen, etwa IT-Ausstattung, und kann in einer anderen liegen. Sie gibt Nutzungsdauer, Abschreibungsmethode und Restwert vor (was am Ende der Nutzungsdauer übrig bleibt) sowie die Sachkonten für Anschaffungskosten, kumulierte Abschreibung und Abschreibungsaufwand. Eine Kategorie ohne eigenen Wert übernimmt den der übergeordneten. Sie können für jede Anlage darin eine Seriennummer verlangen.",
+      "steps": [
+        "Sie legen eine Kategorie mit einem Code an und ordnen sie bei Bedarf einer anderen unter.",
+        "Sie geben Nutzungsdauer, Methode und Restwert an.",
+        "Sie wählen ihre Sachkonten oder überlassen das den Verbuchungskonten der Organisation.",
+        "Sie setzen das Häkchen bei „Jede Anlage braucht eine Seriennummer“, wenn ihre Anlagen immer eine tragen sollen."
+      ],
+      "forYou": {
+        "any": "Neue Anlagen übernehmen die Werte ihrer Kategorie, sodass niemand sie neu eintippt.",
+        "retail": "IT, Einrichtung und Fahrzeuge sind typische Kategorien.",
+        "construction": "Baumaschinen, Fahrzeuge und Werkzeuge sind typische Kategorien."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "IT-Ausstattung mit Computern darin anlegen und Computern eine Nutzungsdauer von drei Jahren geben",
+          "example": "Agentur · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Fahrzeuge und Baumaschinen mit ihren Sachkonten anlegen",
+          "example": "Bauunternehmen · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Seriennummern für Elektronik verlangen",
+          "example": "Einzelhandelskette · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/classes",
+      "question": "Was ist eine Anlagenklasse?",
+      "title": "Die Regeln für eine Art von Anlage, etwa Laptops, einmal festlegen",
+      "rule": "Nutzungsdauer und Abschreibung ändern sich nicht von einem Laptop zum nächsten.",
+      "why": "Eine Klasse enthält die Regeln für eine Art von Anlage: Nutzungsdauer, Methode, Restwert, ab welchen Kosten aktiviert wird (darunter ist ein Stück Aufwand) und wie oft gezählt wird. Die Werte einer Klasse haben Vorrang vor denen ihrer Kategorie.",
+      "steps": [
+        "Sie legen eine Klasse mit Namen und Code an.",
+        "Sie wählen ihre Kategorie.",
+        "Sie geben Nutzungsdauer, Methode, Restwert, die Kosten, ab denen aktiviert wird, und den Zählrhythmus an.",
+        "Sie deaktivieren es, wenn es nicht mehr genutzt wird."
+      ],
+      "forYou": {
+        "any": "Anlagen dieser Klasse beginnen mit der richtigen Nutzungsdauer und Methode.",
+        "services": "Legen Sie Laptops, Telefone und Monitore an.",
+        "wholesale": "Legen Sie Gabelstapler und Transporter an."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Eine Klasse „Laptop“ anlegen, die alle 12 Monate gezählt wird",
+          "example": "Agentur · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Eine Klasse „Gabelstapler“ mit längerer Nutzungsdauer als ein Transporter anlegen",
+          "example": "Großhändler · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Die Kosten festlegen, unter denen ein Stück Aufwand ist",
+          "example": "Büro · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/statuses",
+      "question": "Was sind Anlagenstatus?",
+      "title": "Ein eigenes Wort dafür anlegen, was mit einer Anlage geschieht",
+      "rule": "Ihre Leute haben eigene Wörter für den Zustand einer Anlage, und das Verzeichnis sollte sie verwenden, ohne seine Regeln zu brechen.",
+      "why": "Es gibt eingebaute Status, und Sie können eigene anlegen, etwa „An Kunden verliehen“. Jeder eigene verhält sich wie einer der eingebauten Arbeitsstatus, sodass die Regeln weiter gelten: Eine abgegangene Anlage wird nie zugewiesen, wie auch immer Sie den Status nennen. Welche eingebauten Status gewählt werden dürfen, legen Sie unter Einstellungen, Anlagen fest.",
+      "steps": [
+        "Sie lesen die eingebauten Status.",
+        "Sie legen einen Status mit einem Namen an.",
+        "Sie wählen, welchem eingebauten Status er entspricht.",
+        "Das Verzeichnis und seine Berichte zählen ihn als diesen Status."
+      ],
+      "forYou": {
+        "any": "Ihre eigenen Wörter, ohne die Regeln zu verlieren.",
+        "events": "Verwenden Sie „Vor Ort“ oder „Eingelagert“."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "„An Kunden verliehen“ anlegen, das sich wie „Zugewiesen“ verhält",
+          "example": "Agentur · Nairobi"
+        },
+        {
+          "for": "events",
+          "text": "„Eingelagert“ anlegen, das sich wie „Verfügbar“ verhält",
+          "example": "Veranstaltungsagentur · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "„Wartet auf Teile“ anlegen, das sich wie „In Wartung“ verhält",
+          "example": "Großhändler · Accra"
+        }
+      ]
+    }
+  ]
+}

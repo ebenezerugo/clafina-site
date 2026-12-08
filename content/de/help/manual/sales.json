@@ -1,0 +1,2079 @@
+{
+  "kind": "help-manual",
+  "module": "sales",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/sales/home",
+      "purpose": "Alles zwischen der Preisanfrage eines Kunden und dem Geld auf Ihrem Bankkonto.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/sales/quotations",
+      "purpose": "Ein Preis, den Sie einem Kunden anbieten. Nimmt er an, wird daraus ein Kundenauftrag.",
+      "covers": [
+        "sales/quotations/:id",
+        "sales/quotations/:id/edit",
+        "sales/quotations/new"
+      ],
+      "questions": [
+        {
+          "key": "send-quotation",
+          "question": "Ein Angebot senden und in einen Auftrag umwandeln",
+          "answer": "Verkaufen › Angebote › Neues Angebot: Wählen Sie den Kunden, fügen Sie die Positionen und ein Gültig-bis-Datum hinzu und reichen Sie das Angebot ein; ein Rabatt über Ihrem Limit wartet auf eine Führungskraft. Senden Sie den Link, erfassen Sie die Antwort und erstellen Sie dann einen Kundenauftrag. Auf dem Smartphone geht das genauso; zum Speichern ist eine Verbindung nötig.",
+          "words": [
+            "angebot",
+            "angebote",
+            "kostenvoranschlag",
+            "schätzung",
+            "preisangebot",
+            "gültig bis",
+            "ablaufdatum",
+            "gegenangebot",
+            "in auftrag umwandeln",
+            "kundenauftrag"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quotation-cannot-send",
+          "symptom": "Ich kann mein Angebot nicht senden",
+          "cause": "Nur ein freigegebenes Angebot kann gesendet werden. Ein Entwurf muss zuerst eingereicht werden, und wo eine Freigaberichtlinie gilt, wartet er auf eine freigebende Person.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie das Angebot",
+              "rest": "und prüfen Sie den Status.",
+              "see": "Entwurf, wartet auf Freigabe oder freigegeben."
+            },
+            {
+              "lead": "Klicken Sie auf „Einreichen“,",
+              "rest": "falls noch ein Entwurf vorliegt.",
+              "see": "Es ist sofort freigegeben oder wartet auf eine freigebende Person."
+            },
+            {
+              "lead": "Bitten Sie die freigebende Person um eine Entscheidung",
+              "rest": "im Posteingang, falls das Angebot wartet.",
+              "see": "Das Angebot wird als freigegeben angezeigt und kann gesendet werden."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "angebot hängt im entwurf",
+            "angebot wartet auf freigabe",
+            "angebot lässt sich nicht senden"
+          ]
+        },
+        {
+          "key": "quotation-no-order",
+          "symptom": "Ich kann mein Angebot nicht in einen Kundenauftrag umwandeln",
+          "cause": "Nur ein angenommenes Angebot wird zum Auftrag, und nur ein gesendetes Angebot kann als angenommen markiert werden. Ein Angebot ohne Positionen enthält nichts zu bestellen, und eines, das bereits zum Auftrag wurde, lässt sich nicht noch einmal umwandeln.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie das Angebot",
+              "rest": "und prüfen Sie, ob es als gesendet angezeigt wird und Positionen hat.",
+              "see": "Sein Status und seine Positionen."
+            },
+            {
+              "lead": "Halten Sie die Antwort des Kunden fest:",
+              "rest": "angenommen oder abgelehnt.",
+              "see": "Das Angebot wird als angenommen angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Kundenauftrag erstellen“.",
+              "rest": "",
+              "see": "Der Auftrag öffnet sich mit denselben Positionen und Preisen."
+            }
+          ],
+          "words": [
+            "kundenauftrag erstellen fehlt",
+            "angebot nicht angenommen",
+            "angebot umwandeln"
+          ]
+        },
+        {
+          "key": "quotation-cannot-edit",
+          "symptom": "Ich kann mein Angebot nicht ändern",
+          "cause": "Ein Angebot lässt sich nur bearbeiten, solange es ein Entwurf ist. Nach dem Einreichen bleibt es, wie es war, damit festgehalten bleibt, was dem Kunden angeboten wurde.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie das Angebot",
+              "rest": "und prüfen Sie den Status.",
+              "see": "Alles außer Entwurf ist festgeschrieben."
+            },
+            {
+              "lead": "Setzen Sie es auf Entwurf zurück,",
+              "rest": "wenn es freigegeben und noch nicht gesendet ist. Andernfalls brechen Sie es ab und erstellen ein neues Angebot mit der Änderung.",
+              "see": "Ein Entwurf, den Sie bearbeiten können."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "angebot bearbeiten",
+            "angebot gesperrt",
+            "gesendetes angebot ändern"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/proformas",
+      "purpose": "Fordern Sie die Zahlung vor der Lieferung an, mit einer Rechnung, die Sie sofort senden können.",
+      "covers": [
+        "sales/proformas/:id",
+        "sales/proformas/:id/edit",
+        "sales/proformas/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "proforma-cannot-change",
+          "symptom": "Ich kann meine Proformarechnung nicht ändern",
+          "cause": "Eine Proformarechnung, die gesendet oder auf die gezahlt wurde, wird nicht geändert. Sobald Geld darauf gezahlt ist, brechen Sie sie ab oder wandeln sie um, damit sich das Bezahlte nicht nachträglich für den Kunden ändert.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Proformarechnung",
+              "rest": "und prüfen Sie den Status und was gezahlt wurde.",
+              "see": "Ihr Status und der gezahlte Betrag."
+            },
+            {
+              "lead": "Überarbeiten Sie sie,",
+              "rest": "wenn noch nichts darauf gezahlt wurde.",
+              "see": "Die Proformarechnung lässt sich wieder ändern."
+            },
+            {
+              "lead": "Brechen Sie sie ab oder wandeln Sie sie um,",
+              "rest": "wenn Geld gezahlt wurde.",
+              "see": "Die Proformarechnung wird als abgebrochen angezeigt oder wird zum Auftrag oder zur Rechnung."
+            }
+          ],
+          "words": [
+            "proformarechnung bearbeiten",
+            "proformarechnung gesperrt",
+            "proformarechnung bereits bezahlt"
+          ]
+        },
+        {
+          "key": "proforma-already-asks",
+          "symptom": "Es heißt, eine Proformarechnung fordere für dieses Angebot oder diesen Auftrag bereits Zahlung an",
+          "cause": "Für dasselbe Angebot oder denselben Auftrag fordert immer nur eine Proformarechnung Zahlung an.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Proformarechnung, die die Meldung nennt.",
+              "rest": "",
+              "see": "Die Proformarechnung, die bereits Zahlung anfordert."
+            },
+            {
+              "lead": "Brechen Sie sie ab,",
+              "rest": "wenn Sie eine neue erstellen möchten, oder verwenden Sie sie, wie sie ist.",
+              "see": "Die Proformarechnung wird als abgebrochen angezeigt, und eine neue kann erstellt werden."
+            }
+          ],
+          "words": [
+            "doppelte proformarechnung",
+            "keine weitere proformarechnung möglich"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/orders",
+      "purpose": "Was ein Kunde zu kaufen zugesagt hat, bevor es geliefert und in Rechnung gestellt wird.",
+      "covers": [
+        "sales/orders/:id",
+        "sales/orders/:id/edit",
+        "sales/orders/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-not-for-sale",
+          "symptom": "Ein Artikel wird als nicht verkäuflich abgelehnt, wenn ich ihn einem Auftrag hinzufüge",
+          "cause": "Der Artikel wird in einer Bestandsart geführt, die nicht zum Verkauf bestimmt ist, etwa Ausrüstung oder Verbrauchsmaterial für den Eigenbedarf. Ein Kundenauftrag nimmt nur Ware auf, deren Bestandsart verkäuflich ist. Die Meldung nennt den Artikel und die Art.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Bestandsarten",
+              "rest": "und suchen Sie die Art, die die Meldung nennt.",
+              "see": "Jede Art, mit der Angabe, ob sie verkäuflich ist."
+            },
+            {
+              "lead": "Wählen Sie eine andere Art für den Artikel",
+              "rest": "oder legen Sie eine eigene verkäufliche Art an. Eine integrierte Art kann nicht geändert werden.",
+              "see": "Der Artikel wird in einer verkäuflichen Art geführt."
+            },
+            {
+              "lead": "Fügen Sie den Artikel dem Auftrag erneut hinzu.",
+              "rest": "",
+              "see": "Die Position wird angenommen."
+            }
+          ],
+          "words": [
+            "kann nicht in auftrag",
+            "artikel nicht verkäuflich",
+            "nicht verkäuflich, daher nicht im auftrag möglich"
+          ]
+        },
+        {
+          "key": "order-cannot-fulfil",
+          "symptom": "Ich kann meinen Kundenauftrag nicht erfüllen",
+          "cause": "Nur ein bestätigter Auftrag kann erfüllt werden, und ein Entwurf muss zuerst eingereicht und freigegeben werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Auftrag",
+              "rest": "und prüfen Sie den Status.",
+              "see": "Entwurf, wartet auf Freigabe, freigegeben oder bestätigt."
+            },
+            {
+              "lead": "Reichen Sie ihn ein,",
+              "rest": "wenn er ein Entwurf ist, und bitten Sie die freigebende Person um eine Entscheidung, wenn er wartet.",
+              "see": "Der Auftrag wird als freigegeben angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Bestätigen“",
+              "rest": "und dann auf „Erfüllen“.",
+              "see": "Der Auftrag wird als erfüllt angezeigt."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "auftrag hängt",
+            "schaltfläche erfüllen fehlt",
+            "auftrag wartet auf freigabe"
+          ]
+        },
+        {
+          "key": "order-no-invoice",
+          "symptom": "Ich kann meinen Kundenauftrag nicht in Rechnung stellen",
+          "cause": "Ein Auftrag wird in Rechnung gestellt, sobald er erfüllt ist, und er braucht Positionen und einen Standort, weil eine Rechnung an einem Standort nummeriert und verbucht wird. Ein bereits berechneter Auftrag wird nicht zweimal in Rechnung gestellt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Auftrag",
+              "rest": "und prüfen Sie, ob er als erfüllt angezeigt wird und Positionen hat.",
+              "see": "Sein Status und seine Positionen."
+            },
+            {
+              "lead": "Legen Sie im Auftrag den Standort fest,",
+              "rest": "falls er keinen hat.",
+              "see": "Der Standort wird im Auftrag angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „In Rechnung stellen“.",
+              "rest": "",
+              "see": "Eine Rechnung im Entwurf öffnet sich zu den Preisen des Auftrags."
+            }
+          ],
+          "words": [
+            "in rechnung stellen fehlt",
+            "auftrag bereits berechnet",
+            "kein standort im auftrag"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/waybills",
+      "purpose": "Die Lieferscheine: was hinausgeht, wer es transportiert und ob es angekommen ist.",
+      "covers": [
+        "sales/waybills/:id",
+        "sales/waybills/:id/edit",
+        "sales/waybills/new"
+      ],
+      "questions": [
+        {
+          "key": "waybill-make-and-dispatch",
+          "question": "Einen Frachtbrief für ausgehende Ware erstellen",
+          "answer": "Frachtbriefe › Neuer Frachtbrief: Er beginnt als Entwurf. Klicken Sie auf „Zur Freigabe senden“ oder auf „Versenden“, wenn keine Freigabe verlangt wird. Beim Versenden wird sein Bestand aus dem Standort gebucht.",
+          "words": [
+            "lieferschein",
+            "versand",
+            "warenausgang",
+            "ware versenden",
+            "fahrer",
+            "lieferung",
+            "frachtbrief"
+          ]
+        },
+        {
+          "key": "waybill-follow-delivery",
+          "question": "Eine Lieferung verfolgen und ihre Ankunft erfassen",
+          "answer": "Öffnen Sie den Frachtbrief: „Standort aktualisieren“, solange er unterwegs ist, „Als geliefert markieren“, wenn er ankommt, und dann „Empfang erfassen“, sobald der Empfang quittiert ist. „Lieferschein (PDF)“ liefert Ihnen die Papierfassung.",
+          "words": [
+            "geliefert",
+            "empfang quittiert",
+            "liefernachweis",
+            "unterwegs",
+            "lieferschein pdf",
+            "wareneingang"
+          ]
+        },
+        {
+          "key": "waybill-disputed-delivery",
+          "question": "Eine Lieferung bearbeiten, die der Kunde reklamiert",
+          "answer": "Öffnen Sie den Frachtbrief und klicken Sie auf „Reklamieren“ (der Status zeigt dann „Reklamiert“), und klicken Sie auf „Reklamation klären“, wenn sie geklärt ist. Einen Frachtbrief finden Sie über „Frachtbrief suchen“ mit Nummer, Kunde, Auftrag oder Fahrer.",
+          "words": [
+            "reklamation",
+            "falsche ware",
+            "unvollständige lieferung",
+            "beschädigt",
+            "beschwerde",
+            "frachtbrief suchen",
+            "frachtbrief abbrechen"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waybill-cannot-dispatch",
+          "symptom": "Ich kann meinen Frachtbrief nicht versenden",
+          "cause": "Ihre Dokumenteinstellungen können Angaben verlangen, bevor ein Frachtbrief hinausgeht: seine Freigabe, den Standort, von dem er abgeht, Fahrzeug und Fahrer oder den Spediteur. Die Meldung nennt, was fehlt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Frachtbrief",
+              "rest": "und lesen Sie in der Meldung, was fehlt.",
+              "see": "Die Meldung nennt es, zum Beispiel das Fahrzeug oder den Fahrer."
+            },
+            {
+              "lead": "Ergänzen Sie die Angabe",
+              "rest": "im Frachtbrief, oder senden Sie ihn zur Freigabe, wenn das verlangt wird.",
+              "see": "Der Frachtbrief zeigt, was Sie ergänzt haben."
+            },
+            {
+              "lead": "Klicken Sie noch einmal",
+              "rest": "auf „Versenden“.",
+              "see": "Der Frachtbrief wird als unterwegs angezeigt."
+            }
+          ],
+          "words": [
+            "frachtbrief lässt sich nicht versenden",
+            "fahrzeug und fahrer erforderlich",
+            "frachtbrief braucht freigabe"
+          ]
+        },
+        {
+          "key": "waybill-too-many",
+          "symptom": "Mein Frachtbrief geht laut Meldung über das hinaus, was im Auftrag noch offen ist",
+          "cause": "Ihre Dokumenteinstellungen können verhindern, dass Sie mehr liefern als bestellt. Die Meldung nennt den Artikel und wie viel im Kundenauftrag noch offen ist.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung",
+              "rest": "zum Artikel und zur verbleibenden Menge.",
+              "see": "Der Artikel und was noch zu liefern ist."
+            },
+            {
+              "lead": "Verringern Sie die Menge",
+              "rest": "in dieser Position des Frachtbriefs.",
+              "see": "Die Position liegt innerhalb der Restmenge."
+            },
+            {
+              "lead": "Speichern Sie den Frachtbrief.",
+              "rest": "",
+              "see": "Der Frachtbrief ist gespeichert."
+            }
+          ],
+          "words": [
+            "mehr als bestellt",
+            "überlieferung",
+            "menge über auftrag"
+          ]
+        },
+        {
+          "key": "waybill-cannot-deliver",
+          "symptom": "Ich kann meinen Frachtbrief nicht als geliefert markieren",
+          "cause": "Nur ein Frachtbrief, der unterwegs ist, kann als geliefert markiert werden, und Ihre Einstellungen können den Namen der Person verlangen, die die Ware entgegengenommen hat.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie, ob der Frachtbrief als unterwegs angezeigt wird.",
+              "rest": "Versenden Sie ihn zuerst, falls nicht.",
+              "see": "Der Frachtbrief wird als unterwegs angezeigt."
+            },
+            {
+              "lead": "Markieren Sie ihn als geliefert,",
+              "rest": "und nennen Sie die Person, die den Empfang quittiert hat.",
+              "see": "Der Frachtbrief wird als geliefert angezeigt."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "frachtbrief geliefert fehlt",
+            "wer hat es erhalten"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/invoices",
+      "purpose": "Rechnungen, die Sie an Kunden gesendet haben, und ob sie bezahlt sind. Auch Entwürfe stehen hier; Ihr Kunde sieht einen Entwurf nicht.",
+      "covers": [
+        "d/:token",
+        "sales/invoices/:id",
+        "sales/invoices/:id/edit",
+        "sales/invoices/new"
+      ],
+      "words": [
+        {
+          "word": "Entwurf",
+          "meaning": "Gespeichert, aber nicht gesendet. Ihr Kunde sieht ihn nicht, und noch ist nichts geschuldet."
+        },
+        {
+          "word": "Überfällig",
+          "meaning": "Fälligkeit überschritten und noch nicht vollständig bezahlt."
+        },
+        {
+          "word": "Noch offen",
+          "meaning": "Was auf einer Rechnung nach den darauf erfassten Zahlungen noch zu zahlen ist."
+        },
+        {
+          "word": "Bereich „Zahlung“",
+          "meaning": "In jeder Rechnung: was fällig, bezahlt und offen ist, jede Zahlung und jeder Weg, auf dem der Kunde zahlen kann."
+        },
+        {
+          "word": "Unterwegs",
+          "meaning": "Eine begonnene, aber noch nicht abgeschlossene Zahlung: ein laufender Checkout oder eine noch nicht bezahlte Zahlungsanforderung."
+        },
+        {
+          "word": "MwSt.",
+          "meaning": "Mehrwertsteuer, auf Ihre Verkäufe erhoben. Sie gehört dem Finanzamt, nicht Ihnen."
+        }
+      ],
+      "numbers": [
+        {
+          "name": "Gesendet",
+          "how": "Gesendete Rechnungen, die auf Zahlung warten und noch nicht überfällig sind, und ihre Summe."
+        },
+        {
+          "name": "Überfällig",
+          "how": "Rechnungen nach Fälligkeit mit noch offenem Betrag, und was darauf offen ist."
+        },
+        {
+          "name": "Diesen Monat bezahlt",
+          "how": "Zahlungen, die in diesem Kalendermonat für gesendete Rechnungen eingegangen sind."
+        }
+      ],
+      "questions": [
+        {
+          "key": "send-invoice",
+          "question": "Eine Rechnung senden und bezahlt werden",
+          "answer": "Erstellen Sie die Rechnung und klicken Sie auf „Senden“: Der Kunde erhält das PDF und einen Zahlungslink, und Sie sehen, wann er sie öffnet und bezahlt.",
+          "words": [
+            "kunden berechnen",
+            "rechnung",
+            "zahlungslink",
+            "rechnung per e-mail",
+            "senden"
+          ]
+        },
+        {
+          "key": "invoice-payment-section",
+          "question": "Sehen, was auf eine Rechnung gezahlt ist und wie der Kunde zahlen kann",
+          "answer": "Öffnen Sie die Rechnung: Ihr Bereich „Zahlung“ zeigt, was fällig, bezahlt und offen ist, jeden Zahlungseingang und jeden Zahlungsweg – online, einen Zahlungslink zum Kopieren, Ihre Bankkonten, die eigene Kontonummer des Kunden – und lässt Sie eine Zahlung erfassen.",
+          "words": [
+            "zahlungsstatus",
+            "saldo",
+            "fälliger betrag",
+            "teilweise bezahlt",
+            "zahlungslink",
+            "link kopieren",
+            "virtuelles konto",
+            "kontonummer",
+            "bankverbindung",
+            "wie zahlen"
+          ]
+        },
+        {
+          "key": "get-paid-after-sending",
+          "question": "Nach dem Senden einer Rechnung vom Smartphone bezahlt werden",
+          "answer": "Nachdem Sie eine Rechnung gesendet haben, bietet das Formular „Zahlung erhalten“ die jetzt verfügbaren Wege an: „Zahlungslink und QR-Code“, „Eine Kontonummer für diesen Kunden“, „Bankverbindung“ oder „Bargeld oder Überweisung erfassen“. Es erscheinen nur Wege, die Ihr Unternehmen eingerichtet hat.",
+          "words": [
+            "zahlung erhalten",
+            "zahlungslink",
+            "qr-code",
+            "kunde zahlt",
+            "geld einziehen",
+            "nach dem senden der rechnung",
+            "wie zahlen"
+          ]
+        },
+        {
+          "key": "get-paid-share-bank-details",
+          "question": "Ihre Bankverbindung teilen, damit ein Kunde per Überweisung zahlen kann",
+          "answer": "Wählen Sie im Formular „Zahlung erhalten“ die Option „Bankverbindung“ und klicken Sie auf „Teilen“, um dem Kunden Ihr Konto für eine Überweisung zu senden.",
+          "words": [
+            "bankverbindung",
+            "kontonummer",
+            "konto senden",
+            "überweisung",
+            "teilen"
+          ]
+        },
+        {
+          "key": "get-paid-only-record-open",
+          "question": "„Zahlung erhalten“ bietet nur „Bargeld oder Überweisung erfassen“ an",
+          "answer": "Wenn nur das Erfassen einer Zahlung möglich ist, ist noch kein Online-Zahlungsweg eingerichtet. Klicken Sie auf „Weitere Zahlungswege einrichten“. „Bargeld oder Überweisung erfassen“ ist für Geld gedacht, das Sie für diese Rechnung bereits erhalten haben.",
+          "words": [
+            "kein zahlungslink",
+            "link fehlt",
+            "nur erfassen",
+            "weitere zahlungswege einrichten",
+            "bargeld erfassen",
+            "kein qr-code"
+          ]
+        },
+        {
+          "key": "send-an-invoice",
+          "question": "Eine Rechnung senden",
+          "answer": "Klicken Sie oben rechts auf „Neue Rechnung“.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Neue Rechnung“",
+              "rest": "oben rechts."
+            },
+            {
+              "lead": "Wählen Sie einen Kunden.",
+              "rest": "Seine E-Mail-Adresse und seine Zahlungsbedingungen werden übernommen."
+            },
+            {
+              "lead": "Fügen Sie hinzu, was Sie verkauft haben.",
+              "rest": "Die MwSt. wird für Sie berechnet."
+            },
+            {
+              "lead": "Klicken Sie auf „Rechnung senden“.",
+              "rest": "Der Kunde erhält ein PDF und einen Zahlungslink."
+            }
+          ]
+        },
+        {
+          "key": "record-a-payment",
+          "question": "Eine Zahlung erfassen",
+          "answer": "Öffnen Sie die Rechnung aus der Liste.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "aus der Liste."
+            },
+            {
+              "lead": "Klicken Sie auf „Zahlung erfassen“.",
+              "rest": "Geben Sie den Betrag ein und wie er eingegangen ist."
+            },
+            {
+              "lead": "Klicken Sie auf „Speichern“.",
+              "rest": "„Noch offen“ sinkt; bei null steht die Rechnung auf „Bezahlt“."
+            }
+          ]
+        },
+        {
+          "key": "get-paid-through-a-payment-link",
+          "question": "Über einen Zahlungslink bezahlt werden",
+          "answer": "Öffnen Sie die Rechnung und gehen Sie zu ihrem Bereich „Zahlung“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "und gehen Sie zu ihrem Bereich „Zahlung“."
+            },
+            {
+              "lead": "Klicken Sie auf „Zahlungslink abrufen“.",
+              "rest": "Er wird kopiert: Fügen Sie ihn in eine Nachricht an den Kunden ein."
+            },
+            {
+              "lead": "Behalten Sie den Bereich im Blick.",
+              "rest": "Jede Zahlung erscheint, sobald sie eingeht, und der Saldo sinkt."
+            }
+          ]
+        },
+        {
+          "key": "remind-a-customer",
+          "question": "Einen Kunden erinnern",
+          "answer": "Öffnen Sie die Registerkarte „Überfällig“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Registerkarte „Überfällig“.",
+              "rest": ""
+            },
+            {
+              "lead": "Öffnen Sie „Aktionen“ bei der Rechnung",
+              "rest": "und klicken Sie auf „Erinnerung senden“."
+            },
+            {
+              "lead": "Prüfen Sie die Nachricht und senden Sie sie.",
+              "rest": "Die Erinnerung wird in der Rechnung vermerkt."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "invoice-not-received",
+          "symptom": "Mein Kunde hat die Rechnung nicht erhalten",
+          "cause": "Der Kunde erhält nur dann eine E-Mail, wenn Sie auf „Rechnung senden“ klicken, und die Rechnung muss vorher verbucht sein. Ohne E-Mail-Adresse beim Kunden kann sie nirgendwohin gesendet werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Kunden",
+              "rest": "und prüfen Sie, ob er eine E-Mail-Adresse hat.",
+              "see": "Seine E-Mail-Adresse auf der Seite des Kunden."
+            },
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "und prüfen Sie, ob sie verbucht ist. Reichen Sie sie ein und verbuchen Sie sie, falls nicht.",
+              "see": "Die Rechnung wird als verbucht angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Rechnung senden“.",
+              "rest": "Oder kopieren Sie ihren Zahlungslink und teilen Sie ihn selbst.",
+              "see": "Der Kunde erhält ein PDF und einen Zahlungslink."
+            }
+          ],
+          "codes": [
+            "NO_EMAIL_TO_SEND"
+          ],
+          "words": [
+            "kunde sagt keine rechnung",
+            "rechnungs-e-mail kommt nicht an",
+            "rechnung nicht gesendet"
+          ]
+        },
+        {
+          "key": "invoice-no-price",
+          "symptom": "Eine Position auf meiner Rechnung hat keinen Preis",
+          "cause": "Eine Rechnung übernimmt den Preis aus der Preisliste des Standorts, an dem verkauft wird, in der Währung der Rechnung. Gibt es dort keinen Preis, wird die Position abgelehnt, und die Meldung nennt den Artikel.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Preislisten",
+              "rest": "und öffnen Sie die Preisliste für diesen Standort.",
+              "see": "Die Artikel mit Preis in dieser Liste."
+            },
+            {
+              "lead": "Fügen Sie den Artikel",
+              "rest": "mit seinem Preis in der Rechnungswährung hinzu und speichern Sie.",
+              "see": "Der Artikel steht mit seinem Preis in der Liste."
+            },
+            {
+              "lead": "Fügen Sie die Position der Rechnung erneut hinzu.",
+              "rest": "",
+              "see": "Die Position zeigt ihren Preis."
+            }
+          ],
+          "words": [
+            "preis fehlt auf rechnung",
+            "kein preis an diesem standort",
+            "in der preisliste festlegen"
+          ]
+        },
+        {
+          "key": "invoice-not-for-sale",
+          "symptom": "Meine Rechnung meldet, ein Artikel sei nicht verkäuflich und könne nicht berechnet werden",
+          "cause": "Der Artikel wird in einer Bestandsart geführt, die nicht zum Verkauf bestimmt ist. Eine Rechnung nimmt wie ein Auftrag nur Ware auf, deren Bestandsart verkäuflich ist.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Bestandsarten",
+              "rest": "und suchen Sie die Art, die die Meldung nennt.",
+              "see": "Jede Art, mit der Angabe, ob sie verkäuflich ist."
+            },
+            {
+              "lead": "Wählen Sie für den Artikel eine verkäufliche Art",
+              "rest": "oder legen Sie eine eigene an. Eine integrierte Art kann nicht geändert werden.",
+              "see": "Der Artikel wird in einer verkäuflichen Art geführt."
+            },
+            {
+              "lead": "Fügen Sie die Position erneut hinzu.",
+              "rest": "",
+              "see": "Die Position wird angenommen."
+            }
+          ],
+          "words": [
+            "kann nicht berechnet werden",
+            "artikel nicht verkäuflich rechnung"
+          ]
+        },
+        {
+          "key": "invoice-cannot-change",
+          "symptom": "Ich kann meine Rechnung nicht ändern oder löschen",
+          "cause": "Ein Entwurf kann bearbeitet oder gelöscht werden. Nach dem Einreichen oder Verbuchen gehört die Rechnung zur Buchhaltung: Sie brechen sie ab, wenn sie nicht verbucht ist, oder stornieren sie, wenn sie verbucht ist.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "und prüfen Sie den Status.",
+              "see": "Entwurf, freigegeben, verbucht, teilweise bezahlt oder bezahlt."
+            },
+            {
+              "lead": "Brechen Sie sie ab,",
+              "rest": "wenn sie nicht verbucht ist. Stornieren Sie sie, wenn sie verbucht ist. Bei einer verbuchten Rechnung mit Zahlungen müssen zuerst diese Zahlungseingänge storniert werden.",
+              "see": "Die Rechnung wird als abgebrochen oder storniert angezeigt."
+            },
+            {
+              "lead": "Erstellen Sie eine neue Rechnung",
+              "rest": "mit den richtigen Zahlen.",
+              "see": "Ein Entwurf, den Sie bearbeiten können."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT",
+            "ALREADY_POSTED"
+          ],
+          "words": [
+            "verbuchte rechnung bearbeiten",
+            "rechnung löschen",
+            "rechnung gesperrt"
+          ]
+        },
+        {
+          "key": "invoice-tax-wrong",
+          "symptom": "Die Steuer auf meiner Rechnung ist nicht wie erwartet",
+          "cause": "Die Steuer folgt den Steuerregeln für Kunde, Artikel und Standort. Eine Steuerkategorie am Artikel, eine Regel für den Kunden oder eine Steuerbefreiung können sie ändern.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Steuern",
+              "rest": "und prüfen Sie die Steuerkategorie des Artikels.",
+              "see": "Die Kategorie und die Steuer, die sie berechnet."
+            },
+            {
+              "lead": "Prüfen Sie die Regeln",
+              "rest": "für Kunde und Standort sowie eine etwaige Steuerbefreiung des Kunden.",
+              "see": "Die Regel, die gilt."
+            },
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "erneut und prüfen Sie die Steuer in der Position.",
+              "see": "Die Steuer entspricht der Regel."
+            }
+          ],
+          "words": [
+            "mwst falsch",
+            "steuer nicht berechnet",
+            "steuerbetrag abweichend"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/recurring-invoices",
+      "purpose": "Rechnungen, die sich nach einem Zeitplan wiederholen, zum Beispiel jeden Monat.",
+      "covers": [
+        "sales/recurring-invoices/:id",
+        "sales/recurring-invoices/:id/edit",
+        "sales/recurring-invoices/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-not-raising",
+          "symptom": "Meine wiederkehrende Rechnung hat keine Rechnung erstellt",
+          "cause": "Eine wiederkehrende Rechnung erstellt erst Rechnungen, wenn sie freigegeben ist, und eine pausierte hält an, bis Sie sie wieder starten. Wo eine Freigaberichtlinie gilt, wartet sie auf eine freigebende Person.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die wiederkehrende Rechnung",
+              "rest": "und prüfen Sie den Status.",
+              "see": "Wartet auf Freigabe, aktiv oder pausiert."
+            },
+            {
+              "lead": "Bitten Sie die freigebende Person um eine Entscheidung",
+              "rest": "oder starten Sie sie wieder, falls sie pausiert war.",
+              "see": "Sie wird als aktiv angezeigt, mit ihrem nächsten Termin."
+            },
+            {
+              "lead": "Prüfen Sie den nächsten Termin",
+              "rest": "anhand des Zeitplans.",
+              "see": "Die Rechnung wird an diesem Termin erstellt."
+            }
+          ],
+          "words": [
+            "wiederkehrende rechnung pausiert",
+            "wird nicht erstellt",
+            "monatsrechnung fehlt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "purpose": "Geld von Kunden: mit ihren Rechnungen verrechnet oder als Guthaben gehalten.",
+      "covers": [
+        "sales/receipts/:id",
+        "sales/receipts/new"
+      ],
+      "questions": [
+        {
+          "key": "record-payment",
+          "question": "Eine Zahlung eines Kunden erfassen",
+          "answer": "Öffnen Sie Verkaufen › Zahlungseingänge und wählen Sie, wer gezahlt hat und für welche Rechnung; Teilzahlungen sind möglich, und die Rechnung zeigt, was noch offen ist.",
+          "words": [
+            "zahlungseingang",
+            "bezahlt",
+            "zahlung",
+            "teilzahlung",
+            "überweisung erhalten"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receipt-more-than-owed",
+          "symptom": "Mein Zahlungseingang meldet, er sei höher als der offene Betrag",
+          "cause": "Ein Zahlungseingang verrechnet nie mehr, als er eingebracht hat, und nie mehr, als auf einer Rechnung noch offen ist. Nur verbuchte, unbezahlte Rechnungen nehmen Zahlungen an.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "und lesen Sie ab, was noch offen ist.",
+              "see": "Der noch offene Betrag."
+            },
+            {
+              "lead": "Erfassen Sie die Zahlung",
+              "rest": "über diesen oder einen geringeren Betrag.",
+              "see": "Die Zahlung ist gespeichert."
+            },
+            {
+              "lead": "Behalten Sie den Rest als Guthaben",
+              "rest": "auf dem Kundenkonto, wenn Ihre Einstellungen das erlauben.",
+              "see": "Der Rest wird beim Kunden als Guthaben angezeigt."
+            }
+          ],
+          "words": [
+            "zuordnung zu hoch",
+            "überzahlung",
+            "zahlungseingang zu hoch"
+          ]
+        },
+        {
+          "key": "receipt-cannot-void",
+          "symptom": "Ich kann einen versehentlich erfassten Zahlungseingang nicht zurücknehmen",
+          "cause": "Nur ein Zahlungseingang im Entwurf wird gelöscht. Ein verbuchter Zahlungseingang wird storniert. Wurde ein Teil davon erstattet, bleibt er, wie er ist, und Sie halten den Fehler mit einer Gutschrift fest.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Zahlungseingang",
+              "rest": "und prüfen Sie den Status.",
+              "see": "Entwurf oder verbucht."
+            },
+            {
+              "lead": "Stornieren Sie ihn,",
+              "rest": "wenn er verbucht ist und nichts erstattet wurde.",
+              "see": "Der Zahlungseingang wird als storniert angezeigt."
+            },
+            {
+              "lead": "Verwenden Sie eine Gutschrift,",
+              "rest": "wenn ein Teil davon erstattet wurde.",
+              "see": "Die Gutschrift hält die Korrektur fest."
+            }
+          ],
+          "words": [
+            "zahlungseingang stornieren",
+            "zahlungseingang löschen",
+            "falsche zahlung erfasst"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/refunds",
+      "purpose": "Geld, das Sie einem Kunden zurückgeben, mit dem Grund.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "refund-over-limit",
+          "symptom": "Meine Erstattung wird abgelehnt, weil sie über dem Limit liegt",
+          "cause": "Ihre Dokumenteinstellungen können unter „Kundenerstattungen“ den Höchstbetrag einer manuellen Erstattung festlegen und für jede einen Grund verlangen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Dokumenteinstellungen",
+              "rest": "und sehen Sie sich „Kundenerstattungen“ an.",
+              "see": "Der Höchstbetrag einer manuellen Erstattung und ob ein Grund verlangt wird."
+            },
+            {
+              "lead": "Geben Sie in der Erstattung den Grund an,",
+              "rest": "falls einer verlangt wird.",
+              "see": "Der Grund steht in der Erstattung."
+            },
+            {
+              "lead": "Senken Sie den Betrag",
+              "rest": "oder bitten Sie jemanden, der das Limit in den Dokumenteinstellungen ändern darf.",
+              "see": "Die Erstattung ist verbucht."
+            }
+          ],
+          "words": [
+            "erstattung höchstbetrag",
+            "erstattungsbetrag zu hoch",
+            "grund für rückzahlung an kunden"
+          ]
+        },
+        {
+          "key": "refund-no-credit",
+          "symptom": "Ich kann kein Guthaben zum Erstatten auswählen",
+          "cause": "Zurückgezahlt wird nur das Guthaben aus einem verbuchten Zahlungseingang oder einer verbuchten Gutschrift, und es muss dem Kunden selbst gehören. Ein Guthaben, das bereits mit Rechnungen verrechnet ist, hat nichts mehr zum Zurückzahlen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Kunden",
+              "rest": "und sehen Sie sich seine Zahlungseingänge und Gutschriften an.",
+              "see": "Was bei jedem noch als Guthaben übrig ist."
+            },
+            {
+              "lead": "Verbuchen Sie den Zahlungseingang oder die Gutschrift,",
+              "rest": "falls noch ein Entwurf vorliegt.",
+              "see": "Er oder sie wird als verbucht angezeigt."
+            },
+            {
+              "lead": "Erstellen Sie die Erstattung erneut.",
+              "rest": "",
+              "see": "Das Guthaben steht zur Auswahl."
+            }
+          ],
+          "words": [
+            "kein guthaben zu erstatten",
+            "erstattung guthaben fehlt",
+            "gutschrift nicht verbucht"
+          ]
+        },
+        {
+          "key": "refund-no-account",
+          "symptom": "Es heißt, das Konto habe kein Sachkonto",
+          "cause": "Die Erstattung wird von einem Konto gezahlt, und die Buchhaltung braucht für dieses Konto ein eingerichtetes Sachkonto.",
+          "steps": [
+            {
+              "lead": "Wählen Sie ein anderes aktives Konto,",
+              "rest": "von dem die Erstattung gezahlt wird.",
+              "see": "Das Konto wird angenommen."
+            },
+            {
+              "lead": "Öffnen Sie Finanzen",
+              "rest": "und richten Sie das Sachkonto des Kontos ein, wenn Sie dieses Konto verwenden möchten.",
+              "see": "Das Konto zeigt sein Sachkonto."
+            }
+          ],
+          "words": [
+            "erstattungskonto fehlt",
+            "aktives konto wählen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards",
+      "purpose": "Was auf den Karten noch steht, schuldet der Laden.",
+      "covers": [
+        "sales/gift-cards/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-cannot-spend",
+          "symptom": "Eine Geschenkkarte wird beim Kassieren abgelehnt",
+          "cause": "Eine Karte kann nicht verwendet werden, wenn sie gesperrt oder abgelaufen ist, weniger als den Verkaufsbetrag enthält oder in einer anderen Währung geführt wird als der Verkauf. Die Meldung nennt den Grund.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Karte",
+              "rest": "und prüfen Sie Status, Ablaufdatum und Guthaben.",
+              "see": "Aktiv, gesperrt oder abgelaufen, mit ihrem Guthaben."
+            },
+            {
+              "lead": "Entsperren Sie sie,",
+              "rest": "wenn sie versehentlich gesperrt wurde, oder nehmen Sie den Rest der Zahlung auf andere Weise an.",
+              "see": "Die Karte wird als aktiv angezeigt."
+            },
+            {
+              "lead": "Kassieren Sie erneut.",
+              "rest": "",
+              "see": "Der Verkauf nimmt die Karte an."
+            }
+          ],
+          "words": [
+            "geschenkkarte abgelehnt",
+            "geschenkkarte gesperrt",
+            "karte an der kasse abgelaufen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards/expired",
+      "purpose": "Guthaben auf Geschenkkarten, deren Frist abgelaufen ist, und was damit geschieht.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-expired-balance",
+          "symptom": "Ein Kunde sagt, seine Geschenkkarte sei abgelaufen",
+          "cause": "Nach ihrem Ablaufdatum kann eine Karte nicht mehr verwendet werden. Ihr Guthaben wandert in die Liste der verfallenen Guthaben, und ein neues Ablaufdatum muss mindestens einen Tag nach heute liegen, damit die Karte wieder einlösbar ist.",
+          "steps": [
+            {
+              "lead": "Suchen Sie die Karte",
+              "rest": "in der Liste der verfallenen Guthaben.",
+              "see": "Ihr Guthaben und wann sie abgelaufen ist."
+            },
+            {
+              "lead": "Geben Sie ihr ein neues Ablaufdatum",
+              "rest": "ab morgen oder später, wenn Sie sie weiter gelten lassen möchten.",
+              "see": "Die Karte kann wieder verwendet werden."
+            }
+          ],
+          "words": [
+            "abgelaufene geschenkkarte",
+            "geschenkkarte verlängern",
+            "geschenkkarte verfall"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/channels",
+      "purpose": "Wo Sie verkaufen, ein Laden, eine Kasse oder ein Marktplatz, dessen Bestellungen als Kundenaufträge zurückkommen.",
+      "covers": [
+        "sales/channels/:id"
+      ],
+      "questions": [
+        {
+          "key": "shop-start-online-store",
+          "question": "Einen Onlineshop vom Smartphone aus eröffnen",
+          "answer": "Onlineshop › Onlineshop starten: sechs kurze Schritte („Name und Adresse“, „Aussehen“, „Seiten“, „Produkte“, „Zahlungswege“ und „Lieferung“). Sie können unterbrechen und später weitermachen. Eine Verbindung ist nötig.",
+          "words": [
+            "onlineshop",
+            "e-commerce",
+            "website",
+            "online verkaufen",
+            "webshop",
+            "shop",
+            "vertriebskanal"
+          ]
+        },
+        {
+          "key": "shop-go-live",
+          "question": "Ihren Onlineshop live schalten oder pausieren",
+          "answer": "Onlineshop › „Live schalten“, sobald die Checkliste „Alles ist bereit“ meldet. Sein Status lautet „Entwurf“, „Live“ oder „Pausiert“; „Pausieren“ und „Fortsetzen“ schalten ihn aus und wieder ein.",
+          "words": [
+            "live schalten",
+            "shop veröffentlichen",
+            "shop pausieren",
+            "shop geschlossen",
+            "start",
+            "nicht verbunden",
+            "neu verbinden"
+          ]
+        },
+        {
+          "key": "shop-payment-and-delivery",
+          "question": "Festlegen, wie Kunden zahlen und ihre Ware erhalten",
+          "answer": "In der Einrichtung des Shops schalten Sie unter „Zahlungswege für Kunden“ jeden Weg einzeln ein: beim Checkout, per Überweisung, Zahlung bei Lieferung oder auf Rechnung. Für Kartenzahlung braucht es einen Zahlungsanbieter, der Ihre Währung unterstützt. Die Lieferung ist „Kunden holen ab“ oder „Ein Pauschalpreis“.",
+          "words": [
+            "checkout",
+            "kartenzahlung",
+            "zahlung bei lieferung",
+            "abholung",
+            "versandkosten",
+            "pauschale",
+            "liefergebühr"
+          ]
+        },
+        {
+          "key": "till-kind",
+          "question": "Eine Kasse zur Ladenkasse oder zur Restaurantkasse machen",
+          "answer": "Jede Kasse gibt an, was sie ist. Eine Ladenkasse verkauft, kassiert und führt ihre Schicht; eine Restaurantkasse hat zusätzlich Raumplan, offene Rechnungen, Küche und Speisekarten. Öffnen Sie im Kanal der Kasse „Kassen“: Die Spalte „Art“ zeigt jede einzelne. Zum Ändern öffnen Sie die „Aktionen“ der Kasse und wählen „Zur Ladenkasse machen“ oder „Zur Restaurantkasse machen“; die Kasse übernimmt das innerhalb einer Minute. Eine neue Kasse erhält die Art, die Sie bei der Registrierung wählen, oder bei „Nach Standort“ eine Restaurantkasse, wenn der Standort Tische bedient, und sonst eine Ladenkasse. Zum Ändern braucht man das Recht, die Art einer Kasse zu wählen.",
+          "words": [
+            "kassenart",
+            "ladenkasse",
+            "restaurantkasse",
+            "tische an der kasse",
+            "raumplan an der kasse",
+            "küche an der kasse",
+            "kassentyp",
+            "einzelhandelskasse"
+          ]
+        },
+        {
+          "key": "till-calculator",
+          "question": "Den Rechner an der Kasse verwenden",
+          "answer": "Tippen Sie im Verkaufsbildschirm auf „Rechner“ oder drücken Sie F9 auf einer Tastatur. Rechnen Sie; die letzten Rechnungen stehen darüber. Tippen Sie dann auf „Als Menge übernehmen“, um das Ergebnis in die gewählte Position zu setzen, auf „Als Preis übernehmen“, um ihren Preis festzulegen, oder im Zahlungsbildschirm auf „Als erhaltenes Bargeld übernehmen“. Ein so gesetzter Preis unterliegt Ihren eigenen Limits: Unter dem Listenpreis zählt er als Rabatt, und über Ihrem Limit gibt eine aufsichtführende Person ihre PIN ein. Dürfen Sie keine Preise ändern, wird „Als Preis übernehmen“ nicht angeboten. Der Rechner funktioniert ohne Verbindung. Esc oder F9 schließt ihn.",
+          "words": [
+            "rechner",
+            "taschenrechner",
+            "ausrechnen",
+            "summe",
+            "multiplizieren",
+            "menge",
+            "preis nach gewicht",
+            "erhaltenes bargeld",
+            "F9"
+          ]
+        },
+        {
+          "key": "till-saved-sales",
+          "question": "Einen Verkauf speichern und den nächsten Kunden bedienen",
+          "answer": "Tippen Sie im Verkaufsbildschirm auf „Verkauf speichern“. Der Verkauf wird als „Verkauf 1“, „Verkauf 2“ und so weiter gespeichert, mit dem Namen des Kunden, falls der Verkauf einen hat, und ein neuer Verkauf beginnt. Jede Kasse am selben Standort sieht ihn: Öffnen Sie „Gespeicherte Verkäufe“ im Menü; dort stehen die Verkäufe Ihrer Kasse zuerst und die anderen unter „An anderen Kassen hier“. Tippen Sie auf „Übernehmen“, um ihn fortzusetzen, an dieser oder einer anderen Kasse des Standorts; sobald eine Kasse ihn übernimmt, verschwindet er aus allen Listen, und eine Kasse, die es danach versucht, erfährt, welche Kasse ihn hat. „Verwerfen“ löscht einen gespeicherten Verkauf. Speichern und das Übernehmen von Verkäufen der eigenen Kasse funktionieren ohne Verbindung; sie zeigen „Noch nicht gesendet“, bis die Kasse wieder online ist. Den Verkauf einer anderen Kasse zu übernehmen, braucht eine Verbindung.",
+          "words": [
+            "verkauf speichern",
+            "parken",
+            "geparkter verkauf",
+            "zurückstellen",
+            "zurückgestellter verkauf",
+            "wieder aufrufen",
+            "übernehmen",
+            "nächster kunde",
+            "andere kasse",
+            "gespeicherte verkäufe"
+          ]
+        },
+        {
+          "key": "till-scale",
+          "question": "Einen Artikel an der Kasse mit einer Waage wiegen",
+          "answer": "Wählen Sie die Waage einmal unter „Geräte“ (Computer- oder Android-Kasse) bzw. unter „Einstellungen“, „Waage“ (Web-Kasse). Fügen Sie dann einen Artikel hinzu, der nach Gewicht verkauft wird, indem Sie ihn antippen oder scannen: Die Kasse liest die Waage aus und übernimmt das Gewicht in den Verkauf. Verwendet wird nur ein ruhiges Gewicht. Bewegt sich die Wiegeplatte noch, meldet die Kasse „Das Gewicht schwankt noch“, fügt nichts hinzu, und Sie versuchen es einen Moment später erneut. Ist keine Waage gewählt oder wird ein Artikel in Litern oder Metern verkauft, fragt die Kasse nach dem Gewicht.",
+          "words": [
+            "waage",
+            "wiegen",
+            "gewicht",
+            "verwiegen",
+            "nach gewicht verkauft",
+            "kilogramm",
+            "kg",
+            "wiegeplatte",
+            "gewicht schwankt",
+            "gewicht eingeben"
+          ]
+        },
+        {
+          "key": "till-scale-connect",
+          "question": "Eine Waage an die Kasse anschließen",
+          "answer": "Schließen Sie die Waage mit ihrem seriellen oder USB-Kabel an die Kasse an. Öffnen Sie an einer Computer- oder Android-Kasse „Geräte“, „Waage“, wählen Sie den Hersteller Ihrer Waage (Mettler-Toledo, CAS, Toledo oder Dibal), geben Sie den Port ein (zum Beispiel /dev/ttyUSB0 oder COM3 am Computer, usb unter Android) und wählen Sie die an der Waage eingestellte Geschwindigkeit, meist 9600. Klicken Sie auf „Waage auslesen“: Die Kasse zeigt das Gewicht oder sagt, warum das nicht geht. Öffnen Sie an der Web-Kasse „Einstellungen“, „Waage“, wählen Sie den Hersteller, dann „Port wählen“, und erlauben Sie den Zugriff im Browser (Chrome oder Edge). „Testwaage“ liefert zum Üben ohne Kabel gleichbleibend 0,500 kg.",
+          "words": [
+            "waage anschließen",
+            "seriell",
+            "usb",
+            "port",
+            "COM",
+            "baud",
+            "geschwindigkeit",
+            "Mettler",
+            "CAS",
+            "Toledo",
+            "Dibal",
+            "waage auslesen",
+            "testwaage"
+          ]
+        },
+        {
+          "key": "till-weighed-labels",
+          "question": "Über Preis- und Gewichtsetiketten verkaufen",
+          "answer": "Etiketten, die eine Ladenwaage für lose Ware druckt, enthalten im Barcode den Artikel und das Gewicht oder den Preis (13 Ziffern, beginnend mit 20 bis 29). Scannen Sie eines, und die Kasse setzt den Artikel mit diesem Gewicht in den Verkauf, oder mit der Menge, die dieser Preis zum Artikelpreis ergibt. Der Artikel wird über seinen Barcode oder seine SKU gefunden. Ein Etikett für einen Artikel, der nicht nach Gewicht verkauft wird, wird abgelehnt. Um das Etikettenformat zu ändern, öffnen Sie „Geräte“, „Waage“, „Wiegeetiketten“ und geben die Art, die Anzahl der Artikelziffern, Wertziffern und Dezimalstellen sowie das erste und letzte Präfix ein; „Aus“ schaltet das Lesen von Etiketten ab.",
+          "words": [
+            "wiegeetikett",
+            "preisetikett",
+            "gewichtsbarcode",
+            "waagenetikett",
+            "präfix 20",
+            "instore-barcode",
+            "EAN-13",
+            "lose ware",
+            "feinkost",
+            "metzgerei",
+            "markt"
+          ]
+        },
+        {
+          "key": "till-card-terminal-network",
+          "question": "Ein Kartenterminal über das Netzwerk an die Kasse anschließen",
+          "answer": "Öffnen Sie „Geräte“, „Kartenterminal“ und wählen Sie „Netzwerkterminal: nexo Retailer“ oder „Netzwerkterminal: ZVT“, je nachdem, welches Protokoll Ihr Gerät spricht (Ihr Kartenanbieter sagt es Ihnen und muss eventuell die Kassenanbindung einschalten). Geben Sie die Adresse des Geräts ein, zum Beispiel 192.168.1.60, und bei der ersten Art seine Terminal-ID. Geben Sie bei ZVT einmal das Passwort des Geräts ein; es wird im sicheren Speicher des Geräts abgelegt und nie angezeigt. Die Statuszeile zeigt, ob das Gerät antwortet. Ein „Testterminal“ für jede Art lässt Sie üben: Ein Betrag, der auf ,01 endet, wird abgelehnt, bei ,02 kommt keine Antwort.",
+          "words": [
+            "kartenlesegerät",
+            "kartenterminal",
+            "ec-terminal",
+            "nexo",
+            "ZVT",
+            "netzwerk",
+            "adresse",
+            "ip",
+            "passwort",
+            "verbinden",
+            "testterminal"
+          ]
+        },
+        {
+          "key": "till-card-terminal-says-no",
+          "question": "Das Kartenterminal lehnt ab, bricht ab oder antwortet nicht",
+          "answer": "Die Kasse zeigt den Wortlaut des Geräts, wenn es einen geliefert hat, zum Beispiel „Vom Kartenaussteller abgelehnt“. Eine abgelehnte oder abgebrochene Zahlung fügt dem Verkauf nichts hinzu: Nehmen Sie die Zahlung auf andere Weise an oder versuchen Sie es erneut. Antwortet das Gerät nicht rechtzeitig, fordert die Kasse es zum Abbruch auf und meldet das: Prüfen Sie, ob es eingeschaltet ist, im selben Netzwerk liegt und unter der Adresse in „Geräte“ erreichbar ist, und klicken Sie dann auf „Geräte prüfen“. Eine Zahlung, die das Gerät genehmigt hat, von der die Kasse aber nichts erfahren hat, muss im eigenen Bericht des Geräts geprüft werden, bevor Sie sie erneut annehmen.",
+          "words": [
+            "abgelehnt",
+            "abgebrochen",
+            "keine antwort",
+            "zeitüberschreitung",
+            "kartenterminal offline",
+            "verweigert",
+            "terminal meldet",
+            "erneut versuchen"
+          ]
+        },
+        {
+          "key": "till-label-printer",
+          "question": "Preis- und Regaletiketten drucken",
+          "answer": "Öffnen Sie „Geräte“, „Etikettendrucker“, wählen Sie „Netzwerk-Etikettendrucker (ZPL)“, die Art, die Zebra-Drucker verwenden, geben Sie seine Adresse ein (zum Beispiel 192.168.1.70, verwendet wird Port 9100) und die Größe Ihrer Etiketten in Millimetern, zum Beispiel 50x30. Klicken Sie auf „Testetikett drucken“. Regaletiketten zeigen den Namen, groß den Preis und den Grundpreis; Preisschilder zeigen Namen und Preis; Wiegeetiketten zeigen das Gewicht, den Preis pro Kilogramm, die Summe und einen Barcode, den die Kasse an der Theke wieder einlesen kann. Die Statuszeile meldet, wenn der Drucker keine Etiketten mehr hat, pausiert oder offen ist.",
+          "words": [
+            "etikettendrucker",
+            "regaletikett",
+            "preisschild",
+            "Zebra",
+            "ZPL",
+            "etiketten",
+            "barcode-etikett",
+            "9100",
+            "etikettengröße"
+          ]
+        },
+        {
+          "key": "till-customer-display",
+          "question": "Den Verkauf dem Kunden auf einem zweiten Bildschirm zeigen",
+          "answer": "Öffnen Sie an der Web-Kasse „Einstellungen“, „Kundendisplay“, „Kundendisplay öffnen“ und ziehen Sie das neue Fenster auf den Bildschirm des Kunden. Es zeigt jeden Artikel, sobald er hinzugefügt wird, die Summe und nach einer Barzahlung das Rückgeld, und „Willkommen“, wenn kein Verkauf offen ist. An einer Android-Kasse mit zweitem Bildschirm erscheint es von selbst; unter „Geräte“, „Kundendisplay“ gibt es einen Testverkauf. Blockiert der Browser das Fenster, erlauben Sie Pop-ups für die Seite der Kasse.",
+          "words": [
+            "kundendisplay",
+            "zweiter bildschirm",
+            "kundenanzeige",
+            "kundenseitig",
+            "rückgeld",
+            "summe auf bildschirm",
+            "pop-up"
+          ]
+        },
+        {
+          "key": "till-web-devices",
+          "question": "Eine Waage, einen Bondrucker und eine Kassenschublade an der Web-Kasse verwenden",
+          "answer": "Die Web-Kasse nutzt den Gerätezugriff des Browsers, in Chrome oder Edge über eine sichere Verbindung. Wählen Sie unter „Einstellungen“ den Bondrucker (USB oder seriell und Bluetooth seriell) und den Port der Waage: Der Browser fragt Sie einmal, ob Sie den Zugriff jeweils erlauben. Die Kassenschublade öffnet sich über den Bondrucker. Kann ein Browser das nicht, sagt „Einstellungen“ es in einer Zeile: Nutzen Sie Chrome oder Edge, oder drucken Sie über den Druckdialog und geben Sie Gewichte von Hand ein. Ein Kartenterminal im Netzwerk braucht die Computer- oder Android-Kasse.",
+          "words": [
+            "web-kasse",
+            "browser",
+            "Chrome",
+            "Edge",
+            "web serial",
+            "usb-drucker",
+            "kassenschublade",
+            "erlauben",
+            "berechtigung"
+          ]
+        },
+        {
+          "key": "till-sale-discount",
+          "question": "Einen Rabatt auf den gesamten Verkauf geben",
+          "answer": "Tippen Sie im Verkaufsbildschirm auf „Rabatt auf Verkauf“. Wählen Sie „Prozent“ oder „Betrag“, geben Sie ihn ein, nennen Sie unter „Grund“ den Anlass und tippen Sie auf „Anwenden“. Die Kasse verteilt den Rabatt auf die Positionen, im Verhältnis zu dem, was jede nach ihrem eigenen Rabatt ergibt, sodass jede Position und der Beleg ihren Anteil zeigen. Ihr Limit gilt weiterhin: Der Rabatt auf den gesamten Verkauf und der eigene Rabatt jeder Position werden mit dem Höchstwert verglichen, den Sie gewähren dürfen, und darüber gibt eine aufsichtführende Person ihre PIN ein. Zum Ändern tippen Sie auf „Rabatt ändern“; „Rabatt entfernen“ stellt den eigenen Rabatt jeder Position wieder her. Ein gespeicherter Verkauf behält seinen Rabatt.",
+          "words": [
+            "rabatt",
+            "gesamter verkauf",
+            "verkaufsrabatt",
+            "prozent rabatt",
+            "preisnachlass",
+            "summe reduzieren",
+            "mitarbeiterrabatt"
+          ]
+        },
+        {
+          "key": "till-gift-receipt",
+          "question": "Einen Geschenkbeleg drucken",
+          "answer": "Tippen Sie nach einem Verkauf auf „Geschenkbeleg drucken“. Er listet die Artikel, die Mengen, die Belegnummer und das Datum und lässt alle Preise, die Summe und die Zahlungen weg, damit der Kunde ihn mit dem Geschenk weitergeben kann. Dieselbe Option gibt es beim Senden des Belegs.",
+          "words": [
+            "geschenkbeleg",
+            "ohne preise",
+            "geschenk",
+            "präsent"
+          ]
+        },
+        {
+          "key": "till-send-receipt",
+          "question": "Den Beleg per E-Mail, Chat-App oder SMS senden",
+          "answer": "Tippen Sie nach einem Verkauf auf „Beleg senden“. Wählen Sie E-Mail, Chat-App oder SMS; die E-Mail-Adresse oder Telefonnummer des Kunden ist ausgefüllt, wenn der Verkauf einen Kunden hat, sonst geben Sie sie ein. Schalten Sie „Geschenkbeleg“ ein, um die Kopie ohne Preise zu senden, und tippen Sie dann auf „Senden“. Der Beleg zeigt „Gesendet“, sobald er unterwegs ist. Ohne Verbindung, oder bevor der Verkauf Clafina erreicht hat, zeigt er „Wird gesendet, sobald online“ und geht von selbst hinaus, sobald es möglich ist.",
+          "words": [
+            "beleg senden",
+            "beleg per e-mail",
+            "beleg per sms",
+            "textbeleg",
+            "e-beleg",
+            "digitaler beleg",
+            "beleg per chat-app"
+          ]
+        },
+        {
+          "key": "till-open-price",
+          "question": "Einen Artikel verkaufen, dessen Preis Sie an der Kasse eingeben",
+          "answer": "Manche Artikel haben keinen festen Preis, etwa eine Torte nach Wunsch oder eine Reparatur. Markieren Sie sie im Produkt mit „Preis an der Kasse eingeben“ (siehe den Leitfaden zum Anlegen eines Produkts für den Verkauf). Wenn Sie einen solchen Artikel an der Kasse hinzufügen, fragt sie „Wie hoch ist der Preis?“: Geben Sie ihn ein, und der Artikel kommt zu diesem Preis in den Verkauf. Ein Preis von null wird abgelehnt. Das ist der eigene Preis des Artikels, keine Preisänderung, daher ist keine aufsichtführende Person nötig, und die Position lässt sich später über „Bearbeiten“ ändern.",
+          "words": [
+            "offener preis",
+            "kein preis",
+            "tagespreis",
+            "individueller preis",
+            "preis eingeben",
+            "variabler preis"
+          ]
+        },
+        {
+          "key": "till-age-check",
+          "question": "Das Alter eines Kunden für einen Artikel prüfen",
+          "answer": "Ein Artikel mit „Mindestalter“ im Produkt fragt beim Hinzufügen „Ist der Kunde mindestens 18?“ (oder welches Alter auch immer gilt). Tippen Sie auf „Ausweis geprüft“, wenn Sie den Ausweis kontrolliert haben, oder auf „Geburtsdatum“, um Tag, Monat und Jahr einzugeben; die Kasse berechnet das Alter und lehnt den Artikel ab, wenn der Kunde zu jung ist. „Nicht alt genug“ nimmt den Artikel aus dem Verkauf. Sie werden einmal pro Verkauf gefragt: Ein späterer Artikel mit gleichem oder niedrigerem Alter ist abgedeckt. Der Verkauf hält fest, dass das Alter geprüft wurde, wie und von wem; ein Geburtsdatum wird nie gespeichert oder gesendet.",
+          "words": [
+            "altersprüfung",
+            "alter",
+            "ausweis",
+            "altersnachweis",
+            "alkohol",
+            "tabak",
+            "ab 18",
+            "mindestalter",
+            "jugendschutz"
+          ]
+        },
+        {
+          "key": "till-ask-for-it",
+          "question": "Einen Artikel anfordern, den die Kasse nicht verkaufen kann",
+          "answer": "Zeigt ein Artikel unter seinem Namen „Kein Bestand“ oder „Kein Preis“, tippen Sie auf „Anfordern“. Die Kasse nennt den Standort, der ihn vorrätig hat, und fordert dort Bestand an, oder sie fordert einen Preis für Ihren Standort an: Tippen Sie auf „Senden“. Die Kasse zeigt die Nummer der Umlagerung oder des Preisantrags, und der Artikel wird an jeder Kasse des Standorts verkäuflich, sobald Bestand oder Preis eintrifft. Dürfen Sie Artikel hier verkäuflich machen, zeigt das Formular auch „Hier verkaufen“: Es zeigt, woher der Bestand kommt, und den Preis, dann „Hier verkäuflich machen“ oder „Zur Freigabe senden“, wenn eine Führungskraft zustimmen muss. Für die Anforderung ist eine Verbindung nötig.",
+          "words": [
+            "anfordern",
+            "kein bestand",
+            "kein preis",
+            "ausverkauft",
+            "anderer standort",
+            "überweisung",
+            "preisantrag",
+            "hier verkaufen",
+            "verkäuflich machen"
+          ]
+        },
+        {
+          "key": "till-exchange",
+          "question": "Artikel an der Kasse umtauschen",
+          "answer": "Suchen Sie im Bildschirm „Rückgaben“ den Verkauf über seine Belegnummer, haken Sie an, was zurückkommt, und tippen Sie auf „Umtauschen“. Die zurückgegebenen Artikel stehen oben im Verkauf als „Zurückgegebene Positionen“ mit negativem Betrag. Fügen Sie die neuen Artikel hinzu. Die Summe lautet „Differenz“: Schuldet der Kunde Geld, zahlt er wie üblich; bekommt er Geld zurück, zahlt die Kasse es auf dem Weg aus, auf dem der Verkauf bezahlt wurde; ist sie null, tippen Sie auf „Abschließen“. Ein Beleg mit der Überschrift „Umtausch“ zeigt beide Teile. Ein Umtausch funktioniert offline, wenn der Verkauf in der eigenen Kopie der Kasse liegt.",
+          "words": [
+            "umtausch",
+            "tauschen",
+            "zurückgeben und verkaufen",
+            "zurückgegeben",
+            "differenz",
+            "umtauschguthaben"
+          ]
+        },
+        {
+          "key": "till-return-without-receipt",
+          "question": "Etwas ohne Beleg zurücknehmen",
+          "answer": "Tippen Sie im Bildschirm „Rückgaben“ auf „Ohne Beleg“ (erscheint nur, wenn Ihr Standort es erlaubt). Suchen oder scannen Sie jeden Artikel, legen Sie die Menge fest und den Preis: Er beginnt beim heutigen Preis und kann gesenkt, aber nicht erhöht werden. Geben Sie einen Grund an. Das Geld geht als Guthaben an einen Kunden Ihrer Wahl oder auf eine neue oder vorhandene Geschenkkarte, und bar nur, wenn Ihr Standort Bargeld erlaubt. Ein Kassierer, der das nicht darf, oder ein Betrag über dem Limit des Standorts verlangt die PIN einer aufsichtführenden Person.",
+          "words": [
+            "ohne beleg",
+            "rückgabe ohne beleg",
+            "beleg verloren",
+            "guthaben",
+            "geschenkkarte",
+            "grund"
+          ]
+        },
+        {
+          "key": "till-quick-keys",
+          "question": "Schnelltasten an der Kasse verwenden",
+          "answer": "Ist das Suchfeld leer, zeigt der Verkaufsbildschirm die Schnelltasten-Seiten Ihres Standorts: eine Registerkarte pro Seite und eine farbige Schaltfläche pro Artikel. Tippen Sie auf eine Schaltfläche, um den Artikel hinzuzufügen, genau wie beim Antippen seiner Karte. Hat Ihr Standort keine Schnelltasten-Seiten, erscheinen wie bisher die Favoriten. Ein Artikel, der nicht mehr im Katalog der Kasse ist, wird ausgelassen. An einer Restaurantkasse zeigt die Speisekarte dieselben Seiten über ihren Abschnitten, nur mit den Tasten, deren Artikel ein Gericht auf dieser Karte ist; ein Antippen bestellt das Gericht, und ein Gericht mit Auswahlmöglichkeiten fragt weiterhin danach.",
+          "words": [
+            "schnelltasten",
+            "schaltflächen",
+            "seiten",
+            "reiter",
+            "favoriten",
+            "farben"
+          ]
+        },
+        {
+          "key": "till-coupons",
+          "question": "Einen Gutschein zu einem Verkauf hinzufügen",
+          "answer": "Tippen Sie im Verkauf auf „Gutschein hinzufügen“, geben Sie den Code ein oder scannen Sie ihn, und tippen Sie auf „Anwenden“. Gilt der Code, zeigt der Verkauf eine Zeile „Gutschein“ mit ihrem Betrag, und jede Position trägt ihren Anteil; wenn nicht, nennt das Formular den Grund, zum Beispiel dass der Gutschein abgelaufen oder aufgebraucht ist. Tippen Sie auf „Gutschein entfernen“, um ihn wieder zu entfernen. Pro Verkauf gibt es einen Gutschein. Ein Gutschein braucht eine Verbindung: Offline zeigt die Schaltfläche „Gutscheine brauchen eine Verbindung“. Der Anteil eines Gutscheins zählt nicht gegen Ihr Rabattlimit. Ein gespeicherter Verkauf behält seinen Gutschein und prüft ihn beim Öffnen erneut.",
+          "words": [
+            "gutschein",
+            "aktionscode",
+            "rabattcode",
+            "gutschein entfernen",
+            "aufgebraucht",
+            "abgelaufen"
+          ]
+        },
+        {
+          "key": "till-layby",
+          "question": "Ware an der Kasse per Anzahlungskauf zurücklegen",
+          "answer": "Wo Ihr Unternehmen Anzahlungskäufe eingeschaltet hat, hat ein Verkauf mit Kunde und noch ohne Zahlung neben „Kassieren“ die Schaltfläche „Anzahlungskauf“. Tippen Sie darauf, prüfen Sie das Fälligkeitsdatum, legen Sie die Anzahlung fest (sie darf Ihr Minimum nicht unterschreiten, und eine Anzahlung, die alles bezahlt, ist ein Verkauf) und kassieren Sie die Anzahlung dann wie jede Zahlung. Die Ware wird zurückgelegt, damit niemand sonst sie verkaufen kann, und der Beleg mit der Überschrift „Anzahlungskauf“ zeigt die Nummer, was gezahlt ist und was offen bleibt. Geschenkkarten, Artikel mit offenem Preis, Auftragsfertigung und Dienstleistungen können nicht per Anzahlungskauf zurückgelegt werden. Das funktioniert offline: Die Kasse sendet den Anzahlungskauf, sobald sie wieder online ist, und das ERP legt die Ware dann zurück.",
+          "words": [
+            "anzahlungskauf",
+            "ratenkauf",
+            "zurücklegen lassen",
+            "anzahlung",
+            "zurücklegen",
+            "in raten zahlen",
+            "ware reservieren"
+          ]
+        },
+        {
+          "key": "till-layby-pay",
+          "question": "Eine Zahlung auf einen Anzahlungskauf annehmen oder die Ware aushändigen",
+          "answer": "Öffnen Sie „Mehr“, dann „Anzahlungskäufe“, und suchen Sie den Kunden über den Namen oder den Anzahlungskauf über seine Nummer (LB, der Code der Kasse und eine Nummer). Tippen Sie auf „Zahlen“, geben Sie einen Betrag bis zur Höhe des offenen Rests ein und kassieren Sie ihn über den Zahlungsbildschirm; der Beleg trägt die Überschrift „Zahlung Anzahlungskauf“. Ist nichts mehr offen, tippen Sie auf „Aushändigen“: Die Kasse erstellt den Verkauf dieser Ware, bezahlt aus dem Anzahlungskauf, und druckt einen Beleg mit der Überschrift „Anzahlungskauf abgeholt“. Die Ware verlässt den Bestand bei der Übergabe, nicht vorher. Ein bekannter Anzahlungskauf kann offline eine Zahlung annehmen.",
+          "words": [
+            "zahlung anzahlungskauf",
+            "rate",
+            "rest zahlen",
+            "aushändigen",
+            "ware abholen",
+            "ware mitnehmen"
+          ]
+        },
+        {
+          "key": "till-layby-cancel",
+          "question": "Einen Anzahlungskauf abbrechen",
+          "answer": "Öffnen Sie den Anzahlungskauf unter „Mehr“, dann „Anzahlungskäufe“, und tippen Sie auf „Abbrechen“. Eine aufsichtführende Person gibt ihre PIN ein. Die Kasse zeigt, was gezahlt wurde, die Stornogebühr, die Ihr Unternehmen einbehält, und was der Kunde zurückbekommt und wie: als Guthaben oder auf dem Weg, auf dem jede Zahlung geleistet wurde, je nach Einstellung Ihres Unternehmens. Die Ware geht zurück ins Regal, und der Beleg trägt die Überschrift „Anzahlungskauf abgebrochen“. Eine Führungskraft kann auch unter Verkauf, dann Anzahlungskäufe abbrechen.",
+          "words": [
+            "anzahlungskauf abbrechen",
+            "stornogebühr",
+            "anzahlungskauf erstatten",
+            "kunde hat es sich anders überlegt"
+          ]
+        },
+        {
+          "key": "till-layby-setup",
+          "question": "Anzahlungskäufe für eine Kasse einrichten",
+          "answer": "Öffnen Sie Vertriebskanäle, wählen Sie den Kanal, dann seine „Kasseneinstellungen“, und schalten Sie „Anzahlungskauf“ ein. Legen Sie die Mindestanzahlung in Prozent fest, die längste Laufzeit in Tagen, die Stornogebühr in Prozent des Gezahlten, ob Geld als Guthaben oder auf dem ursprünglichen Weg zurückgeht und wie viele Tage vor dem Fälligkeitsdatum der Kunde erinnert wird (per E-Mail oder Chat-App, einmal). Das Limit „Anzahlungskäufe starten“ jedes Kassierers bestimmt, wer einen beginnen darf. Führungskräfte sehen jeden Anzahlungskauf unter Verkauf, dann Anzahlungskäufe, wo sie einen abbrechen oder sein Fälligkeitsdatum verschieben können.",
+          "words": [
+            "einstellungen anzahlungskauf",
+            "anzahlungskauf einschalten",
+            "anzahlung prozent",
+            "erinnerung",
+            "limits anzahlungskauf"
+          ]
+        },
+        {
+          "key": "till-layby-credit",
+          "question": "Warum das Geld eines Kunden für einen Anzahlungskauf kein Guthaben ist",
+          "answer": "Geld, das ein Kunde auf einen Anzahlungskauf gezahlt hat, ist für diesen Anzahlungskauf reserviert. Auf der Seite des Kunden erscheint es als „Anzahlungsguthaben“, getrennt vom „Guthaben“, und die Kasse kann es nicht für andere Verkäufe verwenden. Wird die Ware ausgehändigt, bezahlt es sie. Wird der Anzahlungskauf abgebrochen oder überschreitet er sein Fälligkeitsdatum, wird der Rest nach Abzug der Gebühr zu gewöhnlichem Guthaben oder geht auf dem ursprünglichen Weg zurück.",
+          "words": [
+            "anzahlungsguthaben",
+            "zweckgebundenes geld",
+            "guthaben",
+            "kundenanzahlung"
+          ]
+        },
+        {
+          "key": "till-offers",
+          "question": "Wie automatische Aktionen an der Kasse funktionieren",
+          "answer": "Aktionen, die Ihr Unternehmen einrichtet, etwa ein Prozentnachlass, „kaufe einige, erhalte mehr gratis oder günstiger“, ein Bündel zu einem Preis oder „ab einem Betrag sparen“, gelten an der Kasse von selbst, wenn der Verkauf passt, ohne Code. Jede Position, die eine Aktion betrifft, zeigt darunter „Aktion“ und ihren Betrag, und die Summen zeigen für jede Aktion eine Zeile mit ihrem Namen. Eine Aktion läuft nur an ihren Tagen und Uhrzeiten und zwischen ihren Daten, nach der Uhr der Kasse, und sie funktioniert offline. Ein eigener Rabatt des Kassierers, ein geänderter Preis oder ein offener Preis nimmt diese Position von Aktionen aus. Der Anteil einer Aktion zählt nicht gegen Ihr Rabattlimit, und ein Gutschein gilt nur für Positionen, die keine Aktion betrifft. Das ERP berechnet jede Aktion neu, wenn der Verkauf gesendet wird.",
+          "words": [
+            "aktion",
+            "automatischer rabatt",
+            "2 für 1",
+            "bündel",
+            "happy hour",
+            "ab betrag sparen"
+          ]
+        },
+        {
+          "key": "till-who-served",
+          "question": "Angeben, wer einen Kunden bedient hat",
+          "answer": "Wo Ihr Standort es verlangt, hat der Verkauf über „Verkauf speichern“ die Schaltfläche „Wer hat bedient?“. Tippen Sie darauf und wählen Sie die Person; die Kasse merkt sich Ihre Wahl für den nächsten Verkauf. Hat jemand anderes einen einzelnen Artikel verkauft, tippen Sie in dieser Position auf „Bearbeiten“, dann auf „Von jemand anderem bedient“, und wählen Sie die Person; „Wie beim Verkauf“ setzt es zurück. Verlangt Ihr Standort einen Namen, zeigt „Kassieren“ „Bedienung wählen“, bis jeder Artikel jemandem zugeordnet ist. Aus „Wer hat bedient?“ wird die Provision berechnet.",
+          "words": [
+            "wer hat bedient",
+            "bedient von",
+            "verkäufer",
+            "provision",
+            "mitarbeiter",
+            "bedienung"
+          ]
+        },
+        {
+          "key": "till-clock-in",
+          "question": "An der Kasse ein- und ausstempeln",
+          "answer": "Wo Ihr Standort die Zeiterfassung nutzt, hat der Anmeldebildschirm „Ein- oder ausstempeln“. Tippen Sie darauf, wählen Sie Ihren Namen, geben Sie Ihre PIN ein und tippen Sie auf „Einstempeln“, oder auf „Ausstempeln“, wenn Sie bereits eingestempelt sind. Nach der Anmeldung öffnen Sie „Mehr“ und tippen auf „Ein- oder ausstempeln“. Verlangt Ihr Standort das Einstempeln vor dem Verkauf, zeigt die Kasse „Zuerst einstempeln“, bis Sie es tun, und erneut nach dem Ausstempeln. Das Stempeln funktioniert offline: Die Kasse merkt sich die Uhrzeit, zu der Sie getippt haben, und sendet sie, sobald sie wieder online ist, und Ihre Anwesenheit im ERP zeigt die Uhrzeit der Kasse.",
+          "words": [
+            "einstempeln",
+            "ausstempeln",
+            "anwesenheit",
+            "stundenzettel",
+            "schichtbeginn",
+            "stempeln"
+          ]
+        },
+        {
+          "key": "till-quick-keys-setup",
+          "question": "Schnelltasten für eine Kasse einrichten",
+          "answer": "Öffnen Sie Vertriebskanäle, öffnen Sie den Kanal der Kasse, dann „Kasse“ und „Schnelltasten“. Fügen Sie Seiten hinzu (bis zu 12), geben Sie jeder einen Namen und fügen Sie Schaltflächen hinzu (bis zu 48 pro Seite): Wählen Sie den Artikel, optional eine kurze Beschriftung und eine Farbe, und ziehen Sie die Schaltflächen in die gewünschte Reihenfolge. Ein Standort kann eigene Seiten haben; ein Standort ohne eigene nutzt die des Kanals. Sie brauchen das Recht, Schnelltasten zu verwalten. Die Kassen übernehmen die Änderung bei ihrer nächsten Aktualisierung.",
+          "words": [
+            "schnelltasten",
+            "seiten",
+            "schaltflächen",
+            "farbe",
+            "beschriftung",
+            "ziehen",
+            "standort"
+          ]
+        },
+        {
+          "key": "till-no-receipt-setup",
+          "question": "Rückgaben ohne Beleg erlauben",
+          "answer": "Öffnen Sie Vertriebskanäle, öffnen Sie den Kanal der Kasse, dann „Kasseneinstellungen“, neben „Rückgabefrist“. Schalten Sie „Rückgaben ohne Beleg“ ein, wählen Sie, ob Barerstattungen erlaubt sind, und legen Sie optional den höchsten Betrag fest, den eine Kasse ohne aufsichtführende Person zurücknehmen darf. Öffnen Sie dann jeden Kassierer unter Personal und haken Sie „Darf ohne Beleg zurücknehmen“ bei denen an, die es dürfen. Standardmäßig aus.",
+          "words": [
+            "rückgaben ohne beleg",
+            "ohne beleg",
+            "barerstattung",
+            "limit",
+            "kassiererrecht",
+            "aufsicht"
+          ]
+        },
+        {
+          "key": "till-coupon-limits",
+          "question": "Begrenzen, wie oft ein Gutschein verwendet werden kann",
+          "answer": "Öffnen Sie Preisregeln, öffnen Sie die Aktion und legen Sie „Maximale Einlösungen“ und „Maximale Einlösungen pro Kunde“ fest; lassen Sie die Felder leer, wenn es kein Limit geben soll. Die Aktion zeigt „N-mal eingelöst“. Ein aufgebrauchter Code wird an der Kasse mit einem kurzen Grund abgelehnt, und ein Verkauf mit einem Code, den das Büro nicht mehr akzeptiert, wird behalten, aber zur Prüfung durch eine Führungskraft aufgelistet. Die Rückgabe eines Verkaufs gibt keine Einlösung zurück.",
+          "words": [
+            "gutschein",
+            "aktion",
+            "maximale einlösungen",
+            "pro kunde",
+            "aufgebraucht",
+            "einlösungen"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "till-not-for-sale",
+          "symptom": "Artikel zeigen an der Kasse „Nicht verkäuflich“",
+          "cause": "Der Kanal der Kasse verkauft nur, was seine Sortimentsregeln aufnehmen. Ein Artikel, den keine Regel aufnimmt, ist dort nicht verkäuflich, auch wenn er vorrätig ist.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Vertriebskanäle",
+              "rest": "und öffnen Sie den Kanal der Kasse.",
+              "see": "Die Seite des Kanals mit ihren Registerkarten an der Seite."
+            },
+            {
+              "lead": "Öffnen Sie „Sortiment“",
+              "rest": "und fügen Sie eine Regel hinzu, die den Artikel aufnimmt: über Art und Kategorie, ein Schlagwort oder den Artikel selbst.",
+              "see": "Unter den Regeln steht der Artikel mit dem Preis, zu dem er verkauft wird."
+            },
+            {
+              "lead": "Öffnen Sie die Kasse erneut.",
+              "rest": "",
+              "see": "Der Artikel ist verkäuflich oder zeigt, was ihm noch fehlt: ein Preis oder Bestand."
+            }
+          ],
+          "words": [
+            "an der kasse nicht verkäuflich",
+            "artikel an der kasse nicht verfügbar",
+            "artikel lässt sich nicht verkaufen",
+            "artikel an der kasse ausgegraut"
+          ]
+        },
+        {
+          "key": "till-no-price",
+          "symptom": "Artikel zeigen an der Kasse „Kein Preis“",
+          "cause": "Die Kasse verkauft zur Preisliste ihres Standorts. Ein Artikel ohne Preis dort kann nicht verkauft werden, daher zeigt die Kasse „Kein Preis“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Preislisten",
+              "rest": "und öffnen Sie die Preisliste für den Standort der Kasse.",
+              "see": "Die Artikel mit Preis in dieser Liste."
+            },
+            {
+              "lead": "Fügen Sie den Artikel",
+              "rest": "mit seinem Preis hinzu und speichern Sie.",
+              "see": "Der Artikel steht mit seinem Preis in der Liste."
+            },
+            {
+              "lead": "Öffnen Sie die Kasse erneut.",
+              "rest": "",
+              "see": "Der Artikel zeigt seinen Preis."
+            }
+          ],
+          "words": [
+            "kein preis an der kasse",
+            "preis fehlt kasse",
+            "artikel hat keinen preis"
+          ]
+        },
+        {
+          "key": "till-sold-out",
+          "symptom": "Artikel zeigen an der Kasse „Ausverkauft“",
+          "cause": "Eine Kasse verkauft nur, was ihr Standort vorrätig hat, aus den Bestandsarten, aus denen ihr Kanal verkauft, abzüglich eines Sicherheitsbestands und bis zum Anteil des Kanals. Ist dort nichts, zeigt der Artikel „Ausverkauft“, auch wenn ein anderer Standort ihn hat.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Vertriebskanäle",
+              "rest": "und öffnen Sie den Kanal der Kasse, dann „Verfügbarkeit“.",
+              "see": "Jeder Artikel, den sie verkauft, mit dem Bestand ihrer Standorte und dem, was der Kanal jetzt verkaufen kann."
+            },
+            {
+              "lead": "Bringen Sie Bestand an diesen Standort:",
+              "rest": "Nehmen Sie dort Ware an oder holen Sie Bestand mit einer Umlagerung von einem anderen Standort.",
+              "see": "Der Bestand des Standorts steigt, sobald Wareneingang oder Umlagerung abgeschlossen ist."
+            },
+            {
+              "lead": "Prüfen Sie die Einstellungen des Kanals,",
+              "rest": "wenn Bestand vorhanden ist, aber trotzdem nicht angeboten wird: die Bestandsarten, aus denen er verkauft, den Sicherheitsbestand und seinen Anteil.",
+              "see": "„Verfügbarkeit“ zeigt, dass der Artikel verkauft werden kann."
+            }
+          ],
+          "words": [
+            "an der kasse ausverkauft",
+            "artikel ausverkauft kasse",
+            "an der kasse ausverkauft, aber bestand da",
+            "alles ausverkauft"
+          ]
+        },
+        {
+          "key": "till-shows-restaurant",
+          "symptom": "Die Kasse eines Ladens zeigt Tische, offene Rechnungen oder eine Küche",
+          "cause": "Die Kasse ist eine Restaurantkasse. Vor den Kassenarten zeigte jede Kasse an einem Standort mit eingeschaltetem Restaurant-Paket den Raumplan.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Vertriebskanäle",
+              "rest": "und öffnen Sie den Kanal der Kasse, dann „Kassen“.",
+              "see": "Jede Kasse mit ihrer Art: „Ladenkasse“ oder „Restaurant“."
+            },
+            {
+              "lead": "Öffnen Sie die „Aktionen“ der Kasse",
+              "rest": "und wählen Sie „Zur Ladenkasse machen“.",
+              "see": "Die Art lautet „Ladenkasse“; innerhalb einer Minute zeigt die Kasse keinen Raumplan, keine offenen Rechnungen und keine Küche mehr."
+            }
+          ]
+        },
+        {
+          "key": "till-restaurant-not-set-up",
+          "symptom": "Eine Restaurantkasse meldet „Kein Restaurant eingerichtet“",
+          "cause": "Die Kasse ist eine Restaurantkasse, aber ihr Standort hat noch keinen Raumplan und keine Speisekarte, oder das Restaurant-Paket ist dort ausgeschaltet.",
+          "steps": [
+            {
+              "lead": "Wählen Sie „Raumplan zeichnen“",
+              "rest": "neben der Meldung und zeichnen Sie die Tische des Standorts, oder fügen Sie eine Speisekarte für den Standort hinzu.",
+              "see": "Die Meldung verschwindet, sobald der Standort einen Raumplan oder eine Speisekarte hat."
+            },
+            {
+              "lead": "Oder, wenn die Kasse nur über eine Theke verkauft,",
+              "rest": "öffnen Sie ihre „Aktionen“ und wählen Sie „Zur Ladenkasse machen“.",
+              "see": "Die Art lautet „Ladenkasse“, und die Meldung verschwindet."
+            }
+          ]
+        },
+        {
+          "key": "till-saved-sale-not-on-other-till",
+          "symptom": "Ein gespeicherter Verkauf erscheint nicht an einer anderen Kasse",
+          "cause": "Die andere Kasse steht an einem anderen Standort, oder die Kasse, die ihn gespeichert hat, ist offline, sodass der Verkauf noch nicht geteilt wurde.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie an der Kasse, die ihn gespeichert hat, „Gespeicherte Verkäufe“",
+              "rest": "im Menü.",
+              "see": "Der Verkauf zeigt „Noch nicht gesendet“, solange diese Kasse offline ist; er wird geteilt, sobald die Kasse wieder online ist."
+            },
+            {
+              "lead": "Öffnen Sie die Seite Vertriebskanäle",
+              "rest": "und öffnen Sie den Kanal, dann „Kassen“.",
+              "see": "Jede Kasse mit ihrem Standort. Gespeicherte Verkäufe werden nur zwischen Kassen am selben Standort geteilt."
+            }
+          ]
+        },
+        {
+          "key": "till-layby-not-held",
+          "symptom": "Ein Anzahlungskauf besteht, aber seine Ware wurde nicht zurückgelegt",
+          "cause": "Der Anzahlungskauf wurde offline angelegt, oder im Regal lag weniger, als der Kunde gewählt hatte, bis er das ERP erreichte. Vereinbarung und Anzahlung bleiben bestehen; die Ware wird nicht zurückgelegt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Synchronisierungsprobleme",
+              "rest": "des Kanals und suchen Sie den Eintrag „Bestand für Anzahlungskauf nicht reserviert“.",
+              "see": "Er nennt den Anzahlungskauf und wie viel von jedem Artikel reserviert werden konnte."
+            },
+            {
+              "lead": "Zählen Sie den Bestand",
+              "rest": "am Standort, oder bringen Sie die Ware dorthin.",
+              "see": "Das Regal zeigt genug für den Anzahlungskauf."
+            },
+            {
+              "lead": "Markieren Sie den Eintrag als akzeptiert,",
+              "rest": "sobald die Ware für den Kunden gesichert ist.",
+              "see": "Der Eintrag verschwindet aus der offenen Liste."
+            }
+          ],
+          "words": [
+            "ware anzahlungskauf nicht reserviert",
+            "bestand anzahlungskauf",
+            "ware aus anzahlungskauf verkauft"
+          ]
+        },
+        {
+          "key": "till-ask-for-it-refused",
+          "symptom": "„Anfordern“ ist an der Kasse ausgegraut oder wird abgelehnt",
+          "cause": "Die Kasse ist offline, sie hat keinen Standort, oder der Kassierer hat keine Anmeldung oder eine Rolle, die nicht anfordern darf.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie oben im Verkaufsbildschirm,",
+              "rest": "ob die Kasse online ist.",
+              "see": "„Anfordern“ funktioniert wieder, sobald die Kasse online ist."
+            },
+            {
+              "lead": "Öffnen Sie die Seite Vertriebskanäle",
+              "rest": "und dann die „Kassen“ des Kanals, und weisen Sie der Kasse einen Standort zu.",
+              "see": "Die Kasse zeigt den Namen ihres Standorts."
+            },
+            {
+              "lead": "Öffnen Sie den Kassierer unter Personal",
+              "rest": "und stellen Sie sicher, dass er sich anmelden kann und am Standort eine Rolle hat, die Bestand oder Preise anfordern darf.",
+              "see": "„Anfordern“ sendet und zeigt die Nummer der Anforderung."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "page": "/pricing",
+      "purpose": "Wer wann was zahlt: die Regeln, die einen Preis festlegen.",
+      "covers": [
+        "pricing/agreements",
+        "pricing/agreements/:id",
+        "pricing/books",
+        "pricing/check",
+        "pricing/commitments",
+        "pricing/offers",
+        "pricing/overview",
+        "pricing/promotions",
+        "pricing/rebates",
+        "pricing/reports",
+        "pricing/tiers",
+        "pricing/tiers/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-not-what-expected",
+          "symptom": "Der Preis in einem Dokument ist nicht der erwartete",
+          "cause": "Ein Preis stammt aus der Preisliste des Standorts des Dokuments; dann ändern ihn Regeln wie Staffeln, Aktionen und Vereinbarungen für diesen Kunden. Die erste zutreffende Regel gewinnt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Preisregeln",
+              "rest": "und nutzen Sie die Preisprüfung für Kunde, Artikel und Standort.",
+              "see": "Der Preis und welche Regel ihn ergeben hat."
+            },
+            {
+              "lead": "Öffnen Sie die genannte Regel",
+              "rest": "und ändern Sie Daten, Kunde oder Betrag, falls sie falsch sind.",
+              "see": "Die Regel zeigt Ihre Änderung."
+            },
+            {
+              "lead": "Öffnen Sie das Dokument erneut",
+              "rest": "und lassen Sie den Preis der Position neu ermitteln.",
+              "see": "Die Position zeigt den Preis aus der Prüfung."
+            }
+          ],
+          "words": [
+            "falscher preis",
+            "preis abweichend",
+            "aktion nicht angewendet",
+            "kundenpreis nicht verwendet"
+          ]
+        },
+        {
+          "key": "price-book-no-rules",
+          "symptom": "Meine Preisliste ergibt keine Preise",
+          "cause": "Eine Preisliste ohne Regeln ergibt keine Preise, und eine gültige braucht mindestens eine Regel. Eine gültige Liste behält ihre Währung, und Preise werden nie umgerechnet.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Preisliste",
+              "rest": "und fügen Sie eine Regel hinzu.",
+              "see": "Die Regel steht in der Liste."
+            },
+            {
+              "lead": "Setzen Sie sie in Kraft,",
+              "rest": "wenn sie eine Regel hat und ihre Daten stimmen.",
+              "see": "Die Liste wird als gültig angezeigt."
+            },
+            {
+              "lead": "Kopieren Sie sie in eine neue Liste,",
+              "rest": "wenn Sie eine andere Währung brauchen.",
+              "see": "Eine neue Liste in dieser Währung."
+            }
+          ],
+          "words": [
+            "preisliste leer",
+            "preisliste nicht gültig",
+            "liste abgelaufen"
+          ]
+        },
+        {
+          "key": "agreement-approval",
+          "symptom": "Eine Kundenvereinbarung hängt in der Warteschleife",
+          "cause": "Die Vereinbarung muss von jemand anderem freigegeben werden als der Person, die sie entworfen, gesendet hat oder verantwortet, und die verantwortliche Person kann nicht freigeben. Entschieden wird im Posteingang; ihre Richtlinie legt fest, wer.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Vereinbarung",
+              "rest": "und lesen Sie ihren Status und die genannte freigebende Person ab.",
+              "see": "Wartet auf Freigabe, mit der Person, die entscheidet."
+            },
+            {
+              "lead": "Bitten Sie diese Person,",
+              "rest": "im Posteingang darüber zu entscheiden.",
+              "see": "Die Vereinbarung wird als gültig angezeigt oder mit einem Grund zurückgewiesen."
+            }
+          ],
+          "words": [
+            "vereinbarung ausstehend",
+            "rückvergütung wartet auf freigabe",
+            "ausgleich wartet"
+          ]
+        },
+        {
+          "key": "offer-not-applied",
+          "symptom": "Eine Kasse wendet meine Aktion nicht an",
+          "cause": "Eine Aktion gilt nur, solange sie eingeschaltet ist, innerhalb ihrer Daten, Tage und Uhrzeiten, an den genannten Standorten und Kassen und für die genannten Artikel oder Kategorien. Passen zwei Aktionen auf dieselbe Position, gewinnt die mit der höheren Priorität.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie Preisregeln › Aktionen",
+              "rest": "und öffnen Sie die Aktion.",
+              "see": "Sie zeigt „An“, ihre Daten, Tage, Standorte und Kassen."
+            },
+            {
+              "lead": "Prüfen Sie, wofür sie gilt,",
+              "rest": "und fügen Sie den Artikel oder seine Kategorie hinzu, falls er fehlt.",
+              "see": "Der Artikel steht unter „Gilt für“."
+            },
+            {
+              "lead": "Warten Sie, bis sich die Kasse aktualisiert,",
+              "rest": "oder melden Sie sich an der Kasse ab und wieder an.",
+              "see": "Der nächste Verkauf dieses Artikels zeigt die Aktion."
+            }
+          ],
+          "words": [
+            "aktion funktioniert nicht",
+            "rabatt nicht angewendet",
+            "aktion fehlt an der kasse"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "make-an-offer",
+          "question": "Eine Aktion anlegen, die die Kassen von selbst anwenden",
+          "answer": "Preisregeln › Aktionen › Neue Aktion: Benennen Sie sie, wählen Sie, was sie bewirkt (Prozentnachlass, Betragsnachlass, „kaufe einige, erhalte mehr“, Bündelpreis oder „ab einem Betrag sparen“), die Artikel oder Kategorien, für die sie gilt, die Tage und Uhrzeiten, die Standorte und Kassen und ihre Priorität. Speichern Sie sie und schalten Sie sie ein. Die Kassen übernehmen sie bei ihrer nächsten Aktualisierung und wenden sie auf jeden passenden Verkauf an; der Warenkorb zeigt die Aktion unter der Position und in den Summen. „Ausschalten“ stoppt sie, ohne sie zu löschen.",
+          "words": [
+            "aktion",
+            "aktionen",
+            "automatischer rabatt",
+            "2 für 1",
+            "bündel",
+            "happy hour",
+            "ab betrag sparen",
+            "aktion an der kasse"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/tax",
+      "purpose": "Die Steuern, die Sie berechnen, und wie jede ermittelt wird.",
+      "covers": [
+        "tax/categories",
+        "tax/certificates",
+        "tax/changes",
+        "tax/filings",
+        "tax/groups",
+        "tax/locations",
+        "tax/parties",
+        "tax/presets",
+        "tax/registrations",
+        "tax/return",
+        "tax/rules",
+        "tax/taxes",
+        "tax/test",
+        "tax/withholding"
+      ],
+      "questions": [
+        {
+          "key": "vat-setup",
+          "question": "MwSt. und andere Steuern einrichten",
+          "answer": "Steuern: Wählen Sie die Steuern und Sätze Ihres Landes; jede Position kann mehr als eine Steuer tragen, und die Umsatzsteuer-Voranmeldung wird für Sie berechnet.",
+          "words": [
+            "mwst",
+            "steuer",
+            "quellensteuer",
+            "steuersatz",
+            "7.5"
+          ]
+        },
+        {
+          "key": "business-settings-tax-question",
+          "question": "Clafina mitteilen, ob Sie Steuern berechnen",
+          "answer": "Verkaufen › Verkauf › Steuern: Beantworten Sie „Berechnen Sie Steuern auf Ihre Verkäufe?“. Bei „Ja“ wählen Sie „So funktionieren Steuern bei Ihnen“, geben eine „Steuernummer“ ein, falls Sie eine haben, und klicken auf „Steuern einrichten“; danach wird aufgelistet, was sich geändert hat. Bei „Nein“ ändert sich nichts, und Sie können es später einrichten.",
+          "words": [
+            "mwst",
+            "steuernummer",
+            "muss ich steuern berechnen",
+            "steuercodes",
+            "steuerregeln",
+            "steuern einrichten",
+            "ust-idnr"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-not-charged",
+          "symptom": "Auf einen Verkauf wird keine oder die falsche Steuer berechnet",
+          "cause": "Jeder Artikel hat eine Steuerkategorie, und die Steuerregeln bestimmen die Steuergruppe nach Kunde, Artikel und Standort. Ein Kunde mit Steuerbefreiung oder ein Artikel ohne Kategorie kann ändern, was berechnet wird.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Artikel",
+              "rest": "und prüfen Sie seine Steuerkategorie.",
+              "see": "Die Kategorie."
+            },
+            {
+              "lead": "Öffnen Sie „Steuerregeln“",
+              "rest": "und prüfen Sie die Regel für Kunde und Standort.",
+              "see": "Die Steuergruppe, die diese Regel berechnet."
+            },
+            {
+              "lead": "Öffnen Sie den Kunden",
+              "rest": "und prüfen Sie, ob eine Steuerbefreiung besteht.",
+              "see": "Eine etwaige Befreiung und ihre Daten."
+            }
+          ],
+          "words": [
+            "mwst fehlt",
+            "keine steuer auf rechnung",
+            "falscher steuersatz"
+          ]
+        },
+        {
+          "key": "tax-override-approval",
+          "symptom": "Steuer aus einer Position zu nehmen verlangt eine Freigabe",
+          "cause": "Steuer aus einer Position zu nehmen, auf die die Regeln sie erheben, erfordert die Berechtigung zur Steuerbefreiung, und Ihre Einstellungen können für jede Änderung eine Freigabe verlangen. Eine Freigabe gilt für eine Änderung, für einen Kunden, Artikel und eine Steuer, und kann einmal verwendet werden.",
+          "steps": [
+            {
+              "lead": "Fordern Sie die Freigabe",
+              "rest": "für diese Änderung an und nennen Sie den Artikel.",
+              "see": "Die Anfrage wartet auf eine freigebende Person."
+            },
+            {
+              "lead": "Warten Sie die Freigabe ab",
+              "rest": "und speichern Sie dann die Position mit der Änderung.",
+              "see": "Die Position ist ohne die Steuer gespeichert."
+            },
+            {
+              "lead": "Fragen Sie erneut an,",
+              "rest": "wenn die Meldung sagt, die Freigabe gelte für eine andere Änderung oder sei bereits verwendet.",
+              "see": "Eine neue Anfrage für diese Änderung."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "position befreien",
+            "steuer aus position entfernen",
+            "steuerwarnung"
+          ]
+        },
+        {
+          "key": "tax-rule-preset",
+          "symptom": "Ich kann eine Steuerregel, die mit meinem Land kam, nicht ändern",
+          "cause": "Eine Regel aus einer Ländervorgabe kann ausgeschaltet oder anders priorisiert, aber nicht umgeschrieben werden. Um sie zu ändern, legen Sie zuerst eine eigene Kopie an.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Regel",
+              "rest": "und wählen Sie, sie anzupassen.",
+              "see": "Eine Kopie, die Sie bearbeiten können."
+            },
+            {
+              "lead": "Ändern Sie die Kopie",
+              "rest": "und schalten Sie das Original aus.",
+              "see": "Nur Ihre Regel gilt."
+            }
+          ],
+          "words": [
+            "vorgaberegel gesperrt",
+            "steuerregel bearbeiten"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/discount-policies",
+      "purpose": "Wie weit ein Rabatt gehen darf und wann eine freigebende Person entscheidet.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "discount-over-limit",
+          "symptom": "Ein Rabatt liegt über meinem Limit, oder das Dokument wartet auf Freigabe",
+          "cause": "Ein Rabatt über dem Limit der Richtlinie wartet auf die freigebende Person, die die Richtlinie nennt. Gilt keine Freigaberichtlinie, wird das Dokument mit dem Hinweis abgelehnt, eine anzulegen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Rabattrichtlinien",
+              "rest": "und lesen Sie das Limit ab und wer darüber freigibt.",
+              "see": "Das Limit und die freigebende Person."
+            },
+            {
+              "lead": "Bitten Sie die freigebende Person um eine Entscheidung",
+              "rest": "im Posteingang, oder senken Sie den Rabatt.",
+              "see": "Das Dokument ist freigegeben, oder der Rabatt liegt innerhalb des Limits."
+            },
+            {
+              "lead": "Öffnen Sie die Freigaben und ihre Richtlinien,",
+              "rest": "um eine Richtlinie anzulegen, wenn die Meldung sagt, dass keine gilt.",
+              "see": "Die Richtlinie steht in der Liste."
+            }
+          ],
+          "words": [
+            "rabatt braucht freigabe",
+            "rabatt zu hoch",
+            "rabatt abgelehnt"
+          ]
+        },
+        {
+          "key": "discount-policy-wrong",
+          "symptom": "Meine Rabattrichtlinie lässt sich nicht speichern",
+          "cause": "Eine Richtlinie braucht ein Limit oder einen Wert, ab dem eine freigebende Person entscheidet. Ein Limit kann nicht über einem vollen Preis liegen, ein Freigabewert über dem Limit greift nie, und die Mengen müssen von klein nach groß verlaufen.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung",
+              "rest": "zur fehlerhaften Regel.",
+              "see": "Die Regel wird genannt."
+            },
+            {
+              "lead": "Korrigieren Sie das Limit,",
+              "rest": "den Freigabewert oder die Mengen.",
+              "see": "Die Regel ist in Ordnung."
+            },
+            {
+              "lead": "Speichern Sie sie.",
+              "rest": "",
+              "see": "Die Richtlinie ist gespeichert."
+            }
+          ],
+          "words": [
+            "rabattrichtlinie lässt sich nicht speichern",
+            "freigabewert greift nie"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/laybys",
+      "purpose": "Zurückgelegte Ware, während der Kunde in Raten zahlt: wer, welche Ware, was gezahlt ist und wann der Rest fällig ist.",
+      "covers": [
+        "sales/laybys/:id"
+      ],
+      "questions": [
+        {
+          "key": "office-layby",
+          "question": "Einen Anzahlungskauf im Backoffice verfolgen",
+          "answer": "Verkaufen › Verkauf › Anzahlungskäufe listet jeden Anzahlungskauf der Kassen mit Kunde, Standort, gezahltem Betrag und Fälligkeit des Rests; filtern Sie nach Status oder suchen Sie einen über seine Nummer. Öffnen Sie einen, um seine Ware und jede Zahlung zu sehen. Mit dem Recht, Anzahlungskäufe zu verwalten, können Sie den Fälligkeitstag verschieben oder ihn abbrechen: Die Seite zeigt die Gebühr und was an den Kunden zurückgeht, und die Ware geht zurück ins Regal.",
+          "words": [
+            "anzahlungskauf",
+            "ratenkauf",
+            "zurücklegen lassen",
+            "liste anzahlungskäufe",
+            "fälligkeitsdatum",
+            "anzahlungskauf abbrechen",
+            "anzahlungskauf verlängern"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    }
+  ]
+}

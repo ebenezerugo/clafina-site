@@ -11,8 +11,8 @@ export interface GlossaryTerm { word: string; meaning: string; see?: { label: st
 /** Every word the site explains: the user manual's words, the industry stories' trade words, then any written here. Each word once. */
 export function glossaryTerms(locale: Locale, extra: { word: string; meaning: string }[]): GlossaryTerm[] {
   const terms: GlossaryTerm[] = [...extra];
-  for (const m of helpCatalogue('en').sections.flatMap((s) => s.modules)) {
-    const manual = helpManual('en', m.slug);
+  for (const m of helpCatalogue(locale).sections.flatMap((s) => s.modules)) {
+    const manual = helpManual(locale, m.slug);
     for (const p of m.groups.flatMap((g) => g.pages))
       for (const x of manual?.pages.find((e) => e.page === p.href)?.words ?? []) terms.push({ word: x.word, meaning: x.meaning, see: { label: p.where, path: `${helpModulePath(m.slug)}#${p.anchor}` } });
   }

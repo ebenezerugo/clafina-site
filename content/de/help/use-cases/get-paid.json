@@ -1,0 +1,307 @@
+{
+  "kind": "help-use-cases",
+  "module": "get-paid",
+  "sources": [
+    "content/en/help/guides/get-paid.json (identify money, tips on classify and return)",
+    "commerce-web src/app/features/receive/presentation/*.component.ts (receipts register, unidentified, virtual accounts, other receipts: descriptions)",
+    "commerce-web src/app/features/payments/presentation/payment-links.component.ts, payments-overview.component.ts"
+  ],
+  "story": {
+    "question": "Warum „Zahlungen erhalten“ nutzen?",
+    "title": "„Zahlungen erhalten“ sorgt dafür, dass jede eingehende Zahlung einem Kunden und einer Rechnung zugeordnet ist",
+    "rule": "Geld, das Sie keinem Kunden zuordnen können, ist ein Risiko: Sie mahnen womöglich jemanden, der bezahlt hat, oder übersehen jemanden, der es nicht hat.",
+    "why": "Geld kommt oft an, bevor jemand weiß, von wem es ist: eine Überweisung mit knappem Verwendungszweck, eine Teilzahlung, eine Zahlung für zwei Rechnungen auf einmal. „Zahlungen erhalten“ erfasst jede Zahlung, ordnet sie den Rechnungen zu, die sie begleicht, und führt den Rest als Guthaben auf dem Konto des Kunden. So mahnen Sie nie jemanden, der schon bezahlt hat.",
+    "steps": [
+      "Geld kommt per Karte, Link, Überweisung oder auf die eigene Kontonummer eines Kunden an.",
+      "Clafina erfasst es als Zahlungseingang. Ist der Zahler bekannt, begleicht es zuerst seine ältesten Rechnungen.",
+      "Ist der Zahler nicht bekannt, wartet das Geld unter Ungeklärte Zahlungen, bis jemand es zuordnet.",
+      "Was übrig bleibt, steht als Guthaben auf dem Konto des Kunden."
+    ],
+    "forYou": {
+      "any": "{name} sieht in {currency}, was bezahlt wurde, was noch offen ist und was ohne Namen eingegangen ist.",
+      "retail": "Kunden, die nachträglich per Überweisung zahlen, werden ihren Aufträgen zugeordnet, nicht erraten.",
+      "wholesale": "Ein Geschäftskunde zahlt vier Rechnungen mit einer Überweisung. „Zahlungen erhalten“ verteilt sie darauf, die älteste zuerst.",
+      "restaurant": "Firmenkunden, die monatlich zahlen, werden ihrer Rechnung zugeordnet, und Teilzahlungen bleiben erfasst.",
+      "hotel": "Anzahlungen und Restbeträge von Firmen kommen per Überweisung und werden der Buchung zugeordnet, zu der sie gehören.",
+      "construction": "Bauherren zahlen Abschlagsrechnungen spät und in Teilen. Jeder Teil wird beim richtigen Abschnitt erfasst.",
+      "healthcare": "Versicherer zahlen viele Abrechnungen mit einer Überweisung. „Zahlungen erhalten“ verteilt sie auf die Rechnungen der Patienten.",
+      "services": "Klienten zahlen eine Pauschale und zusätzliche Stunden mit einer Überweisung. Jeder Teil landet auf seiner eigenen Rechnung.",
+      "property": "Mieter zahlen per Überweisung mit eigenen Referenzen. Geld ohne Referenz wartet auf seine Zuordnung.",
+      "events": "Kunden zahlen eine Anzahlung, dann den Rest. Beides wird derselben Buchung zugeordnet."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Einem Kunden einen Link über genau den offenen Betrag senden und ihn vom Smartphone aus bezahlen lassen.",
+        "example": "Jedes Unternehmen · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Eine Überweisung ohne Namen anhand von Betrag und Referenz dem Kunden zuordnen, der sie gesendet hat.",
+        "example": "Laden · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Eine große Überweisung auf die Rechnungen eines Kunden verteilen, die älteste zuerst.",
+        "example": "Großhändler · Onitsha"
+      },
+      {
+        "for": "property",
+        "text": "Jedem Mieter eine eigene Kontonummer geben, damit die Miete zum richtigen Mietvertrag findet.",
+        "example": "Vermieter · Nairobi"
+      },
+      {
+        "for": "services",
+        "text": "Jetzt eine Teilzahlung annehmen und den Rest der Rechnung offen lassen.",
+        "example": "Beratungsfirma · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/receive/receipts",
+      "question": "Warum Zahlungseingänge prüfen?",
+      "title": "Ein Zahlungseingang ist der Nachweis, dass ein Kunde bezahlt hat, und für welche Rechnungen",
+      "why": "Ein Zahlungseingang erfasst eine eingehende Zahlung und was sie beglichen hat. Er zeigt, ob das Geld Rechnungen zugeordnet, als Guthaben geführt, mit der Bank abgestimmt, erstattet oder reklamiert wurde. So beantworten Sie das „Ich habe schon bezahlt“ eines Kunden in Sekunden.",
+      "steps": [
+        "Geld kommt an, und ein Zahlungseingang wird angelegt, aus einer Karte, einem Link, einer Überweisung oder von Hand.",
+        "Der Zahlungseingang wird den Rechnungen des Kunden zugeordnet, die älteste zuerst, sofern Sie keine anderen wählen.",
+        "Was übrig bleibt, steht als Guthaben auf dem Konto des Kunden.",
+        "Später wird der Zahlungseingang mit dem Kontoauszug abgeglichen und kann erstattet oder reklamiert werden."
+      ],
+      "forYou": {
+        "any": "{name} kann jeden Zahlungseingang öffnen und sehen, wer wie viel bezahlt hat, welche Rechnungen damit beglichen sind und ob die Bank das Geld hat.",
+        "retail": "Begleichen Sie den Kontostand eines Kunden mit einem Zahlungseingang, wenn er an der Theke für frühere Bestellungen bezahlt.",
+        "wholesale": "Sehen Sie, welche Rechnungen jede Zahlung beglichen hat, wenn ein Kunde seinen Auszug bestreitet.",
+        "services": "Zeigen Sie einem Klienten den Zahlungseingang für die Pauschale, die er nach eigener Aussage bezahlt hat."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Den Zahlungseingang finden, nach dem ein Kunde fragt, und ihn erneut senden.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Eine doppelt eingezogene Zahlung erstatten und den Zahlungseingang als Nachweis behalten.",
+          "example": "Laden · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Vor der Antwort auf eine Rückfrage zum Auszug prüfen, welche Rechnungen eine Pauschalzahlung beglichen hat.",
+          "example": "Großhändler · Aba"
+        },
+        {
+          "for": "services",
+          "text": "Eine Überzahlung als Guthaben führen und mit der Rechnung des nächsten Monats verrechnen.",
+          "example": "Agentur · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/unidentified",
+      "question": "Warum Geld zuordnen?",
+      "title": "Geld, das Sie noch nicht zuordnen können, wird sicher verwahrt, bis jemand es zuordnet",
+      "why": "Überweisungen kommen oft mit knappem oder fehlendem Verwendungszweck an. Solange Sie nicht wissen, wer das Geld gesendet hat, kann es keine Rechnung begleichen. „Ungeklärte Zahlungen“ hält jede solche Zahlung in einer Liste, zeigt mögliche Zahler, den wahrscheinlichsten zuerst, mit den Gründen, und hält fest, wer sich darum gekümmert hat.",
+      "steps": [
+        "Geld kommt an und lässt sich keinem Kunden zuordnen, daher wird es hier aufgeführt.",
+        "Sie öffnen es und sehen die Kunden, zu denen es gehören könnte, den wahrscheinlichsten zuerst, mit den Gründen.",
+        "Sie wählen einen aus, geben an, welche Rechnungen es begleicht, und ergänzen einbehaltene Steuer, eine kleine Abschreibung oder Bankgebühren.",
+        "Was übrig bleibt, wird Guthaben auf dem Konto des Kunden. Gehört es keinem Kunden, ordnen Sie es anders ein oder geben es an den Zahler zurück."
+      ],
+      "forYou": {
+        "any": "{name} lässt kein ungeklärtes Geld auf der Bank liegen. Jede Zahlung hat eine verantwortliche Person, die nachfasst, und eine Notiz, was schon versucht wurde.",
+        "retail": "Ein Kunde zahlt eine Bestellung per Überweisung, mit nur einem Vornamen als Verwendungszweck. Ordnen Sie sie über Betrag und Datum zu.",
+        "wholesale": "Geschäftskunden zahlen mehrere Rechnungen mit einer Überweisung. Ordnen Sie sie einmal zu, und die ältesten Rechnungen sind beglichen.",
+        "property": "Mieter zahlen die Miete ohne Wohnungsnummer. Die Vorschläge weisen auf den Mieter, der diesen Betrag üblicherweise zahlt.",
+        "healthcare": "Ein Versicherer zahlt eine Sammelzahlung nur mit seiner eigenen Referenz. Ordnen Sie sie zu und begleichen Sie die Abrechnungen, die sie abdeckt."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Überweisung ohne Absendernamen dem Kunden zuordnen, dessen Rechnung denselben Betrag hat.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Versehentlich gesendetes Geld an den Zahler zurückgeben, mit der Referenz der Rücküberweisung.",
+          "example": "Laden · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Eine schwer zuzuordnende Zahlung mit einer Notiz an eine Kollegin oder einen Kollegen weitergeben, die den Kunden kennt.",
+          "example": "Großhändler · Kano"
+        },
+        {
+          "for": "property",
+          "text": "Ohne Referenz eingegangene Miete beim richtigen Mieter erfassen.",
+          "example": "Vermieter · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/virtual-accounts",
+      "question": "Warum Kunden eine Kontonummer geben?",
+      "title": "Geben Sie jedem Kunden eine eigene Kontonummer, damit seine Zahlungen Sie finden",
+      "why": "Ein virtuelles Konto ist eine Bankkontonummer, die zu einem Kunden gehört und auf Ihren Namen geführt wird. Überweist der Kunde Geld darauf, weiß Clafina, wer bezahlt hat, ohne dass jemand einen Verwendungszweck lesen muss. Die Zahlung wird sein Zahlungseingang und begleicht seine Rechnungen.",
+      "steps": [
+        "Sie öffnen „Einem Kunden ein Konto geben“ und wählen den Kunden.",
+        "Der Kunde erhält eine eigene Kontonummer.",
+        "Sie geben sie auf seinen Rechnungen an oder teilen sie ihm direkt mit.",
+        "Geld, das darauf eingeht, wird als sein Zahlungseingang erfasst und begleicht seine Rechnungen."
+      ],
+      "forYou": {
+        "any": "{name} ordnet Überweisungen nicht mehr von Hand zu. Die Kontonummer sagt, wer bezahlt hat.",
+        "wholesale": "Jeder Geschäftskunde zahlt auf seine eigene Nummer, und seine Rechnungen sind ohne Anruf beglichen.",
+        "property": "Jeder Mieter hat eine Kontonummer, sodass die Miete noch am selben Tag dem richtigen Mietvertrag zugeordnet wird.",
+        "education": "Jedes Elternteil zahlt das Schulgeld auf eine Kontonummer, die mit seinem Kind verknüpft ist, sodass es ohne Sachbearbeiter zugeordnet wird.",
+        "services": "Klienten mit Pauschale zahlen jeden Monat auf ihre eigene Nummer."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Kontonummer des Kunden auf jede Rechnung drucken, damit sich Zahlungen von selbst zuordnen.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Jedem Mieter eine Kontonummer geben und die Miete zuordnen, ohne Verwendungszwecke zu lesen.",
+          "example": "Vermieter · Lekki"
+        },
+        {
+          "for": "education",
+          "text": "Jedem Elternteil eine Kontonummer für das Schulgeld des Halbjahrs geben.",
+          "example": "Schule · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Einem großen Kunden eine eigene Nummer geben und keinen Zahlungsnachweisen mehr hinterherlaufen.",
+          "example": "Großhändler · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/other",
+      "question": "Wann ist Geld kein Verkauf?",
+      "title": "Nicht jedes eingehende Geld ist ein Verkauf, und es sollte nie als solcher zählen",
+      "why": "Ein Darlehen, Kapital eines Inhabers, ein Zuschuss, eine Erstattung eines Lieferanten und sonstige Einnahmen sind echtes Geld, aber keine Erlöse von Kunden. Würden sie als Verkäufe erfasst, sähe Ihr Gewinn besser aus, als er ist. „Sonstige Einnahmen“ bucht jede auf ihr eigenes Konto, sodass Finanzierung nie als Erlös zählt.",
+      "steps": [
+        "Sie klicken auf „Erfassen“ und geben an, was das Geld war: Darlehen, Kapital, Zuschuss, Erstattung eines Lieferanten oder sonstige Einnahme.",
+        "Sie wählen das Konto, zu dem es gehört, und wo es eingegangen ist.",
+        "Sie verbuchen es. Es erscheint in der Buchhaltung unter einer eigenen Position.",
+        "Später wird es wie jeder andere Zahlungseingang mit dem Kontoauszug abgeglichen."
+      ],
+      "forYou": {
+        "any": "Der Gewinn von {name} bleibt ehrlich. Ein Darlehen erhöht Ihr Geld und Ihre Schulden, nicht Ihren Umsatz.",
+        "farming": "Erfassen Sie einen Zuschuss oder eine Betriebsmittelförderung als Zuschuss, nicht als Erlös aus dem Verkauf der Ernte.",
+        "education": "Erfassen Sie Spenden und Zuschüsse getrennt vom Schulgeld.",
+        "construction": "Erfassen Sie die Erstattung eines Lieferanten für zurückgegebenes Material gegen die Kosten, nicht als Verkauf.",
+        "events": "Erfassen Sie Sponsorengelder getrennt vom Ticketverkauf."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein eingegangenes Bankdarlehen erfassen, damit es als Schuld erscheint und nicht als Erlös.",
+          "example": "Laden · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Erfassen, dass ein Inhaber mehr eigenes Geld in das Unternehmen einbringt.",
+          "example": "Gründer · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Einen Zuschuss aus einem Entwicklungsprogramm unter einer eigenen Position erfassen.",
+          "example": "Landwirtschaftliche Genossenschaft · Kaduna"
+        },
+        {
+          "for": "construction",
+          "text": "Die Erstattung eines Lieferanten für zurückgegebenen Zement gegen die Kosten erfassen, aus denen sie stammt.",
+          "example": "Bauunternehmen · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payment-links",
+      "question": "Warum einen Zahlungslink senden?",
+      "title": "Mit einem Zahlungslink kann jeder Sie vom Smartphone aus bezahlen, ohne sich bei einem Konto anzumelden",
+      "why": "Ein Zahlungslink ist eine Webadresse, die eine Zahlungsseite über einen von Ihnen festgelegten Betrag öffnet. Er funktioniert auch für jemanden, der noch kein Kunde ist oder weit weg ist. Sie wählen einen festen Betrag, einen Betrag, den der Zahler bestimmt, oder einen Link zu einer Rechnung.",
+      "steps": [
+        "Sie erstellen einen Link und wählen den Betrag: fest, vom Zahler bestimmt oder der offene Betrag einer Rechnung.",
+        "Sie senden ihn per E-Mail, Chat oder SMS oder drucken ihn auf eine Rechnung.",
+        "Der Zahler öffnet ihn und zahlt per Karte oder Überweisung.",
+        "Die Zahlung wird mit Gebühr und Status erfasst und begleicht die Rechnung, für die sie bestimmt war."
+      ],
+      "forYou": {
+        "any": "{name} kann mit einer einzigen Nachricht um Geld bitten, ohne dass Bankdaten am Telefon vorgelesen werden.",
+        "retail": "Nehmen Sie die Zahlung für eine telefonische Bestellung an, bevor der Fahrer losfährt.",
+        "restaurant": "Nehmen Sie eine Anzahlung für einen Tisch oder einen Catering-Auftrag ein.",
+        "services": "Senden Sie einen Link mit der Rechnung, damit Klienten noch am selben Tag zahlen.",
+        "events": "Teilen Sie mit Gästen einen Link für Ticket- oder Anzahlungen.",
+        "education": "Senden Sie Eltern einen Link für Schulgeld oder einen Ausflug."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Einen Link über genau den Betrag einer Rechnung senden und sehen, wie sie nach der Zahlung beglichen ist.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Einen Link teilen, bei dem der Zahler den Betrag wählt, für Spenden oder Teilzahlungen.",
+          "example": "Kirche · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Eine Anzahlung für einen Hochzeits-Catering-Auftrag einnehmen.",
+          "example": "Caterer · Port Harcourt"
+        },
+        {
+          "for": "events",
+          "text": "Gästen einen Link für ein Ticket senden und sehen, wer bezahlt hat.",
+          "example": "Veranstalter · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payments",
+      "question": "Warum die Seite Zahlungen im Blick behalten?",
+      "title": "„Zahlungen“ zeigt jeden Karten- und Überweisungsversuch, getrennt von denen, die geklappt haben",
+      "why": "Nicht jeder Versuch gelingt: Karten werden abgelehnt, Überweisungen laufen ab, Kunden schließen die Seite. „Zahlungen“ zählt erhaltenes Geld getrennt von Versuchen, und Erhaltenes getrennt von Erstattetem und Ausgezahltem. Sie sehen die Gebühr jeder Zahlung und ihren Status, damit Ihre Buchhaltung mit dem übereinstimmt, was Ihr Zahlungsanbieter ausgezahlt hat.",
+      "steps": [
+        "Ein Zahler versucht, per Karte oder Überweisung zu zahlen, über einen Link oder eine Rechnung.",
+        "Jeder Versuch wird mit Betrag, Gebühr und Status aufgeführt.",
+        "Ein erfolgreicher wird zum Zahlungseingang auf der Rechnung des Kunden.",
+        "Sie können eine Erstattung, eine Reklamation oder die Auszahlung auf Ihr Konto verfolgen."
+      ],
+      "forYou": {
+        "any": "{name} kann erhaltenes Geld von einem gescheiterten Versuch unterscheiden und sieht, was jede Zahlung an Gebühren gekostet hat.",
+        "retail": "Prüfen Sie, warum ein Kunde sagt, er habe bezahlt, die Bestellung aber noch als unbezahlt angezeigt wird.",
+        "restaurant": "Sehen Sie, welche Onlinebestellungen bezahlt und welche Versuche abgebrochen wurden.",
+        "services": "Sehen Sie die Kartengebühren auf Zahlungen von Klienten über den Monat."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Zahlung prüfen, die laut Kunde durchgegangen ist, während die Rechnung noch als unbezahlt angezeigt wird.",
+          "example": "Jedes Unternehmen · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Die in diesem Monat gezahlten Gebühren mit dem Eingezogenen vergleichen.",
+          "example": "Laden · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Eine Kartenzahlung für eine zurückgegebene Bestellung erstatten und die Auszahlung verfolgen.",
+          "example": "Elektronikgeschäft · Ikeja"
+        },
+        {
+          "for": "services",
+          "text": "Eine reklamierte Kartenzahlung verfolgen, bis sie geklärt ist.",
+          "example": "Agentur · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

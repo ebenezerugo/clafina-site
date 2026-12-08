@@ -1,0 +1,516 @@
+{
+  "kind": "help-manual",
+  "module": "payables",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/payables/overview",
+      "purpose": "Was Sie Lieferanten schulden, was fällig wird und welche Rechnungen Sie zuerst zahlen.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/payables/bills",
+      "purpose": "Rechnungen von Lieferanten, und ob Sie sie bezahlt haben.",
+      "covers": [
+        "payables/bills/:id",
+        "payables/bills/:id/edit",
+        "payables/bills/new"
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Eine Lieferantenrechnung ganz oder teilweise bezahlen",
+          "answer": "Öffnen Sie die Rechnung: Im Bereich „Zahlung“ erstellt „Zahlung anfordern“ (oder „Aus Wallet bezahlen“ bzw. „Über Anbieter bezahlen“) eine Zahlungsanforderung zur Freigabe. Nach der Zahlung begleicht sie die Rechnung; der Bereich zeigt sie erst als unterwegs, dann als bezahlt.",
+          "words": [
+            "lieferant bezahlen",
+            "rechnung bezahlen",
+            "teilzahlung",
+            "wallet",
+            "aus wallet bezahlen",
+            "zahlungsanforderung",
+            "freigabe",
+            "überweisung"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-held",
+          "symptom": "Meine Rechnung lässt sich nicht verbuchen: Sie ist gesperrt",
+          "cause": "Beim Verbuchen wird die Rechnung mit dem Wareneingang abgeglichen. Sie wird gesperrt, wenn eine Position um mehr, als Ihre Einstellungen zulassen, über dem Preis liegt, zu dem die Ware eingegangen ist, wenn sie mehr berechnet als geliefert wurde, oder wenn eine andere Rechnung dieselbe Rechnungsnummer des Lieferanten oder dasselbe Datum und dieselbe Summe hat.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Gesperrte Rechnungen",
+              "rest": "unter Verbindlichkeiten.",
+              "see": "Die gesperrten Rechnungen sind auf Registerkarten nach Art der Sperre aufgelistet, jede mit ihrer Anzahl."
+            },
+            {
+              "lead": "Lesen Sie den Sperrgrund",
+              "rest": "in der Zeile der Rechnung, und öffnen Sie die Rechnung, wenn Sie den Abgleich Position für Position prüfen müssen.",
+              "see": "Die Rechnung zeigt, was bestellt, erhalten und berechnet wurde."
+            },
+            {
+              "lead": "Wählen Sie „Preis akzeptieren“, „Menge akzeptieren“ oder „Kein Duplikat“",
+              "rest": "im Menü „Aktionen“ der Zeile und geben Sie eine Begründung mit mindestens fünf Zeichen an.",
+              "see": "Die Rechnung ist nicht mehr gesperrt."
+            },
+            {
+              "lead": "Verbuchen Sie die Rechnung",
+              "rest": "erneut.",
+              "see": "Die Rechnung ist verbucht und offen."
+            }
+          ],
+          "words": [
+            "rechnung gesperrt",
+            "rechnung lässt sich nicht verbuchen",
+            "dreiwegeabgleich",
+            "preisdifferenz rechnung",
+            "mehr berechnet als geliefert"
+          ]
+        },
+        {
+          "key": "bill-same-person",
+          "symptom": "Ich kann eine von mir erfasste Rechnung nicht verbuchen",
+          "cause": "Gibt es keine Freigaberichtlinie für das Verbuchen von Rechnungen, können die Dokumenteinstellungen verlangen, dass die Person, die eine Rechnung erfasst oder eingereicht hat, sie nicht verbucht, damit eine zweite Person sie in die Buchhaltung bringt. Gibt es eine Freigaberichtlinie, entscheidet stattdessen sie.",
+          "steps": [
+            {
+              "lead": "Bitten Sie eine andere Person,",
+              "rest": "die Lieferantenrechnungen verbuchen darf, die Rechnung zu öffnen und auf „Verbuchen“ zu klicken.",
+              "see": "Die Rechnung wird als verbucht und offen angezeigt."
+            },
+            {
+              "lead": "Prüfen Sie die Einstellung",
+              "rest": "„Wer eine Rechnung erfasst, verbucht sie nicht“ unter Dokumenteinstellungen, wenn Ihre Organisation aus einer Person besteht und niemand sonst verbuchen kann.",
+              "see": "Die Einstellung zeigt, ob sie ein- oder ausgeschaltet ist."
+            }
+          ],
+          "words": [
+            "eigene rechnung nicht verbuchen",
+            "verbuchen schaltfläche fehlt",
+            "rechnung braucht zweite person"
+          ]
+        },
+        {
+          "key": "bill-number-used",
+          "symptom": "Die Meldung lautet, die Rechnungsnummer des Lieferanten sei bereits verwendet",
+          "cause": "Ihre Einstellungen können verlangen, dass eine Rechnungsnummer eines Lieferanten nur einmal erfasst wird. Eine Rechnung mit derselben Nummer wie eine nicht stornierte andere Rechnung dieses Lieferanten wird abgelehnt, unabhängig von Leerzeichen, Großschreibung oder Satzzeichen, damit eine Rechnung nie zweimal bezahlt wird.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Lieferantenrechnungen",
+              "rest": "und suchen Sie die frühere Rechnung dieses Lieferanten.",
+              "see": "Die frühere Rechnung steht mit ihrer Nummer in der Liste."
+            },
+            {
+              "lead": "Ist es dieselbe Rechnung,",
+              "rest": "verwenden Sie diese und erfassen Sie sie nicht noch einmal.",
+              "see": "Die Rechnung zeigt ihren Status und den offenen Betrag."
+            },
+            {
+              "lead": "Ist es eine andere Rechnung,",
+              "rest": "prüfen Sie die darauf gedruckte Nummer und geben Sie diese als seine Rechnungsnummer ein.",
+              "see": "Die Rechnung wird gespeichert."
+            }
+          ],
+          "words": [
+            "doppelte rechnungsnummer",
+            "rechnung schon erfasst",
+            "gleiche lieferantenrechnung zweimal"
+          ]
+        },
+        {
+          "key": "bill-no-posting-account",
+          "symptom": "Beim Verbuchen heißt es, kein Konto sei festgelegt",
+          "cause": "Ein Dokument verbucht jede Art von Betrag auf das Konto, das unter Verbuchungskonten für diese Rolle festgelegt ist. Hat eine Rolle kein Konto, bricht das Verbuchen ab, und die Meldung nennt die Rolle.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung",
+              "rest": "und notieren Sie die genannte Rolle, zum Beispiel Wareneingang ohne Rechnung.",
+              "see": "Die Meldung nennt die Rolle ohne Konto."
+            },
+            {
+              "lead": "Öffnen Sie die Seite Verbuchung",
+              "rest": "unter Finanzen und suchen Sie „Verbuchungskonten“.",
+              "see": "Jede Rolle steht mit dem Konto, auf das sie verbucht."
+            },
+            {
+              "lead": "Wählen Sie ein Konto",
+              "rest": "für die in der Meldung genannte Rolle und speichern Sie.",
+              "see": "Die Rolle zeigt ihr Konto."
+            },
+            {
+              "lead": "Verbuchen Sie das Dokument erneut.",
+              "rest": "",
+              "see": "Es wird verbucht, und der Betrag landet auf dem gewählten Konto."
+            }
+          ],
+          "words": [
+            "kein konto festgelegt",
+            "verbuchungskonto fehlt",
+            "verbuchen ohne sachkonto"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/recurring-bills",
+      "purpose": "Rechnungen, die sich nach einem Zeitplan wiederholen, zum Beispiel die Miete.",
+      "covers": [
+        "payables/recurring-bills/:id",
+        "payables/recurring-bills/:id/edit",
+        "payables/recurring-bills/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-raises-nothing",
+          "symptom": "Meine wiederkehrende Rechnung hat keine Rechnung erstellt",
+          "cause": "Eine wiederkehrende Rechnung erstellt erst dann Rechnungen, wenn jemand anderes als Sie sie freigegeben hat. Wenn Sie Betrag, Termine oder Lieferanten ändern, geht sie zurück zur Freigabe und erstellt nichts, bis sie erneut freigegeben ist. Eine pausierte oder beendete wiederkehrende Rechnung erstellt ebenfalls nichts.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die wiederkehrende Rechnung",
+              "rest": "auf der Seite Wiederkehrende Rechnungen.",
+              "see": "Ihr Status wird angezeigt: Entwurf, wartet auf Freigabe, aktiv, pausiert oder beendet."
+            },
+            {
+              "lead": "Klicken Sie auf „Zur Freigabe einreichen“,",
+              "rest": "wenn sie ein Entwurf ist oder geändert wurde, und bitten Sie jemand anderen, sie freizugeben.",
+              "see": "Sie wird als freigegeben angezeigt, mit den Terminen, an denen sie Rechnungen erstellt."
+            },
+            {
+              "lead": "Klicken Sie auf „Fortsetzen“,",
+              "rest": "wenn sie pausiert war.",
+              "see": "Der nächste Termin wird wieder angezeigt."
+            }
+          ],
+          "words": [
+            "wiederkehrende rechnung nicht erstellt",
+            "mietrechnung nicht erstellt",
+            "zeitplan läuft nicht",
+            "rechnung nicht erschienen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/due",
+      "purpose": "Was Sie bald zahlen müssen und was schon überfällig ist.",
+      "questions": [
+        {
+          "key": "pay-bills",
+          "question": "Bezahlen, was Sie Lieferanten schulden",
+          "answer": "Verbindlichkeiten › Fälligkeiten: Sehen Sie, was fällig ist, und bezahlen Sie es einzeln oder gesammelt; die Rechnung zeigt, was noch offen ist.",
+          "words": [
+            "rechnung",
+            "verbindlichkeit",
+            "lieferant bezahlen",
+            "schulden",
+            "sammelzahlung"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-not-offered",
+          "symptom": "Eine offene Rechnung wird nicht zur Zahlung angeboten",
+          "cause": "Nur verbuchte Rechnungen mit offenem Betrag können bezahlt werden. Eine Rechnung, die ein Entwurf ist, auf Freigabe wartet, gesperrt oder schon ganz bezahlt ist, wird nicht angeboten.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "auf der Seite Lieferantenrechnungen und prüfen Sie den Status.",
+              "see": "Die Rechnung wird als Entwurf, eingereicht, gesperrt, verbucht oder bezahlt angezeigt."
+            },
+            {
+              "lead": "Schließen Sie den Schritt ab, auf den sie wartet:",
+              "rest": "Reichen Sie sie ein, warten Sie auf die freigebende Person, heben Sie die Sperre unter Gesperrte Rechnungen auf und klicken Sie dann auf „Verbuchen“.",
+              "see": "Die Rechnung wird als verbucht und offen angezeigt."
+            },
+            {
+              "lead": "Öffnen Sie die Seite Fälligkeiten",
+              "rest": "erneut.",
+              "see": "Die Rechnung steht mit ihrer Fälligkeit in der Liste."
+            }
+          ],
+          "words": [
+            "rechnung kann nicht bezahlt werden",
+            "rechnung fehlt in zahlungsliste",
+            "lieferant bezahlen nicht möglich"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/exceptions",
+      "purpose": "Rechnungen, die der Abgleich noch nicht verbucht, und Rechnungen, die doppelt aussehen.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "hold-reason-needed",
+          "symptom": "Eine gesperrte Rechnung lässt sich nicht entsperren",
+          "cause": "Zum Aufheben einer Sperre braucht es eine Begründung mit mindestens fünf Zeichen. Eine Preissperre hebt jemand auf, der Lieferantenrechnungen freigeben darf; für andere erscheint die Auswahl daher nicht.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie das Menü „Aktionen“ der Zeile",
+              "rest": "auf der Seite Gesperrte Rechnungen.",
+              "see": "„Preis akzeptieren“, „Menge akzeptieren“ oder „Kein Duplikat“ werden aufgeführt, je nach Art der Sperre der Rechnung."
+            },
+            {
+              "lead": "Schreiben Sie eine Begründung",
+              "rest": "mit mindestens fünf Zeichen und bestätigen Sie dann.",
+              "see": "Die Rechnung ist nicht mehr gesperrt."
+            },
+            {
+              "lead": "Wenden Sie sich an jemanden, der Lieferantenrechnungen freigeben darf,",
+              "rest": "wenn die Auswahl in Ihrem Menü fehlt.",
+              "see": "Diese Person hebt die Sperre auf, und die Rechnung kann verbucht werden."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "gesperrte rechnung freigeben",
+            "preis akzeptieren",
+            "sperrgrund",
+            "sperre lässt sich nicht aufheben"
+          ]
+        },
+        {
+          "key": "possible-duplicate",
+          "symptom": "Eine Rechnung ist als mögliches Duplikat markiert",
+          "cause": "Eine andere Rechnung hat dieselbe Rechnungsnummer des Lieferanten oder dasselbe Datum und dieselbe Summe, daher sperrt Clafina diese, bis jemand sagt, ob es dieselbe Rechnung ist.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie beide Rechnungen",
+              "rest": "auf der Seite Gesperrte Rechnungen und vergleichen Sie Lieferant, Datum und Summe.",
+              "see": "Jede Rechnung zeigt ihren Lieferanten, ihr Datum und ihre Summe."
+            },
+            {
+              "lead": "Ist es dieselbe Rechnung,",
+              "rest": "verbuchen Sie die neue nicht.",
+              "see": "Die Rechnung ist nur einmal offen."
+            },
+            {
+              "lead": "Sind sie verschieden,",
+              "rest": "wählen Sie im Menü „Aktionen“ der Zeile „Kein Duplikat“ und geben Sie eine Begründung an.",
+              "see": "Die Rechnung ist nicht mehr gesperrt."
+            }
+          ],
+          "words": [
+            "doppelte rechnung",
+            "rechnung zweimal",
+            "doppelte eingangsrechnung"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/received-not-billed",
+      "purpose": "Von Lieferanten gelieferte, aber noch nicht berechnete Ware, nach Alter und mit dem Hauptbuch abgeglichen.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-billed-old",
+          "symptom": "Ware wird seit über 90 Tagen als nicht berechnet angezeigt",
+          "cause": "Ware ist eingegangen, und es wurde keine Rechnung dazu erfasst. Alte Zeilen bedeuten meist eine Lieferantenrechnung, die nie erfasst wurde.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Wareneingang ohne Rechnung",
+              "rest": "und wählen Sie den Stichtag.",
+              "see": "Die Altersstufen werden angezeigt: innerhalb von 30 Tagen, 31 bis 60, 61 bis 90 und über 90."
+            },
+            {
+              "lead": "Bitten Sie den Lieferanten",
+              "rest": "um seine Rechnung für diese Ware.",
+              "see": "Sie haben seine Rechnung."
+            },
+            {
+              "lead": "Klicken Sie auf „Rechnung erfassen“",
+              "rest": "beim Wareneingang und erfassen Sie die Rechnung des Lieferanten dazu.",
+              "see": "Sobald die Ware berechnet ist, verschwindet sie aus „Wareneingang ohne Rechnung“."
+            }
+          ],
+          "words": [
+            "wareneingang ohne rechnung",
+            "we/re-konto",
+            "abgrenzung",
+            "nicht berechnete wareneingänge"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/statement-checks",
+      "purpose": "Der Auszug eines Lieferanten, Zeile für Zeile mit Ihrer Buchhaltung abgeglichen.",
+      "covers": [
+        "payables/statement-checks/:supplierId/:id",
+        "payables/statement-checks/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "statement-line-only-theirs",
+          "symptom": "Zeilen erscheinen als nur auf seinem Auszug",
+          "cause": "Zeilen werden zuerst über die Referenz zugeordnet, dann über denselben Betrag innerhalb einer Woche. Eine Zeile, auf die keins von beiden passt, erscheint als nur auf seinem Auszug: Die Rechnung ist vielleicht nicht erfasst, oder sie wurde unter einer anderen Referenz erfasst.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Auszugsprüfung",
+              "rest": "und lesen Sie die Zeilen unter „Nur auf seinem Auszug“.",
+              "see": "Jede Zeile zeigt seine Referenz, das Datum und den Betrag."
+            },
+            {
+              "lead": "Suchen Sie die Rechnung",
+              "rest": "auf der Seite Lieferantenrechnungen, nach Betrag und Datum.",
+              "see": "Sie finden sie, oder Sie stellen fest, dass sie nie erfasst wurde."
+            },
+            {
+              "lead": "Erfassen Sie die fehlende Rechnung",
+              "rest": "oder korrigieren Sie ihre Referenz, und prüfen Sie dann den Auszug erneut.",
+              "see": "Die Zeile wechselt zu „Stimmt überein“."
+            }
+          ],
+          "words": [
+            "auszug stimmt nicht",
+            "lieferantenauszug weicht ab",
+            "fehlende rechnung auf auszug"
+          ]
+        },
+        {
+          "key": "statement-file-unread",
+          "symptom": "Der Auszug meines Lieferanten lässt sich nicht prüfen",
+          "cause": "Der Auszug muss eine als CSV gespeicherte Tabelle sein, eine Zeile pro Rechnung, Zahlung oder Gutschrift, und Clafina muss wissen, welche Spalte was enthält und wie Daten und Dezimalzahlen geschrieben sind.",
+          "steps": [
+            {
+              "lead": "Speichern Sie die Tabelle als CSV",
+              "rest": "mit einer Zeile pro Rechnung, Zahlung oder Gutschrift.",
+              "see": "Die Datei hat eine Kopfzeile und je eine Zeile pro Eintrag."
+            },
+            {
+              "lead": "Geben Sie an, welche Spalte was enthält:",
+              "rest": "das Datum, seine Referenz und die Beträge, und wie Daten und Dezimalzahlen geschrieben sind.",
+              "see": "Jede Spalte ist benannt."
+            },
+            {
+              "lead": "Legen Sie den Stichtag fest",
+              "rest": "und klicken Sie auf „Auszug prüfen“.",
+              "see": "Die Zeilen sind nach Ergebnis gruppiert."
+            }
+          ],
+          "words": [
+            "csv auszug",
+            "lieferantenauszug hochladen geht nicht",
+            "spalten falsch"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/payments",
+      "purpose": "Geld, das Sie an Lieferanten gezahlt haben.",
+      "covers": [
+        "payables/payments/:id",
+        "payables/payments/:id/edit",
+        "payables/payments/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payment-not-posted",
+          "symptom": "Meine Zahlung ist freigegeben, aber nicht verbucht",
+          "cause": "Wer eine Zahlung eingereicht hat, verbucht sie nicht, und nur eine freigegebene Zahlung kann verbucht werden. Sie wartet auf jemand anderen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „Freigegeben, nicht verbucht“",
+              "rest": "auf der Seite Lieferantenzahlungen.",
+              "see": "Die Zahlungen, die darauf warten, dass jemand anderes sie verbucht, werden aufgelistet."
+            },
+            {
+              "lead": "Bitten Sie jemand anderen,",
+              "rest": "der Zahlungen verbuchen darf, die Zahlung zu öffnen und auf „Verbuchen“ zu klicken.",
+              "see": "Die Zahlung wird als verbucht angezeigt."
+            },
+            {
+              "lead": "Öffnen Sie die Rechnung",
+              "rest": "zu dieser Zahlung.",
+              "see": "Der offene Betrag darauf ist gesunken."
+            }
+          ],
+          "words": [
+            "zahlung lässt sich nicht verbuchen",
+            "zahlung hängt",
+            "freigegeben nicht verbucht"
+          ]
+        },
+        {
+          "key": "payment-needs-account",
+          "symptom": "Eine Zahlung fragt, von welchem Konto sie abging",
+          "cause": "Eine Zahlung, die nicht bar erfolgt, muss das Konto nennen, von dem sie abgeht, damit die Buchhaltung weiß, wohin das Geld ging.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Zahlung",
+              "rest": "und wählen Sie das Konto, von dem sie abging.",
+              "see": "Das Konto steht auf der Zahlung."
+            },
+            {
+              "lead": "Klicken Sie auf „Speichern und bezahlen“",
+              "rest": "erneut.",
+              "see": "Die Zahlung ist gespeichert. Mit einer Freigaberichtlinie wartet sie auf eine freigebende Person."
+            }
+          ],
+          "words": [
+            "kein bankkonto auf zahlung",
+            "konto für zahlung erforderlich"
+          ]
+        },
+        {
+          "key": "payment-approval-missing",
+          "symptom": "Die Zahlung meldet, ihre Freigabeanfrage sei nicht gefunden worden",
+          "cause": "Die Zahlung wartet auf Freigabe, aber ihre Freigabeanfrage fehlt, wurde zurückgezogen oder gehört einer anderen Person.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Zahlung",
+              "rest": "auf der Seite Lieferantenzahlungen und prüfen Sie den Status.",
+              "see": "Der Status wird angezeigt."
+            },
+            {
+              "lead": "Senden Sie sie erneut zur Freigabe,",
+              "rest": "wenn sie noch ohne Anfrage wartet.",
+              "see": "Eine neue Anfrage wird erstellt und unter Freigaben aufgeführt."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "freigabeanfrage nicht gefunden",
+            "zahlung wartet ohne freigebende person"
+          ]
+        },
+        {
+          "key": "bill-owed-again",
+          "symptom": "Eine bezahlte Rechnung wird wieder als offen angezeigt",
+          "cause": "Wird eine verbuchte Zahlung storniert, ist jede Rechnung, die sie bezahlt hat, wieder offen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Zahlung",
+              "rest": "und prüfen Sie den Status.",
+              "see": "Sie wird als storniert angezeigt, wenn sie storniert wurde."
+            },
+            {
+              "lead": "Bezahlen Sie die Rechnung erneut",
+              "rest": "mit einer neuen Zahlung, wenn sie noch offen ist.",
+              "see": "Die Rechnung wird als teilweise bezahlt oder bezahlt angezeigt."
+            }
+          ],
+          "words": [
+            "zahlung storniert",
+            "rechnung wieder unbezahlt"
+          ]
+        }
+      ]
+    }
+  ]
+}

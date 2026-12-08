@@ -1,0 +1,516 @@
+{
+  "kind": "help-manual",
+  "module": "payables",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/payables/overview",
+      "purpose": "Ce que vous devez aux fournisseurs, ce qui arrive à échéance et les factures à payer en premier.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/payables/bills",
+      "purpose": "Les factures des fournisseurs, et si vous les avez payées.",
+      "covers": [
+        "payables/bills/:id",
+        "payables/bills/:id/edit",
+        "payables/bills/new"
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Payer une facture fournisseur, en totalité ou en partie",
+          "answer": "Ouvrez la facture : dans sa section Paiement, Demander le paiement (ou Payer depuis un portefeuille, ou Payer par un prestataire) fait une demande de paiement à approuver. Une fois payée, elle solde la facture ; la section la montre en cours, puis payée.",
+          "words": [
+            "payer un fournisseur",
+            "payer une facture",
+            "paiement partiel",
+            "portefeuille",
+            "payer depuis un portefeuille",
+            "demande de paiement",
+            "approbation",
+            "virement"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-held",
+          "symptom": "Ma facture ne se comptabilise pas : elle est bloquée",
+          "cause": "Quand vous comptabilisez, la facture est rapprochée de ce qui a été reçu. Elle est bloquée lorsqu'une ligne est facturée au-dessus du prix auquel les marchandises ont été reçues, d'un écart supérieur à ce que vos paramètres admettent, lorsqu'elle facture plus que ce qui est arrivé, ou lorsqu'une autre facture a le même numéro de facture du fournisseur ou la même date et le même total.",
+          "steps": [
+            {
+              "lead": "Ouvrez Factures bloquées",
+              "rest": "sous Dettes fournisseurs.",
+              "see": "Les factures bloquées sont listées dans des onglets par type de blocage, chacun avec un nombre."
+            },
+            {
+              "lead": "Lisez pourquoi elle est bloquée",
+              "rest": "sur la ligne de la facture, et ouvrez la facture si vous avez besoin de vérifier le rapprochement ligne par ligne.",
+              "see": "La facture montre ce qui a été commandé, reçu et facturé."
+            },
+            {
+              "lead": "Choisissez Accepter le prix, Accepter la quantité ou Pas un doublon",
+              "rest": "dans le menu Actions de la ligne, et donnez une raison d'au moins cinq caractères.",
+              "see": "La facture n'est plus bloquée."
+            },
+            {
+              "lead": "Comptabilisez la facture",
+              "rest": "de nouveau.",
+              "see": "La facture est comptabilisée et due."
+            }
+          ],
+          "words": [
+            "facture en attente",
+            "impossible de comptabiliser la facture",
+            "rapprochement à trois voies",
+            "écart de prix sur facture",
+            "facture supérieure à la réception"
+          ]
+        },
+        {
+          "key": "bill-same-person",
+          "symptom": "Je ne peux pas comptabiliser une facture que j'ai saisie",
+          "cause": "Sans politique d'approbation pour la comptabilisation des factures, Paramètres des documents peut demander que la personne qui a saisi ou soumis une facture ne la comptabilise pas, pour qu'une deuxième personne la passe dans la comptabilité. Une politique d'approbation, s'il y en a une, décide à la place.",
+          "steps": [
+            {
+              "lead": "Demandez à une autre personne",
+              "rest": "autorisée à comptabiliser les factures fournisseurs d'ouvrir la facture et d'appuyer sur Comptabiliser.",
+              "see": "La facture apparaît comme comptabilisée et due."
+            },
+            {
+              "lead": "Vérifiez le paramètre",
+              "rest": "intitulé Celui qui saisit une facture ne la comptabilise pas, sous Paramètres des documents, si votre organisation se limite à une personne et que personne d'autre ne peut comptabiliser.",
+              "see": "Le paramètre apparaît activé ou désactivé."
+            }
+          ],
+          "words": [
+            "impossible de comptabiliser sa propre facture",
+            "bouton comptabiliser absent facture",
+            "facture qui demande une deuxième personne"
+          ]
+        },
+        {
+          "key": "bill-number-used",
+          "symptom": "Il est indiqué que le numéro de facture du fournisseur est déjà utilisé",
+          "cause": "Vos paramètres peuvent n'accepter qu'une fois le numéro de facture d'un fournisseur. Une facture portant le même numéro qu'une autre facture non invalidée de ce fournisseur est refusée, quels que soient les espaces, les majuscules ou la ponctuation, pour qu'une même facture ne soit jamais payée deux fois.",
+          "steps": [
+            {
+              "lead": "Ouvrez Factures fournisseurs",
+              "rest": "et cherchez la facture précédente de ce fournisseur.",
+              "see": "La facture précédente est listée avec son numéro."
+            },
+            {
+              "lead": "Si c'est la même facture,",
+              "rest": "utilisez cette facture et ne la saisissez pas de nouveau.",
+              "see": "La facture montre son état et ce qui est dû."
+            },
+            {
+              "lead": "Si c'est une autre facture,",
+              "rest": "vérifiez le numéro imprimé dessus et saisissez ce numéro comme numéro de facture du fournisseur.",
+              "see": "La facture s'enregistre."
+            }
+          ],
+          "words": [
+            "numéro de facture en double",
+            "facture déjà saisie",
+            "même facture fournisseur deux fois"
+          ]
+        },
+        {
+          "key": "bill-no-posting-account",
+          "symptom": "La comptabilisation dit qu'aucun compte n'est défini",
+          "cause": "Un document comptabilise chaque type de montant sur le compte défini pour ce rôle dans Comptes de comptabilisation. Lorsqu'un rôle n'a pas de compte, la comptabilisation s'arrête et le message nomme le rôle.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "et notez le rôle qu'il nomme, comme marchandises reçues non facturées.",
+              "see": "Le message nomme le rôle sans compte."
+            },
+            {
+              "lead": "Ouvrez Comptabilisation",
+              "rest": "sous Finances et trouvez Comptes de comptabilisation.",
+              "see": "Chaque rôle est listé avec le compte sur lequel il comptabilise."
+            },
+            {
+              "lead": "Choisissez un compte",
+              "rest": "pour le rôle que le message nommait, et enregistrez.",
+              "see": "Le rôle affiche son compte."
+            },
+            {
+              "lead": "Comptabilisez de nouveau le document",
+              "rest": "",
+              "see": "Il se comptabilise, et le montant arrive sur le compte que vous avez choisi."
+            }
+          ],
+          "words": [
+            "aucun compte défini",
+            "compte de comptabilisation manquant",
+            "impossible de comptabiliser sans compte comptable"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/recurring-bills",
+      "purpose": "Des factures qui se répètent à intervalles réguliers, comme le loyer.",
+      "covers": [
+        "payables/recurring-bills/:id",
+        "payables/recurring-bills/:id/edit",
+        "payables/recurring-bills/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-raises-nothing",
+          "symptom": "Ma facture récurrente n'a émis aucune facture",
+          "cause": "Une facture récurrente n'émet une facture qu'après avoir été approuvée par une autre personne que vous. Modifier le montant, les dates ou le fournisseur la renvoie en approbation, et elle n'émet rien tant qu'elle n'est pas de nouveau approuvée. Une facture récurrente en pause ou terminée n'émet rien non plus.",
+          "steps": [
+            {
+              "lead": "Ouvrez la facture récurrente",
+              "rest": "depuis Factures fournisseurs récurrentes.",
+              "see": "Son état apparaît : brouillon, en attente d'approbation, active, en pause ou terminée."
+            },
+            {
+              "lead": "Appuyez sur Soumettre pour approbation",
+              "rest": "si c'est un brouillon ou si elle a été modifiée, et demandez à une autre personne de l'approuver.",
+              "see": "Elle apparaît comme approuvée, avec les dates auxquelles elle émettra."
+            },
+            {
+              "lead": "Appuyez sur Reprendre",
+              "rest": "si elle était en pause.",
+              "see": "La prochaine date s'affiche de nouveau."
+            }
+          ],
+          "words": [
+            "facture récurrente non créée",
+            "facture de loyer non émise",
+            "échéancier qui ne tourne pas",
+            "la facture n'est pas apparue"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/due",
+      "purpose": "Ce que vous devez payer bientôt, et ce qui est déjà en retard.",
+      "questions": [
+        {
+          "key": "pay-bills",
+          "question": "Payer ce que vous devez aux fournisseurs",
+          "answer": "Dettes fournisseurs › À payer : voyez ce qui est dû et payez-le seul ou par lot ; la facture montre ce qui reste dû.",
+          "words": [
+            "facture",
+            "dette fournisseur",
+            "payer un fournisseur",
+            "devoir",
+            "paiement groupé"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-not-offered",
+          "symptom": "Une facture que je dois n'est pas proposée au paiement",
+          "cause": "Seules les factures comptabilisées avec un reste à payer peuvent être payées. Une facture en brouillon, en attente d'approbation, bloquée, ou déjà payée en totalité n'est pas proposée.",
+          "steps": [
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "depuis Factures fournisseurs et regardez son état.",
+              "see": "La facture apparaît comme brouillon, soumise, bloquée, comptabilisée ou payée."
+            },
+            {
+              "lead": "Terminez l'étape qu'elle attend :",
+              "rest": "soumettez-la, attendez son approbateur, levez le blocage dans Factures bloquées, puis appuyez sur Comptabiliser.",
+              "see": "La facture apparaît comme comptabilisée et due."
+            },
+            {
+              "lead": "Ouvrez de nouveau À payer.",
+              "rest": "",
+              "see": "La facture est listée avec son échéance."
+            }
+          ],
+          "words": [
+            "impossible de payer la facture",
+            "facture absente de la liste à payer",
+            "payer le fournisseur indisponible"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/exceptions",
+      "purpose": "Les factures que le rapprochement ne comptabilise pas encore, et celles qui semblent en double.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "hold-reason-needed",
+          "symptom": "Il ne libère pas une facture bloquée",
+          "cause": "Lever un blocage demande une raison d'au moins cinq caractères. Un blocage de prix est levé par une personne autorisée à approuver les factures fournisseurs, si bien que le choix n'apparaît pas pour les autres.",
+          "steps": [
+            {
+              "lead": "Ouvrez le menu Actions de la ligne",
+              "rest": "dans Factures bloquées.",
+              "see": "Accepter le prix, Accepter la quantité ou Pas un doublon sont listés, selon le type de blocage de la facture."
+            },
+            {
+              "lead": "Écrivez une raison",
+              "rest": "d'au moins cinq caractères, puis confirmez.",
+              "see": "La facture n'est plus bloquée."
+            },
+            {
+              "lead": "Demandez à une personne autorisée à approuver les factures fournisseurs",
+              "rest": "si le choix manque dans votre menu.",
+              "see": "Elle la libère, et la facture peut être comptabilisée."
+            }
+          ],
+          "codes": [
+            "REASON_REQUIRED"
+          ],
+          "words": [
+            "libérer une facture bloquée",
+            "accepter le prix",
+            "raison du blocage",
+            "impossible de lever le blocage"
+          ]
+        },
+        {
+          "key": "possible-duplicate",
+          "symptom": "Une facture est signalée comme un doublon possible",
+          "cause": "Une autre facture a le même numéro de facture du fournisseur, ou la même date et le même total, si bien que Clafina retient celle-ci jusqu'à ce qu'une personne dise s'il s'agit de la même facture.",
+          "steps": [
+            {
+              "lead": "Ouvrez les deux factures",
+              "rest": "depuis Factures bloquées et comparez le fournisseur, la date et le total.",
+              "see": "Chaque facture montre son fournisseur, sa date et son total."
+            },
+            {
+              "lead": "Si c'est la même facture,",
+              "rest": "ne comptabilisez pas la nouvelle.",
+              "see": "La facture n'est due qu'une fois."
+            },
+            {
+              "lead": "Si elles sont différentes,",
+              "rest": "choisissez Pas un doublon dans le menu Actions de la ligne et donnez une raison.",
+              "see": "La facture n'est plus bloquée."
+            }
+          ],
+          "words": [
+            "facture en double",
+            "même facture deux fois",
+            "double facturation"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/received-not-billed",
+      "purpose": "Les marchandises livrées mais pas encore facturées par les fournisseurs, par ancienneté, comparées au grand livre.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-billed-old",
+          "symptom": "Des marchandises apparaissent comme non facturées depuis plus de 90 jours",
+          "cause": "Des marchandises sont entrées et aucune facture n'a été saisie pour elles. Les lignes anciennes signifient en général qu'une facture du fournisseur n'a jamais été saisie.",
+          "steps": [
+            {
+              "lead": "Ouvrez Reçu non facturé",
+              "rest": "et choisissez la Date d'arrêté.",
+              "see": "Les anciennetés s'affichent : dans les 30 jours, de 31 à 60, de 61 à 90 et au-delà de 90."
+            },
+            {
+              "lead": "Demandez au fournisseur",
+              "rest": "la facture qu'il vous doit pour ces marchandises.",
+              "see": "Vous avez sa facture."
+            },
+            {
+              "lead": "Appuyez sur Facturer",
+              "rest": "sur la réception et saisissez la facture du fournisseur à partir d'elle.",
+              "see": "Les marchandises quittent Reçu non facturé une fois facturées."
+            }
+          ],
+          "words": [
+            "marchandises reçues non facturées",
+            "fnp",
+            "charge à payer",
+            "réceptions non facturées"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/statement-checks",
+      "purpose": "Le relevé d'un fournisseur, contrôlé ligne par ligne par rapport à votre comptabilité.",
+      "covers": [
+        "payables/statement-checks/:supplierId/:id",
+        "payables/statement-checks/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "statement-line-only-theirs",
+          "symptom": "Des lignes apparaissent uniquement sur son relevé",
+          "cause": "Les lignes sont rapprochées d'abord par référence, puis par montant identique à moins d'une semaine d'écart. Une ligne qui ne correspond à aucun des deux apparaît uniquement sur son relevé : la facture n'est peut-être pas saisie, ou elle l'a été sous une autre référence.",
+          "steps": [
+            {
+              "lead": "Ouvrez la vérification du relevé",
+              "rest": "et lisez les lignes sous uniquement sur son relevé.",
+              "see": "Chaque ligne montre sa référence, sa date et son montant."
+            },
+            {
+              "lead": "Cherchez la facture",
+              "rest": "dans Factures fournisseurs, par montant et par date.",
+              "see": "Vous la trouvez, ou vous constatez qu'elle n'a jamais été saisie."
+            },
+            {
+              "lead": "Saisissez la facture manquante",
+              "rest": "ou corrigez sa référence, puis vérifiez de nouveau le relevé.",
+              "see": "La ligne passe dans concorde."
+            }
+          ],
+          "words": [
+            "le relevé ne concorde pas",
+            "relevé fournisseur différent",
+            "facture manquante sur le relevé"
+          ]
+        },
+        {
+          "key": "statement-file-unread",
+          "symptom": "Le relevé de mon fournisseur ne se vérifie pas",
+          "cause": "Le relevé doit être un tableur enregistré en CSV, une ligne par facture, paiement ou avoir, et il faut dire à Clafina quelle colonne est quoi et comment les dates et les décimales sont écrites.",
+          "steps": [
+            {
+              "lead": "Enregistrez le tableur en CSV",
+              "rest": "avec une ligne par facture, paiement ou avoir.",
+              "see": "Le fichier a une ligne d'en-tête et une ligne chacun."
+            },
+            {
+              "lead": "Dites quelle colonne est quoi :",
+              "rest": "la date, sa référence et les montants, et comment les dates et les décimales sont écrites.",
+              "see": "Chaque colonne est nommée."
+            },
+            {
+              "lead": "Fixez la Date d'arrêté",
+              "rest": "et appuyez sur Vérifier le relevé.",
+              "see": "Les lignes sont regroupées par résultat."
+            }
+          ],
+          "words": [
+            "relevé csv",
+            "impossible de téléverser le relevé du fournisseur",
+            "colonnes incorrectes"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/payables/payments",
+      "purpose": "L'argent que vous avez versé aux fournisseurs.",
+      "covers": [
+        "payables/payments/:id",
+        "payables/payments/:id/edit",
+        "payables/payments/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "payment-not-posted",
+          "symptom": "Mon paiement est approuvé mais pas comptabilisé",
+          "cause": "La personne qui a soumis un paiement ne le comptabilise pas, et seul un paiement approuvé peut être comptabilisé. Il attend une autre personne.",
+          "steps": [
+            {
+              "lead": "Ouvrez Approuvés, non comptabilisés",
+              "rest": "dans Paiements fournisseurs.",
+              "see": "Les paiements qui attendent qu'une autre personne les comptabilise sont listés."
+            },
+            {
+              "lead": "Demandez à une autre personne",
+              "rest": "autorisée à comptabiliser les paiements d'ouvrir le paiement et d'appuyer sur Comptabiliser.",
+              "see": "Le paiement apparaît comme comptabilisé."
+            },
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "qu'il solde.",
+              "see": "Le montant dû a baissé."
+            }
+          ],
+          "words": [
+            "impossible de comptabiliser le paiement",
+            "paiement bloqué",
+            "approuvé non comptabilisé"
+          ]
+        },
+        {
+          "key": "payment-needs-account",
+          "symptom": "Un paiement demande de quel compte il part",
+          "cause": "Un paiement autre qu'en espèces doit nommer le compte d'où il part, pour que la comptabilité sache où l'argent est allé.",
+          "steps": [
+            {
+              "lead": "Ouvrez le paiement",
+              "rest": "et choisissez le compte d'où il part.",
+              "see": "Le compte apparaît sur le paiement."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer et payer",
+              "rest": "de nouveau.",
+              "see": "Le paiement est enregistré. Avec une politique d'approbation, il attend un approbateur."
+            }
+          ],
+          "words": [
+            "pas de compte bancaire sur le paiement",
+            "compte obligatoire paiement"
+          ]
+        },
+        {
+          "key": "payment-approval-missing",
+          "symptom": "Le paiement indique que sa demande d'approbation est introuvable",
+          "cause": "Le paiement attend une approbation, mais sa demande d'approbation est absente, a été retirée, ou appartient à une autre personne.",
+          "steps": [
+            {
+              "lead": "Ouvrez le paiement",
+              "rest": "sous Paiements fournisseurs et regardez son statut.",
+              "see": "Le statut s'affiche."
+            },
+            {
+              "lead": "Envoyez-le de nouveau pour approbation",
+              "rest": "s'il attend toujours sans demande.",
+              "see": "Une nouvelle demande est faite et listée dans Approbations."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "demande d'approbation introuvable",
+            "paiement en attente sans approbateur"
+          ]
+        },
+        {
+          "key": "bill-owed-again",
+          "symptom": "Une facture que j'ai payée apparaît de nouveau comme due",
+          "cause": "Invalider un paiement comptabilisé rend de nouveau due chaque facture qu'il avait payée.",
+          "steps": [
+            {
+              "lead": "Ouvrez le paiement",
+              "rest": "et regardez son statut.",
+              "see": "Il apparaît comme invalidé s'il l'a été."
+            },
+            {
+              "lead": "Payez de nouveau la facture",
+              "rest": "avec un nouveau paiement si elle est toujours due.",
+              "see": "La facture apparaît comme partiellement payée ou payée."
+            }
+          ],
+          "words": [
+            "paiement invalidé",
+            "facture de nouveau impayée"
+          ]
+        }
+      ]
+    }
+  ]
+}

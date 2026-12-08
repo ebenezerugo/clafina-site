@@ -1,0 +1,954 @@
+{
+  "kind": "help-use-cases",
+  "module": "manufacturing",
+  "sources": [
+    "content/en/help/guides/manufacturing.json (the articles on plants, work centres, machines, people, bills, routings, lifecycle, changes, production orders, planning, scheduling, shop floor, quality, held output, projects, risks and costing)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/production/work-orders.component.ts and work-order-detail.component.ts (statuses, material filters, actions)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/shopfloor/shop-floor.component.ts (windows, tabs, OEE parts)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/automation, audit and search components"
+  ],
+  "story": {
+    "question": "Why you go use Manufacturing?",
+    "title": "Know wetin you fit make, wetin e need and wetin e cost, bifor and afta di work",
+    "rule": "Promise to deliver dey only as good as how well you know di materials, machines, pipo and time wey dey behind am.",
+    "why": "Manufacturing dey hold evritin from wen you decide wetin to make reach wen finished goods land for stock. Bill of materials na di list of wetin dey enter product. Routing na di list of di steps wey e dey pass thru. Production order dey tok how many to make and by wen. Planning dey turn am to work orders (di jobs for di floor), e dey hold di materials, and e dey tell you early if di date dey for danger.",
+    "steps": [
+      "You describe each product one time: im bill of materials and im routing, wey you release from di day wey you choose.",
+      "You set up di plants, work centres (di places wia work dey happen), machines, tools and pipo, wit dia working hours and skills.",
+      "You make production order. Planning dey calculate di work orders, di materials and di dates. You release am to di floor.",
+      "Operators dey start, report and complete each step from dia phone or floor screen. Stock dey move and cost dey add up as dem dey report.",
+      "Quality checks, stops and units wey spoil dey record as dem dey happen, and you go read wetin di job cost against wetin e suppose cost."
+    ],
+    "forYou": {
+      "any": "{name} fit tell customer yes or no for delivery date wit reasons, and see across {places} wetin dey run, wetin don stop and wetin don late.",
+      "manufacturing": "Dis na your whole production line for one record: design, schedule, floor, quality and cost. Change to bill or routing dey release as new version, so order wey dey run go keep di version wey dem take plan am.",
+      "wholesale": "If you dey pack, blend or assemble wetin you dey sell, make am here. Finished goods go land for stock, ready for sales orders, at wetin e cost to make dem.",
+      "restaurant": "Central kitchen na plant. Di recipe na di bill of materials, di prep steps na di routing, and each batch na production order wey dey feed stock for your outlets.",
+      "construction": "Parts wey you make for one job, like frames, panels or fittings, you fit make dem as manufacturing project wit im own tasks, risks and budget.",
+      "farming": "To process wetin you grow, like to press oil, mill or pack, you fit run am as production orders wit di yield and di waste recorded."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Check weda you fit deliver new order by di customer date, and see which material or machine dey hold am back",
+        "example": "Furniture maker · Lagos"
+      },
+      {
+        "for": "manufacturing",
+        "text": "Release bill of materials and routing for new product, den make di first production order from am",
+        "example": "Plastics factory · Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Make di sauces and bakes of each day as production order, so dem go count and cost di stock for every outlet",
+        "example": "Central kitchen · Accra"
+      },
+      {
+        "for": "farming",
+        "text": "Record batch of cassava wey dem mill into flour, wit di units wey spoil and di cost of di run",
+        "example": "Agro-processor · Ibadan"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "question": "Why you go make production orders?",
+      "title": "Production order dey tok wetin to make, how many and by wen, and e dey turn am to work",
+      "rule": "Di promise to make sometin must dey for writing bifor anybody use material. Production order na dat promise.",
+      "why": "Production order na your instruction to make one quantity of product by one date. Planning dey turn am to work orders (one for di product and one for each sub-assembly wey stock no fit cover), e dey hold di free stock wey e need and e dey calculate di dates. You go see at once if e go finish late or if materials no reach.",
+      "steps": [
+        "You press New production order and choose di product, di quantity, di day wey you need am and di plant. E fit be for project deliverable, one line of sales order, or notin in particular.",
+        "E go start as draft. You press Plan am and read About di plan, wey dey tok weda e go finish late or materials no reach.",
+        "If materials no reach, you go ask for wetin no reach from Actions, and Clafina go raise draft purchase requisition for dem.",
+        "You press Release to di floor and im work orders go show for di pipo wey dey do di work."
+      ],
+      "forYou": {
+        "any": "You go promise date only afta planning don show you di materials and di time wey dey behind am.",
+        "manufacturing": "Make one order for each customer job or for each batch. If you change di quantity, date or plant of order wey you don plan, e go plan am again, so di figures no go ever old.",
+        "wholesale": "Link di order to one line of sales order, so di customer quantity and date go fill demsef and finished goods go come back against dat sale.",
+        "construction": "Link di order to project deliverable, so wetin you make for one job go count against dat job.",
+        "restaurant": "Use one order for each prep batch for one day or one event, so dem go hold di ingredients bifor di kitchen start."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Plan order of 500 units and find say two materials no reach, den raise di requisition from di same page",
+          "example": "Soap maker · Kumasi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Make order from one line of customer sales order so di finished goods go tie to dat sale",
+          "example": "Packaged-food distributor · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Make order for project deliverable, like 40 window frames, so im cost go land for di project",
+          "example": "Joinery workshop · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Plan di order again afta new bill of materials don release, so e go take di newer version",
+          "example": "Garment factory · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "question": "Wetin be work order?",
+      "title": "Work order na one job for di floor: wetin to make, how many, wia and by wen",
+      "rule": "Pipo for di floor need one clear job at a time, wit di materials and di steps beside am.",
+      "why": "Work order dey come wen dem plan production order. E dey hold di product or sub-assembly, di operations wey dem copy from im routing, di materials and how each one stand for stock, and who dey do am. You dey use dis page to see which jobs dey wait, dey go on, don pause or don complete, and which ones no get enough materials.",
+      "steps": [
+        "Open Work orders and filter by status, or by materials wey dey available, wey dey part, or wey no reach.",
+        "Open work order to see im operations, im materials and di sub-assemblies wey dey under am.",
+        "From im actions you fit hold wetin dey free, ask for wetin no reach, order work wey you send out to supplier, or give back stock wey dey hold.",
+        "Choose operator, den complete di work order wen e don finish. You fit also print im label for di floor."
+      ],
+      "forYou": {
+        "any": "One list dey show wetin dey open, wetin dey wait, wetin dey go on, wetin don pause and wetin don complete, so notin go sidon wia nobody see am.",
+        "manufacturing": "Filter by materials wey no reach to see which jobs no fit start, den ask for wetin no reach in one step.",
+        "wholesale": "Print di label so packers fit scan di work order and open am for di floor screen.",
+        "restaurant": "Prep job for one menu item na work order, and di cook dey see di ingredients wey e go draw."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Filter for work orders wey materials no reach on Monday morning and ask for di items wey dey miss bifor anybody start",
+          "example": "Bakery · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Order work wey you send out to coating supplier for one work order while di rest stay for inside",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "any",
+          "text": "Call off work order for customer order wey dem cancel and give back di stock wey dey hold",
+          "example": "Furniture maker · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "question": "How I go check delivery date?",
+      "title": "Answer customer yes or no on one date, and know why, witout to commit anytin",
+      "rule": "You no suppose promise date wey you no fit keep.",
+      "why": "Planning dey ask weda you fit make one quantity by one day, witout to keep any stock or book any time. You go get yes or no, di day wey e go finish and di latest day wey work must start. E dey show wetin dey hold di date back: materials, suppliers, capacity, maintenance, workforce and routings. E also dey list materials wey no reach, wetin to make becos stock don reach or pass under im reorder point, and di weekly load on each work centre.",
+      "steps": [
+        "Open Planning and go We fit deliver?, den choose di product, di quantity and di day, and plant if you want one.",
+        "Press Check di date and read di answer, di finish day and di latest start day.",
+        "Read di factors: each one dey tok wetin dey hold di date back.",
+        "Open Shortages and raise requisitions for wetin live work orders still lack, or open To make to start production order for items wey reach or don pass under dia reorder point."
+      ],
+      "forYou": {
+        "any": "You go answer customer in minutes, wit reasons, and notin go dey reserved until you decide.",
+        "manufacturing": "Use Capacity to see which work centre get more work wey dey wait pass wetin e fit do for one week, bifor you accept anoda order.",
+        "wholesale": "To make dey show items wey reach or don pass under dia reorder point, so you go make stock bifor customer ask.",
+        "farming": "Check weda processing run for di quantity wey buyer want fit finish bifor di harvest window close."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tell buyer yes, by di 14th, and di latest day to start, from di answer for screen",
+          "example": "Printing works · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Read di Capacity view and find say di welding centre don over-book for week 3, den move work",
+          "example": "Fabrication shop · Johannesburg"
+        },
+        {
+          "for": "wholesale",
+          "text": "Start production orders from di To make list for items wey fall reach dia reorder point",
+          "example": "Cosmetics maker · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "question": "How scheduling dey work?",
+      "title": "Put every operation on machine and time, and move am by dragging",
+      "rule": "Machines and pipo fit do only one tin at a time. Schedule wey no mind dat one na just wish.",
+      "why": "Schedule dey put each operation on machine and e dey give am pipo, di most urgent first, wit di working hours, skills, machine state and shifts wey you don set up. Move wey break rule, dem go refuse am wit di reason. You fit see di result by machine, work centre, pesin, line or order, as timeline, calendar or board.",
+      "steps": [
+        "Press Run di scheduler. Clafina go put each operation on machine, di most urgent first. Try di scheduler dey show di result witout to keep am.",
+        "Look di board by machine, work centre, pesin, line or order.",
+        "Drag bar go new time. If e no fit go dia, Clafina go tell you why, and you fit choose to move am and plan di rest around am.",
+        "Open E need attention for wetin neva enter schedule, and Bottlenecks for work centres wey get more work pass wetin dem fit do."
+      ],
+      "forYou": {
+        "any": "Operation wey you move go stay wia you put am di next time di scheduler run, so your decisions go stay.",
+        "manufacturing": "Wen machine spoil, im operations go stop and Clafina go schedule di orders wey dey wait for am again. Use Scenarios to ask what-ifs on copy of di plan.",
+        "construction": "You fit see workshop work for one project by order, so you fit tell di site team wen di parts go ready."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Try di scheduler on copy first, check di result, den keep am",
+          "example": "Packaging factory · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Drag urgent order go front of di oda ones and accept di reason for di refusal wen di machine close dat day",
+          "example": "Plastic moulding plant · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Open Bottlenecks and find di one centre wey dey hold three orders, den add shift",
+          "example": "Metal fabricator · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Run scenario for machine wey no go dey for one week and see which deliveries go move",
+          "example": "Furniture maker · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "question": "Wetin di Shop floor page dey show?",
+      "title": "See wetin dem dey make, who dey make am, on which machine, and how e dey go",
+      "rule": "Di pesin wey dey run plant need di state of di floor witout to waka round am.",
+      "why": "Shop floor na di live view of di plant: work orders wey dey hand and di ones wey don late, machines wey dey run and di ones wey don stop, pipo wey clock on to operation, and figures for one window of time: units wey dem produce, production rate, scrap, downtime and efficiency (OEE, wey join how available, how fast and how good di output be). E dey update wen anybody report anytin for di floor.",
+      "steps": [
+        "Choose di window: di last 8 hours, 24 hours, 3 days or one week.",
+        "Read Now for work wey dey hand, and Machines and pipo for wetin dey run or don stop and why.",
+        "Open Stops to see wia di time go, and press My work to open your own jobs.",
+        "Administrators dey keep di list of reasons for stops, pauses and scrap under Reasons."
+      ],
+      "forYou": {
+        "any": "One page dey tell supervisor wetin don late, wetin don stop and who dey on wetin, wit di reason for each stop.",
+        "manufacturing": "Read scrap and downtime for di window, and OEE wit im three parts for words beside am, to see which part you go fix.",
+        "wholesale": "If you dey pack or assemble, di same page dey show di packing lines and who dey on dem."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Open di page wen shift start and see which machine don stop and di reason wey dem give",
+          "example": "Bottling plant · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare di scrap and downtime of last week to find which stop reason waste di most time",
+          "example": "Plastics factory · Mombasa"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Check say nobody still clock on to operation wey don finish at di end of di day",
+          "example": "Garment factory · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "question": "How operators dey use My work?",
+      "title": "Start, report and complete step from your phone or floor screen",
+      "rule": "Na di pesin wey make sometin suppose record wetin e make, at di time.",
+      "why": "My work dey list di jobs wey dem give you, di ones wey dey run first. You open operation and see di quantities, materials, instructions, safety notes, drawings and di machine. You start am, report good units and units wey spoil, report any problem, and complete am. Stock and cost dey move as you dey report. E dey work even witout connection, and e go send wetin you do wen you come back online.",
+      "steps": [
+        "Open My work, or scan di label of work order, and open di operation.",
+        "Issue di materials wey dem dey draw for dis step. Give back wetin you no use, and write off wetin don damage.",
+        "Press Start: di machine go show as running and your time go start. Report good units and units wey spoil as you dey go, wit reason for di ones wey spoil.",
+        "Press Complete wen you finish. For di last operation, good units go enter stock. If you make less pass wetin dem ask, tok why."
+      ],
+      "forYou": {
+        "any": "Operators no dey write for paper and nobody go type am again later. Wetin dem report na wetin di plant dey record.",
+        "manufacturing": "Report stop or defect from di same screen. Stop dey pause di operation, set di state of di machine and count as downtime until you press say di problem don end.",
+        "restaurant": "Cooks fit report di quantity wey dem prepare and wetin spoil, so di kitchen stock go correct witout count at di end of di day."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Scan di label on work order, issue di materials and press Start",
+          "example": "Bakery · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Report 3 units wey spoil wit di reason, den complete wit less pass wetin dem ask and explain why",
+          "example": "Electronics assembly · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Pause wen light go and resume wen e come back, and work offline for di middle",
+          "example": "Factory floor · Kano"
+        },
+        {
+          "for": "any",
+          "text": "Join operation wey don already dey run so dem go count di time of second operator",
+          "example": "Joinery · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "question": "Wetin be di product lifecycle?",
+      "title": "Move new product from idea reach released, wit im bill and routing released togeda",
+      "rule": "Wetin you dey make suppose get approval bifor you make am, and changes suppose leave record.",
+      "why": "Product lifecycle dey carry product thru im stages: concept, engineering, bill, routing, approval and released. Move wey dem refuse dey show di reason. Im bill of materials and routing dey join as one revision and dem dey release togeda. Order go still dey tie to di versions wey dem take plan am, so change no go surprise work in progress.",
+      "steps": [
+        "Press Start product, or start am at concept for product page.",
+        "Move am one stage at a time. Wen dem refuse one move, di reason dey show beside am.",
+        "Press New revision and choose di draft bill and, if you get one, di draft routing. Press Check, den Submit for release.",
+        "If approval policy dey, e go wait for approver. If e no dey, e go release at once."
+      ],
+      "forYou": {
+        "any": "You know which version of product dey work, who release am and wen. Drawings and specifications dey link from your Drive and dem go tell you wen newer version don comot.",
+        "manufacturing": "Afta release, your settings fit ask for engineering change wey dem don approve bifor new revision.",
+        "construction": "Use am for items wey you dey design and make again and again, like standard doors or panels."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Carry new product from concept reach released and submit di bill and routing as one revision",
+          "example": "Cosmetics brand · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Link drawing from di Drive and see warning wen newer drawing don comot",
+          "example": "Metal works · Pretoria"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Submit revision for approval and make di engineering lead release am",
+          "example": "Furniture maker · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "question": "Why you go keep bill of materials?",
+      "title": "List wetin dey enter each product, so cost, stock and planning go correct",
+      "rule": "You no fit cost, plan or buy for product wey you neva write down.",
+      "why": "Bill of materials (BOM) dey list each component and how much of am dey make di product, wit any scrap wey e start wit and di operation wia dem go draw am. Phantom bill na sub-assembly wey Clafina dey read inside di bill wey dey above am, wey you no dey ever make on im own. Co-products and by-products na wetin else di making dey give you, wit di share of di cost wey each co-product carry. Bill dey release from di day wey you choose, and each new version dey end di one wey dey bifor.",
+      "steps": [
+        "Press New bill of materials and choose di product. Choose Made and stocked, or Phantom.",
+        "Add item for each component wit im quantity and any scrap.",
+        "Add co-products and by-products if to make am dey give you anoda tin too. Press Save lines, den Check.",
+        "Press Release and choose di day wey e go start to work. To change bill wey don release, choose new version, wey go start as copy of di last one."
+      ],
+      "forYou": {
+        "any": "Press Calculate am to see wetin one quantity need for every level, at today stock cost.",
+        "manufacturing": "Phantom bills dey keep sub-assembly wey many products share for one place, so you go change am one time for every product wey dey use am.",
+        "restaurant": "Di bill na your recipe: ingredients, quantities and trim loss. By-products like stock from bones fit carry part of di cost.",
+        "farming": "Milling bill fit show di flour as di product and bran as by-product wit im share of di cost."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add every component for new product and press Check to find item wey dey miss bifor release",
+          "example": "Garment maker · Accra"
+        },
+        {
+          "for": "restaurant",
+          "text": "Write recipe as bill wit di trim loss on each ingredient and see im cost at today prices",
+          "example": "Restaurant group · Dubai"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Release new version from di first of next month so orders wey dey run go keep di old one",
+          "example": "Paint factory · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Record flour as di product and bran as by-product wey go take share of di cost",
+          "example": "Grain mill · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "question": "Wetin routing dey hold?",
+      "title": "Arrange each step, wia dem dey do am, how long e dey take and wetin e need",
+      "rule": "You fit plan time and capacity only for steps wey dey for writing.",
+      "why": "Routing na di list of operations wey product dey pass thru. Each operation get work centre and times for setup (one time), run (per unit), queue, move and inspect. E fit name di crew size, work instructions, di skills and tools wey e need and di machine. You fit send operation go supplier wit charge per unit and di days wey e go stay outside.",
+      "steps": [
+        "Press New routing and choose di product and im bill.",
+        "Add operation for each step, wit number 10, 20 and so on, wit im work centre and minutes.",
+        "Add di skills and tools wey e need. You fit also name di machine.",
+        "Press Save operations, den Check, den Release and Release dis version."
+      ],
+      "forYou": {
+        "any": "Under Time needed, Calculate am dey show how long one quantity go take from start to finish.",
+        "manufacturing": "Di scheduler dey use skills and tools, so step go go to pesin wey fit do am and tool wey im calibration still dey in date.",
+        "wholesale": "Packing or labelling line na routing too, so you fit plan im hours."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "List cutting, sewing and finishing as three operations and see di hours for 200 units",
+          "example": "Garment maker · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Send di coating step go outside supplier wit charge per unit and three days outside",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add welding skill and jig to operation so na only skilled welder go dey scheduled",
+          "example": "Fabricator · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "question": "Why you go use engineering changes?",
+      "title": "Write down wetin suppose change for design, why and who decide",
+      "rule": "Change to wetin you dey make suppose get decision and record bifor e reach di floor.",
+      "why": "Engineering change na request to change product design: wetin go change, why, wetin e go affect, di priority and di day wey you want am from. Dem go decide am, thru your approval policy if you get one, and new revision wey name am go carry am out. Change wey touch only drawings, you go mark am done straight.",
+      "steps": [
+        "Press New change request and choose di product.",
+        "Tok wetin go change, why, wetin e go affect, im priority and di day wey you want am from. You fit format di reason and mention colleague or record inside.",
+        "Press Submit for decision. Dem go approve am or reject am.",
+        "Carry am out: change wey touch only drawings go dey marked done, and any oda one, na di revision wey name am go carry am out."
+      ],
+      "forYou": {
+        "any": "Di pesin wey ask for am, or administrator, fit call am off. Di decision and di reason go stay for record.",
+        "manufacturing": "Afta product don release, your settings fit need change wey dem don approve bifor new revision, so nobody go edit live design witout record.",
+        "construction": "Use am wen client change specification and di parts wey you dey make must follow."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ask to change one material for product becos di supplier don stop to make am",
+          "example": "Paint maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Mark correction wey touch only drawings as done witout new revision",
+          "example": "Machine shop · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Reject change becos dem no show im effect on cost, and ask for am again",
+          "example": "Electronics maker · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "question": "Wetin be manufacturing projects?",
+      "title": "Run big job wit phases, deliverables, tasks, budget and approval",
+      "rule": "Big job na plenti small jobs. If plan no dey, e hard to see which one don late.",
+      "why": "Manufacturing project na big job wit phases, milestones, deliverables and tasks. E get type, customer, manager, plant, dates, priority and budget. Dem dey send am for approval, den e dey move from scheduled to in production, quality review, completed and closed. Dem dey make production orders from im deliverables, and each project na also one value for di Project dimension of your ledger, so you fit read im costs for Moni.",
+      "steps": [
+        "Press New project and give im type, customer, manager, plant, dates, priority and budget.",
+        "Open Plan and press Add di standard phases, or Add phase. Add milestones and deliverables.",
+        "Add tasks wit dates, effort and who go do dem, and add dependencies so task go wait for wetin dey come bifor am.",
+        "Press Send for approval. Make production orders from im deliverables, den move di project forward as di work dey go."
+      ],
+      "forYou": {
+        "any": "Critical path, from Actions, dey show which tasks dey hold di end date, and Wetin dat one dey do? dey show wetin delay go cause.",
+        "manufacturing": "Use am for made-to-order jobs, like production line for client or batch of custom equipment.",
+        "construction": "Use am for work wey you make outside di site for building project, wit di dates wey di site need am."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Plan custom order for client wit phases for design, build and test, and budget by kind of cost",
+          "example": "Equipment maker · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Plan how to fabricate 60 steel frames for one site, wit milestone for each delivery",
+          "example": "Steel fabricator · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Open di critical path to see which task dey hold di end date",
+          "example": "Joinery · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "question": "How project tasks dey work?",
+      "title": "Break project into tasks wit owners, dates and dependencies",
+      "rule": "Project date na di sum of im tasks. Wen tasks get owners and dates, everibodi go see di delays.",
+      "why": "Tasks na di steps of manufacturing project. Each one get dates, effort, pesin wey go do am and place. Sub-task dey break task down, and di parent dey add dem up. Dependency dey make task wait for wetin dey come bifor am. Dis page dey show di tasks across your projects.",
+      "steps": [
+        "Open di Tasks of one project and press Add task.",
+        "Give im dates, effort, who go do am and wia.",
+        "Add sub-task to break am down, and add dependencies so e go wait for wetin dey come bifor.",
+        "Follow di tasks here, and open di critical path of di project from im Actions."
+      ],
+      "forYou": {
+        "any": "You go see who own wetin, and which task dey hold di end date back.",
+        "manufacturing": "Tasks fit sit beside production orders for di same project, so di engineering work and di making dey one plan.",
+        "construction": "Dependencies dey keep install task behind di fabrication task wey e need."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Give each task to one pesin wit due date and see di ones wey dey overdue for one list",
+          "example": "Equipment maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Break build into three sub-tasks so di parent go show di total effort",
+          "example": "Machine shop · Pretoria"
+        },
+        {
+          "for": "construction",
+          "text": "Add dependency so di site fitting go wait make dem finish di frames",
+          "example": "Joinery · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "question": "Why you go keep risk register?",
+      "title": "Keep wetin fit go wrong wia everibodi go see am, wit score and follow-up",
+      "rule": "Risk wey you write down, you fit reduce am. Risk wey only one pesin remember go surprise di odas.",
+      "why": "Each project risk get kind, probability and impact from 1 to 5. Di score na di two multiplied. You dey move am forward from di register: start mitigating, accept am, mark say e happen, or close am. Di risk level of di project na im worst live risk, issue or dependency.",
+      "steps": [
+        "For di Risks tab of one project, press Record one, wit im kind, probability and impact.",
+        "Read di score and di risk level of di project.",
+        "Move am forward from di register: Start mitigating, Accept am, E happen, or Close.",
+        "Review di register across projects here."
+      ],
+      "forYou": {
+        "any": "Everibodi dey see di same list, so risk wey pesin notice no go lost wen di pesin leave.",
+        "manufacturing": "Material wey no reach fit raise di risk of project by imsef, as Automation dey record.",
+        "construction": "Record supplier delays and site access risks beside di tasks wey dem fit affect."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record risk of late supplier wit probability of 4 and impact of 5, and start to mitigate am",
+          "example": "Equipment maker · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Close risk once di second supplier don confirm",
+          "example": "Machine shop · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Accept weather risk and keep am for record for di project review",
+          "example": "Steel fabricator · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "question": "Wetin be project changes?",
+      "title": "Change di scope, cost or dates of project afta dem don approve am, and keep di old version",
+      "rule": "Afta client don agree, change suppose dey asked for and decided, no be make am quietly.",
+      "why": "Project change dey move di date, di budget or di quantity of one deliverable. You ask for am, send am for decision and, once dem approve am, apply am to di project. Di project version go go up and Clafina go keep di old one. Dis page dey list every change across your projects and wia each one reach.",
+      "steps": [
+        "For di Changes tab of one project, press Ask for change and tok wetin e dey move.",
+        "Press Send for decision.",
+        "Once dem approve am, press Apply to di project. Di version go go up.",
+        "Use dis page to see all di changes for one list."
+      ],
+      "forYou": {
+        "any": "You fit show client wetin change, wen and who approve am.",
+        "manufacturing": "Use am wen customer raise di quantity or move di delivery date afta di order don start.",
+        "construction": "Use am for variation: scope wey change and move di cost and di dates."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ask for two-week delay for project date and apply am once di manager approve",
+          "example": "Equipment maker · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Raise di quantity of one deliverable from 80 to 100 and apply di change wey dem approve",
+          "example": "Furniture maker · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Add budget for di extra fittings of client and keep di earlier version for record",
+          "example": "Joinery · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/quality",
+      "question": "How quality dey work?",
+      "title": "Tok wetin dem go check, record di result, and decide wetin go happen to wetin fail",
+      "rule": "Defect wey you find for di factory cost far less pass di one wey customer find.",
+      "why": "Quality dey hold your inspection plans, di inspections wey dem raise from dem, non-conformance reports and traceability. Plan dey tok wetin dem go check: incoming goods, work in process or final output, how much of one lot dem go sample and how many units wey get defect dem go allow. Inspection dey pass or fail by im own rules, wit reasons. Di one wey fail dey open report wia you go decide: accept am as e be, rework or repair am, scrap one quantity, or return am to di supplier.",
+      "steps": [
+        "Open Plans and press New plan. Choose di item, di kind and how much dem go sample, den add each check. Mark check as critical if one failure suppose fail di whole lot.",
+        "Inspection dey raise wen operation complete, or press Inspect for goods received. Press Record di result wit reading for every check.",
+        "Inspection wey fail dey open report. Decide wetin to do, den add actions wit owner and due date.",
+        "Verify each action, wit anoda pesin, no be di pesin wey do am, and close di report."
+      ],
+      "forYou": {
+        "any": "Traceability dey show wetin enter product, or wia one lot go. Dat one go help if you need recall.",
+        "manufacturing": "Let am go on (waive) dey allow lot to continue witout to pass, and Clafina dey keep di reason. Dem dey inspect rework again, and pass dey release wetin dem hold.",
+        "restaurant": "Use incoming checks for deliveries, like temperature and condition, and keep di lot so you fit trace wetin you serve.",
+        "farming": "Check incoming produce by sample against your grade, and record wetin you reject."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set sample of 8 units from every lot of 200 and allow one wey get defect",
+          "example": "Beverage bottler · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Return batch of raw material wey fail to di supplier and keep di lot on hold until di return happen",
+          "example": "Plastics factory · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Trace one lot of sealant back to di batches of resin wey enter am",
+          "example": "Paint maker · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Record di temperature for delivery of chilled goods and reject am if e fail",
+          "example": "Central kitchen · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "question": "Wetin be output wey dey wait release?",
+      "title": "Hold finished goods until quality clear dem, den release or reject",
+      "rule": "Goods wey neva pass check no suppose dey sold.",
+      "why": "Wen your settings dey hold output back, finished goods dey wait here instead of to go stock wey you fit sell. Each line na wetin one work order make and how much still dey wait. You go release some or all for sale, or reject and scrap dem, wit reason.",
+      "steps": [
+        "Open Output wey dey wait release.",
+        "Choose Release to sale and tok how many. Dem go move enter stock wey you fit sell, at di cost wey dem carry.",
+        "Or choose Reject, tok how many and why, and press Reject and scrap. Dem go scrap dem at wetin dem cost.",
+        "Di rest go still dey wait."
+      ],
+      "forYou": {
+        "any": "You fit release part of one lot now and decide on di rest later.",
+        "manufacturing": "Lot wey fail go stay on hold until you decide, so notin go slip enter shipment.",
+        "farming": "Hold produce until dem check im grade, den release di lot wey pass."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Release 180 out of 200 units afta inspection and reject 20 wit di reason",
+          "example": "Cosmetics maker · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Hold batch until di lab result come, den release am for sale",
+          "example": "Paint factory · Mombasa"
+        },
+        {
+          "for": "any",
+          "text": "Reject and scrap lot wey fail and see di cost wey dem write off",
+          "example": "Food processor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "question": "Wetin costing dey show?",
+      "title": "See wetin one job cost from wetin really happen, and wetin e bring",
+      "rule": "To know price no be di same as to know profit.",
+      "why": "Costing dey put di real cost of work order (materials, labour, machine time, overhead and work wey dem send out) against wetin e suppose cost, and e dey show profit by project, product, customer, order, department or plant. Work in progress dey stay for di books as di work dey go, and e go clear wen di goods enter stock.",
+      "steps": [
+        "Open di Cost tab of work order and read each kind of cost against di figure wey you expect.",
+        "Press Apply labour and machine time now if you want di cost to dey up to date bifor e happen by imsef.",
+        "Press Record cost under Costs recorded for energy, maintenance, rework and oda costs against work order, order or project.",
+        "Open Variances for work orders wey finish for one period, Projects for budget against actual and forecast cost, and Profit to group by project, product, customer or plant."
+      ],
+      "forYou": {
+        "any": "You fit tell which product dey make moni and which one just look like say e dey make am.",
+        "manufacturing": "Variances dey show wia job pass im mark: materials wey dem use, time wey e take or machine wey slow pass im rating.",
+        "wholesale": "Finished goods dey enter stock at wetin e cost to make dem, so your margin wen you sell dem na di real one."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Read di variance report for last month and find di product wey im materials cost pass di standard di most",
+          "example": "Furniture maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Record di cost of energy bill against production order",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare profit by customer and find one wey im orders dey lose moni",
+          "example": "Equipment maker · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "question": "How I go set up plants?",
+      "title": "Register wia you dey make tins, im lines and wetin stand inside am",
+      "rule": "Capacity, cost and pipo, all of dem dey tie to one place. Set di place first.",
+      "why": "Plant na one of di locations of your organisation wey you dey use make tins. You go give am short code, kind (plant, warehouse or workshop) and manager. Under am you go add production lines, den work centres, machines and tools, wey dey show as tree. You dey retire plants, lines, work centres, machines and tools, you no dey delete dem, and you fit retire plant or line only wen notin wey still dey active stand inside am.",
+      "steps": [
+        "Open Plants and find di location. Press Set up.",
+        "Give short code, kind and manager if you want one.",
+        "Open di plant to see im lines, work centres and machines as tree, wit im tools.",
+        "Choose Add production line from Actions for each line."
+      ],
+      "forYou": {
+        "any": "You fit limit roles to plants, so pesin go see only di plants wia e dey work.",
+        "manufacturing": "Dem dey plan, schedule and cost each plant on im own.",
+        "restaurant": "Your central kitchen na plant, and im prep stations na di lines."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set up di main factory wit two production lines and manager",
+          "example": "Soap maker · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add second workshop for anoda city as im own plant",
+          "example": "Furniture maker · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Set up di central kitchen as plant wit hot line and cold line",
+          "example": "Restaurant group · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "question": "Wetin be work centre?",
+      "title": "Tok wia work dey happen, how much e fit carry at once, wetin one hour cost and wen e dey open",
+      "rule": "Planning fit only good reach di hours and rates wey you give am.",
+      "why": "Work centre na place wia work dey happen: cutting bench, packing line or row of ovens. E get code, plant and line, how many jobs e fit do at once, im efficiency and cost rates per hour for labour, machine and overhead. Im calendar dey hold working hours, shifts, closed days and extra hours. If work centre no get hours, Clafina go take am as Monday to Friday, eight hours a day, and di plan go tok am.",
+      "steps": [
+        "Press New work centre and give im code, name, plant, line, capacity, efficiency and cost rates.",
+        "Open am and go Calendar. Press Add hours for di window of each day wit any break.",
+        "Choose di shifts wey e dey run on, if you dey keep your shifts under Pipo, for Time and attendance.",
+        "Add closed days and extra hours. Clafina go calculate di next two weeks so you fit check dem."
+      ],
+      "forYou": {
+        "any": "Planning and di scheduler dey read dis calendar to calculate wen work fit happen.",
+        "manufacturing": "Public holidays dey close work centre unless you tok say e dey work on holidays. Extra hours still dey count.",
+        "restaurant": "Set di prep hours of di kitchen so dem go plan work for wen di team dey."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set di bakery oven to work 5am to 1pm wit break and see di next two weeks",
+          "example": "Bakery · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add labour, machine and overhead rates per hour so costing go correct",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Close di centre on company day off and add extra hours on Saturday",
+          "example": "Garment factory · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "question": "Why you go register machines?",
+      "title": "Keep di state of each machine, so di schedule go know weda e fit work",
+      "rule": "Schedule wey no know say machine don spoil no get use.",
+      "why": "Machine dey belong to one work centre. You go record im make, model, serial number, capacity per hour and operating cost. You go change im state wen e change: running, idle, setup, maintenance, breakdown and di rest, wit reason. Im page dey show im state, availability and utilisation for di last few days. Wen machine spoil, di operations wey dey run on am go pause and Clafina go schedule di orders wey dey wait for am again.",
+      "steps": [
+        "Press New machine and choose im work centre. Add im make, model, serial number, capacity and cost.",
+        "Open am to see im state, availability and utilisation.",
+        "Press Change state wen e change, and tok why, and since wen if e happen earlier.",
+        "Choose Take out of use from Actions wen e no go work for some time. Bring back into use go make am available again."
+      ],
+      "forYou": {
+        "any": "Downtime need reason unless your settings tok oda tin, so you go learn wetin dey stop you pass.",
+        "manufacturing": "Open maintenance on machine and im breakdowns dey remove im time from di schedule."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record breakdown wit im reason and see as Clafina schedule di orders wey dey wait again",
+          "example": "Bottling plant · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Take old press out of use for one month and bring am back afta repair",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare utilisation across five machines and find di one wey dey sidon idle",
+          "example": "Plastics factory · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "question": "Why you go keep tools?",
+      "title": "Follow tools and dia calibration, so nobody go use tool wey don due",
+      "rule": "Gauge or jig wey im date don pass fit spoil one whole lot witout anybody notice.",
+      "why": "Tools na di jigs, moulds, gauges and instruments wey operation need. Press New tool to add one, and Record calibration done afta each calibration. Tool go show as due soon or overdue bifor di date reach. Routings dey name di tools wey operation need.",
+      "steps": [
+        "Press New tool and describe am.",
+        "Record calibration done afta each calibration.",
+        "Look out for tools wey dey show as due soon or overdue.",
+        "Name di tool on di routing operation wey need am."
+      ],
+      "forYou": {
+        "any": "You go know say gauge don due bifor e fail inspection.",
+        "manufacturing": "You fit name mould or die on di operation, so di schedule go know say dem need am.",
+        "healthcare": "If you dey make or test items like dressings or lab samples, instrument wey dem don calibrate dey keep your results reliable."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record calibration wey dem do on torque wrench and see di next due date",
+          "example": "Machine shop · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Notice moulding tool wey im service don overdue bifor big order start",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add measuring gauge to di inspect step of routing",
+          "example": "Electronics assembly · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/people",
+      "question": "Why you go add pipo and skills?",
+      "title": "Give staff shop-floor profile and di skills wey dem get, so work go go to who fit do am",
+      "rule": "To give job to pesin wey no train for am dey put safety and quality for danger.",
+      "why": "Shop-floor pipo na staff under Pipo wit role (operator, engineer, supervisor, inspector or technician), home work centre, cost rate and di most hours wey dem dey work for one day and one week. Clafina dey read dia shifts, holidays and leave from HR. You go add each skill wit level from 1 to 10. Certificates and di shifts and leave for di next two weeks dey show for di same page.",
+      "steps": [
+        "Press Add pesin and choose di staff.",
+        "Give dia role, home work centre, cost rate and hour limits.",
+        "Open di pesin and press Add skill for each skill wey dem get, wit level from 1 to 10.",
+        "Press Save skills."
+      ],
+      "forYou": {
+        "any": "Di scheduler dey give work to pipo wey get di skill and dey on shift, no be pipo wey dey on leave.",
+        "manufacturing": "Add skills like welding or to operate di packaging line, so dose operations no go go to pesin wey no train."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Give welder skill level 8 and see say na only welding operations dey come to dem",
+          "example": "Fabricator · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Add inspector wit certificate and see dia shifts for di next two weeks",
+          "example": "Electronics maker · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Set daily hour limit for operator so di schedule no go overload dem",
+          "example": "Garment factory · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/automation",
+      "question": "Wetin Automation dey do?",
+      "title": "See wetin di system do by imsef wen materials no reach or work fall behind",
+      "rule": "Problems for di floor need answer at once. Pesin no suppose first notice dem.",
+      "why": "Automation dey record wetin di system do by imsef. Material wey no reach dey raise requisition and di risk of di project. Operation wey fall behind dey get schedule again and di project forecast dey move. Machine wey spoil dey stop im operations and im orders dey get schedule again. Each event dey tok wetin dem do, and wetin dem leave and why.",
+      "steps": [
+        "Open Automation and read di list of events, wit di kind and di order wey each one concern.",
+        "Filter by kind: material shortage, production delay or machine breakdown, or show only di ones wey still dey so.",
+        "Press Look for shortages and delays now to scan witout to wait.",
+        "Open di order wey one event concern to act on am."
+      ],
+      "forYou": {
+        "any": "You fit see why requisition show or order move, wit plain sentence every time."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Read why requisition for resin show for night",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Find say breakdown make three orders get schedule again",
+          "example": "Metal works · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Scan for shortages now bifor di morning meeting",
+          "example": "Furniture maker · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/audit",
+      "question": "Wetin di audit trail dey show?",
+      "title": "See who change wetin for manufacturing, from wetin to wetin, wen and from wia",
+      "rule": "For records wey dey decide wetin you make and wetin e cost, you need to know who change dem.",
+      "why": "Every important change for manufacturing dey record: who make am, wetin e be and wetin e turn, wen, and from wia. You fit filter by kind of record, by wetin dem do and by date. E dey list di newest first and e dey show di total.",
+      "steps": [
+        "Open Audit trail.",
+        "Choose di kind of record and wetin dem do, and date.",
+        "Read each change, who make am and di address and device wey e come from.",
+        "Use di filters to narrow am to one record."
+      ],
+      "forYou": {
+        "any": "Wen figure no look correct, you fit see di change wey cause am.",
+        "manufacturing": "Review di releases of bills and routings, and di changes of machine state."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Find who release bill of materials and wen",
+          "example": "Paint maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Filter for state changes on one machine for di weekend",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Check wetin change for production order bifor quarrel wit customer",
+          "example": "Furniture maker · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/search",
+      "question": "How I go search manufacturing?",
+      "title": "Find any order, product, machine, lot or pesin by name or number",
+      "rule": "To find record quick better pass to scroll thru lists.",
+      "why": "Search dey cover projects, tasks, production and work orders, products, materials, machines, pipo, suppliers, customers, quality records and documents. Each kind dey show only if you get permission to read am, and only for di plants wey your role cover. Use two letters or more of name, number or lot.",
+      "steps": [
+        "Open Search manufacturing and type name, number or lot.",
+        "Read di results, grouped by kind.",
+        "Open di one wey you want."
+      ],
+      "forYou": {
+        "any": "Di results dey follow your permissions and plants, so you no go ever see wetin dem no mean make you see.",
+        "manufacturing": "Type lot number to find di work order and quality records wey touch am."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Type customer name and find dia orders and projects",
+          "example": "Furniture maker · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Search lot number to find di inspection wey clear am",
+          "example": "Paint maker · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Find machine by serial number",
+          "example": "Metal works · Durban"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "kind": "help-manual",
+  "module": "procurement",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/procurement/overview",
+      "purpose": "Wie ein Einkauf vorankommt, was verspätet ist und was eine Person braucht.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/procurement/requisitions",
+      "purpose": "Anfragen, etwas zu kaufen, die darauf warten, eine Bestellung zu werden.",
+      "covers": [
+        "procurement/requisitions/:id",
+        "procurement/requisitions/:id/edit",
+        "procurement/requisitions/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "requisition-locked",
+          "symptom": "Ich kann eine Bedarfsanforderung nicht ändern",
+          "cause": "Eine Bedarfsanforderung lässt sich nur ändern, solange sie ein Entwurf ist. Ist sie zur Freigabe gesendet oder freigegeben, bleibt sie, wie sie war.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „Freigaben“",
+              "rest": "und suchen Sie die Anfrage unter „Meine Anfragen“.",
+              "see": "Die Anfrage zeigt, auf wen sie wartet."
+            },
+            {
+              "lead": "Ziehen Sie die Anfrage zurück,",
+              "rest": "wenn sie noch wartet. Die Bedarfsanforderung kehrt in den Zustand vor dem Einreichen zurück.",
+              "see": "Die Bedarfsanforderung wird als Entwurf angezeigt."
+            },
+            {
+              "lead": "Bearbeiten Sie die Bedarfsanforderung",
+              "rest": "und senden Sie sie erneut zur Freigabe.",
+              "see": "Sie wartet auf Freigabe."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "bedarfsanforderung bearbeiten",
+            "einkaufsanforderung nicht änderbar"
+          ]
+        },
+        {
+          "key": "requisition-waiting",
+          "symptom": "Meine Bedarfsanforderung kommt nicht voran",
+          "cause": "Ohne Freigaberichtlinie und mit mehr als einer Person in der Organisation gibt jemand anderes als die anfordernde Person sie frei. Sie wartet auf diese Person.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „Meine Anfragen“",
+              "rest": "unter Freigaben.",
+              "see": "Die Zeile zeigt, auf wen die Anfrage wartet und seit wann."
+            },
+            {
+              "lead": "Bitten Sie diese Person,",
+              "rest": "sie freizugeben, oder ziehen Sie sie zurück und wählen Sie einen anderen Weg.",
+              "see": "Die Bedarfsanforderung wird als freigegeben angezeigt."
+            }
+          ],
+          "words": [
+            "bedarfsanforderung hängt",
+            "einkaufsanforderung wartet auf freigabe"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/rfqs",
+      "purpose": "Fragen Sie Lieferanten nach Preisen, bevor Sie entscheiden, bei wem Sie kaufen.",
+      "covers": [
+        "procurement/rfqs/:id",
+        "procurement/rfqs/:id/edit",
+        "procurement/rfqs/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quote-cannot-award",
+          "symptom": "Ich kann kein Angebot vergeben",
+          "cause": "Eine Angebotsanfrage lässt sich erst vergeben, wenn sie an Lieferanten gesendet und ein Angebot ausgewählt wurde. Ist das gewählte Angebot nicht das günstigste, braucht es einen Grund.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Anfrage",
+              "rest": "und prüfen Sie, ob sie an Lieferanten gesendet wurde.",
+              "see": "Unter „Angefragte Lieferanten“ steht jeder Lieferant mit seinem Link."
+            },
+            {
+              "lead": "Klicken Sie auf „Auswählen“",
+              "rest": "beim gewünschten Angebot.",
+              "see": "Das Angebot wird als ausgewählt angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Vergeben“",
+              "rest": "und nennen Sie einen Grund, wenn es nicht das günstigste ist.",
+              "see": "Die anderen Angebote sind zurückgestellt, und „Bestellung anlegen“ wird angeboten."
+            }
+          ],
+          "words": [
+            "angebotsanfrage vergeben",
+            "lieferantenangebot nicht wählbar",
+            "angebot nicht das günstigste"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/orders",
+      "purpose": "Was Sie bei Lieferanten bestellt haben und was angekommen ist.",
+      "covers": [
+        "procurement/orders/:id",
+        "procurement/orders/:id/edit",
+        "procurement/orders/:id/receive",
+        "procurement/orders/new"
+      ],
+      "questions": [
+        {
+          "key": "purchase-order",
+          "question": "Bei einem Lieferanten bestellen und die Ware annehmen",
+          "answer": "Einkaufen › Bestellungen: Senden Sie die Bestellung; kommt die Ware an, nehmen Sie sie zur Bestellung an, und die Rechnung folgt.",
+          "words": [
+            "einkauf",
+            "lieferant",
+            "bestellung",
+            "annehmen",
+            "wareneingangsschein",
+            "wareneingang"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-late",
+          "symptom": "Meine Bestellung wird als verspätet angezeigt",
+          "cause": "Eine Bestellung, die nach ihrem erwarteten Datum noch auf Ware wartet, wird als verspätet angezeigt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Bestellung",
+              "rest": "und lesen Sie ihr erwartetes Datum und was bereits angekommen ist.",
+              "see": "Jede Position zeigt erhalten, berechnet und noch zu erwarten."
+            },
+            {
+              "lead": "Fragen Sie den Lieferanten,",
+              "rest": "wann der Rest kommt, oder nehmen Sie die Ware an, wenn sie angekommen ist.",
+              "see": "Die Position zeigt, was erhalten wurde."
+            },
+            {
+              "lead": "Schließen Sie die Bestellung",
+              "rest": "über ihr Menü, wenn nichts mehr kommt.",
+              "see": "Die Bestellung wird als geschlossen und nicht mehr als verspätet angezeigt."
+            }
+          ],
+          "words": [
+            "verspätete bestellung",
+            "überfällige bestellung",
+            "lieferant hat nicht geliefert"
+          ]
+        },
+        {
+          "key": "order-not-sent",
+          "symptom": "Meine Bestellung ist nicht beim Lieferanten angekommen",
+          "cause": "Mit einer Freigaberichtlinie oder einer zweiten Person, die freigibt, wartet die Bestellung zuerst auf Freigabe. Nach der Freigabe wird sie gesendet.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „Meine Anfragen“",
+              "rest": "unter Freigaben.",
+              "see": "Die Zeile zeigt, auf wen die Bestellung wartet."
+            },
+            {
+              "lead": "Bitten Sie diese Person,",
+              "rest": "sie freizugeben.",
+              "see": "Die Bestellung wird als freigegeben und gesendet angezeigt."
+            },
+            {
+              "lead": "Teilen Sie die Bestellung",
+              "rest": "mit dem Lieferanten als PDF, per E-Mail oder als Link.",
+              "see": "Der Lieferant hat sie."
+            }
+          ],
+          "words": [
+            "bestellung nicht gesendet",
+            "bestellung hängt",
+            "bestellung wartet auf freigabe"
+          ]
+        },
+        {
+          "key": "order-cannot-cancel",
+          "symptom": "Ich kann eine Bestellung nicht abbrechen",
+          "cause": "Eine geschlossene Bestellung lässt sich nicht abbrechen. Schließen Sie eine Bestellung, wenn nichts mehr kommt; brechen Sie sie nur ab, wenn sie nie hätte rausgehen sollen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Bestellung",
+              "rest": "und prüfen Sie ihren Status.",
+              "see": "Sie wird als geschlossen oder offen angezeigt."
+            },
+            {
+              "lead": "Lassen Sie eine geschlossene Bestellung, wie sie ist.",
+              "rest": "Sie bleibt als Nachweis dessen, was bestellt wurde."
+            }
+          ],
+          "words": [
+            "bestellung abbrechen",
+            "geschlossene bestellung abbrechen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/grns",
+      "purpose": "Ware, die von Lieferanten angekommen ist, mit der Bestellung abgeglichen.",
+      "covers": [
+        "procurement/grns/:id",
+        "procurement/grns/:id/edit",
+        "procurement/grns/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receive-too-many",
+          "symptom": "Ich kann nicht mehr annehmen, als bestellt wurde",
+          "cause": "Sie können nicht mehr annehmen, als die Bestellung vorsah, außer im Rahmen der Toleranz in Ihren Einstellungen.",
+          "steps": [
+            {
+              "lead": "Zählen Sie die Ware erneut",
+              "rest": "und erfassen Sie bei jeder Position, was tatsächlich angekommen ist.",
+              "see": "Jede Position zeigt die gezählte Menge."
+            },
+            {
+              "lead": "Hat der Lieferant absichtlich mehr geschickt,",
+              "rest": "bitten Sie die Person, die Ihre Einstellungen verwaltet, die Toleranz zu erhöhen, oder ändern Sie zuerst die Bestellung.",
+              "see": "Der Wareneingang lässt sich speichern."
+            }
+          ],
+          "words": [
+            "mehr angenommen",
+            "mehr erhalten als bestellt",
+            "menge übersteigt bestellung"
+          ]
+        },
+        {
+          "key": "goods-not-in-stock",
+          "symptom": "Angenommene Ware ist nicht im Bestand",
+          "cause": "Erst wenn Sie auf „Speichern und annehmen“ klicken, wird etwas in den Bestand gezählt. Mit einer Freigaberichtlinie wartet der Wareneingang dann auf eine freigebende Person.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Wareneingang",
+              "rest": "unter Wareneingang und prüfen Sie seinen Status.",
+              "see": "Er wird als Entwurf, wartet auf Freigabe oder freigegeben angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Speichern und annehmen“,",
+              "rest": "wenn er noch ein Entwurf ist.",
+              "see": "Der Wareneingang wartet auf Freigabe oder ist freigegeben."
+            },
+            {
+              "lead": "Bitten Sie die freigebende Person,",
+              "rest": "ihn freizugeben, wenn er noch wartet.",
+              "see": "Die Ware ist im Bestand, und die Bestellung zeigt sie als erhalten."
+            }
+          ],
+          "words": [
+            "bestand nicht aktualisiert",
+            "wareneingang nicht gezählt",
+            "wareneingang offen"
+          ]
+        },
+        {
+          "key": "no-for-use-box",
+          "symptom": "Ich sehe das Feld „Zur Nutzung“ im Wareneingang nicht",
+          "cause": "Das Feld „Zur Nutzung“ sehen nur Personen, die Ware in Betrieb nehmen dürfen. Eine Einheit, die noch nicht in Betrieb genommen werden kann, etwa weil ihre Seriennummer schon erfasst ist, bleibt unter „Bereit zur Inbetriebnahme“ in Anlagen.",
+          "steps": [
+            {
+              "lead": "Bitten Sie jemanden, der Ware in Betrieb nehmen darf,",
+              "rest": "diese Einheiten anzunehmen.",
+              "see": "Das Feld „Zur Nutzung“ erscheint in seinem Wareneingang."
+            },
+            {
+              "lead": "Öffnen Sie „Bereit zur Inbetriebnahme“",
+              "rest": "in Anlagen für eine Einheit, die dort geblieben ist.",
+              "see": "Die Einheit steht mit dem, was fehlt, in der Liste."
+            }
+          ],
+          "words": [
+            "anlagen im wareneingang",
+            "in betrieb nehmen",
+            "seriennummer schon vergeben"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/inspections",
+      "purpose": "Qualitätsprüfungen an angekommener Ware.",
+      "covers": [
+        "procurement/inspections/:id",
+        "procurement/inspections/:id/edit",
+        "procurement/inspections/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rejected-still-in-stock",
+          "symptom": "Abgelehnte Ware ist noch in meinem Bestand",
+          "cause": "Eine Prüfung bewegt keinen Bestand: Was angenommen wurde, ist schon im Bestand. Abgelehnte Ware verlässt ihn durch eine Rücksendung an den Lieferanten oder bei Ausschuss durch eine Bestandskorrektur.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die abgeschlossene Prüfung",
+              "rest": "und klicken Sie auf „Abgelehnte Ware zurücksenden“, um sie zurückzuschicken.",
+              "see": "Die Rücksendung wird aus den abgelehnten Positionen ausgefüllt."
+            },
+            {
+              "lead": "Bei Ausschuss",
+              "rest": "legen Sie stattdessen eine Bestandskorrektur an.",
+              "see": "Der Bestand sinkt um den Ausschuss."
+            }
+          ],
+          "words": [
+            "prüfung bestand",
+            "abgelehnte ware bestand",
+            "quarantäne bestand"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/returns",
+      "purpose": "Ware, die Sie an einen Lieferanten zurücksenden, mit dem Grund.",
+      "covers": [
+        "procurement/debit-notes/:id",
+        "procurement/returns/:id",
+        "procurement/returns/:id/edit",
+        "procurement/returns/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "return-stock-unchanged",
+          "symptom": "Der Bestand hat sich nach meiner Rücksendung nicht geändert",
+          "cause": "Der Bestand ändert sich erst, wenn die Rücksendung freigegeben ist. Dann verlässt die Ware den Bestand, zu ihren Kosten laut Wareneingang.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Rücksendung",
+              "rest": "und prüfen Sie ihren Status.",
+              "see": "Sie wird als Entwurf oder als wartet auf Freigabe angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Zur Freigabe senden“,",
+              "rest": "wenn sie ein Entwurf ist, und bitten Sie die freigebende Person um Freigabe.",
+              "see": "Nach der Freigabe verlässt die Ware den Bestand."
+            }
+          ],
+          "words": [
+            "rücksendung an lieferanten bestand",
+            "ware nicht ausgebucht",
+            "rücksendung offen"
+          ]
+        },
+        {
+          "key": "return-too-many",
+          "symptom": "Ich kann nicht mehr zurücksenden, als angekommen ist",
+          "cause": "Eine Rücksendung kann nicht mehr zurückschicken, als laut Wareneingang angekommen ist, und sie braucht mindestens einen Artikel.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Rücksendung",
+              "rest": "und prüfen Sie die Menge in jeder Position.",
+              "see": "Jede Position zeigt, wie viel angekommen ist."
+            },
+            {
+              "lead": "Senken Sie die Menge",
+              "rest": "auf das, was angekommen ist, oder weniger.",
+              "see": "Die Rücksendung lässt sich speichern."
+            }
+          ],
+          "words": [
+            "rücksendemenge",
+            "zu viel zurückgesendet"
+          ]
+        },
+        {
+          "key": "debit-note-owed-same",
+          "symptom": "Die Belastungsanzeige hat nicht gesenkt, was ich schulde",
+          "cause": "Eine Belastungsanzeige verbucht nichts. Erst die Gutschrift des Lieferanten, erfasst unter Finanzen › Buchhaltung › Korrekturen, senkt, was Sie ihm schulden.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Gutschrift verknüpfen“,",
+              "rest": "sobald sie eintrifft; die Schaltfläche steht in der Belastungsanzeige.",
+              "see": "Die Gutschrift steht in der Belastungsanzeige."
+            },
+            {
+              "lead": "Erfassen Sie seine Gutschrift",
+              "rest": "unter Finanzen › Buchhaltung › Korrekturen, falls noch nicht geschehen.",
+              "see": "Die Gutschrift ist verbucht und mit der Rechnung verrechnet."
+            },
+            {
+              "lead": "Öffnen Sie die Rechnungen des Lieferanten",
+              "rest": "",
+              "see": "Der offene Betrag ist gesunken."
+            }
+          ],
+          "words": [
+            "belastungsanzeige ohne wirkung",
+            "gutschrift lieferant",
+            "schulden beim lieferanten nach rücksendung"
+          ]
+        }
+      ]
+    }
+  ]
+}

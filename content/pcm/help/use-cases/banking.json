@@ -1,0 +1,364 @@
+{
+  "kind": "help-use-cases",
+  "module": "banking",
+  "sources": [
+    "content/en/help/guides/banking.json (accounts, transfers, statements, feeds, reconciliation)",
+    "commerce-web src/app/features/liquidity/presentation/cash-flow.component.ts (confirmed cash, expected in and out, adjustments)"
+  ],
+  "story": {
+    "question": "Why you go use Banking?",
+    "title": "Banking dey show wia your moni dey, and e dey prove say di books agree wit di bank",
+    "rule": "Balance for di books no mean much until e match wetin di bank tok, and you explain di difference.",
+    "why": "Your books dey tok wetin you get. Di bank dey tok wetin you get. Banking na di place wia di two go meet. You list every place wia moni dey (banks, cash, mobile moni, wallets), bring in wetin di bank report, match am line by line to di books, and lock di month once anoda pesin agree.",
+    "steps": [
+      "You add each account wia moni dey.",
+      "Di statement of each account go come: you upload am, Clafina fetch am from di bank, or di bank send am.",
+      "Clafina dey match di lines to di books by rule, and you match di rest by hand.",
+      "You explain wetin different, and second pesin go approve and lock di account reach dat day."
+    ],
+    "forYou": {
+      "any": "{name} know im real cash, no be only wetin di books think, for {places}.",
+      "retail": "Match di till takings wey you pay into bank to di books every week and see exactly wetin dey miss.",
+      "wholesale": "Plenty bank accounts and many transfers: match dem one time every week and see wetin still dey open.",
+      "restaurant": "Cash takings, card settlements and bank charges dey match, so di till and di bank go agree.",
+      "hotel": "Card settlements and transfers for bookings dey match to di folios wey dem belong to.",
+      "construction": "Project accounts dey match separate, so di cash of each job go dey clear.",
+      "services": "Keep client payments and expenses matched, so month end go be short work.",
+      "property": "Rent wey you receive and owner payments dey match account by account."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Import di bank statement for last month and match am to di books.",
+        "example": "Any business · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Move moni between your own accounts witout counting am as income.",
+        "example": "Shop · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Pay cash takings into bank and confirm am for di statement.",
+        "example": "Supermarket · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Lock month wey you don reconcile so nobody go change am by mistake.",
+        "example": "Distributor · Onitsha"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "question": "Why you go list every account?",
+      "title": "Financial accounts dey list every place wia your moni dey, and wetin you fit really spend",
+      "why": "Bank account, cash drawer, petty cash, mobile moni, wallet and card, all of dem na places wia moni dey. Each one na financial account. Each one dey show wetin dey available: di book balance, minus wetin dem restrict (wetin dem keep aside for one purpose) and wetin dey on di way to comot. You fit also set minimum balance wey you want keep.",
+      "steps": [
+        "You press Add account and choose di kain: bank, cash, petty cash, mobile moni, wallet or card.",
+        "You give im name, currency and details. For card, Clafina dey keep only di last four digits.",
+        "You choose im ledger account (im place for di books), or make e create one.",
+        "You add minimum balance and wetin dem restrict if you want. Den im card go show wetin dey available, di book balance and wetin di bank tok last."
+      ],
+      "forYou": {
+        "any": "{name} dey see all im cash for one place, for {currency} and oda currencies, instead of adding bank apps togeda by hand.",
+        "retail": "Get account for each till float and one for di bank, so shortage go show wia e happen.",
+        "restaurant": "Keep petty cash, tips and di bank account separate.",
+        "construction": "One account for each project dey keep client moni and site cash separate.",
+        "farming": "See mobile moni, cash for labour and di bank togeda.",
+        "events": "Keep deposit wey you set aside for one event as restricted, so nobody go spend am early."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add mobile moni account near di bank so every balance go dey one place.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Set minimum balance so di account go warn you bifor e go down too much.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Add petty cash account and see who spend from am.",
+          "example": "Restaurant · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Keep di advance of one client for one project as restricted moni.",
+          "example": "Contractor · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "question": "Wetin dey di Banking page?",
+      "title": "Banking dey list your connected banks and di statements wey come from dem",
+      "why": "Connected bank na bank wey Clafina fit get statement lines from. Di Banking page dey show each bank, im accounts and di statements wey don land, so you fit see at once which accounts dey up to date and which ones don quiet.",
+      "steps": [
+        "You open Banking and see each connected bank and im accounts.",
+        "You see wen each account last receive statement lines.",
+        "You open one to look im statements or to start to match dem."
+      ],
+      "forYou": {
+        "any": "{name} dey see which accounts dey current and which ones neva get statement for days.",
+        "wholesale": "Wit accounts for many banks, see at once which one dey behind.",
+        "hotel": "See say di settlement accounts for card sales get di lines for today."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Spot account wey neva receive statement dis week.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Open di latest statement of one account to start to match.",
+          "example": "Shop · Kigali"
+        },
+        {
+          "for": "wholesale",
+          "text": "Check say all five bank accounts get di lines for dis week bifor di Friday payment run.",
+          "example": "Distributor · Aba"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "question": "Why you go record transfers?",
+      "title": "To move moni between your own accounts no be income or spending, and e no suppose look like am",
+      "why": "If you move moni from di bank go mobile moni account, you no earn anytin and you no spend anytin. Transfer dey record di move so di two accounts go agree, wit any bank fee. While e dey on di way, di moni dey inside cash in transit account, so notin go disappear and notin go count two times.",
+      "steps": [
+        "You press New transfer and choose di kain: between banks, cash into di bank, or cash out of am.",
+        "You choose di account wey e go comot from, di account wey e go land, di amount and any bank fee. If di currencies different, you tok wetin go land.",
+        "You ask for di transfer. Wia policy tok so, one approver go agree first.",
+        "You mark am as sent wit di bank reference, den mark am as arrived and say di bank statement don show say e comot."
+      ],
+      "forYou": {
+        "any": "Moni wey dey move between di own accounts of {name} no dey spoil im income and costs.",
+        "retail": "Pay di cash takings of each day into bank, and see which deposit still dey on di way.",
+        "restaurant": "Move tips and petty cash around and keep di two balances correct.",
+        "farming": "Move moni from di bank go mobile moni to pay seasonal workers.",
+        "property": "Move di rent wey you collect enter di owner account and see di fee."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Move moni from di bank go mobile moni account and record di fee.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Mark transfer as failed so di moni go back to di account wey e comot from.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Pay cash takings into bank and confirm di deposit wen di bank show am.",
+          "example": "Supermarket · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Put moni for wages wallet di day bifor payday.",
+          "example": "Farm · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "question": "Why you go forecast cash?",
+      "title": "Cash flow dey show weda you fit pay wetin dey come, bifor e due",
+      "why": "Cash na wetin dem confirm for your books today. Moni wey you dey expect no be cash until im day reach. Di cash flow forecast dey take wetin dey di books and add wetin documents tok say go enter and comot for di weeks wey dey come, so you go see shortfall wey dey come. You fit add amount wey you know about but no invoice dey show yet, like tax payment.",
+      "steps": [
+        "You open Cash flow and see di cash wey dem confirm today, wit restricted cash counted separate.",
+        "You see di moni wey documents tok say go enter, and di moni wey dem tok say go comot, for di forecast.",
+        "You add adjustment for sometin wey you know about but no document dey show yet.",
+        "You read di weeks wia cash go short and you act bifor dem reach."
+      ],
+      "forYou": {
+        "any": "{name} go know about gap for cash weeks bifor e happen, wen e still fit delay payment or chase invoice.",
+        "retail": "See say di supplier payments wey go due for three weeks pass wetin di tills go bring, and plan stock as e suppose be.",
+        "construction": "See say stage payment wey go due for four weeks must land bifor di next crew payroll.",
+        "restaurant": "Check say cash go cover rent and wages bifor slow season.",
+        "farming": "Plan between harvests wen income no dey come steady but costs dey come.",
+        "education": "See di gap between terms wen fees stop but salaries no stop."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add tax payment wey you dey expect as adjustment and see wetin e do to di forecast.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Find di week wey cash go short and move one payment go later.",
+          "example": "Shop · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Plan di lean months bifor harvest, wit costs wey no dey stop.",
+          "example": "Farm · Kaduna"
+        },
+        {
+          "for": "education",
+          "text": "See weda cash go last thru di holidays wen fees stop.",
+          "example": "School · Kampala"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statements",
+      "question": "Why you go import statements?",
+      "title": "Statement from di bank na proof of wetin really move, and na im you go start to match from",
+      "why": "Bank statement na di bank own list of wetin enter and wetin comot. Clafina dey bring am in so you fit match each line to your books. E dey safe to import again: Clafina dey leave out lines wey don enter bifor, so file wey overlap no go cause any problem. Di preview dey check say di lines add up wit di opening and closing balances.",
+      "steps": [
+        "You press Import statement and choose di account and di file from di bank.",
+        "For spreadsheet, you tok which column get di date, description and amounts.",
+        "You check di preview: di lines, which ones dey new, di balances and weda e add up.",
+        "You import di lines. Clafina go leave out di ones wey don enter."
+      ],
+      "forYou": {
+        "any": "{name} fit bring in one month of statements for few minutes, and trust say notin go count two times.",
+        "retail": "Import di weekly statement for each bank account and match takings.",
+        "wholesale": "Import statements from many banks, each one wit im own file layout, wit column mapping wey you don save.",
+        "services": "Import di statement of one month for close and clear am one time."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Import spreadsheet from one bank and map im columns one time for next time.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Import file wey overlap, e dey safe: Clafina go leave out lines wey don enter.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Import statements for three banks di same afternoon.",
+          "example": "Distributor · Onitsha"
+        },
+        {
+          "for": "services",
+          "text": "Check say statement wey you import add up to di closing balance of di bank.",
+          "example": "Consultancy · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "question": "Why you go choose how statements go come?",
+      "title": "Statement feed dey decide how di lines of one account go reach Clafina: upload, fetch or send",
+      "why": "Each account fit get im statement for different way. You fit upload files yoursef, make Clafina fetch dem from di bank, allow di bank or one system send dem as dem dey happen, or take dem from di wallet imsef. Any way wey you choose, di lines go land and wait make dem match dem to di books.",
+      "steps": [
+        "You open di Actions of di account and choose Statement feed.",
+        "You choose wia di statement go come from: uploaded files, di bank (connected), di bank wey dey send am wit key, or di wallet imsef.",
+        "For di sending option, you make key wey you go put for di settings of di bank or di system. Clafina dey show am one time and e fit only send statement lines.",
+        "You save. Each account fit follow im own settings or di ones of di organisation."
+      ],
+      "forYou": {
+        "any": "{name} dey choose di way wey get less work for each account: automatic wia di bank allow am, file wia e no allow.",
+        "wholesale": "Clafina dey fetch di main bank automatically, and you dey upload file for di smaller bank.",
+        "retail": "Bank wey dey send lines as dem dey happen dey keep takings matched all day.",
+        "services": "Di lines of wallet dey come from di wallet imsef witout file."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Change account from uploaded files to fetched lines once di bank don connect.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Make key for payment system and revoke am wen dem retire di system.",
+          "example": "Shop · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Mix di ways: connected bank for one account and files for anoda.",
+          "example": "Distributor · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "question": "Why you go reconcile?",
+      "title": "Reconciliation dey prove say di books and di bank dey tok di same tin, and anoda pesin agree",
+      "why": "To reconcile mean to match di bank statement to your books, line by line, until di difference na zero, or you don explain am well. Clafina go match lines wey get di same reference, amount and date for you. Wetin remain, you go match am by hand or explain am: bank charge go become adjustment, moni wey nobody fit place go enter Moni wey neva match, delay go dey marked as timing difference. Second pesin go approve am and di account go lock reach dat day.",
+      "steps": [
+        "You press Reconcile account and choose di account and di last day of di statement.",
+        "You start am. Clafina go match lines wey get di same reference, amount and date for you.",
+        "You match di rest by hand, and press Find exceptions to see wetin no agree.",
+        "You resolve each exception: post adjustment, record moni wey neva match, or mark timing difference.",
+        "Wen di difference na zero, you submit am. Anoda pesin go approve am and lock di account reach dat day."
+      ],
+      "forYou": {
+        "any": "{name} dey close each month and e know say di bank agree, and lock dey stop anybody from changing wetin don pass witout reason.",
+        "retail": "Takings wey dey miss go show as gap for one particular day, so you fit check dat till.",
+        "wholesale": "Clafina dey match many transfers every day by rule, and na only di odd ones need pesin.",
+        "hotel": "Card settlements dey land afta dem don remove fees. Reconciliation go find di fee and post am.",
+        "construction": "You dey reconcile each project account separate, so di moni of each client go dey clear.",
+        "property": "Rent wey dem pay for different days dey match to di statement and di lease."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Reconcile di main bank account for month end and lock am.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Reopen reconciliation wey don lock, wit reason, to correct one line.",
+          "example": "Shop · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Match two hundred statement lines by rule and use di time for di six wey different.",
+          "example": "Distributor · Aba"
+        },
+        {
+          "for": "hotel",
+          "text": "Post di card fee of di bank as adjustment wey you find for exception.",
+          "example": "Hotel · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "question": "Why you go look every transaction?",
+      "title": "Transactions na every moni movement in order, so you fit find any one",
+      "why": "Wen somebody ask 'wia dis moni go', you need one list wit evritin in date order. Transactions dey show each moni movement across your accounts, in order, so you fit trace payment from di statement reach di invoice or bill wey e settle.",
+      "steps": [
+        "You open Transactions and see moni wey dey enter and comot, di newest first.",
+        "You filter by account, date or amount to find di one wey you want.",
+        "You open one line to see wetin e tie to: invoice, payment, transfer or adjustment."
+      ],
+      "forYou": {
+        "any": "{name} dey answer 'wia dat moni go' from one list, no be from five screens.",
+        "retail": "Trace di takings of one day from di till reach di bank deposit.",
+        "services": "Find di payment wey client tok say e make and show im date.",
+        "property": "See every payment from one tenant for di whole year."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Find payment by im amount and open di invoice wey e settle.",
+          "example": "Any business · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Answer auditor wit di list of every movement for one account for one quarter.",
+          "example": "Shop · Johannesburg"
+        },
+        {
+          "for": "services",
+          "text": "Show client di date and reference of im last payment.",
+          "example": "Agency · Nairobi"
+        }
+      ]
+    }
+  ]
+}

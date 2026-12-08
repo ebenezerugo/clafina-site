@@ -1,0 +1,460 @@
+{
+  "kind": "help-use-cases",
+  "module": "restaurant",
+  "sources": [
+    "content/en/help/guides/restaurant.json (menus, options, set menus, stations, recipes, sold out, price rules, waste, tips)",
+    "content/en/help/catalogue.json (restaurant pages and their descriptions)",
+    "commerce-api/documentation/RESTAURANT.md (named in the guide's sources)"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser le pack Restaurant ?",
+    "title": "Un restaurant vit de ce que le client a commandé, de ce que la cuisine a préparé et de ce que cela a coûté",
+    "rule": "On ne peut bien tarifer un plat que si l'on sait ce qu'il contient. Et le pourboire d'un client est à lui : il ne compte donc jamais comme votre vente.",
+    "why": "Le pack restaurant réunit tout un service au même endroit : les tables de votre salle, le menu avec ses prix, les postes de cuisine qui préparent chaque plat, et la recette qui dit ce que coûte une portion. Il s'adresse aux restaurants, aux cafés, aux bars, aux traiteurs et aux commerces de vente au comptoir. Les pourboires sont gardés à part, car ils appartiennent au personnel et ne sont jamais vos ventes.",
+    "steps": [
+      "Vous dessinez votre salle et vos tables, et vous créez un menu avec des plats pris dans votre catalogue.",
+      "Chaque plat va au bon poste de cuisine, et les choix du client, comme la cuisson, l'accompagnent.",
+      "Les plats consomment leurs ingrédients en stock au moment où la cuisine les lance.",
+      "En fin de journée, vous voyez ce qui a été perdu et ce que chaque plat a rapporté, et vous répartissez les pourboires."
+    ],
+    "forYou": {
+      "any": "{name} peut voir, sur {places}, ce qui a été vendu, ce qu'il a coûté à préparer et ce qui a été perdu, au lieu de le découvrir en fin de mois.",
+      "restaurant": "Votre journée, ce sont des tables, des tickets et de la rapidité. Les tables montrent qui est assis où, les tickets arrivent au poste qui prépare le plat, et un plat épuisé cesse d'être vendu sur toutes les caisses à la fois. La recette vous dit quels plats rapportent de l'argent et lesquels se vendent bien sans rien rapporter.",
+      "events": "Si vous êtes traiteur, les mêmes menus, recettes et coûts servent pour une prestation hors de votre cuisine. Composez un menu pour l'événement, et voyez ce que coûte chaque assiette avant de faire votre devis.",
+      "retail": "Une boulangerie, un bar à jus ou un comptoir de café vend aussi de la nourriture. Utilisez les recettes pour savoir ce que coûte un pain ou une tasse, et les pertes pour voir ce qui a été jeté."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Marquez un plat épuisé quand la dernière portion part, pour que toutes les caisses cessent de le vendre.",
+        "example": "Restaurant · Lekki"
+      },
+      {
+        "for": "restaurant",
+        "text": "Fixez un prix plus bas pour les boissons entre seize et dix-huit heures en semaine, sans tenir une seconde liste de prix.",
+        "example": "Bar · Westlands, Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Écrivez la recette du riz jollof et voyez ce que coûte et rapporte une assiette.",
+        "example": "Restaurant · Surulere, Lagos"
+      },
+      {
+        "for": "events",
+        "text": "Composez une formule pour un mariage à prix unique par convive et voyez son coût avant de faire le devis.",
+        "example": "Traiteur · East Legon, Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Enregistrez le pain invendu à la fermeture, pour que les pertes apparaissent jour par jour.",
+        "example": "Boulangerie · Kigali"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/restaurant/floor",
+      "question": "Pourquoi surveiller la salle ?",
+      "title": "La salle montre chaque table, qui y est assis et ce qui a été commandé",
+      "why": "Une salle est la pièce ou la terrasse où s'asseyent les clients. Cette page montre chaque table, le groupe qui y est et sa commande, pour qu'un serveur ou un responsable voie toute la salle d'un coup d'œil au lieu de la parcourir.",
+      "steps": [
+        "Vos tables apparaissent comme vous les avez dessinées sur le plan de salle.",
+        "Chaque table indique si un groupe y est installé et ce qu'il a commandé jusqu'ici.",
+        "Vous ouvrez une table pour compléter sa commande ou passer à l'addition."
+      ],
+      "forYou": {
+        "any": "{name} voit quelles tables sont occupées et lesquelles sont libres, sans demander autour de lui.",
+        "restaurant": "Installez le groupe suivant à une table libre, et voyez ce que chaque table a commandé.",
+        "events": "Pour un événement avec repas assis, la salle montre combien de tables sont prises et par qui."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Voyez quelles tables sont libres avant d'installer un groupe qui vient d'arriver.",
+          "example": "Restaurant · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Regardez une table pour voir ce qu'elle a commandé avant de vous y rendre.",
+          "example": "Café · Kampala"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ouvrez la commande d'une table pour ajouter une tournée de boissons avant l'addition.",
+          "example": "Bar · Westlands, Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/sold-out",
+      "question": "Pourquoi marquer un plat épuisé ?",
+      "title": "Épuisé empêche toutes les caisses de vendre un plat qui n'est plus disponible",
+      "why": "Quand un plat s'épuise, les clients qui le commandent sont déçus et la cuisine doit les refuser. Le marquer épuisé fait que chaque caisse et chaque menu du site cessent de le proposer jusqu'à ce que vous le remettiez.",
+      "steps": [
+        "Vous marquez le plat épuisé sur cette page.",
+        "Chaque caisse et chaque menu du site cessent aussitôt de le vendre.",
+        "Quand il est de nouveau disponible, vous le remettez en vente.",
+        "Vous pouvez demander aux Règles du restaurant de marquer un plat épuisé toutes seules quand ses ingrédients ne permettent plus de faire une portion ; il revient à l'arrivée du stock."
+      ],
+      "forYou": {
+        "any": "{name} cesse de prendre des commandes qu'il ne peut pas servir, sur toutes les caisses à la fois.",
+        "restaurant": "Annoncez à toute la salle en une pression que le poisson est fini, pour qu'aucun serveur ne prenne une autre commande.",
+        "retail": "Un comptoir qui cuit par fournées peut marquer une pâtisserie épuisée quand le plateau est vide."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Marquez un plat épuisé dès que la dernière portion sort de la cuisine.",
+          "example": "Restaurant · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Laissez le stock marquer le pepper soup de chèvre épuisé tout seul quand la viande est finie.",
+          "example": "Restaurant · Enugu"
+        },
+        {
+          "for": "retail",
+          "text": "Remettez une pâtisserie au menu quand la fournée suivante sort du four.",
+          "example": "Boulangerie · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/service",
+      "question": "Que montre Service ?",
+      "title": "Service montre comment se passe la journée : clients, rapidité et ce qui a été perdu",
+      "why": "Service est l'image en direct d'une journée sur votre site. Il montre combien de clients vous avez servis (les couverts), à quelle vitesse les tables tournent, combien de temps met la cuisine, et ce qui a été perdu en invalidations et en pertes.",
+      "steps": [
+        "Pendant et après le service, vous ouvrez cette page pour le site que vous dirigez.",
+        "Elle montre les couverts, les rotations de tables et les temps de cuisine de la journée.",
+        "Elle montre aussi ce qui a été perdu, pour qu'une cuisine lente ou beaucoup d'invalidations ressortent le jour même."
+      ],
+      "forYou": {
+        "any": "{name} voit comment une journée s'est passée en quelques chiffres, et non dans une pile de reçus.",
+        "restaurant": "Si les tickets prennent trop de temps un soir de rush, vous le voyez le soir même et pouvez renforcer ce poste dès demain.",
+        "hotel": "Le restaurant d'un hôtel peut voir ses couverts les soirs où l'hôtel accueille une conférence."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Comparez les temps de cuisine de ce soir à ceux de vendredi dernier pour voir si le nouveau poste aide.",
+          "example": "Restaurant · Port Harcourt"
+        },
+        {
+          "for": "restaurant",
+          "text": "Comptez combien de tables ont tourné au déjeuner, pour décider d'ouvrir ou non la terrasse.",
+          "example": "Café · Rosebank, Johannesburg"
+        },
+        {
+          "for": "restaurant",
+          "text": "Regardez ce qui a été perdu en fin de journée, avant que le responsable rentre chez lui.",
+          "example": "Bar · Lekki"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/waste",
+      "question": "Pourquoi enregistrer les pertes ?",
+      "title": "Les pertes montrent ce qui a été jeté ou donné, et ce que cela a coûté",
+      "why": "Les pertes sont les pertes de stock saisies à la main, comme des aliments avariés, tombés ou périmés, plus les plats invalidés ou offerts en caisse (un plat invalidé est annulé ; un plat offert est donné). Clafina sort le stock aussitôt et montre ce que chaque perte a coûté, pour que les pertes se voient au lieu de se cacher dans l'inventaire.",
+      "steps": [
+        "Vous enregistrez la perte : ce que c'était, la quantité et le motif.",
+        "Le stock sort aussitôt et la perte est chiffrée.",
+        "Les plats invalidés ou offerts en caisse figurent aussi ici.",
+        "Les invalidations, les plats offerts et le stock perdu sont totalisés à part pour la période, pour que vous puissiez les comparer."
+      ],
+      "forYou": {
+        "any": "{name} voit où l'argent fuit, par motif, au lieu de découvrir un écart de stock en fin de mois.",
+        "restaurant": "Du poisson avarié et un plateau tombé sont d'autres problèmes que trop de plats offerts sur un service. Ici, ils sont totalisés à part.",
+        "retail": "Une boulangerie ou un comptoir de café peut enregistrer ce qu'il a jeté à la fermeture."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Enregistrez un casier de tomates avariées, pour que le coût figure dans les pertes du jour.",
+          "example": "Restaurant · Kumasi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Comparez les plats offerts par service pour voir si un serveur en donne trop.",
+          "example": "Restaurant · Ikeja"
+        },
+        {
+          "for": "retail",
+          "text": "Notez les pâtisseries jetées à la fermeture, et réduisez la cuisson de demain.",
+          "example": "Boulangerie · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/tips",
+      "question": "Pourquoi garder les pourboires à part ?",
+      "title": "Les pourboires sont l'argent du personnel : ils ne comptent donc jamais comme des ventes",
+      "why": "Un pourboire est un cadeau du client aux personnes qui l'ont servi. Ce n'est pas votre revenu, donc Clafina le garde à part des ventes. À la fin d'une période, vous répartissez les pourboires selon une règle que vous fixez, vous approuvez les parts et vous les payez en espèces ou par la paie.",
+      "steps": [
+        "Les pourboires perçus aux caisses s'accumulent pour la période.",
+        "Vous les répartissez selon votre règle, et les parts font toujours le total exact de ce qui est réparti, au centime près.",
+        "Vous approuvez les parts et vous les payez en espèces ou par la paie.",
+        "Une répartition dont rien n'a été payé peut être invalidée, et ses pourboires reviennent pour être répartis de nouveau."
+      ],
+      "forYou": {
+        "any": "{name} peut montrer au personnel exactement comment les pourboires ont été répartis, et la comptabilité reste propre.",
+        "restaurant": "Les serveurs, les cuisiniers et les barmen voient chacun leur part et comment elle a été calculée, ce qui réduit les disputes en fin de semaine.",
+        "hotel": "Le restaurant ou le bar d'un hôtel répartit ses pourboires à part des revenus des chambres."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Répartissez les pourboires d'une semaine entre les serveurs et le personnel de cuisine selon la règle fixée par le propriétaire.",
+          "example": "Restaurant · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Payez les pourboires par la paie en fin de mois, pour qu'ils figurent sur chaque bulletin de paie.",
+          "example": "Restaurant · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Invalidez une répartition mal configurée et répartissez de nouveau les pourboires.",
+          "example": "Bar · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/menus",
+      "question": "Pourquoi composer les menus ici ?",
+      "title": "Un menu dit ce qui est servi, quand et où, et ne contient jamais de prix",
+      "why": "Un menu est la liste des plats que vous proposez à certains moments et en certains lieux : déjeuner, dîner, la carte de la terrasse. Il ne garde pas de prix à lui. Le prix de chaque plat vient de la grille tarifaire (la liste des prix d'un site), donc un même plat peut figurer sur plusieurs menus et son prix se change à un seul endroit.",
+      "steps": [
+        "Vous créez un menu, vous indiquez quand il est servi et quels sites le servent.",
+        "Vous ajoutez des sections comme Entrées ou Plats, et vous indiquez dans quel service partent ses plats.",
+        "Vous ajoutez des plats de votre catalogue, avec ce que les clients doivent savoir : ce que contient un plat et à qui il convient.",
+        "Un plat est retiré du menu, jamais supprimé, pour que vous puissiez le remettre."
+      ],
+      "forYou": {
+        "any": "{name} change ce qu'il vend en modifiant un menu, et non en modifiant chaque caisse.",
+        "restaurant": "Servez une carte de petit-déjeuner jusqu'à onze heures et une carte de dîner après dix-huit heures, et dites aux clients ce que contient chaque plat.",
+        "events": "Créez un menu pour un événement et servez-le uniquement pour cette prestation."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Créez un menu du déjeuner servi en semaine seulement, dans deux de vos trois sites.",
+          "example": "Chaîne de restaurants · Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ajoutez des notes d'allergènes à chaque plat, pour que les serveurs répondent à un client sans aller en cuisine.",
+          "example": "Restaurant · Cape Town"
+        },
+        {
+          "for": "events",
+          "text": "Créez un menu ponctuel pour un mariage et retirez-le ensuite.",
+          "example": "Traiteur · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/prices",
+      "question": "Pourquoi tarifer les plats selon l'heure ?",
+      "title": "Une règle de prix change un prix selon l'heure, le jour ou le type de commande, sans seconde liste de prix",
+      "why": "Beaucoup d'établissements font payer moins pendant le happy hour ou un autre prix à emporter. Une règle de prix modifie le prix de la grille tarifaire selon l'heure, le jour, la date ou le type de commande. La grille tarifaire reste la seule liste ; les règles s'y superposent. Quand deux règles s'appliquent, celle de priorité la plus haute l'emporte.",
+      "steps": [
+        "Vous écrivez la règle : quels plats, quelles heures ou quels jours, et le nouveau prix.",
+        "Les caisses l'utilisent automatiquement quand un plat est commandé dans ces heures.",
+        "Un plat garde le prix qu'il avait quand il a été ajouté à l'addition, même si l'addition est réglée après la fin de la règle.",
+        "Quand la vente arrive en comptabilité, Clafina recalcule le prix d'après votre règle et signale toute vente qui ne concorde pas."
+      ],
+      "forYou": {
+        "any": "{name} change les prix selon l'heure de la journée à un seul endroit, et la comptabilité contrôle chaque prix fixé par une règle.",
+        "restaurant": "Organisez un happy hour, un plat du jour ou un prix à emporter sans tenir plusieurs listes de prix.",
+        "retail": "Un comptoir de café peut vendre le café moins cher pendant le rush du matin."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Fixez un prix à emporter plus bas que le prix sur place.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Organisez un happy hour sur la bière entre dix-sept et dix-neuf heures le jeudi et le vendredi.",
+          "example": "Bar · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ouvrez une vente signalée pour voir pourquoi la caisse a facturé un prix différent de celui de la règle.",
+          "example": "Restaurant · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/kitchen",
+      "question": "Pourquoi envoyer les plats à des postes ?",
+      "title": "Un poste est l'endroit où un plat est préparé, et chacun a son propre écran",
+      "why": "Un poste est un endroit de la cuisine ou du bar qui prépare certains plats : le grill, le froid, le bar. Des règles disent quel poste prépare quoi. Quand une commande est envoyée, chaque plat apparaît sur l'écran de son propre poste, pour que personne ne lise un long ticket pour des plats qui ne sont pas les siens.",
+      "steps": [
+        "Vous ajoutez vos postes, comme le grill, le froid et le bar.",
+        "Vous fixez des règles : un poste réglé sur le plat lui-même l'emporte, puis une règle pour le plat, puis une pour sa catégorie, puis une pour son service.",
+        "Les commandes apparaissent sur l'écran de chaque poste, et chaque plat d'une formule va à son propre poste."
+      ],
+      "forYou": {
+        "any": "{name} envoie chaque article à la personne qui le prépare, au lieu de crier à travers la salle.",
+        "restaurant": "Le grill voit les plats grillés et le bar voit les boissons.",
+        "hotel": "Un hôtel peut diriger les commandes du service en chambre vers la cuisine et le petit-déjeuner vers un poste distinct."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Envoyez toutes les boissons à l'écran du bar et tous les plats grillés au grill.",
+          "example": "Restaurant · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Dirigez tous les desserts vers un poste, mais un dessert spécial vers le chef pâtissier.",
+          "example": "Restaurant · Johannesburg"
+        },
+        {
+          "for": "hotel",
+          "text": "Envoyez les commandes du service en chambre à un poste avec son propre écran près de l'ascenseur.",
+          "example": "Hôtel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/recipes",
+      "question": "Pourquoi écrire des recettes ?",
+      "title": "Une recette vous dit ce que coûte une portion et ce que rapporte un plat",
+      "why": "Une recette dit ce qu'utilise une préparation d'un plat. Quand la cuisine lance le plat, ses ingrédients sortent du stock. À partir de la recette, Clafina calcule le coût d'une portion et la marge, c'est-à-dire ce que le plat rapporte une fois payés ses ingrédients.",
+      "steps": [
+        "Vous indiquez ce qu'utilise une préparation et combien de portions elle donne.",
+        "La cuisine lance le plat et ses ingrédients sortent du stock.",
+        "La page montre le coût d'une portion et la marge.",
+        "Un ingrédient peut avoir sa propre recette, comme une sauce ou une pâte."
+      ],
+      "forYou": {
+        "any": "{name} sait quels plats rapportent de l'argent et lesquels se vendent bien sans rien rapporter.",
+        "restaurant": "Les prix changent, et le coût des tomates aussi. Voyez quel plat a perdu sa marge ce mois-ci avant que les clients s'en aperçoivent.",
+        "events": "Chiffrez un menu par assiette avant de remettre un devis de traiteur.",
+        "manufacturing": "Un fabricant de produits alimentaires peut écrire une fois la recette d'une sauce et l'utiliser comme ingrédient dans d'autres recettes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Écrivez la recette du ragoût et voyez le coût d'une portion.",
+          "example": "Restaurant · Surulere, Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Vérifiez quel plat a une marge mince depuis la hausse du prix du riz.",
+          "example": "Restaurant · Ibadan"
+        },
+        {
+          "for": "events",
+          "text": "Chiffrez un menu de trois plats par personne avant d'envoyer un devis.",
+          "example": "Traiteur · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/option-groups",
+      "question": "Pourquoi ajouter des options aux plats ?",
+      "title": "Une option demande au client comment il veut son plat, et ce que chaque choix ajoute",
+      "why": "Un groupe d'options est une question qui accompagne un plat, comme la cuisson, l'accompagnement ou les suppléments. Chaque choix dit ce qu'il ajoute au prix. Une option ne retire jamais d'argent du prix.",
+      "steps": [
+        "Vous créez un groupe d'options et ses choix, avec le prix que chacun ajoute.",
+        "Vous mettez le groupe sur les plats qui le demandent.",
+        "Le serveur ou le client choisit, et le choix part en cuisine avec le plat et arrive sur l'addition."
+      ],
+      "forYou": {
+        "any": "{name} cesse d'écrire les demandes particulières sur des bouts de papier ; le choix arrive en cuisine exactement comme il a été fait.",
+        "restaurant": "Demandez la cuisson d'un steak et si le client veut des suppléments, et faites payer les suppléments.",
+        "retail": "Un comptoir de café demande le lait et la taille."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Demandez la cuisson d'un steak, sans changer le prix.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Proposez du fromage et du bacon en plus sur un burger, chacun à son prix.",
+          "example": "Restaurant · Westlands, Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Demandez la taille et le lait d'un café, et faites payer plus pour le grand.",
+          "example": "Café · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/floor-plan",
+      "question": "Pourquoi dessiner la salle ?",
+      "title": "Votre plan de salle met chaque table à l'écran là où elle se trouve dans la pièce",
+      "why": "Un plan de salle est un dessin de votre pièce : les salles, comme l'intérieur et la terrasse, et les tables qui s'y trouvent. Les caisses et la page Salle montrent vos tables là où elles sont vraiment, pour que le personnel les trouve en regardant, sans avoir à s'en souvenir.",
+      "steps": [
+        "Vous ajoutez une salle, puis vous y ajoutez des tables.",
+        "Vous faites glisser une table là où elle se trouve, ou vous la sélectionnez et la déplacez avec les touches fléchées.",
+        "Les tables ne se superposent jamais : un déplacement qui le provoquerait est refusé et rien ne bouge."
+      ],
+      "forYou": {
+        "any": "{name} configure la salle une fois, et chaque caisse la montre.",
+        "restaurant": "Quand vous déplacez les tables pour un groupe, modifiez le plan une fois et toute l'équipe le voit.",
+        "hotel": "Dessinez le restaurant de l'hôtel et le bar de la piscine comme des salles distinctes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Dessinez l'intérieur et la terrasse comme deux salles.",
+          "example": "Restaurant · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Rapprochez deux tables pour une grande réservation.",
+          "example": "Restaurant · Cape Town"
+        },
+        {
+          "for": "hotel",
+          "text": "Ajoutez le bar de la piscine comme une salle à part.",
+          "example": "Hôtel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/settings",
+      "question": "À quoi servent les Règles du restaurant ?",
+      "title": "Les Règles du restaurant fixent comment votre site traite le service, les pourboires, les additions partagées et le stock insuffisant",
+      "why": "Ce sont les choix que votre site fait une fois et que les caisses suivent : le service, le fonctionnement des pourboires, la possibilité de partager une addition, la façon de traiter les invalidations et les plats offerts, et ce qui se passe quand le stock manque.",
+      "steps": [
+        "Vous ouvrez les règles du site.",
+        "Vous réglez le service, les pourboires, les additions partagées, les invalidations et les plats offerts.",
+        "Vous indiquez ce que fait un stock insuffisant, par exemple marquer un plat épuisé tout seul.",
+        "Les caisses suivent ensuite les règles."
+      ],
+      "forYou": {
+        "any": "{name} décide cela une fois, pour que chaque serveur travaille de la même façon.",
+        "restaurant": "Décidez comment fonctionnent les additions partagées, les invalidations et les plats offerts avant la première soirée chargée.",
+        "hotel": "Le restaurant d'un hôtel peut tenir ses règles de service à part de celles des chambres."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Activez le service pour le repas sur place mais pas pour la vente à emporter.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Faites passer un plat en épuisé tout seul quand le stock ne permet plus de faire une portion.",
+          "example": "Restaurant · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Réglez le fonctionnement des additions partagées, des invalidations et des plats offerts pour tout le site.",
+          "example": "Restaurant · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

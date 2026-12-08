@@ -1,0 +1,460 @@
+{
+  "kind": "help-use-cases",
+  "module": "restaurant",
+  "sources": [
+    "content/en/help/guides/restaurant.json (menus, options, set menus, stations, recipes, sold out, price rules, waste, tips)",
+    "content/en/help/catalogue.json (restaurant pages and their descriptions)",
+    "commerce-api/documentation/RESTAURANT.md (named in the guide's sources)"
+  ],
+  "story": {
+    "question": "Why you go use di Restaurant pack?",
+    "title": "Restaurant dey run on wetin guest order, wetin di kitchen make and wetin e cost",
+    "rule": "You fit price dish well only if you know wetin dey inside am. And guest tip na di staff own, so e no dey ever count as your sale.",
+    "why": "Di restaurant pack dey keep di whole service for one place: di tables for your floor, di menu wit im prices, di kitchen stations wey dey make each dish, and di recipe wey dey tok wetin one portion cost. E dey for restaurants, cafés, bars, caterers and counter-service shops. Tips dey stay separate, becos tips na di staff own and dem no be your sales at all.",
+    "steps": [
+      "You draw your floor and tables, and make menu wit dishes wey you take from your catalogue.",
+      "Each dish dey go di correct kitchen station, and di guest choices, like how dem go cook am, dey follow am.",
+      "Dishes dey use dia ingredients from stock as di kitchen dey start dem.",
+      "For di end of di day you go see wetin lost and wetin each dish bring, and you go share di tips."
+    ],
+    "forYou": {
+      "any": "{name} fit see, for {places}, wetin dem sell, wetin e cost to make and wetin lost, instead of to find out for month end.",
+      "restaurant": "Your day na tables, tickets and speed. Tables dey show who sidon wia, tickets dey reach di station wey dey make di dish, and dish wey don finish go stop to sell for every till at once. Di recipe go tell you which dishes dey bring moni and which ones just dey look busy.",
+      "events": "If you dey cater, di same menus, recipes and costs dey work for job wey dey far from your kitchen. Set menu for di event, and see wetin each plate cost bifor you give quote.",
+      "retail": "Bakery, juice bar or café counter dey sell food too. Use recipes to know wetin one loaf or one cup cost, and waste to see wetin dem throw away."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Mark dish as don finish wen di last portion comot, so every till go stop to sell am.",
+        "example": "Restaurant · Lekki"
+      },
+      {
+        "for": "restaurant",
+        "text": "Set cheaper price for drinks between four and six for weekdays, witout to keep second price list.",
+        "example": "Bar · Westlands, Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Write di recipe for di jollof rice and see wetin one plate cost and wetin e bring.",
+        "example": "Restaurant · Surulere, Lagos"
+      },
+      {
+        "for": "events",
+        "text": "Build set menu for wedding for one price per guest and see im cost bifor you give quote.",
+        "example": "Caterer · East Legon, Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Record di bread wey no sell wen you close, so waste go show by di day.",
+        "example": "Bakery · Kigali"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/restaurant/floor",
+      "question": "Why you go dey watch di floor?",
+      "title": "Di floor dey show every table, who sidon dia and wetin dem don order",
+      "why": "Floor na di room or terrace wia guests dey sidon. Dis page dey show each table, di guests wey dey dia and dia order, so waiter or manager go see di whole room for one look instead of to waka round am.",
+      "steps": [
+        "Your tables dey show as you draw dem for di floor plan.",
+        "Each table dey show weda guests dey sidon dia and wetin dem don order so far.",
+        "You go open table to add to im order or go di bill."
+      ],
+      "forYou": {
+        "any": "{name} dey see which tables dem don take and which ones dey free, witout to ask around.",
+        "restaurant": "Seat di next guests for free table, and see wetin each table don order.",
+        "events": "For sit-down event, di floor dey show how many tables dem don take and who take dem."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "See which tables dey free bifor you seat guests wey just waka enter.",
+          "example": "Restaurant · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Look one table to see wetin e don order bifor you go meet dem.",
+          "example": "Café · Kampala"
+        },
+        {
+          "for": "restaurant",
+          "text": "Open one table order to add round of drinks bifor di bill.",
+          "example": "Bar · Westlands, Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/sold-out",
+      "question": "Why you go mark dish as don finish?",
+      "title": "Don finish dey stop every till from selling dish wey don finish",
+      "why": "Wen one dish finish, guests wey order am go vex and di kitchen go need to turn dem down. If you mark am as don finish, every till and menu for di place go stop to offer am until you bring am back.",
+      "steps": [
+        "You go mark di dish as don finish for dis page.",
+        "Every till and menu for di place go stop to sell am at once.",
+        "Wen e dey available again, you go bring am back.",
+        "You fit ask Restaurant rules to mark dish as don finish by imsef wen im ingredients no fit make anoda portion; e go come back wen stock land."
+      ],
+      "forYou": {
+        "any": "{name} go stop to take orders wey e no fit serve, for every till at di same time.",
+        "restaurant": "Tell di whole floor wit one press say di fish don finish, so no waiter go take anoda order for am.",
+        "retail": "Counter wey dey bake for batches fit mark pastry as don finish wen di tray empty."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Mark dish as don finish as soon as di last portion comot from di kitchen.",
+          "example": "Restaurant · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Make stock mark di goat meat pepper soup as don finish by imsef wen di meat finish.",
+          "example": "Restaurant · Enugu"
+        },
+        {
+          "for": "retail",
+          "text": "Bring pastry back for di menu wen di next batch comot from di oven.",
+          "example": "Bakery · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/service",
+      "question": "Wetin Service dey show?",
+      "title": "Service dey show how di day dey go: guests, speed and wetin lost",
+      "why": "Service na di live picture of one day for your place. E dey show how many guests you don serve (covers), how fast tables dey turn over, how long di kitchen dey take, and wetin lost to voids and waste.",
+      "steps": [
+        "During service and afta, you go open dis page for di place wey you dey run.",
+        "E dey show covers, table turns and kitchen times for di day.",
+        "E dey show wetin lost too, so slow kitchen or plenty voids go show di same day."
+      ],
+      "forYou": {
+        "any": "{name} dey see how one day go for few figures, no be for one pile of receipts.",
+        "restaurant": "If tickets dey take too long for busy night, you go see am di same evening and you fit add hand for dat station tomorrow.",
+        "hotel": "Hotel restaurant fit see im covers for di nights wey conference dey inside di hotel."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Compare tonight kitchen times wit last Friday own to see weda di new station dey help.",
+          "example": "Restaurant · Port Harcourt"
+        },
+        {
+          "for": "restaurant",
+          "text": "Count how many tables turn over for lunch, to decide weda to open di terrace.",
+          "example": "Café · Rosebank, Johannesburg"
+        },
+        {
+          "for": "restaurant",
+          "text": "Look wetin lost for di end of di day, bifor di manager go house.",
+          "example": "Bar · Lekki"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/waste",
+      "question": "Why you go record waste?",
+      "title": "Waste dey show wetin dem throw away or give away, and wetin e cost",
+      "why": "Waste na stock wey lost by hand, like food wey spoil, fall or expire, plus dishes wey dem void or comp for di till (void mean say dem cancel am; comp mean say dem give am free). Clafina dey take di stock comot at once and dey show wetin each loss cost, so pipo go see di losses, dem no go hide inside di stock count.",
+      "steps": [
+        "You go record di loss: wetin e be, how much and why.",
+        "Di stock go comot at once and di loss go get im cost.",
+        "Dishes wey dem void or comp for di till dey show here too.",
+        "Voids, comps and stock wey lost dey get separate totals for di period, so you fit compare dem."
+      ],
+      "forYou": {
+        "any": "{name} dey see wia moni dey leak, by reason, instead of to find gap for di stock for month end.",
+        "restaurant": "Fish wey spoil and tray wey fall na different problems from too many comps for one shift. Here dem get separate totals.",
+        "retail": "Bakery or café counter fit record wetin e throw away wen e close."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Record one crate of tomatoes wey spoil, so di cost go show for di day losses.",
+          "example": "Restaurant · Kumasi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Compare comps by shift to see weda one waiter dey give away too much.",
+          "example": "Restaurant · Ikeja"
+        },
+        {
+          "for": "retail",
+          "text": "Log di pastries wey you throw away wen you close, and reduce tomorrow bake.",
+          "example": "Bakery · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/tips",
+      "question": "Why you go keep tips separate?",
+      "title": "Tips na di staff moni, so dem no dey ever count as sales",
+      "why": "Tip na gift from di guest to di pipo wey serve am. E no be your income, so Clafina dey keep am separate from sales. For di end of one period you go share di tips by policy wey you set, approve di shares and pay dem for cash or thru payroll.",
+      "steps": [
+        "Tips wey enter for di tills dey gada for di period.",
+        "You go share dem by your policy, and di shares dey always add up to wetin you share, to di last kobo.",
+        "You go approve di shares and pay dem for cash or thru payroll.",
+        "You fit void run wey dem neva pay anytin from, and im tips go go back make dem share dem again."
+      ],
+      "forYou": {
+        "any": "{name} fit show staff exactly how dem share di tips, and di books go stay clean.",
+        "restaurant": "Waiters, cooks and bartenders go each see dia share and how dem take calculate am, so argument go reduce for di end of di week.",
+        "hotel": "Hotel restaurant or bar dey share im tips separate from room revenue."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Share one week tips between waiters and kitchen staff by di policy wey di owner set.",
+          "example": "Restaurant · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Pay di tips thru payroll for month end, so dem go show for each payslip.",
+          "example": "Restaurant · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Void run wey dem set up wrong and share di tips again.",
+          "example": "Bar · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/menus",
+      "question": "Why you go build menus here?",
+      "title": "Menu dey tok wetin dem dey serve, wen and wia, and e no dey ever hold price",
+      "why": "Menu na di list of dishes wey you dey offer for some times and places: lunch, dinner, di terrace card. E no dey keep im own prices. Each dish price dey come from di price book (di list of prices for one place), so one dish fit dey for many menus and change price for one place.",
+      "steps": [
+        "You go make menu, tok wen dem dey serve am and which places dey serve am.",
+        "You go add sections like Starters or Mains, and tok di course wey dem go serve each one as.",
+        "You go add dishes from your catalogue, wit wetin guests suppose know: wetin dey inside dish and who e fit.",
+        "Dem dey take dish comot from menu, dem no dey delete am, so you fit put am back."
+      ],
+      "forYou": {
+        "any": "{name} dey change wetin e dey sell by editing one menu, no be by changing every till.",
+        "restaurant": "Serve breakfast card until eleven and dinner card afta six, and tell guests wetin dey inside each dish.",
+        "events": "Make menu for one event and serve am only for dat job."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Make lunch menu wey dem go serve only for weekdays, for two of your three places.",
+          "example": "Restaurant chain · Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Add allergy notes to each dish, so waiters go answer guest witout going di kitchen.",
+          "example": "Restaurant · Cape Town"
+        },
+        {
+          "for": "events",
+          "text": "Make one-off menu for wedding and take am down afta.",
+          "example": "Caterer · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/prices",
+      "question": "Why you go price dishes by time?",
+      "title": "Price rule dey change price by time, day or kain order witout second price list",
+      "why": "Plenty places dey charge less for happy hour or different price for takeaway. Price rule dey change di price book price by time, day, date or kain order. Di price book go remain di one list; rules dey sidon on top am. Wen two rules apply, di one wey get higher priority go win.",
+      "steps": [
+        "You go write di rule: which dishes, which hours or days, and di new price.",
+        "Di tills go use am by demsef wen dem order dish inside dose hours.",
+        "Dish dey keep di price wey e get wen dem add am to di tab, even if dem pay di bill afta di rule end.",
+        "Wen di sale reach di books, Clafina go calculate di price again from your rule and flag any sale wey no agree."
+      ],
+      "forYou": {
+        "any": "{name} dey change prices for one time of day for one place, and di books dey check every price wey rule set.",
+        "restaurant": "Run happy hour, lunch special or takeaway price witout keeping many price lists.",
+        "retail": "Café counter fit sell coffee cheaper for di morning rush."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set cheaper price for takeaway than for eating inside.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Run happy hour for beer between five and seven for Thursdays and Fridays.",
+          "example": "Bar · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Open sale wey dem flag to see why di till charge different price from di rule.",
+          "example": "Restaurant · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/kitchen",
+      "question": "Why you go send dishes go stations?",
+      "title": "Station na wia dem dey make dish, and each one get im own screen",
+      "why": "Station na place for di kitchen or bar wey dey make some dishes: di grill, di cold section, di bar. Rules dey tok which station dey make wetin. Wen dem send order, each dish go show for di screen of im own station, so nobody go read long ticket for dishes wey no be dia own.",
+      "steps": [
+        "You go add your stations, like grill, cold and bar.",
+        "You go set rules: station wey dey di dish imsef go win, den rule for di dish, den rule for im category, den rule for im course.",
+        "Orders dey show for each station screen, and every dish for set menu dey go im own station."
+      ],
+      "forYou": {
+        "any": "{name} dey send each item to di pesin wey dey make am, instead of to dey shout across di room.",
+        "restaurant": "Di grill dey see grill dishes and di bar dey see drinks.",
+        "hotel": "Hotel fit send room-service orders go di kitchen and breakfast go separate station."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Send every drink go di bar screen and every grilled dish go di grill.",
+          "example": "Restaurant · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Send all desserts go one station, but one special dessert go di pastry chef.",
+          "example": "Restaurant · Johannesburg"
+        },
+        {
+          "for": "hotel",
+          "text": "Send room-service orders go station wey get im own screen near di lift.",
+          "example": "Hotel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/recipes",
+      "question": "Why you go write recipes?",
+      "title": "Recipe dey tell you wetin one portion cost and wetin dish dey bring",
+      "why": "Recipe dey tok wetin one batch of dish dey use. Wen di kitchen start di dish, im ingredients go comot from stock. From di recipe, Clafina dey calculate wetin one portion cost and di margin, wey be wetin di dish dey bring afta im ingredients.",
+      "steps": [
+        "You go tok wetin one batch dey use and how many portions e dey make.",
+        "Di kitchen go start di dish and im ingredients go comot from stock.",
+        "Di page dey show wetin one portion cost and di margin.",
+        "Ingredient fit get im own recipe, like sauce or dough."
+      ],
+      "forYou": {
+        "any": "{name} dey know which dishes dey bring moni and which ones just dey look busy.",
+        "restaurant": "Prices dey change, and di cost of tomatoes too. See which dish lose im margin dis month bifor di guests notice.",
+        "events": "Cost menu per plate bifor you give caterer quote.",
+        "manufacturing": "Food maker fit write recipe for sauce once and use am as ingredient for oda recipes."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Write di recipe for di stew and see wetin one portion cost.",
+          "example": "Restaurant · Surulere, Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Check which dish margin don thin afta di price of rice go up.",
+          "example": "Restaurant · Ibadan"
+        },
+        {
+          "for": "events",
+          "text": "Cost three-course menu per head bifor you send quote.",
+          "example": "Caterer · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/option-groups",
+      "question": "Why you go add options to dishes?",
+      "title": "Option dey ask di guest how dem want di dish, and wetin each choice dey add",
+      "why": "Option group na question wey dey come wit dish, like how dem go cook am, which side, or extras. Each choice dey tok wetin e dey add to di price. Option no dey ever remove moni from di price.",
+      "steps": [
+        "You go make option group and im choices, wit di price wey each one dey add.",
+        "You go put di group for di dishes wey dey ask am.",
+        "Di waiter or guest go pick, and di choice go follow di dish go di kitchen and enter di bill."
+      ],
+      "forYou": {
+        "any": "{name} go stop to write special requests for small paper; di choice dey reach di kitchen exactly as dem pick am.",
+        "restaurant": "Ask how dem go cook steak and weda di guest want extras, and charge for di extras.",
+        "retail": "Coffee counter dey ask about milk and size."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ask how dem go cook steak, and di price no go change.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Offer extra cheese and bacon for burger, each one wit im own price.",
+          "example": "Restaurant · Westlands, Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Ask for di size and milk of coffee, and charge more for di large one.",
+          "example": "Café · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/floor-plan",
+      "question": "Why you go draw di floor?",
+      "title": "Your floor plan dey put every table for di screen wia e dey stand for di room",
+      "why": "Floor plan na drawing of your room: di floors, like inside and di terrace, and di tables wey dey dem. Di tills and di Floor page dey show your tables wia dem really dey, so staff go find dem by looking, no be by remembering.",
+      "steps": [
+        "You go add floor, den add tables to am.",
+        "You go drag table go wia e dey stand, or select am and move am wit di arrow keys.",
+        "Tables no dey ever sidon on top each oda: Clafina go refuse any move wey go do dat, and notin go move."
+      ],
+      "forYou": {
+        "any": "{name} dey set up di room once, and every till dey show am.",
+        "restaurant": "Wen you move di tables for party, change di plan once and di whole team go see am.",
+        "hotel": "Draw di hotel restaurant and di pool bar as separate floors."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Draw di inside and di terrace as two floors.",
+          "example": "Restaurant · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Join two tables togeda for big booking.",
+          "example": "Restaurant · Cape Town"
+        },
+        {
+          "for": "hotel",
+          "text": "Add di pool bar as im own floor.",
+          "example": "Hotel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/settings",
+      "question": "Wetin Restaurant rules dey for?",
+      "title": "Restaurant rules dey set how your place dey handle service charge, tips, split bills and short stock",
+      "why": "Dis na di choices wey your place dey make once and di tills dey follow: di service charge, how tips dey work, weda dem fit split bill, how dem dey handle voids and comps, and wetin go happen wen stock short.",
+      "steps": [
+        "You go open di rules for di place.",
+        "You go set di service charge, tips, split bills, voids and comps.",
+        "You go tok wetin short stock go do, for example to mark dish as don finish by imsef.",
+        "Tills go follow di rules from dat time go."
+      ],
+      "forYou": {
+        "any": "{name} dey decide dis tins once, so every waiter go work di same way.",
+        "restaurant": "Decide how split bills, voids and comps go work bifor di first busy night.",
+        "hotel": "Hotel restaurant fit keep im service charge rules separate from di rooms."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "On di service charge for eating inside but no be for takeaway.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Make dish don finish by imsef wen di stock no fit make anoda portion.",
+          "example": "Restaurant · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Set how split bills, voids and comps go work for di whole place.",
+          "example": "Restaurant · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

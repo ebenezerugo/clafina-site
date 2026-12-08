@@ -1,0 +1,323 @@
+{
+  "kind": "help-manual",
+  "module": "pay",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/spend/payment-requests",
+      "purpose": "Solicitudes para pagar a alguien, en espera de aprobación o de pago.",
+      "covers": [
+        "finance/spend/payment-requests/:id",
+        "finance/spend/payment-requests/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "request-needs-another-approver",
+          "symptom": "Mi solicitud de pago está en espera y no puedo aprobarla",
+          "cause": "Nunca aprueba su propia solicitud. Otra persona la decide en la Bandeja de entrada, y solo entonces se puede pagar.",
+          "steps": [
+            {
+              "lead": "Abra Aprobaciones",
+              "rest": "y busque la solicitud.",
+              "see": "La solicitud, esperando a su aprobador."
+            },
+            {
+              "lead": "Pida al aprobador",
+              "rest": "que la decida.",
+              "see": "La solicitud aparece como aprobada."
+            },
+            {
+              "lead": "Páguela:",
+              "rest": "Pagar ahora, Pagar en una fecha… o Registrar como pagado a mano.",
+              "see": "El pago aparece como pagado o programado."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "no puedo aprobar mi propia solicitud",
+            "pago en espera",
+            "quién aprueba los pagos"
+          ]
+        },
+        {
+          "key": "request-no-account",
+          "symptom": "Un pago dice que la persona no tiene una cuenta aprobada",
+          "cause": "A una persona o un proveedor se le paga en una cuenta aprobada en la moneda del pago. Sin una, el pago no se puede hacer.",
+          "steps": [
+            {
+              "lead": "Abra Beneficiarios",
+              "rest": "y búsquelos.",
+              "see": "Sus cuentas, con si cada una está aprobada."
+            },
+            {
+              "lead": "Agregue una cuenta en esa moneda",
+              "rest": "y haga que se apruebe.",
+              "see": "La cuenta aparece como aprobada."
+            },
+            {
+              "lead": "Pague la solicitud de nuevo,",
+              "rest": "o pague en efectivo.",
+              "see": "El pago se puede hacer."
+            }
+          ],
+          "words": [
+            "sin cuenta aprobada",
+            "no puedo pagar al proveedor",
+            "agregar en beneficiarios"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/batches",
+      "purpose": "Muchos pagos enviados juntos.",
+      "covers": [
+        "finance/spend/batches/:id",
+        "finance/spend/batches/new",
+        "finance/spend/batches/pay-bills"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "batch-no-line-paid",
+          "symptom": "Un lote no pagó nada",
+          "cause": "Un lote paga cada línea desde la cuenta que indica, y la cuenta debe estar abierta y tener la moneda del lote. Cuando no se pudo pagar ninguna línea, cada línea dice por qué.",
+          "steps": [
+            {
+              "lead": "Abra el lote",
+              "rest": "y lea cada línea.",
+              "see": "Por qué no se pagó cada línea."
+            },
+            {
+              "lead": "Elija una cuenta abierta",
+              "rest": "en la moneda del lote.",
+              "see": "Se acepta la cuenta."
+            },
+            {
+              "lead": "Corrija cada línea",
+              "rest": "según lo que dice y pulse Pagarlo.",
+              "see": "Las líneas se pagan."
+            }
+          ],
+          "words": [
+            "lote no pagado",
+            "archivo bancario",
+            "corrida de pagos",
+            "moneda que no coincide"
+          ]
+        },
+        {
+          "key": "batch-cannot-change",
+          "symptom": "No puedo cambiar ni cancelar un lote",
+          "cause": "Un lote que va en camino, con pagos ya enviados, no se puede cambiar ni cancelar. Una factura puede estar en un lote una sola vez.",
+          "steps": [
+            {
+              "lead": "Abra el lote",
+              "rest": "y mire su estado.",
+              "see": "Borrador, aprobado o en camino."
+            },
+            {
+              "lead": "Marque cada línea como Pagado o No pagado",
+              "rest": "según informe el banco.",
+              "see": "Las líneas muestran la respuesta del banco."
+            }
+          ],
+          "words": [
+            "lote bloqueado",
+            "cancelar lote",
+            "factura elegida una vez"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/recurring",
+      "purpose": "Pagos que se repiten según un calendario.",
+      "covers": [
+        "finance/spend/recurring/:id",
+        "finance/spend/recurring/:id/edit",
+        "finance/spend/recurring/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-payment-not-paid",
+          "symptom": "Un pago recurrente no se pagó",
+          "cause": "Un pago recurrente genera una solicitud en cada fecha una vez aprobado. Lo que ocurre después depende de su elección: cada solicitud espera revisión, se envía, o se lleva a cabo con la aprobación.",
+          "steps": [
+            {
+              "lead": "Abra el pago recurrente",
+              "rest": "y mire su estado.",
+              "see": "Espera aprobación o activo, con su próxima fecha."
+            },
+            {
+              "lead": "Revise qué pasa en cada fecha.",
+              "rest": "",
+              "see": "Revisar, enviar o llevar a cabo."
+            },
+            {
+              "lead": "Abra Solicitudes de pago",
+              "rest": "y decida la solicitud que generó.",
+              "see": "La solicitud se aprueba y se paga."
+            }
+          ],
+          "words": [
+            "alquiler no pagado",
+            "suscripción no pagada",
+            "el pago recurrente no se ejecuta"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/schedules",
+      "purpose": "Todos los pagos, facturas y cobros que se repiten, en una sola lista.",
+      "covers": [
+        "finance/schedules/:id",
+        "finance/schedules/:id/edit",
+        "finance/schedules/calendar",
+        "finance/schedules/new"
+      ],
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/spend/expenses",
+      "purpose": "Dinero que el personal gastó por el negocio, para aprobar y reembolsar.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "claim-cannot-reimburse",
+          "symptom": "No puedo reembolsar una solicitud",
+          "cause": "Reembolsar una solicitud requiere que la persona tenga una cuenta aprobada en la moneda de la solicitud, una cuenta elegida para los reembolsos en la configuración, y la cuenta de contabilización de reembolsos por pagar en la contabilidad.",
+          "steps": [
+            {
+              "lead": "Agregue una cuenta aprobada",
+              "rest": "para la persona en Beneficiarios.",
+              "see": "La cuenta aparece como aprobada."
+            },
+            {
+              "lead": "Elija la cuenta desde la que se pagan los reembolsos",
+              "rest": "en Organización › Documentos › Configuración de documentos, Reembolsos de gastos.",
+              "see": "Se elige la cuenta."
+            },
+            {
+              "lead": "Fije la cuenta de contabilización",
+              "rest": "de reembolsos por pagar en Finanzas, Cuentas de contabilización. Luego elija Solicitar el reembolso.",
+              "see": "Una solicitud de pago reembolsa a la persona."
+            }
+          ],
+          "words": [
+            "falla el reembolso",
+            "gasto del personal sin reembolsar",
+            "solicitud aprobada pero no pagada"
+          ]
+        },
+        {
+          "key": "claim-staff-only",
+          "symptom": "No puedo hacer una solicitud de reembolso de gastos",
+          "cause": "Los gastos los solicitan los miembros del personal. Si no está en la lista del personal, pida a Recursos humanos que lo agregue.",
+          "steps": [
+            {
+              "lead": "Pida a Recursos humanos",
+              "rest": "que lo agregue a la lista del personal.",
+              "see": "Usted es miembro del personal."
+            },
+            {
+              "lead": "Haga la solicitud de nuevo.",
+              "rest": "",
+              "see": "La solicitud se guarda."
+            }
+          ],
+          "words": [
+            "gastos no disponibles",
+            "no es miembro del personal",
+            "solicitar reembolso de gastos"
+          ]
+        },
+        {
+          "key": "claim-maybe-duplicate",
+          "symptom": "Una solicitud dice que puede haberse presentado ya",
+          "cause": "Una línea parece una ya presentada, así que se lista para que la revise antes de enviarla.",
+          "steps": [
+            {
+              "lead": "Lea las líneas que lista.",
+              "rest": "",
+              "see": "Las solicitudes que se ven iguales."
+            },
+            {
+              "lead": "Quite la línea",
+              "rest": "si es un duplicado, o indique por qué no lo es.",
+              "see": "La solicitud se puede enviar."
+            }
+          ],
+          "words": [
+            "gasto duplicado",
+            "ya presentado",
+            "mismo recibo dos veces"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/beneficiaries",
+      "purpose": "Las cuentas a las que paga, guardadas y verificadas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-names-differ",
+          "symptom": "Una cuenta nueva está en espera y no se puede pagar",
+          "cause": "Una cuenta se paga solo una vez aprobada. Si el nombre que tiene el banco difiere del que usted dio, o ningún banco pudo verificarla, usted indica por qué debe pagarse.",
+          "steps": [
+            {
+              "lead": "Pulse Verificar con el banco",
+              "rest": "en la cuenta.",
+              "see": "El nombre que tiene el banco, junto al nombre que usted dio."
+            },
+            {
+              "lead": "Indique por qué debe pagarse",
+              "rest": "si los nombres difieren.",
+              "see": "Se guarda el motivo."
+            },
+            {
+              "lead": "Pida al aprobador",
+              "rest": "que apruebe la cuenta.",
+              "see": "La cuenta aparece como aprobada."
+            }
+          ],
+          "words": [
+            "cuenta no aprobada",
+            "el nombre no coincide con el banco",
+            "no puedo verificar la cuenta"
+          ]
+        },
+        {
+          "key": "account-number-refused",
+          "symptom": "Se rechaza el número de cuenta",
+          "cause": "Un número de cuenta tiene de seis a veinte dígitos. Un beneficiario retirado no admite una cuenta nueva, y solo se reemplaza o se retira una cuenta activa.",
+          "steps": [
+            {
+              "lead": "Revise los dígitos",
+              "rest": "con los datos del banco.",
+              "see": "Entre seis y veinte dígitos."
+            },
+            {
+              "lead": "Agregue la cuenta",
+              "rest": "a un beneficiario activo.",
+              "see": "La cuenta aparece en la lista."
+            }
+          ],
+          "words": [
+            "número de cuenta no válido",
+            "beneficiario retirado",
+            "reemplazar cuenta"
+          ]
+        }
+      ]
+    }
+  ]
+}

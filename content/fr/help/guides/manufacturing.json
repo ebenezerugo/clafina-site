@@ -1,0 +1,786 @@
+{
+  "kind": "help-module",
+  "module": "manufacturing",
+  "sources": [
+    "commerce-api/documentation/MANUFACTURING.md",
+    "commerce-web/src/app/features/manufacturing/presentation"
+  ],
+  "intro": "Tout ce qui sépare la décision de fabriquer de l'arrivée des produits finis en stock : de quoi un produit est fait et comment, les usines, les machines et les personnes qui le fabriquent, les ordres de fabrication et l'atelier, les contrôles qualité, et ce que chaque travail a coûté. Les travaux plus importants se gèrent en projets, avec des tâches, des risques et un budget.",
+  "start": [
+    "Configurez vos usines et vos postes de charge dans Fabrication › Ressources, avec les horaires de chaque poste de charge.",
+    "Ajoutez vos machines et les personnes de l'atelier, avec les compétences de chacune.",
+    "Créez une nomenclature et une gamme pour chaque produit que vous fabriquez, puis libérez-les.",
+    "Créez votre premier ordre de fabrication, planifiez-le et lancez-le à l'atelier.",
+    "Laissez les opérateurs faire le travail depuis Mon travail. Le stock bouge et le coût se construit au fil de leurs déclarations."
+  ],
+  "articles": [
+    {
+      "slug": "set-up-a-plant",
+      "title": "Configurer une usine et ses lignes de production",
+      "summary": "Enregistrez le lieu où vous fabriquez, donnez-lui un responsable et ajoutez les lignes sur lesquelles reposent ses postes de charge.",
+      "page": "/manufacturing/plants",
+      "before": [
+        "Une usine est l'un des emplacements de votre organisation. Ajoutez d'abord l'emplacement s'il n'y est pas encore."
+      ],
+      "steps": [
+        {
+          "lead": "Ouvrez Usines",
+          "rest": "et trouvez l'emplacement. Un emplacement pas encore configuré s'affiche quand même, et peut déjà servir.",
+          "see": "L'emplacement s'affiche, configuré ou non."
+        },
+        {
+          "lead": "Appuyez sur Configurer",
+          "rest": "et donnez-lui un code court, un type (usine, entrepôt ou atelier) et, si vous le souhaitez, un responsable.",
+          "see": "L'usine est configurée, avec son code, son type et son responsable."
+        },
+        {
+          "lead": "Ouvrez l'usine",
+          "rest": "pour voir ses lignes, ses postes de charge et ses machines sous forme d'arbre, avec ses outils.",
+          "see": "Les lignes, les postes de charge et les machines de l'usine s'affichent sous forme d'arbre, avec ses outils."
+        },
+        {
+          "lead": "Choisissez Ajouter une ligne de production",
+          "rest": "dans Actions pour chaque ligne de l'usine.",
+          "see": "La ligne est listée sous l'usine."
+        }
+      ],
+      "tips": [
+        "Les usines, les lignes, les postes de charge, les machines et les outils se retirent, ils ne se suppriment jamais. Une usine ou une ligne ne peut être retirée que lorsqu'aucun élément actif ne s'y trouve."
+      ],
+      "related": [
+        "set-up-a-work-centre",
+        "add-a-machine"
+      ]
+    },
+    {
+      "slug": "set-up-a-work-centre",
+      "title": "Configurer un poste de charge et ses horaires",
+      "summary": "Dites où le travail se fait, combien il peut en absorber à la fois, ce que coûte une heure, et quand le poste est ouvert.",
+      "page": "/manufacturing/work-centres",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouveau poste de charge",
+          "rest": "dans Postes de charge.",
+          "see": "Le formulaire du poste de charge s'ouvre."
+        },
+        {
+          "lead": "Donnez-lui un code et un nom,",
+          "rest": "son usine et sa ligne, le nombre de travaux qu'il peut traiter à la fois, son efficacité et ses taux de coût horaires pour la main-d'œuvre, la machine et les frais généraux.",
+          "see": "Le poste de charge est listé avec son usine, sa ligne, sa capacité et ses taux de coût."
+        },
+        {
+          "lead": "Ouvrez le poste de charge",
+          "rest": "et allez dans Calendrier.",
+          "see": "Le poste de charge s'ouvre sur son Calendrier."
+        },
+        {
+          "lead": "Appuyez sur Ajouter des horaires",
+          "rest": "pour la plage de travail de chaque jour, avec une pause éventuelle, puis sur Enregistrer les horaires.",
+          "see": "Chaque jour affiche sa plage de travail et sa pause."
+        },
+        {
+          "lead": "Choisissez les postes sur lesquels il fonctionne,",
+          "rest": "si vos postes sont tenus dans Personnel, sous Pointage, puis appuyez sur Enregistrer les postes.",
+          "see": "Les postes s'affichent dans le calendrier."
+        },
+        {
+          "lead": "Ajoutez les jours fermés et les heures en plus",
+          "rest": "sous Jours fermés et heures en plus. Les deux semaines à venir sont calculées en dessous, pour que vous puissiez les vérifier.",
+          "see": "Les deux semaines à venir sont calculées en dessous, pour que vous puissiez les vérifier."
+        }
+      ],
+      "after": "La planification et le calcul des besoins lisent ce calendrier pour savoir quand le travail peut se faire.",
+      "tips": [
+        "Les jours fériés ferment un poste de charge, sauf si vous indiquez qu'il travaille ces jours-là. Les heures en plus comptent quand même.",
+        "Un poste de charge sans horaires est considéré comme ouvert du lundi au vendredi, huit heures par jour, et le plan le signale."
+      ],
+      "related": [
+        "add-a-machine",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "add-a-machine",
+      "title": "Ajouter une machine et noter quand elle s'arrête",
+      "summary": "Enregistrez une machine dans son poste de charge et tenez son état à jour, pour que la planification et le tableau de bord sachent si elle peut travailler.",
+      "page": "/manufacturing/machines",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvelle machine",
+          "rest": "dans Machines.",
+          "see": "Le formulaire de la machine s'ouvre."
+        },
+        {
+          "lead": "Choisissez son poste de charge",
+          "rest": "et ajoutez sa marque, son modèle, son numéro de série, sa capacité horaire et son coût d'exploitation.",
+          "see": "La machine est listée dans son poste de charge."
+        },
+        {
+          "lead": "Ouvrez la machine",
+          "rest": "pour voir son état, sa disponibilité et son taux d'utilisation ces derniers jours.",
+          "see": "La machine affiche son état, sa disponibilité et son taux d'utilisation ces derniers jours."
+        },
+        {
+          "lead": "Appuyez sur Changer l'état",
+          "rest": "quand il change : en marche, à l'arrêt, réglage, maintenance, en panne, etc. Dites pourquoi, et depuis quand si c'était plus tôt.",
+          "see": "La machine affiche son nouvel état, avec la cause et l'heure."
+        },
+        {
+          "lead": "Choisissez Mettre hors service",
+          "rest": "dans Actions quand elle ne travaillera pas pendant un moment. Remettre en service la rend de nouveau disponible.",
+          "see": "La machine apparaît hors service, ou de nouveau disponible."
+        }
+      ],
+      "tips": [
+        "Un temps d'arrêt demande une cause, sauf si vos paramètres disent le contraire.",
+        "Quand une machine tombe en panne, les opérations qui y tournent sont mises en pause et la planification est recalculée pour les ordres qui l'attendaient."
+      ],
+      "related": [
+        "report-a-problem-on-the-floor",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "add-people-and-skills",
+      "title": "Ajouter des personnes à l'atelier et noter leurs compétences",
+      "summary": "Donnez à un membre du personnel un profil d'atelier et les compétences qu'il possède, pour que le travail aille à ceux qui savent le faire.",
+      "page": "/manufacturing/people",
+      "before": [
+        "La personne doit être un membre du personnel sous Personnel. Ses postes, ses congés et ses absences y sont lus."
+      ],
+      "steps": [
+        {
+          "lead": "Appuyez sur Ajouter une personne",
+          "rest": "dans Personnel et choisissez le membre du personnel.",
+          "see": "La liste du personnel s'ouvre pour que vous choisissiez."
+        },
+        {
+          "lead": "Indiquez sa fonction",
+          "rest": "(opérateur, ingénieur, chef d'équipe, inspecteur ou technicien), son poste de charge d'attache, son taux de coût et le nombre maximal d'heures qu'elle travaille par jour et par semaine.",
+          "see": "La personne s'affiche avec sa fonction, son poste de charge d'attache, son taux de coût et ses heures."
+        },
+        {
+          "lead": "Ouvrez la personne",
+          "rest": "et appuyez sur Ajouter une compétence pour chaque compétence qu'elle possède, avec un niveau de 1 à 10.",
+          "see": "Chaque compétence s'affiche avec son niveau de 1 à 10."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer les compétences.",
+          "rest": "Ses certificats et ses postes et congés des deux semaines à venir s'affichent sur la même page.",
+          "see": "Ses certificats et ses postes et congés des deux semaines à venir s'affichent sur la même page."
+        }
+      ],
+      "tips": [
+        "Tenez les outils dans Outils de la même façon : appuyez sur Nouvel outil, puis sur Enregistrer un étalonnage effectué après chaque étalonnage. Un outil apparaît comme bientôt à échéance ou en retard avant la date."
+      ],
+      "related": [
+        "make-a-routing",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "make-a-bill-of-materials",
+      "title": "Créer une nomenclature",
+      "summary": "Listez ce qui entre dans un produit et en quelle quantité, vérifiez-la, puis libérez-la à partir d'un jour donné.",
+      "page": "/manufacturing/boms",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvelle nomenclature",
+          "rest": "et choisissez le produit qu'elle fabrique. Choisissez Fabriqué et stocké, ou Fantôme pour une pièce qui est lue à travers la nomenclature du dessus et qui n'est jamais fabriquée seule.",
+          "see": "La nomenclature s'ouvre en brouillon, pour un produit fabriqué et stocké ou pour un fantôme."
+        },
+        {
+          "lead": "Appuyez sur Ajouter un article",
+          "rest": "pour chaque composant, avec sa quantité, la perte avec laquelle il démarre et l'opération où il est prélevé.",
+          "see": "Chaque composant s'affiche avec sa quantité, sa perte et son opération."
+        },
+        {
+          "lead": "Ajoutez les coproduits et les sous-produits",
+          "rest": "si la fabrication donne aussi autre chose, avec la part du coût de chaque coproduit.",
+          "see": "Les coproduits et les sous-produits s'affichent avec leur part du coût."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer les lignes,",
+          "rest": "puis sur Vérifier. Tout ce qui empêcherait la libération est listé.",
+          "see": "Les lignes sont enregistrées, et Vérifier liste tout ce qui empêcherait la libération."
+        },
+        {
+          "lead": "Appuyez sur Libérer…",
+          "rest": "et choisissez le jour d'effet, puis Libérer cette version.",
+          "see": "La version est libérée à partir du jour choisi."
+        }
+      ],
+      "after": "La version en vigueur se termine la veille du début de la suivante. Pour modifier une nomenclature libérée, choisissez une nouvelle version dans Actions : elle démarre comme une copie de la dernière.",
+      "tips": [
+        "Appuyez sur Calculer sous Besoins pour voir ce qu'une quantité demande à chaque niveau, au coût de stock du jour.",
+        "Une nomenclature retirée fait que son produit est acheté au lieu d'être fabriqué."
+      ],
+      "related": [
+        "make-a-routing",
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "make-a-routing",
+      "title": "Créer une gamme : les étapes que traverse un produit",
+      "summary": "Décrivez chaque opération, où elle se fait, combien de temps elle prend, et les compétences et les outils qu'elle demande.",
+      "page": "/manufacturing/routings",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvelle gamme",
+          "rest": "dans Gammes et choisissez le produit qu'elle fabrique, et sa nomenclature s'il y en a une.",
+          "see": "La gamme s'ouvre en brouillon, pour le produit et sa nomenclature."
+        },
+        {
+          "lead": "Appuyez sur Ajouter une opération",
+          "rest": "pour chaque étape. Les opérations sont numérotées 10, 20 et ainsi de suite.",
+          "see": "Chaque opération s'affiche, numérotée 10, 20 et ainsi de suite."
+        },
+        {
+          "lead": "Donnez à chacune son poste de charge",
+          "rest": "et ses minutes : préparation (une fois), exécution (par unité), attente, transfert et contrôle. Ajoutez la taille de l'équipe et les consignes de travail.",
+          "see": "Chaque opération affiche son poste de charge et ses minutes."
+        },
+        {
+          "lead": "Appuyez sur Ajouter une compétence et Ajouter un outil",
+          "rest": "pour ce dont l'opération a besoin. Vous pouvez aussi nommer la machine sur laquelle elle se fait.",
+          "see": "Les compétences et les outils s'affichent sur l'opération, et la machine si vous en avez nommé une."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer les opérations,",
+          "rest": "puis sur Vérifier, puis sur Libérer… et Libérer cette version.",
+          "see": "Les opérations sont enregistrées, Vérifier liste tout ce qui empêcherait la libération, et la version est libérée."
+        }
+      ],
+      "tips": [
+        "Sous Temps nécessaire, Calculer montre combien de temps prend une quantité du début à la fin.",
+        "Une opération peut être confiée à un fournisseur, avec un tarif par unité et le nombre de jours d'absence."
+      ],
+      "related": [
+        "make-a-bill-of-materials",
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "release-a-product",
+      "title": "Mener un produit de la conception à la libération",
+      "summary": "Faites passer un nouveau produit par ses étapes et libérez ensemble sa nomenclature et sa gamme sous forme de révision.",
+      "page": "/manufacturing/products",
+      "steps": [
+        {
+          "lead": "Appuyez sur Démarrer un produit",
+          "rest": "dans Cycle de vie des produits, ou sur Démarrer à la conception sur la page d'un produit.",
+          "see": "Le produit s'affiche à la conception."
+        },
+        {
+          "lead": "Faites-le avancer une étape à la fois :",
+          "rest": "conception, ingénierie, nomenclature, gamme, approbation, libéré. Quand un passage est refusé, la raison s'affiche à côté.",
+          "see": "Chaque étape s'affiche terminée à son tour. Un passage refusé affiche la raison à côté."
+        },
+        {
+          "lead": "Appuyez sur Nouvelle révision",
+          "rest": "et choisissez la version brouillon de la nomenclature et, si vous en avez une, la version brouillon de la gamme.",
+          "see": "La révision affiche sa version de nomenclature et sa version de gamme."
+        },
+        {
+          "lead": "Appuyez sur Vérifier,",
+          "rest": "puis sur Soumettre à la libération. Avec une politique d'approbation, elle attend un approbateur ; sans politique, elle est libérée aussitôt.",
+          "see": "La révision est libérée aussitôt, ou attend un approbateur."
+        }
+      ],
+      "after": "La nouvelle révision remplace la précédente. Un ordre reste lié aux versions avec lesquelles il a été planifié.",
+      "tips": [
+        "Les plans et les spécifications sont liés depuis le Drive. Chaque lien reste sur la version à laquelle il a été fait et vous prévient quand une plus récente existe.",
+        "Une fois un produit libéré, vos paramètres peuvent exiger une modification technique approuvée avant une nouvelle révision."
+      ],
+      "related": [
+        "ask-for-an-engineering-change",
+        "make-a-bill-of-materials"
+      ]
+    },
+    {
+      "slug": "ask-for-an-engineering-change",
+      "title": "Demander une modification de la conception d'un produit",
+      "summary": "Écrivez ce qui doit changer et pourquoi, faites-le décider, puis réalisez-le par une nouvelle révision.",
+      "page": "/manufacturing/changes",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvelle demande de modification",
+          "rest": "dans Modifications techniques et choisissez le produit concerné.",
+          "see": "Le formulaire de demande de modification s'ouvre."
+        },
+        {
+          "lead": "Dites ce qui change,",
+          "rest": "pourquoi, ce que cela touche, sa priorité et le jour à partir duquel elle est voulue.",
+          "see": "La demande affiche ce qui change, pourquoi et ce que cela touche."
+        },
+        {
+          "lead": "Appuyez sur Soumettre pour décision.",
+          "rest": "Elle est approuvée ou rejetée, selon votre politique d'approbation si vous en avez une.",
+          "see": "La modification apparaît approuvée ou rejetée, ou attend dans Approbations."
+        },
+        {
+          "lead": "Réalisez-la.",
+          "rest": "Une modification qui ne touche que les plans se marque terminée avec Marquer comme terminé ; toute autre est réalisée par la révision qui la nomme.",
+          "see": "Une modification limitée aux plans apparaît terminée. Toute autre apparaît réalisée par sa révision."
+        }
+      ],
+      "tips": [
+        "Celui qui l'a demandée, ou un administrateur, peut l'annuler avec Annuler.",
+        "Le motif et ce que la modification touche peuvent être mis en forme, et peuvent @mentionner un collègue ou un enregistrement. Voir Écrire une note dans le guide de la Boîte de réception."
+      ],
+      "related": [
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "make-a-production-order",
+      "title": "Créer un ordre de fabrication, le planifier et le lancer",
+      "summary": "Dites quoi fabriquer, en quelle quantité et pour quand. La planification calcule les ordres de travail, les matières et les dates ; le lancement confie l'ordre à l'atelier.",
+      "page": "/manufacturing/production-orders",
+      "before": [
+        "Le produit doit avoir une nomenclature en vigueur, et une gamme pour tout ce qui est fabriqué."
+      ],
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvel ordre de fabrication",
+          "rest": "dans Ordres de fabrication.",
+          "see": "Le formulaire de l'ordre s'ouvre."
+        },
+        {
+          "lead": "Dites à quoi il sert :",
+          "rest": "le livrable d'un projet, une ligne de commande client, ou rien de particulier. À partir d'un livrable ou d'une commande, le produit, la quantité et la date se remplissent.",
+          "see": "À partir d'un livrable ou d'une commande, le produit, la quantité et la date se remplissent."
+        },
+        {
+          "lead": "Vérifiez la quantité, le jour où il est nécessaire et l'usine,",
+          "rest": "puis appuyez sur Ajouter l'ordre de fabrication. Il démarre en brouillon.",
+          "see": "L'ordre est listé en brouillon."
+        },
+        {
+          "lead": "Appuyez sur Planifier.",
+          "rest": "Cela crée un ordre de travail pour le produit et pour chaque sous-ensemble que le stock ne peut pas couvrir, réserve le stock libre dont il a besoin et calcule les dates.",
+          "see": "Des ordres de travail apparaissent pour le produit et chaque sous-ensemble que le stock ne peut pas couvrir, avec les dates."
+        },
+        {
+          "lead": "Lisez À propos du plan.",
+          "rest": "Il vous dit si l'ordre se terminera en retard ou si des matières manquent.",
+          "see": "À propos du plan dit si l'ordre se terminera en retard ou si des matières manquent."
+        },
+        {
+          "lead": "Appuyez sur Lancer à l'atelier",
+          "rest": "quand il est prêt. Ses ordres de travail apparaissent dans l'atelier.",
+          "see": "L'ordre apparaît lancé, et ses ordres de travail apparaissent dans l'atelier."
+        }
+      ],
+      "tips": [
+        "Modifier la quantité, la date ou l'usine d'un ordre planifié le planifie de nouveau. Choisissez Replanifier dans Actions pour prendre une nomenclature ou une gamme plus récente.",
+        "Choisissez Demander ce qui manque dans Actions pour créer un brouillon de demande d'achat pour les matières manquantes."
+      ],
+      "related": [
+        "check-a-delivery-date",
+        "schedule-the-work",
+        "do-the-work-on-the-floor"
+      ]
+    },
+    {
+      "slug": "check-a-delivery-date",
+      "title": "Vérifier si vous pouvez livrer à une date",
+      "summary": "Demandez si une quantité peut être fabriquée pour un jour donné, sans rien réserver, et voyez ce qui en décide.",
+      "page": "/manufacturing/planning",
+      "steps": [
+        {
+          "lead": "Ouvrez Calcul des besoins",
+          "rest": "et allez dans Pouvons-nous livrer ?",
+          "see": "Calcul des besoins s'ouvre sur Pouvons-nous livrer ?"
+        },
+        {
+          "lead": "Choisissez le produit,",
+          "rest": "la quantité et le jour, et l'usine si vous en voulez une.",
+          "see": "Le formulaire affiche votre produit, votre quantité et votre jour."
+        },
+        {
+          "lead": "Appuyez sur Vérifier la date.",
+          "rest": "Vous obtenez oui ou non, le jour où ce serait terminé et le dernier jour où le travail doit commencer.",
+          "see": "La réponse est oui ou non, avec le jour où ce serait terminé et le dernier jour où le travail doit commencer."
+        },
+        {
+          "lead": "Lisez les facteurs :",
+          "rest": "matières, fournisseurs, capacité, maintenance, effectifs et gammes. Chacun dit ce qui retient la date.",
+          "see": "Chaque facteur dit ce qui retient la date."
+        }
+      ],
+      "tips": [
+        "Manques liste ce qui manque encore aux ordres de travail en cours. Appuyez sur Créer toutes les demandes d'achat pour le demander en brouillon, ou sur Créer une demande d'achat sur une seule ligne.",
+        "À fabriquer liste les articles au point de commande ou en dessous. Fabriquer démarre un ordre de fabrication pour eux.",
+        "Capacité montre le travail qui attend à chaque poste de charge, semaine par semaine, face à ce qu'il peut faire."
+      ],
+      "related": [
+        "make-a-production-order"
+      ]
+    },
+    {
+      "slug": "schedule-the-work",
+      "title": "Planifier le travail et le déplacer sur le tableau",
+      "summary": "Placez chaque opération sur une machine et sur un créneau, et déplacez le travail en le faisant glisser. Un déplacement qui enfreint une règle est refusé, avec la raison.",
+      "page": "/manufacturing/schedule",
+      "steps": [
+        {
+          "lead": "Appuyez sur Lancer la planification",
+          "rest": "dans Planification. Chaque opération est placée sur une machine et reçoit des personnes, la plus urgente d'abord. Essayer la planification montre le résultat sans le conserver.",
+          "see": "Chaque opération est placée sur une machine et reçoit des personnes. Essayer la planification montre le résultat sans le conserver."
+        },
+        {
+          "lead": "Regardez le Tableau",
+          "rest": "par machine, poste de charge, personne, ligne ou ordre, en chronologie, en calendrier ou en kanban.",
+          "see": "Le tableau affiche la vue que vous avez choisie."
+        },
+        {
+          "lead": "Faites glisser une barre vers un nouveau créneau",
+          "rest": "pour la déplacer. Si elle ne peut pas aller là, on vous dit pourquoi, et vous pouvez choisir Le déplacer et replanifier le reste autour.",
+          "see": "La barre se déplace. Si elle ne peut pas aller là, la raison s'affiche, et Le déplacer et replanifier le reste autour est proposé."
+        },
+        {
+          "lead": "Ouvrez À traiter",
+          "rest": "pour ce qui n'est pas encore planifié. Planifier l'ordre le place.",
+          "see": "Ce qui n'est pas encore planifié est listé."
+        },
+        {
+          "lead": "Ouvrez Goulots d'étranglement",
+          "rest": "pour voir quels postes de charge ont plus de travail qu'ils ne peuvent en faire.",
+          "see": "Les postes de charge qui ont plus de travail qu'ils ne peuvent en faire sont listés."
+        }
+      ],
+      "tips": [
+        "Une opération déplacée reste là où vous l'avez mise au prochain passage de la planification.",
+        "Scénarios répond aux « et si », comme une machine à l'arrêt ou des livraisons en retard, sur une copie du plan. Appuyez sur Nouveau scénario.",
+        "Demandez une maintenance sur une machine et ses pannes retirent son temps de la planification."
+      ],
+      "related": [
+        "make-a-production-order",
+        "add-a-machine"
+      ]
+    },
+    {
+      "slug": "do-the-work-on-the-floor",
+      "title": "Démarrer, déclarer et terminer une opération",
+      "summary": "Les opérateurs ouvrent leur travail, le démarrent, déclarent les unités bonnes et défectueuses, puis le terminent. Les matières et les produits finis bougent en stock au fur et à mesure.",
+      "page": "/manufacturing/shop-floor/work",
+      "steps": [
+        {
+          "lead": "Ouvrez Mon travail",
+          "rest": "pour voir les travaux qui vous sont confiés, ceux en cours d'abord. Ou scannez l'étiquette d'un ordre de travail.",
+          "see": "Vos travaux sont listés, ceux en cours d'abord."
+        },
+        {
+          "lead": "Ouvrez l'opération.",
+          "rest": "Vous voyez les quantités, les matières, les consignes, les notes de sécurité, les plans et la machine.",
+          "see": "L'opération affiche ses quantités, ses matières, ses consignes, ses notes de sécurité, ses plans et sa machine."
+        },
+        {
+          "lead": "Sortez les matières",
+          "rest": "prélevées à cette étape, si elles ne sont pas encore sorties. Rendez ce que vous n'utilisez pas ; Passez en perte ce qui est abîmé.",
+          "see": "Les matières apparaissent sorties, rendues ou passées en perte."
+        },
+        {
+          "lead": "Appuyez sur Démarrer.",
+          "rest": "La machine apparaît en marche et votre temps commence.",
+          "see": "La machine apparaît en marche et votre temps commence."
+        },
+        {
+          "lead": "Déclarez les unités bonnes et défectueuses",
+          "rest": "au fur et à mesure, avec une cause pour les défectueuses. Sur la dernière opération, les unités bonnes sont reçues en stock.",
+          "see": "Les compteurs d'unités bonnes et défectueuses augmentent. Sur la dernière opération, les unités bonnes sont reçues en stock."
+        },
+        {
+          "lead": "Appuyez sur Terminer",
+          "rest": "quand vous avez fini. Si vous avez fait moins que demandé, dites pourquoi.",
+          "see": "L'opération apparaît terminée. Si vous avez fait moins que demandé, la raison vous est demandée."
+        }
+      ],
+      "after": "Quand toutes les opérations sont faites, l'ordre de travail est terminé, et l'ordre de fabrication suit quand tous ses ordres de travail sont faits.",
+      "tips": [
+        "Appuyez sur Pause quand vous vous arrêtez un moment, et sur Reprendre pour continuer.",
+        "Rejoindre cette opération vous ajoute à un travail déjà en cours, pour que votre temps soit compté.",
+        "L'écran continue de fonctionner sans connexion et envoie ce que vous avez fait quand vous êtes de nouveau en ligne."
+      ],
+      "related": [
+        "report-a-problem-on-the-floor",
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "report-a-problem-on-the-floor",
+      "title": "Signaler un arrêt ou un défaut depuis l'atelier",
+      "summary": "Dites ce qui a arrêté le travail et pourquoi, pour que la machine et les chiffres de temps d'arrêt soient justes, et clôturez-le quand c'est fini.",
+      "page": "/manufacturing/shop-floor/work",
+      "steps": [
+        {
+          "lead": "Appuyez sur Signaler un problème",
+          "rest": "sur l'opération.",
+          "see": "Le formulaire de signalement s'ouvre."
+        },
+        {
+          "lead": "Choisissez ce qui ne va pas",
+          "rest": "et précisez si vous le souhaitez. L'opération se met en pause et la machine passe à l'état que donne la cause.",
+          "see": "L'opération se met en pause et la machine passe à l'état que donne la cause."
+        },
+        {
+          "lead": "Appuyez sur Le problème est résolu",
+          "rest": "quand c'est réparé. La machine est de nouveau disponible et les minutes comptent comme temps d'arrêt.",
+          "see": "La machine est de nouveau disponible, et les minutes comptent comme temps d'arrêt."
+        },
+        {
+          "lead": "Appuyez sur Reprendre",
+          "rest": "pour continuer l'opération.",
+          "see": "L'opération repart."
+        }
+      ],
+      "tips": [
+        "Appuyez sur Signaler un défaut pour une anomalie dans ce que vous fabriquez. Cela peut créer un rapport de non-conformité.",
+        "Votre organisation tient sa propre liste de causes d'arrêts, de pauses et de rebuts dans Atelier, sous Causes."
+      ],
+      "related": [
+        "do-the-work-on-the-floor",
+        "deal-with-a-non-conformance"
+      ]
+    },
+    {
+      "slug": "inspect-what-you-make",
+      "title": "Configurer une inspection et noter le résultat",
+      "summary": "Dites ce qui est contrôlé et sur quelle part d'un lot, et notez chaque mesure. L'inspection est réussie ou échoue selon ses propres règles.",
+      "page": "/manufacturing/quality",
+      "steps": [
+        {
+          "lead": "Ouvrez Plans et appuyez sur Nouveau plan.",
+          "rest": "Choisissez l'article et le type : à la réception, en cours de fabrication ou final.",
+          "see": "Le formulaire du plan s'ouvre avec l'article et le type."
+        },
+        {
+          "lead": "Fixez la part échantillonnée",
+          "rest": "(toutes les unités, un nombre fixe, ou une partie du lot) et le nombre d'unités défectueuses admis.",
+          "see": "L'échantillonnage et les défauts admis s'affichent."
+        },
+        {
+          "lead": "Appuyez sur Ajouter un contrôle",
+          "rest": "pour chaque chose mesurée ou validée. Marquez un contrôle comme critique si un seul échec doit faire échouer le lot.",
+          "see": "Chaque contrôle est listé, et un contrôle critique est marqué."
+        },
+        {
+          "lead": "Ouvrez l'inspection",
+          "rest": "quand elle est créée : terminer une opération la crée, ou appuyez sur Inspecter pour des marchandises reçues.",
+          "see": "L'inspection s'ouvre avec ses unités à mesurer."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer le résultat",
+          "rest": "avec une mesure pour chaque contrôle sur chaque unité échantillonnée. Elle est réussie ou échoue, avec les raisons en toutes lettres.",
+          "see": "Elle est réussie ou échoue, avec les raisons en toutes lettres."
+        }
+      ],
+      "after": "Tant qu'une inspection en cours de fabrication attend ou a échoué, l'opération suivante ne peut pas démarrer. Tant qu'une inspection finale attend, les produits finis ne sont pas reçus.",
+      "tips": [
+        "Laisser passer (dérogation) permet à un lot de continuer sans avoir réussi. La raison est conservée.",
+        "Traçabilité montre ce qui est entré dans un produit, ou où un lot est allé. Choisissez le sens, puis appuyez sur Tracer."
+      ],
+      "related": [
+        "deal-with-a-non-conformance",
+        "release-held-output"
+      ]
+    },
+    {
+      "slug": "deal-with-a-non-conformance",
+      "title": "Traiter une inspection échouée",
+      "summary": "Décidez ce qu'il advient de ce qui a échoué, corrigez-le, et clôturez le rapport une fois ses actions vérifiées.",
+      "page": "/manufacturing/quality",
+      "steps": [
+        {
+          "lead": "Ouvrez le rapport",
+          "rest": "sous Rapports. Une inspection échouée en ouvre un ; Créer un rapport en ouvre un à la main.",
+          "see": "Le rapport s'ouvre."
+        },
+        {
+          "lead": "Appuyez sur Décider quoi faire :",
+          "rest": "l'accepter tel quel, le retravailler ou le réparer, mettre une quantité au rebut, ou le retourner au fournisseur.",
+          "see": "La décision s'affiche sur le rapport."
+        },
+        {
+          "lead": "Appuyez sur C'est corrigé : réinspecter",
+          "rest": "après une reprise. Une réussite libère ce qui était bloqué ; un échec rouvre le rapport pour une nouvelle décision.",
+          "see": "Une réussite libère ce qui était bloqué. Un échec rouvre le rapport pour une nouvelle décision."
+        },
+        {
+          "lead": "Appuyez sur Ajouter une action",
+          "rest": "pour chaque chose qui empêchera que cela se reproduise, avec un responsable et une échéance.",
+          "see": "Chaque action s'affiche avec son responsable et son échéance."
+        },
+        {
+          "lead": "Vérifiez chaque action",
+          "rest": "une fois qu'elle est marquée faite. Quelqu'un d'autre que la personne qui l'a faite la vérifie.",
+          "see": "Chaque action apparaît vérifiée, par quelqu'un d'autre que la personne qui l'a faite."
+        },
+        {
+          "lead": "Appuyez sur Clôturer le rapport.",
+          "rest": "Vos paramètres peuvent d'abord demander une cause première.",
+          "see": "Le rapport apparaît clôturé. Une cause première peut être demandée d'abord."
+        }
+      ],
+      "tips": [
+        "Retourner au fournisseur crée un brouillon de retour dans Achats, et le lot reste bloqué."
+      ],
+      "related": [
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "release-held-output",
+      "title": "Libérer les produits finis qui attendent la qualité",
+      "summary": "Quand vos paramètres retiennent la production, libérez-la à la vente ou rejetez-la et mettez-la au rebut, en tout ou en partie.",
+      "page": "/manufacturing/output-holds",
+      "before": [
+        "Cela ne s'applique que si vos paramètres d'atelier disent que la production attend la libération de la qualité."
+      ],
+      "steps": [
+        {
+          "lead": "Ouvrez Production en attente de libération.",
+          "rest": "Chaque ligne indique ce qu'un ordre de travail a produit et ce qui attend encore.",
+          "see": "Chaque ligne montre ce qu'un ordre de travail a produit et ce qui attend encore."
+        },
+        {
+          "lead": "Choisissez Libérer pour la vente",
+          "rest": "et dites combien. Les unités passent dans le stock que vous pouvez vendre, au coût qu'elles portent.",
+          "see": "Les unités passent dans le stock que vous pouvez vendre, au coût qu'elles portent."
+        },
+        {
+          "lead": "Ou choisissez Rejeter,",
+          "rest": "dites combien et pourquoi, puis appuyez sur Rejeter et mettre au rebut. Les unités sont mises au rebut à leur coût.",
+          "see": "Les unités sont mises au rebut à leur coût."
+        }
+      ],
+      "related": [
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "run-a-manufacturing-project",
+      "title": "Mener un projet de fabrication",
+      "summary": "Planifiez un gros travail avec des phases, des livrables et des tâches, faites-le approuver et suivez-le jusqu'à la clôture.",
+      "page": "/manufacturing/projects",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouveau projet",
+          "rest": "et indiquez son type, son client, son responsable, son usine, ses dates, sa priorité et son budget.",
+          "see": "Le projet est créé avec son type, son client, son responsable, son usine, ses dates, sa priorité et son budget."
+        },
+        {
+          "lead": "Ouvrez Plan",
+          "rest": "et appuyez sur Ajouter les phases standard, ou Ajouter une phase. Ajoutez des jalons et des livrables.",
+          "see": "Les phases, les jalons et les livrables s'affichent dans Plan."
+        },
+        {
+          "lead": "Ouvrez Tâches et appuyez sur Ajouter une tâche.",
+          "rest": "Donnez ses dates, son effort, qui la fait et où. Ajoutez une sous-tâche pour la détailler ; la tâche parente les additionne.",
+          "see": "La tâche s'affiche avec ses dates, son effort et son responsable. Une tâche parente additionne ses sous-tâches."
+        },
+        {
+          "lead": "Ajoutez des dépendances",
+          "rest": "sur une tâche, pour qu'elle attende ce qui la précède.",
+          "see": "La tâche attend ce qui la précède."
+        },
+        {
+          "lead": "Appuyez sur Envoyer pour approbation.",
+          "rest": "Sans politique d'approbation, il est approuvé aussitôt. Ce qui manque encore s'affiche sous l'en-tête.",
+          "see": "Le projet apparaît approuvé, ou en attente. Ce qui manque encore s'affiche sous l'en-tête."
+        },
+        {
+          "lead": "Créez des ordres de fabrication",
+          "rest": "à partir de ses livrables, puis faites avancer le projet au fil du travail : planifié, en production, revue qualité, terminé et clôturé.",
+          "see": "Le projet passe par ses étapes au fil du travail."
+        }
+      ],
+      "after": "Après l'approbation, le budget, les dates et la production ne changent plus que par une modification de projet approuvée.",
+      "tips": [
+        "Chemin critique, dans Actions, montre quelles tâches retardent la date de fin. Quel effet ? montre l'effet d'un retard.",
+        "Chaque projet est aussi une valeur de la dimension Projet de votre grand livre, ce qui permet de lire ses coûts dans Finances."
+      ],
+      "related": [
+        "keep-track-of-project-risks",
+        "see-what-a-job-cost"
+      ]
+    },
+    {
+      "slug": "keep-track-of-project-risks",
+      "title": "Enregistrer un risque de projet ou demander une modification de projet",
+      "summary": "Gardez ce qui pourrait mal tourner là où tout le monde le voit, et changez le périmètre, le coût ou les dates d'un projet une fois approuvé.",
+      "page": "/manufacturing/risks",
+      "steps": [
+        {
+          "lead": "Ouvrez l'onglet Risques du projet",
+          "rest": "et appuyez sur En enregistrer un. Donnez son type, sa probabilité et son impact de 1 à 5 ; le score est le produit des deux.",
+          "see": "Le risque s'affiche avec son score, probabilité fois impact."
+        },
+        {
+          "lead": "Faites-le avancer",
+          "rest": "depuis le Registre des risques : Commencer à atténuer, L'accepter, C'est arrivé, ou Clôturer.",
+          "see": "Le risque affiche son nouvel état."
+        },
+        {
+          "lead": "Ouvrez l'onglet Modifications du projet",
+          "rest": "et appuyez sur Demander une modification. Dites ce qu'elle déplace : la date, le budget ou la quantité d'un livrable.",
+          "see": "La demande de modification s'ouvre."
+        },
+        {
+          "lead": "Appuyez sur Envoyer pour décision.",
+          "rest": "Une fois approuvée, appuyez sur Appliquer au projet. La version du projet monte et l'ancienne est conservée.",
+          "see": "La modification attend une décision. Une fois approuvée, la version du projet monte et l'ancienne est conservée."
+        }
+      ],
+      "tips": [
+        "Le niveau de risque du projet est celui de son pire risque, incident ou dépendance en cours.",
+        "Modifications de projet liste toutes les modifications de vos projets et où en est chacune."
+      ],
+      "related": [
+        "run-a-manufacturing-project"
+      ]
+    },
+    {
+      "slug": "see-what-a-job-cost",
+      "title": "Voir ce qu'un travail a coûté, et ce qu'il a rapporté",
+      "summary": "Lisez le coût d'un ordre de travail d'après ce qui s'est vraiment passé, comparez-le à ce qu'il aurait dû coûter, et voyez le bénéfice par projet, produit ou client.",
+      "page": "/manufacturing/costing",
+      "steps": [
+        {
+          "lead": "Ouvrez l'onglet Coûts d'un ordre de travail.",
+          "rest": "Les matières, la main-d'œuvre, le temps machine, les frais généraux et le travail sous-traité sont comparés à ce qu'ils auraient dû coûter.",
+          "see": "Les matières, la main-d'œuvre, le temps machine, les frais généraux et le travail sous-traité sont comparés à ce qu'ils auraient dû coûter."
+        },
+        {
+          "lead": "Appuyez sur Appliquer la main-d'œuvre et le temps machine maintenant",
+          "rest": "si vous voulez mettre le coût à jour avant qu'il le soit tout seul.",
+          "see": "Le coût est mis à jour aussitôt."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer un coût",
+          "rest": "sous Coûts enregistrés dans Coûts et bénéfices, pour l'énergie, la maintenance, les reprises et d'autres coûts rattachés à un ordre de travail, à un ordre ou à un projet.",
+          "see": "Le coût s'affiche sur l'ordre de travail, l'ordre ou le projet."
+        },
+        {
+          "lead": "Ouvrez Écarts",
+          "rest": "pour les ordres de travail terminés sur une période, et Projets pour le budget, l'engagé, le réel et le prévisionnel de chaque projet.",
+          "see": "Les ordres de travail terminés sur la période s'affichent, chacun face à son standard."
+        },
+        {
+          "lead": "Ouvrez Bénéfices",
+          "rest": "et choisissez comment les regrouper : par projet, produit, client, ordre, service ou usine.",
+          "see": "Le bénéfice s'affiche regroupé comme vous l'avez choisi."
+        }
+      ],
+      "tips": [
+        "Les travaux en cours sont tenus dans la comptabilité au fil du travail, et soldés à la réception des produits.",
+        "Sur un projet, Fixer le budget par type fixe un budget pour chaque type de coût."
+      ],
+      "related": [
+        "run-a-manufacturing-project"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Ausgehende Webhooks, mit den letzten Zustellungen, Wiederholungen, einem pausierten Endpunkt und dem maskierten Signaturschlüssel.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Hauptgeschäft" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Einstellungen suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "9" }] },
+    { "label": "Verwaltung", "items": [{ "label": "Organisation" }, { "label": "Benutzer und Rollen" }, { "label": "Integrationen" }, { "label": "Ausgehende Webhooks", "active": true }, { "label": "API-Schlüssel" }, { "label": "Single Sign-on" }] }
+  ],
+  "title": "Ausgehende Webhooks",
+  "subtitle": "Ereignisse an Ihre Systeme, signiert, wiederholt und protokolliert.",
+  "actions": [{ "label": "Testereignis senden" }, { "label": "Neuer Endpunkt", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "Endpunkte", "columns": [{ "label": "Endpunkt" }, { "label": "Ereignisse" }, { "label": "Status" }], "rows": [
+        ["https://ops.brightharbour.example/hooks", "invoice.paid, invoice.sent", { "pill": "good", "text": "Stellt zu" }],
+        ["https://stock.brightharbour.example/in", "stock.moved", { "pill": "bad", "text": "Pausiert nach Fehlern" }]
+      ] },
+      { "type": "kv", "title": "Signatur", "items": [
+        { "label": "Signaturschlüssel", "value": "whsec_••••9c41" },
+        { "label": "Signatur", "value": "HMAC-SHA256" },
+        { "label": "Wiederholungen", "value": "Ja, danach Pause nach Fehlern" }
+      ] }
+    ] },
+    { "type": "table", "title": "Letzte Zustellungen", "columns": [{ "label": "Zeit" }, { "label": "Ereignis" }, { "label": "Antwort" }, { "label": "Versuche", "numeric": true }, { "label": "Ergebnis" }], "rows": [
+      ["09:42", "invoice.paid · INV-0412", "200", "1", { "pill": "good", "text": "Zugestellt" }],
+      ["09:30", "invoice.sent · INV-0413", "200", "2", { "pill": "good", "text": "Zugestellt nach Wiederholung" }],
+      ["08:55", "stock.moved · WB-0097", "503", "6", { "pill": "bad", "text": "Fehlgeschlagen · Erneut senden" }],
+      ["08:51", "stock.moved · WB-0096", "503", "6", { "pill": "bad", "text": "Fehlgeschlagen · Erneut senden" }]
+    ] },
+    { "type": "attention", "title": "Wartet auf Sie", "items": [
+      {
+        "tone": "warn",
+        "icon": "alert",
+        "title": "Der Bestands-Endpunkt ist pausiert",
+        "body": "Er ist sechsmal hintereinander fehlgeschlagen. Beheben Sie den Fehler und senden Sie dann die fehlgeschlagenen Zustellungen aus dem Protokoll erneut.",
+        "action": "Fortsetzen und erneut senden"
+      }
+    ] }
+  ]
+}

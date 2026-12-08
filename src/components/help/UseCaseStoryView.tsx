@@ -7,9 +7,19 @@ import type { Industry, SiteStory } from '@/content/use-cases';
 type Kind = Industry | 'any';
 type Labels = HelpHome['useCases'];
 
-/** The site has no reader: the story's own words, with what would be theirs said as "your …". */
-const GENERAL: Record<string, string> = { name: 'your business', places: 'your places', currency: 'your currency', country: 'your country' };
-export const general = (text: string) => text.replace(/\{(\w+)\}/g, (_, key: string) => GENERAL[key] ?? '');
+type Words = Labels['general'];
+
+/** The first letter of a string in capitals, whatever its script ("votre" → "Votre", "état" → "État"). */
+const capitalise = (text: string) => text.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+
+/**
+ * The site has no reader: the story's own words, with what would be theirs said as "your …" in the page's language
+ * (help.json useCases.general). A string that opens with a placeholder opens with a capital.
+ */
+export function general(text: string, words: Words): string {
+  const out = text.replace(/\{(\w+)\}/g, (_, key: string) => (Object.hasOwn(words, key) ? words[key as keyof Words] : ''));
+  return /^\{\w+\}/.test(text) ? capitalise(out) : out;
+}
 
 /** The kinds of business a story says something of its own for, "any" first. */
 export function kindsOf(story: SiteStory): Kind[] {
@@ -39,22 +49,22 @@ export function UseCaseStoryView({ story, labels, heading }: { story: SiteStory;
 
   return (
     <div className="rounded-xl border border-line bg-raised p-5 shadow-sm">
-      <H className={heading === 'h3' ? 'text-xl font-bold' : 'text-lg font-bold'}>{general(story.title)}</H>
+      <H className={heading === 'h3' ? 'text-xl font-bold' : 'text-lg font-bold'}>{general(story.title, labels.general)}</H>
       <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="grid content-start gap-4">
           {story.rule && (
             <div>
               <p className="text-[13px] font-semibold text-muted">{labels.rule}</p>
-              <p className="mt-1">{general(story.rule)}</p>
+              <p className="mt-1">{general(story.rule, labels.general)}</p>
             </div>
           )}
           <div>
             <p className="text-[13px] font-semibold text-muted">{labels.why}</p>
-            <p className="mt-1">{general(story.why)}</p>
+            <p className="mt-1">{general(story.why, labels.general)}</p>
           </div>
           <div>
             <p className="text-[13px] font-semibold text-muted">{labels.steps}</p>
-            <ol className="mt-2 grid list-decimal gap-1.5 ps-6">{story.steps.map((s) => <li key={s}>{general(s)}</li>)}</ol>
+            <ol className="mt-2 grid list-decimal gap-1.5 ps-6">{story.steps.map((s) => <li key={s}>{general(s, labels.general)}</li>)}</ol>
           </div>
         </div>
         {story.countries && story.countries.length > 0 && (
@@ -64,7 +74,7 @@ export function UseCaseStoryView({ story, labels, heading }: { story: SiteStory;
               {story.countries.map((c) => (
                 <li key={c.country} className="rounded-lg border border-line p-3 text-sm">
                   <span className="font-semibold">{c.role}</span>
-                  <span className="block">{general(c.says)}</span>
+                  <span className="block">{general(c.says, labels.general)}</span>
                   <span className="block text-muted">{labels.status[c.status]}</span>
                 </li>
               ))}
@@ -98,15 +108,15 @@ export function UseCaseStoryView({ story, labels, heading }: { story: SiteStory;
         <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${kind}`} className="mt-4 grid gap-4">
           <div>
             <p className={sub}>{labels.forYou}</p>
-            <p className="mt-1">{general(story.forYou[kind] ?? story.forYou.any!)}</p>
+            <p className="mt-1">{general(story.forYou[kind] ?? story.forYou.any!, labels.general)}</p>
           </div>
           <div>
             <p className={sub}>{labels.likeYours}</p>
             <ul className="mt-2 grid gap-2">
               {scenariosFor(story, kind).map((s) => (
                 <li key={s.text} className="rounded-lg border border-line p-3">
-                  {s.text}
-                  <span className="mt-1 block text-xs font-semibold text-muted">{s.example}</span>
+                  {general(s.text, labels.general)}
+                  <span className="mt-1 block text-xs font-semibold text-muted">{general(s.example, labels.general)}</span>
                 </li>
               ))}
             </ul>

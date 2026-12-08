@@ -1,0 +1,50 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Uma ordem de serviço no chão de fábrica com uma máquina quebrada, mostrando cada operação, quem está nela e o custo até agora.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Fábrica principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar ordens, produtos, máquinas…",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "6" }] },
+    { "label": "Produzir", "items": [{ "label": "Ordens de produção" }, { "label": "Ordens de serviço", "active": true }, { "label": "Programação" }, { "label": "Chão de fábrica" }, { "label": "Listas de materiais" }, { "label": "Roteiros" }, { "label": "Qualidade" }] }
+  ],
+  "title": "Ordem de serviço WO-2026-0148",
+  "subtitle": "Óleo de amendoim 1 L × 2.400 · para PRO-2026-0061 · Linha de envase 1 · necessário até 23 out.",
+  "actions": [{ "label": "Imprimir etiqueta" }, { "label": "Concluir ordem de serviço", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "attention", "title": "A operação 20 está parada", "items": [
+      { "tone": "bad", "icon": "alert", "title": "A envasadora FL-01 quebrou às 07:40", "body": "A tampagem alcançou o que foi envasado, e as operações 30 a 50 esperam a envasadora voltar. Neste ritmo, a ordem termina em 24 out., um dia depois do necessário.", "action": "Abrir o serviço de manutenção" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Produzido", "items": [
+        { "label": "Garrafas boas", "value": { "strong": "1.560 de 2.400" } },
+        { "label": "Perdidas", "value": "18" },
+        { "label": "Entrada no estoque", "value": "0" }
+      ] },
+      { "type": "kv", "title": "Planejado com", "items": [
+        { "label": "Lista de materiais", "value": "BOM-0012 v3" },
+        { "label": "Roteiro", "value": "RT-0007 v2 · 5 operações" },
+        { "label": "Planejado", "value": "19 a 24 out." }
+      ] },
+      { "type": "kv", "title": "Custo até agora", "items": [
+        { "label": "Pelo realizado", "value": { "money": 3180000 } },
+        { "label": "Previsto no padrão", "value": { "money": 4620000 } }
+      ] }
+    ] },
+    { "type": "table", "title": "Operações: o chão de fábrica informa aqui", "columns": [{ "label": "Nº" }, { "label": "Operação" }, { "label": "Centro, máquina" }, { "label": "Padrão", "numeric": true }, { "label": "Apontado", "numeric": true }, { "label": "Quem" }, { "label": "Situação" }], "rows": [
+      ["10", "Preparar e filtrar o óleo", "Tanque de mistura 1", "40 min", "38 min", "Ronke, Hauwa", { "pill": "good", "text": "Concluída" }],
+      ["20", "Envasar garrafas", "Linha de envase 1 · Envasadora FL-01", "300 min", "212 min", "Chidi", { "pill": "bad", "text": "Parada" }],
+      ["30", "Tampar e selar", "Linha de envase 1 · Tampadora CP-01", "300 min", "172 min", "Musa", { "pill": "warn", "text": "Espera a 20" }],
+      ["40", "Rotular e datar", "Rotulagem · Rotuladora LB-01", "240 min", "0 min", "Sem responsável", { "pill": "warn", "text": "Máquina em manutenção" }],
+      ["50", "Embalar em caixas de 12", "Embalagem · PK-01", "180 min", "0 min", "Hauwa + 2", { "pill": "neutral", "text": "Pendente" }]
+    ] },
+    { "type": "kv", "title": "Qualidade exigida", "items": [
+      { "label": "Peso de envase", "value": "910 g ± 5 g" },
+      { "label": "Inspeção 1", "value": { "pill": "good", "text": "Aprovada" } },
+      { "label": "Inspeção 2", "value": { "pill": "neutral", "text": "Pendente" } }
+    ] }
+  ]
+}

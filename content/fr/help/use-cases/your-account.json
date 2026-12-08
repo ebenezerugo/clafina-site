@@ -1,0 +1,373 @@
+{
+  "kind": "help-use-cases",
+  "module": "your-account",
+  "sources": [
+    "content/en/help/guides/your-account.json (password, two-step sign-in, devices, leave or close, notifications, appearance, expenses, timesheet, leave, HR record, link my chat)",
+    "content/en/help/guides/projects.json (timesheets and approvals)",
+    "content/en/help/catalogue.json (page descriptions for My tasks and My connected agents, which have no guide article)",
+    "No country rule is stated."
+  ],
+  "story": {
+    "question": "Que contient Votre compte ?",
+    "title": "Vos pages à vous : votre journée, votre argent, votre connexion et l'aspect de l'application pour vous",
+    "rule": "Ce que vous faites pour une entreprise et ce qu'elle vous doit devraient être faciles à voir pour vous, et votre connexion ne devrait dépendre que de vous.",
+    "why": "Votre compte rassemble ce qui est à vous dans Clafina : votre fiche de salarié, vos congés et bulletins de paie, l'argent que vous avez dépensé pour l'entreprise, vos heures et vos tâches, et la façon dont vous vous connectez, ce qui vous parvient et l'aspect de l'application. Tout cela vous suit, quelle que soit l'organisation où vous êtes.",
+    "steps": [
+      "Vous ouvrez votre profil pour voir votre fiche, vos congés et vos bulletins de paie.",
+      "Vous remplissez votre feuille de temps et vos notes de frais, et vous les envoyez pour approbation.",
+      "Vous choisissez ce qui vous parvient, et comment, ainsi que l'aspect de l'application.",
+      "Vous veillez sur votre connexion : mot de passe, connexion en deux étapes et où vous êtes connecté."
+    ],
+    "forYou": {
+      "any": "Les collaborateurs de {name} peuvent faire une note de frais, demander un congé et saisir leurs heures sans demander à quelqu'un de le faire pour eux.",
+      "retail": "Le personnel de la boutique voit ses bulletins de paie et demande ses congés depuis son téléphone.",
+      "restaurant": "Le personnel voit ses bulletins de paie et demande ses congés sans attendre un responsable.",
+      "construction": "Le personnel de chantier saisit ses heures par projet et se fait rembourser ce qu'il a dépensé en matériaux.",
+      "services": "Les consultants saisissent leurs heures pour chaque client et se font rembourser leurs frais de déplacement.",
+      "healthcare": "Le personnel de la clinique voit ses bulletins de paie et demande ses congés.",
+      "education": "Les enseignants voient leurs bulletins de paie, demandent leurs congés et se font rembourser les frais de sorties."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Activer la connexion en deux étapes, pour qu'un code soit envoyé par e-mail après votre mot de passe.", "example": "Toute entreprise · Lagos" },
+      { "for": "any", "text": "Désactiver les notifications que vous ne lisez jamais, et garder celles qui vous demandent d'agir.", "example": "Responsable · Nairobi" },
+      { "for": "any", "text": "Passer au mode sombre et à une liste compacte, et les retrouver sur chaque appareil.", "example": "Comptable · Accra" },
+      { "for": "construction", "text": "Se faire rembourser le coût des matériaux achetés pour un chantier, avec le reçu joint.", "example": "Chef de chantier · Abuja" },
+      { "for": "services", "text": "Saisir les heures de la semaine sur trois clients et envoyer la semaine pour approbation.", "example": "Consultant · Johannesburg" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/me",
+      "question": "Que contient Mon profil ?",
+      "title": "Votre fiche, vos congés et vos bulletins de paie, au même endroit",
+      "why": "Une personne qui travaille pour une entreprise doit pouvoir voir ses informations, son solde de congés et sa paie sans avoir à demander. Mon profil montre votre fiche de salarié, vos soldes et demandes de congés, et vos bulletins de paie. Si une information est fausse, vous demandez aux RH de la modifier. Vous dites laquelle et ce qu'elle devrait indiquer, et vous êtes prévenu quand les RH répondent.",
+      "steps": [
+        "Vous ouvrez Mon profil et voyez vos soldes et vos demandes de congés.",
+        "Vous appuyez sur Demander un congé, choisissez le type et les jours, puis appuyez sur Demander le congé. La personne qui décide est prévenue, et vous êtes prévenu de la réponse.",
+        "Vous ouvrez les bulletins de paie pour voir ou télécharger celui de chaque mois.",
+        "Si une information de votre fiche est fausse, vous appuyez sur Demander aux RH de modifier quelque chose et dites ce qu'elle devrait être."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} voient leur solde et leur paie sans avoir à demander. Les congés sont comptés en jours ouvrés, et les jours fériés ne sont pas décomptés.",
+        "retail": "Demandez un congé depuis votre téléphone quand vous n'êtes pas de service.",
+        "restaurant": "Consultez vos bulletins de paie et demandez vos congés sans attendre un responsable.",
+        "healthcare": "Voyez votre solde de congés avant de planifier du temps libre autour d'un planning.",
+        "education": "Voyez vos congés et vos bulletins de paie, et demandez aux RH de corriger vos informations."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Demander cinq jours de congé annuel et voir la réponse sur votre profil.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Demander aux RH de corriger le nom mal orthographié du titulaire du compte bancaire dans votre fiche.", "example": "Salarié · Nairobi" },
+        { "for": "any", "text": "Télécharger le bulletin de paie du mois dernier.", "example": "Salarié · Accra" },
+        { "for": "retail", "text": "Vérifier votre solde de congés avant de demander du temps libre autour des fêtes de fin d'année.", "example": "Vendeur · Ikeja" }
+      ]
+    },
+    {
+      "page": "/me/expenses",
+      "question": "Comment me faire rembourser ?",
+      "title": "L'argent dépensé pour l'entreprise doit vous revenir",
+      "why": "Quand vous payez de votre poche quelque chose pour l'entreprise, vous devez être remboursé, et l'entreprise doit savoir à quoi cela a servi. Une note de frais liste chaque dépense avec son jour, sa catégorie, son montant, son motif et son reçu. Elle est vérifiée au regard de la politique de votre organisation et votre approbateur en décide. Vous voyez quand elle est payée.",
+      "steps": [
+        "Vous appuyez sur Nouvelle note de frais et dites à quoi elle sert, et sa devise.",
+        "Vous ajoutez chaque dépense : le jour, la catégorie, qui a payé, le montant et le motif. Vous joignez le reçu à la ligne.",
+        "Vous appuyez sur Soumettre pour approbation. Enregistrer en brouillon la garde pour la terminer plus tard.",
+        "Votre approbateur en décide, et vous voyez quand elle est payée."
+      ],
+      "forYou": {
+        "any": "{name} sait à quoi a servi chaque dépense et garde le reçu avec. Demander une avance demande de l'argent avant que vous le dépensiez.",
+        "construction": "Faites une note de frais pour les matériaux achetés sur le chantier, et gardez le reçu sur la ligne.",
+        "services": "Faites une note de frais pour les frais de déplacement et de repas d'un déplacement chez un client.",
+        "events": "Demandez une avance avant d'acheter les fournitures d'un événement.",
+        "education": "Faites une note de frais pour le coût d'une sortie scolaire."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Photographier un reçu et laisser Remplir depuis un fichier le lire pour vous.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Enregistrer une note de frais comme brouillon jusqu'à ce que vous ayez tous les reçus.", "example": "Salarié · Nairobi" },
+        { "for": "construction", "text": "Se faire rembourser le ciment acheté sur place quand le fournisseur n'a pas livré.", "example": "Chef de chantier · Abuja" },
+        { "for": "events", "text": "Demander une avance avant d'acheter les décorations d'un mariage.", "example": "Organisateur d'événements · Lekki" },
+        { "for": "services", "text": "Se faire rembourser les courses en taxi de trois visites chez des clients dans une seule note de frais.", "example": "Consultant · Accra" }
+      ]
+    },
+    {
+      "page": "/me/timesheet",
+      "question": "Comment saisir mes heures ?",
+      "title": "Vos heures, par projet et par jour, pour que le travail soit payé et facturé",
+      "why": "Des heures qui ne sont pas notées ne peuvent être ni facturées à un client ni imputées à un projet. Votre feuille de temps est l'endroit où vous saisissez votre temps par projet et par jour, ou lancez un minuteur. Vous envoyez la semaine, et un approbateur la vérifie. Tant qu'aucune décision n'est prise, vous pouvez la reprendre et la modifier.",
+      "steps": [
+        "Vous appuyez sur Ajouter une ligne et choisissez le projet et la tâche.",
+        "Vous saisissez le temps dans chaque jour, sous la forme 1,5, 1:30 ou 90m. Vous cliquez sur un jour pour dire ce qui a été fait et si c'est facturable.",
+        "Ou vous lancez le minuteur : choisissez le projet, appuyez sur Démarrer, puis sur Arrêter quand vous avez fini.",
+        "Vous appuyez sur Envoyer la semaine. Reprendre vous permet de la modifier avant qu'une décision soit prise."
+      ],
+      "forYou": {
+        "any": "{name} facture le temps que ses collaborateurs saisissent, et l'impute au bon projet.",
+        "services": "Saisissez les heures facturables pour chaque client, et marquez le temps interne comme non facturable.",
+        "construction": "Saisissez les heures travaillées sur chaque chantier.",
+        "manufacturing": "Saisissez les heures passées sur chaque commande sur mesure."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Lancer le minuteur au début d'une tâche et l'arrêter à la fin.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Reprendre la semaine pour corriger une saisie avant que l'approbateur décide.", "example": "Salarié · Nairobi" },
+        { "for": "services", "text": "Marquer une journée de formation comme non facturable, et le travail pour le client comme facturable.", "example": "Consultant · Johannesburg" },
+        { "for": "construction", "text": "Saisir deux jours sur un chantier et trois sur un autre la même semaine.", "example": "Contremaître · Port Harcourt" }
+      ]
+    },
+    {
+      "page": "/me/tasks",
+      "question": "D'où viennent mes tâches ?",
+      "title": "Tout ce qui vous est confié, dans les projets et les équipes, dans une seule liste",
+      "why": "Le travail vous est confié à différents endroits : projets, équipes et autres parties de l'entreprise. Sans une seule liste, il y a toujours quelque chose d'oublié. Mes tâches rassemble les tâches qui vous sont confiées, dans les projets et les équipes, pour que vous voyiez ce qui vous revient.",
+      "steps": [
+        "Vous ouvrez Mes tâches et voyez les tâches qui vous sont confiées.",
+        "Vous ouvrez une tâche pour voir à quoi elle sert.",
+        "Vous les traitez une à une, et vous mettez à jour leur avancement là où la page le permet."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} voient leur propre liste, pas celle de toute l'équipe.",
+        "services": "Voyez vos tâches dans les projets clients auxquels vous participez.",
+        "construction": "Voyez quelles tâches de chantier sont les vôtres aujourd'hui.",
+        "events": "Voyez quelles tâches du prochain événement sont les vôtres."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Commencer la journée en lisant ce qui vous a été confié.", "example": "Toute entreprise · Lagos" },
+        { "for": "services", "text": "Voir vos tâches de trois projets clients dans une seule liste.", "example": "Consultant · Nairobi" },
+        { "for": "events", "text": "Vérifier quelles tâches de l'événement de samedi sont les vôtres.", "example": "Organisateur d'événements · Accra" }
+      ]
+    },
+    {
+      "page": "/me/team",
+      "question": "Pourquoi une page pour mon équipe ?",
+      "title": "Vos collaborateurs, qui est absent et ce qui vous attend, au même endroit",
+      "why": "Le travail d'un responsable arrive à différents endroits : les congés à approuver dans la Boîte de réception, les évaluations dans Performance, les retards dans Pointage. Mon équipe le rassemble pour les personnes qui vous sont rattachées, et montre qui est absent aujourd'hui et bientôt. Vous voyez leurs informations, leurs congés, leur temps et leur performance, jamais leur paie.",
+      "steps": [
+        "Vous ouvrez Mon équipe depuis votre menu.",
+        "Les congés à trancher, les évaluations à donner et les présences à examiner sont listés en premier.",
+        "Vous voyez qui est absent aujourd'hui et dans les deux prochaines semaines.",
+        "Vous ouvrez une personne pour voir ses congés, son temps et sa performance."
+      ],
+      "forYou": {
+        "any": "Les responsables de {name} voient leurs propres collaborateurs, sur {places}, sans demander aux RH.",
+        "restaurant": "Un chef de cuisine voit qui est absent cette semaine avant d'écrire le planning.",
+        "retail": "Un responsable de boutique voit qui a été en retard ces deux dernières semaines et dont les congés l'attendent."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Approuver deux demandes de congé et voir qui d'autre est absent cette semaine-là.", "example": "Responsable · Accra" },
+        { "for": "retail", "text": "Vérifier qui a oublié de pointer avant la réunion hebdomadaire.", "example": "Responsable de boutique · Kumasi" },
+        { "for": "restaurant", "text": "Voir qui est absent la semaine prochaine avant d'écrire le planning de la cuisine.", "example": "Chef de cuisine · Lagos" }
+      ]
+    },
+    {
+      "page": "/me/connections",
+      "question": "Que sont les agents connectés ?",
+      "title": "Voyez les agents IA que vous avez connectés, et arrêtez-en un tout de suite",
+      "rule": "Tout ce qui agit pour vous devrait être listé, et vous devriez pouvoir l'arrêter tout de suite.",
+      "why": "Vous pouvez connecter des agents IA à Clafina, et chacun agit en votre nom. C'est votre nom sur ce qu'ils font, vous devez donc savoir lesquels sont connectés. Cette page les liste. Révoquer en arrête un tout de suite.",
+      "steps": [
+        "Vous ouvrez Mes agents connectés et voyez les agents que vous avez connectés.",
+        "Vous appuyez sur Révoquer à côté de celui dont vous ne voulez plus, ou que vous ne reconnaissez pas.",
+        "Il s'arrête tout de suite."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} peuvent voir ce qui agit en leur nom, et y mettre fin d'une pression."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Révoquer un agent que vous avez essayé une fois et n'utilisez plus.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Vérifier la liste après la perte d'un ordinateur portable, et révoquer tout ce que vous ne connaissez pas.", "example": "Responsable · Nairobi" },
+        { "for": "any", "text": "Passer en revue qui agit en votre nom avant qu'un collègue reprenne votre travail.", "example": "Comptable · Accra" }
+      ]
+    },
+    {
+      "page": "/messaging/link",
+      "question": "Comment lier ma messagerie ?",
+      "title": "Parlez à l'assistant depuis une messagerie, en votre nom",
+      "rule": "Ce qu'une messagerie peut faire pour vous ne devrait pas dépasser ce que vous pouvez faire vous-même.",
+      "why": "Interroger l'assistant depuis une messagerie est rapide, mais il doit savoir qui vous êtes. Vous liez votre compte de messagerie à votre connexion avec un code à usage unique. La messagerie agit alors en votre nom, avec vos propres autorisations, et ne peut donc faire que ce que vous pouvez faire.",
+      "steps": [
+        "Vous appuyez sur Obtenir un code à côté du compte dans Lier ma messagerie.",
+        "Vous envoyez le code depuis votre messagerie, sous la forme LINK suivi du code.",
+        "La page passe à Lié dès que le code arrive.",
+        "Pour arrêter, vous appuyez sur Déconnecter, ou vous envoyez UNLINK depuis la messagerie."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} peuvent poser des questions à l'assistant depuis la messagerie de leur téléphone, avec leurs propres autorisations.",
+        "retail": "Vérifiez un niveau de stock depuis la messagerie pendant que vous êtes en surface de vente.",
+        "services": "Interrogez l'assistant sur un client depuis la messagerie en déplacement."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Lier votre messagerie pour poser une question à l'assistant loin de votre bureau.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Demander un autre code quand le premier a expiré.", "example": "Responsable · Nairobi" },
+        { "for": "any", "text": "Déconnecter la messagerie quand vous changez de numéro de téléphone.", "example": "Propriétaire · Accra" }
+      ]
+    },
+    {
+      "page": "/settings/profile",
+      "question": "Comment protéger ma connexion ?",
+      "title": "Vous seul devriez pouvoir vous connecter en votre nom",
+      "rule": "Un mot de passe seul peut être deviné ou volé. Une deuxième étape, et une vue de l'endroit où vous êtes connecté, vous redonnent la main.",
+      "why": "Paramètres du compte, c'est qui vous êtes dans Clafina et comment vous vous connectez : votre nom et votre photo, votre mot de passe, la connexion en deux étapes, où vous êtes connecté, et le fait de quitter ou de fermer votre compte. La connexion en deux étapes envoie un code par e-mail après votre mot de passe. Où vous êtes connecté liste vos appareils, pour que vous puissiez en déconnecter un que vous ne connaissez pas.",
+      "steps": [
+        "Vous changez votre mot de passe sous Mot de passe : indiquez l'actuel, le nouveau, et confirmez-le.",
+        "Sous Connexion en deux étapes, vous indiquez votre mot de passe et appuyez sur Activer la connexion en deux étapes.",
+        "Sous Où vous êtes connecté, vous appuyez sur Se déconnecter à côté d'un appareil que vous ne connaissez pas, ou sur Se déconnecter partout ailleurs, puis vous changez votre mot de passe.",
+        "Quitter une organisation met fin à votre accès tout de suite. Fermer votre compte attend 14 jours, et vous pouvez appuyer sur Garder mon compte d'ici là."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} protègent leurs propres comptes, et ce que vous avez créé reste à l'organisation si vous la quittez.",
+        "retail": "Déconnectez-vous d'une caisse partagée ou d'un téléphone emprunté que vous avez utilisé par erreur.",
+        "healthcare": "Activez la connexion en deux étapes, puisque vous manipulez des dossiers privés."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Se déconnecter partout ailleurs après avoir utilisé un ordinateur emprunté.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Activer la connexion en deux étapes et la tester à la connexion suivante.", "example": "Comptable · Nairobi" },
+        { "for": "any", "text": "Fermer votre compte, puis appuyer sur Garder mon compte dans les 14 jours parce que vous avez changé d'avis.", "example": "Salarié · Accra" },
+        { "for": "healthcare", "text": "Changer votre mot de passe et activer la connexion en deux étapes dès votre premier jour dans une clinique.", "example": "Infirmier · Kigali" }
+      ]
+    },
+    {
+      "page": "/settings/appearance",
+      "question": "Puis-je changer l'aspect de l'application ?",
+      "title": "Rendez l'application confortable à lire, sur chaque appareil que vous utilisez",
+      "why": "On travaille de longues heures dans l'application, et les yeux et les écrans diffèrent. Apparence vous laisse choisir le mode de couleur (Clair, Sombre, ou Noir pour le plus sombre), la densité (Compacte fait tenir plus de lignes, Confortable revient en arrière) et la police. Il vous suit sur chaque appareil où vous vous connectez. Votre organisation fixe les valeurs par défaut et peut verrouiller certains choix.",
+      "steps": [
+        "Vous choisissez un mode de couleur. Il change tout de suite sur chaque appareil que vous utilisez.",
+        "Vous choisissez Compacte pour faire tenir plus de lignes dans une liste.",
+        "Vous appuyez sur Revenir à l'apparence de mon organisation pour effacer vos propres choix.",
+        "Appareil suit votre ordinateur ou votre téléphone."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} lisent l'application comme il convient à leurs yeux, sauf si l'organisation a verrouillé un choix.",
+        "retail": "Utilisez le mode sombre pour les postes du soir dans une boutique peu éclairée.",
+        "services": "Utilisez des lignes compactes pour voir plus de factures sur l'écran d'un ordinateur portable."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Passer au mode sombre pour le travail du soir et laisser Appareil suivre votre téléphone.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Utiliser des lignes compactes sur un petit ordinateur portable pour voir plus d'une liste.", "example": "Comptable · Nairobi" },
+        { "for": "any", "text": "Revenir à l'apparence de l'organisation quand vos choix ne conviennent plus.", "example": "Salarié · Accra" }
+      ]
+    },
+    {
+      "page": "/settings/notifications",
+      "question": "Comment limiter les notifications ?",
+      "title": "Soyez informé de ce qui compte, de la façon que vous préférez",
+      "why": "Quand il y a trop de notifications, on les ignore, et on rate la plus importante. Pour chaque domaine, vous choisissez les canaux qu'il utilise : dans l'application, par e-mail, par messagerie ou en push. Vous pouvez choisir chaque notification une par une. Celles qui vous demandent d'agir vous parviennent toujours dans l'application. Vos exceptions liste ce que vous avez réglé différemment, et l'onglet Résumé hebdomadaire active un récapitulatif hebdomadaire.",
+      "steps": [
+        "Vous trouvez le domaine dans la liste, ou cherchez la notification.",
+        "Vous désactivez les canaux sur lesquels vous ne la voulez pas, ou ouvrez le domaine pour choisir un par un.",
+        "C'est enregistré tout de suite. Les notifications qui vous demandent d'agir vous parviennent toujours dans l'application.",
+        "Sous Vos exceptions, vous en réinitialisez une, ou un domaine entier."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} sont informés de ce qui les concerne, et pas de chaque partie de l'entreprise.",
+        "retail": "Gardez les alertes de stock en push et désactivez le reste.",
+        "services": "Activez le résumé hebdomadaire et coupez les e-mails des domaines secondaires.",
+        "restaurant": "Gardez le push pour les commandes et coupez-le pour la finance."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Désactiver l'e-mail pour un domaine que vous lisez dans l'application.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Appuyer sur M'envoyer celui de la semaine dernière maintenant pour voir à quoi ressemble le résumé hebdomadaire.", "example": "Responsable · Nairobi" },
+        { "for": "any", "text": "Réinitialiser vos exceptions pour un domaine quand vous voulez retrouver le réglage habituel.", "example": "Salarié · Accra" },
+        { "for": "retail", "text": "Garder les alertes de stock bas en messages push et couper le reste.", "example": "Gérant de boutique · Ikeja" }
+      ]
+    },
+    {
+      "page": "/me/policies",
+      "question": "Pourquoi une page pour mes politiques ?",
+      "title": "Lisez ce qui vous a été remis, et dites que vous l'avez compris",
+      "why": "Les politiques vous parviennent au même endroit. Vous en ouvrez une, la lisez et dites que vous l'avez comprise, et la version que vous avez lue est enregistrée.",
+      "steps": [
+        "Vous ouvrez Mes politiques.",
+        "Vous lisez une politique.",
+        "Vous appuyez sur J'ai lu et compris ceci.",
+        "Si elle change, on vous demande de la relire."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} confirment les politiques sans rien imprimer.",
+        "retail": "Un nouveau vendeur lit le règlement de la boutique dès son premier jour.",
+        "restaurant": "Un nouveau cuisinier confirme la politique d'hygiène alimentaire avant le service."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Lire et confirmer la politique de congés.",
+          "example": "Salarié · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Confirmer la politique de manipulation des espèces.",
+          "example": "Vendeur · Kumasi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Relire la politique après sa modification.",
+          "example": "Cuisinier · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/me/one-to-ones",
+      "question": "Pourquoi tenir les entretiens individuels ici ?",
+      "title": "Un ordre du jour, des notes et des actions convenues que vous voyez tous les deux",
+      "why": "Les entretiens individuels perdent leur valeur quand les notes et les promesses vivent à des endroits séparés. Ici, vous et l'autre personne partagez l'ordre du jour et les notes, et convenez d'actions avec des échéances que l'un comme l'autre peut cocher.",
+      "steps": [
+        "Vous planifiez un entretien individuel avec votre responsable ou une personne qui vous est rattachée.",
+        "Vous écrivez l'ordre du jour et prenez des notes partagées.",
+        "Vous ajoutez des actions avec des échéances.",
+        "Vous le marquez comme tenu, ou vous l'annulez."
+      ],
+      "forYou": {
+        "any": "Les responsables et les collaborateurs de {name} gardent une seule trace de ce qui a été convenu.",
+        "retail": "Un responsable de boutique et un vendeur conviennent d'une action de formation.",
+        "restaurant": "Un chef cuisinier et un commis conviennent de ce qu'il faut travailler ce mois-ci."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Planifier un entretien individuel mensuel avec votre responsable.",
+          "example": "Salarié · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Cocher une action convenue la dernière fois.",
+          "example": "Responsable de boutique · Kumasi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Annuler un entretien individuel et en fixer un autre.",
+          "example": "Chef cuisinier · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/me/feedback",
+      "question": "Pourquoi donner un retour ici ?",
+      "title": "Un compliment ou une piste de progrès, dit par écrit, et c'est vous qui choisissez qui le voit",
+      "why": "On oublie facilement de donner un bon retour. Ici, vous l'écrivez pour un collègue tant qu'il est frais, et vous choisissez s'il le voit ou s'il reste entre vous et les RH.",
+      "steps": [
+        "Vous choisissez le collègue et écrivez votre retour.",
+        "Vous choisissez s'il le voit.",
+        "Vous voyez les retours partagés avec vous et ceux que vous avez donnés."
+      ],
+      "forYou": {
+        "any": "Les collaborateurs de {name} se disent ce qui fonctionne.",
+        "retail": "Remerciez un collègue qui a assuré un samedi chargé.",
+        "restaurant": "Dites à un cuisinier où son dressage peut progresser."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Féliciter un collègue qui a terminé un projet difficile.",
+          "example": "Salarié · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Faire part d'une préoccupation à un collègue en privé.",
+          "example": "Vendeur · Kumasi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Lire un retour partagé avec vous.",
+          "example": "Cuisinier · Lagos"
+        }
+      ]
+    }
+  ]
+}

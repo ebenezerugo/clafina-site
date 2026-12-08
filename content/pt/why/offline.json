@@ -1,0 +1,145 @@
+{
+  "kind": "explainer",
+  "sources": [
+    "docs/product-facts.md",
+    "POINT_OF_SALE.md",
+    "Point-of-Sale-Product-Document.md",
+    "ROADMAP.md",
+    "MANUFACTURING.md",
+    "MOBILE.md",
+    "docs/industry-facts.md#industry-retail"
+  ],
+  "meta": {
+    "title": "Funciona offline: o caixa continua vendendo · Clafina",
+    "description": "O caixa do Clafina continua vendendo quando a internet cai, dentro dos limites que você define, depois envia cada venda uma única vez e mostra o que precisa de alguém."
+  },
+  "hero": {
+    "eyebrow": "Por que o Clafina",
+    "title": "O caixa continua vendendo quando a conexão cai.",
+    "lede": "Cada venda é registrada primeiro no caixa e enviada quando a conexão volta. Você decide o que um caixa pode vender offline e por quanto tempo."
+  },
+  "points": [
+    {
+      "title": "Dentro dos seus limites",
+      "body": "Você define quais produtos um caixa pode vender offline, quantos, por quanto tempo e até que valor."
+    },
+    {
+      "title": "Enviado uma única vez, em ordem",
+      "body": "Quando a conexão volta, o caixa envia suas vendas da mais antiga para a mais recente, e uma venda enviada duas vezes é registrada uma vez só."
+    },
+    {
+      "title": "Nada se perde em silêncio",
+      "body": "O que a contabilidade não consegue resolver sozinha vira uma exceção de sincronização, explicada em palavras simples, com o que fazer em seguida."
+    }
+  ],
+  "diagram": {
+    "label": "O caixa no centro e aquilo em que suas vendas se transformam ao sincronizar: faturas e recibos, estoque movimentado na unidade, dinheiro nas contas certas, relatórios de turno, limites recompostos e exceções de sincronização para uma pessoa decidir.",
+    "centre": "O caixa",
+    "spokes": [
+      "Faturas e recibos",
+      "Estoque na unidade",
+      "Dinheiro nas contas certas",
+      "Relatórios de turno",
+      "Limites recompostos",
+      "Exceções de sincronização"
+    ]
+  },
+  "sections": [
+    {
+      "id": "journal-then-sync",
+      "heading": "Registrado primeiro no caixa, sempre",
+      "paragraphs": [
+        "O caixa do Clafina funciona em computadores, no Android e no navegador. Os três funcionam do mesmo jeito: cada venda, devolução, estorno, turno e movimentação de dinheiro é gravada primeiro no armazenamento criptografado do próprio caixa, no mesmo passo da venda, e depois enviada.",
+        "Vender online segue o mesmo caminho que vender offline, só que com uma fila menor. Então, quando a internet cai no meio de um horário de pico, nada muda para o operador de caixa. A venda é feita, o recibo é impresso e o registro aguarda no caixa até poder ser enviado.",
+        "O caixa guarda o que precisa para continuar vendendo: os produtos que vende, com códigos de barras, preços e regras de imposto, os clientes frequentes de que pode precisar, os operadores e seus PINs, os layouts de recibo e um bloco de números de recibo reservado para ele, para que dois caixas nunca imprimam o mesmo número.",
+        "O caixa no navegador abre e vende sem nenhuma rede. Como um navegador pode apagar os dados guardados de um site depois de um tempo sem visitas, mantenha o caixa no navegador online sempre que possível, para que suas vendas sejam enviadas logo."
+      ]
+    },
+    {
+      "id": "allowances",
+      "heading": "Limites que você define no aplicativo web",
+      "paragraphs": [
+        "Você decide, para cada produto ou categoria e para cada grupo de caixas, o que um caixa pode fazer sem o escritório. Um produto pode ou não ser vendido offline. Um celular com número de série ou um item em falta pode ficar restrito ao modo online: o caixa o mostra, mas só o vende quando a conexão voltar.",
+        "Para os produtos que podem ser vendidos offline, escolha quanto cada caixa pode vender: um número fixo de unidades, uma parte do estoque da unidade dividida entre seus caixas, ou qualquer quantidade, para itens abundantes como pão ou água, em que vender alguns a mais não causa problema.",
+        "Os limites fixos e divididos são reservados do estoque da unidade. A loja virtual e os outros caixas não podem vender essas unidades, então o que um caixa vende offline tem de onde sair.",
+        "Também há limites de tempo e de dinheiro. Por padrão, um caixa pode ficar offline por 24 horas antes de bloquear e pedir um supervisor; você pode mudar isso para um grupo de caixas ou para um único caixa. Você também define o máximo que um turno pode vender offline e quais formas de pagamento podem ser aceitas offline."
+      ]
+    },
+    {
+      "id": "what-works",
+      "heading": "O que funciona offline e o que espera",
+      "paragraphs": [
+        "O caixa verifica cada limite antes de o cliente pagar, não depois. Se algo não é permitido offline, o operador é avisado em palavras no balcão, e o cliente pode pagar de outra forma.",
+        "Enquanto está offline, o caixa mostra claramente que está offline, há quanto tempo e quanto resta de cada limite. O escritório define as regras; o caixa as cumpre sozinho."
+      ],
+      "list": [
+        "Vendas em dinheiro, com troco e arredondamento, funcionam offline.",
+        "Transferências bancárias são aceitas e confirmadas depois, quando o dinheiro chega.",
+        "Aprovações do supervisor por PIN funcionam offline, acima dos limites de desconto, preço, reembolso e estorno que você define.",
+        "Pontos e crédito na loja podem ser usados com base no último saldo que o caixa viu, menos o que ele já deixou o cliente usar.",
+        "Vendas a prazo funcionam offline dentro de um limite e, acima dele, com o PIN de um supervisor.",
+        "Os pontos ganhos offline são creditados quando a venda é enviada.",
+        "Pagamentos por QR code e links de pagamento precisam de conexão, porque o banco de quem paga tem de confirmá-los."
+      ]
+    },
+    {
+      "id": "sync",
+      "heading": "Quando a conexão volta",
+      "paragraphs": [
+        "O caixa envia sua fila em ordem, da mais antiga para a mais recente, em lotes. O servidor confirma o que recebeu, e o caixa guarda cada registro até essa confirmação chegar, tentando de novo pelo tempo que for preciso.",
+        "Cada registro leva seu próprio identificador gerado no caixa, então uma venda enviada duas vezes, ou seis vezes ao mesmo tempo, é registrada uma vez só. Cada venda vira uma fatura e um recibo na unidade do caixa, o estoque se movimenta e o dinheiro é lançado na conta da forma de pagamento. Uma devolução vira uma nota de crédito e um reembolso, devolvido da mesma forma em que a venda foi paga.",
+        "Em seguida, o limite é acertado. As unidades vendidas offline são liberadas da reserva, e o limite do caixa é recomposto a partir do estoque da unidade. O caixa busca o que mudou enquanto esteve fora: preços, produtos, estoque e limites.",
+        "Um preço alterado no escritório enquanto o caixa estava offline vale a partir da próxima sincronização. A venda mantém o preço que o cliente realmente pagou."
+      ]
+    },
+    {
+      "id": "exceptions",
+      "heading": "Exceções de sincronização: os fatos ficam, uma pessoa decide",
+      "paragraphs": [
+        "Uma venda feita offline é um fato. O cliente pagou e foi embora com as mercadorias. Por isso o Clafina a registra como aconteceu e nunca a recusa por discordar da contabilidade. Quando algo não bate, ele gera uma exceção de sincronização para o gerente, em palavras simples.",
+        "As mais comuns são um preço que mudou nesse meio-tempo, um produto descontinuado nesse meio-tempo, uma venda acima do que havia em estoque, um pagamento sem conta onde cair, um cliente desconhecido ou a devolução de uma venda que a contabilidade nunca viu. A venda continua valendo, e a exceção diz o que está errado.",
+        "O gerente decide cada uma: aceitar, marcar como resolvida em outro lugar, dar baixa ou, para uma venda que a contabilidade recusou, lançá-la de novo. Cada decisão fica registrada, e o caixa a vê. Nada é excluído."
+      ],
+      "list": [
+        "Venda acima do estoque: as duas vendas valem, e a exceção indica outras unidades que têm o item, com um botão que abre uma transferência já preenchida.",
+        "Pagamento sem conta: crie a conta que falta com um clique, e todos os pagamentos daquele tipo que estavam aguardando são lançados.",
+        "Os relatórios mostram o tempo offline de cada caixa por dia e cada exceção com sua idade em horas."
+      ]
+    },
+    {
+      "id": "elsewhere",
+      "heading": "Offline além do caixa",
+      "paragraphs": [
+        "No chão de fábrica, a tela do operador mantém uma fila offline. Inícios, pausas, unidades boas e refugadas, paradas, materiais e comentários são enviados na ordem em que foram feitos. Cada um é verificado conforme o momento em que aconteceu, aplicado uma única vez por mais que seja enviado, e um que falhe é devolvido com uma explicação, sem desfazer o restante.",
+        "O aplicativo de celular foi feito para precisar de conexão na maioria das coisas. Algumas ações pequenas entram na fila e são enviadas depois, como comentários, seguir um registro, marcar notificações como lidas e responder a um convite de reunião. Aprovações, tudo o que movimenta dinheiro e o assistente esperam a conexão, para que nada que precise das verificações do escritório aconteça sem elas."
+      ]
+    }
+  ],
+  "faqTitle": "Perguntas sobre trabalhar offline",
+  "faq": [
+    {
+      "q": "Por quanto tempo um caixa pode ficar offline?",
+      "a": "Por padrão, 24 horas, e você pode mudar isso para um grupo de caixas ou para um único caixa. Depois disso, ele bloqueia e pede um supervisor."
+    },
+    {
+      "q": "E se dois caixas venderem a última unidade enquanto estão offline?",
+      "a": "As duas vendas valem. O gerente vê uma exceção de venda acima do estoque, com as unidades que têm o item e um botão para transferir uma."
+    },
+    {
+      "q": "Uma venda pode ser registrada duas vezes quando a conexão volta?",
+      "a": "Não. Cada registro leva seu próprio identificador gerado no caixa, então uma venda enviada mais de uma vez continua sendo uma fatura, um recibo e uma movimentação de estoque."
+    },
+    {
+      "q": "O caixa no navegador funciona sem internet?",
+      "a": "Sim. Ele abre e vende sem rede. Mantenha-o online quando puder, porque um navegador pode apagar os dados guardados de um site depois de um tempo sem visitas."
+    },
+    {
+      "q": "O aplicativo de celular funciona offline?",
+      "a": "Algumas ações pequenas entram na fila, como comentários e respostas a convites. Aprovações e tudo o que movimenta dinheiro precisam de conexão."
+    }
+  ],
+  "cta": {
+    "title": "Mantenha a fila andando.",
+    "body": "Comece grátis com um caixa que vende offline e defina os limites dele no aplicativo web."
+  }
+}

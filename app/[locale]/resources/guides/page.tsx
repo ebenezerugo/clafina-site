@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { loadContent } from '@/content/load';
 import { GuidesContent } from '@/content/pages';
 import { helpArticlePath, helpArticles, helpGuide, helpModules } from '@/lib/help';
-import { localePath } from '@/lib/paths';
+import { helpLocale, localePath } from '@/lib/paths';
 import { enabledLocales, pageLocale, pageMetadata } from '@/lib/simple-page';
 import { Eyebrow, HeroAura } from '@/components/sections/ui';
 
@@ -19,8 +19,9 @@ export default async function GuidesPage({ params }: Props) {
   const locale = await pageLocale(params);
   setRequestLocale(locale);
   const c = loadContent(locale, 'guides', GuidesContent);
-  const modules = new Map(helpModules('en').map((m) => [m.slug, m]));
-  const article = (module: string, slug: string) => helpArticles(helpGuide('en', module)).find((a) => a.slug === slug);
+  const h = helpLocale(locale);
+  const modules = new Map(helpModules(h).map((m) => [m.slug, m]));
+  const article = (module: string, slug: string) => helpArticles(helpGuide(h, module)).find((a) => a.slug === slug);
 
   return (
     <main>

@@ -1,0 +1,124 @@
+{
+  "kind": "help-use-cases",
+  "module": "classes",
+  "sources": [
+    "content/en/help/guides/classes.json (schedule and booking, check-in, class packs)",
+    "commerce-web origin/master src/app/features/classes/presentation/pay.component.ts (teachers' pay: a rate for each class taught and for each attendee, from a date, worked out for a chosen month)",
+    "content/en/help/catalogue.json (page descriptions)"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Cours ?",
+    "title": "Remplir chaque cours, enregistrer les arrivées à la porte et payer les professeurs équitablement",
+    "rule": "Un cours a un nombre fixe de places et un professeur payé pour l'enseigner. Les deux doivent être comptés honnêtement.",
+    "why": "Cours s'adresse aux studios, aux salles de sport et aux écoles. Un type de cours est ce que vous enseignez, avec sa durée et un prix à l'unité. Un cours est une séance de ce type, à une heure donnée et avec un nombre de places. On réserve avec son forfait, un crédit de cours (une réservation, achetée dans un carnet) ou un paiement à l'unité. Quand un cours est complet, on rejoint une liste d'attente, et la première personne se voit proposer une place quand quelqu'un annule.",
+    "steps": [
+      "Vous ajoutez les types de cours que vous donnez et vous mettez des cours dans la semaine.",
+      "Les personnes sont inscrites avec un forfait, un crédit ou un paiement à l'unité. Un cours complet a une liste d'attente.",
+      "À la porte, vous scannez une carte ou vous saisissez un numéro de membre, et vous voyez qui est entré, qui doit encore venir et qui a été refusé.",
+      "En fin de mois, la paie de chaque professeur est calculée à partir de ce qu'il a enseigné."
+    ],
+    "forYou": {
+      "any": "{name} voit chaque cours, son remplissage, qui est venu et ce qui est dû à chaque professeur.",
+      "services": "Un studio de yoga, de danse ou de fitness peut vendre des carnets de crédits, accepter des cours à l'unité et tenir une liste d'attente pour les cours complets.",
+      "education": "Un centre de soutien scolaire ou une école de musique peut mettre des leçons dans un emploi du temps hebdomadaire et noter qui était présent.",
+      "healthcare": "Un cours collectif de kinésithérapie ou de préparation à la naissance peut être réservé avec des places et une liste d'attente."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Mettre un cours dans la semaine pendant douze semaines avec quinze places.", "example": "Studio de yoga · Lagos" },
+      { "for": "services", "text": "Vendre un carnet de dix crédits à un client qui vient de temps en temps.", "example": "Studio de danse · Nairobi" },
+      { "for": "education", "text": "Enregistrer les élèves à la porte et marquer no-show ceux qui ne sont jamais venus.", "example": "École de musique · Accra" },
+      { "for": "services", "text": "Calculer la paie du mois d'un professeur à partir des cours donnés et des personnes venues.", "example": "Salle de sport · Abuja" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/classes/schedule",
+      "question": "Comment planifier des cours ?",
+      "title": "Mettre des cours dans la semaine, y inscrire des personnes et tenir une liste d'attente",
+      "why": "Un type de cours a un nom, une durée en minutes, un prix à l'unité et les crédits qu'une réservation prend. Un cours est une séance de ce type : son heure de début et son nombre de places, et il peut se répéter pendant un nombre de semaines. Vous inscrivez quelqu'un en choisissant un client ou un numéro de membre, et le mode de paiement : son forfait, un crédit de cours ou un paiement à l'unité. Quand quelqu'un annule, la première personne en attente se voit proposer la place par e-mail pendant un court moment, puis la suivante. Une annulation tardive peut garder le crédit, selon vos paramètres.",
+      "steps": [
+        "Vous ajoutez un type de cours : nom, durée, prix à l'unité et crédits.",
+        "Vous ajoutez un cours : le type, l'heure de début et le nombre de places, et le nombre de semaines de répétition.",
+        "Vous ouvrez le cours et vous ajoutez quelqu'un, en choisissant son mode de paiement.",
+        "Vous proposez une place libérée à la liste d'attente. Vous pouvez écrire à tous les inscrits d'un cours, ou annuler le cours et chaque crédit est rendu."
+      ],
+      "forYou": {
+        "any": "{name} voit combien de places restent dans chaque cours, et personne n'est inscrit au-delà du nombre.",
+        "services": "Répétez un cours hebdomadaire pour tout un trimestre en une seule étape, et laissez les membres réserver avec leur forfait.",
+        "education": "Un professeur annule un cours : chaque élève retrouve son crédit et est prévenu."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Ajouter le planning de la semaine avec un type de cours pour chaque discipline.", "example": "Studio · Lagos" },
+        { "for": "services", "text": "Proposer une place libérée à la première personne de la liste d'attente.", "example": "Studio de fitness · Nairobi" },
+        { "for": "education", "text": "Annuler un cours quand le professeur est malade et rendre chaque crédit.", "example": "Centre de soutien scolaire · Accra" }
+      ]
+    },
+    {
+      "page": "/classes/check-in",
+      "question": "Comment fonctionne l'arrivée aux cours ?",
+      "title": "Scanner ou saisir un membre, et voir qui est entré, qui doit encore venir ou a été refusé",
+      "why": "L'arrivée ouvre un peu avant le début d'un cours. Vous choisissez le cours, vous scannez la carte ou le badge ou vous saisissez le numéro de membre, et le forfait ou la réservation est vérifié. Si une personne est refusée, le motif s'affiche, et vous pouvez la laisser entrer une fois, en donnant un motif. Pour une personne sans réservation, vous trouvez le client et vous le réservez à la porte tant qu'il reste une place. Les inscrits qui ne viennent jamais sont marqués no-show à la fin du cours.",
+      "steps": [
+        "Vous choisissez le cours.",
+        "Vous scannez la carte ou vous saisissez le numéro et vous appuyez sur Enregistrer l'arrivée.",
+        "Si une personne est refusée, vous voyez pourquoi, et vous pouvez la laisser entrer une fois.",
+        "Pour une personne sans réservation, vous la réservez à la porte et vous enregistrez son arrivée tant qu'il reste une place."
+      ],
+      "forYou": {
+        "any": "{name} sait exactement qui était présent à chaque cours, et qui a réservé sans venir.",
+        "services": "Le personnel à l'accueil voit tout de suite si le forfait d'un membre est valable, sans poser de questions.",
+        "education": "Un professeur ou un gardien voit qui est entré, et qui doit encore venir."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Scanner la carte d'un membre à son arrivée et voir Bienvenue.", "example": "Salle de sport · Lagos" },
+        { "for": "services", "text": "Réserver à la porte une personne sans réservation quand une place est libre.", "example": "Studio de danse · Nairobi" },
+        { "for": "any", "text": "Laisser entrer quelqu'un une fois avec un motif, et garder la trace.", "example": "Studio de yoga · Accra" }
+      ]
+    },
+    {
+      "page": "/classes/packs",
+      "question": "Qu'est-ce qu'un carnet de cours ?",
+      "title": "Vendre un nombre de cours pour un prix, aux personnes sans forfait",
+      "why": "Un carnet de cours est un nombre de cours pour un prix, valable un nombre de jours. Vous en vendez un à un client, qui est facturé, et ses crédits apparaissent sous Ce qu'il reste à un client. Une réservation utilise d'abord les crédits qui expirent le plus tôt.",
+      "steps": [
+        "Vous créez un carnet : un nom, les cours qu'il contient, le prix et son nombre de jours de validité.",
+        "Vous le vendez à un client depuis les actions du carnet.",
+        "Le client est facturé et ses crédits apparaissent.",
+        "Chaque réservation utilise d'abord les crédits qui expirent le plus tôt."
+      ],
+      "forYou": {
+        "any": "{name} vend des crédits à l'avance et sait combien il en reste à chaque client.",
+        "services": "Vendez un carnet de dix cours aux visiteurs occasionnels qui ne veulent pas de forfait mensuel.",
+        "education": "Vendez un bloc de leçons à une famille, valable pour le trimestre."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Créer un carnet de dix cours valable quatre-vingt-dix jours.", "example": "Studio · Lagos" },
+        { "for": "services", "text": "Vendre un carnet à un nouveau client et le facturer.", "example": "Studio de danse · Nairobi" },
+        { "for": "education", "text": "Regarder ce qu'il reste à un client avant qu'il réserve de nouveau.", "example": "École de musique · Accra" }
+      ]
+    },
+    {
+      "page": "/classes/pay",
+      "question": "Comment la paie d'un professeur est-elle calculée ?",
+      "title": "Payer chaque professeur selon ce qu'il a enseigné, sans tableur",
+      "rule": "Un professeur doit être payé pour les cours qu'il a donnés et, si c'est convenu, pour les personnes venues, à un tarif écrit à l'avance.",
+      "why": "Pour chaque professeur, vous fixez un tarif : un montant par cours donné et un montant par participant, à partir d'une date. Pour le mois que vous choisissez, la page liste chaque professeur avec ses cours donnés et ses participants, son tarif et sa paie. Les cours donnés dans le mois avec un professeur nommé apparaissent ici.",
+      "steps": [
+        "Vous fixez un tarif pour un professeur : par cours donné, par participant et la date de début.",
+        "Vous choisissez le mois.",
+        "Vous voyez les cours donnés, les participants et la paie de chaque professeur.",
+        "Vous payez à chaque professeur le montant affiché."
+      ],
+      "forYou": {
+        "any": "{name} sait ce que chaque professeur a gagné dans le mois, à partir des cours qui ont été donnés.",
+        "services": "Un professeur payé par cours avec une prime pour chaque personne venue obtient les deux calculs à partir du registre.",
+        "education": "Un professeur invité n'est payé que pour les cours donnés, et les chiffres sont prêts en fin de mois."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Fixer le tarif d'un professeur par cours et par participant à partir du premier du mois.", "example": "Studio · Lagos" },
+        { "for": "services", "text": "Regarder la paie du mois par professeur avant le jour de paiement.", "example": "Salle de sport · Abuja" },
+        { "for": "education", "text": "Fixer le nouveau tarif d'un professeur à partir d'une date choisie.", "example": "École de musique · Accra" }
+      ]
+    }
+  ]
+}

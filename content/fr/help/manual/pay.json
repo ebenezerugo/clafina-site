@@ -1,0 +1,323 @@
+{
+  "kind": "help-manual",
+  "module": "pay",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/spend/payment-requests",
+      "purpose": "Des demandes de paiement à quelqu'un, en attente d'approbation ou de paiement.",
+      "covers": [
+        "finance/spend/payment-requests/:id",
+        "finance/spend/payment-requests/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "request-needs-another-approver",
+          "symptom": "Ma demande de paiement est en attente et je ne peux pas l'approuver",
+          "cause": "Vous n'approuvez jamais votre propre demande. Quelqu'un d'autre la décide dans la boîte des approbations, et ce n'est qu'ensuite qu'elle peut être payée.",
+          "steps": [
+            {
+              "lead": "Ouvrez Approbations",
+              "rest": "et trouvez la demande.",
+              "see": "La demande, en attente de son approbateur."
+            },
+            {
+              "lead": "Demandez à l'approbateur",
+              "rest": "de la décider.",
+              "see": "La demande s'affiche comme approuvée."
+            },
+            {
+              "lead": "Payez-la :",
+              "rest": "Payer maintenant, Payer à une date… ou Enregistrer comme payé à la main.",
+              "see": "Le paiement s'affiche comme payé ou programmé."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "impossible d'approuver ma propre demande",
+            "paiement en attente",
+            "qui approuve les paiements"
+          ]
+        },
+        {
+          "key": "request-no-account",
+          "symptom": "Un paiement dit que la personne n'a pas de compte approuvé",
+          "cause": "Une personne ou un fournisseur est payé sur un compte approuvé dans la devise du paiement. Sans compte, le paiement ne peut pas être fait.",
+          "steps": [
+            {
+              "lead": "Ouvrez Bénéficiaires",
+              "rest": "et trouvez-les.",
+              "see": "Leurs comptes, avec l'indication de ceux qui sont approuvés."
+            },
+            {
+              "lead": "Ajoutez un compte dans cette devise",
+              "rest": "et faites-le approuver.",
+              "see": "Le compte s'affiche comme approuvé."
+            },
+            {
+              "lead": "Payez de nouveau la demande,",
+              "rest": "ou payez en espèces.",
+              "see": "Le paiement peut être fait."
+            }
+          ],
+          "words": [
+            "aucun compte approuvé",
+            "impossible de payer le fournisseur",
+            "ajouter dans bénéficiaires"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/batches",
+      "purpose": "Plusieurs paiements envoyés ensemble.",
+      "covers": [
+        "finance/spend/batches/:id",
+        "finance/spend/batches/new",
+        "finance/spend/batches/pay-bills"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "batch-no-line-paid",
+          "symptom": "Un lot n'a rien payé",
+          "cause": "Un lot paie chaque ligne depuis le compte qu'elle nomme, et ce compte doit être ouvert et détenir la devise du lot. Quand aucune ligne n'a pu être payée, chaque ligne dit pourquoi.",
+          "steps": [
+            {
+              "lead": "Ouvrez le lot",
+              "rest": "et lisez chaque ligne.",
+              "see": "Pourquoi chaque ligne n'a pas été payée."
+            },
+            {
+              "lead": "Choisissez un compte ouvert",
+              "rest": "dans la devise du lot.",
+              "see": "Le compte est accepté."
+            },
+            {
+              "lead": "Corrigez chaque ligne",
+              "rest": "comme elle l'indique, puis appuyez sur Le payer.",
+              "see": "Les lignes sont payées."
+            }
+          ],
+          "words": [
+            "lot non payé",
+            "fichier bancaire",
+            "lot de paiements",
+            "devise différente"
+          ]
+        },
+        {
+          "key": "batch-cannot-change",
+          "symptom": "Je ne peux pas modifier ni abandonner un lot",
+          "cause": "Un lot en cours d'envoi, dont des paiements sont déjà partis, ne peut être ni modifié ni abandonné. Une facture ne peut figurer qu'une fois dans un lot.",
+          "steps": [
+            {
+              "lead": "Ouvrez le lot",
+              "rest": "et regardez son statut.",
+              "see": "Brouillon, approuvé ou en cours d'envoi."
+            },
+            {
+              "lead": "Marquez chaque ligne Payé ou Non payé",
+              "rest": "selon ce que la banque indique.",
+              "see": "Les lignes montrent la réponse de la banque."
+            }
+          ],
+          "words": [
+            "lot verrouillé",
+            "abandonner un lot",
+            "facture choisie une seule fois"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/recurring",
+      "purpose": "Des paiements qui se répètent selon un calendrier.",
+      "covers": [
+        "finance/spend/recurring/:id",
+        "finance/spend/recurring/:id/edit",
+        "finance/spend/recurring/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-payment-not-paid",
+          "symptom": "Un paiement récurrent n'a pas été payé",
+          "cause": "Un paiement récurrent crée une demande à chaque date une fois qu'il est approuvé. Ce qui se passe ensuite dépend de votre choix : chaque demande attend une revue, est soumise, ou est menée à terme sous l'approbation.",
+          "steps": [
+            {
+              "lead": "Ouvrez le paiement récurrent",
+              "rest": "et regardez son statut.",
+              "see": "En attente d'approbation ou actif, avec sa prochaine date."
+            },
+            {
+              "lead": "Vérifiez ce qui se passe à chaque date.",
+              "rest": "",
+              "see": "Revue, soumission ou menée à terme."
+            },
+            {
+              "lead": "Ouvrez Demandes de paiement",
+              "rest": "et décidez la demande qu'il a créée.",
+              "see": "La demande est approuvée et payée."
+            }
+          ],
+          "words": [
+            "loyer non payé",
+            "abonnement non payé",
+            "récurrence qui ne se lance pas"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/schedules",
+      "purpose": "Chaque paiement, facture et note qui se répète, dans une seule liste.",
+      "covers": [
+        "finance/schedules/:id",
+        "finance/schedules/:id/edit",
+        "finance/schedules/calendar",
+        "finance/schedules/new"
+      ],
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/spend/expenses",
+      "purpose": "L'argent que le personnel a dépensé pour l'entreprise, à approuver et à rembourser.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "claim-cannot-reimburse",
+          "symptom": "Je ne peux pas rembourser une note de frais",
+          "cause": "Pour rembourser une note de frais, la personne doit avoir un compte approuvé dans la devise de la note, un compte choisi pour les remboursements dans les paramètres, et le compte de comptabilisation des remboursements à payer dans la comptabilité.",
+          "steps": [
+            {
+              "lead": "Ajoutez un compte approuvé",
+              "rest": "pour la personne dans Bénéficiaires.",
+              "see": "Le compte s'affiche comme approuvé."
+            },
+            {
+              "lead": "Choisissez le compte d'où les remboursements sont payés",
+              "rest": "dans Paramètres, Documents, Notes de frais.",
+              "see": "Le compte est choisi."
+            },
+            {
+              "lead": "Définissez le compte de comptabilisation",
+              "rest": "des remboursements à payer dans Finances, Comptes de comptabilisation. Puis choisissez Demander le remboursement.",
+              "see": "Une demande de paiement rembourse la personne."
+            }
+          ],
+          "words": [
+            "le remboursement échoue",
+            "dépense du personnel non remboursée",
+            "note de frais approuvée mais non payée"
+          ]
+        },
+        {
+          "key": "claim-staff-only",
+          "symptom": "Je ne peux pas faire de note de frais",
+          "cause": "Les dépenses sont déclarées par les membres du personnel. Si vous n'êtes pas dans la liste du personnel, demandez aux RH de vous y ajouter.",
+          "steps": [
+            {
+              "lead": "Demandez aux RH",
+              "rest": "de vous ajouter à la liste du personnel.",
+              "see": "Vous êtes membre du personnel."
+            },
+            {
+              "lead": "Refaites la note de frais.",
+              "rest": "",
+              "see": "La note est enregistrée."
+            }
+          ],
+          "words": [
+            "dépenses indisponibles",
+            "pas membre du personnel",
+            "déclarer une dépense"
+          ]
+        },
+        {
+          "key": "claim-maybe-duplicate",
+          "symptom": "Une note de frais dit qu'elle a peut-être déjà été déclarée",
+          "cause": "Une ligne ressemble à une ligne déjà déclarée, elle est donc listée pour que vous la vérifiiez avant l'envoi.",
+          "steps": [
+            {
+              "lead": "Lisez les lignes listées.",
+              "rest": "",
+              "see": "Les notes qui se ressemblent."
+            },
+            {
+              "lead": "Supprimez la ligne",
+              "rest": "si c'est un doublon, ou dites pourquoi ce n'en est pas un.",
+              "see": "La note peut être envoyée."
+            }
+          ],
+          "words": [
+            "dépense en double",
+            "déjà déclarée",
+            "même reçu deux fois"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/beneficiaries",
+      "purpose": "Les comptes que vous payez, enregistrés et vérifiés.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-names-differ",
+          "symptom": "Un nouveau compte est en attente et ne peut pas être payé",
+          "cause": "Un compte n'est payé qu'une fois approuvé. Si le nom que la banque détient diffère du nom que vous avez donné, ou si aucune banque n'a pu le vérifier, vous dites pourquoi il doit être payé.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Vérifier auprès de la banque",
+              "rest": "sur le compte.",
+              "see": "Le nom que la banque détient, à côté du nom que vous avez donné."
+            },
+            {
+              "lead": "Dites pourquoi il doit être payé",
+              "rest": "si les noms diffèrent.",
+              "see": "Le motif est conservé."
+            },
+            {
+              "lead": "Demandez à l'approbateur",
+              "rest": "d'approuver le compte.",
+              "see": "Le compte s'affiche comme approuvé."
+            }
+          ],
+          "words": [
+            "compte non approuvé",
+            "le nom ne correspond pas à la banque",
+            "impossible de vérifier le compte"
+          ]
+        },
+        {
+          "key": "account-number-refused",
+          "symptom": "Le numéro de compte est refusé",
+          "cause": "Un numéro de compte compte de six à vingt chiffres. Un bénéficiaire retiré n'accepte aucun nouveau compte, et seul un compte actif est remplacé ou retiré.",
+          "steps": [
+            {
+              "lead": "Vérifiez les chiffres",
+              "rest": "par rapport aux coordonnées de la banque.",
+              "see": "Entre six et vingt chiffres."
+            },
+            {
+              "lead": "Ajoutez le compte",
+              "rest": "à un bénéficiaire actif.",
+              "see": "Le compte est listé."
+            }
+          ],
+          "words": [
+            "numéro de compte invalide",
+            "bénéficiaire retiré",
+            "remplacer le compte"
+          ]
+        }
+      ]
+    }
+  ]
+}

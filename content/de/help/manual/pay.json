@@ -1,0 +1,323 @@
+{
+  "kind": "help-manual",
+  "module": "pay",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/spend/payment-requests",
+      "purpose": "Anforderungen, jemanden zu bezahlen, die auf Freigabe oder Zahlung warten.",
+      "covers": [
+        "finance/spend/payment-requests/:id",
+        "finance/spend/payment-requests/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "request-needs-another-approver",
+          "symptom": "Meine Zahlungsanforderung wartet, und ich kann sie nicht freigeben",
+          "cause": "Ihre eigene Anforderung geben Sie nie selbst frei. Jemand anderes entscheidet im Posteingang für Freigaben darüber, und erst dann kann sie bezahlt werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie „Freigaben“",
+              "rest": "und suchen Sie die Anforderung.",
+              "see": "Die Anforderung, wartend auf die freigebende Person."
+            },
+            {
+              "lead": "Bitten Sie die freigebende Person,",
+              "rest": "darüber zu entscheiden.",
+              "see": "Die Anforderung erscheint als freigegeben."
+            },
+            {
+              "lead": "Bezahlen Sie sie:",
+              "rest": "„Jetzt zahlen“, „Zu einem Datum zahlen…“ oder „Als manuell bezahlt erfassen“.",
+              "see": "Die Zahlung erscheint als bezahlt oder geplant."
+            }
+          ],
+          "codes": [
+            "APPROVAL_NOT_FOUND"
+          ],
+          "words": [
+            "eigene anforderung freigeben geht nicht",
+            "zahlung wartet",
+            "wer gibt zahlungen frei"
+          ]
+        },
+        {
+          "key": "request-no-account",
+          "symptom": "Eine Zahlung meldet, die Person habe kein freigegebenes Konto",
+          "cause": "Eine Person oder ein Lieferant wird auf ein freigegebenes Konto in der Währung der Zahlung bezahlt. Ohne ein solches Konto ist die Zahlung nicht möglich.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Begünstigte",
+              "rest": "und suchen Sie den Empfänger.",
+              "see": "Seine Konten, jeweils mit dem Hinweis, ob sie freigegeben sind."
+            },
+            {
+              "lead": "Fügen Sie ein Konto in dieser Währung hinzu",
+              "rest": "und lassen Sie es freigeben.",
+              "see": "Das Konto erscheint als freigegeben."
+            },
+            {
+              "lead": "Bezahlen Sie die Anforderung erneut",
+              "rest": "oder zahlen Sie bar.",
+              "see": "Die Zahlung ist möglich."
+            }
+          ],
+          "words": [
+            "kein freigegebenes konto",
+            "lieferant bezahlen geht nicht",
+            "unter begünstigte hinzufügen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/batches",
+      "purpose": "Viele Zahlungen, gemeinsam gesendet.",
+      "covers": [
+        "finance/spend/batches/:id",
+        "finance/spend/batches/new",
+        "finance/spend/batches/pay-bills"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "batch-no-line-paid",
+          "symptom": "Eine Sammelzahlung hat nichts bezahlt",
+          "cause": "Eine Sammelzahlung bezahlt jede Zeile von dem Konto, das sie nennt, und das Konto muss eröffnet sein und die Währung der Sammelzahlung führen. Konnte keine Zeile bezahlt werden, nennt jede Zeile den Grund.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Sammelzahlung",
+              "rest": "und lesen Sie jede Zeile.",
+              "see": "Warum jede Zeile nicht bezahlt wurde."
+            },
+            {
+              "lead": "Wählen Sie ein eröffnetes Konto",
+              "rest": "in der Währung der Sammelzahlung.",
+              "see": "Das Konto wird angenommen."
+            },
+            {
+              "lead": "Korrigieren Sie jede Zeile",
+              "rest": "wie angegeben und klicken Sie dann auf „Bezahlen“.",
+              "see": "Die Zeilen sind bezahlt."
+            }
+          ],
+          "words": [
+            "sammelzahlung nicht bezahlt",
+            "bankdatei",
+            "zahlungslauf",
+            "währung passt nicht"
+          ]
+        },
+        {
+          "key": "batch-cannot-change",
+          "symptom": "Ich kann eine Sammelzahlung nicht ändern oder zurückziehen",
+          "cause": "Eine Sammelzahlung, die unterwegs ist und deren Zahlungen schon gesendet wurden, lässt sich nicht ändern oder zurückziehen. Eine Rechnung kann nur einmal in einer Sammelzahlung sein.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Sammelzahlung",
+              "rest": "und prüfen Sie ihren Status.",
+              "see": "Entwurf, freigegeben oder unterwegs."
+            },
+            {
+              "lead": "Markieren Sie jede Zeile als „Bezahlt“ oder „Nicht bezahlt“,",
+              "rest": "wie die Bank es meldet.",
+              "see": "Die Zeilen zeigen die Antwort der Bank."
+            }
+          ],
+          "words": [
+            "sammelzahlung gesperrt",
+            "sammelzahlung zurückziehen",
+            "rechnung nur einmal auswählbar"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/recurring",
+      "purpose": "Zahlungen, die sich nach einem Zeitplan wiederholen.",
+      "covers": [
+        "finance/spend/recurring/:id",
+        "finance/spend/recurring/:id/edit",
+        "finance/spend/recurring/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-payment-not-paid",
+          "symptom": "Eine wiederkehrende Zahlung wurde nicht bezahlt",
+          "cause": "Eine wiederkehrende Zahlung erstellt nach ihrer Freigabe an jedem Termin eine Anforderung. Was danach geschieht, hängt von Ihrer Wahl ab: Jede Anforderung wartet auf Prüfung, wird eingereicht oder unter der Freigabe durchgeführt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die wiederkehrende Zahlung",
+              "rest": "und prüfen Sie ihren Status.",
+              "see": "Wartet auf Freigabe oder aktiv, mit dem nächsten Termin."
+            },
+            {
+              "lead": "Prüfen Sie, was an jedem Termin geschieht.",
+              "rest": "",
+              "see": "Prüfen, einreichen oder durchführen."
+            },
+            {
+              "lead": "Öffnen Sie die Seite Zahlungsanforderungen",
+              "rest": "und entscheiden Sie über die Anforderung, die sie erstellt hat.",
+              "see": "Die Anforderung ist freigegeben und bezahlt."
+            }
+          ],
+          "words": [
+            "miete nicht bezahlt",
+            "abo nicht bezahlt",
+            "wiederkehrende zahlung läuft nicht"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/schedules",
+      "purpose": "Jede wiederkehrende Zahlung, Rechnung und Lieferantenrechnung in einer Liste.",
+      "covers": [
+        "finance/schedules/:id",
+        "finance/schedules/:id/edit",
+        "finance/schedules/calendar",
+        "finance/schedules/new"
+      ],
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/spend/expenses",
+      "purpose": "Geld, das Mitarbeiter für das Unternehmen ausgelegt haben, zum Freigeben und Erstatten.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "claim-cannot-reimburse",
+          "symptom": "Ich kann eine Abrechnung nicht erstatten",
+          "cause": "Zum Erstatten einer Abrechnung braucht die Person ein freigegebenes Konto in der Währung der Abrechnung, in den Einstellungen muss ein Konto für Erstattungen gewählt sein, und in der Buchhaltung muss das Buchungskonto für Erstattungsverbindlichkeiten festgelegt sein.",
+          "steps": [
+            {
+              "lead": "Fügen Sie ein freigegebenes Konto",
+              "rest": "für die Person unter Begünstigte hinzu.",
+              "see": "Das Konto erscheint als freigegeben."
+            },
+            {
+              "lead": "Wählen Sie das Konto, von dem Erstattungen bezahlt werden,",
+              "rest": "unter Organisation › Dokumente › Dokumenteinstellungen im Bereich „Spesenabrechnungen“.",
+              "see": "Das Konto ist gewählt."
+            },
+            {
+              "lead": "Legen Sie das Buchungskonto",
+              "rest": "für Erstattungsverbindlichkeiten unter Finanzen › Buchhaltung › Verbuchung fest. Wählen Sie dann „Erstattung anfordern“.",
+              "see": "Eine Zahlungsanforderung erstattet der Person das Geld."
+            }
+          ],
+          "words": [
+            "erstattung schlägt fehl",
+            "mitarbeiterauslagen nicht erstattet",
+            "abrechnung freigegeben aber nicht bezahlt"
+          ]
+        },
+        {
+          "key": "claim-staff-only",
+          "symptom": "Ich kann keine Spesenabrechnung erstellen",
+          "cause": "Ausgaben werden von Mitarbeitern abgerechnet. Stehen Sie nicht in der Mitarbeiterliste, bitten Sie die Personalabteilung, Sie hinzuzufügen.",
+          "steps": [
+            {
+              "lead": "Bitten Sie HR,",
+              "rest": "Sie in die Mitarbeiterliste aufzunehmen.",
+              "see": "Sie sind als Mitarbeiter erfasst."
+            },
+            {
+              "lead": "Erstellen Sie die Abrechnung erneut.",
+              "rest": "",
+              "see": "Die Abrechnung ist gespeichert."
+            }
+          ],
+          "words": [
+            "ausgaben nicht verfügbar",
+            "kein mitarbeiter",
+            "ausgaben abrechnen"
+          ]
+        },
+        {
+          "key": "claim-maybe-duplicate",
+          "symptom": "Eine Abrechnung meldet, sie sei vielleicht schon eingereicht worden",
+          "cause": "Eine Position sieht aus wie eine bereits abgerechnete und wird deshalb aufgeführt, damit Sie sie vor dem Senden prüfen.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die aufgeführten Positionen.",
+              "rest": "",
+              "see": "Die Abrechnungen, die gleich aussehen."
+            },
+            {
+              "lead": "Entfernen Sie die Position,",
+              "rest": "wenn sie ein Duplikat ist, oder geben Sie an, warum nicht.",
+              "see": "Die Abrechnung kann gesendet werden."
+            }
+          ],
+          "words": [
+            "doppelte ausgabe",
+            "bereits abgerechnet",
+            "derselbe beleg zweimal"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/beneficiaries",
+      "purpose": "Die Konten, an die Sie zahlen, gespeichert und geprüft.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-names-differ",
+          "symptom": "Ein neues Konto wartet und kann nicht bezahlt werden",
+          "cause": "Ein Konto wird erst bezahlt, wenn es freigegeben ist. Weicht der bei der Bank hinterlegte Name von dem Namen ab, den Sie angegeben haben, oder konnte keine Bank es prüfen, geben Sie an, warum es bezahlt werden soll.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf „Bei der Bank prüfen“",
+              "rest": "beim Konto.",
+              "see": "Der bei der Bank hinterlegte Name, neben dem Namen, den Sie angegeben haben."
+            },
+            {
+              "lead": "Geben Sie an, warum es bezahlt werden soll,",
+              "rest": "wenn die Namen abweichen.",
+              "see": "Der Grund ist gespeichert."
+            },
+            {
+              "lead": "Bitten Sie die freigebende Person,",
+              "rest": "das Konto freizugeben.",
+              "see": "Das Konto erscheint als freigegeben."
+            }
+          ],
+          "words": [
+            "konto nicht freigegeben",
+            "name stimmt nicht mit bank überein",
+            "konto prüfen geht nicht"
+          ]
+        },
+        {
+          "key": "account-number-refused",
+          "symptom": "Die Kontonummer wird abgelehnt",
+          "cause": "Eine Kontonummer hat sechs bis zwanzig Ziffern. Ein deaktivierter Begünstigter nimmt kein neues Konto an, und nur ein aktives Konto lässt sich ersetzen oder deaktivieren.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie die Ziffern",
+              "rest": "anhand der Angaben der Bank.",
+              "see": "Zwischen sechs und zwanzig Ziffern."
+            },
+            {
+              "lead": "Fügen Sie das Konto",
+              "rest": "einem aktiven Begünstigten hinzu.",
+              "see": "Das Konto steht in der Liste."
+            }
+          ],
+          "words": [
+            "ungültige kontonummer",
+            "begünstigter deaktiviert",
+            "konto ersetzen"
+          ]
+        }
+      ]
+    }
+  ]
+}

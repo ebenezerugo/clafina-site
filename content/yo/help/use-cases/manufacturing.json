@@ -1,0 +1,954 @@
+{
+  "kind": "help-use-cases",
+  "module": "manufacturing",
+  "sources": [
+    "content/en/help/guides/manufacturing.json (the articles on plants, work centres, machines, people, bills, routings, lifecycle, changes, production orders, planning, scheduling, shop floor, quality, held output, projects, risks and costing)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/production/work-orders.component.ts and work-order-detail.component.ts (statuses, material filters, actions)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/shopfloor/shop-floor.component.ts (windows, tabs, OEE parts)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/automation, audit and search components"
+  ],
+  "story": {
+    "question": "Kí ló dé tí ẹ ó fi lo Ìṣẹ̀dá ọjà?",
+    "title": "Ẹ mọ ohun tí ẹ lè ṣe, ohun tí ó nílò àti iye owó tí ó ná, ṣáájú àti lẹ́yìn tí a bá ṣe iṣẹ́ náà",
+    "rule": "Ìlérí láti fi ọjà jíṣẹ́ dára tó ìmọ̀ yín nípa èròjà, ẹ̀rọ, ènìyàn àti àkókò tó wà lẹ́yìn rẹ̀ nìkan.",
+    "why": "Ìṣẹ̀dá ọjà ní gbogbo ohun tó wà láàrin ìpinnu ohun tí a ó ṣe àti ìgbà tí ọjà tí a ti parí bá wọ ọjà ìpamọ́. Àtòjọ èròjà ni àtòjọ ohun tó ń lọ sínú ọjà kan. Ipa ọ̀nà ìṣẹ̀dá ni àtòjọ àwọn ìgbésẹ̀ tí ó ń gbà kọjá. Àṣẹ ìṣẹ̀dá ń sọ iye tí a ó ṣe àti títí di ìgbà wo. Ìṣètò ń sọ ọ́ di àṣẹ iṣẹ́ (iṣẹ́ fún ilẹ̀ ilé iṣẹ́), ó ń di èròjà mú, ó sì ń sọ fún yín ní kùtùkùtù tí ọjọ́ náà bá wà nínú ewu.",
+    "steps": [
+      "Ẹ ń ṣàpèjúwe ọjà kọ̀ọ̀kan lẹ́ẹ̀kan: àtòjọ èròjà rẹ̀ àti ipa ọ̀nà ìṣẹ̀dá rẹ̀, tí a tú sílẹ̀ láti ọjọ́ tí ẹ yàn.",
+      "Ẹ ń ṣètò ilé iṣẹ́ ìṣẹ̀dá, ibùdó iṣẹ́ (ibi tí a ti ń ṣe iṣẹ́), ẹ̀rọ, irinṣẹ́ àti ènìyàn, pẹ̀lú wákàtí iṣẹ́ àti ọgbọ́n iṣẹ́ wọn.",
+      "Ẹ ń ṣe àṣẹ ìṣẹ̀dá kan. Ìṣètò ń ṣírò àṣẹ iṣẹ́, èròjà àti ọjọ́. Ẹ ń tú u sílẹ̀ sí ilẹ̀ ilé iṣẹ́.",
+      "Àwọn olùṣiṣẹ́ ẹ̀rọ ń bẹ̀rẹ̀ ìgbésẹ̀ kọ̀ọ̀kan, wọ́n ń ròyìn rẹ̀, wọ́n sì ń parí rẹ̀ láti fóònù wọn tàbí ojú ìbòjú ilẹ̀ ilé iṣẹ́. Ọjà ìpamọ́ ń yí padà, iye owó sì ń pọ̀ sí i bí wọ́n ṣe ń ròyìn.",
+      "A ń ṣàkọsílẹ̀ àyẹ̀wò dídára, ìdádúró àti ẹyọ tó bàjẹ́ bí wọ́n ṣe ń ṣẹlẹ̀, ẹ sì ń ka iye owó tí iṣẹ́ náà ná ní ìfiwéra pẹ̀lú iye tó yẹ kí ó ná."
+    ],
+    "forYou": {
+      "any": "{name} lè sọ bẹ́ẹ̀ ni tàbí bẹ́ẹ̀ kọ́ fún oníbàárà lórí ọjọ́ ìfijíṣẹ́ pẹ̀lú ìdí, kí ó sì rí ohun tó ń ṣiṣẹ́, ohun tó dúró àti ohun tó ti pẹ́ ní gbogbo {places}.",
+      "manufacturing": "Èyí ni gbogbo ìlà ìṣẹ̀dá yín lórí àkọsílẹ̀ kan ṣoṣo: àgbékalẹ̀, ètò àkókò, ilẹ̀ ilé iṣẹ́, dídára àti iye owó. A ń tú àyípadà sí àtòjọ èròjà tàbí ipa ọ̀nà ìṣẹ̀dá sílẹ̀ bí ẹ̀dà tuntun, kí àṣẹ tó ń lọ lọ́wọ́ lè dúró lórí ẹ̀dà tí a fi ṣètò rẹ̀.",
+      "wholesale": "Tí ẹ bá ń dì, ń pò tàbí ń kó ohun tí ẹ ń tà jọ pọ̀, ẹ ṣe é níbí. Ọjà tí a ti parí ń wọ ọjà ìpamọ́, ó ti ṣetán fún àṣẹ títà, ní iye owó tí a fi ṣe é.",
+      "restaurant": "Ilé ìdáná àárín jẹ́ ilé iṣẹ́ ìṣẹ̀dá kan. Ìlànà oúnjẹ ni àtòjọ èròjà, ìgbésẹ̀ ìpalẹ̀mọ́ ni ipa ọ̀nà ìṣẹ̀dá, ìpele oúnjẹ kọ̀ọ̀kan sì jẹ́ àṣẹ ìṣẹ̀dá tó ń kún ọjà ìpamọ́ fún àwọn ẹ̀ka ilé oúnjẹ yín.",
+      "construction": "A lè ṣe àwọn apá tí a ṣe fún iṣẹ́ kan, bí férémù, pákó tàbí ohun ìsomọ́, bí iṣẹ́ àkànṣe ìṣẹ̀dá pẹ̀lú iṣẹ́ ṣíṣe, ewu àti ètò ìnáwó tirẹ̀.",
+      "farming": "A lè ṣe iṣẹ́ lórí ohun tí ẹ gbìn, bí fífún òróró, lílọ̀ tàbí dídì, bí àṣẹ ìṣẹ̀dá pẹ̀lú àkọsílẹ̀ èso tí a rí àti ìfòfò."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Ẹ ṣàyẹ̀wò bóyá a lè fi àṣẹ tuntun jíṣẹ́ ní ọjọ́ tí oníbàárà fẹ́, kí ẹ sì rí èròjà tàbí ẹ̀rọ tó ń dá a dúró",
+        "example": "Olùṣe àga àti tábìlì · Lagos"
+      },
+      {
+        "for": "manufacturing",
+        "text": "Ẹ tú àtòjọ èròjà àti ipa ọ̀nà ìṣẹ̀dá ọjà tuntun kan sílẹ̀, lẹ́yìn náà ẹ ṣe àṣẹ ìṣẹ̀dá àkọ́kọ́ láti inú rẹ̀",
+        "example": "Ilé iṣẹ́ ọ̀rá oníke · Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Ẹ ṣe ọbẹ̀ àti oúnjẹ yíyan ojoojúmọ́ bí àṣẹ ìṣẹ̀dá, kí a lè ka ọjà ìpamọ́ ẹ̀ka kọ̀ọ̀kan kí a sì ṣírò iye owó rẹ̀",
+        "example": "Ilé ìdáná àárín · Accra"
+      },
+      {
+        "for": "farming",
+        "text": "Ẹ ṣàkọsílẹ̀ ìpele gbáàgùdá tí a lọ̀ di ìyẹ̀fun, pẹ̀lú ẹyọ tó bàjẹ́ àti iye owó iṣẹ́ náà",
+        "example": "Olùṣiṣẹ́ ọjà oko · Ibadan"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "question": "Kí ló dé tí ẹ ó fi ṣe àṣẹ ìṣẹ̀dá?",
+      "title": "Àṣẹ ìṣẹ̀dá ń sọ ohun tí a ó ṣe, iye rẹ̀ àti títí di ìgbà wo, ó sì ń sọ ọ́ di iṣẹ́",
+      "rule": "A gbọ́dọ̀ kọ ìlérí láti ṣe nǹkan sílẹ̀ kí a tó lo èròjà. Àṣẹ ìṣẹ̀dá ni ìlérí náà.",
+      "why": "Àṣẹ ìṣẹ̀dá ni ìtọ́ni yín láti ṣe iye kan nínú ọjà kan ní ọjọ́ kan. Ìṣètò ń sọ ọ́ di àṣẹ iṣẹ́ (ọ̀kan fún ọjà náà àti ọ̀kan fún apá kọ̀ọ̀kan tí a kọ́kọ́ ṣe tí ọjà ìpamọ́ kò lè bójú tó), ó ń di ọjà ìpamọ́ ọ̀fẹ́ tí ó nílò mú, ó sì ń ṣírò àwọn ọjọ́. Ẹ ó rí i lẹ́sẹ̀kẹsẹ̀ tí yóò bá parí pẹ́ tàbí tí èròjà kò bá tó.",
+      "steps": [
+        "Ẹ ń tẹ “Àṣẹ ìṣẹ̀dá tuntun”, ẹ sì ń yan ọjà, iye, ọjọ́ tí a nílò rẹ̀ àti ilé iṣẹ́ ìṣẹ̀dá. Ó lè jẹ́ fún ohun ìfijíṣẹ́ iṣẹ́ àkànṣe kan, ìlà kan nínú àṣẹ títà, tàbí kò sí ohun pàtó kan.",
+        "Ó ń bẹ̀rẹ̀ bí àkọ̀pamọ́. Ẹ ń tẹ “Ṣètò rẹ̀”, ẹ sì ń ka “Nípa ètò náà”, èyí tó ń sọ bóyá yóò parí pẹ́ tàbí èròjà kò tó.",
+        "Tí èròjà kò bá tó, ẹ ń béèrè ohun tó kù láti mẹ́nù “Ìgbésẹ̀”, a sì ń ṣe àkọ̀pamọ́ ìbéèrè rírà fún wọn.",
+        "Ẹ ń tẹ “Tú sílẹ̀ sí ilẹ̀ ilé iṣẹ́”, àṣẹ iṣẹ́ rẹ̀ sì ń hàn fún àwọn tó ń ṣe iṣẹ́ náà."
+      ],
+      "forYou": {
+        "any": "Ẹ ń ṣèlérí ọjọ́ kan kìkì lẹ́yìn tí ìṣètò bá ti fi èròjà àti àkókò tó wà lẹ́yìn rẹ̀ hàn yín.",
+        "manufacturing": "Ẹ ṣe àṣẹ kan fún iṣẹ́ oníbàárà kọ̀ọ̀kan tàbí fún ìpele kọ̀ọ̀kan. Yíyí iye, ọjọ́ tàbí ilé iṣẹ́ ìṣẹ̀dá àṣẹ tí a ti ṣètò padà ń tún un ṣètò, kí àwọn iye má bàa di ti àtijọ́.",
+        "wholesale": "Ẹ so àṣẹ náà mọ́ ìlà kan nínú àṣẹ títà, kí iye àti ọjọ́ oníbàárà lè kún ara wọn, kí ọjà tí a ti parí sì padà wá sórí títà yẹn.",
+        "construction": "Ẹ so àṣẹ náà mọ́ ohun ìfijíṣẹ́ iṣẹ́ àkànṣe kan, kí a lè ka ohun tí ẹ ṣe fún iṣẹ́ kan sórí iṣẹ́ yẹn.",
+        "restaurant": "Ẹ lo àṣẹ kan fún ìpele ìpalẹ̀mọ́ kọ̀ọ̀kan fún ọjọ́ kan tàbí ayẹyẹ kan, kí a lè di èròjà oúnjẹ mú kí ilé ìdáná tó bẹ̀rẹ̀."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣètò àṣẹ ẹyọ 500 kí ẹ sì rí i pé èròjà 2 kò tó, lẹ́yìn náà ẹ ṣe ìbéèrè rírà láti ojú-ìwé kan náà",
+          "example": "Olùṣe ọṣẹ · Kumasi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Ẹ ṣe àṣẹ láti ìlà kan nínú àṣẹ títà oníbàárà kí ọjà tí a ti parí lè so mọ́ títà yẹn",
+          "example": "Olùpínkiri oúnjẹ inú páálí · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Ẹ ṣe àṣẹ fún ohun ìfijíṣẹ́ iṣẹ́ àkànṣe kan, bí férémù fèrèsé 40, kí iye owó rẹ̀ lè bọ́ sórí iṣẹ́ àkànṣe náà",
+          "example": "Ibi iṣẹ́ gbẹ́nàgbẹ́nà · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ tún àṣẹ náà ṣètò lẹ́yìn tí a bá tú àtòjọ èròjà tuntun sílẹ̀, kí ó lè mú ẹ̀dà tó tuntun jù",
+          "example": "Ilé iṣẹ́ aṣọ · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "question": "Kí ni àṣẹ iṣẹ́?",
+      "title": "Àṣẹ iṣẹ́ jẹ́ iṣẹ́ kan fún ilẹ̀ ilé iṣẹ́: ohun tí a ó ṣe, iye rẹ̀, ibi tí a ó ti ṣe é àti títí di ìgbà wo",
+      "rule": "Àwọn tó ń ṣiṣẹ́ lórí ilẹ̀ ilé iṣẹ́ nílò iṣẹ́ kan tó ṣe kedere ní àkókò kan, pẹ̀lú èròjà àti ìgbésẹ̀ lẹ́gbẹ̀ẹ́ rẹ̀.",
+      "why": "A ń ṣe àṣẹ iṣẹ́ nígbà tí a bá ṣètò àṣẹ ìṣẹ̀dá. Ó ní ọjà tàbí apá tí a kọ́kọ́ ṣe, iṣẹ́ tí a dà kọ láti ipa ọ̀nà ìṣẹ̀dá rẹ̀, èròjà àti ipò ọ̀kọ̀ọ̀kan nínú ọjà ìpamọ́, àti ẹni tó ń ṣe é. Ẹ ń lo ojú-ìwé yìí láti rí iṣẹ́ tó ń dúró, tó ń lọ lọ́wọ́, tí a dá dúró tàbí tó ti parí, àti èyí tí èròjà rẹ̀ kò tó.",
+      "steps": [
+        "Ẹ ṣí Àṣẹ iṣẹ́ kí ẹ sì ṣà á gẹ́gẹ́ bí ipò, tàbí gẹ́gẹ́ bí èròjà tó wà, tí apá kan wà tàbí tí kò tó.",
+        "Ẹ ṣí àṣẹ iṣẹ́ kan láti rí iṣẹ́ rẹ̀, èròjà rẹ̀ àti àwọn apá tí a kọ́kọ́ ṣe tó wà lábẹ́ rẹ̀.",
+        "Láti inú ìgbésẹ̀ rẹ̀, ẹ ń di ohun tó wà ní ọ̀fẹ́ mú, ẹ ń béèrè ohun tó kù, ẹ ń pàṣẹ iṣẹ́ tí a rán jáde sí olùpèsè, tàbí ẹ ń dá ọjà ìpamọ́ tí a dì mú padà.",
+        "Ẹ yan olùṣiṣẹ́ ẹ̀rọ kan, lẹ́yìn náà ẹ parí àṣẹ iṣẹ́ náà nígbà tí a bá ti ṣe é tán. Ẹ tún lè tẹ àmì rẹ̀ jáde fún ilẹ̀ ilé iṣẹ́."
+      ],
+      "forYou": {
+        "any": "Àtòjọ kan ń fi ohun tó ṣí sílẹ̀, tó ń dúró, tó ń lọ lọ́wọ́, tí a dá dúró àti tó ti parí hàn, kí ohunkóhun má bàa wà níbẹ̀ láìsí ẹni tó kíyè sí i.",
+        "manufacturing": "Ẹ ṣà á gẹ́gẹ́ bí èròjà tí kò tó láti rí iṣẹ́ tí kò lè bẹ̀rẹ̀, lẹ́yìn náà ẹ béèrè ohun tó kù ní ìgbésẹ̀ kan.",
+        "wholesale": "Ẹ tẹ àmì náà jáde kí àwọn olùdìpọ̀ lè sìkánì àṣẹ iṣẹ́ náà kí wọ́n sì ṣí i lórí ojú ìbòjú ilẹ̀ ilé iṣẹ́.",
+        "restaurant": "Iṣẹ́ ìpalẹ̀mọ́ fún oúnjẹ kan lórí mẹ́nù jẹ́ àṣẹ iṣẹ́, alásè sì ń rí èròjà oúnjẹ tí yóò mú."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣà àwọn àṣẹ iṣẹ́ tí èròjà wọn kò tó ní òwúrọ̀ Ọjọ́ Ajé, kí ẹ sì béèrè ohun tó kù kí ẹnikẹ́ni tó bẹ̀rẹ̀",
+          "example": "Ilé búrẹ́dì · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ pàṣẹ kí a rán iṣẹ́ jáde sí olùpèsè tó ń kun nǹkan fún àṣẹ iṣẹ́ kan nígbà tí ìyókù ń wà nínú ilé",
+          "example": "Ilé iṣẹ́ irin · Durban"
+        },
+        {
+          "for": "any",
+          "text": "Ẹ fagilé àṣẹ iṣẹ́ kan fún àṣẹ oníbàárà tí a fagilé, kí ẹ sì dá ọjà ìpamọ́ tí a dì mú padà",
+          "example": "Olùṣe àga àti tábìlì · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "question": "Báwo ni mo ṣe lè ṣàyẹ̀wò ọjọ́ ìfijíṣẹ́?",
+      "title": "Ẹ dá oníbàárà lóhùn bẹ́ẹ̀ ni tàbí bẹ́ẹ̀ kọ́ lórí ọjọ́ kan, kí ẹ sì mọ ìdí rẹ̀, láìṣe ìlérí kankan",
+      "rule": "Ẹ kò gbọ́dọ̀ ṣèlérí ọjọ́ tí ẹ kò lè mú ṣẹ.",
+      "why": "Ìṣètò ń béèrè bóyá a lè ṣe iye kan ní ọjọ́ kan, láìdi ọjà ìpamọ́ kankan mú tàbí gba àkókò kankan sílẹ̀. Ẹ ó rí bẹ́ẹ̀ ni tàbí bẹ́ẹ̀ kọ́, ọjọ́ tí yóò parí àti ọjọ́ tó pẹ́ jù tí iṣẹ́ gbọ́dọ̀ bẹ̀rẹ̀. Ó ń fi ohun tó ń dá ọjọ́ náà dúró hàn: èròjà, olùpèsè, agbára iṣẹ́, ìtọ́jú, òṣìṣẹ́ àti ipa ọ̀nà ìṣẹ̀dá. Ó tún ń to èròjà tí kò tó, ohun tí a ó ṣe nítorí pé ọjà ìpamọ́ wà ní ìwọ̀n àtúnrà rẹ̀ tàbí nísàlẹ̀ rẹ̀, àti iye iṣẹ́ ọ̀sẹ̀ kọ̀ọ̀kan lórí ibùdó iṣẹ́ kọ̀ọ̀kan.",
+      "steps": [
+        "Ẹ ṣí Ìṣètò kí ẹ sì lọ sí “Ṣé a lè fi jíṣẹ́?”, lẹ́yìn náà ẹ yan ọjà, iye àti ọjọ́, àti ilé iṣẹ́ ìṣẹ̀dá tí ẹ bá fẹ́.",
+        "Ẹ tẹ “Ṣàyẹ̀wò ọjọ́ náà” kí ẹ sì ka ìdáhùn, ọjọ́ ìparí àti ọjọ́ tó pẹ́ jù láti bẹ̀rẹ̀.",
+        "Ẹ ka àwọn kókó: ọ̀kọ̀ọ̀kan ń sọ ohun tó ń dá ọjọ́ náà dúró.",
+        "Ẹ ṣí “Àìtó” kí ẹ sì ṣe ìbéèrè rírà fún ohun tí àṣẹ iṣẹ́ tó ń lọ ṣì kò ní, tàbí kí ẹ ṣí “Láti ṣe” láti bẹ̀rẹ̀ àṣẹ ìṣẹ̀dá fún ọjà tó wà ní ìwọ̀n àtúnrà wọn tàbí nísàlẹ̀ rẹ̀."
+      ],
+      "forYou": {
+        "any": "Ẹ ń dá oníbàárà lóhùn ní ìṣẹ́jú díẹ̀, pẹ̀lú ìdí, a kò sì ní fi ohunkóhun pamọ́ títí ẹ ó fi pinnu.",
+        "manufacturing": "Ẹ lo “Agbára iṣẹ́” láti rí ibùdó iṣẹ́ tí iṣẹ́ tó ń dúró dè é pọ̀ ju ohun tí ó lè ṣe ní ọ̀sẹ̀ kan, kí ẹ tó gba àṣẹ mìíràn.",
+        "wholesale": "“Láti ṣe” ń fi ọjà tó wà ní ìwọ̀n àtúnrà wọn tàbí nísàlẹ̀ rẹ̀ hàn, kí ẹ lè ṣe ọjà ìpamọ́ kí oníbàárà tó béèrè.",
+        "farming": "Ẹ ṣàyẹ̀wò bóyá a lè ṣe iṣẹ́ ìṣẹ̀dá fún iye tí olùrà kan fẹ́ kí àsìkò ìkórè tó parí."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ sọ fún olùrà kan pé bẹ́ẹ̀ ni, ní ọjọ́ 14, àti ọjọ́ tó pẹ́ jù láti bẹ̀rẹ̀, láti inú ìdáhùn tó wà lójú ìbòjú",
+          "example": "Ilé ìtẹ̀wé · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ka ìwò “Agbára iṣẹ́” kí ẹ sì rí i pé iṣẹ́ ti pọ̀ jù fún ibùdó ìjóhun ní ọ̀sẹ̀ 3, lẹ́yìn náà ẹ gbé iṣẹ́ kiri",
+          "example": "Ibi iṣẹ́ irin · Johannesburg"
+        },
+        {
+          "for": "wholesale",
+          "text": "Ẹ bẹ̀rẹ̀ àṣẹ ìṣẹ̀dá láti àtòjọ “Láti ṣe” fún ọjà tó ti dín kù dé ìwọ̀n àtúnrà wọn",
+          "example": "Olùṣe ohun ìṣaralóge · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "question": "Báwo ni ètò àkókò ṣe ń ṣiṣẹ́?",
+      "title": "Ẹ fi iṣẹ́ kọ̀ọ̀kan sórí ẹ̀rọ àti àkókò kan, kí ẹ sì gbé e kiri nípa fífà á",
+      "rule": "Ẹ̀rọ àti ènìyàn lè ṣe nǹkan kan ṣoṣo ní àkókò kan. Ètò àkókò tí kò ka ìyẹn sí jẹ́ àfẹ́lẹ́ lásán.",
+      "why": "Ètò àkókò ń fi iṣẹ́ kọ̀ọ̀kan sórí ẹ̀rọ kan, ó sì ń fún un ní ènìyàn, èyí tó kánjú jù lọ ní àkọ́kọ́, ní lílo wákàtí iṣẹ́, ọgbọ́n iṣẹ́, ipò ẹ̀rọ àti àsìkò iṣẹ́ tí ẹ ti ṣètò. A ń kọ ìgbésẹ̀ tó bá rú òfin kan pẹ̀lú ìdí rẹ̀. Ẹ lè rí èsì gẹ́gẹ́ bí ẹ̀rọ, ibùdó iṣẹ́, ènìyàn, ìlà tàbí àṣẹ, bí àtẹ àkókò, kàlẹ́ńdà tàbí pátákó.",
+      "steps": [
+        "Ẹ tẹ “Mú olùṣètò àkókò ṣiṣẹ́”. A ń fi iṣẹ́ kọ̀ọ̀kan sórí ẹ̀rọ kan, èyí tó kánjú jù lọ ní àkọ́kọ́. “Dán olùṣètò àkókò wò” ń fi èsì hàn láìfi í pamọ́.",
+        "Ẹ wo pátákó náà gẹ́gẹ́ bí ẹ̀rọ, ibùdó iṣẹ́, ènìyàn, ìlà tàbí àṣẹ.",
+        "Ẹ fa ọ̀pá kan lọ sí àkókò tuntun. Tí kò bá lè lọ síbẹ̀, a ó sọ ìdí rẹ̀ fún yín, ẹ sì lè yàn láti gbé e kí ẹ ṣètò ìyókù yí i ká.",
+        "Ẹ ṣí “Ó nílò àfiyèsí” fún ohun tí a kò tíì ṣètò àkókò rẹ̀, àti “Ibi tí iṣẹ́ ti há” fún ibùdó iṣẹ́ tí iṣẹ́ wọn pọ̀ ju ohun tí wọ́n lè ṣe lọ."
+      ],
+      "forYou": {
+        "any": "Iṣẹ́ tí ẹ gbé kiri ń dúró sí ibi tí ẹ fi í sí nígbà tí olùṣètò àkókò bá tún ṣiṣẹ́, kí ìpinnu yín lè wà níbẹ̀.",
+        "manufacturing": "Nígbà tí ẹ̀rọ kan bá bàjẹ́, iṣẹ́ rẹ̀ ń dúró, a sì tún ṣètò àkókò fún àwọn àṣẹ tó ń dúró dè é. Ẹ lo “Àbá ìṣẹ̀lẹ̀” láti béèrè ìbéèrè “bí ó bá jẹ́ pé” lórí ẹ̀dà ètò náà.",
+        "construction": "A lè rí iṣẹ́ ibi iṣẹ́ ọwọ́ fún iṣẹ́ àkànṣe kan gẹ́gẹ́ bí àṣẹ, kí ẹ lè sọ fún ẹgbẹ́ ibi ìkọ́lé ìgbà tí àwọn apá yóò ṣetán."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ kọ́kọ́ dán olùṣètò àkókò wò lórí ẹ̀dà kan, ẹ ṣàyẹ̀wò èsì, lẹ́yìn náà ẹ fi í pamọ́",
+          "example": "Ilé iṣẹ́ ìdìpọ̀ · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fa àṣẹ kánjúkánjú kan síwájú àwọn yòókù, kí ẹ sì gba ìdí tí a fi kọ̀ ọ́ nígbà tí ẹ̀rọ náà bá wà ní títì ní ọjọ́ yẹn",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ṣí “Ibi tí iṣẹ́ ti há” kí ẹ sì rí ibùdó kan ṣoṣo tó ń dá àṣẹ 3 dúró, lẹ́yìn náà ẹ fi àsìkò iṣẹ́ kan kún un",
+          "example": "Olùṣe nǹkan irin · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Ẹ ṣe àbá ìṣẹ̀lẹ̀ kan fún ẹ̀rọ tí kò ní ṣiṣẹ́ fún ọ̀sẹ̀ kan, kí ẹ sì rí ìfijíṣẹ́ tí yóò yí padà",
+          "example": "Olùṣe àga àti tábìlì · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "question": "Kí ni ojú-ìwé Ilẹ̀ ilé iṣẹ́ ń fi hàn?",
+      "title": "Ẹ wo ohun tí a ń ṣe, ẹni tó ń ṣe é, lórí ẹ̀rọ wo, àti bí ó ṣe ń lọ",
+      "rule": "Ẹni tó ń darí ilé iṣẹ́ ìṣẹ̀dá nílò ipò ilẹ̀ ilé iṣẹ́ láìrìn kiri inú rẹ̀.",
+      "why": "Ilẹ̀ ilé iṣẹ́ ni ìwò ìsinsìnyí ti ilé iṣẹ́ ìṣẹ̀dá: àṣẹ iṣẹ́ tó wà lọ́wọ́ àti èyí tó ti pẹ́, ẹ̀rọ tó ń ṣiṣẹ́ àti èyí tó dúró, ènìyàn tó ti wọlé iṣẹ́ sórí iṣẹ́ kan, àti iye fún àkókò kan: ẹyọ tí a ṣe, ìyára ìṣẹ̀dá, ìdànù, àkókò ìdáwọ́dúró àti ìṣiṣẹ́ dáadáa (OEE, èyí tó ń da bí ẹ̀rọ ṣe wà nílẹ̀ tó, bí ó ṣe yára tó àti bí ọjà tí a ṣe ṣe dára tó pọ̀). Ó ń yí padà nígbà tí a bá ròyìn ohunkóhun lórí ilẹ̀ ilé iṣẹ́.",
+      "steps": [
+        "Ẹ yan àkókò náà: wákàtí 8 tó kọjá, wákàtí 24, ọjọ́ 3 tàbí ọ̀sẹ̀ kan.",
+        "Ẹ ka “Báyìí” fún iṣẹ́ tó wà lọ́wọ́, àti “Ẹ̀rọ àti ènìyàn” fún ohun tó ń ṣiṣẹ́ tàbí tó dúró àti ìdí rẹ̀.",
+        "Ẹ ṣí “Ìdádúró” láti rí ibi tí àkókò lọ, kí ẹ sì tẹ “Iṣẹ́ mi” láti ṣí iṣẹ́ tiyín.",
+        "Àwọn alábòójútó ń ṣètò àtòjọ ìdí fún ìdádúró, ìsinmi iṣẹ́ àti ìdànù lábẹ́ “Ìdí”."
+      ],
+      "forYou": {
+        "any": "Ojú-ìwé kan ń sọ ohun tó ti pẹ́, ohun tó dúró àti ẹni tó wà lórí kí ni fún alábòójútó, pẹ̀lú ìdí ìdádúró kọ̀ọ̀kan.",
+        "manufacturing": "Ẹ ka ìdànù àti àkókò ìdáwọ́dúró fún àkókò náà, àti OEE pẹ̀lú apá mẹ́ta rẹ̀ ní ọ̀rọ̀ lẹ́gbẹ̀ẹ́ rẹ̀, láti rí apá tí ẹ ó tún ṣe.",
+        "wholesale": "Tí ẹ bá ń dì ọjà tàbí ẹ ń kó o jọ pọ̀, ojú-ìwé kan náà ń fi àwọn ìlà ìdìpọ̀ àti ẹni tó wà lórí wọn hàn."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣí ojú-ìwé náà ní ìbẹ̀rẹ̀ àsìkò iṣẹ́ kan, kí ẹ sì rí ẹ̀rọ tó dúró àti ìdí tí a fún un",
+          "example": "Ilé iṣẹ́ ìgò ohun mímu · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi ìdànù àti àkókò ìdáwọ́dúró ọ̀sẹ̀ tó kọjá wéra láti rí ìdí ìdádúró tí ó gba àkókò jù",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Mombasa"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ṣàyẹ̀wò pé kò sí ẹni tó ṣì wọlé iṣẹ́ sórí iṣẹ́ tó ti parí ní òpin ọjọ́",
+          "example": "Ilé iṣẹ́ aṣọ · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "question": "Báwo ni àwọn olùṣiṣẹ́ ẹ̀rọ ṣe ń lo Iṣẹ́ mi?",
+      "title": "Ẹ bẹ̀rẹ̀ ìgbésẹ̀ kan, ẹ ròyìn rẹ̀, kí ẹ sì parí rẹ̀ láti fóònù yín tàbí ojú ìbòjú ilẹ̀ ilé iṣẹ́",
+      "rule": "Ẹni tó ṣe nǹkan ni ó gbọ́dọ̀ kọ àkọsílẹ̀ ohun tí a ṣe, ní àkókò náà.",
+      "why": "Iṣẹ́ mi ń to àwọn iṣẹ́ tí a fún yín, èyí tó ń lọ lọ́wọ́ ní àkọ́kọ́. Ẹ ń ṣí iṣẹ́ kan, ẹ sì ń rí iye, èròjà, ìlànà iṣẹ́, àkíyèsí ààbò, àwòrán àti ẹ̀rọ náà. Ẹ ń bẹ̀rẹ̀ rẹ̀, ẹ ń ròyìn ẹyọ tó dára àti èyí tó bàjẹ́, ẹ ń ròyìn ìṣòro èyíkéyìí, ẹ sì ń parí rẹ̀. Ọjà ìpamọ́ àti iye owó ń yí padà bí ẹ ṣe ń ròyìn. Ó ń ṣiṣẹ́ láìsí ayélujára, ó sì ń fi ohun tí ẹ ṣe ránṣẹ́ nígbà tí ẹ bá padà sórí ayélujára.",
+      "steps": [
+        "Ẹ ṣí Iṣẹ́ mi, tàbí kí ẹ sìkánì àmì àṣẹ iṣẹ́ kan, kí ẹ sì ṣí iṣẹ́ náà.",
+        "Ẹ gbé èròjà tí a ń lò ní ìgbésẹ̀ yìí jáde. Ẹ dá ohun tí ẹ kò lò padà, kí ẹ sì kọ èyí tó bàjẹ́ sílẹ̀ bí àdánù.",
+        "Ẹ tẹ “Bẹ̀rẹ̀”: ẹ̀rọ náà ń hàn bí èyí tó ń ṣiṣẹ́, àkókò yín sì bẹ̀rẹ̀. Ẹ ròyìn ẹyọ tó dára àti èyí tó bàjẹ́ bí ẹ ṣe ń lọ, pẹ̀lú ìdí fún èyí tó bàjẹ́.",
+        "Ẹ tẹ “Parí” nígbà tí ẹ bá ti parí. Ní iṣẹ́ tó kẹ́yìn, a ń gba ẹyọ tó dára sínú ọjà ìpamọ́. Tí ẹ bá ṣe kéré sí iye tí a béèrè, ẹ sọ ìdí rẹ̀."
+      ],
+      "forYou": {
+        "any": "Àwọn olùṣiṣẹ́ ẹ̀rọ kì í kọ̀wé sórí ìwé, kò sì sí ẹni tí yóò tún un tẹ̀ lẹ́yìn náà. Ohun tí wọ́n ròyìn ni ohun tí ilé iṣẹ́ ìṣẹ̀dá ń kọ sílẹ̀.",
+        "manufacturing": "Ẹ ròyìn ìdádúró tàbí àbùkù láti ojú ìbòjú kan náà. Ìdádúró ń dá iṣẹ́ náà dúró, ó ń ṣètò ipò ẹ̀rọ náà, ó sì ń kà bí àkókò ìdáwọ́dúró títí ẹ ó fi tẹ pé ìṣòro náà ti parí.",
+        "restaurant": "Àwọn alásè lè ròyìn iye tí wọ́n pèsè àti ohun tó bàjẹ́, kí ọjà ìpamọ́ ilé ìdáná lè péye láìsí kíkà ní òpin ọjọ́."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ sìkánì àmì tó wà lórí àṣẹ iṣẹ́ kan, ẹ gbé èròjà jáde, kí ẹ sì tẹ “Bẹ̀rẹ̀”",
+          "example": "Ilé búrẹ́dì · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ròyìn ẹyọ 3 tó bàjẹ́ pẹ̀lú ìdí rẹ̀, lẹ́yìn náà ẹ parí pẹ̀lú iye tó kéré sí èyí tí a béèrè, kí ẹ sì ṣàlàyé ìdí rẹ̀",
+          "example": "Ilé iṣẹ́ ìkójọ ẹ̀rọ itanna · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ dá dúró nígbà tí iná mànàmáná bá lọ, kí ẹ sì tẹ̀síwájú nígbà tí ó bá dé, ní ṣíṣiṣẹ́ láìsí ayélujára láàrin àkókò náà",
+          "example": "Ilẹ̀ ilé iṣẹ́ · Kano"
+        },
+        {
+          "for": "any",
+          "text": "Ẹ darapọ̀ mọ́ iṣẹ́ kan tó ti ń lọ kí a lè ka àkókò olùṣiṣẹ́ ẹ̀rọ kejì",
+          "example": "Ibi iṣẹ́ gbẹ́nàgbẹ́nà · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "question": "Kí ni ìgbésí ayé ọjà?",
+      "title": "Ẹ gbé ọjà tuntun láti èrò dé ìtúsílẹ̀, pẹ̀lú àtòjọ èròjà àti ipa ọ̀nà ìṣẹ̀dá rẹ̀ tí a tú sílẹ̀ papọ̀",
+      "rule": "Ó yẹ kí a fọwọ́ sí ohun tí ẹ ń ṣe kí a tó ṣe é, àyípadà sì gbọ́dọ̀ fi àkọsílẹ̀ sílẹ̀.",
+      "why": "Ìgbésí ayé ọjà ń mú ọjà kan kọjá àwọn ìpele rẹ̀: èròǹgbà, ìmọ̀ ẹ̀rọ, àtòjọ èròjà, ipa ọ̀nà ìṣẹ̀dá, ìfọwọ́sí àti ìtúsílẹ̀. Ìgbésẹ̀ tí a kọ̀ ń fi ìdí rẹ̀ hàn. A ń di àtòjọ èròjà àti ipa ọ̀nà ìṣẹ̀dá rẹ̀ pọ̀ bí ẹ̀dà àtúnṣe kan, a sì ń tú wọn sílẹ̀ papọ̀. Àṣẹ kan ń dúró ti àwọn ẹ̀dà tí a fi ṣètò rẹ̀, kí àyípadà má bàa ya iṣẹ́ tó ń lọ lọ́wọ́ lẹ́nu.",
+      "steps": [
+        "Ẹ tẹ “Bẹ̀rẹ̀ ọjà kan”, tàbí kí ẹ bẹ̀rẹ̀ rẹ̀ ní èròǹgbà lórí ojú-ìwé ọjà kan.",
+        "Ẹ gbé e síwájú ní ìpele kan lẹ́ẹ̀kan. Nígbà tí a bá kọ ìgbésẹ̀ kan, ìdí rẹ̀ ń hàn lẹ́gbẹ̀ẹ́ rẹ̀.",
+        "Ẹ tẹ “Ẹ̀dà àtúnṣe tuntun” kí ẹ sì yan àkọ̀pamọ́ àtòjọ èròjà àti, tí ẹ bá ní ọ̀kan, àkọ̀pamọ́ ipa ọ̀nà ìṣẹ̀dá. Ẹ tẹ “Ṣàyẹ̀wò”, lẹ́yìn náà “Fi sílẹ̀ fún ìtúsílẹ̀”.",
+        "Tí ìlànà ìfọwọ́sí bá wà, ó ń dúró de olùfọwọ́sí. Tí kò bá sí, a ń tú u sílẹ̀ lẹ́sẹ̀kẹsẹ̀."
+      ],
+      "forYou": {
+        "any": "Ẹ mọ ẹ̀dà ọjà tó ń ṣiṣẹ́, ẹni tó tú u sílẹ̀ àti ìgbà wo. Àwòrán àti àpèjúwe iṣẹ́ ni a so mọ́ ọn láti Drive yín, wọ́n sì ń sọ fún yín nígbà tí ẹ̀dà tó tuntun jù bá jáde.",
+        "manufacturing": "Lẹ́yìn ìtúsílẹ̀, ètò yín lè béèrè àyípadà ìmọ̀ ẹ̀rọ tí a ti fọwọ́ sí kí ẹ tó ṣe ẹ̀dà àtúnṣe tuntun.",
+        "construction": "Ẹ lò ó fún ohun tí ẹ ń ṣe àgbékalẹ̀ rẹ̀ tí ẹ sì ń ṣe léraléra, bí ìlẹ̀kùn tàbí pákó ìlànà."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ gbé ọjà tuntun kan láti èròǹgbà dé ìtúsílẹ̀, kí ẹ sì fi àtòjọ èròjà àti ipa ọ̀nà ìṣẹ̀dá sílẹ̀ bí ẹ̀dà àtúnṣe kan",
+          "example": "Ilé iṣẹ́ ohun ìṣaralóge · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ so àwòrán kan mọ́ ọn láti Drive, kí ẹ sì rí ìkìlọ̀ nígbà tí àwòrán tó tuntun jù bá jáde",
+          "example": "Ilé iṣẹ́ irin · Pretoria"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi ẹ̀dà àtúnṣe kan sílẹ̀ fún ìfọwọ́sí, kí olórí ìmọ̀ ẹ̀rọ sì tú u sílẹ̀",
+          "example": "Olùṣe àga àti tábìlì · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "question": "Kí ló dé tí ẹ ó fi ní àtòjọ èròjà?",
+      "title": "Ẹ to ohun tó ń lọ sínú ọjà kọ̀ọ̀kan, kí iye owó, ọjà ìpamọ́ àti ìṣètò lè péye",
+      "rule": "Ẹ kò lè ṣírò iye owó, ṣètò tàbí rà fún ọjà tí ẹ kò kọ sílẹ̀.",
+      "why": "Àtòjọ èròjà (BOM) ń to èròjà kọ̀ọ̀kan àti iye rẹ̀ tí ó ń ṣe ọjà náà, pẹ̀lú ìdànù tí ó bá bẹ̀rẹ̀ pẹ̀lú rẹ̀ àti iṣẹ́ tí a ti ń mú un lò. Àtòjọ aláìrí jẹ́ apá tí a kọ́kọ́ ṣe tí a ń kà sínú àtòjọ tó wà lókè rẹ̀, tí a kì í ṣe ní òun nìkan. Ọjà àjùmọ̀ṣe àti ọjà ẹ̀gbẹ́ ni ohun mìíràn tí ṣíṣe é ń fún yín, pẹ̀lú ìpín iye owó ọjà àjùmọ̀ṣe kọ̀ọ̀kan. A ń tú àtòjọ kan sílẹ̀ láti ọjọ́ tí ẹ yàn, ẹ̀dà tuntun kọ̀ọ̀kan sì ń fòpin sí èyí tó ṣáájú rẹ̀.",
+      "steps": [
+        "Ẹ tẹ “Àtòjọ èròjà tuntun” kí ẹ sì yan ọjà náà. Ẹ yan “A ṣe é, a kó o pamọ́”, tàbí “Aláìrí”.",
+        "Ẹ fi ọjà kan kún un fún èròjà kọ̀ọ̀kan pẹ̀lú iye rẹ̀ àti ìdànù èyíkéyìí.",
+        "Ẹ fi ọjà àjùmọ̀ṣe àti ọjà ẹ̀gbẹ́ kún un tí ṣíṣe é bá ń fún yín ní nǹkan mìíràn pẹ̀lú. Ẹ tẹ “Fi ìlà pamọ́”, lẹ́yìn náà “Ṣàyẹ̀wò”.",
+        "Ẹ tẹ “Tú sílẹ̀” kí ẹ sì yan ọjọ́ tí ó máa bẹ̀rẹ̀ iṣẹ́. Láti yí àtòjọ tí a ti tú sílẹ̀ padà, ẹ yan ẹ̀dà tuntun, èyí tó ń bẹ̀rẹ̀ bí ẹ̀dà èyí tó kẹ́yìn."
+      ],
+      "forYou": {
+        "any": "Ẹ tẹ “Ṣírò rẹ̀” láti rí ohun tí iye kan nílò ní gbogbo ìpele, ní iye owó ọjà ìpamọ́ ti òní.",
+        "manufacturing": "Àtòjọ aláìrí ń pa apá tí a kọ́kọ́ ṣe tí ọ̀pọ̀ ọjà ń lò mọ́ sí ibì kan, kí ẹ lè yí i padà lẹ́ẹ̀kan fún gbogbo ọjà tó ń lò ó.",
+        "restaurant": "Àtòjọ náà ni ìlànà oúnjẹ yín: èròjà oúnjẹ, iye wọn àti àdánù ìgékúrò. Ọjà ẹ̀gbẹ́ bí omi ẹran láti inú egungun lè gbé apá kan iye owó.",
+        "farming": "Àtòjọ ọlọ lè fi ìyẹ̀fun hàn bí ọjà náà àti èèpo ọkà bí ọjà ẹ̀gbẹ́ pẹ̀lú ìpín iye owó rẹ̀."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ fi gbogbo èròjà fún ọjà tuntun kan kún un, kí ẹ sì tẹ “Ṣàyẹ̀wò” láti rí nǹkan tó kù kí ẹ tó tú u sílẹ̀",
+          "example": "Olùṣe aṣọ · Accra"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ẹ kọ ìlànà oúnjẹ kan bí àtòjọ èròjà pẹ̀lú àdánù ìgékúrò lórí èròjà oúnjẹ kọ̀ọ̀kan, kí ẹ sì rí iye owó rẹ̀ ní iye owó òde òní",
+          "example": "Ẹgbẹ́ ilé oúnjẹ · Dubai"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ tú ẹ̀dà tuntun sílẹ̀ láti ọjọ́ kìíní oṣù tó ń bọ̀ kí àṣẹ tó ń lọ lọ́wọ́ lè pa èyí àtijọ́ mọ́",
+          "example": "Ilé iṣẹ́ ọ̀dà · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Ẹ ṣàkọsílẹ̀ ìyẹ̀fun bí ọjà náà àti èèpo ọkà bí ọjà ẹ̀gbẹ́ tó ń gba ìpín iye owó",
+          "example": "Ọlọ ọkà · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "question": "Kí ni ipa ọ̀nà ìṣẹ̀dá ní nínú?",
+      "title": "Ẹ to ìgbésẹ̀ kọ̀ọ̀kan sílẹ̀, ibi tí a ti ń ṣe é, bí ó ṣe ń pẹ́ tó àti ohun tí ó nílò",
+      "rule": "Àkókò àti agbára iṣẹ́ ni a lè ṣètò kìkì fún ìgbésẹ̀ tí a kọ sílẹ̀.",
+      "why": "Ipa ọ̀nà ìṣẹ̀dá ni àtòjọ àwọn iṣẹ́ tí ọjà kan ń gbà kọjá. Iṣẹ́ kọ̀ọ̀kan ní ibùdó iṣẹ́ àti àkókò fún ìmúrasílẹ̀ (ẹ̀ẹ̀kan), ìṣiṣẹ́ (fún ẹyọ kọ̀ọ̀kan), ìdúró ní ìlà, ìgbéṣípò àti àyẹ̀wò. Ó lè dárúkọ iye òṣìṣẹ́, ìlànà iṣẹ́, ọgbọ́n iṣẹ́ àti irinṣẹ́ tí a nílò àti ẹ̀rọ. A lè rán iṣẹ́ kan jáde sí olùpèsè pẹ̀lú owó fún ẹyọ kọ̀ọ̀kan àti iye ọjọ́ tí yóò lò lọ́dọ̀ wọn.",
+      "steps": [
+        "Ẹ tẹ “Ipa ọ̀nà ìṣẹ̀dá tuntun” kí ẹ sì yan ọjà náà àti àtòjọ èròjà rẹ̀.",
+        "Ẹ fi iṣẹ́ kan kún un fún ìgbésẹ̀ kọ̀ọ̀kan, pẹ̀lú nọ́ńbà 10, 20 àti bẹ́ẹ̀ bẹ́ẹ̀ lọ, pẹ̀lú ibùdó iṣẹ́ àti ìṣẹ́jú rẹ̀.",
+        "Ẹ fi ọgbọ́n iṣẹ́ àti irinṣẹ́ tí ó nílò kún un. Ẹ tún lè dárúkọ ẹ̀rọ náà.",
+        "Ẹ tẹ “Fi iṣẹ́ pamọ́”, lẹ́yìn náà “Ṣàyẹ̀wò”, lẹ́yìn náà “Tú sílẹ̀” àti “Tú ẹ̀dà yìí sílẹ̀”."
+      ],
+      "forYou": {
+        "any": "Lábẹ́ “Àkókò tí ó nílò”, “Ṣírò rẹ̀” ń fi bí iye kan ṣe ń pẹ́ tó láti ìbẹ̀rẹ̀ dé òpin hàn.",
+        "manufacturing": "Olùṣètò àkókò ń lo ọgbọ́n iṣẹ́ àti irinṣẹ́, kí ìgbésẹ̀ kan lè lọ sọ́dọ̀ ẹni tó lè ṣe é àti irinṣẹ́ tí àtúnṣe ìwọ̀n rẹ̀ kò tíì kọjá àkókò.",
+        "wholesale": "Ìlà ìdìpọ̀ tàbí ìlà ìlẹ̀mọ́ àmì náà jẹ́ ipa ọ̀nà ìṣẹ̀dá, kí ẹ lè ṣètò wákàtí rẹ̀."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ to gígé, rírán àti píparí aṣọ bí iṣẹ́ 3, kí ẹ sì rí wákàtí fún ẹyọ 200",
+          "example": "Olùṣe aṣọ · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ rán ìgbésẹ̀ kíkun lọ sí olùpèsè ìta pẹ̀lú owó fún ẹyọ kọ̀ọ̀kan àti ọjọ́ 3 lọ́dọ̀ wọn",
+          "example": "Ilé iṣẹ́ irin · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi ọgbọ́n iṣẹ́ ìjóhun àti ohun èlò ìdìmú kún iṣẹ́ kan kí a lè ṣètò àkókò fún alájóhun tó mọṣẹ́ nìkan",
+          "example": "Olùṣe nǹkan irin · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "question": "Kí ló dé tí ẹ ó fi lo àyípadà ìmọ̀ ẹ̀rọ?",
+      "title": "Ẹ kọ ohun tó yẹ kí ó yí padà nínú àgbékalẹ̀ kan sílẹ̀, ìdí rẹ̀ àti ẹni tó pinnu",
+      "rule": "Àyípadà sí ohun tí ẹ ń ṣe gbọ́dọ̀ ní ìpinnu àti àkọsílẹ̀ kí ó tó dé ilẹ̀ ilé iṣẹ́.",
+      "why": "Àyípadà ìmọ̀ ẹ̀rọ jẹ́ ìbéèrè láti yí àgbékalẹ̀ ọjà kan padà: ohun tó ń yí padà, ìdí rẹ̀, ohun tí ó kàn, ìpàtàkì rẹ̀ àti ọjọ́ tí a fẹ́ kí ó bẹ̀rẹ̀. A ń pinnu lé e lórí, nípasẹ̀ ìlànà ìfọwọ́sí yín tí ẹ bá ní ọ̀kan, a sì ń ṣe é nípasẹ̀ ẹ̀dà àtúnṣe tuntun tó dárúkọ rẹ̀. Àyípadà sí àwòrán nìkan ni a ń sàmì pé ó parí tààrà.",
+      "steps": [
+        "Ẹ tẹ “Ìbéèrè àyípadà tuntun” kí ẹ sì yan ọjà náà.",
+        "Ẹ sọ ohun tó ń yí padà, ìdí rẹ̀, ohun tí ó kàn, ìpàtàkì rẹ̀ àti ọjọ́ tí a fẹ́ kí ó bẹ̀rẹ̀. A lè ṣe ìrísí ọ̀rọ̀ ìdí náà, ó sì lè dárúkọ alábàáṣiṣẹ́ kan tàbí àkọsílẹ̀ kan.",
+        "Ẹ tẹ “Fi sílẹ̀ fún ìpinnu”. A fọwọ́ sí i tàbí a kọ̀ ọ́.",
+        "Ẹ ṣe é: àyípadà sí àwòrán nìkan ni a ń sàmì pé ó parí, èyíkéyìí mìíràn sì ni ẹ̀dà àtúnṣe tó dárúkọ rẹ̀ ń ṣe."
+      ],
+      "forYou": {
+        "any": "Ẹni tó béèrè rẹ̀, tàbí alábòójútó, lè fagilé e. Ìpinnu àti ìdí rẹ̀ ń wà nínú àkọsílẹ̀.",
+        "manufacturing": "Lẹ́yìn tí a bá tú ọjà kan sílẹ̀, ètò yín lè béèrè àyípadà tí a ti fọwọ́ sí kí ẹ tó ṣe ẹ̀dà àtúnṣe tuntun, kí ẹnikẹ́ni má bàa ṣàtúnṣe àgbékalẹ̀ tó ń ṣiṣẹ́ láìsí àkọsílẹ̀.",
+        "construction": "Ẹ lò ó nígbà tí oníbàárà bá yí àpèjúwe iṣẹ́ padà, tí àwọn apá tí a ń ṣe sì gbọ́dọ̀ tẹ̀lé e."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ béèrè láti yí èròjà kan padà nínú ọjà kan nítorí pé olùpèsè ti dẹ́kun ṣíṣe é",
+          "example": "Olùṣe ọ̀dà · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ sàmì pé àtúnṣe sí àwòrán nìkan ti parí láìsí ẹ̀dà àtúnṣe tuntun",
+          "example": "Ibi iṣẹ́ ẹ̀rọ · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ kọ àyípadà kan nítorí pé a kò fi ipa rẹ̀ lórí iye owó hàn, kí ẹ sì béèrè pé kí a tún un béèrè",
+          "example": "Olùṣe ẹ̀rọ itanna · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "question": "Kí ni iṣẹ́ àkànṣe ìṣẹ̀dá?",
+      "title": "Ẹ ṣe iṣẹ́ ńlá kan pẹ̀lú àwọn apá, ohun ìfijíṣẹ́, iṣẹ́ ṣíṣe, ètò ìnáwó àti ìfọwọ́sí",
+      "rule": "Iṣẹ́ ńlá jẹ́ ọ̀pọ̀ iṣẹ́ kékeré. Láìsí ètò, ó ṣòro láti rí èyí tó ti pẹ́.",
+      "why": "Iṣẹ́ àkànṣe ìṣẹ̀dá jẹ́ iṣẹ́ ńlá kan pẹ̀lú àwọn apá, àmì ìlọsíwájú, ohun ìfijíṣẹ́ àti iṣẹ́ ṣíṣe. Ó ní irú, oníbàárà, olùṣàkóso, ilé iṣẹ́ ìṣẹ̀dá, ọjọ́, ìpàtàkì àti ètò ìnáwó. A ń fi í ránṣẹ́ fún ìfọwọ́sí, lẹ́yìn náà ó ń lọ láti ìṣètò àkókò sí ìṣẹ̀dá, àyẹ̀wò dídára, ìparí àti ìtìpa. A ń ṣe àṣẹ ìṣẹ̀dá láti inú ohun ìfijíṣẹ́ rẹ̀, iṣẹ́ àkànṣe kọ̀ọ̀kan sì tún jẹ́ iye kan nínú ìsọ̀rí Iṣẹ́ àkànṣe ìwé àkáǹtì gbogbogbò yín, kí a lè ka iye owó rẹ̀ nínú Ìṣirò owó.",
+      "steps": [
+        "Ẹ tẹ “Iṣẹ́ àkànṣe tuntun” kí ẹ sì sọ irú rẹ̀, oníbàárà, olùṣàkóso, ilé iṣẹ́ ìṣẹ̀dá, ọjọ́, ìpàtàkì àti ètò ìnáwó rẹ̀.",
+        "Ẹ ṣí “Ètò” kí ẹ sì tẹ “Fi àwọn apá ìlànà kún un”, tàbí “Fi apá kan kún un”. Ẹ fi àmì ìlọsíwájú àti ohun ìfijíṣẹ́ kún un.",
+        "Ẹ fi iṣẹ́ ṣíṣe kún un pẹ̀lú ọjọ́, akitiyan àti ẹni tó ń ṣe wọ́n, kí ẹ sì fi ohun tí wọ́n gbára lé kún un kí iṣẹ́ ṣíṣe kan lè dúró de ohun tó ṣáájú rẹ̀.",
+        "Ẹ tẹ “Fi ránṣẹ́ fún ìfọwọ́sí”. Ẹ ṣe àṣẹ ìṣẹ̀dá láti inú ohun ìfijíṣẹ́ rẹ̀, lẹ́yìn náà ẹ máa gbé iṣẹ́ àkànṣe náà síwájú bí iṣẹ́ ṣe ń lọ."
+      ],
+      "forYou": {
+        "any": "“Ọ̀nà pàtàkì”, láti mẹ́nù “Ìgbésẹ̀”, ń fi iṣẹ́ ṣíṣe tó ń dá ọjọ́ ìparí dúró hàn, “Kí ni ìyẹn ń ṣe?” sì ń fi ipa ìdádúró kan hàn.",
+        "manufacturing": "Ẹ lò ó fún ọjà ṣíṣe gẹ́gẹ́ bí àṣẹ, bí ìlà ìṣẹ̀dá fún oníbàárà kan tàbí ìpele ẹ̀rọ àkànṣe.",
+        "construction": "Ẹ lò ó fún iṣẹ́ tí a ṣe lẹ́yìn ibi ìkọ́lé fún iṣẹ́ àkànṣe ìkọ́lé, pẹ̀lú ọjọ́ tí ibi ìkọ́lé nílò rẹ̀."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ṣètò àṣẹ àkànṣe fún oníbàárà kan pẹ̀lú àwọn apá fún àgbékalẹ̀, kíkọ́ àti ìdánwò, àti ètò ìnáwó gẹ́gẹ́ bí irú iye owó",
+          "example": "Olùṣe ẹ̀rọ · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Ẹ ṣètò ṣíṣe férémù irin 60 fún ibi ìkọ́lé kan, pẹ̀lú àmì ìlọsíwájú fún ìfijíṣẹ́ kọ̀ọ̀kan",
+          "example": "Olùṣe nǹkan irin · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ẹ ṣí ọ̀nà pàtàkì láti rí iṣẹ́ ṣíṣe tó ń dá ọjọ́ ìparí dúró",
+          "example": "Ibi iṣẹ́ gbẹ́nàgbẹ́nà · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "question": "Báwo ni iṣẹ́ ṣíṣe iṣẹ́ àkànṣe ṣe ń ṣiṣẹ́?",
+      "title": "Ẹ pín iṣẹ́ àkànṣe kan sí iṣẹ́ ṣíṣe pẹ̀lú ẹni tó ni wọ́n, ọjọ́ àti ohun tí wọ́n gbára lé",
+      "rule": "Ọjọ́ iṣẹ́ àkànṣe ni àpapọ̀ iṣẹ́ ṣíṣe rẹ̀. Nígbà tí iṣẹ́ ṣíṣe bá ní ẹni tó ni wọ́n àti ọjọ́, ìdádúró máa ń hàn.",
+      "why": "Iṣẹ́ ṣíṣe ni àwọn ìgbésẹ̀ iṣẹ́ àkànṣe ìṣẹ̀dá. Ọ̀kọ̀ọ̀kan ní ọjọ́, akitiyan, ẹni tí yóò ṣe é àti ibì kan. Iṣẹ́ ṣíṣe kékeré ń pín iṣẹ́ ṣíṣe kan sí wẹ́wẹ́, iṣẹ́ ṣíṣe òkè sì ń ṣírò wọn papọ̀. Ohun ìgbáralé ń jẹ́ kí iṣẹ́ ṣíṣe kan dúró de ohun tó ṣáájú rẹ̀. Ojú-ìwé yìí ń fi iṣẹ́ ṣíṣe inú àwọn iṣẹ́ àkànṣe yín hàn.",
+      "steps": [
+        "Ẹ ṣí “Iṣẹ́ ṣíṣe” iṣẹ́ àkànṣe kan kí ẹ sì tẹ “Fi iṣẹ́ ṣíṣe kan kún un”.",
+        "Ẹ sọ ọjọ́ rẹ̀, akitiyan rẹ̀, ẹni tó ń ṣe é àti ibi tí ó ti ń ṣe é.",
+        "Ẹ fi iṣẹ́ ṣíṣe kékeré kún un láti pín in sí wẹ́wẹ́, kí ẹ sì fi ohun tí ó gbára lé kún un kí ó lè dúró de ohun tó ṣáájú.",
+        "Ẹ tẹ̀lé iṣẹ́ ṣíṣe níbí, kí ẹ sì ṣí ọ̀nà pàtàkì iṣẹ́ àkànṣe náà láti mẹ́nù “Ìgbésẹ̀” rẹ̀."
+      ],
+      "forYou": {
+        "any": "Ẹ ń rí ẹni tó ni kí ni, àti iṣẹ́ ṣíṣe tó ń dá ọjọ́ ìparí dúró.",
+        "manufacturing": "Iṣẹ́ ṣíṣe lè wà lẹ́gbẹ̀ẹ́ àṣẹ ìṣẹ̀dá nínú iṣẹ́ àkànṣe kan náà, kí iṣẹ́ ìmọ̀ ẹ̀rọ àti ṣíṣe ọjà wà lórí ètò kan.",
+        "construction": "Ohun ìgbáralé ń mú kí iṣẹ́ ṣíṣe ìfisílẹ̀ dúró lẹ́yìn iṣẹ́ ṣíṣe ìṣẹ̀dá tí ó nílò."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ yan ẹnì kan fún iṣẹ́ ṣíṣe kọ̀ọ̀kan pẹ̀lú gbèdéke, kí ẹ sì rí èyí tó ti kọjá àkókò nínú àtòjọ kan",
+          "example": "Olùṣe ẹ̀rọ · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ pín kíkọ́ sí iṣẹ́ ṣíṣe kékeré 3 kí iṣẹ́ ṣíṣe òkè lè fi àpapọ̀ akitiyan hàn",
+          "example": "Ibi iṣẹ́ ẹ̀rọ · Pretoria"
+        },
+        {
+          "for": "construction",
+          "text": "Ẹ fi ohun ìgbáralé kún un kí ìfisílẹ̀ ní ibi ìkọ́lé lè dúró de ṣíṣe àwọn férémù",
+          "example": "Ibi iṣẹ́ gbẹ́nàgbẹ́nà · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "question": "Kí ló dé tí ẹ ó fi ní àkọsílẹ̀ ewu?",
+      "title": "Ẹ pa ohun tó lè bàjẹ́ mọ́ sí ibi tí gbogbo ènìyàn ti ń rí i, pẹ̀lú àmì àti ìtẹ̀lé",
+      "rule": "A lè dín ewu tí a kọ sílẹ̀ kù. Ewu tí ẹnì kan ṣoṣo rántí jẹ́ ìyàlẹ́nu fún àwọn yòókù.",
+      "why": "Ewu iṣẹ́ àkànṣe kọ̀ọ̀kan ní irú, ìṣeéṣe àti ipa láti 1 sí 5. Àmì rẹ̀ ni méjèèjì tí a sọ di púpọ̀. Ẹ ń gbé e síwájú láti inú àkọsílẹ̀: ẹ bẹ̀rẹ̀ ìdínkù rẹ̀, ẹ gbà á, ẹ sàmì pé ó ṣẹlẹ̀, tàbí ẹ tì í. Ìpele ewu iṣẹ́ àkànṣe náà ni ewu, ìṣòro tàbí ohun ìgbáralé tó burú jù tó ṣì wà.",
+      "steps": [
+        "Lórí táàbù “Ewu” iṣẹ́ àkànṣe kan, ẹ tẹ “Ṣàkọsílẹ̀ ọ̀kan”, pẹ̀lú irú rẹ̀, ìṣeéṣe àti ipa rẹ̀.",
+        "Ẹ ka àmì rẹ̀ àti ìpele ewu iṣẹ́ àkànṣe náà.",
+        "Ẹ gbé e síwájú láti inú àkọsílẹ̀: “Bẹ̀rẹ̀ ìdínkù rẹ̀”, “Gbà á”, “Ó ṣẹlẹ̀”, tàbí “Tì í”.",
+        "Ẹ ṣàyẹ̀wò àkọsílẹ̀ náà fún gbogbo iṣẹ́ àkànṣe níbí."
+      ],
+      "forYou": {
+        "any": "Gbogbo ènìyàn ń rí àtòjọ kan náà, kí ewu tí ẹnì kan kíyè sí má bàa sọnù nígbà tí ó bá kúrò.",
+        "manufacturing": "Èròjà tí a rí pé kò tó lè gbé ewu iṣẹ́ àkànṣe kan sókè fúnra rẹ̀, bí Iṣẹ́ aládàáṣe ṣe ń kọ ọ́ sílẹ̀.",
+        "construction": "Ẹ ṣàkọsílẹ̀ ìdádúró olùpèsè àti ewu ìwọlé sí ibi ìkọ́lé lẹ́gbẹ̀ẹ́ iṣẹ́ ṣíṣe tí wọ́n ń halẹ̀ mọ́."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣàkọsílẹ̀ ewu olùpèsè tó lè pẹ́ pẹ̀lú ìṣeéṣe 4 àti ipa 5, kí ẹ sì bẹ̀rẹ̀ ìdínkù rẹ̀",
+          "example": "Olùṣe ẹ̀rọ · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ti ewu kan nígbà tí a bá ti fìdí olùpèsè kejì múlẹ̀",
+          "example": "Ibi iṣẹ́ ẹ̀rọ · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Ẹ gba ewu ojú ọjọ́ kan, kí ẹ sì pa á mọ́ nínú àkọsílẹ̀ fún àyẹ̀wò iṣẹ́ àkànṣe",
+          "example": "Olùṣe nǹkan irin · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "question": "Kí ni àyípadà iṣẹ́ àkànṣe?",
+      "title": "Ẹ yí ààlà, iye owó tàbí ọjọ́ iṣẹ́ àkànṣe kan padà lẹ́yìn tí a bá ti fọwọ́ sí i, kí ẹ sì pa ẹ̀dà àtijọ́ mọ́",
+      "rule": "Lẹ́yìn tí oníbàárà bá ti gbà, ó yẹ kí a béèrè àyípadà kí a sì pinnu lé e lórí, kì í ṣe kí a ṣe é ní bòókẹ́lẹ́.",
+      "why": "Àyípadà iṣẹ́ àkànṣe ń yí ọjọ́, ètò ìnáwó tàbí iye ohun ìfijíṣẹ́ kan padà. Ẹ ń béèrè rẹ̀, ẹ ń fi í ránṣẹ́ fún ìpinnu, nígbà tí a bá sì ti fọwọ́ sí i, ẹ ń lò ó lórí iṣẹ́ àkànṣe náà. Ẹ̀dà iṣẹ́ àkànṣe náà ń gòkè, a sì ń pa èyí àtijọ́ mọ́. Ojú-ìwé yìí ń to gbogbo àyípadà nínú àwọn iṣẹ́ àkànṣe yín àti ibi tí ọ̀kọ̀ọ̀kan dé.",
+      "steps": [
+        "Lórí táàbù “Àyípadà” iṣẹ́ àkànṣe kan, ẹ tẹ “Béèrè àyípadà” kí ẹ sì sọ ohun tí ó ń yí padà.",
+        "Ẹ tẹ “Fi ránṣẹ́ fún ìpinnu”.",
+        "Nígbà tí a bá ti fọwọ́ sí i, ẹ tẹ “Lò ó lórí iṣẹ́ àkànṣe náà”. Ẹ̀dà náà ń gòkè.",
+        "Ẹ lo ojú-ìwé yìí láti rí gbogbo àyípadà nínú àtòjọ kan."
+      ],
+      "forYou": {
+        "any": "Ẹ lè fi ohun tó yí padà, ìgbà wo àti ẹni tó fọwọ́ sí i hàn oníbàárà.",
+        "manufacturing": "Ẹ lò ó nígbà tí oníbàárà bá fi kún iye tàbí sún ọjọ́ ìfijíṣẹ́ lẹ́yìn tí àṣẹ náà ti bẹ̀rẹ̀.",
+        "construction": "Ẹ lò ó fún àyípadà iṣẹ́: ààlà tó yí padà tó ń yí iye owó àti ọjọ́ padà."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ béèrè ìdádúró ọ̀sẹ̀ 2 lórí ọjọ́ iṣẹ́ àkànṣe kan, kí ẹ sì lò ó nígbà tí olùṣàkóso bá fọwọ́ sí i",
+          "example": "Olùṣe ẹ̀rọ · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ gbé iye ohun ìfijíṣẹ́ kan láti 80 dé 100, kí ẹ sì lo àyípadà tí a ti fọwọ́ sí",
+          "example": "Olùṣe àga àti tábìlì · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Ẹ fi ètò ìnáwó kún un fún ohun ìsomọ́ àfikún oníbàárà kan, kí ẹ sì pa ẹ̀dà tó ṣáájú mọ́ nínú àkọsílẹ̀",
+          "example": "Ibi iṣẹ́ gbẹ́nàgbẹ́nà · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/quality",
+      "question": "Báwo ni dídára ṣe ń ṣiṣẹ́?",
+      "title": "Ẹ sọ ohun tí a ń yẹ̀ wò, ẹ ṣàkọsílẹ̀ èsì, kí ẹ sì pinnu ohun tí yóò ṣẹlẹ̀ sí ohun tó kùnà",
+      "rule": "Àbùkù tí a rí ní ilé iṣẹ́ ń náni ní owó tó kéré púpọ̀ ju èyí tí oníbàárà rí lọ.",
+      "why": "Dídára ní àwọn ètò àyẹ̀wò yín, àyẹ̀wò tí a ṣí láti inú wọn, ìjábọ̀ àìbáramu àti ìtọpasẹ̀. Ètò àyẹ̀wò ń sọ ohun tí a ń yẹ̀ wò: ọjà tó ń wọlé, iṣẹ́ tó ń lọ lọ́wọ́ tàbí ọjà ìparí, iye tí a ń mú yẹ̀ wò nínú ìpele ọjà kan àti iye ẹyọ aláàbùkù tí a gbà láàyè. Àyẹ̀wò kan ń yege tàbí ń kùnà gẹ́gẹ́ bí òfin tirẹ̀, pẹ̀lú ìdí. Èyí tó kùnà ń ṣí ìjábọ̀ kan níbi tí ẹ ti ń pinnu: ẹ gbà á bí ó ṣe wà, ẹ tún un ṣe tàbí ẹ tún un kọ́, ẹ da iye kan nù, tàbí ẹ dá a padà sí olùpèsè.",
+      "steps": [
+        "Ẹ ṣí “Ètò àyẹ̀wò” kí ẹ sì tẹ “Ètò àyẹ̀wò tuntun”. Ẹ yan ọjà, irú rẹ̀ àti iye tí a ó mú yẹ̀ wò, lẹ́yìn náà ẹ fi àyẹ̀wò kọ̀ọ̀kan kún un. Ẹ sàmì sí àyẹ̀wò kan pé ó ṣe pàtàkì tí ìkùnà kan bá gbọ́dọ̀ mú kí gbogbo ìpele ọjà náà kùnà.",
+        "A ń ṣí àyẹ̀wò nígbà tí iṣẹ́ kan bá parí, tàbí kí ẹ tẹ “Yẹ̀ ẹ́ wò” fún ọjà tí a gbà. Ẹ tẹ “Ṣàkọsílẹ̀ èsì” pẹ̀lú ìwọ̀n fún àyẹ̀wò kọ̀ọ̀kan.",
+        "Àyẹ̀wò tó kùnà ń ṣí ìjábọ̀ kan. Ẹ pinnu ohun tí ẹ ó ṣe, lẹ́yìn náà ẹ fi ìgbésẹ̀ kún un pẹ̀lú ẹni tó ni í àti gbèdéke.",
+        "Ẹ jẹ́rìí sí ìgbésẹ̀ kọ̀ọ̀kan, pẹ̀lú ẹlòmíràn yàtọ̀ sí ẹni tó ṣe é, kí ẹ sì ti ìjábọ̀ náà."
+      ],
+      "forYou": {
+        "any": "Ìtọpasẹ̀ ń fi ohun tó lọ sínú ọjà kan hàn, tàbí ibi tí ìpele ọjà kan lọ. Ìyẹn ń ṣèrànwọ́ tí ó bá di dandan láti kó ọjà padà láti ọjà.",
+        "manufacturing": "“Jẹ́ kí ó máa lọ” (ìyọ̀ǹda) ń jẹ́ kí ìpele ọjà kan máa lọ láìyege, a sì ń pa ìdí rẹ̀ mọ́. A tún ń yẹ ohun tí a tún ṣe wò, yíyege sì ń tú ohun tí a dá dúró sílẹ̀.",
+        "restaurant": "Ẹ lo àyẹ̀wò ọjà tó ń wọlé fún ìfijíṣẹ́, bí ìgbóná àti ipò ọjà, kí ẹ sì pa ìpele ọjà mọ́ kí ẹ lè tọpasẹ̀ ohun tí a gbé fún àwọn oníbàárà.",
+        "farming": "Ẹ yẹ èso oko tó ń wọlé wò nípa mímú díẹ̀ yẹ̀ wò ní ìfiwéra pẹ̀lú ìpele dídára yín, kí ẹ sì ṣàkọsílẹ̀ ohun tí a kọ̀."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣètò láti mú ẹyọ 8 yẹ̀ wò nínú ìpele ọjà 200 kọ̀ọ̀kan, kí ẹ sì gba ẹyọ aláàbùkù 1 láàyè",
+          "example": "Ilé iṣẹ́ ìgò ohun mímu · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ dá ìpele èròjà àìṣe tó kùnà padà sí olùpèsè, kí ẹ sì pa ìpele ọjà náà mọ́ ní ìdádúró títí a ó fi ṣe ìdápadà náà",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ tọpasẹ̀ ìpele ọjà ohun ìdí-ihò kan padà sí àwọn ìpele rẹ́sìnì tó lọ sínú rẹ̀",
+          "example": "Olùṣe ọ̀dà · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ẹ ṣàkọsílẹ̀ ìgbóná ìfijíṣẹ́ ọjà tútù kan, kí ẹ sì kọ̀ ọ́ tí kò bá yege",
+          "example": "Ilé ìdáná àárín · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "question": "Kí ni ọjà tó ń dúró de ìtúsílẹ̀?",
+      "title": "Ẹ dá ọjà tí a ti parí dúró títí ẹ̀ka dídára yóò fi yọ̀ǹda wọn, lẹ́yìn náà ẹ tú wọn sílẹ̀ tàbí ẹ kọ̀ wọ́n",
+      "rule": "Ọjà tí kò tíì yege àyẹ̀wò kò gbọ́dọ̀ di títà.",
+      "why": "Nígbà tí ètò yín bá ń dá ọjà tí a ṣe dúró, ọjà tí a ti parí ń dúró síbí dípò kí ó lọ sí ọjà ìpamọ́ tí a lè tà. Ìlà kọ̀ọ̀kan jẹ́ ohun tí àṣẹ iṣẹ́ kan ṣe àti iye tó ṣì ń dúró. Ẹ ń tú díẹ̀ tàbí gbogbo rẹ̀ sílẹ̀ fún títà, tàbí kí ẹ kọ̀ wọ́n kí ẹ sì dà wọ́n nù, pẹ̀lú ìdí.",
+      "steps": [
+        "Ẹ ṣí Ọjà tó ń dúró de ìtúsílẹ̀.",
+        "Ẹ yan “Tú sílẹ̀ fún títà” kí ẹ sì sọ iye rẹ̀. Wọ́n ń wọ ọjà ìpamọ́ tí ẹ lè tà, ní iye owó tí wọ́n gbé lọ́wọ́.",
+        "Tàbí kí ẹ yan “Kọ̀ ọ́”, ẹ sọ iye rẹ̀ àti ìdí rẹ̀, kí ẹ sì tẹ “Kọ̀ ọ́, dà á nù”. A ń dà wọ́n nù ní iye owó tí wọ́n ná.",
+        "Ìyókù ń dúró síbẹ̀."
+      ],
+      "forYou": {
+        "any": "Ẹ lè tú apá kan ìpele ọjà sílẹ̀ báyìí, kí ẹ sì pinnu lórí ìyókù lẹ́yìn náà.",
+        "manufacturing": "Ìpele ọjà tó kùnà ń wà ní ìdádúró títí ẹ ó fi pinnu, kí ohunkóhun má bàa yọ́ wọ inú ẹrù tí a ń fi ránṣẹ́.",
+        "farming": "Ẹ dá èso oko dúró títí a ó fi yẹ ìpele dídára rẹ̀ wò, lẹ́yìn náà ẹ tú ìpele ọjà tó yege sílẹ̀."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ tú ẹyọ 180 nínú 200 sílẹ̀ lẹ́yìn àyẹ̀wò, kí ẹ sì kọ 20 pẹ̀lú ìdí rẹ̀",
+          "example": "Olùṣe ohun ìṣaralóge · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ dá ìpele kan dúró títí èsì yàrá àyẹ̀wò yóò fi dé, lẹ́yìn náà ẹ tú u sílẹ̀ fún títà",
+          "example": "Ilé iṣẹ́ ọ̀dà · Mombasa"
+        },
+        {
+          "for": "any",
+          "text": "Ẹ kọ ìpele ọjà kan tó kùnà, ẹ dà á nù, kí ẹ sì rí iye owó tí a kọ sílẹ̀ bí àdánù",
+          "example": "Ilé iṣẹ́ oúnjẹ · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "question": "Kí ni ìṣirò iye owó ń fi hàn?",
+      "title": "Ẹ wo iye owó tí iṣẹ́ kan ná láti ohun tó ṣẹlẹ̀ gan-an, àti ohun tí ó mú wá",
+      "rule": "Mímọ iye owó tí ẹ ń tà kò dọ́gba pẹ̀lú mímọ èrè.",
+      "why": "Ìṣirò iye owó ń fi iye owó gidi àṣẹ iṣẹ́ kan (èròjà, iṣẹ́ ọwọ́, àkókò ẹ̀rọ, ìnáwó àfikún àti iṣẹ́ tí a rán jáde) wé iye tó yẹ kí ó ná, ó sì ń fi èrè hàn gẹ́gẹ́ bí iṣẹ́ àkànṣe, ọjà, oníbàárà, àṣẹ, ẹ̀ka iṣẹ́ tàbí ilé iṣẹ́ ìṣẹ̀dá. A ń kọ iṣẹ́ tó ń lọ lọ́wọ́ sínú àkáǹtì bí iṣẹ́ ṣe ń lọ, a sì ń pa á rẹ́ nígbà tí a bá gba ọjà náà wọlé.",
+      "steps": [
+        "Ẹ ṣí táàbù “Iye owó” àṣẹ iṣẹ́ kan kí ẹ sì ka irú iye owó kọ̀ọ̀kan ní ìfiwéra pẹ̀lú iye tí a retí.",
+        "Ẹ tẹ “Ka iṣẹ́ ọwọ́ àti àkókò ẹ̀rọ kún un báyìí” tí ẹ bá fẹ́ kí iye owó náà wà ní ìbámu báyìí ṣáájú kí ó tó ṣẹlẹ̀ fúnra rẹ̀.",
+        "Ẹ tẹ “Ṣàkọsílẹ̀ iye owó” lábẹ́ “Iye owó tí a kọ sílẹ̀” fún iná mànàmáná, ìtọ́jú, àtúnṣe àti iye owó mìíràn lórí àṣẹ iṣẹ́, àṣẹ tàbí iṣẹ́ àkànṣe kan.",
+        "Ẹ ṣí “Ìyàtọ̀” fún àṣẹ iṣẹ́ tí a parí ní àsìkò kan, “Iṣẹ́ àkànṣe” fún ètò ìnáwó ní ìfiwéra pẹ̀lú iye owó gidi àti èyí tí a fojú sí, àti “Èrè” láti kó o jọ gẹ́gẹ́ bí iṣẹ́ àkànṣe, ọjà, oníbàárà tàbí ilé iṣẹ́ ìṣẹ̀dá."
+      ],
+      "forYou": {
+        "any": "Ẹ lè mọ ọjà tó ń mówó wọlé àti èyí tó kàn dà bí ẹni pé ó ń mówó wọlé.",
+        "manufacturing": "“Ìyàtọ̀” ń fi ibi tí iṣẹ́ kan ti kọjá ààlà hàn: èròjà tí a lò, àkókò tí ó gbà tàbí ẹ̀rọ tó lọ́ra ju bí a ṣe díwọ̀n rẹ̀.",
+        "wholesale": "A ń gba ọjà tí a ti parí sínú ọjà ìpamọ́ ní iye owó tí a fi ṣe é, kí èrè yín lórí títà wọn lè jẹ́ òótọ́."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ka ìjábọ̀ ìyàtọ̀ oṣù tó kọjá kí ẹ sì rí ọjà tí iye owó èròjà rẹ̀ kọjá ìlànà jù",
+          "example": "Olùṣe àga àti tábìlì · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ṣàkọsílẹ̀ iye owó ìwé owó iná mànàmáná kan lórí àṣẹ ìṣẹ̀dá kan",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi èrè wéra gẹ́gẹ́ bí oníbàárà kí ẹ sì rí ẹni tí àṣẹ rẹ̀ ń mú àdánù wá",
+          "example": "Olùṣe ẹ̀rọ · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "question": "Báwo ni mo ṣe lè ṣètò ilé iṣẹ́ ìṣẹ̀dá?",
+      "title": "Ẹ forúkọ ibi tí ẹ ti ń ṣe nǹkan sílẹ̀, àwọn ìlà rẹ̀ àti ohun tó wà nínú rẹ̀",
+      "rule": "Agbára iṣẹ́, iye owó àti ènìyàn ni gbogbo wọn so mọ́ ibì kan. Ẹ kọ́kọ́ ṣètò ibẹ̀.",
+      "why": "Ilé iṣẹ́ ìṣẹ̀dá jẹ́ ọ̀kan nínú àwọn ibùdó àjọ yín tí a ń lò fún ṣíṣe nǹkan. Ẹ ń fún un ní kóòdù kúkúrú, irú kan (ilé iṣẹ́ ìṣẹ̀dá, ilé ìkẹ́rùsí tàbí ibi iṣẹ́ ọwọ́) àti olùṣàkóso. Lábẹ́ rẹ̀, ẹ ń fi ìlà ìṣẹ̀dá kún un, lẹ́yìn náà ibùdó iṣẹ́, ẹ̀rọ àti irinṣẹ́, tí ó ń hàn bí igi. A máa ń yọ ilé iṣẹ́ ìṣẹ̀dá, ìlà, ibùdó iṣẹ́, ẹ̀rọ àti irinṣẹ́ kúrò nílò, a kì í pa wọ́n rẹ́, a sì lè yọ ilé iṣẹ́ ìṣẹ̀dá tàbí ìlà kan kúrò nílò kìkì nígbà tí kò sí ohun tó ń ṣiṣẹ́ tó kù nínú rẹ̀.",
+      "steps": [
+        "Ẹ ṣí Ilé iṣẹ́ ìṣẹ̀dá kí ẹ sì wá ibùdó náà. Ẹ tẹ “Ṣètò”.",
+        "Ẹ fún un ní kóòdù kúkúrú, irú kan àti olùṣàkóso tí ẹ bá fẹ́.",
+        "Ẹ ṣí ilé iṣẹ́ ìṣẹ̀dá náà láti rí àwọn ìlà rẹ̀, ibùdó iṣẹ́ àti ẹ̀rọ rẹ̀ bí igi, pẹ̀lú irinṣẹ́ rẹ̀.",
+        "Ẹ yan “Fi ìlà ìṣẹ̀dá kan kún un” láti mẹ́nù “Ìgbésẹ̀” fún ìlà kọ̀ọ̀kan."
+      ],
+      "forYou": {
+        "any": "A lè fi ààlà sí ipa iṣẹ́ lórí ilé iṣẹ́ ìṣẹ̀dá, kí ẹnì kan lè rí kìkì ilé iṣẹ́ ìṣẹ̀dá tí ó ti ń ṣiṣẹ́.",
+        "manufacturing": "A ń ṣètò, a ń ṣètò àkókò, a sì ń ṣírò iye owó ilé iṣẹ́ ìṣẹ̀dá kọ̀ọ̀kan lọ́tọ̀.",
+        "restaurant": "Ilé ìdáná àárín yín jẹ́ ilé iṣẹ́ ìṣẹ̀dá, pẹ̀lú ibùdó ìpalẹ̀mọ́ rẹ̀ bí ìlà."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣètò ilé iṣẹ́ pàtàkì pẹ̀lú ìlà ìṣẹ̀dá 2 àti olùṣàkóso kan",
+          "example": "Olùṣe ọṣẹ · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi ibi iṣẹ́ ọwọ́ kejì ní ìlú mìíràn kún un bí ilé iṣẹ́ ìṣẹ̀dá tirẹ̀",
+          "example": "Olùṣe àga àti tábìlì · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ẹ ṣètò ilé ìdáná àárín bí ilé iṣẹ́ ìṣẹ̀dá pẹ̀lú ìlà oúnjẹ gbígbóná àti ìlà oúnjẹ tútù",
+          "example": "Ẹgbẹ́ ilé oúnjẹ · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "question": "Kí ni ibùdó iṣẹ́?",
+      "title": "Ẹ sọ ibi tí a ti ń ṣe iṣẹ́, iye tí ó lè gbà lẹ́ẹ̀kan, iye owó wákàtí kan àti ìgbà tí ó ṣí",
+      "rule": "Ìṣètò lè dára tó wákàtí àti iye owó tí a fún un nìkan.",
+      "why": "Ibùdó iṣẹ́ ni ibi tí a ti ń ṣe iṣẹ́: tábìlì ìgé nǹkan, ìlà ìdìpọ̀ tàbí ọ̀wọ́ ààrò. Ó ní kóòdù, ilé iṣẹ́ ìṣẹ̀dá àti ìlà, iye iṣẹ́ tí ó lè ṣe lẹ́ẹ̀kan, bí ó ṣe ń ṣiṣẹ́ dáadáa tó àti iye owó fún wákàtí kan fún iṣẹ́ ọwọ́, ẹ̀rọ àti ìnáwó àfikún. Kàlẹ́ńdà rẹ̀ ní wákàtí iṣẹ́, àsìkò iṣẹ́, ọjọ́ tí a tì àti wákàtí àfikún. Ibùdó iṣẹ́ tí kò ní wákàtí kankan ni a kà sí Ọjọ́ Ajé sí Ọjọ́ Ẹtì, wákàtí 8 lójúmọ́, ètò náà sì sọ bẹ́ẹ̀.",
+      "steps": [
+        "Ẹ tẹ “Ibùdó iṣẹ́ tuntun” kí ẹ sì sọ kóòdù, orúkọ, ilé iṣẹ́ ìṣẹ̀dá, ìlà, agbára iṣẹ́, bí ó ṣe ń ṣiṣẹ́ dáadáa tó àti iye owó rẹ̀.",
+        "Ẹ ṣí i kí ẹ sì lọ sí “Kàlẹ́ńdà”. Ẹ tẹ “Fi wákàtí kún un” fún àkókò iṣẹ́ ọjọ́ kọ̀ọ̀kan pẹ̀lú ìsinmi èyíkéyìí.",
+        "Ẹ yan àwọn àsìkò iṣẹ́ tí ó ń lò, tí àsìkò iṣẹ́ yín bá wà lábẹ́ Ènìyàn, nínú Àkókò àti wíwá síṣẹ́.",
+        "Ẹ fi ọjọ́ tí a tì àti wákàtí àfikún kún un. A ṣírò ọ̀sẹ̀ 2 tó ń bọ̀ kí ẹ lè ṣàyẹ̀wò wọn."
+      ],
+      "forYou": {
+        "any": "Ìṣètò àti olùṣètò àkókò ń ka kàlẹ́ńdà yìí láti ṣírò ìgbà tí a lè ṣe iṣẹ́.",
+        "manufacturing": "Ọjọ́ ìsinmi gbogbogbò ń ti ibùdó iṣẹ́ àyàfi tí ẹ bá sọ pé ó ń ṣiṣẹ́ ní ọjọ́ ìsinmi. Wákàtí àfikún ṣì ń kà.",
+        "restaurant": "Ẹ ṣètò wákàtí ìpalẹ̀mọ́ ilé ìdáná kí a lè ṣètò iṣẹ́ fún ìgbà tí ẹgbẹ́ náà wà níbẹ̀."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣètò ààrò ilé búrẹ́dì láti ṣiṣẹ́ láti 5am sí 1pm pẹ̀lú ìsinmi, kí ẹ sì wo ọ̀sẹ̀ 2 tó ń bọ̀",
+          "example": "Ilé búrẹ́dì · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi iye owó iṣẹ́ ọwọ́, ẹ̀rọ àti ìnáwó àfikún fún wákàtí kan kún un kí ìṣirò iye owó lè péye",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ti ibùdó náà ní ọjọ́ ìsinmi ilé iṣẹ́, kí ẹ sì fi wákàtí àfikún kún un ní Ọjọ́ Àbámẹ́ta kan",
+          "example": "Ilé iṣẹ́ aṣọ · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "question": "Kí ló dé tí ẹ ó fi forúkọ ẹ̀rọ sílẹ̀?",
+      "title": "Ẹ máa ṣàkọsílẹ̀ ipò ẹ̀rọ kọ̀ọ̀kan, kí ètò àkókò lè mọ̀ bóyá ó lè ṣiṣẹ́",
+      "rule": "Ètò àkókò tí kò mọ̀ pé ẹ̀rọ kan ti bàjẹ́ kò wúlò.",
+      "why": "Ẹ̀rọ kan jẹ́ ti ibùdó iṣẹ́ kan. Ẹ ń ṣàkọsílẹ̀ ilé iṣẹ́ tó ṣe é, àwòṣe, nọ́ńbà ìdánimọ̀, agbára iṣẹ́ rẹ̀ fún wákàtí kan àti iye owó ìṣiṣẹ́ rẹ̀. Ẹ ń yí ipò rẹ̀ padà nígbà tí ó bá yí padà: ń ṣiṣẹ́, ó wà lófo, ìmúrasílẹ̀, ìtọ́jú, ìbàjẹ́ àti bẹ́ẹ̀ bẹ́ẹ̀ lọ, pẹ̀lú ìdí. Ojú-ìwé rẹ̀ ń fi ipò rẹ̀, wíwà nílẹ̀ rẹ̀ àti lílò rẹ̀ ní ọjọ́ díẹ̀ sẹ́yìn hàn. Nígbà tí ẹ̀rọ kan bá bàjẹ́, iṣẹ́ tó ń lọ lórí rẹ̀ ń dúró, a sì tún ṣètò àkókò fún àwọn àṣẹ tó ń dúró dè é.",
+      "steps": [
+        "Ẹ tẹ “Ẹ̀rọ tuntun” kí ẹ sì yan ibùdó iṣẹ́ rẹ̀. Ẹ fi ilé iṣẹ́ tó ṣe é, àwòṣe, nọ́ńbà ìdánimọ̀, agbára iṣẹ́ àti iye owó rẹ̀ kún un.",
+        "Ẹ ṣí i láti rí ipò rẹ̀, wíwà nílẹ̀ rẹ̀ àti lílò rẹ̀.",
+        "Ẹ tẹ “Yí ipò padà” nígbà tí ó bá yí padà, kí ẹ sì sọ ìdí rẹ̀, àti láti ìgbà wo tí ó bá ti bẹ̀rẹ̀ ṣáájú.",
+        "Ẹ yan “Yọ kúrò lẹ́nu iṣẹ́” láti mẹ́nù “Ìgbésẹ̀” nígbà tí kò ní ṣiṣẹ́ fún ìgbà díẹ̀. “Dá padà sẹ́nu iṣẹ́” ń jẹ́ kí ó wà nílẹ̀ lẹ́ẹ̀kan sí i."
+      ],
+      "forYou": {
+        "any": "Àkókò ìdáwọ́dúró nílò ìdí àyàfi tí ètò yín bá sọ mìíràn, kí ẹ lè mọ ohun tó ń dá yín dúró jù.",
+        "manufacturing": "Ìtọ́jú tó ṣí sílẹ̀ lórí ẹ̀rọ kan àti ìbàjẹ́ rẹ̀ ń yọ àkókò rẹ̀ kúrò nínú ètò àkókò."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣàkọsílẹ̀ ìbàjẹ́ ẹ̀rọ kan pẹ̀lú ìdí rẹ̀, kí ẹ sì rí i pé a tún ṣètò àkókò fún àwọn àṣẹ tó ń dúró",
+          "example": "Ilé iṣẹ́ ìgò ohun mímu · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ yọ ẹ̀rọ ìtẹ̀ àtijọ́ kan kúrò lẹ́nu iṣẹ́ fún oṣù kan, kí ẹ sì dá a padà lẹ́yìn àtúnṣe",
+          "example": "Ilé iṣẹ́ irin · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi lílò ẹ̀rọ 5 wéra kí ẹ sì rí èyí tó ń dúró lófo",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "question": "Kí ló dé tí ẹ ó fi ní àkọsílẹ̀ irinṣẹ́?",
+      "title": "Ẹ tọpasẹ̀ irinṣẹ́ àti àtúnṣe ìwọ̀n wọn, kí a má bàa lo irinṣẹ́ tí àkókò rẹ̀ ti tó",
+      "rule": "Ẹ̀rọ ìwọ̀n tàbí ohun èlò ìdìmú tí àkókò rẹ̀ ti kọjá lè ba ìpele ọjà kan jẹ́ láìsí ẹni tó kíyè sí i.",
+      "why": "Irinṣẹ́ ni ohun èlò ìdìmú, mọ́ọ̀dù, ẹ̀rọ ìwọ̀n àti ohun èlò tí iṣẹ́ kan nílò. Ẹ tẹ “Irinṣẹ́ tuntun” láti fi ọ̀kan kún un, àti “Ṣàkọsílẹ̀ àtúnṣe ìwọ̀n tí a ṣe” lẹ́yìn àtúnṣe ìwọ̀n kọ̀ọ̀kan. Irinṣẹ́ kan ń hàn bí èyí tí àkókò rẹ̀ ti fẹ́ tó tàbí tó ti kọjá àkókò ṣáájú ọjọ́ náà. Ipa ọ̀nà ìṣẹ̀dá ń dárúkọ irinṣẹ́ tí iṣẹ́ kan nílò.",
+      "steps": [
+        "Ẹ tẹ “Irinṣẹ́ tuntun” kí ẹ sì ṣàpèjúwe rẹ̀.",
+        "Ẹ ṣàkọsílẹ̀ àtúnṣe ìwọ̀n tí a ṣe lẹ́yìn àtúnṣe ìwọ̀n kọ̀ọ̀kan.",
+        "Ẹ máa wo irinṣẹ́ tó ń hàn bí èyí tí àkókò rẹ̀ ti fẹ́ tó tàbí tó ti kọjá àkókò.",
+        "Ẹ dárúkọ irinṣẹ́ náà lórí iṣẹ́ ipa ọ̀nà ìṣẹ̀dá tó nílò rẹ̀."
+      ],
+      "forYou": {
+        "any": "Ẹ ó mọ̀ pé àkókò ẹ̀rọ ìwọ̀n kan ti tó kí ó tó mú kí àyẹ̀wò kan kùnà.",
+        "manufacturing": "A lè dárúkọ mọ́ọ̀dù tàbí ẹ̀rọ ìtẹ̀ lórí iṣẹ́ náà, kí ètò àkókò lè mọ̀ pé a nílò rẹ̀.",
+        "healthcare": "Tí ẹ bá ń ṣe tàbí ń yẹ ohun bí aṣọ ọgbẹ́ tàbí àpẹẹrẹ yàrá àyẹ̀wò wò, ohun èlò tí a ti ṣàtúnṣe ìwọ̀n rẹ̀ ń jẹ́ kí èsì yín ṣeé gbẹ́kẹ̀lé."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ṣàkọsílẹ̀ àtúnṣe ìwọ̀n tí a ṣe lórí sípánà ìyí kan, kí ẹ sì rí gbèdéke èyí tó kàn",
+          "example": "Ibi iṣẹ́ ẹ̀rọ · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ kíyè sí mọ́ọ̀dù kan tí ìtọ́jú rẹ̀ ti kọjá àkókò kí àṣẹ ńlá kan tó bẹ̀rẹ̀",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi ẹ̀rọ ìwọ̀n kan kún ìgbésẹ̀ àyẹ̀wò ipa ọ̀nà ìṣẹ̀dá kan",
+          "example": "Ilé iṣẹ́ ìkójọ ẹ̀rọ itanna · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/people",
+      "question": "Kí ló dé tí ẹ ó fi fi ènìyàn àti ọgbọ́n iṣẹ́ kún un?",
+      "title": "Ẹ fún òṣìṣẹ́ ní àkọsílẹ̀ ilẹ̀ ilé iṣẹ́ àti ọgbọ́n iṣẹ́ tí wọ́n ní, kí iṣẹ́ lè lọ sọ́dọ̀ ẹni tó lè ṣe é",
+      "rule": "Fífún ẹni tí a kò kọ́ ní iṣẹ́ kan lè ṣàkóbá fún ààbò àti dídára.",
+      "why": "Àwọn ènìyàn ilẹ̀ ilé iṣẹ́ jẹ́ òṣìṣẹ́ lábẹ́ Ènìyàn pẹ̀lú ipa iṣẹ́ (olùṣiṣẹ́ ẹ̀rọ, ẹnjiníà, alábòójútó, olùyẹ̀wò tàbí onímọ̀ ẹ̀rọ), ibùdó iṣẹ́ ilé, iye owó fún wákàtí kan àti wákàtí tó pọ̀ jù tí wọ́n lè ṣiṣẹ́ lójúmọ́ àti lọ́sẹ̀. Láti Ènìyàn ni a ti ń ka àsìkò iṣẹ́, ọjọ́ ìsinmi gbogbogbò àti ìsinmi wọn. Ẹ ń fi ọgbọ́n iṣẹ́ kọ̀ọ̀kan kún un pẹ̀lú ìpele láti 1 sí 10. Ìwé-ẹ̀rí àti àsìkò iṣẹ́ àti ìsinmi ọ̀sẹ̀ 2 tó ń bọ̀ ń hàn lórí ojú-ìwé kan náà.",
+      "steps": [
+        "Ẹ tẹ “Fi ènìyàn kan kún un” kí ẹ sì yan òṣìṣẹ́ náà.",
+        "Ẹ sọ ipa iṣẹ́ rẹ̀, ibùdó iṣẹ́ ilé, iye owó rẹ̀ àti ààlà wákàtí rẹ̀.",
+        "Ẹ ṣí ẹni náà kí ẹ sì tẹ “Fi ọgbọ́n iṣẹ́ kan kún un” fún ọgbọ́n iṣẹ́ kọ̀ọ̀kan tí ó ní, pẹ̀lú ìpele láti 1 sí 10.",
+        "Ẹ tẹ “Fi ọgbọ́n iṣẹ́ pamọ́”."
+      ],
+      "forYou": {
+        "any": "Olùṣètò àkókò ń fún àwọn tó ní ọgbọ́n iṣẹ́ náà tí wọ́n sì wà lẹ́nu àsìkò iṣẹ́ ní iṣẹ́, kì í ṣe àwọn tó wà ní ìsinmi.",
+        "manufacturing": "Ẹ fi ọgbọ́n iṣẹ́ bí ìjóhun tàbí ṣíṣiṣẹ́ ìlà ìdìpọ̀ kún un, kí àwọn iṣẹ́ yẹn má bàa lọ sọ́dọ̀ ẹni tí a kò kọ́."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ fún alájóhun kan ní ìpele ọgbọ́n iṣẹ́ 8 kí ẹ sì rí i pé iṣẹ́ ìjóhun nìkan ló ń wá sọ́dọ̀ rẹ̀",
+          "example": "Olùṣe nǹkan irin · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ fi olùyẹ̀wò kan tó ní ìwé-ẹ̀rí kún un, kí ẹ sì rí àsìkò iṣẹ́ rẹ̀ fún ọ̀sẹ̀ 2 tó ń bọ̀",
+          "example": "Olùṣe ẹ̀rọ itanna · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ṣètò ààlà wákàtí ojoojúmọ́ fún olùṣiṣẹ́ ẹ̀rọ kan kí ètò àkókò má bàa di iṣẹ́ tó pọ̀ jù lé e lórí",
+          "example": "Ilé iṣẹ́ aṣọ · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/automation",
+      "question": "Kí ni Iṣẹ́ aládàáṣe ń ṣe?",
+      "title": "Ẹ wo ohun tí ètò náà ṣe fúnra rẹ̀ nígbà tí èròjà kò tó tàbí tí iṣẹ́ kò lọ lásìkò",
+      "rule": "Ìṣòro lórí ilẹ̀ ilé iṣẹ́ nílò ìdáhùn lẹ́sẹ̀kẹsẹ̀. Kò yẹ kí ẹnì kan ní láti kọ́kọ́ kíyè sí wọn.",
+      "why": "Iṣẹ́ aládàáṣe ń ṣàkọsílẹ̀ ohun tí ètò náà ṣe fúnra rẹ̀. Èròjà tí a rí pé kò tó ń ṣe ìbéèrè rírà, ó sì ń gbé ewu iṣẹ́ àkànṣe sókè. Iṣẹ́ tí kò lọ lásìkò ni a tún ṣètò àkókò rẹ̀, ìfojúsọ́nà iṣẹ́ àkànṣe náà sì ń yí padà. Ẹ̀rọ tó bàjẹ́ ń dá iṣẹ́ rẹ̀ dúró, a sì ń tún ṣètò àkókò fún àwọn àṣẹ rẹ̀. Ìṣẹ̀lẹ̀ kọ̀ọ̀kan ń sọ ohun tí a ṣe, àti ohun tí a fi sílẹ̀ àti ìdí rẹ̀.",
+      "steps": [
+        "Ẹ ṣí Iṣẹ́ aládàáṣe kí ẹ sì ka àtòjọ ìṣẹ̀lẹ̀, pẹ̀lú irú àti àṣẹ tí ọ̀kọ̀ọ̀kan ń sọ nípa rẹ̀.",
+        "Ẹ ṣà á gẹ́gẹ́ bí irú: àìtó èròjà, ìdádúró ìṣẹ̀dá tàbí ìbàjẹ́ ẹ̀rọ, tàbí kí ẹ fi kìkì èyí tó ṣì wà bẹ́ẹ̀ hàn.",
+        "Ẹ tẹ “Wá àìtó àti ìdádúró báyìí” láti wò ó láìdúró.",
+        "Ẹ ṣí àṣẹ tí ìṣẹ̀lẹ̀ kan ń sọ nípa rẹ̀ láti gbé ìgbésẹ̀ lé e lórí."
+      ],
+      "forYou": {
+        "any": "Ẹ lè rí ìdí tí ìbéèrè rírà kan fi yọ tàbí tí àṣẹ kan fi yí padà, pẹ̀lú gbólóhùn tó rọrùn ní ìgbà kọ̀ọ̀kan."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ ka ìdí tí a fi ṣe ìbéèrè rírà fún rẹ́sìnì ní òru",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ rí i pé ìbàjẹ́ ẹ̀rọ kan mú kí a tún ṣètò àkókò fún àṣẹ 3",
+          "example": "Ilé iṣẹ́ irin · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ wá àìtó báyìí kí ìpàdé òwúrọ̀ tó bẹ̀rẹ̀",
+          "example": "Olùṣe àga àti tábìlì · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/audit",
+      "question": "Kí ni ipasẹ̀ àyẹ̀wò ń fi hàn?",
+      "title": "Ẹ wo ẹni tó yí kí ni padà nínú ìṣẹ̀dá ọjà, láti kí ni sí kí ni, ìgbà wo àti láti ibo",
+      "rule": "Fún àkọsílẹ̀ tó ń pinnu ohun tí ẹ ń ṣe àti iye owó rẹ̀, ẹ nílò láti mọ ẹni tó yí wọn padà.",
+      "why": "A ń ṣàkọsílẹ̀ gbogbo àyípadà pàtàkì nínú ìṣẹ̀dá ọjà: ẹni tó ṣe é, ohun tí ó jẹ́ àti ohun tí ó dà, ìgbà wo, àti láti ibo. Ẹ ń ṣà á gẹ́gẹ́ bí irú àkọsílẹ̀, ohun tí a ṣe àti ọjọ́. Ó ń to èyí tó tuntun jù lọ ní àkọ́kọ́, ó sì ń fi àpapọ̀ hàn.",
+      "steps": [
+        "Ẹ ṣí Ipasẹ̀ àyẹ̀wò.",
+        "Ẹ yan irú àkọsílẹ̀ àti ohun tí a ṣe, àti ọjọ́ kan.",
+        "Ẹ ka àyípadà kọ̀ọ̀kan, ẹni tó ṣe é àti àdírẹ́sì àti ẹ̀rọ tí ó ti wá.",
+        "Ẹ lo àlẹ̀mọ́ láti dín in kù sí àkọsílẹ̀ kan."
+      ],
+      "forYou": {
+        "any": "Nígbà tí iye kan bá dà bí èyí tí kò tọ́, ẹ lè rí àyípadà tó mú kí ó rí bẹ́ẹ̀.",
+        "manufacturing": "Ẹ ṣàyẹ̀wò ìtúsílẹ̀ àtòjọ èròjà àti ipa ọ̀nà ìṣẹ̀dá, àti àyípadà ipò ẹ̀rọ."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ wá ẹni tó tú àtòjọ èròjà kan sílẹ̀ àti ìgbà wo",
+          "example": "Olùṣe ọ̀dà · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ ṣà àyípadà ipò lórí ẹ̀rọ kan ní òpin ọ̀sẹ̀",
+          "example": "Ilé iṣẹ́ ọ̀rá oníke · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ẹ ṣàyẹ̀wò ohun tó yí padà lórí àṣẹ ìṣẹ̀dá kan kí àríyànjiyàn pẹ̀lú oníbàárà tó wáyé",
+          "example": "Olùṣe àga àti tábìlì · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/search",
+      "question": "Báwo ni mo ṣe lè wá nǹkan nínú ìṣẹ̀dá ọjà?",
+      "title": "Ẹ wá àṣẹ, ọjà, ẹ̀rọ, ìpele ọjà tàbí ènìyàn èyíkéyìí nípa orúkọ tàbí nọ́ńbà",
+      "rule": "Wíwá àkọsílẹ̀ kíákíá dára ju yíyí àtòjọ kiri lọ.",
+      "why": "Ìwádìí ń bo iṣẹ́ àkànṣe, iṣẹ́ ṣíṣe, àṣẹ ìṣẹ̀dá àti àṣẹ iṣẹ́, ọjà, èròjà, ẹ̀rọ, ènìyàn, olùpèsè, oníbàárà, àkọsílẹ̀ dídára àti ìwé. Irú kọ̀ọ̀kan ń hàn kìkì tí ẹ bá lè kà á, àti kìkì ní ilé iṣẹ́ ìṣẹ̀dá tí ipa iṣẹ́ yín bò. Ẹ lo lẹ́tà 2 tàbí jù bẹ́ẹ̀ lọ nínú orúkọ, nọ́ńbà tàbí ìpele ọjà.",
+      "steps": [
+        "Ẹ ṣí Wá nínú ìṣẹ̀dá ọjà kí ẹ sì tẹ orúkọ, nọ́ńbà tàbí ìpele ọjà.",
+        "Ẹ ka èsì tí a kó jọ gẹ́gẹ́ bí irú.",
+        "Ẹ ṣí èyí tí ẹ fẹ́."
+      ],
+      "forYou": {
+        "any": "Èsì ń tẹ̀lé ìyọ̀ǹda àti ilé iṣẹ́ ìṣẹ̀dá yín, kí ẹ má bàa rí ohun tí kò yẹ kí ẹ rí.",
+        "manufacturing": "Ẹ tẹ nọ́ńbà ìpele ọjà kan láti rí àṣẹ iṣẹ́ àti àkọsílẹ̀ dídára tó kàn án."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ẹ tẹ orúkọ oníbàárà kan kí ẹ sì rí àṣẹ àti iṣẹ́ àkànṣe rẹ̀",
+          "example": "Olùṣe àga àti tábìlì · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ẹ wá nọ́ńbà ìpele ọjà kan láti rí àyẹ̀wò tó yọ̀ǹda rẹ̀",
+          "example": "Olùṣe ọ̀dà · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ẹ wá ẹ̀rọ kan nípa nọ́ńbà ìdánimọ̀ rẹ̀",
+          "example": "Ilé iṣẹ́ irin · Durban"
+        }
+      ]
+    }
+  ]
+}

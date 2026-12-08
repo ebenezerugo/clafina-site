@@ -1,0 +1,602 @@
+{
+  "kind": "help-manual",
+  "module": "products",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/products",
+      "purpose": "Alles, was Sie verkaufen oder lagern, mit Preisen und Varianten.",
+      "covers": [
+        "products/:productId",
+        "products/:productId/configure",
+        "products/:productId/edit",
+        "products/:productId/variants/new",
+        "products/add",
+        "products/import",
+        "products/new"
+      ],
+      "questions": [
+        {
+          "key": "catalogue-add-product",
+          "question": "Ein Produkt zum Verkauf anlegen",
+          "answer": "Produkte › Produkt hinzufügen: Geben Sie „Name“ und „Verkaufspreis“ ein (für ein Stück, vor Steuern). Menge, Barcode und Foto sind optional. Gespeichert wird erst, wenn Sie online sind.",
+          "words": [
+            "neues produkt",
+            "neuer artikel",
+            "artikel hinzufügen",
+            "barcode",
+            "preisliste",
+            "artikelnummer",
+            "ware",
+            "katalog"
+          ]
+        },
+        {
+          "key": "catalogue-open-price",
+          "question": "Den Preis eines Artikels beim Verkauf an der Kasse eingeben lassen",
+          "answer": "Öffnen Sie das Produkt und haken Sie an der Variante „Preis an der Kasse eingeben“ an. Der Artikel kann dann an Ihren Kassen ohne Preis in einer Preisliste verkauft werden: Die Kassenkraft gibt den Preis bei jedem Verkauf ein (siehe „Einen Artikel verkaufen, dessen Preis Sie an der Kasse eingeben“). Entfernen Sie den Haken, um zum Preis der Preisliste zurückzukehren.",
+          "words": [
+            "offener preis",
+            "preis an der kasse eingeben",
+            "kein preis",
+            "individueller preis",
+            "variabler preis"
+          ]
+        },
+        {
+          "key": "catalogue-minimum-age",
+          "question": "Vor dem Verkauf eines Artikels nach dem Alter des Kunden fragen",
+          "answer": "Öffnen Sie das Produkt und geben Sie ein „Mindestalter“ von 1 bis 99 ein. Jede Kasse fordert die Kassenkraft dann beim Hinzufügen des Artikels auf, das Alter des Kunden zu prüfen (siehe „Das Alter eines Kunden für einen Artikel prüfen“). Lassen Sie das Feld leer bei Artikeln, die jeder kaufen darf.",
+          "words": [
+            "mindestalter",
+            "alterskontrolle",
+            "altersbeschränkt",
+            "alkohol",
+            "tabak",
+            "ab 18"
+          ]
+        },
+        {
+          "key": "catalogue-retire-product",
+          "question": "Ein Produkt nicht mehr verkaufen, ohne es zu löschen",
+          "answer": "Öffnen Sie in der Zeile „Aktionen“ und wählen Sie „Deaktivieren“. Das Produkt bleibt erhalten, wird als „Deaktiviert“ angezeigt, und „Zurückholen“ macht es wieder verfügbar. Um eines zu finden, nutzen Sie „Produkte suchen“ oder scannen Sie einen Barcode.",
+          "words": [
+            "produkt löschen",
+            "produkt entfernen",
+            "auslisten",
+            "produkt ausblenden",
+            "zurückholen",
+            "deaktiviert",
+            "archivieren"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "item-not-on-the-till",
+          "symptom": "Mein neuer Artikel erscheint nicht an der Kasse oder im Shop",
+          "cause": "Ein gespeicherter Artikel steht nicht automatisch in jedem Kanal. Ein Kanal verkauft nur, was sein Sortiment aufnimmt, zum Preis in der Preisliste seines Standorts und aus dem Bestand dieses Standorts. Jede der drei Bedingungen zeigt an der Kasse ihr eigenes Wort: „Nicht verkäuflich“, „Kein Preis“ oder „Ausverkauft“.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Vertriebskanäle",
+              "rest": "und öffnen Sie den Kanal, dann „Sortiment“, und fügen Sie den Artikel oder seine Kategorie hinzu.",
+              "see": "Der Artikel steht in der Liste, mit dem Preis, zu dem er verkauft wird."
+            },
+            {
+              "lead": "Öffnen Sie die Seite Preislisten",
+              "rest": "und prüfen Sie, ob der Artikel einen Preis für den Standort des Kanals hat.",
+              "see": "Der Artikel und sein Preis."
+            },
+            {
+              "lead": "Öffnen Sie den Bereich Bestand",
+              "rest": "und prüfen Sie, ob der Standort Bestand davon hat.",
+              "see": "Der verfügbare Bestand an diesem Standort."
+            }
+          ],
+          "words": [
+            "artikel fehlt an kasse",
+            "neues produkt wird nicht angezeigt",
+            "neuen artikel nicht verkaufbar",
+            "produkt nicht im shop"
+          ]
+        },
+        {
+          "key": "import-rows-fail",
+          "symptom": "Mein Import meldet, dass Zeilen korrigiert werden müssen, und nichts wurde angelegt",
+          "cause": "Der Import prüft jede Zeile, bevor er etwas anlegt. Eine Zeile mit einem Problem wird aufgelistet, und die übrigen warten, bis sie korrigiert ist. Der Standort muss existieren, und die Organisation braucht eine Einheit, in der Artikel gezählt werden.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die aufgelisteten Zeilen",
+              "rest": "und das Problem neben jeder.",
+              "see": "Jede Zeile mit dem, was falsch ist."
+            },
+            {
+              "lead": "Korrigieren Sie sie im Raster",
+              "rest": "oder in Ihrer Datei und laden Sie diese erneut hoch.",
+              "see": "Die Zeilen zeigen kein Problem mehr."
+            },
+            {
+              "lead": "Klicken Sie auf „Importieren“",
+              "rest": "erneut.",
+              "see": "Die Artikel sind angelegt."
+            }
+          ],
+          "words": [
+            "import fehlgeschlagen",
+            "zeilen korrigieren",
+            "tabellenimport fehler",
+            "produkte hochladen problem"
+          ]
+        },
+        {
+          "key": "barcode-refused",
+          "symptom": "Mein Barcode wird abgelehnt",
+          "cause": "Ein Barcode muss ein gültiger 13-stelliger Code mit korrekter Prüfziffer sein, und keine andere Variante darf ihn bereits tragen. Eine Variante, die schon einen Barcode hat, behält ihn, bis Sie ihn ändern.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie die Ziffern",
+              "rest": "anhand des auf der Packung gedruckten Codes.",
+              "see": "Dreizehn Ziffern."
+            },
+            {
+              "lead": "Suchen Sie den Barcode",
+              "rest": "auf der Seite Produkte, um die Variante zu finden, die ihn schon hat.",
+              "see": "Die Variante, die ihn trägt."
+            },
+            {
+              "lead": "Ändern Sie den Barcode",
+              "rest": "bei einer der beiden und speichern Sie.",
+              "see": "Der Barcode ist gespeichert."
+            }
+          ],
+          "words": [
+            "ungültige ean",
+            "barcode schon vergeben",
+            "doppelter barcode"
+          ]
+        },
+        {
+          "key": "cannot-type-over-stock",
+          "symptom": "Ich kann nicht eingeben, wie viele ich habe",
+          "cause": "Eine Menge wird nie einfach überschrieben. Der Bestand ändert sich nur über ein Dokument: einen Wareneingang, eine Umlagerung, eine Inventur oder eine Korrektur, die zuerst beantragt wird, wo Ihre Einstellungen das verlangen. So bleibt jede Änderung nachvollziehbar.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Bereich Bestand",
+              "rest": "und öffnen Sie den „Verlauf“ des Artikels.",
+              "see": "Jede Änderung seines Bestands, mit dem Dokument dahinter."
+            },
+            {
+              "lead": "Starten Sie eine Inventur,",
+              "rest": "um das, was im Regal liegt, in die Buchhaltung zu bringen, oder nutzen Sie „Menge korrigieren“ in der Zeile des Artikels.",
+              "see": "Eine Korrektur wird verbucht oder beantragt."
+            }
+          ],
+          "words": [
+            "bestandsmenge ändern",
+            "vorhandene menge bearbeiten",
+            "bestand lässt sich nicht setzen"
+          ]
+        },
+        {
+          "key": "serial-tracking-stuck",
+          "symptom": "Ich kann Seriennummern bei einem Artikel nicht ausschalten",
+          "cause": "Einige Einheiten des Artikels haben schon Seriennummern, daher bleibt er seriennummernpflichtig, damit sie auffindbar bleiben.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Artikel",
+              "rest": "und sehen Sie sich seine Einheiten an.",
+              "see": "Die Einheiten mit ihren Seriennummern."
+            },
+            {
+              "lead": "Lassen Sie die Verfolgung, wie sie ist,",
+              "rest": "oder lagern Sie den Bestand auf ein neues Produkt um, das nicht über Seriennummern verfolgt wird.",
+              "see": "Das neue Produkt hält den Bestand."
+            }
+          ],
+          "codes": [
+            "SERIAL_UNITS_EXIST"
+          ],
+          "words": [
+            "seriennummern lassen sich nicht entfernen",
+            "seriennummer abschalten"
+          ]
+        },
+        {
+          "key": "retire-priced-by-answer",
+          "symptom": "Ich kann ein Produkt oder eine Variante nicht deaktivieren",
+          "cause": "Es bepreist eine Antwort in einem Konfigurator; würde es deaktiviert, hätte diese Antwort keinen Preis mehr.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Konfigurator,",
+              "rest": "den die Meldung nennt.",
+              "see": "Die Antwort, die den Artikel verwendet."
+            },
+            {
+              "lead": "Nehmen Sie den Artikel aus der Antwort.",
+              "rest": "",
+              "see": "Die Antwort nennt den Artikel nicht mehr."
+            },
+            {
+              "lead": "Deaktivieren Sie den Artikel",
+              "rest": "erneut.",
+              "see": "Der Artikel ist deaktiviert."
+            }
+          ],
+          "codes": [
+            "RETIRED"
+          ],
+          "words": [
+            "produkt kann nicht gelöscht werden",
+            "produkt im konfigurator",
+            "artikel archivieren"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/service-items",
+      "purpose": "Was Sie verkaufen, ohne es zu lagern, zum Beispiel Lieferung oder Arbeitszeit.",
+      "covers": [
+        "products/service-items/:serviceId"
+      ],
+      "questions": [
+        {
+          "key": "catalogue-add-service",
+          "question": "Eine Dienstleistung anlegen, die Sie berechnen",
+          "answer": "Dienstleistungen › Dienstleistung hinzufügen: Geben Sie „Name“ und „Verkaufspreis“ an und, wenn Sie möchten, unter „Verkauft pro“, wofür sie berechnet wird.",
+          "words": [
+            "dienstleistung",
+            "arbeitszeit",
+            "reparatur",
+            "beratung",
+            "stundensatz",
+            "gebühr",
+            "arbeit berechnen"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "service-cannot-delete",
+          "symptom": "Ich kann eine Dienstleistung nicht löschen",
+          "cause": "Dokumente nennen diese Dienstleistung bereits, und ein Dokument behält, was darin steht. Eine Dienstleistung, die verwendet wird, wird stattdessen als inaktiv markiert.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Dienstleistung",
+              "rest": "und schalten Sie „Angeboten“ aus.",
+              "see": "Sie kann auf neuen Dokumenten nicht mehr gewählt werden."
+            },
+            {
+              "lead": "Lassen Sie sie unverändert",
+              "rest": "auf den alten Dokumenten.",
+              "see": "Alte Angebote und Rechnungen behalten ihre Positionen."
+            }
+          ],
+          "words": [
+            "dienstleistung entfernen",
+            "dienstleistung löschen",
+            "dienstleistung in verwendung"
+          ]
+        },
+        {
+          "key": "service-not-offered",
+          "symptom": "Eine Dienstleistung erscheint nicht auf Angeboten und Rechnungen",
+          "cause": "Nur eine Dienstleistung, bei der „Angeboten“ eingeschaltet ist, kann auf neuen Angeboten und Rechnungen gewählt werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Dienstleistungen",
+              "rest": "und öffnen Sie die Dienstleistung.",
+              "see": "Ihre Einstellungen."
+            },
+            {
+              "lead": "Schalten Sie „Angeboten“ ein",
+              "rest": "und speichern Sie.",
+              "see": "Sie kann auf neuen Dokumenten gewählt werden."
+            }
+          ],
+          "words": [
+            "dienstleistung fehlt auf rechnung",
+            "dienstleistung nicht wählbar",
+            "dienstleistung nicht verfügbar"
+          ]
+        },
+        {
+          "key": "service-needs-setup",
+          "symptom": "Beim Anlegen einer Dienstleistung heißt es, das Unternehmen habe keine Einheit oder kein Konto",
+          "cause": "Eine Dienstleistung braucht eine Einheit, in der sie verkauft wird, zum Beispiel eine Stunde oder einen Besuch, und die Buchhaltung braucht ein Konto, auf das sie verbucht wird.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Maßeinheiten",
+              "rest": "und legen Sie die Einheit an, zum Beispiel Stunde.",
+              "see": "Die Einheit steht in der Liste."
+            },
+            {
+              "lead": "Öffnen Sie die Buchhaltung unter Finanzen",
+              "rest": "und richten Sie sie ein, wenn die Meldung sagt, dass sie nicht eröffnet ist.",
+              "see": "Die Buchhaltung ist eröffnet."
+            },
+            {
+              "lead": "Legen Sie die Dienstleistung erneut an.",
+              "rest": "",
+              "see": "Die Dienstleistung steht in der Liste."
+            }
+          ],
+          "words": [
+            "keine einheit für dienstleistung",
+            "buchhaltung ohne konto",
+            "dienstleistung lässt sich nicht anlegen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/categories",
+      "purpose": "Gruppen, die Ihre Produkte ordnen.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "category-cannot-delete",
+          "symptom": "Ich kann eine Kategorie nicht löschen",
+          "cause": "Sie enthält noch Produkte oder Unterkategorien. Eine Kategorie, die etwas enthält, kann erst gelöscht werden, wenn alles in eine andere verschoben ist.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Kategorie",
+              "rest": "und sehen Sie, welche Produkte und Unterkategorien sie enthält.",
+              "see": "Die Liste, die die Meldung erwähnt."
+            },
+            {
+              "lead": "Verschieben Sie sie",
+              "rest": "in eine andere Kategorie.",
+              "see": "Die Kategorie ist leer."
+            },
+            {
+              "lead": "Löschen Sie sie",
+              "rest": "erneut.",
+              "see": "Die Kategorie ist entfernt."
+            }
+          ],
+          "words": [
+            "kategorie entfernen",
+            "kategorie in verwendung",
+            "kategorie lässt sich nicht löschen"
+          ]
+        },
+        {
+          "key": "category-cannot-move",
+          "symptom": "Eine Kategorie lässt sich nicht dorthin verschieben, wo ich sie haben will",
+          "cause": "Eine Kategorie kann nicht in sich selbst oder in einer ihrer eigenen Unterkategorien liegen, und der Baum hat eine Grenze, wie viele Ebenen tief er gehen darf.",
+          "steps": [
+            {
+              "lead": "Wählen Sie eine andere übergeordnete Kategorie,",
+              "rest": "die nicht innerhalb der Kategorie liegt, die Sie verschieben.",
+              "see": "Die übergeordnete Kategorie wird angenommen."
+            },
+            {
+              "lead": "Machen Sie den Baum flacher,",
+              "rest": "wenn er schon so tief ist wie erlaubt.",
+              "see": "Die Kategorie liegt auf einer erlaubten Ebene."
+            }
+          ],
+          "words": [
+            "übergeordnete kategorie",
+            "unterkategorie nicht erlaubt",
+            "zu viele ebenen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/brands",
+      "purpose": "Die Marken der Produkte, die Sie verkaufen.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "brand-cannot-delete",
+          "symptom": "Ich kann eine Marke nicht löschen",
+          "cause": "Produkte verwenden sie noch. Ordnen Sie diese zuerst einer anderen Marke zu.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Marke",
+              "rest": "und sehen Sie, welche Produkte sie verwenden.",
+              "see": "Die Produkte, mit Anzahl."
+            },
+            {
+              "lead": "Ändern Sie ihre Marke",
+              "rest": "in eine andere.",
+              "see": "Kein Produkt verwendet sie."
+            },
+            {
+              "lead": "Löschen Sie die Marke",
+              "rest": "erneut.",
+              "see": "Die Marke ist entfernt."
+            }
+          ],
+          "words": [
+            "marke entfernen",
+            "marke in verwendung"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/units",
+      "purpose": "Wie gezählt wird: Stück, Kilo, Karton, und wie sie umgerechnet werden.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "unit-will-not-save",
+          "symptom": "Meine Einheit lässt sich nicht speichern",
+          "cause": "Eine Einheit wird über die Basiseinheit ihrer Art definiert. Ihr Faktor muss über null liegen, eine Packung enthält eine ganze Zahl von zwei oder mehr, die Basiseinheit hat immer den Faktor eins, und eine Einheit kann ihre Art nicht mehr ändern, sobald Mengen in ihr erfasst sind.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung",
+              "rest": "und suchen Sie die Regel, die verletzt ist.",
+              "see": "Die Regel wird genannt."
+            },
+            {
+              "lead": "Beschreiben Sie die Einheit noch einmal",
+              "rest": "in einem Satz, zum Beispiel ein Karton mit 20 Stück.",
+              "see": "Die Umrechnung wird angezeigt."
+            },
+            {
+              "lead": "Nutzen Sie „Umrechnung testen“,",
+              "rest": "bevor Sie speichern.",
+              "see": "Die umgerechnete Menge wird angezeigt."
+            }
+          ],
+          "words": [
+            "einheit lässt sich nicht anlegen",
+            "umrechnungsfaktor",
+            "basiseinheit nicht änderbar",
+            "einheitencode existiert"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/price-books",
+      "purpose": "Preise für eine Kundengruppe, einen Standort oder eine Saison.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-change-not-applied",
+          "symptom": "Ich habe einen Preis geändert, aber er hat sich nicht geändert",
+          "cause": "Wo Ihre Einstellungen das verlangen, wird eine Preisänderung zuerst als Antrag gesendet. Sie wartet auf eine freigebende Person und gilt ab ihrem Tag, daher zeigt die Preisliste bis dahin noch den alten Preis.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Preisänderungsanträge",
+              "rest": "und suchen Sie Ihren Antrag.",
+              "see": "Sein Status: wartet auf Freigabe, wartet auf seinen Tag, angewendet, abgelehnt oder zurückgezogen."
+            },
+            {
+              "lead": "Bitten Sie die freigebende Person um eine Entscheidung,",
+              "rest": "oder warten Sie den Tag ab, den Sie festgelegt haben.",
+              "see": "Der Antrag wird als angewendet angezeigt."
+            },
+            {
+              "lead": "Öffnen Sie die Seite Preislisten",
+              "rest": "erneut.",
+              "see": "Der neue Preis wird angezeigt."
+            }
+          ],
+          "words": [
+            "preis nicht aktualisiert",
+            "preis noch alt",
+            "preisänderung ausstehend"
+          ]
+        },
+        {
+          "key": "price-needs-reason",
+          "symptom": "Eine Preisänderung verlangt eine Begründung oder lehnt einen Preis von null ab",
+          "cause": "Ihre Einstellungen können für jede Preisänderung eine Begründung verlangen, und ein Preis muss über null liegen. Eine Senkung um hundert Prozent oder mehr ließe nichts mehr zu berechnen.",
+          "steps": [
+            {
+              "lead": "Geben Sie im Feld für die Begründung an,",
+              "rest": "warum sich der Preis ändert.",
+              "see": "Die Begründung wird mit der Änderung gespeichert."
+            },
+            {
+              "lead": "Geben Sie einen Preis über null ein",
+              "rest": "oder eine kleinere Senkung.",
+              "see": "Der neue Preis wird angenommen."
+            }
+          ],
+          "words": [
+            "begründung für preis erforderlich",
+            "preis muss über null liegen",
+            "preis null nicht möglich"
+          ]
+        },
+        {
+          "key": "item-missing-from-price-book",
+          "symptom": "Ein Artikel fehlt in der Preisliste eines Standorts",
+          "cause": "Ein Preis gilt für einen Artikel an einem Standort. Gibt es dort keine Zeile, hat der Artikel an diesem Standort keinen Preis und kann dort nicht verkauft werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Preislisten",
+              "rest": "und wählen Sie den Standort.",
+              "see": "Die dort bepreisten Artikel."
+            },
+            {
+              "lead": "Fügen Sie den Artikel",
+              "rest": "mit seinem Verkaufspreis hinzu und speichern Sie.",
+              "see": "Der Artikel steht mit seinem Preis in der Liste."
+            }
+          ],
+          "words": [
+            "kein preis am standort",
+            "artikel ohne preis",
+            "preis fehlt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/products/price-changes",
+      "purpose": "Anträge, den Verkaufspreis von Artikeln zu ändern, und wo jeder steht.",
+      "covers": [
+        "products/price-changes/:requestId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-change-clash",
+          "symptom": "Mein Preisänderungsantrag wird abgelehnt, weil es schon einen anderen gibt",
+          "cause": "Ein anderer Antrag will bereits einen dieser Preise ändern. Ein Preis kann immer nur in einem Antrag zugleich warten.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Antrag, den die Meldung nennt.",
+              "rest": "",
+              "see": "Die Preise, die er ändern will."
+            },
+            {
+              "lead": "Entscheiden Sie ihn, oder ziehen Sie ihn zurück.",
+              "rest": "",
+              "see": "Er wird als angewendet oder zurückgezogen angezeigt."
+            },
+            {
+              "lead": "Senden Sie Ihren Antrag",
+              "rest": "erneut.",
+              "see": "Er geht an die freigebende Person."
+            }
+          ],
+          "words": [
+            "will bereits ändern",
+            "doppelter preisantrag"
+          ]
+        },
+        {
+          "key": "price-change-cannot-send",
+          "symptom": "Ich kann meinen Preisänderungsantrag nicht senden",
+          "cause": "Ein Antrag braucht eine Begründung und mindestens eine Zeile, der Tag, ab dem er gilt, darf nicht in der Vergangenheit liegen, und jeder Preis muss existieren und darf nicht deaktiviert sein. Derselbe Preis kann nicht zweimal beantragt werden, und ein unveränderter Preis wird abgelehnt.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Meldung",
+              "rest": "und suchen Sie die betroffene Zeile und den Fehler.",
+              "see": "Die Zeile wird genannt."
+            },
+            {
+              "lead": "Korrigieren Sie sie:",
+              "rest": "Ergänzen Sie die Begründung, verschieben Sie das Datum, oder bepreisen Sie den Artikel zuerst auf der Seite Preislisten.",
+              "see": "Die Zeile wird angenommen."
+            },
+            {
+              "lead": "Klicken Sie auf „Antrag senden“.",
+              "rest": "",
+              "see": "Er geht an die freigebende Person."
+            }
+          ],
+          "words": [
+            "gültig ab in der vergangenheit",
+            "preisänderung braucht begründung",
+            "antrag braucht zeilen"
+          ]
+        }
+      ]
+    }
+  ]
+}

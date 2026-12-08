@@ -1,0 +1,51 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Die Speisenkalkulation eines Restaurants: was eine Portion laut Rezept zu heutigen Bestandskosten kostet, der Preis ohne Steuer und die Marge, dazu zwei Gerichte, die doppelt vom Bestand abgehen.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RT", "name": "Juniper Kitchen", "place": "Old Town" },
+  "nav": [
+    { "label": "Restaurant", "items": [{ "label": "Gastraum" }, { "label": "Speisekarten" }, { "label": "Optionen" }, { "label": "Ausverkauft" }, { "label": "Küche" }, { "label": "Rezepte" }, { "label": "Speisenkalkulation", "active": true, "badge": "2" }, { "label": "Verluste" }, { "label": "Preise" }, { "label": "Trinkgeld" }] }
+  ],
+  "title": "Rezepte und Speisenkalkulation",
+  "subtitle": "Woraus ein Gericht besteht, was eine Portion kostet und was sie einbringt. Der Preis kommt aus der Preisliste, ohne die 7,5 % MwSt.",
+  "actions": [{ "label": "Neues Rezept", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "attention", "title": "Zu prüfen", "items": [
+      { "tone": "warn", "icon": "box", "title": "2 Gerichte haben ein Rezept und werden auch im Bestand gezählt", "body": "Jeder Verkauf würde Puff puff und Chin chin doppelt vom Bestand abbuchen. Ein Gericht mit Rezept sollte auf Bestellung zubereitet werden.", "action": "Bestandsart korrigieren" }
+    ] },
+    { "type": "table", "title": "Gerichte", "columns": [{ "label": "Gericht" }, { "label": "Kosten/Portion", "numeric": true }, { "label": "Preis", "numeric": true }, { "label": "Ertrag o. St.", "numeric": true }, { "label": "Marge", "numeric": true }, { "label": "Bestand" }], "rows": [
+      ["Bowl mit Grillhähnchen", { "money": 2410 }, { "money": 6500 }, { "money": 3637 }, "60%", "46 Portionen"],
+      ["Rindereintopf mit Püree", { "money": 2960 }, { "money": 7800 }, { "money": 4296 }, "59%", { "pill": "warn", "text": "Fehlt: Rindereintopf" }],
+      ["Steakspieße", { "money": 3180 }, { "money": 8500 }, { "money": 4727 }, "60%", { "pill": "warn", "text": "Knapp: Rind, 9 Portionen" }],
+      ["Pilzrisotto", { "money": 3350 }, { "money": 7200 }, { "money": 3348 }, "50%", "22 Portionen"],
+      ["Tomatensuppe, Ziege", { "money": 2240 }, { "money": 5500 }, { "money": 2876 }, "56%", "31 Portionen"],
+      ["Gegrillter Wolfsbarsch", { "money": 5120 }, { "money": 9800 }, { "money": 3996 }, "44%", "14 Portionen"],
+      ["Puff puff (6)", { "money": 410 }, { "money": 2000 }, { "money": 1450 }, "78%", { "pill": "bad", "text": "Doppelt abgebucht" }],
+      ["Chin chin, Beutel", { "money": 300 }, { "money": 1500 }, { "money": 1095 }, "78%", { "pill": "bad", "text": "Doppelt abgebucht" }]
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "table", "title": "Rezept: Bowl mit Grillhähnchen · 1 Portion", "columns": [{ "label": "Zutat" }, { "label": "Menge" }, { "label": "Verlust" }, { "label": "Kosten", "numeric": true }], "rows": [
+        ["Parboiled-Langkornreis", "180 g", "0%", { "money": 462 }],
+        ["Hähnchenschenkel mit Knochen", "320 g", "12%", { "money": 1046 }],
+        ["Tomatenmark", "40 g", "0%", { "money": 120 }],
+        ["Frische Tomaten", "120 g", "8%", { "money": 96 }],
+        ["Rote Paprika (tatashe)", "60 g", "10%", { "money": 84 }],
+        ["Zwiebel", "50 g", "12%", { "money": 55 }],
+        ["Pflanzenöl", "35 ml", "0%", { "money": 127 }],
+        ["Kochbanane, reif", "120 g", "25%", { "money": 144 }],
+        ["Gewürz, Thymian und Curry", "15 g", "0%", { "money": 276 }],
+        [{ "strong": "Eine Portion" }, "", "", { "money": 2410 }]
+      ] },
+      { "type": "kv", "title": "So wird gerechnet", "items": [
+        { "label": "Preis in der Preisliste", "value": { "money": 6500 } },
+        { "label": "Preis ohne MwSt.", "value": { "money": 6047 } },
+        { "label": "Kosten/Portion", "value": { "money": 2410 } },
+        { "label": "Ertrag", "value": { "money": 3637 } },
+        { "label": "Marge", "value": "60 % von ₦6,047" },
+        { "label": "Zutaten gehen vom Bestand ab", "value": "Wenn die Küche das Gericht beginnt" }
+      ] }
+    ] }
+  ]
+}

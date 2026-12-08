@@ -1,0 +1,217 @@
+{
+  "kind": "help-manual",
+  "module": "distribution",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/distribution/routes",
+      "purpose": "Vans na rua, paradas visitadas, vendas em comparação com a semana passada e a carga de cada van.",
+      "questions": [
+        {
+          "key": "van-routes-today",
+          "question": "Ver quais vans estão na rua hoje e como estão indo",
+          "answer": "Rotas e cargas das vans mostra cada van em uma rota no dia: quantas estão na rua, quantas paradas foram feitas e o que foi vendido. Use Dia anterior, Hoje e Dia seguinte para mudar o dia.",
+          "words": [
+            "van",
+            "rota",
+            "motorista",
+            "ronda de entrega",
+            "vendedor externo",
+            "paradas",
+            "distribuição"
+          ]
+        },
+        {
+          "key": "van-route-stops-and-payments",
+          "question": "Ver as paradas, a carga e os pagamentos de uma van",
+          "answer": "Abra uma rota: Paradas, em ordem mostra Prevista, Visitada ou Pulada; o Mapa de carga mostra o que foi carregado e o que sobrou; os Pagamentos aparecem como Dinheiro, Transferência, Cartão ou A prazo.",
+          "words": [
+            "mapa de carga",
+            "paradas",
+            "visitada",
+            "pulada",
+            "venda em van",
+            "dinheiro recebido",
+            "a prazo"
+          ]
+        },
+        {
+          "key": "van-route-load-and-empties",
+          "question": "Conferir o que uma van levou e o que deve voltar",
+          "answer": "Uma rota mostra o que foi Carregado e o que foi Vendido, e o Vasilhame esperado de volta. A carga passa de Na rua para De volta, a acertar, e depois para Acertada.",
+          "words": [
+            "vasilhame",
+            "garrafas",
+            "engradados",
+            "carga de retorno",
+            "acertar van",
+            "estoque na van",
+            "sobrou na van"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "distribution/van-loads/:id"
+      ],
+      "troubles": [
+        {
+          "key": "van-cannot-load",
+          "symptom": "Não consigo iniciar uma carga para uma van",
+          "cause": "Uma van tem uma carga por dia. A van e a rota precisam estar no mesmo depósito, e a van precisa estar livre para carregar; se não estiver, a mensagem diz a situação dela.",
+          "steps": [
+            {
+              "lead": "Abra as cargas do dia",
+              "rest": "e procure uma carga dessa van.",
+              "see": "Qualquer carga que a van já tenha nesse dia."
+            },
+            {
+              "lead": "Escolha uma rota do depósito da van",
+              "rest": "ou outra van.",
+              "see": "A van e a rota estão no mesmo depósito."
+            },
+            {
+              "lead": "Clique em Iniciar a carga.",
+              "rest": "",
+              "see": "A carga abre."
+            }
+          ],
+          "words": [
+            "van já tem carga",
+            "depósitos diferentes",
+            "não consigo iniciar carga da van"
+          ]
+        },
+        {
+          "key": "stop-cannot-record",
+          "symptom": "Não consigo lançar uma parada",
+          "cause": "As paradas só são lançadas enquanto a van está na rua, então a carga precisa ter saído antes. Uma parada não pode vender mais do que a van ainda leva, nem receber mais do que foi vendido ali.",
+          "steps": [
+            {
+              "lead": "Veja se a van aparece como Na rua.",
+              "rest": "Clique em Mandar sair se não aparecer.",
+              "see": "A van aparece como Na rua."
+            },
+            {
+              "lead": "Reduza a quantidade",
+              "rest": "para o que sobrou na van, mostrado no mapa de carga.",
+              "see": "A quantidade está dentro do que sobrou."
+            },
+            {
+              "lead": "Informe pagamentos",
+              "rest": "que somem no máximo o valor da venda.",
+              "see": "A parada é salva."
+            }
+          ],
+          "words": [
+            "parada não salva",
+            "mais do que sobrou na van",
+            "pagamento maior que a venda"
+          ]
+        },
+        {
+          "key": "load-fixed",
+          "symptom": "Não consigo alterar a carga de uma van",
+          "cause": "O carregamento acontece enquanto a van está carregando. Depois que ela sai, a carga fica fixa, e uma carga tem um limite de linhas.",
+          "steps": [
+            {
+              "lead": "Abra a carga",
+              "rest": "e veja a situação dela.",
+              "see": "Carregando ou Na rua."
+            },
+            {
+              "lead": "Registre o que mudou",
+              "rest": "como uma parada ou uma entrega falha.",
+              "see": "As mercadorias continuam na van, ou a venda é registrada."
+            }
+          ],
+          "words": [
+            "adicionar à carga depois de sair",
+            "carga bloqueada",
+            "van já saiu"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/settlement",
+      "purpose": "Confira uma van na volta: pagamentos, estoque e vasilhame frente ao que foi vendido.",
+      "covers": [
+        "distribution/settlement/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "settlement-difference",
+          "symptom": "Acertar uma van mostra diferenças",
+          "cause": "A contagem de pagamentos, estoque e vasilhame é confrontada com o que foi vendido e carregado. Uma pequena falta de dinheiro dentro da sua tolerância é liberada. Toda outra diferença vai para a conta do motorista, para você revisar.",
+          "steps": [
+            {
+              "lead": "Clique em Ver o resultado.",
+              "rest": "",
+              "see": "Cada diferença, com o que significa."
+            },
+            {
+              "lead": "Conte de novo",
+              "rest": "a linha que difere, se parecer errada.",
+              "see": "A diferença muda."
+            },
+            {
+              "lead": "Acerte a van",
+              "rest": "e depois escolha Descontar do motorista ou Dar baixa em Diferenças dos motoristas.",
+              "see": "Cada diferença é encerrada."
+            }
+          ],
+          "words": [
+            "falta de dinheiro",
+            "falta na van",
+            "diferença de estoque",
+            "motorista descontado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/empties",
+      "purpose": "Engradados fora, cauções retidas, clientes acima do limite.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/distribution/storage",
+      "purpose": "Cobrança mensal de armazenagem de um depósito 3PL: cálculos e faturas.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "storage-cannot-invoice",
+          "symptom": "Não consigo gerar as faturas de armazenagem",
+          "cause": "A armazenagem é faturada como um serviço que você escolhe nas configurações de distribuição, a partir de uma tabela de tarifas do depósito. O mês precisa ser calculado antes, e um mês faturado fica fixo.",
+          "steps": [
+            {
+              "lead": "Escolha o serviço",
+              "rest": "como o qual a armazenagem é faturada, nas configurações de distribuição.",
+              "see": "O serviço está escolhido."
+            },
+            {
+              "lead": "Crie uma tabela de tarifas",
+              "rest": "para o depósito.",
+              "see": "A tabela de tarifas aparece na lista."
+            },
+            {
+              "lead": "Calcule o mês",
+              "rest": "e depois gere as faturas.",
+              "see": "Uma fatura para cada cliente."
+            }
+          ],
+          "words": [
+            "mês não calculado",
+            "mês faturado",
+            "falta tabela de tarifas",
+            "cobrança de armazenagem"
+          ]
+        }
+      ]
+    }
+  ]
+}

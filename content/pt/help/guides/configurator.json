@@ -1,0 +1,491 @@
+{
+  "kind": "help-module",
+  "module": "configurator",
+  "sources": [
+    "commerce-api/documentation/CONFIGURATOR.md",
+    "commerce-api/documentation/INDUSTRY_PACKS.md",
+    "commerce-web/src/app/features/configurator/presentation"
+  ],
+  "intro": "O Configurador é para produtos que o cliente monta sob encomenda: um sistema solar, um armário sob medida, um hambúrguer com adicionais. Você descreve o produto uma só vez, como perguntas (opções), respostas (valores) e regras entre elas. O Configurador então calcula o preço, o custo, a margem, as peças e o prazo de cada combinação. A organização define as variações. O Configurador é movido pela demanda do cliente: é o cliente quem escolhe. Ative o pacote em Organização › Empresa › Pacotes de segmento.",
+  "start": [
+    "Ative o pacote do configurador de produtos em Organização › Empresa › Pacotes de segmento.",
+    "Abra Produtos, escolha um produto vendido como um único item e abra a aba Configurar.",
+    "Percorra a barra de etapas: Opções, Regras, Preços, Testar, Publicar. A lista O que falta diz o que ainda resta.",
+    "Clique em Publicar e depois configure o produto em um orçamento, em um pedido de venda, na loja virtual ou em um caixa."
+  ],
+  "articles": [
+    {
+      "slug": "configurator-or-variants",
+      "title": "Quando usar o Configurador e quando usar variações",
+      "summary": "Variações são uma lista fixa que você define. O Configurador deixa o cliente escolher a partir de perguntas que você define. Um produto é uma coisa ou outra, nunca as duas.",
+      "page": "/configurator/products",
+      "before": [
+        "Uma variação é uma versão fixa de um produto que você mesmo lista, como o ventilador Marrom, Rosa e Branco. Cada uma tem o seu próprio código e estoque. Use variações quando o número de versões é pequeno e você mantém cada uma em estoque.",
+        "Um produto configurável é descrito uma só vez como opções (as perguntas que o cliente responde, como Inversor), valores (as respostas, como 5 kVA) e regras (o que pode e o que não pode ir junto). O preço, o custo, as peças e o prazo são calculados para a combinação que o cliente escolhe, então você nunca lista todas as combinações. Use-o quando há combinações demais para listar, ou quando cada uma é feita depois de pedida.",
+        "Em resumo: a organização define as variações. O Configurador é movido pela demanda do cliente: é o cliente quem escolhe. Um produto é vendido como variações ou configurado, nunca os dois."
+      ],
+      "steps": [
+        {
+          "lead": "Abra Produtos",
+          "rest": "e escolha o produto que você quer que os clientes configurem.",
+          "see": "O produto abre na página dele."
+        },
+        {
+          "lead": "Confira se ele é vendido como um único item.",
+          "rest": "Só um produto vendido como um único item pode ser configurado. Se você abrir uma variação, a aba Configurar a recusa e oferece o produto base, que você pode abrir pela mensagem.",
+          "see": "Um produto vendido como um único item pode ser configurado. Uma variação é recusada, e a mensagem oferece o produto base."
+        },
+        {
+          "lead": "Abra a aba Configurar.",
+          "rest": "Um produto é vendido como variações ou configurado, nunca os dois, então decida qual antes de começar.",
+          "see": "A aba Configurar abre com as escolhas de configuração."
+        }
+      ],
+      "tips": [
+        "Um produto sob encomenda tem um preço base, tirado da tabela de preços dele, e cada resposta o altera. Você não cria um produto por combinação."
+      ],
+      "related": [
+        "set-up-a-made-to-order-product",
+        "quick-food-product"
+      ]
+    },
+    {
+      "slug": "set-up-a-made-to-order-product",
+      "title": "Configurar um produto sob encomenda (um sistema solar residencial)",
+      "summary": "Abra a aba Configurar do produto, adicione cada opção com as respostas dela em um único painel e limpe a lista O que falta. Passo a passo com um sistema solar residencial.",
+      "page": "/configurator/products",
+      "before": [
+        "O exemplo é um sistema solar residencial. O preço base dele é ₦850,000, tirado da tabela de preços do produto. O custo é ₦610,000, tirado da mesma tabela de preços. O prazo base é de 3 dias úteis (o tempo para fazê-lo antes que qualquer opção acrescente mais). As peças vêm da lista de materiais da Manufatura, que é a lista de peças e quantidades com que o produto é montado.",
+        "A aba Configurar mostra o preço, o custo e as peças só para leitura, com um link para onde cada um é alterado. Você altera o preço na tabela de preços e as peças na Manufatura, não aqui."
+      ],
+      "steps": [
+        {
+          "lead": "Abra Produtos, depois o produto,",
+          "rest": "e a aba Configurar dele. Escolha Sob encomenda, que dá um orçamento, um prazo, uma data de entrega e uma lista de peças.",
+          "see": "A aba Configurar mostra Sob encomenda, com as etapas dela na barra de etapas."
+        },
+        {
+          "lead": "Em Opções, clique em Adicionar opção.",
+          "rest": "Um painel abre. Dê um nome à opção, como Inversor, e escolha um modelo pronto para começar: Escolha em amostras, Tamanho, Número ou Sim ou não.",
+          "see": "Um painel abre com os modelos prontos."
+        },
+        {
+          "lead": "Preencha as respostas como linhas no painel.",
+          "rest": "Cada linha tem um nome, uma mudança de preço, dias de prazo, uma imagem e peças. Para Inversor, adicione 3,5 kVA a +₦450,000, 5 kVA a +₦750,000 e 10 kVA a +₦1,600,000. Marque Obrigatória, para que o cliente precise escolher. Uma opção obrigatória não pode ser salva sem respostas.",
+          "see": "A opção está listada com as respostas e as mudanças de preço. Uma opção obrigatória não pode ser salva sem respostas."
+        },
+        {
+          "lead": "Adicione Bateria (obrigatória):",
+          "rest": "tubular 2×220 Ah +₦780,000, lítio 5 kWh +₦1,350,000, lítio 10 kWh +₦2,600,000.",
+          "see": "Bateria está listada como opção obrigatória."
+        },
+        {
+          "lead": "Adicione Número de painéis (obrigatória):",
+          "rest": "6 a +₦990,000, 8 a +₦1,320,000, 12 a +₦1,980,000 e 16 a +₦2,640,000. Em cada linha, em peças, adicione essa quantidade de painéis de 450 W e metade disso em trilhos de fixação, para que a lista de peças acompanhe a escolha.",
+          "see": "Cada linha de resposta mostra as peças dela, e a lista de peças acompanha a escolha."
+        },
+        {
+          "lead": "Adicione Fixação:",
+          "rest": "Telhado sem alteração e Estrutura de solo a +₦280,000, que acrescenta a estrutura como peça e 3 dias de prazo.",
+          "see": "Fixação está listada, e Estrutura de solo mostra o preço e os dias."
+        },
+        {
+          "lead": "Adicione Instalação como uma opção Sim ou não.",
+          "rest": "Sim é +₦250,000 e acrescenta 2 dias.",
+          "see": "Instalação aparece como uma opção Sim ou não."
+        },
+        {
+          "lead": "Abra O que falta",
+          "rest": "na barra de etapas. Ele nomeia cada problema em palavras simples, e cada item leva à correção. Quando a lista está limpa, o produto está pronto para testar e publicar.",
+          "see": "O que falta nomeia cada problema, e cada item leva à correção. Quando a lista está limpa, o produto está pronto para testar e publicar."
+        }
+      ],
+      "tips": [
+        "Uma opção pode receber várias respostas ao mesmo tempo. Extras, até 3 deixa o cliente escolher até três.",
+        "Uma imagem em uma resposta aparece para o cliente na loja virtual. Custo, margem e peças nunca são mostrados aos clientes.",
+        "Altere o preço ou os dias de uma resposta na mesma linha do painel. Você não abre cada resposta separadamente."
+      ],
+      "related": [
+        "rules-in-sentences",
+        "try-it-and-publish"
+      ]
+    },
+    {
+      "slug": "rules-in-sentences",
+      "title": "Adicionar regras para que só escolhas sensatas sejam possíveis",
+      "summary": "Uma regra se lê como uma frase montada com seletores. Há quatro tipos: proibido, exige, acrescenta peça e demora mais.",
+      "page": "/configurator/products",
+      "before": [
+        "Uma regra é uma frase da forma: Se [opção] for [resposta], então algo se segue. Você a monta com seletores, então escolhe a opção e a resposta em listas e nunca as digita. A etapa Regras na barra de etapas lista cada regra como uma frase, e você pode desativar e ativar uma regra sem apagá-la."
+      ],
+      "steps": [
+        {
+          "lead": "Escolha Regras",
+          "rest": "na barra de etapas e clique em Adicionar regra.",
+          "see": "O formulário da regra abre."
+        },
+        {
+          "lead": "Escolha Exige",
+          "rest": "quando uma resposta obriga outra. “Se o Inversor for 10 kVA, a Bateria deve ser lítio 10 kWh.” Um inversor de 10 kVA exige a bateria de lítio de 10 kWh.",
+          "see": "A regra se lê como uma frase."
+        },
+        {
+          "lead": "Escolha Proibido",
+          "rest": "quando duas respostas não podem ir juntas. “Se o Inversor for 3,5 kVA, o Número de painéis não pode ser 16.” O inversor de 3,5 kVA não aguenta 16 painéis.",
+          "see": "A regra se lê como uma frase."
+        },
+        {
+          "lead": "Escolha Acrescenta peça",
+          "rest": "quando uma resposta precisa de outra peça, e diga o preço dela. “Se o Inversor for 10 kVA, acrescente um segundo controlador de carga, +₦180,000.” A peça vai para a lista de peças e o preço para o total.",
+          "see": "A regra mostra a peça e o preço dela."
+        },
+        {
+          "lead": "Escolha Demora mais",
+          "rest": "quando uma resposta leva mais tempo. “Se a Bateria for lítio 10 kWh, acrescente 7 dias.” Os dias são somados ao prazo.",
+          "see": "A regra mostra os dias que acrescenta."
+        },
+        {
+          "lead": "Clique em Adicionar a regra.",
+          "rest": "Ela aparece como uma frase. Confira-a em Testar, que fica ao lado do editor.",
+          "see": "A regra aparece como uma frase na lista, e Testar permite conferi-la."
+        }
+      ],
+      "tips": [
+        "Uma combinação bloqueada mostra a frase que a bloqueia. Um inversor de 10 kVA com baterias tubulares 2×220 Ah é recusado: “um inversor de 10 kVA exige a bateria de lítio de 10 kWh”.",
+        "Se uma regra exclui uma resposta que o cliente já escolheu, a primeira resposta permitida é usada e ele é informado do motivo."
+      ],
+      "related": [
+        "try-it-and-publish",
+        "common-problems"
+      ]
+    },
+    {
+      "slug": "try-it-and-publish",
+      "title": "Testar, publicar e como as versões funcionam",
+      "summary": "Testar calcula o preço e o prazo conforme você edita. Publicar deixa o produto disponível; as mudanças seguintes criam uma nova versão.",
+      "page": "/configurator/products",
+      "before": [
+        "Testar é um painel que fica ao lado do editor (um painel lateral em uma tela larga, uma folha em uma tela estreita). Ele se atualiza conforme você muda respostas, regras ou preços, então você vê o efeito na hora. Nada do que você testa é salvo.",
+        "Exemplo passo a passo: escolha 5 kVA, lítio 5 kWh, 8 painéis, fixação no telhado e instalação. O preço é ₦4,520,000 (850.000 + 750.000 + 1.350.000 + 1.320.000 + 250.000). O prazo é de 5 dias úteis: os 3 dias base mais 2 da instalação. Testar também mostra o custo, a margem e a lista de peças, que só você vê."
+      ],
+      "steps": [
+        {
+          "lead": "Abra Testar",
+          "rest": "e escolha respostas como um cliente faria. O preço, o custo, a margem, as peças e o prazo se atualizam conforme você escolhe.",
+          "see": "O preço, o custo, a margem, as peças e o prazo se atualizam conforme você escolhe."
+        },
+        {
+          "lead": "Tente uma combinação que uma regra deveria recusar,",
+          "rest": "como um inversor de 10 kVA com baterias tubulares. O painel nomeia a regra que a impede.",
+          "see": "O painel nomeia a regra que impede a combinação."
+        },
+        {
+          "lead": "Confira Preços na barra de etapas.",
+          "rest": "O preço base e o custo são só para leitura, com um link para a tabela de preços onde cada um é alterado.",
+          "see": "O preço base e o custo são só para leitura, com um link para a tabela de preços."
+        },
+        {
+          "lead": "Confira se O que falta está limpo.",
+          "rest": "Publicar é um botão visível na barra de etapas. Ele fica desativado, com o motivo ao lado, até a lista ficar limpa.",
+          "see": "Publicar está desativado, com o motivo ao lado, até a lista ficar limpa."
+        },
+        {
+          "lead": "Clique em Publicar.",
+          "rest": "O produto passa a estar disponível para configurar em um orçamento, em um pedido de venda, na loja virtual e em um caixa.",
+          "see": "O produto está disponível para configurar em um orçamento, em um pedido de venda, na loja virtual e em um caixa."
+        }
+      ],
+      "tips": [
+        "As mudanças seguintes criam uma nova versão, que você publica quando estiver pronto. A versão em uso continua funcionando até lá.",
+        "Uma configuração salva mantém a versão em que foi feita, então o preço dela não muda sob os pés do cliente quando você edita o produto.",
+        "Uma margem abaixo do seu mínimo é sinalizada em Testar e no orçamento."
+      ],
+      "related": [
+        "configure-on-a-quotation-line",
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "quick-food-product",
+      "title": "Configurar uma comida vendida em um caixa (um hambúrguer)",
+      "summary": "Marque o produto como Rápido: sem orçamento e sem prazo. Cada resposta ainda pode usar estoque, como uma carne extra usando uma carne.",
+      "page": "/configurator/products",
+      "before": [
+        "Um produto é Sob encomenda ou Rápido. Sob encomenda tem um orçamento, um prazo, uma data de entrega e uma lista de peças. Rápido é comida em um caixa: não há orçamento nem prazo, e o cliente paga quando pede. Cada resposta ainda pode usar estoque, então uma carne extra tira uma carne bovina do estoque.",
+        "Para comida, o painel oferece mais modelos prontos: Extras (até N), Retiradas, Acompanhamento (escolha um) e Ponto da carne."
+      ],
+      "steps": [
+        {
+          "lead": "Abra a aba Configurar do produto",
+          "rest": "e escolha Rápido. O preço base do hambúrguer é ₦4,000, da tabela de preços dele.",
+          "see": "O preço base do hambúrguer aparece, da tabela de preços dele."
+        },
+        {
+          "lead": "Adicione Tamanho (obrigatória).",
+          "rest": "Normal sem alteração e Grande a +₦1,000.",
+          "see": "Tamanho está listado como opção obrigatória."
+        },
+        {
+          "lead": "Adicione Extras, até 3, com o modelo Extras.",
+          "rest": "Queijo extra +₦500, Carne extra +₦1,500 (na linha dela, em peças, adicione uma carne bovina para que o estoque baixe), Bacon +₦800 e Ovo frito +₦400.",
+          "see": "Os extras estão listados, e a carne baixa o estoque quando vendida."
+        },
+        {
+          "lead": "Adicione Retirar com o modelo Retiradas.",
+          "rest": "Sem cebola e Sem picles. As retiradas são grátis e o cliente pode escolher várias.",
+          "see": "As retiradas estão listadas como grátis, e várias podem ser escolhidas."
+        },
+        {
+          "lead": "Adicione Acompanhamento com o modelo Acompanhamento (escolha um), obrigatória.",
+          "rest": "Batata frita ou Salada.",
+          "see": "Acompanhamento está listado como obrigatório."
+        },
+        {
+          "lead": "Adicione Ponto com o modelo Ponto da carne:",
+          "rest": "Ao ponto ou Bem passado.",
+          "see": "Ponto está listado com as duas respostas."
+        },
+        {
+          "lead": "Confira em Testar e clique em Publicar.",
+          "rest": "Grande com queijo e uma carne extra, sem cebola, batata frita e bem passado dá ₦7,000: 4.000 + 1.000 + 500 + 1.500.",
+          "see": "Testar mostra o preço das escolhas que você fez, e o produto está publicado."
+        }
+      ],
+      "tips": [
+        "Um segundo exemplo: um prato de arroz. A escolha de Proteína é obrigatória (frango, carne bovina ou peixe, cada um com a sua mudança de preço). Acompanhamentos deixa o cliente escolher até dois. Nível de picância é uma escolha entre Suave, Médio ou Picante, sem alteração.",
+        "A comanda da cozinha do hambúrguer diz: “Grande · Queijo extra, Carne extra · Sem cebola · Batata frita · Bem passado”."
+      ],
+      "related": [
+        "sell-at-a-till-and-the-kitchen"
+      ]
+    },
+    {
+      "slug": "configure-on-a-quotation-line",
+      "title": "Configurar em uma linha de orçamento ou de pedido de venda",
+      "summary": "Escolha um produto configurável em uma linha e o configurador abre em um painel. A linha recebe o preço, o prazo e as respostas.",
+      "page": "/configurator/configurations",
+      "steps": [
+        {
+          "lead": "Adicione uma linha",
+          "rest": "no orçamento ou no pedido de venda e escolha um produto configurável.",
+          "see": "A linha abre o configurador do produto."
+        },
+        {
+          "lead": "O configurador abre em um painel.",
+          "rest": "Escolha as respostas. Tudo o que não é permitido diz por quê, e o preço e o prazo se atualizam conforme você avança.",
+          "see": "O configurador abre em um painel. Tudo o que não é permitido diz por quê, e o preço e o prazo se atualizam."
+        },
+        {
+          "lead": "Clique no botão para pô-lo na linha.",
+          "rest": "A linha recebe o preço, o prazo e as respostas, que aparecem sob a linha.",
+          "see": "A linha mostra o preço, o prazo e as respostas."
+        },
+        {
+          "lead": "Abra a linha de novo",
+          "rest": "para alterar uma resposta. O preço e o prazo da linha acompanham.",
+          "see": "O preço e o prazo da linha acompanham a mudança."
+        }
+      ],
+      "tips": [
+        "Tabelas de preços, descontos e limites de aprovação se aplicam à linha depois do preço configurado.",
+        "A página Configurar e orçar (Configurador › Configurar e orçar) continua existindo, para configurar um produto para um cliente sem abrir um orçamento."
+      ],
+      "related": [
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "configure-and-quote",
+      "title": "Configurar um produto para um cliente sem orçamento",
+      "summary": "Escolha as respostas na página Configurar e orçar e veja na hora o preço, a margem, as peças, o estoque e o prazo, e depois salve ou orce.",
+      "page": "/configurator/products",
+      "steps": [
+        {
+          "lead": "Abra Configurar e orçar",
+          "rest": "e escolha o produto e o cliente.",
+          "see": "O produto e o cliente aparecem na página."
+        },
+        {
+          "lead": "Faça as escolhas",
+          "rest": "e defina quantos. Tudo o que não é permitido diz por quê.",
+          "see": "Tudo o que não é permitido diz por quê."
+        },
+        {
+          "lead": "Confira os números:",
+          "rest": "o preço, o custo, a margem e o prazo, e as peças com o que há em estoque e o que falta.",
+          "see": "O preço, o custo, a margem e o prazo aparecem, e cada peça diz o que há em estoque e o que falta."
+        },
+        {
+          "lead": "Adicione observações para a oficina,",
+          "rest": "se ela precisar saber de algo.",
+          "see": "As observações aparecem para a oficina."
+        },
+        {
+          "lead": "Clique em Salvar e incluir em orçamento.",
+          "rest": "O orçamento recebe uma linha para a configuração, pelo preço configurado. Ou clique em Salvar a configuração para mantê-la como rascunho.",
+          "see": "O orçamento recebe uma linha pelo preço configurado, ou a configuração é mantida como rascunho."
+        }
+      ],
+      "tips": [
+        "Uma configuração não pode ser salva enquanto algo a bloqueia, como uma opção obrigatória deixada vazia. A página diz o que é."
+      ],
+      "related": [
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "configurations-and-work-orders",
+      "title": "Configurações e suas ordens de serviço",
+      "summary": "Uma configuração são as respostas de um cliente e o que elas custaram. Depois de orçada, ela pode criar a ordem de serviço de produção com exatamente as peças dela.",
+      "page": "/configurator/configurations",
+      "before": [
+        "Uma configuração, como CFG-0001, são as respostas de um cliente e o que elas custaram: o preço, o custo, a margem, o prazo e as peças. Uma ordem de serviço é o trabalho no chão da oficina para fazer o item. Como a configuração guarda as peças dela, a ordem de serviço é criada com exatamente essas peças e não com a lista habitual do produto."
+      ],
+      "steps": [
+        {
+          "lead": "Abra Configurações",
+          "rest": "no menu do Configurador.",
+          "see": "A lista de configurações aparece."
+        },
+        {
+          "lead": "Abra uma configuração.",
+          "rest": "Ela mostra as respostas, os números e a versão do produto em que foi feita.",
+          "see": "As respostas, os números e a versão do produto aparecem."
+        },
+        {
+          "lead": "Depois de orçada, escolha Criar ordem de serviço",
+          "rest": "em Ações. A ordem de serviço é criada com exatamente as peças dessa configuração.",
+          "see": "A ordem de serviço é criada com exatamente as peças dessa configuração."
+        },
+        {
+          "lead": "Acompanhe-a na Manufatura.",
+          "rest": "A ordem de serviço leva as respostas, então a oficina faz o que o cliente escolheu.",
+          "see": "A ordem de serviço leva as respostas."
+        }
+      ],
+      "tips": [
+        "Em Configurações, um rascunho pode ser alterado ou cancelado em Ações, e uma configuração orçada leva ao seu orçamento.",
+        "Uma configuração mantém a versão em que foi feita, mesmo depois de o produto ser alterado e publicado de novo."
+      ],
+      "related": [
+        "configure-on-a-quotation-line"
+      ]
+    },
+    {
+      "slug": "sell-on-the-online-shop",
+      "title": "Vender um produto configurável na loja virtual",
+      "summary": "Os clientes escolhem na loja e veem o preço, o prazo e as imagens. A cesta e a linha do pedido levam as respostas deles.",
+      "page": "/configurator/products",
+      "steps": [
+        {
+          "lead": "Publique o produto",
+          "rest": "e confira se ele está no catálogo da loja virtual.",
+          "see": "O produto aparece na loja."
+        },
+        {
+          "lead": "O cliente escolhe na loja.",
+          "rest": "Ele vê o preço, o prazo e as imagens. Nunca vê o custo, a margem nem as peças.",
+          "see": "O cliente vê o preço, o prazo e as imagens, nunca o custo, a margem nem as peças."
+        },
+        {
+          "lead": "O produto configurado vai para a cesta.",
+          "rest": "Ela mostra as respostas que o cliente escolheu.",
+          "see": "A cesta mostra as respostas que o cliente escolheu."
+        },
+        {
+          "lead": "No fechamento do pedido, ele vira uma linha de pedido",
+          "rest": "com as respostas, o preço e o prazo.",
+          "see": "A linha do pedido leva as respostas, o preço e o prazo."
+        }
+      ],
+      "tips": [
+        "O servidor confere o preço de novo quando o pedido é feito, então um preço alterado no navegador é ignorado.",
+        "Uma combinação que uma regra proíbe não pode ser escolhida na loja."
+      ],
+      "related": [
+        "configurations-and-work-orders"
+      ]
+    },
+    {
+      "slug": "sell-at-a-till-and-the-kitchen",
+      "title": "Vender em um caixa e imprimir a comanda da cozinha",
+      "summary": "Um produto configurável no caixa abre as escolhas dele. A linha da venda leva as respostas e o preço, e as respostas saem na comanda da cozinha.",
+      "page": "/configurator/products",
+      "steps": [
+        {
+          "lead": "Toque no produto no caixa.",
+          "rest": "As escolhas dele abrem: tamanho, extras, retiradas, acompanhamento e ponto da carne.",
+          "see": "As escolhas abrem: tamanho, extras, retiradas, acompanhamento e ponto da carne."
+        },
+        {
+          "lead": "Escolha as respostas",
+          "rest": "e adicione-o à venda. A linha da venda leva as respostas e o preço.",
+          "see": "A linha da venda mostra as respostas e o preço."
+        },
+        {
+          "lead": "Envie o pedido.",
+          "rest": "As respostas saem na comanda da cozinha e aparecem na tela da cozinha.",
+          "see": "As respostas saem na comanda da cozinha e aparecem na tela da cozinha."
+        },
+        {
+          "lead": "Acompanhe a tela da cozinha.",
+          "rest": "Cada linha se lê por inteiro, por exemplo: Grande · Queijo extra, Carne extra · Sem cebola · Batata frita · Bem passado.",
+          "see": "Cada linha se lê por inteiro, como Grande · Queijo extra, Carne extra · Sem cebola · Batata frita · Bem passado."
+        }
+      ],
+      "tips": [
+        "Uma resposta que usa estoque, como uma carne extra, tira-o do estoque quando a venda é feita.",
+        "Um produto Rápido não tem orçamento nem prazo, então o caixa não pede nenhum dos dois."
+      ],
+      "related": [
+        "quick-food-product"
+      ]
+    },
+    {
+      "slug": "common-problems",
+      "title": "Problemas comuns e como resolvê-los",
+      "summary": "Cada mensagem da lista O que falta, o que ela significa e como corrigi-la.",
+      "page": "/configurator/products",
+      "before": [
+        "A lista O que falta nomeia cada problema em palavras simples, e cada item leva à correção. Publicar fica desativado até a lista ficar limpa."
+      ],
+      "steps": [
+        {
+          "lead": "“Rosa ainda não tem respostas”:",
+          "rest": "uma opção não tem valores. Abra a opção e adicione pelo menos uma linha de resposta, ou remova a opção."
+        },
+        {
+          "lead": "“Número de painéis é obrigatória, mas não tem respostas”:",
+          "rest": "uma opção obrigatória não pode ser perguntada sem nada para escolher. Adicione respostas ou desmarque Obrigatória."
+        },
+        {
+          "lead": "Uma variação é recusada na aba Configurar.",
+          "rest": "Só um produto vendido como um único item pode ser configurado. Use o produto base que a mensagem oferece."
+        },
+        {
+          "lead": "Publicar está desativado.",
+          "rest": "Leia o motivo ao lado. Ele aponta para a lista O que falta, então limpe-a primeiro."
+        },
+        {
+          "lead": "O preço parece errado.",
+          "rest": "O preço base e o custo vêm da tabela de preços do produto e são só para leitura. Siga o link em Preços para alterá-los lá."
+        },
+        {
+          "lead": "A lista de peças parece errada.",
+          "rest": "As peças vêm da lista de materiais da Manufatura e das peças de cada resposta. Confira as duas."
+        },
+        {
+          "lead": "Um cliente não consegue escolher uma combinação.",
+          "rest": "Uma regra a bloqueia. Testar mostra a frase. Edite ou desative a regra na etapa Regras."
+        }
+      ],
+      "tips": [
+        "Confira cada correção em Testar antes de publicar de novo."
+      ],
+      "related": [
+        "rules-in-sentences",
+        "try-it-and-publish"
+      ]
+    }
+  ]
+}

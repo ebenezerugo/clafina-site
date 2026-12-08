@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Eine Lieferantenrechnung, die der Dreiwegeabgleich zurückhält: eine Position wurde vor dem Wareneingang berechnet, eine liegt im Preis über der Bestellung.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Hauptgeschäft" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Lieferanten, Bestellungen, Rechnungen suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "9" }] },
+    { "label": "Einkaufen", "items": [{ "label": "Beschaffung" }, { "label": "Bestellungen" }, { "label": "Wareneingang" }, { "label": "Lieferantenrechnungen", "badge": "3", "active": true }, { "label": "Lieferanten bezahlen" }, { "label": "Lieferanten" }] }
+  ],
+  "title": "Lieferantenrechnung BILL-2026-0219",
+  "subtitle": "Von Lantern Household Goods · deren LH/7782 · fällig 15. Nov. (30 Tage netto) · für Laden Market Road",
+  "actions": [{ "label": "Ablehnen" }, { "label": "Freigeben", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Erhalten", "Abgeglichen", "Freigegeben", "Verbucht", "Bezahlt"], "current": 1 },
+    { "type": "attention", "title": "Diese Rechnung kann noch nicht verbucht werden. Zwei Positionen stimmen nicht überein.", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Antiseptische Lösung 500 ml: 12 berechnet, nichts erhalten", "body": "Ihre Einstellungen erlauben nur die Berechnung erhaltener Ware. Nehmen Sie zuerst die 12 Kartons an oder fordern Sie eine korrigierte Rechnung an.", "action": "Annehmen" },
+      { "tone": "warn", "icon": "money", "title": "Badeseife 150 g: ₦440 pro Karton über der Bestellung", "body": "Das sind insgesamt ₦10,560. Preisdifferenzen gehen beim Verbuchen der Rechnung auf Einkaufspreisabweichungen.", "action": "Lieferant anschreiben" }
+    ] },
+    { "type": "table", "title": "Bestellt, dann erhalten, dann berechnet", "columns": [{ "label": "Artikel" }, { "label": "Bestellt, PO-0141" }, { "label": "Erhalten, GRN-0186" }, { "label": "Auf dieser Rechnung" }, { "label": "Abgleich" }], "rows": [
+      ["Badeseife 150 g", "40 Ktn. à ₦11,000", "24 Ktn.", "24 Ktn. à ₦11,440", { "pill": "warn", "text": "Preis +4 %" }],
+      ["Antiseptische Lösung 500 ml", "30 Ktn. à ₦24,500", "Noch nichts", "12 Ktn. à ₦24,500", { "pill": "bad", "text": "12 vorab berechnet" }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Die Rechnung", "items": [
+        { "label": "Vor Steuern", "value": { "money": 568560 } },
+        { "label": "MwSt. 7,5 %", "value": { "money": 42642 } },
+        { "label": "Summe", "value": { "money": 611202 } }
+      ] },
+      { "type": "kv", "title": "Geltende Regeln", "items": [
+        { "label": "Nur Erhaltenes berechnen", "value": "Aktiv, 0 % darüber" },
+        { "label": "Preisdifferenzen auf", "value": "Preisabweichung" },
+        { "label": "Freigabe für Rechnungen über", "value": { "money": 500000 } }
+      ] }
+    ] }
+  ]
+}

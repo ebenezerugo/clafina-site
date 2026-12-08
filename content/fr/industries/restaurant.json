@@ -1,0 +1,428 @@
+{
+  "kind": "industry-story",
+  "sources": [
+    "RESTAURANT.md",
+    "INDUSTRY_PACKS.md",
+    "ROADMAP.md",
+    "STOREFRONT_STUDIO.md",
+    "docs/industry-facts.md#industry-restaurant"
+  ],
+  "meta": {
+    "title": "Restaurants : la salle, la cuisine et la caisse · Clafina",
+    "description": "Tables et additions sur la caisse, bons sur l'écran de cuisine, coût des plats tiré de la recette et pourboires partagés équitablement. Le pack Restaurant pour Clafina."
+  },
+  "core": false,
+  "hero": {
+    "eyebrow": "Restaurant",
+    "title": "La salle, la cuisine et la comptabilité, sur une seule caisse.",
+    "lede": "Chaque table avec son état écrit en toutes lettres, chaque plat au bon poste, et ce que chaque assiette rapporte vraiment.",
+    "screen": "restaurant-floor"
+  },
+  "business": {
+    "name": "⟦n:restaurant⟧",
+    "place": "⟦n:restaurantPlace⟧",
+    "label": true,
+    "about": "Un restaurant avec une salle, une terrasse et un bar, ouvert le midi en semaine et le soir tous les jours."
+  },
+  "story": "restaurant",
+  "photos": "restaurant",
+  "dayTitle": "Un lundi chez ⟦n:restaurant⟧",
+  "moments": [
+    {
+      "time": "10:00",
+      "title": "Que rapporte chaque plat aujourd'hui ?",
+      "problem": "Le poulet a encore augmenté. ⟦k:chef⟧, le chef de cuisine, veut savoir ce que rapporte le plat de ⟦n:dishMain⟧ aux coûts du jour.",
+      "handles": "Le coût des plats calcule une portion à partir de la recette au coût de stock du jour, la compare au prix hors taxe et affiche la marge. Deux plats configurés pour sortir du stock deux fois sont signalés, et un clic les corrige.",
+      "surface": "web",
+      "screen": "restaurant-dish-costs",
+      "scene": "costing",
+      "card": {
+        "app": "Coûts des plats",
+        "kicker": "Coûts des plats · aujourd'hui",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Coût par portion",
+            "value": "En hausse depuis la semaine dernière",
+            "tone": "warn"
+          },
+          {
+            "label": "Prix hors taxe",
+            "value": "Inchangé"
+          },
+          {
+            "label": "Marge",
+            "value": "Plus basse que prévu",
+            "tone": "warn"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "2 plats sortent deux fois du stock · un clic les corrige"
+        }
+      }
+    },
+    {
+      "time": "11:30",
+      "title": "Le poisson n'est pas arrivé",
+      "problem": "La livraison de ⟦n:fish⟧ n'est pas arrivée, et le service du midi commence dans une demi-heure.",
+      "handles": "⟦k:floorManager⟧ marque une fois le plat de ⟦n:fish⟧ grillé comme épuisé, avec un motif. Toutes les caisses et tous les menus l'affichent aussitôt. Avec le réglage activé, un plat dont les ingrédients manquent passe seul en épuisé.",
+      "surface": "web",
+      "scene": "nofish",
+      "card": {
+        "app": "Menu",
+        "kicker": "Menu · épuisé",
+        "title": "⟦k:fish⟧ grillé",
+        "rows": [
+          {
+            "label": "État",
+            "value": "Épuisé",
+            "tone": "bad"
+          },
+          {
+            "label": "Motif",
+            "value": "Livraison pas arrivée"
+          },
+          {
+            "label": "Affiché sur",
+            "value": "Toutes les caisses et tous les menus"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Marqué une fois par ⟦n:floorManager⟧"
+        }
+      }
+    },
+    {
+      "time": "12:30",
+      "title": "Une table de quatre réservée arrive",
+      "problem": "⟦k:partyFamily⟧ sont à la porte, et ⟦n:host⟧ doit savoir quelle table est la leur et lesquelles sont libres.",
+      "handles": "Le plan de salle montre chaque table avec la couleur et le libellé de son état et depuis combien de temps elle y est, avec la table 5 retenue pour leur réservation. ⟦k:host⟧ les installe et ouvre l'addition.",
+      "surface": "till",
+      "scene": "party",
+      "card": {
+        "app": "Salle",
+        "kicker": "Salle · salle intérieure",
+        "title": "Table 5",
+        "rows": [
+          {
+            "label": "Réservation",
+            "value": "Groupe de 4"
+          },
+          {
+            "label": "Avant",
+            "value": "Retenue pour la réservation"
+          },
+          {
+            "label": "Maintenant",
+            "value": "Installée",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Addition ouverte par ⟦n:host⟧"
+        }
+      }
+    },
+    {
+      "time": "12:45",
+      "title": "La commande doit arriver aux bons cuisiniers",
+      "problem": "Les ⟦n:dishGrill⟧ partent au grill, les plats en cuisine et les boissons au bar.",
+      "handles": "Avant d'envoyer, la caisse pose les questions obligatoires, comme la cuisson souhaitée pour le plat ⟦n:dishGrill⟧. Chaque plat part à son poste selon vos règles. Sur l'écran de cuisine, les bons passent à l'orange puis au rouge à mesure qu'ils attendent, et les cuisiniers les valident une fois prêts.",
+      "surface": "till",
+      "screen": "pos-kitchen",
+      "scene": "stations",
+      "card": {
+        "app": "Écran de cuisine",
+        "kicker": "Table 5 · commande envoyée",
+        "rows": [
+          {
+            "label": "⟦k:dishGrill⟧",
+            "value": "Grill"
+          },
+          {
+            "label": "Plats",
+            "value": "Cuisine"
+          },
+          {
+            "label": "Boissons",
+            "value": "Bar"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Les bons passent à l'orange, puis au rouge, à mesure qu'ils attendent"
+        }
+      }
+    },
+    {
+      "time": "13:10",
+      "title": "Presque plus de ⟦n:dishSide⟧",
+      "problem": "Une table commande des ⟦n:dishSide⟧, et la cuisine manque de ⟦n:sideIngredient⟧.",
+      "handles": "Avec le réglage « avertir le serveur », la caisse liste ce qui manque et ⟦n:host⟧ peut envoyer quand même. Vous choisissez, pour chaque établissement, d'autoriser et signaler, d'avertir, de bloquer l'envoi ou de passer le plat en épuisé.",
+      "surface": "till",
+      "scene": "low",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Avant l'envoi de la commande",
+        "title": "⟦k:dishSide⟧",
+        "rows": [
+          {
+            "label": "Manque",
+            "value": "⟦k:sideIngredient⟧",
+            "tone": "warn"
+          },
+          {
+            "label": "Règle ici",
+            "value": "Avertir le serveur"
+          }
+        ],
+        "button": "Envoyer quand même"
+      }
+    },
+    {
+      "time": "14:00",
+      "title": "Une vente à emporter pendant l'offre du midi",
+      "problem": "Un client au comptoir veut un plat de ⟦n:dishMain⟧ à emporter, au prix du midi en semaine.",
+      "handles": "L'addition est marquée à emporter. Les règles de prix par type de commande, jour et heure modifient le prix de la grille tarifaire, et la caisse affiche le nom de la règle appliquée.",
+      "surface": "till",
+      "scene": "takeaway",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Addition · à emporter",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Type de commande",
+            "value": "À emporter"
+          },
+          {
+            "label": "Règle de prix",
+            "value": "Midi en semaine",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La caisse affiche la règle appliquée"
+        }
+      }
+    },
+    {
+      "time": "15:00",
+      "title": "Un plat en retard est offert",
+      "problem": "La table 9 a attendu quarante minutes son plat de ⟦n:dishLate⟧, et ⟦n:floorManager⟧ l'offre.",
+      "handles": "Le plat offert est enregistré avec ce qu'il a coûté et le prix auquel il aurait été vendu, à part des invalidations et des pertes de stock saisies à la main.",
+      "surface": "till",
+      "screen": "restaurant-waste",
+      "scene": "comp",
+      "card": {
+        "app": "Caisse",
+        "kicker": "Table 9 · offert",
+        "title": "⟦k:dishLate⟧",
+        "rows": [
+          {
+            "label": "Motif",
+            "value": "40 minutes d'attente"
+          },
+          {
+            "label": "Enregistré",
+            "value": "Coût et prix de vente"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "À part des invalidations et des pertes de stock"
+        }
+      }
+    },
+    {
+      "time": "16:30",
+      "title": "Les pourboires de la semaine dernière, partagés équitablement",
+      "problem": "C'est lundi, et les serveurs, les commis de salle, le bar et la cuisine attendent tous leur part des pourboires de la semaine dernière.",
+      "handles": "Une répartition met en commun les pourboires de la semaine selon les heures de la pointeuse et les points de chaque fonction, à la plus petite pièce près. L'approuver la comptabilise. Les parts en espèces sont versées, et les autres passent dans la prochaine paie.",
+      "surface": "web",
+      "screen": "restaurant-tips",
+      "scene": "tips",
+      "card": {
+        "app": "Pourboires",
+        "kicker": "Répartition · semaine dernière",
+        "rows": [
+          {
+            "label": "Réparti selon",
+            "value": "Heures et points par poste"
+          },
+          {
+            "label": "Parts en espèces",
+            "value": "Versées"
+          },
+          {
+            "label": "Le reste",
+            "value": "Prochaine paie"
+          }
+        ],
+        "button": "Approuver la répartition"
+      }
+    }
+  ],
+  "wordsTitle": "Vos mots, dans Clafina",
+  "words": [
+    {
+      "word": "Salle",
+      "meaning": "Les tables d'une même salle, dessinées là où elles sont. Un établissement peut avoir plusieurs salles."
+    },
+    {
+      "word": "Couverts",
+      "meaning": "Les clients assis à une table, base du calcul du ticket moyen par couvert."
+    },
+    {
+      "word": "Addition",
+      "meaning": "La commande ouverte d'une table, de l'installation au paiement."
+    },
+    {
+      "word": "Services",
+      "meaning": "Entrées, plats et desserts, envoyés et rythmés chacun de leur côté."
+    },
+    {
+      "word": "Poste",
+      "meaning": "Là où un plat est préparé : la cuisine, le grill, le bar ou le passe. Chacun a son propre écran."
+    },
+    {
+      "word": "Valider et rappeler",
+      "meaning": "Un cuisinier valide un bon terminé pour le retirer de l'écran de cuisine, et peut le rappeler."
+    },
+    {
+      "word": "86",
+      "meaning": "Épuisé, sur toutes les caisses et tous les menus à la fois."
+    },
+    {
+      "word": "Offert et invalidation",
+      "meaning": "Un plat offert est donné gratuitement. Une invalidation retire un plat de l'addition. Les deux sont chiffrés à leur coût."
+    },
+    {
+      "word": "Pot commun",
+      "meaning": "Les pourboires partagés selon les heures, les points par fonction ou à parts égales."
+    },
+    {
+      "word": "Plats",
+      "meaning": "Ce que le pack appelle les produits. Un plat est un article du catalogue dont le prix vient de la grille tarifaire."
+    }
+  ],
+  "switchesTitle": "Ce que le pack Restaurant active",
+  "switchesOn": [
+    {
+      "text": "Des salles et des tables dessinées sur une grille, et l'état des tables en direct depuis la caisse"
+    },
+    {
+      "text": "Des menus avec les jours, les heures et les établissements où ils sont servis, en sections et en services"
+    },
+    {
+      "text": "Des plats avec allergènes, régimes, calories et niveau d'épices, et des options dont les prix s'additionnent"
+    },
+    {
+      "text": "L'épuisé sur toutes les caisses et tous les menus, avec un motif et une fin facultative"
+    },
+    {
+      "text": "Des postes, des règles d'envoi et un écran de cuisine avec validation, rappel et rythme des services"
+    },
+    {
+      "text": "Des recettes avec sous-recettes et pertes de préparation, et le coût et la marge de chaque plat"
+    },
+    {
+      "text": "Pertes, invalidations et plats offerts, chacun chiffré à son coût"
+    },
+    {
+      "text": "Sur place, à emporter et en livraison, avec des règles de prix par type de commande, jour et heure"
+    },
+    {
+      "text": "Des menus à choix avec suppléments"
+    },
+    {
+      "text": "Les pourboires tenus à part des ventes et partagés par personne ou en pot commun, en espèces ou par la paie"
+    },
+    {
+      "text": "Des modèles de rôle pour Serveur, Hôte d'accueil et Chef"
+    },
+    {
+      "text": "Des photos sur le menu, et des menus en plusieurs langues",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "sharesTitle": "Ce qu'il partage avec le reste de Clafina",
+  "shares": [
+    {
+      "route": "product-pos",
+      "text": "Les additions sont réglées sur la même caisse et avec les mêmes moyens de paiement que toute autre vente."
+    },
+    {
+      "route": "product-bookings",
+      "text": "Les tables se réservent : une réservation retient une table sur le plan de salle."
+    },
+    {
+      "route": "product-stock",
+      "text": "Les ingrédients sortent du stock quand la cuisine lance un plat, et les pertes sortent du même stock."
+    },
+    {
+      "route": "product-hr",
+      "text": "La répartition des pourboires lit les heures de la pointeuse et verse les parts par la paie."
+    },
+    {
+      "route": "product-finance",
+      "text": "Les pourboires dus au personnel et ceux que garde la maison sont comptabilisés au grand livre."
+    },
+    {
+      "route": "product-business-health",
+      "text": "Couverts, ticket moyen par couvert, rotation des tables, temps en cuisine, invalidations, plats offerts et pertes dans vos rapports."
+    }
+  ],
+  "modulesTitle": "Les modules de Clafina qu'utilise un restaurant",
+  "modules": [
+    "product-pos",
+    "product-bookings",
+    "product-stock",
+    "product-online-shop",
+    "product-hr",
+    "product-finance",
+    "product-business-health"
+  ],
+  "faqTitle": "Questions des restaurants",
+  "faq": [
+    {
+      "q": "Le pack convient-il aussi à un café ou à un bar ?",
+      "a": "Oui. Restaurant, café, bar et service au comptoir sont des façons d'utiliser le même pack, choisies dans ses réglages. Vous pouvez l'activer dans un établissement et le laisser désactivé dans un autre."
+    },
+    {
+      "q": "Comment un plat arrive-t-il au grill et pas au bar ?",
+      "a": "Vous fixez des règles par plat, par catégorie ou par service, avec une règle pour tout le reste. Un aperçu montre où part chaque plat, et pourquoi."
+    },
+    {
+      "q": "Que se passe-t-il quand un ingrédient vient à manquer ?",
+      "a": "Vous choisissez : autoriser l'envoi et le signaler, avertir le serveur, bloquer l'envoi ou passer le plat en épuisé."
+    },
+    {
+      "q": "Un plat peut-il passer sur une autre addition après l'envoi ?",
+      "a": "Oui. Son bon de cuisine le suit."
+    },
+    {
+      "q": "Les clients peuvent-ils commander à l'avance sur notre boutique en ligne ?",
+      "a": "Oui, pour un créneau de retrait, avec une limite au nombre de commandes par créneau. Elles arrivent sous forme de commandes clients."
+    },
+    {
+      "q": "Le menu peut-il afficher des photos et d'autres langues ?",
+      "a": "Oui. Chaque plat peut avoir une photo, et un menu peut s'afficher en plusieurs langues.",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "relatedTitle": "Des métiers proches du vôtre",
+  "related": [
+    "industry-accommodation",
+    "industry-events",
+    "industry-retail"
+  ],
+  "cta": {
+    "title": "Dessinez votre salle dès aujourd'hui.",
+    "body": "Commencez gratuitement, activez le pack Restaurant dans votre établissement, et configurez une cuisine et un bar en une seule étape."
+  }
+}

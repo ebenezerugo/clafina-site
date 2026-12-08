@@ -1,0 +1,754 @@
+{
+  "kind": "help-manual",
+  "module": "accounting",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/accounts",
+      "purpose": "La liste des comptes dans lesquels votre comptabilité est tenue.",
+      "questions": [
+        {
+          "key": "chart-of-accounts-read",
+          "question": "Voir votre plan comptable et ce que contient chaque compte",
+          "answer": "Plan comptable liste chaque compte sur lequel les écritures sont imputées. Filtrez Actif, Passif, Capitaux propres, Produits ou Charges, ou cherchez par code ou par nom. Les soldes sont à une date donnée, et un solde créditeur est entre parenthèses.",
+          "words": [
+            "grand livre",
+            "grand livre général",
+            "code de compte",
+            "comptabilité",
+            "liste des comptes",
+            "actif",
+            "passif",
+            "comptes nominaux"
+          ]
+        },
+        {
+          "key": "chart-of-accounts-new-account",
+          "question": "Ajouter un nouveau compte à votre comptabilité",
+          "answer": "Plan comptable › Nouveau compte : indiquez un Code (unique dans le plan), un Nom, un Type et son Solde normal, Débit ou Crédit. Le code et le type sont figés dès que des écritures s'y rapportent.",
+          "words": [
+            "nouveau compte comptable",
+            "code de compte",
+            "débit",
+            "crédit",
+            "ajouter un compte",
+            "compte de charges",
+            "compte de produits"
+          ]
+        },
+        {
+          "key": "chart-of-accounts-missing-account",
+          "question": "Pourquoi un compte manque dans votre plan",
+          "answer": "Les comptes inactifs sont masqués tant que vous n'appuyez pas sur Afficher les inactifs, et Inactif et Bloqué sont indiqués sur la ligne. S'il n'y a aucun compte, l'ouverture de la comptabilité crée le plan à partir d'un modèle.",
+          "words": [
+            "compte masqué",
+            "inactif",
+            "bloqué",
+            "compte introuvable",
+            "plan vide",
+            "ouverture de la comptabilité"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "account-not-listed",
+          "symptom": "Un compte manque dans mon plan",
+          "cause": "Les comptes inactifs sont masqués tant que vous ne les affichez pas, et un plan sans aucun compte signifie que la comptabilité n'a pas encore été ouverte.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Afficher les inactifs",
+              "rest": "dans Plan comptable.",
+              "see": "Les comptes Inactifs et Bloqués sont listés, indiqués sur la ligne."
+            },
+            {
+              "lead": "Ouvrez la comptabilité",
+              "rest": "sous Finances s'il n'y a aucun compte.",
+              "see": "L'ouverture de la comptabilité crée le plan à partir d'un modèle."
+            }
+          ],
+          "words": [
+            "compte masqué",
+            "plan comptable vide",
+            "compte comptable manquant"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/journals",
+      "purpose": "Les écritures saisies directement en comptabilité.",
+      "covers": [
+        "finance/journals/:id",
+        "finance/journals/:id/edit",
+        "finance/journals/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "journal-not-balanced",
+          "symptom": "Je ne peux pas envoyer mon écriture comptable",
+          "cause": "Une écriture a besoin d'au moins deux lignes, chacune un débit ou un crédit et jamais les deux, et elle doit être équilibrée, se situer dans une période ouverte et utiliser des comptes qui acceptent des écritures. Vérifier avant l'envoi dit ce qui n'est pas vrai.",
+          "steps": [
+            {
+              "lead": "Lisez Vérifier avant l'envoi",
+              "rest": "sur l'écriture.",
+              "see": "Il indique si l'écriture est équilibrée, si la période est ouverte et si chaque compte accepte des écritures."
+            },
+            {
+              "lead": "Corrigez ce qu'il indique :",
+              "rest": "ajoutez la ligne manquante, corrigez un montant, ou choisissez un autre compte.",
+              "see": "Le contrôle ne signale plus rien d'anormal."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer et envoyer pour approbation",
+              "rest": "",
+              "see": "L'écriture est envoyée, ou approuvée à l'envoi quand aucun approbateur n'est nécessaire."
+            }
+          ],
+          "words": [
+            "écriture non équilibrée",
+            "débits crédits différents",
+            "impossible de soumettre l'écriture"
+          ]
+        },
+        {
+          "key": "journal-period",
+          "symptom": "La comptabilisation dit qu'aucune période ne contient la date, ou que la période est clôturée",
+          "cause": "Toute écriture tombe dans une période de l'exercice. La date que vous avez indiquée se trouve dans une année qui n'a pas été créée, ou dans une période clôturée : rien ne peut donc y être comptabilisé.",
+          "steps": [
+            {
+              "lead": "Ouvrez Calendrier des exercices",
+              "rest": "et trouvez la date que porte le document.",
+              "see": "L'année et ses périodes sont listées, chacune ouverte ou clôturée."
+            },
+            {
+              "lead": "Créez l'exercice",
+              "rest": "si aucune période ne contient la date.",
+              "see": "Les périodes de l'année sont listées."
+            },
+            {
+              "lead": "Appuyez sur Rouvrir la période",
+              "rest": "si la période est clôturée et peut être rouverte. Une période verrouillée est clôturée définitivement : changez donc plutôt la date du document pour une période ouverte.",
+              "see": "La période apparaît comme ouverte."
+            },
+            {
+              "lead": "Comptabilisez de nouveau le document",
+              "rest": "",
+              "see": "Il est comptabilisé dans la période."
+            }
+          ],
+          "codes": [
+            "LOCKED"
+          ],
+          "words": [
+            "période clôturée",
+            "aucune période d'exercice",
+            "impossible de comptabiliser dans une période clôturée",
+            "mauvaise période de date"
+          ]
+        },
+        {
+          "key": "journal-waiting",
+          "symptom": "Je ne peux pas encore comptabiliser mon écriture comptable",
+          "cause": "Seule une écriture approuvée peut être comptabilisée. Quand aucune politique d'approbation ne concerne une écriture comme la vôtre, elle est approuvée à l'envoi ; sinon elle attend un approbateur.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'écriture",
+              "rest": "et regardez son statut.",
+              "see": "Elle apparaît comme brouillon, en attente d'approbation ou approuvée."
+            },
+            {
+              "lead": "Envoyez-la pour approbation",
+              "rest": "si c'est un brouillon, ou relancez l'approbateur si elle attend.",
+              "see": "L'écriture apparaît comme approuvée."
+            },
+            {
+              "lead": "Appuyez sur Comptabiliser.",
+              "rest": "",
+              "see": "L'écriture est dans le grand livre et dans tous les rapports."
+            }
+          ],
+          "words": [
+            "écriture en attente",
+            "impossible de comptabiliser l'écriture"
+          ]
+        },
+        {
+          "key": "journal-wrong",
+          "symptom": "J'ai comptabilisé une écriture erronée",
+          "cause": "Une écriture comptabilisée n'est jamais modifiée. Elle est contrepassée par une autre écriture dont les débits et les crédits sont inversés.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'écriture comptabilisée",
+              "rest": "",
+              "see": "Elle apparaît comme comptabilisée."
+            },
+            {
+              "lead": "Appuyez sur Contrepasser l'écriture",
+              "rest": "",
+              "see": "Une nouvelle écriture aux débits et crédits inversés est créée."
+            },
+            {
+              "lead": "Saisissez la bonne écriture",
+              "rest": "comme une nouvelle et comptabilisez-la.",
+              "see": "Le grand livre montre les bons chiffres."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "corriger une écriture comptabilisée",
+            "annuler une écriture",
+            "modifier une écriture comptabilisée"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/adjustments",
+      "purpose": "Les corrections de la comptabilité, avec leur motif.",
+      "covers": [
+        "finance/adjustments/:id",
+        "finance/adjustments/new"
+      ],
+      "questions": [
+        {
+          "key": "refund-credit-note",
+          "question": "Rembourser à un client le crédit d'un avoir",
+          "answer": "Ouvrez l'avoir comptabilisé : sa section Paiement demande le remboursement sous forme de demande de paiement. Une fois payé, le remboursement est enregistré tout seul sur l'avoir. Un remboursement déjà payé ailleurs s'enregistre aussi à partir de là.",
+          "words": [
+            "remboursement",
+            "avoir",
+            "rembourser",
+            "crédit client",
+            "argent rendu"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "note-posted-edit",
+          "symptom": "Je ne peux pas modifier un avoir ou une note de débit",
+          "cause": "Seul un brouillon peut être modifié. Une note comptabilisée fait partie de la comptabilité et se contrepasse par une autre écriture.",
+          "steps": [
+            {
+              "lead": "Ouvrez la note",
+              "rest": "et regardez son statut.",
+              "see": "Elle apparaît comme brouillon ou comptabilisée."
+            },
+            {
+              "lead": "Pour un brouillon,",
+              "rest": "modifiez-le et enregistrez.",
+              "see": "Les modifications sont conservées."
+            },
+            {
+              "lead": "Pour une note comptabilisée,",
+              "rest": "appuyez sur Contrepasser la note et créez-en une nouvelle.",
+              "see": "La contrepassation et la nouvelle note sont listées."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "modifier un avoir comptabilisé",
+            "corriger un avoir"
+          ]
+        },
+        {
+          "key": "note-no-effect",
+          "symptom": "Mon avoir n'a pas diminué ce qui est dû",
+          "cause": "Une note ne change ce qui est dû qu'une fois approuvée, comptabilisée et appliquée à des factures. Un avoir retire de ce qui est dû ; une note de débit s'y ajoute.",
+          "steps": [
+            {
+              "lead": "Ouvrez la note",
+              "rest": "et regardez son statut et les factures auxquelles elle s'applique.",
+              "see": "Elle apparaît comme brouillon, en attente d'approbation ou comptabilisée."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer et envoyer pour approbation,",
+              "rest": "puis sur Comptabiliser et appliquer une fois approuvée.",
+              "see": "La note apparaît comme comptabilisée."
+            },
+            {
+              "lead": "Ouvrez la facture",
+              "rest": "",
+              "see": "Son montant dû a changé."
+            }
+          ],
+          "words": [
+            "avoir non appliqué",
+            "facture toujours due après l'avoir"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/books",
+      "purpose": "Quelles comptabilités sont ouvertes, et quand la comptabilisation a lieu.",
+      "lastChecked": "2026-12-06",
+      "questions": [
+        {
+          "key": "change-cost-method",
+          "question": "Comment changer la méthode de coût",
+          "answer": "Ouvrez Comptabilisation sous Finances et appuyez sur Modifier à côté de Méthode de coût. Choisissez tout le stock ou un seul type de stock, puis la méthode : coût moyen pondéré ou premier entré, premier sorti, selon ce que permet votre référentiel comptable. Le panneau montre le jour où le changement prend effet et la valeur à chaque emplacement avant et après ; changer la méthode ne change jamais ce que vaut le stock ce jour-là. Dites pourquoi vous changez et confirmez. Dès que quelque chose a été comptabilisé, un changement pour tout le stock prend effet le premier jour de la prochaine période ouverte ; un changement pour un seul type de stock prend effet tout de suite. Chaque changement est conservé sous Modifications, avec son motif, qui l'a fait et à partir de quand.",
+          "words": [
+            "méthode de coût",
+            "méthode de valorisation",
+            "passer au fifo",
+            "premier entré premier sorti",
+            "coût moyen pondéré",
+            "méthode d'évaluation"
+          ]
+        },
+        {
+          "key": "change-accounting-rules",
+          "question": "Changer les règles de comptabilité que suit votre comptabilité",
+          "answer": "Comptabilisation : appuyez sur Modifier, choisissez les règles sous Règles de comptabilité, dites pourquoi, et enregistrez.",
+          "steps": [
+            {
+              "lead": "Ouvrez Comptabilisation",
+              "rest": " sous Finances et appuyez sur Modifier."
+            },
+            {
+              "lead": "Choisissez les règles",
+              "rest": " sous Règles de comptabilité, comme IFRS pour PME, IFRS, US GAAP ou UK FRS 102. Une nouvelle comptabilité démarre avec les règles de votre pays."
+            },
+            {
+              "lead": "Dites pourquoi les règles changent",
+              "rest": ". Le motif est conservé avec votre nom et la date, pour l'annexe de vos comptes annuels."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer",
+              "rest": ". Les nouvelles règles s'appliquent aujourd'hui si rien n'a encore été comptabilisé, sinon à partir du premier jour de votre prochaine période ouverte. Le changement est listé sous la comptabilité."
+            }
+          ],
+          "words": [
+            "référentiel comptable",
+            "norme comptable",
+            "IFRS",
+            "IFRS pour PME",
+            "US GAAP",
+            "HGB",
+            "FRS 102",
+            "changer de méthode comptable"
+          ]
+        },
+        {
+          "key": "cost-methods-by-rules",
+          "question": "Pourquoi certaines façons de valoriser le stock ne sont pas proposées",
+          "answer": "Stock valorisé par ne liste que les méthodes que permettent vos règles de comptabilité. Dernier entré, premier sorti n'est permis ni par les IFRS, ni par les IFRS pour PME, ni par l'UK FRS 102. Sous des règles qui le permettent, comme l'US GAAP ou le HGB allemand, le stock est quand même valorisé au quotidien par coût moyen pondéré ou premier entré, premier sorti, et le LIFO est calculé pour des groupes LIFO à la clôture d'une période.",
+          "words": [
+            "LIFO",
+            "dernier entré premier sorti",
+            "FIFO",
+            "coût moyen pondéré",
+            "méthode de valorisation",
+            "stock valorisé par"
+          ]
+        },
+        {
+          "key": "set-up-lifo-pools",
+          "question": "Valoriser le stock en dernier entré, premier sorti (LIFO)",
+          "answer": "Sous des règles de comptabilité qui permettent le LIFO, créez un groupe LIFO sous Groupes LIFO dans Comptabilisation et choisissez les types de stock ou les catégories qu'il contient. Son premier calcul fixe sa base.",
+          "steps": [
+            {
+              "lead": "Ouvrez Comptabilisation",
+              "rest": " sous Finances. Groupes LIFO apparaît quand vos règles de comptabilité permettent le LIFO."
+            },
+            {
+              "lead": "Appuyez sur Nouveau groupe",
+              "rest": ", nommez-le et choisissez les types de stock ou les catégories de produits qu'il contient. Chacun est dans un groupe au plus ; un article va dans le groupe de son type de stock avant le groupe de sa catégorie."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer",
+              "rest": ". Le groupe est listé avec ce qu'il contient."
+            },
+            {
+              "lead": "Calculez le LIFO",
+              "rest": " à la prochaine clôture de période. Le premier calcul fixe la base du groupe : ce qu'il contient alors, à l'indice 1."
+            }
+          ],
+          "words": [
+            "LIFO",
+            "dernier entré premier sorti",
+            "groupe LIFO",
+            "LIFO en valeur monétaire",
+            "LIFO US GAAP",
+            "LIFO HGB"
+          ]
+        },
+        {
+          "key": "work-out-lifo",
+          "question": "Calculer le LIFO à la clôture d'une période",
+          "answer": "Appuyez sur Calculer le LIFO sous Groupes LIFO, choisissez la période que vous allez clôturer, et confirmez. La réserve de chaque groupe est calculée et sa variation comptabilisée entre le coût des ventes et le compte de réserve LIFO.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Calculer le LIFO",
+              "rest": " sous Groupes LIFO dans Comptabilisation."
+            },
+            {
+              "lead": "Choisissez la période",
+              "rest": ", celle qui est ouverte et que vous allez clôturer. Son dernier jour est la date de référence. Le stock est pris tel qu'il est détenu maintenant : lancez donc le calcul avant que le stock bouge dans la période suivante."
+            },
+            {
+              "lead": "Confirmez",
+              "rest": ". Chaque groupe montre son coût, sa valeur LIFO et sa réserve ; la variation depuis son dernier calcul est comptabilisée : coût des ventes en hausse et réserve LIFO en hausse quand les prix ont monté, l'inverse quand ils ont baissé."
+            },
+            {
+              "lead": "Lancez le calcul sur la dernière période de l'année",
+              "rest": " à chaque fin d'exercice. Ce calcul conserve la strate de l'année et le coût de chaque article, à partir desquels l'indice de l'année suivante est calculé."
+            }
+          ],
+          "words": [
+            "réserve LIFO",
+            "calcul LIFO",
+            "LIFO de clôture de période",
+            "indice en chaîne",
+            "strate LIFO"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "no-posting-account",
+          "symptom": "La comptabilisation dit qu'aucun compte n'est défini",
+          "cause": "Un document comptabilise chaque type de montant sur le compte défini pour ce rôle dans Comptes de comptabilisation. Quand un rôle n'a pas de compte, la comptabilisation s'arrête et le message nomme le rôle.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "et notez le rôle qu'il nomme, comme réceptions de marchandises non facturées.",
+              "see": "Le message nomme le rôle sans compte."
+            },
+            {
+              "lead": "Ouvrez Comptabilisation",
+              "rest": "sous Finances et trouvez Comptes de comptabilisation.",
+              "see": "Chaque rôle est listé avec le compte sur lequel il s'impute."
+            },
+            {
+              "lead": "Choisissez un compte",
+              "rest": "pour le rôle que le message a nommé, et enregistrez.",
+              "see": "Le rôle montre son compte."
+            },
+            {
+              "lead": "Comptabilisez de nouveau le document",
+              "rest": "",
+              "see": "Il est comptabilisé, et le montant arrive sur le compte que vous avez choisi."
+            }
+          ],
+          "words": [
+            "aucun compte défini",
+            "compte de comptabilisation manquant",
+            "impossible de comptabiliser sans compte comptable"
+          ]
+        },
+        {
+          "key": "cost-method-change-refused",
+          "symptom": "La méthode de coût ne peut pas être changée",
+          "cause": "Un changement est refusé tant qu'un inventaire est ouvert, tant que des écritures de stock attendent dans la file de comptabilisation, ou quand le référentiel comptable ne permet pas la méthode.",
+          "steps": [
+            {
+              "lead": "Ouvrez le panneau Modifier",
+              "rest": "à côté de Méthode de coût dans Comptabilisation.",
+              "see": "La raison du refus du changement apparaît en rouge."
+            },
+            {
+              "lead": "Terminez ou annulez les inventaires ouverts",
+              "rest": "s'il les nomme.",
+              "see": "Aucun inventaire n'est ouvert."
+            },
+            {
+              "lead": "Comptabilisez les écritures de stock",
+              "rest": "qui attendent sous Hors du grand livre, s'il les nomme.",
+              "see": "La file ne contient plus d'écritures de stock."
+            },
+            {
+              "lead": "Rouvrez le panneau",
+              "rest": "et confirmez le changement avec un motif.",
+              "see": "La nouvelle méthode apparaît, ou le jour où elle prend effet."
+            }
+          ],
+          "words": [
+            "impossible de changer la méthode de coût",
+            "méthode de coût refusée",
+            "changement de méthode bloqué"
+          ]
+        },
+        {
+          "key": "lifo-run-refused",
+          "symptom": "Calculer le LIFO est refusé",
+          "cause": "Un calcul est refusé quand les règles de comptabilité ne permettent pas le LIFO, quand la période est clôturée, ou quand il remonterait dans le temps : avant le dernier calcul d'un groupe, dans une année déjà conservée, ou au-delà d'une fin d'exercice qui n'a pas été calculée.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": ". Il nomme le groupe, la période ou l'année.",
+              "see": "Vous savez ce qui manque."
+            },
+            {
+              "lead": "Choisissez une période ouverte",
+              "rest": " si la période est clôturée.",
+              "see": "Le calcul montre sa date de référence."
+            },
+            {
+              "lead": "Lancez le calcul de la fin d'exercice manquante",
+              "rest": ", la dernière période de cette année, si le message en nomme une.",
+              "see": "Cette année apparaît comme conservée, et le calcul que vous vouliez passe."
+            }
+          ],
+          "words": [
+            "LIFO refusé",
+            "impossible de calculer le LIFO",
+            "calcul LIFO bloqué"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Règles de comptabilité",
+          "meaning": "La norme que suit votre comptabilité, comme les IFRS pour PME ou l'US GAAP. Elle décide des façons de valoriser le stock que vous pouvez utiliser, et si une dépréciation peut faire l'objet d'une reprise."
+        },
+        {
+          "word": "Stock valorisé par",
+          "meaning": "Comment est calculé le coût de ce que vous vendez quand vous avez acheté le même article à des prix différents : coût moyen pondéré, ou premier entré, premier sorti."
+        },
+        {
+          "word": "Groupe LIFO",
+          "meaning": "Un ensemble de stock, par type de stock ou par catégorie, valorisé ensemble en dernier entré, premier sorti à chaque clôture de période."
+        },
+        {
+          "word": "Réserve LIFO",
+          "meaning": "De combien la valeur LIFO du groupe est inférieure à ce que son stock a coûté. Sa variation est comptabilisée à chaque calcul entre le coût des ventes et le compte de réserve LIFO."
+        }
+      ]
+    },
+    {
+      "page": "/finance/fiscal-calendar",
+      "purpose": "Vos exercices et vos périodes, ouverts ou clôturés.",
+      "lastChecked": "2026-12-06",
+      "questions": [
+        {
+          "key": "period-close-stock",
+          "question": "Ce que la clôture d'une période conserve de mon stock",
+          "answer": "Clôturer une période conserve ce que valait chaque article à chaque emplacement le dernier jour. Le rapport Valeur du stock lit ces chiffres conservés pour ce jour, si bien qu'un document antidaté dans une période clôturée ne change jamais la valeur sur laquelle vous avez clôturé. Rouvrir la période fait disparaître les chiffres conservés ; la clôturer de nouveau les enregistre à nouveau. La ligne de la liste de contrôle Le stock concorde avec le grand livre compare la valeur de votre stock à vos comptes de stock.",
+          "words": [
+            "stock en fin de période",
+            "valeur du stock à la clôture",
+            "photo du stock",
+            "stock en fin d'exercice",
+            "le stock concorde avec le grand livre"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "period-closed-or-missing",
+          "symptom": "La comptabilisation dit qu'aucune période ne contient la date, ou que la période est clôturée",
+          "cause": "Toute écriture tombe dans une période de l'exercice. La date que vous avez indiquée se trouve dans une année qui n'a pas été créée, ou dans une période clôturée : rien ne peut donc y être comptabilisé.",
+          "steps": [
+            {
+              "lead": "Ouvrez Calendrier des exercices",
+              "rest": "et trouvez la date que porte le document.",
+              "see": "L'année et ses périodes sont listées, chacune ouverte ou clôturée."
+            },
+            {
+              "lead": "Créez l'exercice",
+              "rest": "si aucune période ne contient la date.",
+              "see": "Les périodes de l'année sont listées."
+            },
+            {
+              "lead": "Appuyez sur Rouvrir la période",
+              "rest": "si la période est clôturée et peut être rouverte. Une période verrouillée est clôturée définitivement : changez donc plutôt la date du document pour une période ouverte.",
+              "see": "La période apparaît comme ouverte."
+            },
+            {
+              "lead": "Comptabilisez de nouveau le document",
+              "rest": "",
+              "see": "Il est comptabilisé dans la période."
+            }
+          ],
+          "codes": [
+            "LOCKED"
+          ],
+          "words": [
+            "période clôturée",
+            "aucune période d'exercice",
+            "impossible de comptabiliser dans une période clôturée",
+            "mauvaise période de date"
+          ]
+        },
+        {
+          "key": "period-will-not-close",
+          "symptom": "Je ne peux pas clôturer une période",
+          "cause": "La liste de contrôle à côté de chaque période doit indiquer Oui partout avant qu'on puisse la clôturer, ou vous la clôturez quand même avec un motif. Pour clôturer l'exercice, toutes ses périodes doivent d'abord être clôturées.",
+          "steps": [
+            {
+              "lead": "Ouvrez Calendrier des exercices",
+              "rest": "et choisissez la période.",
+              "see": "La liste de contrôle montre chaque contrôle avec Oui ou Non."
+            },
+            {
+              "lead": "Appuyez sur Corriger",
+              "rest": "à côté de chaque Non.",
+              "see": "L'écran qui le règle s'ouvre."
+            },
+            {
+              "lead": "Appuyez sur Clôturer",
+              "rest": "avec le nom de la période quand elle indique Prêt à clôturer. Ou appuyez sur Clôturer quand même, avec un motif.",
+              "see": "Plus rien ne peut être comptabilisé dans la période."
+            },
+            {
+              "lead": "Clôturez chaque période",
+              "rest": "avant d'appuyer sur Clôturer l'exercice.",
+              "see": "Le bénéfice de l'année est reporté dans les bénéfices non distribués."
+            }
+          ],
+          "words": [
+            "clôturer le mois",
+            "impossible de clôturer l'exercice",
+            "périodes ouvertes",
+            "clôturer quand même"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/dimensions",
+      "purpose": "Des étiquettes supplémentaires sur les écritures, comme le service ou le projet.",
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "finance/cost-centers"
+      ]
+    },
+    {
+      "page": "/finance/currencies",
+      "purpose": "Les devises que vous utilisez et leurs taux de change.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/tax",
+      "purpose": "Les taxes collectées et payées, prêtes à déclarer.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-taken-off-refused",
+          "symptom": "La taxe ne peut pas être retirée d'une ligne",
+          "cause": "Vos paramètres de taxe exigent une approbation avant de retirer la taxe d'une ligne sur laquelle les règles l'appliquent. L'approbation couvre une seule modification, pour un seul client ou fournisseur, article et taxe, et ne peut servir qu'une fois.",
+          "steps": [
+            {
+              "lead": "Demandez une approbation",
+              "rest": "et dites pourquoi.",
+              "see": "La demande est listée dans Approbations."
+            },
+            {
+              "lead": "Attendez qu'elle soit approuvée,",
+              "rest": "puis enregistrez le document.",
+              "see": "La ligne est enregistrée sans la taxe."
+            },
+            {
+              "lead": "Si un avertissement de taxe apparaît,",
+              "rest": "lisez-le et confirmez-en la prise de connaissance si le choix est bon.",
+              "see": "Le document est enregistré."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "retirer la taxe",
+            "dérogation de taxe",
+            "ligne à taxe zéro",
+            "approbation d'exonération"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/intercompany",
+      "purpose": "Ce que vos sociétés se doivent entre elles.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/finance/consolidation",
+      "purpose": "La comptabilité de vos sociétés additionnée comme un seul groupe.",
+      "covers": [
+        "finance/consolidation/adjustments",
+        "finance/consolidation/rates",
+        "finance/consolidation/structure"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "not-in-group",
+          "symptom": "La consolidation dit que mon organisation n'est pas dans un groupe",
+          "cause": "Les outils de groupe, comme la consolidation, ne fonctionnent que pour les organisations qui appartiennent à un groupe de sociétés.",
+          "steps": [
+            {
+              "lead": "Ouvrez Consolidation de groupe",
+              "rest": "sous Finances.",
+              "see": "La page dit que l'organisation n'est pas dans un groupe."
+            },
+            {
+              "lead": "Demandez à votre administrateur",
+              "rest": "de lier les sociétés, ou utilisez les rapports propres à l'organisation.",
+              "see": "Les sociétés du groupe sont listées une fois liées."
+            }
+          ],
+          "codes": [
+            "NOT_IN_GROUP"
+          ],
+          "words": [
+            "aucun groupe",
+            "consolider des sociétés",
+            "rapports de groupe"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/reports",
+      "purpose": "Le compte de résultat, le bilan et les autres rapports financiers.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "export-too-large",
+          "symptom": "Un export indique qu'il y a trop de lignes",
+          "cause": "Un export unique contient jusqu'à 20 000 lignes, pour que le fichier reste complet et s'ouvre dans vos outils. Rien n'a été exporté.",
+          "steps": [
+            {
+              "lead": "Resserrez les dates",
+              "rest": "ou les filtres du rapport.",
+              "see": "Le rapport montre moins de lignes."
+            },
+            {
+              "lead": "Exportez de nouveau.",
+              "rest": "S'il vous en faut davantage, exportez en plusieurs fois, par exemple un mois à la fois.",
+              "see": "Le fichier est téléchargé."
+            }
+          ],
+          "codes": [
+            "EXPORT_TOO_LARGE"
+          ],
+          "words": [
+            "téléchargement trop gros",
+            "limite d'export",
+            "20000 lignes"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/audit",
+      "purpose": "Qui a modifié quoi en finance, et quand.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

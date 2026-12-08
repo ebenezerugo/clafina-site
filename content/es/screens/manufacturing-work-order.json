@@ -1,0 +1,50 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Una orden de trabajo en planta con una máquina averiada, con cada operación, quién trabaja en ella y el costo hasta ahora.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Planta principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar órdenes, productos, máquinas…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "6" }] },
+    { "label": "Producción", "items": [{ "label": "Órdenes de producción" }, { "label": "Órdenes de trabajo", "active": true }, { "label": "Programación" }, { "label": "Planta" }, { "label": "Listas de materiales" }, { "label": "Rutas de producción" }, { "label": "Calidad" }] }
+  ],
+  "title": "Orden de trabajo WO-2026-0148",
+  "subtitle": "Aceite de maní 1 L × 2,400 · para PRO-2026-0061 · Línea de llenado 1 · necesaria para el 23 oct",
+  "actions": [{ "label": "Imprimir su etiqueta" }, { "label": "Completar la orden de trabajo", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "attention", "title": "La operación 20 está detenida", "items": [
+      { "tone": "bad", "icon": "alert", "title": "La llenadora FL-01 se averió a las 07:40", "body": "El tapado alcanzó lo llenado, y las operaciones 30 a 50 esperan hasta que la llenadora vuelva a funcionar. A este ritmo la orden termina el 24 oct, un día después de lo necesario.", "action": "Abrir el trabajo de mantenimiento" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Hecho", "items": [
+        { "label": "Botellas buenas", "value": { "strong": "1,560 de 2,400" } },
+        { "label": "Dañadas", "value": "18" },
+        { "label": "Recibidas en inventario", "value": "0" }
+      ] },
+      { "type": "kv", "title": "Planificado con", "items": [
+        { "label": "Lista de materiales", "value": "BOM-0012 v3" },
+        { "label": "Ruta de producción", "value": "RT-0007 v2 · 5 operaciones" },
+        { "label": "Planificado", "value": "19 a 24 oct" }
+      ] },
+      { "type": "kv", "title": "Costo hasta ahora", "items": [
+        { "label": "Según lo ocurrido", "value": { "money": 3180000 } },
+        { "label": "Esperado (estándar)", "value": { "money": 4620000 } }
+      ] }
+    ] },
+    { "type": "table", "title": "Operaciones: la planta reporta aquí", "columns": [{ "label": "N.º" }, { "label": "Operación" }, { "label": "Centro de trabajo, máquina" }, { "label": "Estándar", "numeric": true }, { "label": "Registrado", "numeric": true }, { "label": "Quién" }, { "label": "Estado" }], "rows": [
+      ["10", "Preparar y filtrar aceite", "Tanque de mezcla 1", "40 min", "38 min", "Ronke, Hauwa", { "pill": "good", "text": "Hecha" }],
+      ["20", "Llenar botellas", "Línea de llenado 1 · Llenadora FL-01", "300 min", "212 min", "Chidi", { "pill": "bad", "text": "Detenida" }],
+      ["30", "Tapar y sellar", "Línea de llenado 1 · Tapadora CP-01", "300 min", "172 min", "Musa", { "pill": "warn", "text": "Espera a la 20" }],
+      ["40", "Etiquetar y codificar fecha", "Etiquetado · Etiquetadora LB-01", "240 min", "0 min", "Sin asignar", { "pill": "warn", "text": "Máquina en mantenimiento" }],
+      ["50", "Empacar en cajas de 12", "Empaque · PK-01", "180 min", "0 min", "Hauwa + 2", { "pill": "neutral", "text": "Pendiente" }]
+    ] },
+    { "type": "kv", "title": "Calidad que debe cumplir", "items": [
+      { "label": "Peso de llenado", "value": "910 g ± 5 g" },
+      { "label": "Inspección 1", "value": { "pill": "good", "text": "Aprobada" } },
+      { "label": "Inspección 2", "value": { "pill": "neutral", "text": "En espera" } }
+    ] }
+  ]
+}

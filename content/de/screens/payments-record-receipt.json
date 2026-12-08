@@ -1,0 +1,48 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Erfassen einer Kundenüberweisung, die zuerst mit den ältesten Rechnungen verrechnet wird, und was beim Verbuchen geschieht.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Hauptgeschäft" },
+  "goTo": "Zu Seite wechseln…",
+  "search": "Kunden, Rechnungen, Produkte suchen…",
+  "nav": [
+    { "items": [{ "label": "Dashboard" }, { "label": "Posteingang", "badge": "9" }] },
+    { "label": "Verkaufen", "items": [{ "label": "Verkauf" }, { "label": "Rechnungen", "badge": "7" }, { "label": "Zahlungseingänge", "active": true }] },
+    { "label": "Finanzen", "items": [{ "label": "Zahlungslinks" }, { "label": "Wallets" }, { "label": "Verbindlichkeiten" }] }
+  ],
+  "title": "Zahlung erfassen",
+  "subtitle": "Geld, das ein Kunde Ihnen gezahlt hat. Es begleicht seine Rechnungen. Noch nicht gespeichert.",
+  "actions": [{ "label": "Als Entwurf speichern" }, { "label": "Speichern und verbuchen", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Wer gezahlt hat und wie", "items": [
+        { "label": "Kunde", "value": { "avatar": "KM", "text": "Kite Market Co." } },
+        { "label": "Schuldet", "value": "₦1,236,000 aus 3 Rechnungen" },
+        { "label": "Betrag", "value": { "money": 520000 } },
+        { "label": "Zahlungsart", "value": "Überweisung" },
+        { "label": "Eingezahlt auf", "value": "Girokonto ••6789" },
+        { "label": "Erhalten am", "value": "Hauptgeschäft" },
+        { "label": "Von der Bank einbehalten", "value": { "money": 0 } }
+      ] },
+      { "type": "kv", "title": "Summen", "items": [
+        { "label": "Erhaltenes Geld", "value": { "money": 520000 } },
+        { "label": "Begleicht Rechnungen, älteste zuerst", "value": { "money": 520000 } },
+        { "label": "Einbehaltene Steuer", "value": { "money": 0 } },
+        { "label": "Abgeschrieben", "value": { "money": 0 } },
+        { "label": "Als Guthaben gehalten", "value": { "money": 0 } },
+        { "label": "Beglichen", "value": { "strong": "₦520,000" } }
+      ] }
+    ] },
+    { "type": "table", "title": "Was wird damit bezahlt? Ein Rest bleibt als Guthaben auf dem Kundenkonto.", "columns": [{ "label": "Rechnung" }, { "label": "Fällig" }, { "label": "Noch offen", "numeric": true }, { "label": "Begleicht", "numeric": true }], "rows": [
+      ["INV-2026-0361", { "pill": "bad", "text": "10. Sept. · 39 Tage im Verzug" }, { "money": 330000 }, { "money": 330000 }],
+      ["INV-2026-0388", { "pill": "bad", "text": "7. Okt. · 12 Tage im Verzug" }, { "money": 190000 }, { "money": 190000 }],
+      ["INV-2026-0415", { "pill": "neutral", "text": "30. Okt." }, { "money": 716000 }, { "money": 0 }]
+    ] },
+    { "type": "attention", "title": "Wie es weitergeht", "items": [
+      { "tone": "info", "icon": "receipt", "title": "Erhält die Nummer RCT-2026-0292 und bleibt ein Entwurf, bis Sie verbuchen", "body": "Erst nach dem Verbuchen gilt etwas als bezahlt." },
+      { "tone": "good", "icon": "check", "title": "Das Verbuchen markiert INV-2026-0361 und INV-2026-0388 als bezahlt", "body": "Girokonto ••6789 steigt in Ihrer Buchhaltung um ₦520,000. Kite Market Co. schuldet dann noch ₦716,000, noch nicht fällig." }
+    ] }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "kind": "help-manual",
+  "module": "rentals",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/rentals/items",
+      "purpose": "Les articles que vous louez, leurs unités, celles qui sont sorties et celles qui sont libres.",
+      "covers": [
+        "rentals/items/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-not-free",
+          "symptom": "Est-il libre ? répond Pas libre pour la quantité dont j'ai besoin",
+          "cause": "Seules les unités qui ne sont pas sorties dans une autre location à ces dates comptent comme libres. Une unité revenue endommagée sort du calendrier jusqu'à sa réparation.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'article",
+              "rest": "et utilisez Est-il libre ?",
+              "see": "Une zone pour le début, la date de retour et la quantité."
+            },
+            {
+              "lead": "Saisissez les dates et la quantité",
+              "rest": "puis appuyez sur Demander.",
+              "see": "Libre avec le nombre d'unités, ou Pas libre avec le nombre d'unités libres à ces dates."
+            },
+            {
+              "lead": "Ajoutez des unités",
+              "rest": "sous Unités si vous en possédez davantage.",
+              "see": "La nouvelle unité est dans la liste et compte comme libre."
+            }
+          ],
+          "words": [
+            "aucune unité disponible",
+            "article non disponible à la location",
+            "impossible de réserver une location",
+            "unité indisponible"
+          ]
+        },
+        {
+          "key": "rental-unit-tagged",
+          "symptom": "Ajouter l'unité indique qu'une unité a déjà cette étiquette",
+          "cause": "Chaque unité a son propre code d'étiquette, et un code ne peut figurer que sur une seule unité.",
+          "steps": [
+            {
+              "lead": "Regardez les unités",
+              "rest": "déjà listées sous Unités.",
+              "see": "Chaque unité avec son code d'étiquette."
+            },
+            {
+              "lead": "Utilisez un code qui n'est pas pris,",
+              "rest": "ou choisissez l'immobilisation existante au lieu d'en créer une.",
+              "see": "L'unité est ajoutée une seule fois."
+            }
+          ],
+          "words": [
+            "étiquette en double",
+            "code d'étiquette déjà utilisé",
+            "impossible d'ajouter l'unité"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/agreements",
+      "purpose": "Les contrats de location : remise, retour, frais et dépôt.",
+      "covers": [
+        "rentals/agreements/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-handout-refused",
+          "symptom": "Remettre ne passe pas",
+          "cause": "Une location n'est remise que si chaque unité a été scannée, qu'aucune unité n'est en réparation ni retirée, que le dépôt est retenu d'abord là où vos règles l'exigent, et que le client a signé pour l'état constaté.",
+          "steps": [
+            {
+              "lead": "Lisez le message",
+              "rest": "affiché quand vous appuyez sur Remettre.",
+              "see": "Ce qui manque : des unités non scannées, une unité en réparation, le dépôt à retenir, ou la signature."
+            },
+            {
+              "lead": "Scannez l'étiquette de chaque unité",
+              "rest": "et notez son état.",
+              "see": "Chaque unité de la location est cochée."
+            },
+            {
+              "lead": "Saisissez le dépôt retenu",
+              "rest": "avec une référence, et faites signer le client.",
+              "see": "Remettre est accepté."
+            },
+            {
+              "lead": "Appuyez sur Remettre.",
+              "rest": "",
+              "see": "La location s'affiche comme sortie."
+            }
+          ],
+          "words": [
+            "impossible de remettre la location",
+            "scanner chaque unité",
+            "dépôt d'abord",
+            "signature du client requise"
+          ]
+        },
+        {
+          "key": "rental-reserve-refused",
+          "symptom": "Réserver indique qu'une unité vient d'être prise",
+          "cause": "Deux personnes ont réservé la même unité au même moment, ou l'unité est déjà réservée pour une partie de ces dates.",
+          "steps": [
+            {
+              "lead": "Vérifiez les dates",
+              "rest": "avec Est-il libre ? sur l'article.",
+              "see": "Combien d'unités sont libres à ces dates."
+            },
+            {
+              "lead": "Réservez de nouveau",
+              "rest": "avec d'autres dates ou un autre article.",
+              "see": "La location est réservée."
+            }
+          ],
+          "words": [
+            "location réservée deux fois",
+            "unité prise",
+            "impossible de réserver"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/returns-due",
+      "purpose": "Ce qui est en retard, dû aujourd'hui et dû plus tard, et les frais de retard à ce jour.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-cannot-settle",
+          "symptom": "Solder la location ne passe pas",
+          "cause": "Une location n'est soldée que lorsque tout est revenu et que chaque frais de dommage est confirmé ou abandonné.",
+          "steps": [
+            {
+              "lead": "Reprenez d'abord tout",
+              "rest": "avec Reprendre sur la location.",
+              "see": "Chaque unité est cochée et la location s'affiche comme rendue."
+            },
+            {
+              "lead": "Ouvrez Frais",
+              "rest": "et confirmez chaque frais de dommage ou renoncez-y.",
+              "see": "Aucun frais n'est en attente."
+            },
+            {
+              "lead": "Appuyez sur Solder",
+              "rest": "et indiquez où est passé le reste du dépôt.",
+              "see": "La location s'affiche comme soldée."
+            }
+          ],
+          "words": [
+            "impossible de solder la location",
+            "frais de dommage non confirmé",
+            "dépôt non soldé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/rentals/driver-runs",
+      "purpose": "La journée du chauffeur : ce qu'il doit livrer et récupérer, par heure, avec l'adresse.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rental-not-on-runs",
+          "symptom": "Une location manque dans la journée du chauffeur",
+          "cause": "Seules les locations que notre chauffeur livre, ou que notre collecteur récupère, apparaissent ici, le jour prévu, et chacune a besoin d'une adresse.",
+          "steps": [
+            {
+              "lead": "Ouvrez la location",
+              "rest": "depuis Contrats.",
+              "see": "Comment elle sort et qui la rapporte."
+            },
+            {
+              "lead": "Vérifiez que Mode de sortie",
+              "rest": "indique Notre chauffeur livre, ou que Rapporté par indique Notre collecteur, avec une adresse.",
+              "see": "L'adresse est renseignée."
+            },
+            {
+              "lead": "Choisissez le Jour",
+              "rest": "dans Tournées du chauffeur.",
+              "see": "La location est listée par heure avec son adresse."
+            }
+          ],
+          "words": [
+            "liste du chauffeur vide",
+            "livraison absente",
+            "récupération sans chauffeur"
+          ]
+        }
+      ]
+    }
+  ]
+}

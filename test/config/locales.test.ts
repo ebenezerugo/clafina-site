@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, LOCALES, isLocale, localeInfo } from '@/config/locales';
+import { DEFAULT_LOCALE, LOCALES, isLocale, localeInfo, reviewedProblems } from '@/config/locales';
 
 describe('locales', () => {
   it('lists the 20 launch languages in order', () => {
@@ -25,5 +25,12 @@ describe('locales', () => {
     expect(localeInfo('am').script).toBe('ethiopic');
     expect(localeInfo('ru').script).toBe('cyrillic');
     expect(localeInfo('hi').script).toBe('devanagari');
+  });
+  it('blocks production while a language is marked reviewed without a reviewer and a date', () => {
+    expect(reviewedProblems([{ code: 'fr', status: 'reviewed' }])).toEqual(['fr is marked reviewed without a reviewer and a date']);
+    expect(reviewedProblems([{ code: 'fr', status: 'reviewed', reviewer: 'A. Martin' }])).toEqual(['fr is marked reviewed without a reviewer and a date']);
+    expect(reviewedProblems([{ code: 'fr', status: 'reviewed', reviewer: 'A. Martin', reviewedAt: '2026-12-01' }])).toEqual([]);
+    expect(reviewedProblems([{ code: 'en', status: 'reviewed' }, { code: 'es', status: 'draft' }])).toEqual([]);
+    expect(reviewedProblems(LOCALES)).toEqual([]);
   });
 });

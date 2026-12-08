@@ -1,0 +1,618 @@
+{
+  "kind": "help-manual",
+  "module": "wallets",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/finance/wallets",
+      "purpose": "Billeteras que guardan dinero para pagar y cobrar.",
+      "covers": [
+        "finance/wallets/:id",
+        "finance/wallets/activity",
+        "finance/wallets/fundings",
+        "finance/wallets/payouts",
+        "finance/wallets/transfers"
+      ],
+      "questions": [
+        {
+          "key": "wallets",
+          "question": "Revisar una billetera y mover dinero entre billeteras",
+          "answer": "Finanzas › Billeteras: el dinero que el servicio de billeteras guarda para usted, billetera por billetera, con lo que cada una puede gastar (su saldo menos lo retenido para pagos en camino). Mueva dinero entre sus propias billeteras; por encima del umbral de una billetera queda esperando aprobación, con el dinero retenido. En el celular esto funciona solo con conexión, y otra moneda abre la web.",
+          "words": [
+            "billetera",
+            "billeteras",
+            "mover dinero",
+            "transferir",
+            "transferir dinero",
+            "puede gastar",
+            "retenido",
+            "límites",
+            "número de cuenta",
+            "agregar fondos"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "wallets-not-set-up",
+          "symptom": "Las billeteras dicen que no están configuradas",
+          "cause": "Las billeteras se activan para la organización en su configuración, y el servicio de billeteras debe responder. Hasta entonces no se puede mostrar ni pagar desde ninguna billetera.",
+          "steps": [
+            {
+              "lead": "Abra Organización › Conexiones › Integraciones y luego Billeteras",
+              "rest": "y active las billeteras.",
+              "see": "Las billeteras están activas."
+            },
+            {
+              "lead": "Reintente",
+              "rest": "en un rato si no se pudo contactar al servicio de billeteras.",
+              "see": "Sus billeteras aparecen en la lista."
+            }
+          ],
+          "codes": [
+            "UNAVAILABLE"
+          ],
+          "words": [
+            "servicio de billeteras sin respuesta",
+            "no puedo ver las billeteras",
+            "billeteras no disponibles"
+          ]
+        },
+        {
+          "key": "wallet-not-in-books",
+          "symptom": "No puedo pagar desde una billetera porque no está en la contabilidad",
+          "cause": "Una billetera paga solo cuando su moneda es una de sus monedas y la contabilidad está abierta, para que cada pago se pueda registrar.",
+          "steps": [
+            {
+              "lead": "Abra la contabilidad en Finanzas",
+              "rest": "y compruebe que esté abierta.",
+              "see": "La contabilidad está abierta."
+            },
+            {
+              "lead": "Agregue la moneda de la billetera",
+              "rest": "a sus monedas.",
+              "see": "La moneda aparece en la lista."
+            },
+            {
+              "lead": "Vuelva a pagar.",
+              "rest": "",
+              "see": "El pago se puede hacer desde la billetera."
+            }
+          ],
+          "words": [
+            "moneda de la billetera fuera de la contabilidad",
+            "no puedo pagar desde la billetera",
+            "contabilización de billetera"
+          ]
+        },
+        {
+          "key": "wallet-needs-another-approver",
+          "symptom": "El dinero no puede salir de la billetera hasta que otra persona lo apruebe",
+          "cause": "El dinero que sale de una billetera necesita una aprobación, y quien lo pidió no puede aprobarlo. Una aprobación ya decidida no se puede cancelar, y se rechaza un cambio mientras haya elementos esperando aprobación.",
+          "steps": [
+            {
+              "lead": "Abra Aprobaciones",
+              "rest": "y busque el elemento.",
+              "see": "El elemento de la billetera, en espera."
+            },
+            {
+              "lead": "Pida a otro aprobador",
+              "rest": "que lo apruebe.",
+              "see": "El elemento aparece como aprobado."
+            },
+            {
+              "lead": "Apruebe o cancele los elementos en espera",
+              "rest": "antes de un cambio que el mensaje rechaza.",
+              "see": "Ningún elemento de billetera está en espera."
+            }
+          ],
+          "codes": [
+            "WALLET_SELF_APPROVAL",
+            "APPROVALS_OPEN",
+            "WALLET_APPROVAL_DECIDED",
+            "WALLET_APPROVAL_NOT_FOUND",
+            "WALLET_APPROVAL_NOT_RAISED",
+            "WALLET_APPROVAL_NOT_RETRYABLE",
+            "APPROVAL_AUTHORITY"
+          ],
+          "words": [
+            "aprobación de billetera",
+            "no puedo aprobar mi propio pago",
+            "pago esperando aprobación"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/bills",
+      "purpose": "Pague saldo celular, datos, electricidad, televisión por cable y pagos al gobierno desde una billetera, y guarde cada recibo. La comisión se muestra antes de confirmar.",
+      "words": [
+        {
+          "word": "En proceso",
+          "meaning": "La red aún no ha dicho sí ni no. El dinero sigue retenido en la billetera y esta pantalla se actualiza sola. No es una falla: no vuelva a pagar."
+        },
+        {
+          "word": "No se completó",
+          "meaning": "El servicio no se pagó y el dinero volvió a la billetera."
+        }
+      ],
+      "questions": [
+        {
+          "key": "pay-a-bill",
+          "question": "Pagar un servicio",
+          "answer": "Pulse Pagar servicios y elija la billetera y lo que va a pagar.",
+          "steps": [
+            {
+              "lead": "Pulse Pagar servicios",
+              "rest": " y elija la billetera y lo que va a pagar."
+            },
+            {
+              "lead": "Complete los datos.",
+              "rest": " Para electricidad y pagos al gobierno, pulse Consultar para ver de quién es el número y cuánto se debe."
+            },
+            {
+              "lead": "Revise.",
+              "rest": " Verá el monto, la comisión, el total y lo que tendrá la billetera después."
+            },
+            {
+              "lead": "Pulse Pagar.",
+              "rest": " Si se corta la conexión, pulse Consultar estado: nunca se paga dos veces."
+            }
+          ]
+        },
+        {
+          "key": "find-an-electricity-token",
+          "question": "Encontrar un token de electricidad",
+          "answer": "Abra las Acciones de la fila y elija Ver recibo.",
+          "steps": [
+            {
+              "lead": "Abra las Acciones de la fila",
+              "rest": " y elija Ver recibo."
+            },
+            {
+              "lead": "Copie el token",
+              "rest": " o use Compartir o Descargar. Solo lo ven quienes pueden pagar servicios."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "bill-processing",
+          "symptom": "Un servicio aparece En proceso",
+          "cause": "La red aún no ha dicho sí ni no. El dinero sigue retenido en la billetera hasta que lo haga. No es una falla.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "y no vuelva a pagarlo.",
+              "see": "La pantalla se actualiza sola."
+            },
+            {
+              "lead": "Pulse Consultar estado",
+              "rest": "si se cortó la conexión.",
+              "see": "El servicio aparece como pagado, o como No se completó con el dinero de vuelta en la billetera."
+            },
+            {
+              "lead": "Abra las Acciones de la fila y elija Ver recibo",
+              "rest": "una vez que esté pagado.",
+              "see": "El recibo, con el token si es un servicio de electricidad."
+            }
+          ],
+          "words": [
+            "servicio pendiente",
+            "saldo celular no recibido",
+            "falta el token de electricidad",
+            "pago en proceso"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/cards",
+      "purpose": "Tarjetas virtuales para su equipo. Emita una tarjeta a un miembro para un presupuesto, póngale dinero, fije sus límites y congélela. Cada pago con una tarjeta se convierte en un gasto que hay que categorizar.",
+      "covers": [
+        "finance/spend/cards/:cardId"
+      ],
+      "words": [
+        {
+          "word": "En proceso",
+          "meaning": "El emisor de la tarjeta aún no ha dicho sí ni no. Cualquier dinero sigue retenido en la billetera y esta pantalla se actualiza sola. No es una falla: no lo vuelva a iniciar."
+        },
+        {
+          "word": "En revisión",
+          "meaning": "Un pago con la tarjeta que debe revisarse antes de registrarse. Se convierte en gasto una vez revisado."
+        }
+      ],
+      "questions": [
+        {
+          "key": "issue-a-card",
+          "question": "Emitir una tarjeta",
+          "answer": "Pulse Emitir una tarjeta y elija la billetera de la que toma la tarjeta y el miembro que la tiene.",
+          "steps": [
+            {
+              "lead": "Pulse Emitir una tarjeta",
+              "rest": " y elija la billetera de la que toma la tarjeta y el miembro que la tiene."
+            },
+            {
+              "lead": "Agregue para qué es",
+              "rest": ", una partida de presupuesto si usa una, y los límites que quiera."
+            },
+            {
+              "lead": "Revise.",
+              "rest": " Verá la comisión, el total y lo que tendrá la billetera después."
+            },
+            {
+              "lead": "Pulse Emitir la tarjeta.",
+              "rest": " Si se corta la conexión, pulse Consultar estado: la tarjeta nunca se emite dos veces."
+            }
+          ]
+        },
+        {
+          "key": "put-money-on-a-card-or-take-it-back",
+          "question": "Poner dinero en una tarjeta, o retirarlo",
+          "answer": "Abra las Acciones de la fila y elija Poner dinero o Retirar dinero.",
+          "steps": [
+            {
+              "lead": "Abra las Acciones de la fila",
+              "rest": " y elija Poner dinero o Retirar dinero."
+            },
+            {
+              "lead": "Ingrese el monto y revise.",
+              "rest": " La comisión se muestra antes de que se mueva nada."
+            }
+          ]
+        },
+        {
+          "key": "see-a-card-s-number-code-and-expiry",
+          "question": "Ver el número, el código y la caducidad de una tarjeta",
+          "answer": "Abra la tarjeta y pulse Mostrar datos de la tarjeta, y luego confirme.",
+          "steps": [
+            {
+              "lead": "Abra la tarjeta",
+              "rest": " y pulse Mostrar datos de la tarjeta, y luego confirme."
+            },
+            {
+              "lead": "Copie lo que necesite.",
+              "rest": " Los datos se ocultan solos después de un minuto, y al salir de la página."
+            }
+          ]
+        },
+        {
+          "key": "freeze-a-lost-card",
+          "question": "Congelar una tarjeta perdida",
+          "answer": "Abra las Acciones de la fila y elija Congelar. Elija Descongelar para usarla de nuevo.",
+          "steps": [
+            {
+              "lead": "Abra las Acciones de la fila",
+              "rest": " y elija Congelar. Elija Descongelar para usarla de nuevo."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "card-payment-processing",
+          "symptom": "Un pago con tarjeta aparece En proceso o En revisión",
+          "cause": "En proceso significa que el emisor de la tarjeta aún no ha respondido, y cualquier dinero sigue retenido. En revisión es un pago que debe revisarse antes de registrarse. Ninguno es una falla.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "a que se actualice la pantalla.",
+              "see": "El pago aparece como completo o no."
+            },
+            {
+              "lead": "Abra el gasto",
+              "rest": "de un pago que está en revisión.",
+              "see": "Se convierte en gasto una vez revisado."
+            }
+          ],
+          "words": [
+            "pago con tarjeta pendiente",
+            "el movimiento de la tarjeta no aparece",
+            "pago con tarjeta en revisión"
+          ]
+        },
+        {
+          "key": "card-details-not-showing",
+          "symptom": "No puedo ver el número de una tarjeta",
+          "cause": "Los datos vienen del servicio de tarjetas, y no respondió. Mostrarlos además le pide confirmar antes.",
+          "steps": [
+            {
+              "lead": "Abra la tarjeta",
+              "rest": "y pulse Mostrar datos de la tarjeta, y luego confirme.",
+              "see": "El número, el código y la caducidad."
+            },
+            {
+              "lead": "Reintente",
+              "rest": "en un rato.",
+              "see": "Los datos se muestran."
+            }
+          ],
+          "codes": [
+            "CARD_DETAILS_UNAVAILABLE",
+            "CARD_NOT_FOUND"
+          ],
+          "words": [
+            "número de tarjeta",
+            "cvv",
+            "caducidad de la tarjeta"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/spend/company-expenses",
+      "purpose": "Lo que gastaron las tarjetas y los servicios, cada uno un gasto que hay que poner en una cuenta de gastos y del que hay que guardar el recibo. Los miembros del equipo ven los suyos.",
+      "words": [
+        {
+          "word": "Por categorizar",
+          "meaning": "Gastado, pero aún sin cuenta de gastos."
+        }
+      ],
+      "questions": [
+        {
+          "key": "categorise-an-expense",
+          "question": "Categorizar un gasto",
+          "answer": "Abra las Acciones de la fila y elija Categorizar.",
+          "steps": [
+            {
+              "lead": "Abra las Acciones de la fila",
+              "rest": " y elija Categorizar."
+            },
+            {
+              "lead": "Elija la cuenta de gastos",
+              "rest": " y agregue una nota si quiere."
+            },
+            {
+              "lead": "Adjunte el recibo.",
+              "rest": " Suba un archivo o adjunte uno desde Drive."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "expense-to-categorise",
+          "symptom": "Un gasto se queda en Por categorizar",
+          "cause": "Lo gastado con tarjetas y servicios se registra cuando se pone en una cuenta de gastos. Hasta entonces aparece Por categorizar, y el recibo se guarda con él.",
+          "steps": [
+            {
+              "lead": "Abra las Acciones de la fila",
+              "rest": "y elija Categorizar.",
+              "see": "Un formulario para la cuenta de gastos."
+            },
+            {
+              "lead": "Elija la cuenta de gastos",
+              "rest": "y adjunte el recibo.",
+              "see": "El gasto sale de Por categorizar."
+            }
+          ],
+          "words": [
+            "gasto sin categorizar",
+            "falta el recibo",
+            "categorizar gastos con tarjeta"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/foreign-accounts",
+      "purpose": "Cuentas que reciben dólares estadounidenses, euros, libras, cedis y chelines kenianos, para que personas y empresas del exterior puedan pagarle en su propia moneda. El dinero llega a una billetera en esa moneda.",
+      "words": [
+        {
+          "word": "En apertura",
+          "meaning": "La cuenta se está configurando. Los datos aparecen aquí solos; no hay nada que hacer."
+        }
+      ],
+      "questions": [
+        {
+          "key": "open-a-foreign-account",
+          "question": "Abrir una cuenta en moneda extranjera",
+          "answer": "Pulse Abrir una cuenta en moneda extranjera y elija la moneda.",
+          "steps": [
+            {
+              "lead": "Pulse Abrir una cuenta en moneda extranjera",
+              "rest": " y elija la moneda."
+            },
+            {
+              "lead": "Elija la billetera que la guarda.",
+              "rest": " Debe ser una billetera en esa moneda. Para euros, elija también el país."
+            },
+            {
+              "lead": "Revise y abra.",
+              "rest": " Los datos para compartir aparecen en cuanto se abre."
+            }
+          ]
+        },
+        {
+          "key": "send-your-details-to-a-payer",
+          "question": "Enviar sus datos a quien le va a pagar",
+          "answer": "Abra las Acciones de la fila y elija Mostrar datos para compartir.",
+          "steps": [
+            {
+              "lead": "Abra las Acciones de la fila",
+              "rest": " y elija Mostrar datos para compartir."
+            },
+            {
+              "lead": "Copie una línea, Copiar todo o Compartir.",
+              "rest": " Son datos para recibir: están hechos para compartirse."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "foreign-account-opening",
+          "symptom": "Una cuenta en moneda extranjera se queda En apertura",
+          "cause": "La cuenta se está configurando. Sus datos aparecen solos y no hay nada que hacer.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "y deje la pantalla abierta.",
+              "see": "La cuenta muestra sus datos."
+            },
+            {
+              "lead": "Abra las Acciones de la fila y elija Mostrar datos para compartir",
+              "rest": "una vez que esté abierta.",
+              "see": "Sus datos, para copiar o compartir."
+            }
+          ],
+          "words": [
+            "cuenta pendiente",
+            "cuenta en dólares no lista",
+            "los datos no aparecen"
+          ]
+        },
+        {
+          "key": "foreign-wallet-currency",
+          "symptom": "No puedo abrir una cuenta en moneda extranjera en una moneda",
+          "cause": "Una cuenta en moneda extranjera la guarda una billetera en esa moneda, y el servicio de billeteras debe manejar esa moneda. Para euros también se elige el país.",
+          "steps": [
+            {
+              "lead": "Elija una billetera",
+              "rest": "que esté en esa moneda.",
+              "see": "Se acepta la billetera."
+            },
+            {
+              "lead": "Elija el país",
+              "rest": "para euros.",
+              "see": "Se muestra el país."
+            }
+          ],
+          "words": [
+            "el servicio de billeteras no maneja la moneda",
+            "falla al abrir la cuenta",
+            "país de la cuenta en euros"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/finance/wallets/stablecoin",
+      "purpose": "Una billetera que guarda USDT o USDC. Obtenga una dirección de depósito en una red para recibir, retire a una dirección en otro lugar, o convierta a naira o a dólares estadounidenses. Las comisiones y las tasas se muestran antes de enviar nada.",
+      "words": [
+        {
+          "word": "Red",
+          "meaning": "La cadena por la que se mueve una moneda, como Tron o Polygon. Quien envía y quien recibe deben usar la misma."
+        },
+        {
+          "word": "Esperando confirmación",
+          "meaning": "El depósito llegó a la red pero aún no se acredita. No está en su saldo."
+        },
+        {
+          "word": "Aún no habilitado",
+          "meaning": "Su organización podrá usar esto cuando se active."
+        }
+      ],
+      "questions": [
+        {
+          "key": "receive-usdt-or-usdc",
+          "question": "Recibir USDT o USDC",
+          "answer": "Pulse Obtener una dirección de depósito bajo la red que usará quien envía.",
+          "steps": [
+            {
+              "lead": "Pulse Obtener una dirección de depósito",
+              "rest": " bajo la red que usará quien envía."
+            },
+            {
+              "lead": "Copie la dirección y envíe solo esa moneda por esa red.",
+              "rest": " Cualquier otra cosa enviada a ella puede perderse para siempre."
+            },
+            {
+              "lead": "Espere a que se acredite el depósito.",
+              "rest": " Hasta entonces dice Esperando confirmación y no está en su saldo."
+            }
+          ]
+        },
+        {
+          "key": "withdraw-to-another-address",
+          "question": "Retirar a otra dirección",
+          "answer": "Pulse Retirar y elija la red que usa quien recibe.",
+          "steps": [
+            {
+              "lead": "Pulse Retirar",
+              "rest": " y elija la red que usa quien recibe."
+            },
+            {
+              "lead": "Ingrese la dirección y el monto.",
+              "rest": " Compruebe la dirección con quien recibe."
+            },
+            {
+              "lead": "Revise la comisión y el saldo después, y pulse Retirar.",
+              "rest": " Si dice En proceso, se está confirmando: consulte su estado, no inicie otro."
+            }
+          ]
+        },
+        {
+          "key": "convert-to-naira-or-dollars",
+          "question": "Convertir a naira o a dólares",
+          "answer": "Pulse Convertir y elija la billetera del otro lado.",
+          "steps": [
+            {
+              "lead": "Pulse Convertir",
+              "rest": " y elija la billetera del otro lado."
+            },
+            {
+              "lead": "Ingrese el monto que vende.",
+              "rest": " La tasa y lo que recibe aparecen a continuación."
+            },
+            {
+              "lead": "Pulse Convertir antes de que caduque la tasa.",
+              "rest": " Si caducó, primero se muestra una tasa nueva."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "stablecoin-deposit-not-credited",
+          "symptom": "Un depósito no ha llegado a mi saldo",
+          "cause": "Un depósito que aparece Esperando confirmación llegó a la red pero aún no se acredita, así que no está en su saldo. Además, quien envía y quien recibe deben usar la misma red.",
+          "steps": [
+            {
+              "lead": "Espere",
+              "rest": "a que la red confirme.",
+              "see": "El depósito se acredita."
+            },
+            {
+              "lead": "Compruebe la red",
+              "rest": "con quien envía.",
+              "see": "Quien envía usó la red de su dirección de depósito."
+            }
+          ],
+          "words": [
+            "usdt no aparece",
+            "depósito de usdc faltante",
+            "red equivocada",
+            "esperando confirmación"
+          ]
+        },
+        {
+          "key": "stablecoin-not-enabled",
+          "symptom": "Stablecoin aparece Aún no habilitado",
+          "cause": "Su organización podrá usar las billeteras de stablecoins solo cuando se activen para ella.",
+          "steps": [
+            {
+              "lead": "Pida a quien administra la configuración de su organización",
+              "rest": "que la active.",
+              "see": "La billetera muestra su dirección de depósito."
+            }
+          ],
+          "words": [
+            "usdt no disponible",
+            "stablecoin desactivada",
+            "billetera cripto desactivada"
+          ]
+        }
+      ]
+    }
+  ]
+}

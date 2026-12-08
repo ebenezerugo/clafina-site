@@ -1,0 +1,96 @@
+{
+  "kind": "doc",
+  "sources": [
+    "docs/product-source/POINT_OF_SALE.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/LIVE_UPDATES.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/MOBILE.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages",
+    "docs/product-facts.md#product-pos--point-of-sale"
+  ],
+  "meta": {
+    "title": "Zuverlässigkeit · Clafina",
+    "description": "Kassen, die offline weiterverkaufen, Datensätze, die zwischen Schritten nie verloren gehen, aus der Quelle neu aufgebaute Kopien und Bildschirme, die den Stand zeigen."
+  },
+  "hero": {
+    "eyebrow": "Vertrauen",
+    "title": "Gebaut, um weiterzulaufen.",
+    "lede": "Das Internet fällt aus, ein Smartphone verliert das Netz, ein verbundener Dienst antwortet nicht mehr. Clafina ist so gebaut, dass die Arbeit dann weitergeht und nichts verloren geht."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "offline-tills",
+      "heading": "Kassen, die offline verkaufen",
+      "paragraphs": [
+        "Eine Clafina-Kasse schreibt jeden Verkauf zuerst in ihr eigenes Journal und sendet ihn dann. Online und offline verkaufen ist derselbe Weg; offline ist die Warteschlange nur länger. Die Browser-Kasse öffnet sich ganz ohne Netz.",
+        "Verkäufe werden in der Reihenfolge ihres Alters gesendet und wiederholt, bis Clafina den Empfang bestätigt. Die Kasse löscht nichts, dessen Ankunft ihr nicht bestätigt wurde, und jeder Verkauf wird einmal verbucht, wie oft er auch gesendet wird.",
+        "Sie legen fest, wie weit eine Kasse allein gehen darf: welche Produkte sie offline verkaufen darf und wie viele, wie lange sie offline bleiben darf, den Wert pro Schicht und welche Zahlungsarten. Die Kasse prüft das, bevor dem Kunden etwas berechnet wird, nicht danach."
+      ],
+      "list": [
+        "Bestand, den Sie für eine Kasse zurücklegen, kann weder vom Shop noch von einer anderen Kasse verkauft werden.",
+        "Haben zwei Kassen offline das letzte Stück verkauft, bleiben beide Verkäufe bestehen, und Clafina markiert den Fall, mit Angabe, wo der Artikel sonst noch auf Lager ist.",
+        "Alles, was eine Person braucht, etwa ein geänderter Preis, wartet als Synchronisierungsproblem, bis jemand es klärt."
+      ]
+    },
+    {
+      "id": "phone",
+      "heading": "Smartphones und die Produktionshalle",
+      "paragraphs": [
+        "Die Smartphone-App behält manche Arbeit, wenn das Netz weg ist, und sendet sie später. Freigaben und alles, was Geld bewegt, warten auf eine Verbindung, damit nichts zweimal freigegeben oder auf Basis alter Zahlen bezahlt wird.",
+        "Der Bildschirm in der Produktion und die Anlagenprüfungen vor Ort arbeiten ebenfalls offline weiter und holen nach, sobald sie wieder verbunden sind."
+      ]
+    },
+    {
+      "id": "nothing-lost",
+      "heading": "Nichts geht zwischen zwei Schritten verloren",
+      "paragraphs": [
+        "Wenn Sie etwas speichern, werden der Datensatz, sein Eintrag im Prüfpfad und die Meldung über die Änderung gemeinsam geschrieben oder gar nicht. Eine fehlgeschlagene Änderung meldet einem anderen Teil von Clafina also nie, dass sie stattgefunden hat.",
+        "Ein Dokument, das nicht sofort in die Buchhaltung verbucht werden kann, wartet in einem Rückstau und wird erneut versucht. Ein Webhook, auf den Ihr System nicht antwortet, wird wiederholt, und eine Verbindung zu einem anderen Dienst, die nicht mehr funktioniert, wird als fehlerhaft markiert, mit dem Grund."
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "Datensicherung und Wiederherstellung",
+      "paragraphs": [
+        "Was Sie speichern, ist die Quelle. Die schnellen Kopien, aus denen Ihre Bildschirme lesen, werden daraus neu aufgebaut, und die Ereignisse dazwischen werden lange genug aufbewahrt, um sie erneut abzuspielen. Geht eine Kopie verloren, wird sie neu aufgebaut, nicht geschätzt.",
+        "Auch Ihre Zahlen lassen sich gegen die Quelle prüfen: Dashboards zeigen, ob sie mit der Buchhaltung übereinstimmen, und der Prüfpfad der Finanzen lässt sich auf Lücken prüfen.",
+        {
+          "text": "Geschäftliche E-Mail wird verschlüsselt und mehrmals am Tag an einem getrennten Ort gesichert. Ein ganzer Mailserver oder ein einzelnes Postfach lässt sich wiederherstellen, und Mails, die während eines Ausfalls eintreffen, warten und werden danach zugestellt.",
+          "prelaunch": "product-email"
+        }
+      ]
+    },
+    {
+      "id": "live-status",
+      "heading": "Sehen, wo die Dinge stehen",
+      "paragraphs": [
+        "Die Bildschirme von Clafina aktualisieren sich, während etwas passiert, über eine Live-Verbindung, ohne Neuladen. Bricht die Verbindung ab, holt der Bildschirm nach, sobald sie zurück ist.",
+        "Jeder Teil zeigt seinen eigenen Zustand. Eine Kasse zeigt, was sie noch sendet, und etwaige Probleme. Die Seite „Integrationen“ zeigt jede Verbindung als verbunden oder fehlerhaft, mit dem Grund. Ein Webhook-Endpunkt, der immer wieder fehlschlägt, wird pausiert und sagt das, und die Statusseite eines Onlineshops zeigt, wie weit sein Feed zurückliegt."
+      ]
+    },
+    {
+      "id": "availability",
+      "heading": "Verfügbarkeit",
+      "paragraphs": [
+        "Wir veröffentlichen hier erst dann eine Verfügbarkeitszahl, wenn wir dafür einstehen können.",
+        {
+          "text": "Clafina ist zu 99,9 % der Zeit verfügbar.",
+          "claim": "claims.uptime"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Funktioniert etwas nicht?",
+    "body": "Sagen Sie unserem Support-Team, was Sie sehen und wann es angefangen hat. Im Hilfecenter finden Sie Antworten auf häufige Fragen.",
+    "email": "support",
+    "routes": ["help", "why-offline", "product-pos", "trust-security"]
+  }
+}

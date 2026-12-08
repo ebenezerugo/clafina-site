@@ -1,0 +1,1233 @@
+{
+  "kind": "help-use-cases",
+  "module": "assets",
+  "sources": [
+    "content/en/help/guides/assets.json (the articles for categories, places, register, import, assignment, transfers, maintenance, schedules, damage, warranties, put into service, depreciation, valuations, insurance, counts, returns, losses, disposals, construction, fleet)",
+    "commerce-web src/app/features/assets/presentation: bundles, budgets, replacement-plan, predictions, anomalies, telemetry-devices, utilisation, ask, documents, photo-checks, statuses, classes, reinstatements, floor-findings, assets-overview components"
+  ],
+  "story": {
+    "question": "Why you go use Assets?",
+    "title": "Know wetin you get, who get am, wia e dey, di state wey e dey and wetin e worth",
+    "rule": "Wetin business get suppose dey written down one time, wit name beside each item, or e go lost, nobody go maintain am, or dem go count am wrong for di books.",
+    "why": "Assets na one register for evritin wey di business get and dey keep: vehicles, machines, computers, tools, furniture. Each asset get holder (di pesin or place wey get am), place, status, maintenance, and book value (wetin e worth for your accounts afta depreciation, wey dey share im cost over im useful life). Di register dey follow am from di day e enter service till di day e comot.",
+    "steps": [
+      "You set up categories and classes, wey hold di useful life and depreciation method wey new asset go start from, and di places wia you dey keep assets.",
+      "You register assets one by one or from file, and print tag wit code wey anybody fit scan.",
+      "You assign each asset to pesin or place, move am wen e need, and ask for maintenance wen e need care.",
+      "Every month, depreciation run dey reduce di value of each asset and post one entry to di ledger. Counts dey check say assets dey wia di register tok.",
+      "Wen asset comot, disposal, loss or return dey record am and post di gain or loss."
+    ],
+    "forYou": {
+      "any": "{name} fit answer who get each asset, wia e dey, weda insurance cover am and wetin e worth, across {places}.",
+      "retail": "Tills, scanners, shelving, delivery vans and shop fittings dey stay for one list wit di pipo wey hold dem, so if scanner lost, you go notice.",
+      "wholesale": "Forklifts, trucks and racking get maintenance schedules by hours or kilometres, so dem go do maintenance bifor anytin break down.",
+      "restaurant": "You dey track ovens, fridges and furniture by kitchen or branch. Warranties and service contracts dey one place.",
+      "hotel": "You dey track furniture, appliances and vehicles by room, floor and building, and you dey count dem on schedule.",
+      "construction": "Machines, vehicles and tools dey move between sites. Assign each one to project and ask to move am wen e go anoda one.",
+      "healthcare": "You dey track equipment by room, wit im service contract, warranty and maintenance jobs.",
+      "services": "Laptops, phones and tools dey go to staff and you dey collect dem back wen dem leave.",
+      "manufacturing": "Machines, moulds and tools get maintenance schedules, meters and warranties. Spares wey dem use for repair dey come from stock at wetin dem cost.",
+      "farming": "You dey track tractors, pumps and trailers wit fuel, meters and service dates.",
+      "education": "You dey count computers, lab equipment and furniture by room, wit keeper for each one.",
+      "property": "You dey track lifts, generators and plant for each building by place, wit service contracts and insurance.",
+      "events": "Staging, sound and lighting dey move between venues, wit check-out and check-in by pesin."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Register every vehicle and machine wit serial number and tag wey you print, so dat you fit count di register by scan",
+        "example": "Logistics firm · Lagos"
+      },
+      {
+        "for": "services",
+        "text": "Give laptop and phone to new staff for one step and collect dem back wen dem leave",
+        "example": "Consultancy · Nairobi"
+      },
+      {
+        "for": "construction",
+        "text": "Move generator from one site go anoda one and make di site wey receive am confirm am",
+        "example": "Contractor · Johannesburg"
+      },
+      {
+        "for": "hotel",
+        "text": "Count di furniture and appliances for each floor every quarter and settle di differences",
+        "example": "Hotel · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/assets/register",
+      "question": "Why you go keep asset register?",
+      "title": "One list of evritin wey you get, wit who get am and wetin e worth",
+      "rule": "If you no write am down wit identity, nobody fit find am, maintain am, insure am or account for am.",
+      "why": "Di register dey hold each asset wit im category, serial number, barcode or tag, manufacturer and model, place, owner type, cost, life and status. Two assets no fit use di same identifier. You dey register one by one or import file, and print tag wit QR code wey dey open di page of di asset. Di tag no carry anytin about moni or pipo. Asset wey be one unit of product dey keep im product and serial number.",
+      "steps": [
+        "Press Register asset and tok which product e be, if e dey your catalogue, den im name and category. Life, method and residual value go fill from di class or di category.",
+        "Add how you take know am: serial number, barcode, RFID or NFC tag, manufacturer and model.",
+        "Add wia e dey, how you take own am and how much e cost, den press Register asset. E go get di next asset number.",
+        "Choose Show tag from im Actions and print am, or import plenty from CSV or Excel file and check every row bifor anytin save."
+      ],
+      "forYou": {
+        "any": "Assign, collect back, move, report damage or ask for maintenance from di Actions of di asset. Every assignment dey stay for im history.",
+        "retail": "Register each till, scanner and van, and assign am to di branch wey get am.",
+        "services": "Assign laptops to staff and see for one list who dey hold wetin.",
+        "construction": "Assign equipment to project or site, and see wia each machine dey."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Import 300 assets from spreadsheet and fix di rows wey di check list as wrong",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Print tag for each laptop and scan am for di yearly count",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Assign excavator to project wit di date wey you dey expect am back",
+          "example": "Contractor · Kigali"
+        },
+        {
+          "for": "retail",
+          "text": "Filter by product to see every till of one model",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/places",
+      "question": "Why you go add places?",
+      "title": "Build tree of buildings, floors and rooms under each location",
+      "rule": "E easy to find asset wen you know which room or yard e dey, no be only which city.",
+      "why": "Place dey under one of your locations. E fit be building, floor, room, warehouse, yard or site, and one place fit dey inside anoda one: shelf inside room. If you move one place, evritin wey dey under am go move wit am. Once notin dey stand for one place again, dem dey retire am. Dem no dey delete am.",
+      "steps": [
+        "Press New place and choose im location.",
+        "Give am name and tok wetin e be: building, floor, room, warehouse, yard or site.",
+        "Choose Add place within to put room inside floor.",
+        "Use dese places wen you dey register, move and count assets."
+      ],
+      "forYou": {
+        "any": "You fit plan count for one place, so each team go count only dia own room.",
+        "hotel": "Make floor, den each room, so dat you go find furniture and appliances by room.",
+        "education": "Make blocks, classrooms and labs, and count equipment by room.",
+        "construction": "Make each site and yard one place so dat you go find machines by wia dem dey work."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Make building wit three floors and store room for each one",
+          "example": "Office · Lagos"
+        },
+        {
+          "for": "hotel",
+          "text": "Add every room as place inside im floor and register di appliances wey dey dia",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Add plant yard and two sites as places and move crane between dem",
+          "example": "Contractor · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/bundles",
+      "question": "Wetin be bundle?",
+      "title": "Give set of assets togeda, for one step",
+      "rule": "Dem dey give pipo laptop, screen and dock togeda, so dem suppose track dem and collect dem back togeda.",
+      "why": "Bundle na set of assets wey dem dey give out togeda, like workstation package. You make bundle, add di assets wey go togeda, and assign di whole bundle for one step wit Assign di whole bundle.",
+      "steps": [
+        "Press New bundle and give am name and description.",
+        "Add di assets wey go togeda.",
+        "Assign di whole bundle from di Actions of di asset to pesin or place.",
+        "Collect am back as one wen dem don finish."
+      ],
+      "forYou": {
+        "any": "One action dey hand over di set and record am against each asset.",
+        "services": "Make new-starter bundle of laptop, phone and charger.",
+        "education": "Make lab station bundle of computer, screen and headset."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Assign workstation bundle to new staff for one step",
+          "example": "Consultancy · Johannesburg"
+        },
+        {
+          "for": "education",
+          "text": "Give teacher laptop and projector as one bundle",
+          "example": "School · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Retire bundle wey dem no dey use again and keep im history",
+          "example": "Distributor · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/transfers",
+      "question": "How transfers dey work?",
+      "title": "Ask to move asset, make dem approve am, send am, and receive am for di oda end",
+      "rule": "Asset wey dey road no belong to anybody unless dem record di move for both ends.",
+      "why": "Transfer na request to move asset go anoda place. If approval policy dey, e go wait for approver. Once e get approval, you send am, and somebody for di destination go receive am. Di place of di asset dey change wen dem receive am. You fit cancel move bifor e comot. If your settings dey move assets for one step, di asset go move as e get approval.",
+      "steps": [
+        "Press Ask to move asset and tok wia e dey go and why.",
+        "Wait for approval wia your policy ask for am.",
+        "Choose Send am, den Receive am for di oda end. Na only pesin wey dey di destination fit receive am.",
+        "Di place of di asset dey change wen dem receive am."
+      ],
+      "forYou": {
+        "any": "You know wia asset dey, even wen e dey road.",
+        "construction": "Use am wen machine dey go from one site to di next one.",
+        "retail": "Use am wen equipment dey go from one branch to anoda."
+      },
+      "scenarios": [
+        {
+          "for": "construction",
+          "text": "Send compressor go new site and make di foreman receive am",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Move spare printer from head office go one branch",
+          "example": "Retail chain · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancel move bifor e comot wen di plan change",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/fleet",
+      "question": "Wetin dey inside Fleet?",
+      "title": "Keep di papers, fuel and trips of each vehicle wit di asset",
+      "rule": "Vehicle wey im licence or roadworthiness paper don expire na risk for di driver and di business.",
+      "why": "Vehicle na asset wit registration, fuel type, tank, load, seats, di driver wey dey usually drive am and di dates wey im roadworthiness and licence go expire. You dey record fuel wit litres, cost and odometer. Clafina dey calculate kilometres per litre between full tanks. You fit connect tracker so dat im trips and position go show for di vehicle. Fleet dey show papers wey don expire or go expire soon.",
+      "steps": [
+        "Press Add vehicle, or Make am vehicle for di page of one asset.",
+        "Give im registration, fuel type, tank, load, seats, di driver wey dey usually drive am and di expiry dates.",
+        "Press Record fuel for each fill, wit litres, cost, odometer and weda you fill di tank.",
+        "Press Connect tracker wit im id for di provider and di meter wey e dey feed."
+      ],
+      "forYou": {
+        "any": "You dey see papers wey go due bifor dem expire, and di fuel wey each vehicle dey use.",
+        "wholesale": "You fit put trucks for maintenance schedule by kilometres.",
+        "farming": "You dey track tractors and pickups by fuel and hours.",
+        "construction": "You dey track trucks and plant wit fuel and papers, and assign dem to projects."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Find di three trucks wey dia licence go expire dis month",
+          "example": "Distributor · Onitsha"
+        },
+        {
+          "for": "any",
+          "text": "Record fuel for each fill and see which vehicle dey use di most per kilometre",
+          "example": "Courier · Nairobi"
+        },
+        {
+          "for": "farming",
+          "text": "Connect tracker to pickup and see im trips",
+          "example": "Farm · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/assets/telemetry",
+      "question": "Wetin be trackers and sensors?",
+      "title": "Connect device to asset and feed im meter",
+      "rule": "Readings wey dey come by demsef dey more reliable than readings wey somebody must remember to type.",
+      "why": "Dis one dey list di devices wey connect to assets: wetin each one dey on, which meter e dey feed and wetin e tok last. Di gateway of your organisation dey sign in as service account and post wetin di devices tok. Device wey dem no dey use again, dem dey retire am. Dem no dey delete am. Im readings fit make maintenance schedule due, and di scan wey dey run every night dey flag tracker wey don quiet.",
+      "steps": [
+        "Connect tracker to vehicle or sensor to machine, and name di meter wey e dey feed.",
+        "Di gateway dey post wetin di device tok.",
+        "See for here wen each device tok last. Filter by connected or retired.",
+        "Retire am wen dem no dey use am again."
+      ],
+      "forYou": {
+        "any": "Meters dey up to date witout data entry, so maintenance by meter dey due on time.",
+        "wholesale": "Tracker for truck dey feed kilometres enter im service schedule.",
+        "manufacturing": "Sensor for machine fit feed im running hours."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Feed di kilometres of one truck from im tracker so dat im service go due by distance",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Connect hours sensor to press and see im last reading",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Retire tracker afta dem sell di vehicle",
+          "example": "Courier · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/work-orders",
+      "question": "How maintenance jobs dey work?",
+      "title": "Open repair or maintenance job, follow am till e finish, and record wetin e cost",
+      "rule": "Repair wey no get record, you go pay for am two times: one time to do am and one time to find out wetin dem do.",
+      "why": "Maintenance job na request to repair or take care of asset. You tok wetin dem need, im priority and wen dem need am by. You assign your own technician or provider from outside and schedule am. Di asset dey show as under maintenance while dem dey work on am. You add hours and parts: part from stock dey comot at wetin e cost. Wen you complete am, di status of di asset go return to wetin e be bifor. Your organisation fit ask make dem verify di work and close am.",
+      "steps": [
+        "Press Ask for maintenance, from dis page or from di Actions of di asset, and tok wetin dem need and im priority. Emergency dey get approval as dem open am.",
+        "Press Assign am and choose technician or provider. Schedule am dey give am day.",
+        "Press Start di work, den Add hours and Add part as di work dey go.",
+        "Press Complete am wit wetin dem do and di condition of di asset. Den Verify am and Close am wia your organisation ask for am."
+      ],
+      "forYou": {
+        "any": "Account for di work dey decide weda di work wey finish na expense or dem go add am to di asset as overhaul, wit di months of life wey e add.",
+        "wholesale": "Dem dey record truck and forklift repairs wit hours and parts, so you know wetin each one dey cost to keep am running.",
+        "healthcare": "Dem dey record equipment servicing wit di technician and di condition afta.",
+        "manufacturing": "Replace component dey change one part wey be asset on im own, and e dey keep di history of both."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Open emergency job for generator wey don fail and assign provider from outside",
+          "example": "Hotel · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Add hours and part from stock to truck repair and see im cost",
+          "example": "Distributor · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Record overhaul wey add 12 months to di life of one press",
+          "example": "Plastics factory · Mombasa"
+        },
+        {
+          "for": "healthcare",
+          "text": "Complete servicing job and set di condition of di asset afta",
+          "example": "Clinic · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/maintenance/schedules",
+      "question": "Why you go set maintenance schedules?",
+      "title": "Open maintenance by date or by use, bifor sometin break",
+      "rule": "Regular maintenance dey cost less than breakdown.",
+      "why": "Schedule dey open maintenance job every so many days, or every so many running hours or kilometres for meter. You tok wetin dem go do, how many days bifor dem go open di work, im priority and wen dem do am last. Jobs wey due by date dey open every morning. Reading wey make meter schedule due go open im job. Wen you complete di job, di schedule go move on. You fit pause, resume or end schedule.",
+      "steps": [
+        "Open di asset and press New schedule for im maintenance tab.",
+        "Choose By date or By meter and tok wetin dem go do.",
+        "Set how many days bifor dem go open di work, im priority and wen dem do am last.",
+        "Record meter readings wit Record meter reading. Open di work now dey open job bifor im date."
+      ],
+      "forYou": {
+        "any": "For meter schedule, Clafina dey calculate di day wey e go due from di readings of di last 30 days.",
+        "wholesale": "Service trucks every 10,000 kilometres, no be by calendar.",
+        "manufacturing": "Service machines by running hours.",
+        "property": "Service lifts and generators by date."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Open service every 10,000 kilometres for each truck",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Open yearly service job for each lift 30 days bifor",
+          "example": "Property manager · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Service press every 500 running hours and record readings every day",
+          "example": "Plastics factory · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/damage",
+      "question": "How damage report dey work?",
+      "title": "Tok wetin dey wrong wit asset, and decide wetin dem go do",
+      "rule": "Damage wey nobody report dey get worse and nobody go ever claim am.",
+      "why": "Anybody wey fit see asset fit report damage and tok how serious e be. High and critical damage fit mark di asset and open repair job, depending on your settings. For here you fit open work order to repair am, mark am resolved, or dismiss am. Wen di repair job finish, di report go resolve.",
+      "steps": [
+        "Choose Report damage from di Actions of di asset and tok wetin dey wrong and how serious e be.",
+        "Press Report di damage.",
+        "Handle am for Damage: open work order, Mark resolved, or Dismiss am.",
+        "Wen di repair job finish, di report go resolve."
+      ],
+      "forYou": {
+        "any": "Staff no need maintenance access to tok say sometin don spoil.",
+        "hotel": "Housekeeping fit report furniture and appliances wey spoil, room by room.",
+        "education": "Teachers fit report equipment wey spoil for classroom."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Report headboard wey crack for one room and open repair job",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Report projector wey spoil and see di repair job open by imsef",
+          "example": "School · Kigali"
+        },
+        {
+          "for": "any",
+          "text": "Dismiss report wey dem make by mistake wit note",
+          "example": "Office · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/assets/warranties",
+      "question": "Why you go track warranties?",
+      "title": "See wetin dey under warranty and wetin wan end",
+      "rule": "Warranty na moni wey you fit claim, only if you know say e dey and e neva expire.",
+      "why": "Warranty dey record di provider, wetin e cover and di dates, for one asset. Dis page dey show wia each one reach, and you fit filter di ones wey go end inside 30 or 90 days. Reminders for warranties wey dey end dey come from your notification rules, thirty days bifor by default.",
+      "steps": [
+        "Choose Add warranty from di Actions of di asset. Give di provider, wetin e cover and di dates.",
+        "Press Add di warranty.",
+        "Open Warranties to see wia each one reach.",
+        "Filter by di ones wey go end inside 30 or 90 days."
+      ],
+      "forYou": {
+        "any": "You go know say warranty dey end on time to claim for defect.",
+        "retail": "Check equipment for one branch bifor you pay for repair.",
+        "healthcare": "Track equipment warranties beside service contracts."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Filter for warranties wey go end inside 30 days and claim any open defects first",
+          "example": "Clinic · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Check weda freezer wey spoil still dey under warranty bifor you pay for di repair",
+          "example": "Supermarket · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Add two-year warranty to laptop di day wey you receive am",
+          "example": "Agency · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/contracts",
+      "question": "How service contracts dey work?",
+      "title": "Record who dey service wetin, and wen di contract go end",
+      "rule": "Service contract worth only wetin e cover, so you need to know which assets dey on am.",
+      "why": "Service contract na agreement wit provider to service assets. You press New contract, den open am and add di assets wey e cover. Reminders for contracts wey dey end dey come from your notification rules.",
+      "steps": [
+        "Press New contract for Service contracts.",
+        "Open am and add di assets wey e cover.",
+        "Watch for contracts wey dey end on time to renew dem.",
+        "Look di page of one asset to see wetin cover am."
+      ],
+      "forYou": {
+        "any": "You dey see at once weda asset dey under contract bifor you open repair.",
+        "healthcare": "Equipment servicing contracts fit cover plenty assets for one room.",
+        "property": "Lifts, generators and air conditioning dey on contracts wey you fit renew on time."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Add all di lifts for one building to one service contract",
+          "example": "Property manager · Lagos"
+        },
+        {
+          "for": "healthcare",
+          "text": "Check weda contract cover X-ray machine bifor you order repair",
+          "example": "Clinic · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Renew contract bifor im end date afta di reminder",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/construction",
+      "question": "Wetin be Under construction?",
+      "title": "Collect di cost of asset wey you dey build, den commission am",
+      "rule": "Asset wey you build get cost wey spread across plenty bills and stock issues. You need all of am.",
+      "why": "Asset under construction dey gather di stock, supplier bills and work wey enter am. Stock wey you issue to am dey go at wetin e cost. Supplier bill wey don post dey move im amount from purchases enter di asset. You fit add component wia one part suppose get im own life. E no dey ever depreciate bifor dem commission am. Maintenance jobs on am and wetin production order make for am dey enter im cost.",
+      "steps": [
+        "Press Begin asset and tok wetin dem dey build, im category and wia.",
+        "Press Issue stock to am for materials wey e dey use.",
+        "Press Collect supplier bill for bill wey don post wey belong to am, and Add component for each part wey get im own life.",
+        "Press Commission am wit di day wey e go enter service."
+      ],
+      "forYou": {
+        "any": "Di final cost include evritin wey enter am, so im depreciation dey correct from di first day.",
+        "construction": "Use am for building, yard or plant wey you build for yoursef.",
+        "manufacturing": "Use am for machine or line wey you build yoursef, wit production orders wey dey make parts for am.",
+        "property": "Use am for renovation or fit-out wey you capitalise."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Collect cement, bills and labour into site office wey you dey build for yoursef, den commission am",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Build packing line, collect di supplier bills and commission am di day wey e start",
+          "example": "Food processor · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Collect di cost of fit-out and add im lift as component wit im own life",
+          "example": "Property owner · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/assets/acquisition",
+      "question": "How I go put goods into service?",
+      "title": "Turn goods wey you receive or stock into assets at wetin dem cost",
+      "rule": "Wetin you buy to use must dey di books as asset, no be as stock or expense.",
+      "why": "Put into service dey list goods wey you receive wey you neva put into service. For each line you tok how many units, and row go show for each one: im serial number, tag, place, custodian and condition. Each unit go turn asset wit im share of di cost, and di cost go move enter fixed assets for di books. You fit put three out of ten into service and leave seven for stock. Asset wey cost less than your capitalisation threshold na expense: you go track am, but e no go ever depreciate.",
+      "steps": [
+        "Open Put into service and read di goods wey you receive wey you neva put into service.",
+        "Choose Put into service for di receipt line, or Put stock into service for goods wey dey shelf already.",
+        "Tok how many units, den fill di serial number, tag, place, custodian and condition of each unit.",
+        "Press Put into service."
+      ],
+      "forYou": {
+        "any": "Di page of one asset fit trace am back to im goods receipt, order, supplier and invoice.",
+        "retail": "Buy ten tills and put each one into service wit im branch.",
+        "services": "Buy laptops and put each one into service wit di pesin wey go get am.",
+        "manufacturing": "Buy machines and put dem into service by line."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Receive ten laptops and put each one into service wit di name of one pesin and serial number",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Put three out of ten chairs wey you receive into service and leave seven for stock",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Put new scanners into service for three branches at once",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/depreciation",
+      "question": "Wetin depreciation dey do?",
+      "title": "Calculate di value wey each asset lose dis month and post one entry",
+      "rule": "Equipment dey wear out. Your books suppose show say e dey lose value over im life.",
+      "why": "Depreciation dey share di cost of one asset over im useful life. One run dey calculate di loss of each asset for one month: im value bifor, di amount and im value afta, as draft wit one line for each asset. Pesin wey no be di one wey make di run dey review am wia your settings ask for am. Posting dey make one balanced entry wit di date of di last day of di month and e dey reduce di value of each asset. Months dey run for order.",
+      "steps": [
+        "Press Make run, choose di month and press Make di run.",
+        "Wait as Clafina dey calculate am. E go turn draft wit one line for each asset.",
+        "Press Review am.",
+        "Press Post to di ledger."
+      ],
+      "forYou": {
+        "any": "If assets change afta dem make di run, Clafina go refuse am. Press Cancel di run and make am again. Your settings fit make di run every month by imsef.",
+        "manufacturing": "Machines dey follow di method and life of dia class, so Clafina dey calculate each line by di same rules.",
+        "services": "Laptops and phones dey lose value for di same run wit di rest."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Make di run for di month, review am and post one entry",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancel run afta new asset register and make am again",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Review draft wia one line big pass di oda ones well well and find di asset wey dem revalue",
+          "example": "Plastics factory · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/valuations",
+      "question": "Wetin be valuation?",
+      "title": "Record say asset worth more or less than wetin di books tok",
+      "rule": "If asset worth less than wetin your books tok, or more, di books suppose tok am, once somebody don approve am.",
+      "why": "Valuation dey record new worth for asset. Di kain fit be revaluation, impairment or adjustment, wit di reason. If approval policy dey, e go wait for approver. Once e get approval, di difference go post. From di next month, Clafina go calculate depreciation from di new value.",
+      "steps": [
+        "Press Revalue or impair asset, or use di value tab of di asset.",
+        "Choose di kain, give im new worth and why. You fit format di reason and mention colleague.",
+        "Press Ask for di valuation.",
+        "Di approver go approve am, or e go get approval at once wia policy no dey, and e go post."
+      ],
+      "forYou": {
+        "any": "Di reason dey stay wit di valuation, so anybody fit see why di figure move.",
+        "property": "Record revaluation of building.",
+        "manufacturing": "Record impairment for machine wey dem no dey use again."
+      },
+      "scenarios": [
+        {
+          "for": "property",
+          "text": "Raise di value of building afta independent valuation and post di difference",
+          "example": "Property owner · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Impair machine wey fire damage and post di loss",
+          "example": "Factory · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Adjust value wey dem find say e wrong afta count",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/insurance",
+      "question": "How asset insurance dey work?",
+      "title": "Record policy, put assets on am, and follow claim till dem settle am",
+      "rule": "Loss wey no get insurance dey come from your own pocket. Claim wey no get records dey slow.",
+      "why": "Policy dey record di insurer, policy number, cover, premium, dates and excess. You put each asset wey e cover on am. Claim dey start wit wetin happen and how much, and e dey move thru submitted, in review, approved, settled and closed. You add di claim number of di insurer by review and di payment for settlement. Di moni from claim wey dem don settle dey record as receipt for Moni. Reminder dey go out thirty days bifor policy expire.",
+      "steps": [
+        "Press Record policy and give im details.",
+        "Open di policy and press Put asset on dis policy for each asset wey e cover.",
+        "Press Begin claim wen sometin happen, wit wetin happen and how much.",
+        "Press Move am on as e dey go."
+      ],
+      "forYou": {
+        "any": "Asset wey lost or dem steal fit note insurance claim, so di paperwork dey one place.",
+        "wholesale": "Put vehicles and stock-handling equipment for policy and claim for accident damage.",
+        "property": "Put lifts, generators and fittings for building policy."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Put all di trucks for fleet policy and start claim afta accident",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Record building policy wit im excess and expiry date",
+          "example": "Property manager · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Move claim to settled and record di payment",
+          "example": "Agency · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/budgets",
+      "question": "Why you go set capital budgets?",
+      "title": "Decide wetin you fit spend on new assets every year, by category",
+      "rule": "If you no set limit for wetin you dey spend on equipment, you go only find out afta di moni don finish.",
+      "why": "Capital budget na wetin you fit spend on new assets for one year, by category. Dis page dey put am beside wetin you don acquire, wetin remain, di share wey you don use, wetin e go cost to replace assets wey dey reach di end of dia life, and di budget of finance. Choose di year and press Set budget.",
+      "steps": [
+        "Choose di year.",
+        "Press Set budget and give amount for one category.",
+        "Read di table: Budget, Acquired, Remaining, Used, To replace and Finance budget.",
+        "Come back to am as assets dey enter service."
+      ],
+      "forYou": {
+        "any": "You dey see how much of di equipment budget you don use, and wetin to replace di oldest assets go add.",
+        "wholesale": "Budget for trucks and handling equipment by year.",
+        "healthcare": "Budget for equipment by category."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Set di IT equipment budget for next year and watch am fill as laptops dey enter service",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Compare di vehicles budget wit wetin e go cost to replace di oldest trucks",
+          "example": "Distributor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Check wetin remain for di furniture budget bifor office fit-out",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/replacement",
+      "question": "Wetin be di replacement plan?",
+      "title": "See which assets get di strongest case for replacement, and wetin e go cost",
+      "rule": "If you replace asset too late, e go cost you repairs and downtime. If you replace am too early, you waste moni.",
+      "why": "Clafina dey score each asset out of 100 on im age against im useful life, wetin e don cost to maintain am, di time wey e no dey work, condition, warranty and book value. Di ones wey reach or pass di threshold of your organisation, Clafina dey recommend dem. Di page dey show di reasons and di cost to replace dem, by year. You fit show every asset wey Clafina assess.",
+      "steps": [
+        "Open Replacement plan and read how many Clafina recommend.",
+        "Read di score of each asset and why.",
+        "Read wetin e go cost to replace dem: di ones wey don pass dia life first, den year by year.",
+        "Tick Show every asset assessed to see di rest."
+      ],
+      "forYou": {
+        "any": "Na guide wit reasons, no be final judgement. Na you go decide.",
+        "wholesale": "Find di trucks wey dey cost more to keep running than wetin dem worth.",
+        "manufacturing": "Find machines wey dey spend more time witout work than wen dem dey work."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Find di vans wey get high repair cost and plan dia replacement over two years",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Read di reasons behind di score of one asset bifor you approve purchase",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "See wetin e go cost to replace di oldest presses year by year",
+          "example": "Plastics factory · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/assets/verification",
+      "question": "How counts dey work?",
+      "title": "Check say assets dey wia di register tok, by hand or by scan",
+      "rule": "Register wey nobody dey check go dey shift from wetin dey ground.",
+      "why": "You dey plan count for location, place, category or class. Di assets wey di register expect for dia dey di list. You record wetin you find for each asset, or scan dia tags. If you find am wia e suppose dey, e don verify, and if you find am for anoda place, e don move. You mark di rest as missing, den handle each difference: correct di register, report am missing, report damage, or accept am. Di count go close only wen notin dey pending.",
+      "steps": [
+        "Press Plan count and choose wetin you wan count.",
+        "Press Start counting.",
+        "Record wetin you find, or scan di tags.",
+        "Press Mark di rest missing, handle each difference and close di count."
+      ],
+      "forYou": {
+        "any": "Wetin dem find from phone dey wait for Wetin dem find for floor. Accept dey correct di register; Keep am aside dey leave am as e be.",
+        "hotel": "Count each floor on im own.",
+        "education": "Count each classroom and lab.",
+        "retail": "Count each branch."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Count di furniture floor by floor for di first Monday of di quarter",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "education",
+          "text": "Scan every computer for one lab and mark di rest as missing",
+          "example": "School · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Count di equipment of each branch and report two scanners as missing",
+          "example": "Retail chain · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Close count afta you don handle every difference",
+          "example": "Office · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/assets/utilisation",
+      "question": "Wetin dis page dey show about how dem dey use assets?",
+      "title": "See how much dem use each asset for meter, and how much of di time e no dey work",
+      "rule": "Asset wey just dey sidon dey cost moni. Di one wey dem overuse dey wear out early.",
+      "why": "Dis page dey show wetin each asset wey get meter use over di last 30, 90 or 180 days, from im readings, and di share of di time wey e dey available. Di last reading and di time wey e no dey work dey show.",
+      "steps": [
+        "Choose di meter and di period.",
+        "Read di use, last reading and time wey each asset no dey work.",
+        "Record readings from di page of di asset if some dey miss.",
+        "Use wetin you find to decide wia to move, repair or retire."
+      ],
+      "forYou": {
+        "any": "Assets wey no get readings for dat meter no dey show, so record readings first.",
+        "wholesale": "Compare di kilometres for each truck.",
+        "construction": "Compare machine hours across sites."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Compare di kilometres wey each truck drive over 90 days and rotate di busiest ones",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Find excavator wey get few hours and move am go wia dem need am",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Find asset wey no dey work for half of di period and decide weda to keep am",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/floor",
+      "question": "Wetin be di tins wey dem find for floor?",
+      "title": "Review wetin di phone send from di floor",
+      "rule": "Nobody dey change di register quietly. Pipo wey dey count wit phone dey send wetin dem find, and somebody go accept am.",
+      "why": "Dis page na wetin di phone app send: confirmations, readings and damage reports. Confirmation wey no match di register dey wait for here make somebody accept am, wey go correct di register, or set am aside. Each one dey show di asset, wetin dem send, who send am and who decide.",
+      "steps": [
+        "Open Wetin dem find for floor and filter by status or kain.",
+        "Read wetin dem send against di register.",
+        "Choose Accept am to correct di register, or Keep am aside.",
+        "See who decide."
+      ],
+      "forYou": {
+        "any": "Di register dey change only wen pesin tok so.",
+        "hotel": "Housekeeping dey count rooms for phone and you go review di differences.",
+        "construction": "Site staff dey confirm machines and report readings."
+      },
+      "scenarios": [
+        {
+          "for": "hotel",
+          "text": "Accept say chair dey anoda room and make di register move am",
+          "example": "Hotel · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Set aside wetin dem send from di wrong site",
+          "example": "Contractor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Accept meter reading wey dem send from phone",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/returns",
+      "question": "How pipo wey dey leave dey return assets?",
+      "title": "List evritin wey pesin wey dey leave dey hold and collect each item back",
+      "rule": "Wen somebody leave, di business no suppose dey pursue dem for laptop.",
+      "why": "Checklist dey open by imsef wen dem mark staff wey dey hold assets as pesin wey dey leave under Pipo. You fit also open one by hand. Collect each asset back as e dey come. For di one wey no come back, report am as not returned, or choose Do not ask for am back, wit reason. Close di checklist once notin remain to come back.",
+      "steps": [
+        "Checklist dey open wen dem mark staff as pesin wey dey leave, or press Open checklist.",
+        "Press Take am back for each asset as e dey return.",
+        "Choose Not returned: report am, or Do not ask for am back, wit reason.",
+        "Press Close di checklist."
+      ],
+      "forYou": {
+        "any": "For di last day, you know wetin dem return and wetin dem no return.",
+        "services": "Collect back laptops, phones and access cards.",
+        "retail": "Collect back till keys and handhelds."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Collect back laptop, phone and charger and close di checklist",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Report laptop wey dem no return and make dem write am off",
+          "example": "Office · Lagos"
+        },
+        {
+          "for": "retail",
+          "text": "Collect back handheld scanner from cashier wey dey leave",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/losses",
+      "question": "How I go report asset wey lost?",
+      "title": "Mark asset as missing, record di investigation, and end am as found or written off",
+      "rule": "Loss need record: wen, wia, and wetin dem do.",
+      "why": "Report dey tok wen e happen, wia dem last see am and any police report number. You dey record di investigation as you dey learn more. You resolve am as found, or written off. Loss wey dem write off fit note insurance claim. Withdraw am dey take back report wey dem make by mistake.",
+      "steps": [
+        "Press Report asset lost or stolen and give di details.",
+        "Press Record di investigation as you dey learn more.",
+        "Press Resolve am and choose found or written off.",
+        "Press Resolve di report."
+      ],
+      "forYou": {
+        "any": "Asset wey dem write off dey comot from di register wit di loss for record.",
+        "wholesale": "Report forklift wey dem steal and note di claim."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Report laptop wey dem steal wit police report number",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "wholesale",
+          "text": "Resolve pallet jack wey miss as found for anoda warehouse",
+          "example": "Distributor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Withdraw report wey dem make on di wrong asset",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/reinstatements",
+      "question": "Wetin be reinstatement?",
+      "title": "Bring asset wey dem don retire back into service, wit approval",
+      "rule": "To bring sometin back suppose be decision, no be edit.",
+      "why": "Asset wey dem don retire, or di one wey dey wait for disposal, go come back into use only by reinstatement wey get approval. You ask from di value tab of di asset and dem go approve am. Asset wey dem don dispose or write off no dey come back. You fit cancel reinstatement.",
+      "steps": [
+        "Open di value tab of di asset and press Bring back into service.",
+        "Tok why and di status wey e go come back as.",
+        "Wait for di approver.",
+        "See every request for here."
+      ],
+      "forYou": {
+        "any": "Di reason and di decision dey stay wit di asset.",
+        "manufacturing": "Bring machine wey dem store back for busy season."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Bring press wey dem store back into service for big order",
+          "example": "Plastics factory · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Cancel reinstatement wey dem ask for di wrong asset",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "services",
+          "text": "Bring spare laptop back afta repair",
+          "example": "Agency · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/disposals",
+      "question": "How disposals dey work?",
+      "title": "Sell, scrap or give away asset, wit approval, and post di gain or loss",
+      "rule": "If you sell asset for less than im book value, na loss, and if more, na gain. Di books suppose show which one.",
+      "why": "Disposal dey record how and why asset comot: sale, scrap, donation, return and di rest, and how much you expect make e fetch. Di asset dey show as awaiting disposal. Dem fit record inspection first wia your settings ask for am. Once e get approval, you carry am out wit how much e fetch, and di gain or loss go post. You fit cancel disposal bifor dem carry am out.",
+      "steps": [
+        "Press Dispose of asset, or Dispose of am for di value tab of di asset.",
+        "Choose how and why, and tok how much you expect make e fetch.",
+        "Record di inspection if your settings ask for am.",
+        "Press Carry am out, wit how much e fetch."
+      ],
+      "forYou": {
+        "any": "You fit also put asset back to stock as Used, wit grade, so dat you go sell am again.",
+        "retail": "Sell old equipment and see di gain or loss.",
+        "wholesale": "Sell truck wey dem don retire and record how much e fetch."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Sell truck wey dem don retire for less than im book value and post di loss",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Scrap printer wey spoil and record say e no fetch anytin",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Put used drill back into stock as Used, grade B",
+          "example": "Contractor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/ask",
+      "question": "How Ask di register dey work?",
+      "title": "Ask question for words and get answer from your own register",
+      "rule": "No be everibodi know which report get di answer.",
+      "why": "You type question like which warranties go end inside di next 60 days. Di AI provider of your organisation dey only choose which question di register go answer. E no dey ever see your assets. Clafina dey find di answer as you, inside wetin you fit see. If provider no dey set up, administrator go choose one for Integrations.",
+      "steps": [
+        "Type question.",
+        "Read di answer.",
+        "Open Wetin di register find for di detail.",
+        "See which question di register answer."
+      ],
+      "forYou": {
+        "any": "You dey get answer inside your own permissions and locations.",
+        "healthcare": "Ask which equipment no get service contract."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ask which warranties go end inside di next 60 days",
+          "example": "Clinic · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Ask which assets dey miss",
+          "example": "Office · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ask how much dem budget for new assets and how much dem don spend",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/predictions",
+      "question": "Wetin predictions dey show?",
+      "title": "See which assets fit fail next, and wen jobs go due",
+      "rule": "To plan ahead for failure cheap pass to react afta.",
+      "why": "Predictions dey look wetin di register don hold already. E dey rank di assets wey fit fail next wit di reasons and wen di next failure fit happen, e dey show wen jobs by meter go due for di speed wey di meters dey move, and e dey show wetin e go cost to replace assets wey don old year by year against di capital budgets. Each one na rule of thumb wit im reasons: date to plan for, no be promise.",
+      "steps": [
+        "Read Likeliest to fail next, wit di reasons and di date wey dem expect.",
+        "Tick Show low risk too to see di rest.",
+        "Read wen jobs by meter go due.",
+        "Read di cost to replace assets wey don old, by year."
+      ],
+      "forYou": {
+        "any": "Date to plan for, no be promise.",
+        "wholesale": "Plan truck servicing bifor di busy season.",
+        "manufacturing": "Plan machine downtime bifor breakdown."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Service di trucks wey fit fail first bifor di busy season",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Plan downtime for press wey dey fail every 90 days or so",
+          "example": "Plastics factory · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "See wen jobs by meter go due next month",
+          "example": "Courier · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/anomalies",
+      "question": "Wetin be anomalies?",
+      "title": "See wetin di scan of every night find wey worth make you look",
+      "rule": "Problem wey you notice early cheap pass di one wey you notice late.",
+      "why": "Scan wey dey run every night dey find tins like asset wey dem move too many times, costs wey no follow pattern, count wey no agree, meter wey jump, tracker wey don quiet, or fuel wey pass wetin tank fit hold. Each finding dey stay until somebody dismiss am (di register correct) or resolve am (dem don do sometin). You fit scan now.",
+      "steps": [
+        "Open Anomalies and filter by status or kain.",
+        "Read wetin dem find, how serious e be and di detail.",
+        "Choose Record wetin dem do, or Keep am aside: di register correct.",
+        "Press Scan now to run di scan."
+      ],
+      "forYou": {
+        "any": "You dey see strange tins wey you for no look for.",
+        "wholesale": "Fuel fill wey big pass tank dey get flag.",
+        "construction": "Machine wey dem move many times dey get flag."
+      },
+      "scenarios": [
+        {
+          "for": "wholesale",
+          "text": "Check fuel fill wey get flag wey big pass wetin di tank fit hold",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Look machine wey dem move four times for one week",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "any",
+          "text": "Set aside finding afta you check say di register correct",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/documents",
+      "question": "Wetin be documents wey dem read?",
+      "title": "Make Clafina read invoice, warranty or insurance certificate enter fields",
+      "rule": "To type details from paper dey slow and e dey bring mistake.",
+      "why": "Di AI provider of your organisation dey read invoice, warranty or insurance certificate enter fields. Wetin e read na only proposal until somebody check am and accept am, or reject am. You paste di text of one document and see wetin e tok.",
+      "steps": [
+        "Paste di text of one document.",
+        "Read wetin e read.",
+        "Choose Review and accept, or Reject am.",
+        "Filter by status or kain."
+      ],
+      "forYou": {
+        "any": "Notin go save until pesin accept am.",
+        "healthcare": "Read equipment warranty certificate enter fields.",
+        "property": "Read insurance certificate enter policy."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Paste warranty and accept wetin e read",
+          "example": "Office · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Read insurance certificate and correct di end date bifor you accept am",
+          "example": "Property manager · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Reject document wey e read from di wrong supplier",
+          "example": "Distributor · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/photo-checks",
+      "question": "Wetin be photographs wey dem check?",
+      "title": "Check say count photograph dey usable and no be copy",
+      "rule": "Photograph wey dem take for count na proof only if e clear and e belong to dat asset.",
+      "why": "Di page dey check say picture big reach, e dey for focus, e no too dark and e no too bright, and e no be copy of one wey dem don send for anoda asset. Notin dey change for di asset. Photographs wey dem send from di floor dey get check as dem dey send dem, and di ones wey need second look dey di list.",
+      "steps": [
+        "Enter di asset number and choose di photograph.",
+        "Read di verdict.",
+        "If e match picture wey dem send for anoda asset, e go tell you which one.",
+        "Filter by verdict."
+      ],
+      "forYou": {
+        "any": "Reviewers dey look only pictures wey need second look.",
+        "hotel": "Check room photographs wey dem take for count."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Check photograph wey dem take for count and find say e match anoda asset",
+          "example": "Hotel · Accra"
+        },
+        {
+          "for": "any",
+          "text": "Review pictures wey dem mark say dem need second look",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Confirm say picture wey clear dey fine",
+          "example": "Office · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/assets/categories",
+      "question": "Why you go set categories?",
+      "title": "Group assets and give each group di life, method and accounts wey new asset go start from",
+      "rule": "Every asset of one kain suppose dey set up di same way, one time.",
+      "why": "Category dey group assets, like IT equipment, and e fit dey inside anoda one. E dey give di useful life, depreciation method and residual value (wetin remain for di end of im life), and di ledger accounts for cost, accumulated depreciation and depreciation expense. Category wey no get figure dey take di one of im parent. You fit require serial number for every asset inside am.",
+      "steps": [
+        "Add category wit code. Put am inside anoda one if you need am.",
+        "Give im useful life, method and residual value.",
+        "Choose im ledger accounts, or leave am for di posting accounts of di organisation.",
+        "Tick Every asset needs serial number if e suppose always carry one."
+      ],
+      "forYou": {
+        "any": "New assets dey fill from dia category, so nobody go type dem again.",
+        "retail": "IT, fittings and vehicles na di usual categories.",
+        "construction": "Plant, vehicles and tools na di usual categories."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Make IT equipment wit computers inside am and give computers three-year life",
+          "example": "Agency · Lagos"
+        },
+        {
+          "for": "construction",
+          "text": "Make vehicles and plant wit dia ledger accounts",
+          "example": "Contractor · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Require serial numbers for electronics",
+          "example": "Retail chain · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/classes",
+      "question": "Wetin be asset class?",
+      "title": "Set di rules of one kain asset, like laptops, one time",
+      "rule": "Di life and depreciation of laptop no dey change from one laptop to di next one.",
+      "why": "Class dey hold di rules of one kain asset: useful life, method, residual value, di cost wey dem dey capitalise am from (below dis one, item na expense) and how often dem dey count am. Di figures of one class dey win di figures of im category.",
+      "steps": [
+        "Add class wit name and code.",
+        "Choose im category.",
+        "Give im life, method, residual value, di cost wey dem dey capitalise am from, and how often dem dey count am.",
+        "Retire am wen dem no dey use am again."
+      ],
+      "forYou": {
+        "any": "Assets of dat class dey start wit di correct life and method.",
+        "services": "Make laptops, phones and monitors.",
+        "wholesale": "Make forklifts and delivery vans."
+      },
+      "scenarios": [
+        {
+          "for": "services",
+          "text": "Make Laptop class wey dem dey count every 12 months",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Make Forklift class wit life wey long pass di one of van",
+          "example": "Distributor · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Set di cost wey item go be expense if e dey below am",
+          "example": "Office · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/assets/statuses",
+      "question": "Wetin be asset statuses?",
+      "title": "Add your own word for wetin dey happen to asset",
+      "rule": "Your pipo get dia own words for di state of asset, and di register suppose use dem witout breaking im rules.",
+      "why": "Some statuses dey inside already, and you fit add your own, like On loan to client. Each one of your own dey behave like one of di working statuses wey dey inside already, so di rules still dey hold: nobody fit ever assign asset wey dem don dispose, anytin wey you call am. Which statuses wey dey inside already pipo fit choose, na for Settings, Assets dem dey set am.",
+      "steps": [
+        "Read di statuses wey dey inside already.",
+        "Add status wit name.",
+        "Choose which status wey dey inside already e go behave like.",
+        "Di register and im reports go count am as dat one."
+      ],
+      "forYou": {
+        "any": "Your own words, witout losing di rules.",
+        "events": "Use For site or In storage."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Add On loan to client wey dey behave like assigned",
+          "example": "Agency · Nairobi"
+        },
+        {
+          "for": "events",
+          "text": "Add In storage wey dey behave like available",
+          "example": "Events company · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Add Awaiting parts wey dey behave like under maintenance",
+          "example": "Distributor · Accra"
+        }
+      ]
+    }
+  ]
+}

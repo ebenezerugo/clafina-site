@@ -1,0 +1,142 @@
+{
+  "kind": "help-use-cases",
+  "module": "projects",
+  "sources": [
+    "content/en/help/guides/projects.json (start a project, approve timesheets, bill a project)",
+    "commerce-api/documentation/PROJECTS.md, as named by that guide",
+    "commerce-web src/app/features/projects/presentation/pages/projects-overview.component.ts and projects-settings.component.ts (overview headings: needs your attention, hours used against the plan, billable utilisation; settings hold the cost an hour and bill rate)",
+    "No country rule is stated."
+  ],
+  "story": {
+    "question": "Por que gerir o trabalho em projetos?",
+    "title": "O trabalho vendido por hora ou por empreitada precisa de orçamento, equipe e uma forma de cobrança",
+    "rule": "Se você vende o tempo das pessoas, só ganha o que consegue provar que foi trabalhado e combinado, e perde dinheiro sem perceber quando as horas passam do orçamento.",
+    "why": "Um projeto reúne um trabalho de um cliente: a equipe, as tarefas em um quadro, um orçamento em horas e em dinheiro e a forma de cobrança. Os membros da equipe lançam as horas em apontamentos de horas, um aprovador confere, e as horas aprovadas viram fatura. Você vê quanto cada projeto rende e custa enquanto ele corre.",
+    "steps": [
+      "Você define em Configurações de projetos quanto cada pessoa custa e é cobrada por hora.",
+      "Você cria o projeto com cliente, datas, orçamento e forma de cobrança e depois adiciona a equipe, os marcos e as tarefas.",
+      "A equipe lança as horas toda semana e envia o apontamento de horas, e um aprovador o aprova ou o devolve.",
+      "As horas faturáveis aprovadas viram um rascunho de fatura, para serem cobradas uma só vez.",
+      "Você acompanha as horas usadas e as planejadas e o que está aguardando faturamento."
+    ],
+    "forYou": {
+      "any": "{name} sabe se cada projeto está dentro do orçamento antes de ele acabar e fatura as horas que lhe eram devidas.",
+      "services": "Acompanhe as horas dos consultores contra o orçamento de cada cliente e cobre por mês ou por marco.",
+      "construction": "Trate cada obra como um projeto, com marcos que o cliente aceita, e cobre por etapa.",
+      "manufacturing": "Gerencie trabalhos avulsos, como um pedido sob medida ou uma instalação, e calcule o custo das horas dedicadas a eles.",
+      "events": "Planeje cada evento como um projeto, com tarefas e uma equipe, e cobre do cliente um sinal e depois o saldo.",
+      "education": "Gerencie um programa financiado ou a construção de uma escola como um projeto, com orçamento e marcos próprios.",
+      "property": "Gerencie a reforma de um prédio como um projeto, com tarefas, orçamento e uma equipe de empreiteiros."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Veja quais projetos precisam da sua atenção e quais já usaram a maior parte das horas.", "example": "Qualquer negócio · Lagos" },
+      { "for": "any", "text": "Salve como modelo um projeto que você repete e comece o próximo a partir dele.", "example": "Agência · Nairobi" },
+      { "for": "services", "text": "Cobre um cliente por mês com as horas aprovadas de três consultores.", "example": "Consultoria · Accra" },
+      { "for": "construction", "text": "Cobre um cliente a cada marco, quando ele o aceita, para cada andar concluído.", "example": "Construtora · Abuja" },
+      { "for": "events", "text": "Planeje uma conferência como projeto, com tarefas para o local, o buffet e os palestrantes, e cobre um sinal primeiro.", "example": "Empresa de eventos · Kigali" },
+      { "for": "manufacturing", "text": "Gerencie uma instalação como projeto e veja o custo dela em relação ao valor do contrato.", "example": "Instaladora solar · Johannesburg" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/projects",
+      "question": "O que a visão geral mostra?",
+      "title": "Veja quais projetos precisam de você antes que deem errado",
+      "why": "Um dono com muitos projetos não consegue abrir cada um. A visão geral reúne o que precisa da sua atenção, as horas usadas e planejadas e quanto do tempo da equipe é faturável, para você saber onde olhar primeiro.",
+      "steps": [
+        "Você abre a visão geral. Precisa da sua atenção lista os projetos com algo à espera.",
+        "Horas usadas e planejadas mostra quanto do tempo orçado já foi gasto.",
+        "Utilização faturável mostra quanto do tempo da equipe é faturável.",
+        "Você abre Todos os projetos para ir ao projeto em si."
+      ],
+      "forYou": {
+        "any": "{name} enxerga todos os projetos de uma vez e vai direto ao que está atrasando.",
+        "services": "Confira se o tempo dos consultores está sendo faturado ou se está se perdendo em trabalho que ninguém paga.",
+        "construction": "Identifique a obra que já usou a maior parte das horas antes de o trabalho chegar à metade."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Comece a segunda-feira abrindo os projetos que precisam da sua atenção.", "example": "Qualquer negócio · Lagos" },
+        { "for": "any", "text": "Olhe a utilização faturável para ver se a equipe está ocupada com trabalho pago.", "example": "Agência · Nairobi" },
+        { "for": "services", "text": "Perceba um projeto de cliente que já usou a maior parte das horas e converse com o cliente sobre escopo extra.", "example": "Consultoria · Accra" },
+        { "for": "construction", "text": "Veja quais obras gastaram as horas à frente do planejado.", "example": "Construtora · Port Harcourt" }
+      ]
+    },
+    {
+      "page": "/projects/all",
+      "question": "Como configuro um projeto?",
+      "title": "Um projeto começa pelo cliente, pelo orçamento e pela forma de cobrança",
+      "rule": "Combine como você será pago antes de o trabalho começar: preço fechado, horas e materiais, marcos ou sem cobrança.",
+      "why": "Um projeto registrado desde o início, com orçamento em horas e em dinheiro, valor do contrato e valor-hora de cobrança habitual, mostra a margem se ele ficar dentro do orçamento. Nada é compartilhado até você passá-lo para planejamento, e a equipe só pode lançar horas depois que você inicia o trabalho.",
+      "steps": [
+        "Você clica em Novo projeto e informa nome, tipo, cliente e gerente do projeto. Pode começar por um modelo.",
+        "Você define as datas e a prioridade e escolhe como o projeto é cobrado.",
+        "Você informa o orçamento em horas e em dinheiro, o valor do contrato e o valor-hora de cobrança habitual.",
+        "Você adiciona a equipe e os marcos e depois as tarefas, com as estimativas e os responsáveis.",
+        "Você clica em Iniciar o trabalho. Depois você conclui o projeto e o encerra. Pausar ou cancelar pede um motivo."
+      ],
+      "forYou": {
+        "any": "{name} vê a margem de um projeto antes de ele começar e pode cobrá-lo pela aba Cobrança.",
+        "services": "Escolha horas e materiais para consultoria sem prazo definido e preço fechado para uma entrega clara.",
+        "construction": "Escolha marcos, para que cada etapa seja cobrada quando o cliente a aceitar.",
+        "events": "Comece por um modelo do tipo de evento que você mais faz.",
+        "manufacturing": "Use preço fechado para um trabalho sob medida e acompanhe as horas em relação a ele."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Salve um projeto como modelo depois que ele der certo e comece o próximo a partir dele.", "example": "Qualquer negócio · Lagos" },
+        { "for": "any", "text": "Pause um projeto com um motivo quando um cliente suspende o trabalho.", "example": "Agência · Accra" },
+        { "for": "services", "text": "Configure um projeto de consultoria de seis meses em horas e materiais, com um valor por hora combinado.", "example": "Consultoria · Nairobi" },
+        { "for": "construction", "text": "Crie um projeto com um marco para cada andar, cobrado quando o cliente o aceita.", "example": "Construtora · Abuja" },
+        { "for": "events", "text": "Comece um projeto de casamento a partir de um modelo, com tarefas para o local, a comida e a decoração.", "example": "Organizadora de eventos · Lekki" }
+      ]
+    },
+    {
+      "page": "/projects/approvals",
+      "question": "Por que aprovar apontamentos de horas?",
+      "title": "As horas só são cobradas e custeadas depois que outra pessoa as confere",
+      "rule": "Ninguém deve aprovar a própria semana. Um segundo olhar mantém corretos a cobrança do cliente e os seus custos.",
+      "why": "Cada pessoa preenche a própria semana e a envia. O aprovador vê as horas por dia e o que é faturável e depois a aprova ou a devolve com o que corrigir. Aprovar dá custo às horas pelo valor-hora de cada pessoa e deixa as faturáveis prontas para faturar.",
+      "steps": [
+        "Cada pessoa preenche o apontamento de horas e clica em Enviar a semana. Ele fica bloqueado até ser decidido.",
+        "O aprovador abre Aprovações de horas e escolhe uma semana à esquerda.",
+        "Ele lê as horas por dia e o que é faturável.",
+        "Ele clica em Aprovar esta semana ou diz o que corrigir e clica em Devolver.",
+        "As horas faturáveis aprovadas ficam prontas para faturar. Uma semana aprovada que ainda não foi faturada pode ser reaberta, com um motivo."
+      ],
+      "forYou": {
+        "any": "{name} fatura só as horas que alguém conferiu e sabe quanto custou cada hora.",
+        "services": "Aprove as semanas dos consultores antes da fatura do fim do mês, para o cliente ver só horas conferidas.",
+        "construction": "Aprove as horas das equipes de obra por projeto, para o custo de mão de obra cair no trabalho certo.",
+        "manufacturing": "Aprove as horas gastas em trabalhos sob medida, para que cada um seja custeado com justiça."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Devolva uma semana com uma nota, porque as horas foram lançadas no projeto errado.", "example": "Qualquer negócio · Lagos" },
+        { "for": "any", "text": "Aprove todas as semanas na segunda de manhã, para a cobrança estar pronta ao meio-dia.", "example": "Agência · Nairobi" },
+        { "for": "services", "text": "Aprove a semana de um consultor antes de a fatura do fim do mês sair.", "example": "Consultoria · Johannesburg" },
+        { "for": "construction", "text": "Confira a semana de um encarregado de obra e aprove as horas contra o trabalho.", "example": "Construtora · Port Harcourt" }
+      ]
+    },
+    {
+      "page": "/projects/settings",
+      "question": "O que as configurações de projetos definem?",
+      "title": "Defina as regras e os valores uma vez, e todo projeto os segue",
+      "why": "Sem valores combinados, as horas não podem ser custeadas nem cobradas. Configurações de projetos guarda suas regras e sua tabela de valores-hora: quanto cada pessoa custa por hora e quanto é cobrada por hora. As regras definem o que um projeto precisa antes de cada etapa, como um gerente antes do planejamento ou todas as tarefas concluídas antes de ele ser concluído.",
+      "steps": [
+        "Você define o custo por hora de cada pessoa, que é quanto o tempo dela custa a você.",
+        "Você define o valor-hora de cobrança de cada pessoa, que é quanto o cliente paga por hora.",
+        "Você escolhe as regras que um projeto deve cumprir antes de avançar.",
+        "Os novos projetos seguem essas regras. Um projeto pode manter o próprio valor-hora de cobrança habitual."
+      ],
+      "forYou": {
+        "any": "{name} dá custo a todas as horas do mesmo jeito em todos os projetos, para as margens poderem ser comparadas.",
+        "services": "Dê valores-hora de cobrança diferentes para a equipe sênior e a júnior, para conferir um preço fechado contra os custos reais.",
+        "construction": "Defina valores para equipes e encarregados, para o custo de mão de obra ser apropriado a cada trabalho."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Aumente o valor-hora de cobrança de uma pessoa a partir do novo trimestre e deixe os registros antigos como estavam.", "example": "Qualquer negócio · Lagos" },
+        { "for": "any", "text": "Exija um gerente de projeto antes de qualquer projeto poder passar para planejamento.", "example": "Agência · Accra" },
+        { "for": "services", "text": "Defina três valores-hora de cobrança, para sócio, gerente e associado.", "example": "Consultoria · Nairobi" },
+        { "for": "construction", "text": "Defina um custo por hora para cada ofício, para cada obra mostrar o custo de mão de obra.", "example": "Construtora · Abuja" }
+      ]
+    }
+  ]
+}

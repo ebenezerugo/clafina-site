@@ -1,0 +1,145 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/ACCESS.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/CONSOLE.md",
+    "commerce-api/documentation/FINANCE_MANAGEMENT.md",
+    "commerce-api/documentation/DRIVE.md",
+    "commerce-api/documentation/CLIENT_RECORDS.md",
+    "commerce-api/documentation/STATUS.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages"
+  ],
+  "meta": {
+    "title": "Sécurité · Clafina",
+    "description": "Comment Clafina protège votre entreprise : connexion et codes en deux étapes, rôles, organisations séparées, secrets scellés, pistes d'audit et signalement d'un problème."
+  },
+  "hero": {
+    "eyebrow": "Centre de confiance",
+    "title": "La sécurité, en termes simples.",
+    "lede": "Vos ventes, vos stocks, votre comptabilité et votre personnel vivent dans Clafina : nous en prenons donc soin. Cette page explique comment vous vous connectez, qui peut voir quoi, comment les secrets sont conservés et comment nous signaler un problème."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "sign-in",
+      "heading": "Se connecter",
+      "paragraphs": [
+        "Vous vous connectez avec votre adresse e-mail et un mot de passe. Un mauvais mot de passe et une adresse e-mail inconnue reçoivent la même réponse, pour que personne ne puisse utiliser le formulaire de connexion pour savoir qui a un compte.",
+        "Sur les pages où l'on peut deviner quelque chose, comme la connexion, un code en deux étapes ou le code d'accès d'un document partagé, les mauvaises réponses sont comptées pour chaque adresse. Au-delà d'un certain nombre, la page indique combien de temps attendre. Les bonnes réponses ne comptent pas, donc un bureau plein de gens qui se connectent n'est jamais bloqué.",
+        "Votre entreprise peut aussi connecter son personnel via son propre fournisseur d'identité, avec OpenID Connect ou SAML 2.0. Chaque domaine de messagerie est d'abord validé avec un enregistrement DNS, et seules les personnes déjà membres de votre organisation sont admises."
+      ]
+    },
+    {
+      "id": "two-step",
+      "heading": "Connexion en deux étapes",
+      "paragraphs": [
+        "Activez la connexion en deux étapes, et un mot de passe volé ne suffit plus. Après votre mot de passe, Clafina vous envoie par e-mail un code à six chiffres. Il est valable une heure et ne sert qu'une fois. Après quatre essais erronés, le code est supprimé et vous recommencez.",
+        "Vous l'activez ou la désactivez vous-même dans vos paramètres, en confirmant avec votre mot de passe, pour qu'un ordinateur resté connecté ne suffise pas à la désactiver. Votre organisation peut demander à tout le monde de l'utiliser. Quand vous vous connectez par votre propre fournisseur d'identité, sa deuxième étape remplace la nôtre."
+      ]
+    },
+    {
+      "id": "sessions",
+      "heading": "Sessions et appareils",
+      "paragraphs": [
+        "Chaque appareil connecté est une session. Vous les voyez toutes, avec l'appareil, la date de dernière utilisation et le lieu approximatif, et vous pouvez déconnecter n'importe laquelle, ou toutes sauf celle que vous utilisez.",
+        "Les personnes qui gèrent les accès peuvent faire de même pour les autres membres de votre organisation. On peut aussi demander à un téléphone déconnecté d'effacer ce qu'il a enregistré : il en est informé à sa prochaine connexion.",
+        "Votre organisation fixe sur combien d'appareils une même personne peut être connectée à la fois. Se déconnecter met fin à la session pour de bon : elle ne peut pas être rétablie, et les écrans en direct sur cet appareil se ferment aussitôt."
+      ]
+    },
+    {
+      "id": "roles",
+      "heading": "Rôles et autorisations",
+      "paragraphs": [
+        "Chaque membre de votre organisation détient un rôle sur un emplacement : une succursale, un entrepôt, une boutique. Un rôle est un ensemble d'autorisations, si bien qu'un caissier d'une succursale voit la caisse de cette succursale et non la comptabilité.",
+        "Une organisation garde toujours un propriétaire, et seul un propriétaire peut nommer ou retirer un autre propriétaire. On rejoint une organisation sur invitation, et l'accepter donne exactement ce que l'invitation proposait. Quand un accès est retiré, la trace de ce que la personne détenait et de la date de fin reste consultable.",
+        "En finance, la personne qui soumet un paiement, une écriture ou un budget ne peut pas l'approuver, sauf si vos propres contrôles financiers le permettent."
+      ]
+    },
+    {
+      "id": "kept-apart",
+      "heading": "Votre organisation, séparée des autres",
+      "paragraphs": [
+        "Chaque enregistrement dans Clafina porte l'organisation à laquelle il appartient, et chaque requête la nomme. Les copies rapides des écrans ajoutent le même filtre à un seul endroit, si bien qu'aucun écran ne peut l'oublier.",
+        "Nos tests se connectent en tant que deux organisations et vérifient, route par route, que l'une ne peut ni voir ni modifier les enregistrements de l'autre. Votre e-mail professionnel, une fois que vous l'utilisez, est séparé de celui de toutes les autres organisations de la même façon."
+      ]
+    },
+    {
+      "id": "secrets",
+      "heading": "Secrets et chiffrement",
+      "paragraphs": [
+        "Les mots de passe et les clés que vous confiez à Clafina pour connecter d'autres services sont scellés en AES-256-GCM dès leur enregistrement, et ne sont plus jamais affichés. Les formulaires indiquent seulement que quelque chose est enregistré.",
+        "Les clés API ne sont affichées qu'une fois, à leur création. Nous ne gardons qu'une empreinte de chaque clé, si bien que même nous ne pouvons pas la relire. Les secrets de signature des webhooks ne sont eux aussi affichés qu'une fois.",
+        "Les dossiers clients pour cliniques et salons vont plus loin : les notes cliniques sont chiffrées une seconde fois avec une clé propre à votre organisation, et chaque ouverture d'un dossier est journalisée."
+      ],
+      "list": [
+        "Les codes PIN de caisse sont stockés sous forme d'empreinte et ne sont jamais renvoyés.",
+        "Un export des données de votre organisation exclut tout ce qui ressemble à un mot de passe, un jeton ou une clé.",
+        "Les requêtes qui déplacent de l'argent comportent une clé d'idempotence, si bien qu'une nouvelle tentative ne paie jamais deux fois."
+      ]
+    },
+    {
+      "id": "audit",
+      "heading": "Pistes d'audit",
+      "paragraphs": [
+        "Le module Finance tient une piste d'audit de qui a fait quoi, sur quel enregistrement, ce qui a changé et pourquoi. Chaque entrée est chaînée par hachage à la précédente, si bien que modifier, supprimer ou réordonner une entrée rompt la chaîne à cet endroit. Toute personne qui y a accès peut vérifier la chaîne depuis l'écran de la piste d'audit.",
+        "Les fichiers du Drive ont un journal d'audit de chaque modification et de chaque téléchargement, et les recherches dans ce journal sont elles-mêmes enregistrées. Chaque appel qu'un assistant IA ou une clé API effectue par les outils de Clafina est consigné avec son résultat."
+      ]
+    },
+    {
+      "id": "support-access",
+      "heading": "Quand notre équipe de support doit regarder",
+      "paragraphs": [
+        "Notre équipe de support ne peut pas ouvrir votre compte d'elle-même. Elle demande, et un propriétaire décide : oui ou non, et pour combien de temps, de cinq minutes à sept jours. Un propriétaire peut y mettre fin à tout moment.",
+        "Une session de support ne peut que lire, sauf si le propriétaire autorise davantage. Elle ne peut pas accéder à la connexion, aux clés ni à la facturation, un bandeau s'affiche sur chaque page tant qu'elle dure, et chaque requête qu'elle effectue est enregistrée pour que vos propriétaires puissent la lire."
+      ]
+    },
+    {
+      "id": "backups",
+      "heading": "Sauvegardes et restauration",
+      "paragraphs": [
+        "Les enregistrements que vous écrivez sont la source. Les copies rapides que lisent vos écrans peuvent être reconstruites à partir d'eux à tout moment, et les événements entre les deux sont conservés assez longtemps pour être rejoués.",
+        {
+          "text": "L'e-mail professionnel est sauvegardé de façon chiffrée dans un lieu séparé, et une boîte peut aussi être restaurée individuellement.",
+          "prelaunch": "product-email"
+        },
+        "La page sur la fiabilité en dit plus sur ce qui se passe quand quelque chose tourne mal."
+      ]
+    },
+    {
+      "id": "certifications",
+      "heading": "Certifications",
+      "paragraphs": [
+        "Nous ne mentionnons ici une certification qu'une fois qu'elle a été obtenue.",
+        {
+          "text": "Clafina est certifié ISO 27001 et dispose d'un rapport SOC 2.",
+          "claim": "claims.complianceLabels"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "heading": "Signaler un problème de sécurité",
+      "paragraphs": [
+        "Si vous pensez avoir trouvé une faille dans Clafina, écrivez par e-mail à notre équipe sécurité en indiquant ce que vous avez trouvé et les étapes pour le constater. Ne faites pas de tests sur les comptes ou les données d'autres personnes, et laissez-nous le temps de corriger le problème avant d'en parler à qui que ce soit."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Vous avez trouvé quelque chose ?",
+    "body": "Écrivez à notre équipe sécurité. Pour les questions sur votre propre compte, le centre d'aide et le support sont plus rapides.",
+    "email": "security",
+    "routes": [
+      "trust-privacy",
+      "trust-reliability",
+      "help",
+      "contact"
+    ]
+  }
+}

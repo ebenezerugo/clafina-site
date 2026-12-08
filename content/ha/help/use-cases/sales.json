@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "Me ya sa za a yi amfani da Sayarwa?",
+    "title": "Kowace sayarwa alƙawari ce, sannan bashi, sannan kuɗi a banki",
+    "rule": "Kuna bin abokin ciniki ne kawai abin da za ku iya nunawa: abin da ya nema, abin da kuka kai masa da abin da kuka caje shi. Ba tare da wannan jerin takardu ba, kuɗi yana da wuyar karɓa kuma hukumar haraji ba ta da dalilin gaskata alƙalumanku.",
+    "why": "Sayarwa tana ajiye kowane mataki na sayarwa a matsayin takardarsa, don kada a amince da komai a baka. Farashin da kuka gabatar (ƙiyasin farashi) yana zama oda, odar tana zama isar da kaya da takardar biyan kuɗi, kuma rasiti ne ke rufe takardar biyan kuɗi idan kuɗin ya shigo.",
+    "steps": [
+      "Kuna gabatar da farashi da ƙiyasin farashi, ko ku fara kai tsaye daga odar sayarwa ko takardar biyan kuɗi.",
+      "Kowace takarda tana farawa a matsayin daftari da za ku iya canzawa. Da zarar an shigar da ita, sai dai ku soke ta ko ku warware ta, don bayanan su kasance na gaskiya.",
+      "Shigarwar takardar biyan kuɗi tana rubuta abin da kuke bin abokin ciniki da harajin da ke kanta, a lissafin kuɗinku, nan take.",
+      "Idan kuɗin ya shigo, rasiti yana biyan takardar biyan kuɗi, kuma bashin abokin ciniki yana raguwa."
+    ],
+    "forYou": {
+      "any": "{name} zai iya gani, a kowane lokaci, su waye yake bi bashi, na me kuma tun yaushe, a {places}, a {currency}.",
+      "retail": "Yawancin sayarwarku tana faruwa a teburin kuɗi kuma tana shigar da kanta. Ku yi amfani da Sayarwa don abin da teburin kuɗi bai rufe ba: odar isar da kaya, sayarwa a bashi ga abokan ciniki na yau da kullum, da mayar da kuɗi.",
+      "wholesale": "Abokan cinikinku wasu kasuwanci ne da ke saye a bashi. Sayarwa tana mayar da kowace oda takardar isar da kaya da takardar biyan kuɗi da farashin da aka amince da wannan abokin ciniki, kuma tana nuna wanda ya makara wajen biya kafin ku sake kai masa kaya.",
+      "restaurant": "Sayarwar tebur da ta kanta tana bi ta teburin kuɗi. Ku yi amfani da Sayarwa don ayyukan dafa abinci na taruka, asusun kamfanoni da ke biya kowane wata, da ajiyar wurin taruka da ke buƙatar kuɗin gaba tukuna.",
+      "hotel": "Cajin ɗaki yana taruwa a lissafin baƙo. Sayarwa ta ajiyar wurin ƙungiyoyi ce, asusun kamfanoni da kunshin taro da ake yi wa kasuwanci takardar biyan kuɗinsu.",
+      "construction": "Kuna caji a matakai. Sayarwa tana riƙe profoma don kuɗin gaba, sannan takardar biyan kuɗi ga kowane matakin aiki, don abokin ciniki ya biya bisa abin da aka amince.",
+      "healthcare": "Marasa lafiya galibi suna biya a teburin karɓa. Sayarwa ta lissafin da ake aika wa kamfanoni da masu inshora da ke biya daga baya ce, don ku iya bibiyar kowanne.",
+      "services": "Kuna sayar da lokaci da ƙwarewa. Ku yi ƙiyasin farashin aikin, ku yi takardar biyan kuɗi idan an gama ko kowane wata a takardar biyan kuɗi mai maimaituwa, kuma ku ga abokan cinikin da ba su biya ba.",
+      "manufacturing": "Oda sau da yawa tana zuwa kafin a ƙera kayan. Odar sayarwa tana riƙe alƙawarin abokin ciniki yayin da ake ƙerawa, sannan ta zama isar da kaya da takardar biyan kuɗi."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Ku aika ƙiyasin farashi ta mahaɗi, sannan ku mayar da shi oda da danna ɗaya idan abokin ciniki ya amince.", "example": "Kowane kasuwanci · Lagos" },
+      { "for": "any", "text": "Ku saita takardar biyan kuɗi mai maimaituwa don kuɗin wata-wata, don kada wani ya buƙaci tunawa da aika ta.", "example": "Kasuwancin hidima · Abuja" },
+      { "for": "wholesale", "text": "Ku ba kowane abokin cinikin sari iyakar bashi kuma ku ga odar da za su wuce ta kafin a tabbatar da su.", "example": "Mai rarraba kaya · Onitsha" },
+      { "for": "construction", "text": "Ku nemi kuɗin fara aiki a profoma kafin a fara aiki a wurin gini.", "example": "Ɗan kwangilar gini · Port Harcourt" },
+      { "for": "restaurant", "text": "Ku yi wa kamfani takardar biyan kuɗi ɗaya don abincin rana na maʼaikata da ya yi oda a cikin wata.", "example": "Gidan abinci · Victoria Island" },
+      { "for": "retail", "text": "Ku karɓi odar isar da kaya ta waya kuma ku yi mata takardar biyan kuɗi idan ɗan aike ya miƙa ta.", "example": "Shagon kayan lantarki · Ikeja" },
+      { "for": "hotel", "text": "Ku yi wa kamfanin da ya yi ajiyar kunshin taro takardar biyan kuɗinsa, da kuɗin gaba tukuna.", "example": "Otal · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "Me ya sa za a aika takardun biyan kuɗi daga nan?",
+      "title": "Takardar biyan kuɗi ita ce takardar da ke faɗin abin da ake bin abokin ciniki da dalilinsa",
+      "rule": "Abokin ciniki yana da hakkin biyan abin da aka amince kuma aka caje shi ne kawai, kuma hukumomin haraji suna tsammanin kowace sayarwa mai haraji ta kasance da takardar biyan kuɗi da ke nuna harajin.",
+      "why": "Takardun biyan kuɗi suna mayar da sayarwa bashin da za ku iya karɓa. Kowacce tana ambaton abokin ciniki, abin da aka kawo, farashi da haraji, kuma tana samun lambarta da ba ta taɓa maimaituwa, don kada wani abu ya ɓace ko a canza shi a ɓoye.",
+      "steps": [
+        "Kuna yin takardar biyan kuɗi daga oda ko ita kaɗai, a matsayin daftarin da har yanzu za ku iya canzawa.",
+        "Kuna gabatar da ita. Idan akwai manufar amincewa za ta jira mai amincewa; idan babu, za a amince da ita nan take.",
+        "Kuna shigar da ita. Yanzu ana bin abokin ciniki kuɗinta, kuma lissafin kuɗinku yana rubuta sayarwar da harajin da ake bi.",
+        "Kuna aika ta ta imel ko a matsayin mahaɗi, kuma abokin ciniki zai iya biya ta intanet inda kuke karɓar biya ta intanet.",
+        "Idan kuɗi ya shigo, rasiti yana biyan ta, kuma takardar biyan kuɗi tana nuna an biya."
+      ],
+      "forYou": {
+        "any": "{name} yana ganin kowace takardar biyan kuɗi da ba a biya ba da tsawon lokacin da ta yi tana jira, don ku san wanda za ku fara kira.",
+        "wholesale": "Abokan cinikin sari suna saye a bashi. Takardun biyan kuɗi daga nan suna ɗauke da farashin kowane abokin ciniki da sharuɗɗan biyansa, kuma waɗanda suka makara suna bayyana kafin ku sake kai wa wannan abokin ciniki kaya.",
+        "construction": "Ku yi takardar biyan kuɗi ga kowane matakin aiki yayin da aka gama shi, bisa kwangila, don abokin ciniki ya biya ci gaban aiki kuma kada ku yi nisa da kuɗinku.",
+        "services": "Ku yi takardar biyan kuɗin aikin idan an gama shi, ko kowane wata a takardar biyan kuɗi mai maimaituwa, kuma ku ga abokan cinikin da ba su biya ba.",
+        "healthcare": "Ku caji kamfanoni da masu inshora da ke biyan kuɗin kula da marasa lafiya a takardar biyan kuɗi ɗaya kowane wata, kuma ku bibiyi abin da ba a biya ba.",
+        "hotel": "Ku yi takardun biyan kuɗi na asusun kamfanoni da ajiyar wurin ƙungiyoyi a nan; zaman baƙo na kansa ana biyan shi a lissafin baƙonsa."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Ku aika takardar biyan kuɗi a matsayin mahaɗin da abokin ciniki zai buɗe a wayarsa ya biya nan take.", "example": "Kowane kasuwanci · Lagos" },
+        { "for": "any", "text": "Ku warware takardar biyan kuɗi da aka yi bisa kuskure maimakon goge ta, don lambobi su ci gaba a jere.", "example": "Shago · Kano" },
+        { "for": "wholesale", "text": "Ku yi wa rukunin manyan kantuna takardar biyan kuɗi a farashin sarin da aka amince, da kwanaki 30 na biya.", "example": "Mai rarraba kaya · Aba" },
+        { "for": "construction", "text": "Ku caji abokin ciniki ga kowane bene da aka gama na gini bisa jimillar kwangila.", "example": "Ɗan kwangila · Abuja" },
+        { "for": "services", "text": "Ku caji kuɗin riƙon aiki kowane wata da ƙarin awanni a kai.", "example": "Kamfanin shawara · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "Me ya sa za a aika ƙiyasin farashi?",
+      "title": "Ƙiyasin farashi yana tabbatar da farashi kafin kowa ya ɗauki alƙawari",
+      "why": "Abokan ciniki suna kwatanta farashi, kuma farashin da aka faɗa ta waya ana iya musanta shi daga baya. Ƙiyasin farashi yana rubuta abin da kuka gabatar, na tsawon wane lokaci, da a kan waɗanne sharuɗɗa. Idan abokin ciniki ya amince, yana zama odar sayarwa da layuka da farashi iri ɗaya, don kada a rubuta komai sau biyu.",
+      "steps": [
+        "Kuna yin ƙiyasin farashi da abokin ciniki, wurin da kuke sayarwa da kayan. Farashi suna fitowa daga jerin farashin wannan wuri.",
+        "Kuna gabatar da shi; idan akwai manufar amincewa, babban rangwame zai jira mai amincewa.",
+        "Kuna aika shi ta imel, mahaɗi ko PDF, kuma zai nuna cewa an aika.",
+        "Kuna nuna abin da abokin ciniki ya ce. Ƙiyasin farashi da aka karɓa yana zama odar sayarwa da danna ɗaya."
+      ],
+      "forYou": {
+        "any": "{name} yana ajiye kowane farashi da ya taɓa gabatarwa, don abokin cinikin da ya dawo bayan watanni ya sami amsa iri ɗaya daga kowa a ƙungiyar.",
+        "construction": "Ku yi ƙiyasin farashin aikin daga jerin kayan aikinku, don abokin ciniki ya amince da adadi kafin a sayi kayan gini.",
+        "wholesale": "Ku ba sabon abokin cinikin sari ƙiyasin farashin sayan yawa kuma ku ajiye tayin a fayil lokacin da ya yi oda.",
+        "manufacturing": "Ku yi ƙiyasin farashin aikin da ake yi bisa oda tare da lokacin da zai ɗauka, kafin a tsara ƙerawa.",
+        "events": "Ku yi ƙiyasin farashin cikakken kunshin taro (zaure, abinci, kayan aiki), kuma ku mayar da shi ajiyar wuri idan abokin ciniki ya amince."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Ku aika zaɓuɓɓuka uku a matsayin ƙiyasin farashi uku kuma ku mayar da wanda aka zaɓa oda.", "example": "Kowane kasuwanci · Ibadan" },
+        { "for": "construction", "text": "Ku yi ƙiyasin farashin gyaran gini, a karɓe shi, sannan ku fitar da takardar biyan kuɗin gaba daga odar.", "example": "Ɗan kwangila · Lekki" },
+        { "for": "wholesale", "text": "Ku ba sabon babban kanti ƙiyasin farashin falet kuma ku sa ya yi aiki na kwanaki 14.", "example": "Mai rarraba kaya · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "Me ya sa za a rubuta rasitai?",
+      "title": "Rasiti yana faɗin cewa kuɗin ya shigo, da wace takardar biyan kuɗi yake biya",
+      "why": "Kuɗin da ya iso bankinku ba ya faɗin abin da yake na shi. Rasiti yana haɗa kowane biya da abokin ciniki da takardun biyan kuɗin da yake biya, don bashi su yi daidai kuma kada a bi kowa kuɗin da ya riga ya biya.",
+      "steps": [
+        "Kuna rubuta biyan da kuka karɓa, ko ya iso da kansa daga biya ta intanet.",
+        "Kuna sanya shi a takardun biyan kuɗin abokin ciniki da ke buɗe, mafi tsufa da farko ko kamar yadda abokin ciniki ya nema.",
+        "Duk abin da ya rage ana riƙe shi a matsayin ajiyar abokin ciniki, don amfani a takardar biyan kuɗi ta gaba.",
+        "Lissafin kuɗinku yana nuna kuɗin a asusun da aka biya a ciki."
+      ],
+      "forYou": {
+        "any": "{name} ba ya taɓa bin abokin ciniki kuɗin da ya riga ya biya, kuma yana ganin ajiyar da abokin ciniki ke da ita kafin ya sake saye.",
+        "wholesale": "Abokan cinikin sari sau da yawa suna biyan takardun biyan kuɗi da yawa a tura kuɗi ɗaya. Ku raba rasiti ɗaya a kansu, kuma ku riƙe sauran a matsayin ajiya.",
+        "services": "Abokan ciniki da ke biyan wani ɓangare yanzu da wani daga baya suna da sauƙin bibiya: kowane ɓangare rasiti ne a kan takardar biyan kuɗi ɗaya."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Ku sanya tura kuɗi ta banki ɗaya a takardun biyan kuɗi uku kuma ku riƙe ƙarin a matsayin ajiya.", "example": "Kowane kasuwanci · Lagos" },
+        { "for": "wholesale", "text": "Ku rubuta tsabar kuɗin da wakilin sayarwa ya karɓa a zagayensa, takarda bayan takarda.", "example": "Mai rarraba kaya · Onitsha" },
+        { "for": "services", "text": "Ku karɓi kuɗin gaba a kan aiki kuma ku sanya shi a takardar biyan kuɗi ta ƙarshe.", "example": "Mai zanen cikin gida · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "Me ya sa za a saita haraji a nan?",
+      "title": "Harajin da kuke caji na gwamnati ne, don haka dole a caje shi daidai",
+      "rule": "Inda kasuwanci ya yi rajista don harajin sayarwa ko VAT, dole ya caje shi a sayarwa mai haraji, ya nuna shi a takardar biyan kuɗi kuma ya biya shi ga hukumar haraji.",
+      "why": "Kuskure a haraji yana jawo muku asara sau biyu: idan ya yi ƙasa kuna biyan bambancin da kanku, idan ya yi yawa kuma an caji abokan ciniki fiye da kima. Saita kowane haraji sau ɗaya a nan yana nufin kowace takardar biyan kuɗi, sayarwar teburin kuɗi da odar intanet tana caje shi a hanya ɗaya.",
+      "steps": [
+        "Kuna saita harajin da kuke caji da yadda ake lissafa kowanne.",
+        "Kaya da abokan ciniki suna ɗauke da harajin da ya shafe su, har da kayan da aka keɓe da waɗanda harajinsu sifili ne.",
+        "Kowace takardar biyan kuɗi da sayarwar teburin kuɗi tana cajin haraji da kanta kuma tana nuna shi a takardar.",
+        "Lissafin kuɗinku yana riƙe abin da hukumar haraji ke binku, a shirye don takardar bayaninku."
+      ],
+      "forYou": {
+        "any": "{name} yana cajin haraji iri ɗaya a kan haja ɗaya a duk inda yake sayarwa, kuma yana ganin abin da hukumar haraji ke binsa a {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (formerly FIRS)", "role": "Hukumar harajin Najeriya", "status": "info", "says": "Kasuwancin da suka yi rajista suna cajin VAT a kan kaya da hidimomi masu haraji kuma suna biyan sa kowane wata.", "forYou": "Ku saita VAT da kuke caji a Najeriya a nan; daga nan takardun biyan kuɗin {name} suna nuna shi kuma lissafin kuɗinku yana riƙe abin da ake bi kowane wata." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "Hukumar harajin Kenya", "status": "info", "says": "Masu sayarwa da suka yi rajistar VAT suna cajin VAT, kuma kasuwanci suna bayar da rahoton sayarwarsu ta tsarin naʼura na hukumar.", "forYou": "Ku saita VAT ɗinku a nan, kuma ku haɗa kaya a “Lambobin haja” na teburan kuɗinku don kowace sayarwa ta isa hukumar da nauʼin haraji daidai." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "Hukumar harajin Ghana", "status": "info", "says": "Masu sayarwa da suka yi rajistar VAT suna cajin VAT tare da ƙarin harajin da doka ta ɗora a kai.", "forYou": "Ku saita VAT da kowane ƙarin haraji a nan don takardun biyan kuɗi su nuna su layi bayan layi, kamar yadda hukumar ke tsammani." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Ku nuna kayan abinci na yau da kullum a matsayin masu harajin sifili don teburin kuɗi kada ya caji VAT a kansu.", "example": "Babban kanti · Nairobi" },
+        { "for": "any", "text": "Ku caji abokin ciniki da aka keɓe daga haraji ba tare da canza harajin hajar da kanta ba.", "example": "Mai kawo kaya ga ofishin jakadanci · Abuja" },
+        { "for": "services", "text": "Ku saita harajin hidimomi daban da na kaya idan sun bambanta.", "example": "Shagon gyara · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "Me ya sa za a haɗa kaya?",
+      "title": "Wasu ƙasashe suna son a ba da rahoton kowace sayarwa ga hukumar haraji yayin da take faruwa",
+      "rule": "A wasu ƙasashe, dole teburin kuɗi ya aika kowace sayarwa ga hukumar haraji cikin ɗan lokaci, kuma dole rasiti ya ɗauki lambar hukumar ta kanta. Ana kiran wannan rahoton haraji na nan take.",
+      "why": "Hukumar ba ta karanta sunayen hajarku: a gare ta, “Jollof rice, large” ba ya nufin komai. Tana son kowace haja a ƙarƙashin lambar rarrabawarta (lamba daga jerinta na irin waɗannan kaya) da nauʼin haraji (wane tsarin VAT ya shafi), don ta iya duba harajin kowace sayarwa.",
+      "steps": [
+        "Kuna ba haja, ko dukkan rukuni a lokaci ɗaya, lambar hukumar da nauʼin haraji a wannan shafi. Haɗin hajar da kanta yana rinjayar na rukuninta.",
+        "Hajar da ba ku haɗa ba tana amfani da na asali a saitin harajin ƙasar.",
+        "Ana aika kowace sayarwar teburin kuɗi da waɗannan lambobi yayin da aka biya ta.",
+        "Rasiti yana buga lambar hukumar da lambar QR da abokin ciniki zai iya dubawa don tabbatar da shi."
+      ],
+      "forYou": {
+        "any": "Haɗawa sau ɗaya, bisa rukuni, yana rufe yawancin abin da {name} ke sayarwa; keɓaɓɓu kawai ke buƙatar layinsu.",
+        "restaurant": "Ku haɗa jerin abinci bisa matakin abinci ko rukuni sau ɗaya, kuma ku ajiye abin sha a nauʼin harajinsu inda doka ke ɗaukar su daban.",
+        "retail": "Ku haɗa bisa sashe: haɗi ɗaya yana rufe dukkan shiryayye, kuma kayan da harajinsu ya bambanta kawai ke buƙatar nasu.",
+        "wholesale": "Ku haɗa bisa rukunin haja, kuma ku duba girman kunshi: hukumar tana kuma tambayar yadda aka kunshe haja da yadda ake ƙirga ta."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "Hukumar harajin Kenya", "status": "live", "says": "Kasuwanci suna bayar da rahoton sayarwarsu ta tsarin naʼura na hukumar, da lambobin hajarta da nauʼoʼin haraji A zuwa E.", "forYou": "Ana aika kowace sayarwar teburin kuɗi a {places} ga hukumar da waɗannan lambobi. Hajar da ba ta da lamba ko kaɗan ana ƙin ta har sai an haɗa ta, don haka ku haɗa kafin ku sayar da ita." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "Hukumar harajin Ghana", "status": "live", "says": "Kasuwancin da suka yi rajistar VAT waɗanda aka shigar da su tsarin naʼura na hukumar suna bayar da rahoton kowace sayarwa ta cikinsa; hajar da ba ta da haraji dole ta faɗi ko an keɓe ta ne ko harajinta sifili ne.", "forYou": "Ana bayar da rahoton kowace sayarwar teburin kuɗi a {places} da nauʼin harajinta. Ku faɗi ga kowace haja da ba ta da haraji ko an keɓe ta ne ko harajinta sifili ne." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, formerly FIRS)", "scheme": "e-invoicing", "role": "Hukumar harajin Najeriya", "status": "not-yet", "says": "Takardar biyan kuɗi ta naʼura tana shafar manyan kasuwanci yanzu kuma ana faɗaɗa ta zuwa ƙananan kasuwanci a matakai. Ana shirya haɗin Clafina da ita.", "forYou": "Clafina ba ya aika sayarwar teburin kuɗinku ga hukumar haraji tukuna. Idan {name} babban kasuwanci ne, takardar biyan kuɗi ta naʼura ta riga ta shafe ku; ku ci gaba da haɗa kayanku, don sayarwarku ta ɗauki lambobin da suka dace daga ranar da haɗin ya shirya. Ana shigar da ƙananan kasuwanci, a matakai. Reshen da kuka buɗe a Kenya ko Ghana dole ya ba da rahoto daga sayarwarsa ta farko." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Ku haɗa dukkan jerin abinci sau ɗaya bisa matakin abinci, don sabon abinci ya buƙaci rukuninsa kawai.", "example": "Rukunin gidajen abinci 3 · Nairobi" },
+        { "for": "restaurant", "text": "Ku ajiye abin sha da abinci a nauʼoʼin haraji daban, kamar yadda hukumar ke ɗaukar su daban.", "example": "Mashaya da gidan gasa · Accra" },
+        { "for": "retail", "text": "Ku sa kayan abinci na yau da kullum masu harajin sifili a nauʼin harajinsu kuma ku bar sauran shagon a nauʼin na yau da kullum.", "example": "Babban kanti · Mombasa" },
+        { "for": "any", "text": "Ku haɗa dukkan rukunoni da farko, sannan ku gyara ʼyan kayan da hukumar ta ƙi.", "example": "Kowane kasuwanci · Nairobi" }
+      ]
+    }
+  ]
+}

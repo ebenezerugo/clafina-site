@@ -1,0 +1,45 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Des webhooks sortants, avec les livraisons récentes, les nouvelles tentatives, un point de terminaison en pause et le secret de signature masqué.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher un paramètre…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Admin", "items": [{ "label": "Organisation" }, { "label": "Utilisateurs et rôles" }, { "label": "Intégrations" }, { "label": "Webhooks sortants", "active": true }, { "label": "Clés API" }, { "label": "Authentification unique" }] }
+  ],
+  "title": "Webhooks sortants",
+  "subtitle": "Des événements envoyés à vos systèmes, signés, retentés et consignés.",
+  "actions": [{ "label": "Envoyer un événement test" }, { "label": "Nouveau point de terminaison", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "Points de terminaison", "columns": [{ "label": "Point de terminaison" }, { "label": "Événements" }, { "label": "Statut" }], "rows": [
+        ["https://ops.brightharbour.example/hooks", "invoice.paid, invoice.sent", { "pill": "good", "text": "Envoi en cours" }],
+        ["https://stock.brightharbour.example/in", "stock.moved", { "pill": "bad", "text": "En pause après échecs" }]
+      ] },
+      { "type": "kv", "title": "Signature", "items": [
+        { "label": "Secret de signature", "value": "whsec_••••9c41" },
+        { "label": "Signature", "value": "HMAC-SHA256" },
+        { "label": "Nouvelles tentatives", "value": "Oui, puis pause après échecs" }
+      ] }
+    ] },
+    { "type": "table", "title": "Livraisons récentes", "columns": [{ "label": "Heure" }, { "label": "Événement" }, { "label": "Réponse" }, { "label": "Tentatives", "numeric": true }, { "label": "Résultat" }], "rows": [
+      ["09:42", "invoice.paid · INV-0412", "200", "1", { "pill": "good", "text": "Livré" }],
+      ["09:30", "invoice.sent · INV-0413", "200", "2", { "pill": "good", "text": "Livré à la nouvelle tentative" }],
+      ["08:55", "stock.moved · WB-0097", "503", "6", { "pill": "bad", "text": "Échec · Rejouer" }],
+      ["08:51", "stock.moved · WB-0096", "503", "6", { "pill": "bad", "text": "Échec · Rejouer" }]
+    ] },
+    { "type": "attention", "title": "À traiter", "items": [
+      {
+        "tone": "warn",
+        "icon": "alert",
+        "title": "Le point de terminaison du stock est en pause",
+        "body": "Il a échoué six fois de suite. Corrigez-le, puis rejouez les livraisons échouées depuis le journal.",
+        "action": "Reprendre et rejouer"
+      }
+    ] }
+  ]
+}

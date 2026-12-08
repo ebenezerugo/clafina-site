@@ -1,0 +1,307 @@
+{
+  "kind": "help-use-cases",
+  "module": "get-paid",
+  "sources": [
+    "content/en/help/guides/get-paid.json (identify money, tips on classify and return)",
+    "commerce-web src/app/features/receive/presentation/*.component.ts (receipts register, unidentified, virtual accounts, other receipts: descriptions)",
+    "commerce-web src/app/features/payments/presentation/payment-links.component.ts, payments-overview.component.ts"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Encaisser ?",
+    "title": "Encaisser associe chaque paiement reçu à un client et à une facture",
+    "rule": "L'argent que vous ne pouvez pas rattacher à un client est un risque : vous pouvez relancer quelqu'un qui a payé, ou oublier quelqu'un qui n'a pas payé.",
+    "why": "L'argent arrive souvent avant que quiconque sache à qui il appartient : un virement avec un libellé court, un paiement partiel, un paiement pour deux factures à la fois. Encaisser enregistre chaque paiement, le rattache aux factures qu'il règle et garde le reste en crédit sur le compte du client, si bien que vous ne relancez jamais quelqu'un qui a déjà payé.",
+    "steps": [
+      "L'argent arrive par carte, lien, virement ou numéro de compte propre au client.",
+      "Clafina l'enregistre comme un reçu. Si le payeur est connu, le reçu règle d'abord ses factures les plus anciennes.",
+      "Si le payeur n'est pas connu, l'argent attend dans Fonds à identifier que quelqu'un le rattache.",
+      "Ce qui reste demeure en crédit sur le compte du client."
+    ],
+    "forYou": {
+      "any": "{name} voit ce qui a été payé, ce qui reste dû et ce qui est arrivé sans nom, en {currency}.",
+      "retail": "Les clients qui paient par virement après coup sont rattachés à leurs commandes, sans deviner.",
+      "wholesale": "Un client professionnel règle quatre factures en un seul virement. Encaisser le répartit entre elles, des plus anciennes aux plus récentes.",
+      "restaurant": "Les comptes d'entreprise qui paient chaque mois sont rattachés à leur facture, et les paiements partiels sont conservés.",
+      "hotel": "Les acomptes et soldes des entreprises arrivent par virement et sont rattachés à la réservation concernée.",
+      "construction": "Les clients paient les factures d'étape en retard et en plusieurs fois. Chaque part est enregistrée sur la bonne étape.",
+      "healthcare": "Les assureurs paient de nombreux dossiers en un seul virement. Encaisser le répartit entre les factures des patients.",
+      "services": "Les clients paient un forfait et des heures supplémentaires en un seul virement. Chaque part arrive sur sa propre facture.",
+      "property": "Les locataires paient par virement avec leurs propres références. L'argent sans référence attend d'être identifié.",
+      "events": "Les clients paient un acompte, puis un solde. Les deux sont rattachés à la même réservation."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Envoyez à un client un lien pour le montant exact qu'il doit et laissez-le payer depuis son téléphone.",
+        "example": "Toute entreprise · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Rattachez un virement sans nom au client qui l'a envoyé, grâce au montant et à la référence.",
+        "example": "Boutique · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Répartissez un gros virement entre les factures d'un client, des plus anciennes aux plus récentes.",
+        "example": "Distributeur · Onitsha"
+      },
+      {
+        "for": "property",
+        "text": "Donnez à chaque locataire son propre numéro de compte pour que le loyer retrouve le bon bail.",
+        "example": "Propriétaire · Nairobi"
+      },
+      {
+        "for": "services",
+        "text": "Prenez un paiement partiel maintenant et laissez le reste de la facture ouvert.",
+        "example": "Cabinet de conseil · Accra"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/receive/receipts",
+      "question": "Pourquoi consulter les reçus ?",
+      "title": "Un reçu prouve qu'un client a payé, et pour quelles factures",
+      "why": "Un reçu enregistre un paiement reçu et ce qu'il a réglé. Il indique si l'argent a été affecté à des factures, gardé en crédit, rapproché de la banque, remboursé ou contesté. Vous pouvez ainsi répondre en quelques secondes à un client qui dit « J'ai déjà payé ».",
+      "steps": [
+        "L'argent arrive et un reçu est créé, à partir d'une carte, d'un lien, d'un virement ou à la main.",
+        "Le reçu est affecté aux factures du client, des plus anciennes aux plus récentes, sauf si vous en choisissez d'autres.",
+        "Ce qui reste demeure en crédit sur le compte du client.",
+        "Plus tard, le reçu est rapproché du relevé bancaire et peut être remboursé ou contesté."
+      ],
+      "forYou": {
+        "any": "{name} peut ouvrir n'importe quel reçu et voir qui a payé, combien, quelles factures il a soldées et si la banque l'a reçu.",
+        "retail": "Réglez le solde du compte d'un client avec un seul reçu quand il paie au comptoir des commandes antérieures.",
+        "wholesale": "Voyez quelles factures chaque paiement a soldées quand un client conteste son relevé.",
+        "services": "Montrez à un client le reçu du forfait qu'il dit avoir payé."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Retrouvez le reçu dont un client parle et renvoyez-le.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Remboursez un paiement encaissé deux fois, en gardant le reçu comme trace.",
+          "example": "Boutique · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Vérifiez quelles factures un paiement global a réglées avant de répondre à une question sur un relevé.",
+          "example": "Distributeur · Aba"
+        },
+        {
+          "for": "services",
+          "text": "Gardez un trop-perçu en crédit et utilisez-le sur la facture du mois prochain.",
+          "example": "Agence · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/unidentified",
+      "question": "Pourquoi identifier l'argent ?",
+      "title": "L'argent que vous ne pouvez pas encore attribuer est gardé en sûreté jusqu'à ce que quelqu'un le rattache",
+      "why": "Les virements bancaires arrivent souvent avec un libellé court ou absent. Tant que vous ne savez pas qui a envoyé l'argent, il ne peut régler aucune facture. Fonds à identifier garde chacun de ces paiements dans une seule liste, montre de qui il peut venir, du plus probable au moins probable, avec les raisons, et note qui l'a traité.",
+      "steps": [
+        "L'argent arrive et ne peut pas être rattaché à un client : il est donc listé ici.",
+        "Vous l'ouvrez et voyez les clients auxquels il peut appartenir, du plus probable au moins probable, avec les raisons.",
+        "Vous en choisissez un, indiquez quelles factures il règle, et ajoutez la retenue à la source, une petite perte ou des frais bancaires éventuels.",
+        "Ce qui reste devient un crédit sur le compte du client. Si ce n'est pas l'argent d'un client, vous le classez ou vous le rendez au payeur."
+      ],
+      "forYou": {
+        "any": "{name} ne laisse jamais d'argent inexpliqué dormir en banque. Chaque paiement a un responsable du suivi et une note de ce qui a été essayé.",
+        "retail": "Un client paie une commande par virement avec seulement son prénom comme libellé. Rattachez-le par le montant et la date.",
+        "wholesale": "Les clients professionnels paient plusieurs factures en un seul virement. Rattachez-le une fois et les factures les plus anciennes sont soldées.",
+        "property": "Des locataires paient leur loyer sans numéro de lot. Les suggestions désignent le locataire qui paie d'habitude cette somme.",
+        "healthcare": "Un assureur paie un lot avec sa seule référence. Identifiez-le et soldez les dossiers qu'il couvre."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rattachez un virement sans nom d'expéditeur au client dont une facture a le même montant.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Rendez au payeur l'argent envoyé par erreur, avec la référence du virement retour.",
+          "example": "Boutique · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Confiez un paiement difficile à attribuer à un collègue qui connaît le client, avec une note.",
+          "example": "Distributeur · Kano"
+        },
+        {
+          "for": "property",
+          "text": "Enregistrez sur le bon locataire un loyer arrivé sans référence.",
+          "example": "Propriétaire · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/virtual-accounts",
+      "question": "Pourquoi donner un numéro de compte aux clients ?",
+      "title": "Donnez à chaque client son propre numéro de compte pour que ses paiements vous retrouvent",
+      "why": "Un compte virtuel est un numéro de compte bancaire qui appartient à un seul client, détenu sous votre nom. Quand le client y envoie de l'argent, Clafina sait qui a payé sans que personne lise un libellé. Le paiement devient son reçu et règle ses factures.",
+      "steps": [
+        "Vous ouvrez Donner un compte à un client et choisissez le client.",
+        "Le client reçoit un numéro de compte qui lui est propre.",
+        "Vous le communiquez sur ses factures ou directement.",
+        "L'argent envoyé dessus est enregistré comme son reçu et règle ses factures."
+      ],
+      "forYou": {
+        "any": "{name} cesse de rattacher les virements à la main. Le numéro de compte dit qui a payé.",
+        "wholesale": "Chaque client professionnel paie sur son propre numéro, et ses factures sont soldées sans coup de téléphone.",
+        "property": "Chaque locataire a un numéro de compte, donc le loyer est rattaché au bon bail le jour même.",
+        "education": "Chaque parent paie les frais sur un numéro de compte lié à son enfant, si bien que les frais sont rattachés sans employé.",
+        "services": "Les clients au forfait paient chaque mois sur leur propre numéro."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Imprimez le numéro de compte du client sur chaque facture pour que les paiements se rattachent d'eux-mêmes.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "property",
+          "text": "Donnez un numéro de compte à chaque locataire et rattachez les loyers sans lire les libellés.",
+          "example": "Propriétaire · Lekki"
+        },
+        {
+          "for": "education",
+          "text": "Donnez à chaque parent un numéro de compte pour les frais de scolarité du trimestre.",
+          "example": "École · Abuja"
+        },
+        {
+          "for": "wholesale",
+          "text": "Donnez à un gros client son propre numéro et cessez de réclamer des preuves de paiement.",
+          "example": "Distributeur · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/receive/other",
+      "question": "Quand l'argent n'est-il pas une vente ?",
+      "title": "Tout l'argent qui entre n'est pas une vente, et il ne doit jamais être compté comme tel",
+      "why": "Un prêt, un apport en capital d'un propriétaire, une subvention, un remboursement de fournisseur et d'autres produits sont de l'argent bien réel, mais ce ne sont pas des revenus venant de clients. S'ils entraient comme des ventes, votre bénéfice paraîtrait meilleur qu'il n'est. Autres reçus enregistre chacun sur son propre compte, si bien que le financement n'est jamais compté comme un revenu.",
+      "steps": [
+        "Vous appuyez sur Enregistrer et indiquez ce qu'était l'argent : prêt, capital, subvention, remboursement de fournisseur ou autre produit.",
+        "Vous choisissez le compte auquel il appartient et l'endroit où il est arrivé.",
+        "Vous le comptabilisez. Il apparaît en comptabilité sous sa propre rubrique.",
+        "Il est rapproché plus tard du relevé bancaire, comme n'importe quel autre reçu."
+      ],
+      "forYou": {
+        "any": "Le bénéfice de {name} reste fidèle à la réalité. Un prêt augmente votre trésorerie et votre dette, pas vos ventes.",
+        "farming": "Enregistrez une subvention ou une aide aux intrants comme une subvention, pas comme un produit de la vente de récoltes.",
+        "education": "Enregistrez les dons et les subventions à part des frais de scolarité.",
+        "construction": "Enregistrez le remboursement d'un fournisseur pour du matériel retourné en diminution des coûts, pas comme une vente.",
+        "events": "Enregistrez l'argent du parrainage à part de la vente de billets."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Enregistrez un prêt bancaire arrivé, pour qu'il apparaisse comme une dette et non comme un revenu.",
+          "example": "Boutique · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Enregistrez un propriétaire qui met davantage de son argent dans l'entreprise.",
+          "example": "Fondateur · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Enregistrez sous sa propre rubrique une subvention d'un programme de développement.",
+          "example": "Coopérative agricole · Kaduna"
+        },
+        {
+          "for": "construction",
+          "text": "Enregistrez le remboursement d'un fournisseur pour du ciment retourné en diminution du coût d'origine.",
+          "example": "Entrepreneur · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payment-links",
+      "question": "Pourquoi envoyer un lien de paiement ?",
+      "title": "Un lien de paiement permet à n'importe qui de vous payer depuis son téléphone, sans compte pour se connecter",
+      "why": "Un lien de paiement est une adresse web qui ouvre une page de paiement pour un montant que vous fixez. Il convient à quelqu'un qui n'est pas encore client, ou qui est loin. Vous choisissez un montant fixe, un montant choisi par le payeur, ou un lien rattaché à une facture.",
+      "steps": [
+        "Vous créez un lien et choisissez le montant : fixe, choisi par le payeur, ou le solde d'une facture.",
+        "Vous l'envoyez par e-mail, messagerie ou SMS, ou vous l'imprimez sur une facture.",
+        "Le payeur l'ouvre et paie par carte ou par virement.",
+        "Le paiement est enregistré avec ses frais et son statut, et règle la facture pour laquelle il a été créé."
+      ],
+      "forYou": {
+        "any": "{name} peut demander de l'argent en un seul message, sans dicter de coordonnées bancaires au téléphone.",
+        "retail": "Encaissez une commande passée par téléphone avant le départ du livreur.",
+        "restaurant": "Encaissez un acompte pour une table ou une commande de traiteur.",
+        "services": "Envoyez un lien avec la facture pour que les clients paient le jour même.",
+        "events": "Partagez avec les invités un lien pour les billets ou les acomptes.",
+        "education": "Envoyez aux parents un lien pour les frais de scolarité ou une sortie."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Envoyez un lien pour le montant exact d'une facture et voyez-la soldée dès qu'elle est payée.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Partagez un lien où le payeur choisit le montant, pour des dons ou des paiements partiels.",
+          "example": "Église · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Encaissez un acompte pour une commande de traiteur de mariage.",
+          "example": "Traiteur · Port Harcourt"
+        },
+        {
+          "for": "events",
+          "text": "Envoyez aux invités un lien pour un billet et voyez qui a payé.",
+          "example": "Organisateur d'événements · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/payments",
+      "question": "Pourquoi surveiller Paiements ?",
+      "title": "Paiements montre chaque tentative de paiement par carte et par virement, séparément de celles qui ont abouti",
+      "why": "Toutes les tentatives n'aboutissent pas : des cartes sont refusées, des virements expirent, des clients ferment la page. Paiements distingue l'argent reçu des simples tentatives, et l'argent reçu de l'argent remboursé ou versé sur votre compte. Vous voyez les frais de chaque paiement et son statut, si bien que votre comptabilité correspond à ce que votre prestataire de paiement vous a versé.",
+      "steps": [
+        "Un payeur essaie de payer par carte ou par virement, depuis un lien ou une facture.",
+        "Chaque tentative est listée avec son montant, ses frais et son statut.",
+        "Une tentative réussie devient un reçu sur la facture du client.",
+        "Vous pouvez suivre un remboursement, un litige ou ce qui a été versé sur votre compte."
+      ],
+      "forYou": {
+        "any": "{name} fait la différence entre l'argent reçu et une tentative échouée, et voit ce que chacun a coûté en frais.",
+        "retail": "Vérifiez pourquoi un client dit avoir payé alors que la commande apparaît encore impayée.",
+        "restaurant": "Voyez quelles commandes en ligne ont été payées et quelles tentatives ont été abandonnées.",
+        "services": "Voyez les frais de carte sur les paiements des clients au fil du mois."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Vérifiez un paiement qu'un client dit abouti alors que la facture apparaît encore impayée.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Comparez les frais payés ce mois-ci avec ce que vous avez encaissé.",
+          "example": "Boutique · Accra"
+        },
+        {
+          "for": "retail",
+          "text": "Remboursez un paiement par carte pour une commande retournée et voyez-le versé.",
+          "example": "Boutique d'électronique · Ikeja"
+        },
+        {
+          "for": "services",
+          "text": "Suivez un paiement par carte contesté jusqu'à son règlement.",
+          "example": "Agence · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

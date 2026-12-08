@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Die Kisten und Flaschen bei jedem Kunden, das dazugehörige Pfand und wer über seinem Limit liegt.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Lager Ikeja" },
+  "nav": [
+    { "label": "Großhandel", "items": [{ "label": "Touren und Ladungen" }, { "label": "Transporter abrechnen", "badge": "1" }, { "label": "Leergut und Pfand", "active": true }, { "label": "Lagergeldabrechnung" }] },
+    { "label": "Kunden", "items": [{ "label": "Alle", "badge": "312" }, { "label": "Über Limit", "badge": "9" }, { "label": "60 Tage keine Rückgabe", "badge": "21" }, { "label": "Ausgeglichen", "badge": "190" }] }
+  ],
+  "search": "Kunden suchen",
+  "title": "Leergut und Pfand",
+  "subtitle": "Aus dem Leergutkonto, älteste Kiste zuerst. Gezählt in Kisten zu 24 × 60 cl; Flaschen und Fässer haben eigene Zeilen.",
+  "actions": [{ "label": "Leergutrückgabe erfassen", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Kisten draußen", "value": "14,820", "note": "Bei 312 Kunden" },
+      { "icon": "money", "label": "Gehaltenes Pfand", "value": { "money": 148200000 }, "note": "₦10,000 je Kiste" },
+      { "icon": "alert", "label": "Über ihrem Limit", "value": "9", "change": { "tone": "bad", "text": "Nächste Lieferung gesperrt" } },
+      { "icon": "up", "label": "Heute abgeholt", "value": "812", "note": "Von bisher 6 Transportern" }
+    ] },
+    { "type": "table", "columns": [{ "label": "Kunde" }, { "label": "Gebiet und Tour" }, { "label": "Draußen", "numeric": true }, { "label": "Pfand", "numeric": true }, { "label": "Limit", "numeric": true }, { "label": "Status" }, { "label": "Älteste Kiste" }], "rows": [
+      ["Mama Tola Stores", "Ikeja · R1", "184", { "money": 1840000 }, "200", { "pill": "good", "text": "Im Limit" }, "34 Tage"],
+      ["Okechukwu Bar", "Agege · R1", "420", { "money": 4200000 }, "400", { "pill": "bad", "text": "20 darüber" }, "71 Tage"],
+      ["Ajibola Supermarket", "Surulere · R2", "96", { "money": 960000 }, "150", { "pill": "good", "text": "Im Limit" }, "12 Tage"],
+      ["Mushin Cash and Carry", "Mushin · R6", "612", { "money": 6120000 }, "600", { "pill": "bad", "text": "12 darüber" }, "58 Tage"],
+      ["Alade Wholesale", "Mushin · R6", "380", { "money": 3800000 }, "500", { "pill": "warn", "text": "Alte Kisten" }, "88 Tage"],
+      ["Ikorodu Bakeries", "Ikorodu · R4", "210", { "money": 2100000 }, "250", { "pill": "good", "text": "Im Limit" }, "22 Tage"]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Okechukwu Bar · Bewegungen, neueste zuerst", "columns": [{ "label": "Datum" }, { "label": "Bewegung" }, { "label": "Kisten", "numeric": true }, { "label": "Danach draußen", "numeric": true }], "rows": [
+        ["17. Okt.", "Geliefert, Ladung VLD-1015", "+ 40", "420"],
+        ["15. Okt.", "Abgeholt von Segun", "− 36", "380"],
+        ["12. Okt.", "Geliefert, Ladung VLD-1004", "+ 60", "416"],
+        ["10. Okt.", "Abgeholt von Segun", "− 24", "356"]
+      ] },
+      { "type": "attention", "title": "Okechukwu Bar · Ziel 14 Tage · Limit 400", "items": [
+        { "tone": "bad", "icon": "alert", "title": "Die nächste Lieferung ist gesperrt", "body": "Er liegt 20 Kisten über seinem Limit. Die heutige Bestellung bringt 30 dazu, also kann der Fahrer liefern, wenn beim Halt 50 Kisten Leergut zurückkommen.", "action": "Kunden öffnen" }
+      ] }
+    ] }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "kind": "help-use-cases",
+  "module": "inventory",
+  "sources": [
+    "content/en/help/guides/inventory.json (see stock, reorder levels, transfers, counts, corrections, type transfers, stock classes)",
+    "content/en/help/catalogue.json (description of Inventory types)"
+  ],
+  "story": {
+    "question": "Por que controlar o estoque aqui?",
+    "title": "Saiba o que você tem, onde está e por que mudou",
+    "rule": "Estoque é dinheiro parado em uma prateleira. Uma quantidade que alguém pode sobrescrever sem motivo é uma quantidade em que ninguém pode confiar.",
+    "why": "O Estoque mostra o que cada um dos seus locais tem e todas as formas de isso mudar. Uma quantidade nunca é digitada por cima. Cada mudança é uma movimentação, com o documento que a causou: uma venda, um recebimento, uma transferência, uma contagem ou uma correção. Assim, quando um número parece errado, você pode seguir o rastro até a causa.",
+    "steps": [
+      "Você abre Níveis de estoque, escolhe um local e vê o que há em estoque em relação ao ponto de reposição.",
+      "O estoque só muda por documentos: recebimentos o aumentam, vendas o diminuem, transferências o movem entre locais.",
+      "Você conta a prateleira de vez em quando. Aprovar uma contagem lança uma correção para cada linha que difere, com o motivo que você deu.",
+      "Quando o estoque chega ao ponto de reposição, o Clafina pode redigir as requisições de compra para você revisar."
+    ],
+    "forYou": {
+      "any": "{name} vê o estoque em cada um de {places} e pode seguir qualquer número até o documento por trás dele.",
+      "retail": "Mantenha as prateleiras de cada loja em dia, mova estoque do depósito para as lojas e seja avisado antes de um item campeão de vendas acabar.",
+      "wholesale": "Mantenha o depósito e as vans contados e mova estoque entre eles com o registro de quem enviou e de quem recebeu.",
+      "restaurant": "Conte a cozinha e o bar e veja quais ingredientes estão acabando antes do serviço.",
+      "hotel": "Conte os frigobares, a rouparia e os estoques da cozinha e veja o que cada andar ou depósito usou.",
+      "construction": "Mova materiais do pátio para cada obra e conte o que sobra em cada uma.",
+      "healthcare": "Conte medicamentos e materiais e mantenha o que está retido ou avariado separado do que pode ser entregue.",
+      "manufacturing": "Mantenha separados matérias-primas, produtos em processo e produtos acabados e mova estoque entre eles por um motivo.",
+      "farming": "Conte o que está no depósito e na câmara fria e leve a produção ao mercado com um registro."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Abra o histórico de um item para ver cada mudança no estoque dele em um local e o documento por trás de cada uma.", "example": "Qualquer negócio · Lagos" },
+      { "for": "any", "text": "Conte uma prateleira no fim do mês, digite o que encontrar e aprove, para a contabilidade bater com a prateleira.", "example": "Loja · Nairobi" },
+      { "for": "retail", "text": "Envie estoque do depósito para uma loja e receba-o lá com a contagem do que chegou.", "example": "Varejista · Accra" },
+      { "for": "wholesale", "text": "Defina um ponto de reposição para cada item e gere de uma vez as requisições de todos os que ficaram abaixo dele.", "example": "Distribuidora · Onitsha" },
+      { "for": "restaurant", "text": "Dê baixa em estoque estragado com um motivo, para o desperdício aparecer nos números.", "example": "Restaurante · Johannesburg" },
+      { "for": "healthcare", "text": "Tire mercadorias avariadas do que é vendável, para nunca serem entregues por engano.", "example": "Farmácia · Kigali" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/inventory/stock",
+      "question": "Como vejo meu estoque?",
+      "title": "Veja o que cada local tem e como chegou lá",
+      "rule": "Você não pode vender, comprar nem contar o que não consegue ver.",
+      "why": "Níveis de estoque lista o que cada local tem. Cada linha mostra o que há em estoque, o ponto de reposição e o preço no local. Escolha Histórico em uma linha para ver cada mudança no estoque desse item nesse local e o documento que a causou.",
+      "steps": [
+        "Você abre Níveis de estoque e escolhe o local.",
+        "Você busca um item por nome ou SKU, o código que o identifica.",
+        "Você lê o que há em estoque em relação ao ponto de reposição.",
+        "Você escolhe Histórico em uma linha para ver cada movimentação e o documento por trás dela."
+      ],
+      "forYou": {
+        "any": "{name} consegue responder quantas unidades tem e onde, sem percorrer as prateleiras.",
+        "retail": "Confira o estoque de uma loja antes de prometer um item a um cliente.",
+        "wholesale": "Confira o depósito antes de confirmar um pedido grande.",
+        "restaurant": "Confira o que há na cozinha antes de o fornecedor ligar.",
+        "construction": "Confira o que há no pátio antes de mandar um caminhão para a obra."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Busque um item e veja o que cada local tem.", "example": "Loja · Lagos" },
+        { "for": "any", "text": "Abra o Histórico para descobrir por que uma quantidade caiu em um dia de que ninguém se lembra.", "example": "Empresa comercial · Abuja" },
+        { "for": "retail", "text": "Diga a um cliente no caixa se a outra loja tem o tamanho dele.", "example": "Sapataria · Nairobi" }
+      ]
+    },
+    {
+      "page": "/inventory/levels",
+      "question": "Como os pontos de reposição ajudam?",
+      "title": "Seja avisado de quando comprar mais e redija o pedido",
+      "rule": "Ficar sem estoque perde vendas. Comprar cedo demais prende dinheiro.",
+      "why": "Um ponto de reposição é a quantidade em que você quer comprar mais. Para cada item em cada local, você define um mínimo, um nível de segurança, um ponto de reposição e uma quantidade de reposição. Cada linha então mostra a situação: sem estoque, abaixo do mínimo, abaixo da segurança, no ponto de reposição ou em ordem.",
+      "steps": [
+        "Você abre Pontos de reposição. Os registros de estoque aparecem listados com seus níveis, o pior primeiro.",
+        "Você marca itens e clica em Definir níveis, depois informa os quatro números, cada um pelo menos igual ao anterior.",
+        "Você clica em Pedir o que precisa. Você vê o que seria pedido para cada local e quanto custaria, mais ou menos.",
+        "Você clica em Gerar, e um rascunho de requisição de compra é criado para cada local. Nada vai para um fornecedor: um comprador revisa e envia."
+      ],
+      "forYou": {
+        "any": "{name} deixa de descobrir que um item acabou só quando um cliente pergunta por ele.",
+        "retail": "Defina níveis mais altos para os itens que vendem rápido e deixe o sistema redigir o pedido da semana.",
+        "wholesale": "Defina níveis para cada item no depósito, para a compra começar antes de um cliente ser dispensado.",
+        "restaurant": "Defina níveis para itens básicos, como óleo e arroz, para a cozinha nunca parar por falta deles.",
+        "healthcare": "Defina níveis para os medicamentos essenciais, para a falta ser vista cedo."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Defina um ponto de reposição em cada item que vende toda semana e depois gere as requisições com um clique.", "example": "Loja · Lagos" },
+        { "for": "wholesale", "text": "Ordene pelo pior primeiro e compre o que está sem estoque antes de qualquer outra coisa.", "example": "Distribuidora · Aba" },
+        { "for": "healthcare", "text": "Defina um nível de segurança nos medicamentos essenciais para dar tempo de repor.", "example": "Farmácia · Nairobi" },
+        { "for": "restaurant", "text": "Gere uma requisição dos itens baixos do bar toda quinta-feira.", "example": "Bar · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/transfers",
+      "question": "Por que usar transferências entre locais?",
+      "title": "Mova estoque de um local para outro, com registro nas duas pontas",
+      "rule": "O estoque que sai de um local precisa chegar a outro, ou alguém tem de dizer para onde ele foi.",
+      "why": "Uma transferência envia estoque de um dos seus locais para outro. Enquanto viaja, ele é contado, mas não pode ser vendido, então ninguém vende o que está a caminho. Na outra ponta, alguém o recebe e diz quanto chegou. O que faltar é deixado a caminho por enquanto ou recebe baixa como perdido em trânsito.",
+      "steps": [
+        "Você clica em Nova transferência e escolhe de onde sai e para onde vai e o dia previsto.",
+        "Você adiciona o que está sendo enviado e quantas unidades de cada um.",
+        "Você clica em Salvar e enviar. Quando suas configurações pedem aprovação, ela espera, e você clica em Enviar depois de aprovada.",
+        "Na outra ponta, alguém clica em Receber e diz quem contou e quanto de cada item chegou.",
+        "Você diz o que acontece com o que faltou."
+      ],
+      "forYou": {
+        "any": "{name} vê o estoque em trânsito, para ele não ser contado duas vezes nem vendido por engano.",
+        "retail": "Reabasteça cada loja a partir do depósito e descubra no mesmo dia se uma caixa não chegou.",
+        "wholesale": "Carregue as vans a partir do depósito com o registro do que cada uma leva.",
+        "construction": "Mova materiais do pátio para uma obra e anote o que chegou.",
+        "restaurant": "Mova estoque da cozinha central para cada unidade."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envie vinte caixas para outra unidade e receba-as lá com a contagem do que chegou.", "example": "Empresa comercial · Lagos" },
+        { "for": "retail", "text": "Registre duas caixas a menos em uma loja e dê baixa nelas como perdidas em trânsito.", "example": "Varejista · Nairobi" },
+        { "for": "construction", "text": "Mova cimento do pátio para uma obra com a transportadora e o veículo anotados.", "example": "Construtora · Kumasi" },
+        { "for": "restaurant", "text": "Reabasteça três unidades a partir da cozinha central toda manhã.", "example": "Rede de restaurantes · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/counts",
+      "question": "Por que contar o estoque?",
+      "title": "Conte a prateleira e acerte a contabilidade",
+      "rule": "Em todo negócio, estoque se perde, se estraga e é contado errado. Uma contagem é como a contabilidade alcança a prateleira.",
+      "why": "Uma contagem de estoque compara o que a contabilidade diz com o que realmente está na prateleira. Você a inicia na prateleira, para o número da contabilidade ficar fixado naquele momento. Você digita o que contar. Quando você aprova a contagem, uma correção é lançada para cada linha que difere, com o motivo que você deu. Não é possível desfazer.",
+      "steps": [
+        "Você clica em Iniciar contagem e escolhe onde, o que contar e por quê, como uma contagem do fim do mês.",
+        "Você clica em Iniciar a contagem quando estiver na prateleira.",
+        "Você digita o que contar em cada linha ou usa Contar no celular para ir item por item.",
+        "Você salva suas contagens e depois clica em Aprovar. Uma correção é lançada para cada linha que difere."
+      ],
+      "forYou": {
+        "any": "{name} consegue descobrir onde o estoque está sumindo e acertar a contabilidade.",
+        "retail": "Conte uma loja depois do expediente e veja quais itens sumiram.",
+        "wholesale": "Conte o depósito por corredor no fim do mês.",
+        "restaurant": "Conte o bar e a despensa antes de o mês fechar.",
+        "healthcare": "Conte medicamentos e veja as diferenças antes de uma inspeção."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Faça uma contagem de fim de mês e aprove-a para que cada correção leve o motivo.", "example": "Loja · Lagos" },
+        { "for": "retail", "text": "Conte no celular enquanto percorre as prateleiras e aprove depois na mesa.", "example": "Supermercado · Nairobi" },
+        { "for": "wholesale", "text": "Conte uma zona do depósito por semana em vez de fechar por um dia.", "example": "Distribuidora · Onitsha" }
+      ]
+    },
+    {
+      "page": "/inventory/adjustment-requests",
+      "question": "Por que pedir antes de corrigir o estoque?",
+      "title": "Uma correção manual precisa de um motivo e, às vezes, de uma segunda pessoa",
+      "rule": "Mudar um número de estoque à mão é como erros e furtos se escondem. Isso deve deixar rastro.",
+      "why": "Você pode corrigir uma quantidade dizendo qual ela é, ou quanto somar ou tirar, com um motivo. A gaveta mostra o que o sistema tem e o que terá depois. Quando suas configurações pedem, a correção espera pelos aprovadores, e a quantidade só muda quando eles concordam.",
+      "steps": [
+        "Em Níveis de estoque, você escolhe Ajustar quantidade na linha do item.",
+        "Você diz qual é a quantidade, ou soma ou tira, e escolhe um motivo.",
+        "Você clica em Salvar a correção ou em Pedir a correção, quando ela precisa ser pedida antes.",
+        "Você acompanha o pedido em Pedidos de ajuste."
+      ],
+      "forYou": {
+        "any": "Em {name}, toda mudança manual no estoque tem um motivo ao lado e, quando preciso, o sim de uma segunda pessoa.",
+        "retail": "Dê baixa em um item avariado com o motivo, para a perda aparecer nos números.",
+        "restaurant": "Dê baixa em comida estragada toda noite, com um motivo.",
+        "healthcare": "Dê baixa em remédio vencido, com o motivo.",
+        "wholesale": "Corrija uma contagem errada, com a aprovação de um gerente."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Tire duas unidades quebradas com o motivo avariado.", "example": "Loja · Lagos" },
+        { "for": "any", "text": "Espere o gerente aprovar uma correção grande antes de a quantidade mudar.", "example": "Depósito · Abuja" },
+        { "for": "restaurant", "text": "Dê baixa em um engradado de tomates estragados no fim do dia.", "example": "Restaurante · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/type-transfers",
+      "question": "O que é uma transferência de tipo?",
+      "title": "Mova mercadorias de um tipo de estoque para outro sem mudar o valor delas",
+      "rule": "Nem todo estoque em uma prateleira pode ser vendido. Mercadorias aguardando liberação, avariadas ou reservadas para a produção não devem ser contadas como vendáveis.",
+      "why": "Um tipo de estoque é uma espécie de estoque, como vendável, avariado ou reservado para a produção. Uma transferência de tipo move mercadorias de um local de um tipo para outro, como de aguardando liberação para vendável, por um motivo que você escolhe. O valor delas não muda.",
+      "steps": [
+        "Você clica em Nova transferência de tipo e escolhe o local e o tipo de onde as mercadorias saem e em que entram.",
+        "Você adiciona os itens e quantas unidades de cada um, com o motivo.",
+        "Você clica em Salvar rascunho e depois em Mover o estoque.",
+        "Quando suas configurações pedem aprovação, o botão diz Enviar para aprovação, e a transferência espera."
+      ],
+      "forYou": {
+        "any": "{name} vende só o que realmente pode ser vendido e ainda sabe o que tem nos outros tipos.",
+        "retail": "Mova itens devolvidos para avariado até serem inspecionados.",
+        "manufacturing": "Mova materiais para o tipo reservado para a produção.",
+        "healthcare": "Mova mercadorias em inspeção para vendável quando forem liberadas.",
+        "wholesale": "Libere para vendável as mercadorias que chegaram retidas, quando passarem."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Mova uma entrega de aguardando liberação para vendável depois de conferi-la.", "example": "Loja · Lagos" },
+        { "for": "retail", "text": "Mova um item devolvido para avariado para ele não ser vendido.", "example": "Varejista · Nairobi" },
+        { "for": "manufacturing", "text": "Mova materiais para reservado para a produção quando um trabalho começar.", "example": "Fábrica · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/types",
+      "question": "O que são tipos de estoque?",
+      "title": "Mantenha o estoque vendável separado do que não pode ser vendido",
+      "rule": "Um número que mistura estoque bom e ruim é um número que engana.",
+      "why": "Tipos de estoque são espécies de estoque, como vendável, avariado ou reservado para a produção. Eles deixam você guardar mercadorias nos seus locais sem contá-las como disponíveis para venda.",
+      "steps": [
+        "Você vê os tipos que o seu negócio usa.",
+        "O estoque fica em um tipo em cada local.",
+        "Você usa uma transferência de tipo para mover mercadorias de um tipo para outro."
+      ],
+      "forYou": {
+        "any": "{name} pode guardar mercadorias avariadas ou em espera sem que elas sejam oferecidas a clientes.",
+        "retail": "Mantenha as devoluções avariadas separadas do que está na prateleira.",
+        "manufacturing": "Mantenha os materiais para produção separados dos produtos acabados.",
+        "healthcare": "Mantenha as mercadorias retidas separadas do que pode ser entregue."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Mantenha uma entrega como aguardando liberação até ser conferida.", "example": "Loja · Lagos" },
+        { "for": "retail", "text": "Mantenha as devoluções em avariado até uma decisão ser tomada.", "example": "Varejista · Nairobi" },
+        { "for": "manufacturing", "text": "Mantenha materiais como reservados para a produção.", "example": "Fábrica · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/classes",
+      "question": "Por que contar com mais frequência os itens valiosos?",
+      "title": "Conte com mais frequência o que mais importa",
+      "rule": "Uma pequena parte dos itens costuma concentrar a maior parte do valor. Esses itens merecem mais atenção do que os demais.",
+      "why": "As classes de estoque ordenam os itens pelo valor que sai do estoque e dizem quais estão na hora de contar. Os itens que mais importam são contados com mais frequência, e os demais com menos, para o tempo de contagem ir onde está o dinheiro.",
+      "steps": [
+        "Você abre Classes de estoque e vê os itens ordenados pelo valor que sai do estoque.",
+        "Você vê quais estão na hora de contar.",
+        "Você conta esses em Contagens de estoque."
+      ],
+      "forYou": {
+        "any": "{name} gasta o tempo de contagem onde as perdas doeriam mais.",
+        "retail": "Conte os itens caros toda semana e os baratos a cada trimestre.",
+        "wholesale": "Conte as linhas rápidas e de alto valor com mais frequência do que as lentas e baratas.",
+        "manufacturing": "Conte os materiais caros com mais frequência."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Conte os itens do topo do ranking toda semana e deixe os mais lentos para o fim do trimestre.", "example": "Empresa comercial · Lagos" },
+        { "for": "retail", "text": "Conte celulares e tablets toda semana e acessórios todo mês.", "example": "Loja de eletrônicos · Nairobi" },
+        { "for": "wholesale", "text": "Conte primeiro as linhas mais vendidas no depósito.", "example": "Distribuidora · Aba" }
+      ]
+    }
+  ]
+}

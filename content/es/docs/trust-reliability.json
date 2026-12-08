@@ -1,0 +1,96 @@
+{
+  "kind": "doc",
+  "sources": [
+    "docs/product-source/POINT_OF_SALE.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/LIVE_UPDATES.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/MOBILE.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages",
+    "docs/product-facts.md#product-pos--point-of-sale"
+  ],
+  "meta": {
+    "title": "Confiabilidad · Clafina",
+    "description": "Cajas que siguen vendiendo sin conexión, registros que nunca se pierden entre pasos, copias reconstruidas desde el origen y pantallas que muestran cómo están las cosas."
+  },
+  "hero": {
+    "eyebrow": "Centro de confianza",
+    "title": "Hecho para seguir funcionando.",
+    "lede": "Se cae internet, un celular se queda sin señal, un servicio al que se conecta deja de responder. Clafina está hecho para que, cuando eso pasa, el trabajo continúe y no se pierda nada."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "offline-tills",
+      "heading": "Cajas que venden sin conexión",
+      "paragraphs": [
+        "Una caja de Clafina escribe cada venta primero en su propio registro local y luego la envía. Vender en línea y vender sin conexión siguen el mismo camino; sin conexión, la cola simplemente es más larga. La caja en el navegador abre sin ninguna red.",
+        "Las ventas se envían de la más antigua a la más reciente y se reintentan hasta que Clafina confirma que las tiene. La caja no borra nada hasta que se le confirma que llegó, y cada venta se registra una sola vez, sin importar cuántas veces se envíe.",
+        "Usted decide hasta dónde puede llegar una caja por su cuenta: qué productos puede vender sin conexión y cuántos, cuánto tiempo puede estar sin conexión, el valor por turno y qué formas de pago acepta. La caja verifica esto antes de cobrarle al cliente, no después."
+      ],
+      "list": [
+        "El inventario que usted reserva para una caja no lo pueden vender la tienda ni otra caja.",
+        "Si dos cajas vendieron la última unidad mientras estaban sin conexión, ambas ventas se mantienen y Clafina lo señala, indicando dónde más hay inventario del artículo.",
+        "Todo lo que requiere la intervención de una persona, como un precio que cambió, espera como una excepción de sincronización hasta que alguien la resuelva."
+      ]
+    },
+    {
+      "id": "phone",
+      "heading": "Celulares y la planta de producción",
+      "paragraphs": [
+        "La aplicación para celular conserva parte del trabajo cuando se va la señal y lo envía después. Las aprobaciones y todo lo que mueve dinero esperan a tener conexión, para que nada se apruebe dos veces ni se pague con cifras desactualizadas.",
+        "La pantalla de la planta de producción y las revisiones de activos en campo también siguen funcionando sin conexión y se ponen al día cuando vuelven a conectarse."
+      ]
+    },
+    {
+      "id": "nothing-lost",
+      "heading": "Nada se pierde entre un paso y otro",
+      "paragraphs": [
+        "Cuando guarda algo, el registro, su entrada de auditoría y el aviso de que cambió se escriben juntos, o no se escribe nada. Así, un cambio que falla nunca le dice a otra parte de Clafina que ocurrió.",
+        "Un documento que no se puede registrar en la contabilidad de inmediato espera en una cola pendiente y se vuelve a intentar. Un webhook que su sistema no responde se reintenta, y una conexión con otro servicio que deja de funcionar se marca como fallida, con el motivo."
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "Copias de seguridad y recuperación",
+      "paragraphs": [
+        "Lo que usted guarda es el origen. Las copias rápidas que leen sus pantallas se reconstruyen a partir de él, y los eventos entre ambos se conservan el tiempo suficiente para volver a procesarlos. Si se pierde una copia, se reconstruye, no se adivina.",
+        "Sus cifras también se pueden verificar contra el origen: los paneles indican si coinciden con la contabilidad, y el registro de auditoría de finanzas se puede revisar en busca de cualquier ruptura.",
+        {
+          "text": "Del correo empresarial se hacen copias de seguridad cifradas en un lugar separado, varias veces al día. Se puede restaurar un servidor de correo completo o un solo buzón, y el correo que llega durante una interrupción espera y se entrega después.",
+          "prelaunch": "product-email"
+        }
+      ]
+    },
+    {
+      "id": "live-status",
+      "heading": "Ver cómo están las cosas",
+      "paragraphs": [
+        "Las pantallas de Clafina se actualizan a medida que suceden las cosas, a través de una sola conexión en vivo, sin tener que actualizar la página. Si la conexión se cae, la pantalla se pone al día cuando vuelve.",
+        "Cada parte le indica su propio estado. Una caja muestra lo que todavía está enviando y cualquier problema. La página de integraciones muestra cada conexión como conectada o fallida, con el motivo. Un endpoint de webhook que sigue fallando se pausa y lo indica, y la página de estado de una tienda en línea muestra cuánto retraso tiene su catálogo."
+      ]
+    },
+    {
+      "id": "availability",
+      "heading": "Disponibilidad",
+      "paragraphs": [
+        "Publicaremos aquí una cifra de disponibilidad solo cuando podamos respaldarla.",
+        {
+          "text": "Clafina está disponible el 99.9% del tiempo.",
+          "claim": "claims.uptime"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "¿Algo no funciona?",
+    "body": "Cuéntele a nuestro equipo de soporte lo que ve y cuándo empezó. El centro de ayuda tiene las respuestas a las preguntas frecuentes.",
+    "email": "support",
+    "routes": ["help", "why-offline", "product-pos", "trust-security"]
+  }
+}

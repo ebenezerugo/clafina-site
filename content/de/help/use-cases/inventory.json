@@ -1,0 +1,240 @@
+{
+  "kind": "help-use-cases",
+  "module": "inventory",
+  "sources": [
+    "content/en/help/guides/inventory.json (see stock, reorder levels, transfers, counts, corrections, type transfers, stock classes)",
+    "content/en/help/catalogue.json (description of Inventory types)"
+  ],
+  "story": {
+    "question": "Wozu den Bestand hier führen?",
+    "title": "Wissen, was Sie haben, wo es liegt und warum es sich geändert hat",
+    "rule": "Bestand ist Geld, das im Regal liegt. Eine Menge, die jemand ohne Grund überschreiben kann, ist eine Menge, der niemand trauen kann.",
+    "why": "Der Bereich Bestand zeigt, was an jedem Ihrer Standorte liegt und wie es sich ändert. Eine Menge wird nie überschrieben. Jede Änderung ist eine Bewegung mit dem Dokument, das sie ausgelöst hat: ein Verkauf, ein Wareneingang, eine Umlagerung, eine Inventur oder eine Korrektur. Wenn eine Zahl falsch aussieht, können Sie sie also bis zur Ursache zurückverfolgen.",
+    "steps": [
+      "Sie öffnen Lagerbestände, wählen einen Standort und sehen den vorrätigen Bestand im Vergleich zum Meldebestand.",
+      "Bestand ändert sich nur durch Dokumente: Wareneingänge erhöhen ihn, Verkäufe verringern ihn, Umlagerungen bewegen ihn zwischen Standorten.",
+      "Sie zählen das Regal ab und zu. Die Freigabe einer Inventur verbucht für jede abweichende Position eine Korrektur mit dem angegebenen Grund.",
+      "Fällt der Bestand auf seinen Meldebestand, kann Clafina die Bedarfsanforderungen entwerfen, damit Sie sie prüfen."
+    ],
+    "forYou": {
+      "any": "{name} sieht den Bestand, den {places} jeweils führen, und kann jede Zahl bis zum Dokument dahinter zurückverfolgen.",
+      "retail": "Sorgen Sie dafür, dass die Regalbestände jedes Ladens stimmen, lagern Sie Bestand vom Lager in die Läden um und erfahren Sie es, bevor ein Bestseller ausgeht.",
+      "wholesale": "Behalten Sie den Bestand in Lager und Transportern im Griff und lagern Sie zwischen ihnen um, mit einem Nachweis, wer gesendet und wer angenommen hat.",
+      "restaurant": "Zählen Sie Küche und Bar und sehen Sie vor dem Service, welche Zutaten knapp werden.",
+      "hotel": "Zählen Sie Minibars, Wäsche und Küchenlager und sehen Sie, was jede Etage oder jedes Lager verbraucht hat.",
+      "construction": "Bringen Sie Material vom Bauhof zu jeder Baustelle und zählen Sie, was auf jeder übrig ist.",
+      "healthcare": "Zählen Sie Medikamente und Verbrauchsmaterial und halten Sie Zurückgehaltenes oder Beschädigtes getrennt von dem, was ausgegeben werden darf.",
+      "manufacturing": "Halten Sie Rohstoffe, unfertige Erzeugnisse und Fertigwaren getrennt und verschieben Sie Bestand mit Grund zwischen ihnen.",
+      "farming": "Zählen Sie, was im Lager und im Kühlraum liegt, und bringen Sie Erzeugnisse mit Nachweis zum Markt."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Den Verlauf eines Artikels öffnen, um jede Änderung seines Bestands an einem Standort und das Dokument dahinter zu sehen.", "example": "Jedes Unternehmen · Lagos" },
+      { "for": "any", "text": "Ein Regal zum Monatsende zählen, das Ergebnis eintragen und freigeben, damit die Buchhaltung zum Regal passt.", "example": "Laden · Nairobi" },
+      { "for": "retail", "text": "Bestand vom Lager an einen Laden senden und ihn dort mit der angekommenen Menge annehmen.", "example": "Einzelhändler · Accra" },
+      { "for": "wholesale", "text": "Für jeden Artikel einen Meldebestand festlegen und die Bedarfsanforderungen für alle darunter gefallenen Artikel auf einmal erstellen.", "example": "Großhändler · Onitsha" },
+      { "for": "restaurant", "text": "Verdorbenen Bestand mit Grund abschreiben, damit der Verlust in den Zahlen sichtbar wird.", "example": "Restaurant · Johannesburg" },
+      { "for": "healthcare", "text": "Beschädigte Ware aus dem verkaufsfähigen Bestand nehmen, damit sie nie versehentlich ausgegeben wird.", "example": "Apotheke · Kigali" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/inventory/stock",
+      "question": "Wie sehe ich meinen Bestand?",
+      "title": "Sehen, was an jedem Standort liegt und wie es dorthin kam",
+      "rule": "Was Sie nicht sehen, können Sie weder verkaufen noch kaufen noch zählen.",
+      "why": "Lagerbestände listet, was an jedem Standort liegt. Jede Zeile zeigt den vorrätigen Bestand, den Meldebestand und den Preis dort. Wählen Sie „Verlauf“ in einer Zeile, um jede Änderung des Bestands dieses Artikels an diesem Standort und das auslösende Dokument zu sehen.",
+      "steps": [
+        "Sie öffnen Lagerbestände und wählen den Standort.",
+        "Sie suchen einen Artikel nach Name oder SKU, dem Code, der ihn kennzeichnet.",
+        "Sie lesen den vorrätigen Bestand im Vergleich zum Meldebestand.",
+        "Sie wählen „Verlauf“ in einer Zeile, um jede Bewegung und das Dokument dahinter zu sehen."
+      ],
+      "forYou": {
+        "any": "{name} kann sagen, wie viel es wo hat, ohne die Regale abzugehen.",
+        "retail": "Prüfen Sie den Bestand eines Ladens, bevor Sie einem Kunden einen Artikel zusagen.",
+        "wholesale": "Prüfen Sie das Lager, bevor Sie einen großen Auftrag bestätigen.",
+        "restaurant": "Prüfen Sie, was in der Küche liegt, bevor der Lieferant anruft.",
+        "construction": "Prüfen Sie, was auf dem Bauhof liegt, bevor Sie einen Lkw zur Baustelle schicken."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Einen Artikel suchen und sehen, was an jedem Standort liegt.", "example": "Laden · Lagos" },
+        { "for": "any", "text": "Den Verlauf öffnen, um herauszufinden, warum eine Menge an einem Tag gesunken ist, an den sich niemand erinnert.", "example": "Handelsunternehmen · Abuja" },
+        { "for": "retail", "text": "Einem Kunden an der Kasse sagen, ob der andere Laden seine Größe hat.", "example": "Schuhgeschäft · Nairobi" }
+      ]
+    },
+    {
+      "page": "/inventory/levels",
+      "question": "Wie helfen Meldebestände?",
+      "title": "Erfahren, wann Sie nachkaufen müssen, und die Bestellung entwerfen",
+      "rule": "Wer nichts mehr hat, verliert Verkäufe. Wer zu früh kauft, bindet Geld.",
+      "why": "Ein Meldebestand ist die Menge, bei der Sie nachkaufen wollen. Für jeden Artikel an jedem Standort legen Sie Mindestbestand, Sicherheitsbestand, Meldebestand und Bestellmenge fest. Jede Zeile zeigt dann ihre Lage: nicht vorrätig, unter Mindestbestand, unter Sicherheitsbestand, am Meldebestand oder in Ordnung.",
+      "steps": [
+        "Sie öffnen Meldebestände. Die Bestandsdatensätze stehen mit ihren Grenzen in der Liste, die kritischsten zuerst.",
+        "Sie markieren Artikel, klicken auf „Grenzen festlegen“ und geben die vier Werte ein, jeden mindestens so hoch wie den vorigen.",
+        "Sie klicken auf „Bedarf bestellen“. Sie sehen, was für jeden Standort bestellt würde und was es ungefähr kostet.",
+        "Sie klicken auf „Erstellen“, und für jeden Standort entsteht der Entwurf einer Bedarfsanforderung. An einen Lieferanten geht nichts: Ein Einkäufer prüft sie und gibt sie weiter."
+      ],
+      "forYou": {
+        "any": "{name} erfährt nicht mehr erst dann, dass ein Artikel fehlt, wenn ein Kunde danach fragt.",
+        "retail": "Legen Sie höhere Grenzen für Schnelldreher fest und lassen Sie das System die Bestellung für die Woche entwerfen.",
+        "wholesale": "Legen Sie Grenzen für jeden Artikel im Lager fest, damit der Einkauf beginnt, bevor ein Kunde abgewiesen wird.",
+        "restaurant": "Legen Sie Grenzen für Grundzutaten wie Öl und Reis fest, damit die Küche ihretwegen nie stillsteht.",
+        "healthcare": "Legen Sie Grenzen für unentbehrliche Medikamente fest, damit ein Engpass früh sichtbar wird."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Für jeden Artikel, der wöchentlich verkauft wird, einen Meldebestand festlegen und die Bedarfsanforderungen dann mit einem Klick erstellen.", "example": "Laden · Lagos" },
+        { "for": "wholesale", "text": "Die kritischsten zuerst sortieren und vor allem anderen kaufen, was nicht vorrätig ist.", "example": "Großhändler · Aba" },
+        { "for": "healthcare", "text": "Für unentbehrliche Medikamente einen Sicherheitsbestand festlegen, um Zeit zum Nachbestellen zu gewinnen.", "example": "Apotheke · Nairobi" },
+        { "for": "restaurant", "text": "Jeden Donnerstag eine Bedarfsanforderung für die knappen Artikel der Bar erstellen.", "example": "Bar · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/transfers",
+      "question": "Wozu Umlagerungen zwischen Standorten?",
+      "title": "Bestand von einem Standort an einen anderen umlagern, mit einem Nachweis an beiden Enden",
+      "rule": "Bestand, der einen Standort verlässt, muss an einem anderen ankommen, oder jemand muss sagen, wo er geblieben ist.",
+      "why": "Eine Umlagerung sendet Bestand von einem Ihrer Standorte an einen anderen. Unterwegs wird er mitgezählt, kann aber nicht verkauft werden, damit niemand verkauft, was noch auf dem Weg ist. Am anderen Ende nimmt jemand ihn an und gibt an, wie viel angekommen ist. Fehlendes bleibt entweder vorerst unterwegs oder wird als Transportverlust abgeschrieben.",
+      "steps": [
+        "Sie klicken auf „Neue Umlagerung“ und wählen Abgangs- und Zielort sowie den erwarteten Tag.",
+        "Sie fügen hinzu, was gesendet wird, mit der Menge je Artikel.",
+        "Sie klicken auf „Speichern und senden“. Wenn Ihre Einstellungen eine Freigabe verlangen, wartet die Umlagerung, und Sie klicken nach der Freigabe auf „Absenden“.",
+        "Am anderen Ende klickt jemand auf „Annehmen“ und gibt an, wer gezählt hat und wie viel von jedem Artikel angekommen ist.",
+        "Sie legen fest, was mit Fehlendem geschieht."
+      ],
+      "forYou": {
+        "any": "{name} sieht Bestand unterwegs, sodass er weder doppelt gezählt noch versehentlich verkauft wird.",
+        "retail": "Füllen Sie jeden Laden aus dem Lager auf und erfahren Sie noch am selben Tag, wenn ein Karton nicht angekommen ist.",
+        "wholesale": "Beladen Sie die Transporter aus dem Lager, mit einem Nachweis, was jeder geladen hat.",
+        "construction": "Bringen Sie Material vom Bauhof zu einer Baustelle und halten Sie fest, was dort angekommen ist.",
+        "restaurant": "Lagern Sie Bestand von der Zentralküche in jede Filiale um."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Zwanzig Kartons an eine andere Filiale senden und sie dort mit der angekommenen Menge annehmen.", "example": "Handelsunternehmen · Lagos" },
+        { "for": "retail", "text": "Zwei fehlende Kartons in einem Laden erfassen und als Transportverlust abschreiben.", "example": "Einzelhändler · Nairobi" },
+        { "for": "construction", "text": "Zement vom Bauhof zu einer Baustelle umlagern, mit Angabe von Spediteur und Fahrzeug.", "example": "Bauunternehmen · Kumasi" },
+        { "for": "restaurant", "text": "Jeden Morgen drei Filialen aus der Zentralküche auffüllen.", "example": "Restaurantkette · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/counts",
+      "question": "Wozu Inventur machen?",
+      "title": "Das Regal zählen und die Buchhaltung richtigstellen",
+      "rule": "Bestand geht in jedem Unternehmen verloren, wird beschädigt oder falsch gezählt. Eine Inventur bringt die Buchhaltung auf den Stand des Regals.",
+      "why": "Eine Inventur vergleicht den Buchbestand mit dem, was wirklich im Regal liegt. Sie starten sie am Regal, damit der Buchbestand zu diesem Zeitpunkt festgehalten wird. Sie tragen ein, was Sie zählen. Wenn Sie die Inventur freigeben, wird für jede abweichende Position eine Korrektur mit dem angegebenen Grund verbucht. Das lässt sich nicht rückgängig machen.",
+      "steps": [
+        "Sie klicken auf „Inventur starten“ und wählen den Standort, was gezählt wird und warum, etwa eine Monatsinventur.",
+        "Sie klicken auf „Zählung starten“, wenn Sie am Regal stehen.",
+        "Sie tragen Ihre Zählung in jede Position ein oder gehen mit „Auf dem Smartphone zählen“ Artikel für Artikel vor.",
+        "Sie speichern Ihre Zählungen und klicken dann auf „Freigeben“. Für jede abweichende Position wird eine Korrektur verbucht."
+      ],
+      "forYou": {
+        "any": "{name} kann herausfinden, wo Bestand verschwindet, und seine Buchhaltung richtigstellen.",
+        "retail": "Zählen Sie einen Laden nach Geschäftsschluss und sehen Sie, welche Artikel fehlen.",
+        "wholesale": "Zählen Sie das Lager zum Monatsende Gang für Gang.",
+        "restaurant": "Zählen Sie Bar und Trockenlager, bevor der Monat abgeschlossen wird.",
+        "healthcare": "Zählen Sie Medikamente und sehen Sie Differenzen vor einer Prüfung."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Eine Monatsinventur durchführen und freigeben, damit jede Korrektur den Grund trägt.", "example": "Laden · Lagos" },
+        { "for": "retail", "text": "Auf dem Smartphone zählen, während Sie die Regale abgehen, und dann am Schreibtisch freigeben.", "example": "Supermarkt · Nairobi" },
+        { "for": "wholesale", "text": "Jede Woche einen Lagerbereich zählen, statt einen Tag zu schließen.", "example": "Großhändler · Onitsha" }
+      ]
+    },
+    {
+      "page": "/inventory/adjustment-requests",
+      "question": "Wozu vor einer Bestandskorrektur fragen?",
+      "title": "Eine Korrektur von Hand braucht einen Grund und manchmal eine zweite Person",
+      "rule": "Eine Bestandszahl von Hand zu ändern ist der Weg, auf dem Fehler und Diebstahl versteckt werden. Es sollte eine Spur hinterlassen.",
+      "why": "Sie können eine Menge korrigieren, indem Sie angeben, wie hoch sie ist oder wie viel hinzukommt oder abgeht, mit einem Grund. Das Seitenfenster zeigt, was das System führt und was es danach führen wird. Wenn Ihre Einstellungen es verlangen, wartet die Korrektur auf die freigebenden Personen, und die Menge ändert sich erst, wenn sie zustimmen.",
+      "steps": [
+        "Sie wählen auf der Seite Lagerbestände „Menge korrigieren“ in der Zeile des Artikels.",
+        "Sie wählen „Menge ist“, „Hinzufügen“ oder „Abziehen“ und einen Grund.",
+        "Sie klicken auf „Korrektur speichern“ oder auf „Korrektur beantragen“, wenn sie zuerst beantragt werden muss.",
+        "Sie verfolgen den Antrag auf der Seite Korrekturanträge."
+      ],
+      "forYou": {
+        "any": "{name} versieht jede Änderung am Bestand von Hand mit einem Grund und, wo nötig, mit der Zustimmung einer zweiten Person.",
+        "retail": "Schreiben Sie einen beschädigten Artikel mit Grund ab, damit der Schwund in den Zahlen sichtbar wird.",
+        "restaurant": "Schreiben Sie verdorbene Lebensmittel jeden Abend mit Grund ab.",
+        "healthcare": "Schreiben Sie abgelaufene Medikamente mit Grund ab.",
+        "wholesale": "Korrigieren Sie eine Fehlzählung mit der Freigabe einer Führungskraft."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Zwei kaputte Einheiten mit dem Grund „beschädigt“ abziehen.", "example": "Laden · Lagos" },
+        { "for": "any", "text": "Auf die Freigabe einer großen Korrektur durch die Führungskraft warten, bevor sich die Menge ändert.", "example": "Lagerbetrieb · Abuja" },
+        { "for": "restaurant", "text": "Am Ende des Tages eine Kiste verdorbener Tomaten abschreiben.", "example": "Restaurant · Accra" }
+      ]
+    },
+    {
+      "page": "/inventory/type-transfers",
+      "question": "Was ist ein Bestandsartwechsel?",
+      "title": "Ware von einer Bestandsart in eine andere verschieben, ohne ihren Wert zu ändern",
+      "rule": "Nicht jeder Bestand im Regal ist verkäuflich. Ware, die auf Freigabe wartet, beschädigt ist oder für die Produktion zurückgelegt ist, sollte nicht als verkaufsfähig zählen.",
+      "why": "Eine Bestandsart ist eine Art von Bestand, etwa verkaufsfähig, beschädigt oder für die Produktion reserviert. Ein Bestandsartwechsel verschiebt Ware an einem Standort von einer Bestandsart in eine andere, etwa von „Freigabe ausstehend“ zu „Verkaufsfähig“, aus einem Grund, den Sie wählen. Ihr Wert ändert sich nicht.",
+      "steps": [
+        "Sie klicken auf „Neuer Bestandsartwechsel“ und wählen den Standort sowie die abgebende und die aufnehmende Bestandsart.",
+        "Sie fügen die Artikel mit der Menge je Artikel und dem Grund hinzu.",
+        "Sie klicken auf „Als Entwurf speichern“ und dann auf „Bestand verschieben“.",
+        "Wenn Ihre Einstellungen eine Freigabe verlangen, heißt die Schaltfläche „Zur Freigabe senden“, und der Wechsel wartet."
+      ],
+      "forYou": {
+        "any": "{name} verkauft nur, was wirklich verkauft werden kann, und weiß trotzdem, was es in den anderen Bestandsarten hat.",
+        "retail": "Verschieben Sie zurückgegebene Artikel nach „Beschädigt“, bis sie geprüft sind.",
+        "manufacturing": "Verschieben Sie Material in die Bestandsart „Für die Produktion reserviert“.",
+        "healthcare": "Verschieben Sie Ware in Prüfung nach „Verkaufsfähig“, sobald sie freigegeben ist.",
+        "wholesale": "Geben Sie gesperrt angekommene Ware nach „Verkaufsfähig“ frei, wenn sie die Prüfung besteht."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Eine Lieferung nach der Prüfung von „Freigabe ausstehend“ nach „Verkaufsfähig“ verschieben.", "example": "Laden · Lagos" },
+        { "for": "retail", "text": "Einen zurückgegebenen Artikel nach „Beschädigt“ verschieben, damit er nicht verkauft wird.", "example": "Einzelhändler · Nairobi" },
+        { "for": "manufacturing", "text": "Material bei Auftragsbeginn nach „Für die Produktion reserviert“ verschieben.", "example": "Fabrik · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/types",
+      "question": "Was sind Bestandsarten?",
+      "title": "Verkaufsfähigen Bestand von unverkäuflichem getrennt halten",
+      "rule": "Eine Zahl, die guten und schlechten Bestand mischt, führt in die Irre.",
+      "why": "Bestandsarten sind Arten von Bestand, etwa verkaufsfähig, beschädigt oder für die Produktion reserviert. Mit ihnen können Sie Ware an Ihren Standorten führen, ohne sie als verkaufsfähig zu zählen.",
+      "steps": [
+        "Sie sehen die Bestandsarten, die Ihr Unternehmen nutzt.",
+        "Bestand liegt an jedem Standort in einer Bestandsart.",
+        "Sie nutzen einen Bestandsartwechsel, um Ware von einer Bestandsart in eine andere zu verschieben."
+      ],
+      "forYou": {
+        "any": "{name} kann beschädigte oder wartende Ware führen, ohne dass sie Kunden angeboten wird.",
+        "retail": "Halten Sie beschädigte Rückgaben getrennt von der Ware im Regal.",
+        "manufacturing": "Halten Sie Material für die Produktion getrennt von Fertigwaren.",
+        "healthcare": "Halten Sie gesperrte Ware getrennt von dem, was ausgegeben werden darf."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Eine Lieferung bis zur Prüfung als „Freigabe ausstehend“ führen.", "example": "Laden · Lagos" },
+        { "for": "retail", "text": "Rückgaben bis zu einer Entscheidung unter „Beschädigt“ führen.", "example": "Einzelhändler · Nairobi" },
+        { "for": "manufacturing", "text": "Material als „Für die Produktion reserviert“ führen.", "example": "Fabrik · Kano" }
+      ]
+    },
+    {
+      "page": "/inventory/classes",
+      "question": "Wozu wertvolle Artikel öfter zählen?",
+      "title": "Das Wichtigste am häufigsten zählen",
+      "rule": "Ein kleiner Teil der Artikel macht meist den größten Teil des Werts aus. Diese Artikel verdienen mehr Aufmerksamkeit als der Rest.",
+      "why": "Bestandsklassen ordnen Artikel nach dem Wert, der aus dem Bestand abgeht, und zeigen, welche zur Zählung fällig sind. Die wichtigsten Artikel werden öfter gezählt, der Rest seltener, sodass die Zählzeit dorthin geht, wo das Geld liegt.",
+      "steps": [
+        "Sie öffnen Bestandsklassen und sehen die Artikel nach dem abgehenden Wert geordnet.",
+        "Sie sehen, welche zur Zählung fällig sind.",
+        "Sie zählen diese über Inventuren."
+      ],
+      "forYou": {
+        "any": "{name} verwendet seine Zählzeit dort, wo Verluste am meisten schmerzen würden.",
+        "retail": "Zählen Sie teure Artikel wöchentlich und günstige vierteljährlich.",
+        "wholesale": "Zählen Sie schnelldrehende, hochwertige Positionen öfter als langsame, günstige.",
+        "manufacturing": "Zählen Sie teure Materialien öfter."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Die bestplatzierten Artikel jede Woche zählen und die langsamsten für das Quartalsende lassen.", "example": "Handelsunternehmen · Lagos" },
+        { "for": "retail", "text": "Smartphones und Tablets wöchentlich zählen, Zubehör monatlich.", "example": "Elektronikgeschäft · Nairobi" },
+        { "for": "wholesale", "text": "Die meistverkauften Positionen im Lager zuerst zählen.", "example": "Großhändler · Aba" }
+      ]
+    }
+  ]
+}

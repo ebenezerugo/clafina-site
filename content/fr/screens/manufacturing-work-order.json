@@ -1,0 +1,50 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Un ordre de travail à l'atelier avec une machine en panne, montrant chaque opération, qui y travaille et le coût à ce jour.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Usine principale" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher ordres, produits, machines…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "6" }] },
+    { "label": "Fabrication", "items": [{ "label": "Ordres de fabrication" }, { "label": "Ordres de travail", "active": true }, { "label": "Planification" }, { "label": "Atelier" }, { "label": "Nomenclatures" }, { "label": "Gammes" }, { "label": "Qualité" }] }
+  ],
+  "title": "Ordre de travail WO-2026-0148",
+  "subtitle": "Huile d'arachide 1 L × 2 400 · pour PRO-2026-0061 · Ligne de remplissage 1 · pour le 23 oct.",
+  "actions": [{ "label": "Imprimer son étiquette" }, { "label": "Terminer l'ordre de travail", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "attention", "title": "L'opération 20 est arrêtée", "items": [
+      { "tone": "bad", "icon": "alert", "title": "La remplisseuse FL-01 est tombée en panne à 07:40", "body": "Le bouchage a rattrapé ce qui a été rempli, et les opérations 30 à 50 attendent que la remplisseuse redémarre. À ce rythme, l'ordre finit le 24 oct., un jour après la date voulue.", "action": "Ouvrir l'intervention de maintenance" }
+    ] },
+    { "type": "row", "widths": "1fr 1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Produit", "items": [
+        { "label": "Bonnes bouteilles", "value": { "strong": "1 560 sur 2 400" } },
+        { "label": "Défectueuses", "value": "18" },
+        { "label": "Reçues en stock", "value": "0" }
+      ] },
+      { "type": "kv", "title": "Planifié avec", "items": [
+        { "label": "Nomenclature", "value": "BOM-0012 v3" },
+        { "label": "Gamme", "value": "RT-0007 v2 · 5 opérations" },
+        { "label": "Planifié", "value": "19 au 24 oct." }
+      ] },
+      { "type": "kv", "title": "Coût à ce jour", "items": [
+        { "label": "D'après le réel", "value": { "money": 3180000 } },
+        { "label": "Attendu au standard", "value": { "money": 4620000 } }
+      ] }
+    ] },
+    { "type": "table", "title": "Opérations : l'atelier déclare ici", "columns": [{ "label": "N°" }, { "label": "Opération" }, { "label": "Poste de charge, machine" }, { "label": "Standard", "numeric": true }, { "label": "Saisi", "numeric": true }, { "label": "Qui" }, { "label": "État" }], "rows": [
+      ["10", "Préparer et filtrer l'huile", "Cuve de mélange 1", "40 min", "38 min", "Ronke, Hauwa", { "pill": "good", "text": "Terminée" }],
+      ["20", "Remplir les bouteilles", "Ligne de remplissage 1 · Remplisseuse FL-01", "300 min", "212 min", "Chidi", { "pill": "bad", "text": "Arrêtée" }],
+      ["30", "Boucher et sceller", "Ligne de remplissage 1 · Boucheuse CP-01", "300 min", "172 min", "Musa", { "pill": "warn", "text": "Attend la 20" }],
+      ["40", "Étiqueter et dater", "Étiquetage · Étiqueteuse LB-01", "240 min", "0 min", "Non affecté", { "pill": "warn", "text": "Machine en maintenance" }],
+      ["50", "Emballer en cartons de 12", "Emballage · PK-01", "180 min", "0 min", "Hauwa + 2", { "pill": "neutral", "text": "En attente" }]
+    ] },
+    { "type": "kv", "title": "Qualité à respecter", "items": [
+      { "label": "Poids de remplissage", "value": "910 g ± 5 g" },
+      { "label": "Inspection 1", "value": { "pill": "good", "text": "Réussie" } },
+      { "label": "Inspection 2", "value": { "pill": "neutral", "text": "En attente" } }
+    ] }
+  ]
+}

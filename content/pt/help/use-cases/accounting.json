@@ -1,0 +1,539 @@
+{
+  "kind": "help-use-cases",
+  "module": "accounting",
+  "sources": [
+    "content/en/help/guides/accounting.json (journals, notes, closing, reports, VAT return note)",
+    "commerce-web src/app/features/finance/presentation/books.component.ts, dimensions.component.ts, currencies.component.ts; tax/presentation (tabs: presets, rules, filing calendar, withholding certificates); intercompany.component.ts; consolidation.models.ts (full, proportional, equity)"
+  ],
+  "story": {
+    "question": "Por que usar Contabilidade?",
+    "title": "Contabilidade mantém um registro honesto de cada naira, dólar ou xelim que o negócio ganha e gasta",
+    "rule": "Uma contabilidade que pode ser alterada em silêncio não merece confiança. Um registro precisa mostrar quem mudou o quê, e por quê.",
+    "why": "Cada venda, fatura, pagamento e salário acaba aqui como lançamentos na sua contabilidade, em uma forma que um contador, um banco ou o fisco conseguem ler. A contabilidade é mantida de um jeito que nunca apaga: um erro é estornado com o motivo guardado, não excluído. Fechar um mês o bloqueia, para que os valores parem de se mexer depois que você os informou.",
+    "steps": [
+      "Documentos e pagamentos geram lançamentos na sua contabilidade à medida que acontecem.",
+      "Você acrescenta lançamentos próprios e notas de crédito ou de débito onde algo precisa de correção.",
+      "Todo mês você percorre um checklist e fecha o período.",
+      "Você gera relatórios a partir da contabilidade, e cada alteração fica guardada na trilha de auditoria."
+    ],
+    "forYou": {
+      "any": "{name} tem uma só contabilidade para {places}, então o lucro que você lê é o lucro que o seu contador vê.",
+      "retail": "O que o caixa recebeu, o custo do estoque e as despesas viram uma demonstração do resultado que você pode ler todo mês.",
+      "wholesale": "Contas a receber, contas a pagar e valor do estoque ficam na mesma contabilidade das suas vendas.",
+      "restaurant": "O custo da comida, os salários e o aluguel ficam junto das vendas, e você vê a margem real.",
+      "construction": "Os custos são marcados por projeto, então o lucro de cada obra fica claro.",
+      "healthcare": "A receita de pacientes e de seguradoras fica separada dos custos de medicamentos e equipamentos.",
+      "services": "Tempo e despesas viram lucro por cliente.",
+      "manufacturing": "Os custos de material, mão de obra e despesas indiretas ficam junto do que você vende.",
+      "farming": "Os custos são marcados por safra e cultura, então o lucro de uma colheita pode ser lido.",
+      "property": "Receitas e custos por prédio, então o retorno de cada imóvel fica claro.",
+      "education": "Receita de mensalidades por semestre e custo por departamento.",
+      "events": "Custos e receitas por evento, para que cada um mostre o próprio lucro."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Feche o mês depois que o checklist passar, para que os valores informados fiquem fixos.",
+        "example": "Qualquer negócio · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Estorne um lançamento errado em vez de excluí-lo, para que o registro continue honesto.",
+        "example": "Loja · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Entregue a um contador um balancete e uma demonstração do resultado sem uma planilha.",
+        "example": "Loja de eletrônicos · Ikeja"
+      },
+      {
+        "for": "construction",
+        "text": "Marque cada custo por projeto e leia o lucro de cada obra.",
+        "example": "Empreiteiro · Abuja"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/accounts",
+      "question": "Por que ter um plano de contas?",
+      "title": "O plano de contas é a lista de títulos sob os quais o seu dinheiro é organizado",
+      "why": "Uma conta na sua contabilidade é um título como Vendas, Aluguel ou Banco. Juntas, elas formam o plano de contas. Cada lançamento na contabilidade toca pelo menos duas delas, então o dinheiro é sempre organizado por onde veio e para onde foi. Um bom plano é curto o bastante para ser lido e exato o bastante para os relatórios de que você precisa.",
+      "steps": [
+        "Você abre o plano e vê todas as contas, por tipo: ativos, passivos, patrimônio líquido, receitas e despesas.",
+        "Você adiciona uma conta quando precisa de um novo título, como um novo banco ou um novo custo.",
+        "Você para de usar uma conta de que não precisa mais, sem apagar o histórico dela.",
+        "Todos os relatórios leem estas contas."
+      ],
+      "forYou": {
+        "any": "Os relatórios de {name} só dizem o que o plano permite. Dê às contas o nome do que você quer ver.",
+        "retail": "Contas separadas para o aluguel da loja, a quebra de estoque e a entrega mostram onde a margem vaza.",
+        "restaurant": "Separe o custo de comida, de bebidas e de embalagens para ver a margem bruta real.",
+        "construction": "Contas separadas para materiais, mão de obra e subempreiteiros, por tipo de custo.",
+        "farming": "Contas separadas para sementes, fertilizante, mão de obra e combustível.",
+        "property": "Separe a receita de aluguel, a manutenção e os impostos sobre o imóvel."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Adicione uma conta para um novo banco, para que os pagamentos dele sejam contabilizados no lugar certo.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Renomeie uma conta para combinar com o jeito que o seu contador fala.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Separe o custo de comida e o custo de bebidas para que cada um tenha a própria margem.",
+          "example": "Restaurante · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Adicione contas para os insumos de cada cultura.",
+          "example": "Fazenda · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/finance/journals",
+      "question": "Quando devo fazer um lançamento contábil?",
+      "title": "Um lançamento contábil coloca um débito e um crédito direto na contabilidade, para o que nenhum documento cobre",
+      "why": "Um débito e um crédito são os dois lados de um lançamento: para onde o dinheiro foi e de onde ele veio. Um lançamento contábil registra algo que não tem fatura ou pagamento próprio, como uma correção, uma despesa de depreciação ou um saldo inicial. Cada um tem uma data e um motivo, em uma frase que o aprovador lê. Depois de contabilizado, nunca é alterado. Para desfazê-lo, você o estorna: um novo lançamento com os débitos e os créditos trocados.",
+      "steps": [
+        "Você clica em Novo lançamento e informa a data e o motivo.",
+        "Você adiciona linhas. Cada uma é um débito ou um crédito em uma conta, nunca os dois, e são pelo menos duas.",
+        "Você lê Conferir antes de enviar: ele diz se o lançamento está equilibrado, se o período está aberto e se as contas aceitam lançamentos.",
+        "Você o envia para aprovação e o contabiliza quando for aprovado. Ele passa então a estar no razão e em todos os relatórios."
+      ],
+      "forYou": {
+        "any": "O contador de {name} pode corrigir o que o sistema não tem como saber, e cada correção tem um motivo e um aprovador.",
+        "retail": "Registre uma quebra de estoque ou uma baixa de estoque que o sistema não viu.",
+        "construction": "Mova um custo de um projeto para outro quando ele foi contabilizado errado.",
+        "services": "Provisione (registre antecipadamente) um custo que ainda não foi cobrado de você.",
+        "manufacturing": "Registre a depreciação das máquinas todo mês e torne-a recorrente."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Estorne, com um motivo, um lançamento contabilizado que estava errado.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Torne um lançamento mensal recorrente para que seja contabilizado automaticamente depois da primeira aprovação.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Mova um custo para o projeto certo e explique por quê.",
+          "example": "Empreiteiro · Port Harcourt"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Contabilize a depreciação mensal de uma máquina.",
+          "example": "Fábrica · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/adjustments",
+      "question": "Por que usar notas de crédito e de débito?",
+      "title": "Uma nota de crédito tira algo do que é devido, e uma nota de débito acrescenta, com o motivo",
+      "why": "Se as mercadorias voltam ou um preço estava errado, a fatura original não pode ser alterada. Uma nota de crédito reduz o que um cliente deve. Ou reduz o que você deve a um fornecedor. Uma nota de débito acrescenta. Cada uma diz por quê, é aplicada a faturas específicas e leva o próprio imposto, para que a contabilidade e a outra parte concordem.",
+      "steps": [
+        "Você clica em Nova nota e escolhe o tipo e com quem ela é: um cliente ou um fornecedor, e o motivo.",
+        "Você adiciona as linhas, com o imposto. Os totais são calculados para você.",
+        "Você diz a quais faturas ela se aplica, e quanto a cada uma.",
+        "Você a envia para aprovação, depois a contabiliza e aplica quando for aprovada."
+      ],
+      "forYou": {
+        "any": "{name} corrige um erro com um papel que o outro lado pode ver, não com uma edição silenciosa.",
+        "retail": "Credite a um cliente as mercadorias devolvidas.",
+        "wholesale": "Credite a um cliente do atacado as caixas danificadas, aplicado à fatura em aberto dele.",
+        "construction": "Debite um fornecedor por uma entrega incompleta.",
+        "services": "Credite a um cliente um preço corrigido."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Credite a um cliente um item devolvido e aplique o crédito à fatura dele.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Devolva a um cliente o crédito que sobrou em uma nota.",
+          "example": "Loja · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Credite a um supermercado as mercadorias danificadas de três faturas.",
+          "example": "Distribuidora · Aba"
+        },
+        {
+          "for": "construction",
+          "text": "Debite um fornecedor que entregou blocos a menos.",
+          "example": "Empreiteiro · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/books",
+      "question": "O que faz Contabilização?",
+      "title": "Contabilização decide quais contabilidades estão abertas e as inicia com os saldos certos",
+      "why": "Contabilizar é quando um lançamento passa a fazer parte da contabilidade. Aqui você vê quais contabilidades estão abertas e quando a contabilização acontece. Você também pode trazer saldos iniciais: os valores com que você começa quando muda de outro sistema ou do papel. Você cola uma planilha com código da conta, débito e crédito, uma conta por linha, e um lançamento de abertura é contabilizado no dia que você escolher.",
+      "steps": [
+        "Você abre Contabilização e vê quais contabilidades estão abertas.",
+        "Você escolhe o dia em que a sua contabilidade começa.",
+        "Você cola os seus saldos iniciais: código da conta, débito e crédito de cada conta.",
+        "Você contabiliza. Um lançamento de abertura é criado naquele dia, e a sua contabilidade começa a partir dele."
+      ],
+      "forYou": {
+        "any": "{name} pode começar de onde estava, não do zero, e a posição inicial é um só lançamento que qualquer pessoa pode ver.",
+        "retail": "Comece com o valor do estoque do ano passado, os saldos bancários e o que os clientes devem.",
+        "wholesale": "Traga o que os clientes devem e o que é devido aos fornecedores, dos seus registros antigos.",
+        "property": "Comece com os saldos de cada prédio."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Traga os saldos iniciais do último balancete do seu sistema antigo.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Comece a contabilidade no primeiro dia de um mês, para que o primeiro relatório saia limpo.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Saia das planilhas: cole uma só vez os saldos de fechamento e recomece com tudo em ordem.",
+          "example": "Distribuidora · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/fiscal-calendar",
+      "question": "Por que fechar o mês?",
+      "title": "Fechar um mês o bloqueia, para que os valores parem de mudar depois que você os informou",
+      "why": "Depois que você deu um valor de lucro a um banco, a um sócio ou ao fisco, ele não pode mudar. Cada período tem um checklist do que precisa estar certo antes, como lançamentos ainda não contabilizados ou saldos em moeda estrangeira ainda não reavaliados (recalculados à taxa de hoje). Quando todas as conferências passam, você fecha o período e nada mais pode ser contabilizado nele. No fim do ano, fechar o exercício move o lucro para os lucros acumulados, o lucro mantido no negócio ao longo do tempo.",
+      "steps": [
+        "Você abre o Calendário fiscal e escolhe o período.",
+        "Você lê o checklist. Cada Não diz o que corrigir.",
+        "Você clica em Corrigir ao lado de cada uma para abrir a tela que a resolve.",
+        "Você reavalia os saldos em moeda estrangeira, se tiver algum.",
+        "Você fecha o período quando aparecer Pronto para fechar. Depois que todos os períodos estiverem fechados, você fecha o exercício."
+      ],
+      "forYou": {
+        "any": "{name} informa a partir de valores que não podem mudar em silêncio depois.",
+        "retail": "Feche cada mês depois de conferir o estoque e o banco.",
+        "wholesale": "Reavalie os saldos em moeda estrangeira no fim do mês, se você importa.",
+        "services": "Feche o mês quando todo o tempo e as despesas estiverem contabilizados."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Feche um mês depois de resolver todos os Não do checklist.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Feche o exercício e mova o lucro para os lucros acumulados.",
+          "example": "Loja · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Reavalie os saldos de fornecedores em dólar antes de fechar o mês.",
+          "example": "Importadora · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Feche mesmo assim, com um motivo por escrito, quando uma conferência ainda não pode ser resolvida.",
+          "example": "Agência · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/dimensions",
+      "question": "Por que marcar lançamentos com dimensões?",
+      "title": "Dimensões deixam você segmentar a mesma contabilidade por departamento, projeto ou unidade",
+      "why": "Uma dimensão é um marcador extra em um lançamento, como um centro de custo, um projeto ou um departamento. Cada dimensão tem valores, e um valor pode ficar sob outro, como uma unidade sob uma região. Quando os lançamentos levam marcadores, qualquer relatório pode ser segmentado por eles, então uma só contabilidade responde “quanto este projeto rendeu” e “quanto esta unidade custou”.",
+      "steps": [
+        "Você adiciona uma dimensão: um jeito de segmentar a contabilidade, como projeto ou departamento.",
+        "Você adiciona os valores dela em seguida, e coloca um sob o outro onde ajudar.",
+        "Você marca os lançamentos com um valor.",
+        "Você segmenta os relatórios pelo marcador."
+      ],
+      "forYou": {
+        "any": "{name} vê o lucro por projeto, unidade ou equipe sem manter contabilidades separadas.",
+        "construction": "Marque cada custo em um projeto e leia o lucro de cada projeto.",
+        "restaurant": "Marque por ponto de venda para comparar as unidades.",
+        "retail": "Marque por loja e por região.",
+        "education": "Marque por departamento e por programa.",
+        "events": "Marque por evento."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Adicione uma dimensão de projeto e marque os custos deste mês.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Coloque as unidades sob as regiões e leia o lucro por região.",
+          "example": "Rede de lojas · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Compare o lucro de três obras.",
+          "example": "Empreiteiro · Abuja"
+        },
+        {
+          "for": "events",
+          "text": "Marque os custos de cada evento e leia o lucro por evento.",
+          "example": "Empresa de eventos · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/currencies",
+      "question": "Por que gerenciar moedas e taxas?",
+      "title": "Se você compra ou vende em outra moeda, um documento nela só pode ser contabilizado quando tem uma taxa",
+      "why": "A sua contabilidade é mantida em uma só moeda, a moeda base. Um documento em outra moeda é convertido à taxa do dia dele. Você escolhe cada moeda na lista padrão e define a taxa dela em relação à base. As taxas são o número de unidades da base para uma de cada moeda, a partir do dia informado. Os saldos em outras moedas são reavaliados quando você fecha o mês.",
+      "steps": [
+        "Você adiciona uma moeda da lista. O nome e o símbolo dela são preenchidos.",
+        "Você define a taxa dela em relação à moeda base, com o dia a partir do qual vale.",
+        "Os documentos nessa moeda já podem ser contabilizados.",
+        "Todo mês você atualiza a taxa e reavalia os saldos em aberto."
+      ],
+      "forYou": {
+        "any": "{name} pode vender e comprar em outras moedas e ainda ler um só lucro em {currency}.",
+        "wholesale": "Importe de fornecedores que faturam em dólares e veja o custo verdadeiro em {currency}.",
+        "hotel": "Faça orçamentos e faturas para hóspedes estrangeiros na moeda deles.",
+        "services": "Fature clientes no exterior na moeda deles.",
+        "farming": "Venda produtos para exportação em dólares e euros."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Adicione o dólar e defina a taxa de hoje para que a fatura de um fornecedor possa ser contabilizada.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Atualize a taxa todo mês antes de fechar.",
+          "example": "Loja · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Reavalie no fim do mês o saldo de um fornecedor em dólar.",
+          "example": "Importadora · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Fature um comprador de exportação em euros.",
+          "example": "Exportadora · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/tax",
+      "question": "O que faz a página Impostos?",
+      "title": "Impostos mostra o que você cobrou e o que você pagou, para que a declaração não seja um palpite",
+      "why": "Quando você vende, muitas vezes cobra imposto para a autoridade fiscal. Quando você compra, pode pagar imposto que consegue recuperar. Impostos reúne os dois, a partir dos seus documentos contabilizados, então o que você deve ou pode recuperar é lido na contabilidade. O Clafina não declara por você: você declara à autoridade fiscal por conta própria, e a declaração se confere antes com as suas contas de imposto. Regras e taxas são definidas por país, por item e por local.",
+      "steps": [
+        "Você abre Impostos e vê o que foi cobrado e o que foi pago no período.",
+        "Você confere as taxas, os grupos e as regras que se aplicam, e o calendário de declarações.",
+        "Você guarda certificados de retenção, a prova de que um imposto foi retido de um pagamento feito a você.",
+        "Você declara à autoridade fiscal por conta própria, e registra o dia, a referência dela e o que foi pago."
+      ],
+      "forYou": {
+        "any": "{name} obtém os valores de imposto da mesma contabilidade que todo o resto, então a declaração e as demonstrações batem.",
+        "retail": "Defina o imposto por categoria de item, para que cada venda leve o imposto certo.",
+        "wholesale": "O imposto das compras e das vendas é guardado para você ver o líquido a pagar.",
+        "services": "Registre o imposto retido nas suas faturas pelos clientes, com os certificados.",
+        "construction": "Acompanhe o imposto retido sobre obra aprovada e guarde a prova."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Teste uma venda para ver qual imposto ela levaria antes de mudar uma taxa.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Registre que uma declaração foi entregue, com o dia e a referência.",
+          "example": "Loja · Accra"
+        },
+        {
+          "for": "services",
+          "text": "Guarde os certificados do imposto que um cliente reteve.",
+          "example": "Consultoria · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Dê aos itens de comida e aos que não são de comida categorias de imposto próprias.",
+          "example": "Supermercado · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/intercompany",
+      "question": "Por que usar intercompanhia?",
+      "title": "Quando duas empresas de um grupo negociam ou emprestam, cada lado precisa registrar a mesma coisa",
+      "why": "Intercompanhia cobre dinheiro e cobranças entre empresas do mesmo dono. Uma empresa cria um rateio, um empréstimo ou um acerto. A outra o aceita, e ele é contabilizado nos dois lados ao mesmo tempo. Assim, o que uma empresa mostra como devido a ela é exatamente o que a outra mostra como devido por ela.",
+      "steps": [
+        "Uma empresa cria um rateio, um empréstimo ou um acerto para outra.",
+        "A outra empresa o aceita.",
+        "Ele é contabilizado nos dois lados no mesmo instante.",
+        "O saldo entre elas é mantido, e a contabilidade do grupo o compensa."
+      ],
+      "forYou": {
+        "any": "{name} evita a divergência em que uma empresa acha que tem a receber e a outra discorda.",
+        "retail": "Uma matriz reparte os custos compartilhados entre as empresas de cada loja.",
+        "hotel": "A empresa gestora reparte custos entre as empresas dos hotéis.",
+        "property": "Uma holding empresta às empresas dos prédios.",
+        "healthcare": "Um grupo reparte os custos compartilhados de laboratório e administração entre as empresas de cada clínica."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Reparta um aluguel compartilhado da empresa matriz para a empresa de uma unidade.",
+          "example": "Grupo · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Registre um empréstimo de uma empresa do grupo para outra e o pagamento dele.",
+          "example": "Grupo · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Reparta os custos de marketing compartilhados entre as empresas de cada hotel.",
+          "example": "Grupo hoteleiro · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Acerte o que as empresas dos prédios devem à holding.",
+          "example": "Grupo imobiliário · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/consolidation",
+      "question": "Por que consolidar um grupo?",
+      "title": "Consolidação do grupo soma a contabilidade de várias empresas como se fossem uma só",
+      "why": "Se você é dono de várias empresas, o tamanho real do grupo não é a soma das contabilidades delas: o que elas devem umas às outras precisa ficar de fora. A consolidação soma as contabilidades das empresas, elimina o que há entre elas e mostra o grupo. Você define como cada participação é incorporada: integral (todas as linhas, com a participação de não controladores à parte), proporcional (só a parte detida, linha a linha) ou por equivalência patrimonial (a parte do lucro e do patrimônio líquido dela, uma linha de cada).",
+      "steps": [
+        "Você lista as empresas do grupo e a parte detida em cada uma.",
+        "Você escolhe como cada participação é incorporada: integral, proporcional ou por equivalência patrimonial.",
+        "Você define taxas de câmbio onde as empresas usam outras moedas.",
+        "Você lê as demonstrações do grupo, com o que elas devem umas às outras eliminado, e acrescenta ajustes onde for preciso."
+      ],
+      "forYou": {
+        "any": "{name} lê o grupo como um só negócio, não como quatro conjuntos de valores.",
+        "retail": "Um grupo de empresas de lojas lê vendas e lucro como uma só rede.",
+        "hotel": "Hotéis em vários países são lidos como um só grupo em uma só moeda.",
+        "property": "As empresas dos prédios e a holding são lidas como uma só carteira.",
+        "healthcare": "Várias empresas de clínicas são lidas como uma só rede."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Leia o lucro do grupo inteiro em uma só moeda.",
+          "example": "Grupo · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Incorpore uma empresa de que você detém só uma parte, pela participação.",
+          "example": "Holding · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Combine hotéis de dois países, com as taxas de cada um.",
+          "example": "Grupo hoteleiro · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Veja o balanço patrimonial da carteira depois de eliminar os empréstimos entre as empresas.",
+          "example": "Grupo imobiliário · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reports",
+      "question": "Por que gerar relatórios de finanças?",
+      "title": "Relatórios de finanças transformam a contabilidade nas cinco demonstrações que as pessoas pedem",
+      "why": "A demonstração do resultado, o balanço patrimonial, o fluxo de caixa, o balancete e o que é devido são os relatórios padrão de qualquer negócio. Eles leem direto dos seus lançamentos contabilizados, para qualquer intervalo que você escolher, podem ser comparados com outro intervalo e baixados como PDF ou planilha. Os lançamentos do intervalo ainda não contabilizados são contados à parte, com o lucro que haveria quando forem contabilizados. A declaração de IVA se confere sozinha com as suas contas de imposto, e você a entrega por conta própria.",
+      "steps": [
+        "Você abre Relatórios de finanças e escolhe o relatório.",
+        "Você escolhe o intervalo, ou o dia de referência, e com o que comparar.",
+        "Você o lê. Os lançamentos não contabilizados aparecem à parte.",
+        "Você o baixa como PDF ou planilha."
+      ],
+      "forYou": {
+        "any": "{name} entrega a um contador, a um banco ou a um sócio as demonstrações padrão, sem redigitar nada.",
+        "retail": "Compare a demonstração do resultado deste mês com a do mês passado.",
+        "wholesale": "Leia o que os clientes devem e o que é devido aos fornecedores no fim do mês.",
+        "services": "Compare o lucro de cada trimestre com o mesmo trimestre do ano passado."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Baixe a demonstração do resultado para o pedido de empréstimo a um banco.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Compare este trimestre com o último.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Leia o balanço patrimonial no último dia do mês.",
+          "example": "Distribuidora · Kano"
+        },
+        {
+          "for": "services",
+          "text": "Gere o balancete antes da reunião de fim de ano.",
+          "example": "Consultoria · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/audit",
+      "question": "Por que manter uma trilha de auditoria?",
+      "title": "A trilha de auditoria mostra quem mudou o quê em finanças, e quando",
+      "why": "As pessoas confiam em uma contabilidade que podem conferir. A trilha de auditoria é um registro, que não pode ser editado, de cada alteração nos registros de finanças: quem a fez, o que era e quando. Se um valor parecer errado, você pode descobrir quem mexeu nele. Ela apoia o trabalho de um auditor sem uma caça por e-mails.",
+      "steps": [
+        "Você abre Trilha de auditoria e vê as alterações em ordem de data.",
+        "Você filtra por pessoa, data ou tipo de registro.",
+        "Você abre uma alteração para ver como era antes e depois.",
+        "Você a entrega a um auditor se ele pedir."
+      ],
+      "forYou": {
+        "any": "{name} responde “quem mudou isso” em um minuto.",
+        "retail": "Veja quem mudou um valor contabilizado depois do fechamento.",
+        "construction": "Mostre a um cliente ou financiador quem aprovou cada pagamento.",
+        "healthcare": "Mostre quem mudou o registro da conta de um paciente."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Descubra quem estornou um lançamento na semana passada e por quê.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Entregue a um auditor a lista de todas as alterações na contabilidade em um trimestre.",
+          "example": "Loja · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Mostre a um financiador quem aprovou o pagamento de cada etapa.",
+          "example": "Empreiteiro · Abuja"
+        }
+      ]
+    }
+  ]
+}

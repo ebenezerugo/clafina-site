@@ -1,0 +1,145 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/AUTH.md",
+    "commerce-api/documentation/ACCESS.md",
+    "commerce-api/documentation/PLATFORM_ARCHITECTURE.md",
+    "commerce-api/documentation/EVENT_LOG.md",
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/RATE_LIMITS.md",
+    "commerce-api/documentation/CONSOLE.md",
+    "commerce-api/documentation/FINANCE_MANAGEMENT.md",
+    "commerce-api/documentation/DRIVE.md",
+    "commerce-api/documentation/CLIENT_RECORDS.md",
+    "commerce-api/documentation/STATUS.md",
+    "commerce-mail/docs/specs/2026-11-05-business-email-design.md",
+    "docs/product-facts.md#platform-wide-facts-home-and-platform-pages"
+  ],
+  "meta": {
+    "title": "Seguridad · Clafina",
+    "description": "Cómo protege Clafina su negocio: inicio de sesión en dos pasos, roles, organizaciones separadas, secretos sellados, registros de auditoría y cómo reportar un problema."
+  },
+  "hero": {
+    "eyebrow": "Centro de confianza",
+    "title": "Seguridad, en palabras sencillas.",
+    "lede": "Sus ventas, su inventario, su contabilidad y su personal están en Clafina, así que los tratamos con cuidado. Esta página explica cómo inicia sesión, quién puede ver qué, cómo se guardan los secretos y cómo avisarnos de un problema."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "sign-in",
+      "heading": "Iniciar sesión",
+      "paragraphs": [
+        "Usted inicia sesión con su correo y una contraseña. Una contraseña incorrecta y un correo desconocido reciben la misma respuesta, así que nadie puede usar el formulario de inicio de sesión para averiguar quién tiene una cuenta.",
+        "Las páginas donde se puede adivinar algo, como el inicio de sesión, un código de dos pasos o la clave de acceso de un documento compartido, cuentan las respuestas incorrectas de cada dirección. Después de demasiadas, la página indica cuánto esperar. Las respuestas correctas no cuentan, así que una oficina llena de personas iniciando sesión nunca queda bloqueada.",
+        "Su negocio también puede hacer que su personal inicie sesión a través de su propio proveedor de identidad, con OpenID Connect o SAML 2.0. Primero se verifica cada dominio de correo con un registro DNS, y solo se deja entrar a las personas que ya son miembros de su organización."
+      ]
+    },
+    {
+      "id": "two-step",
+      "heading": "Verificación en dos pasos",
+      "paragraphs": [
+        "Active la verificación en dos pasos y una contraseña robada ya no basta. Después de su contraseña, Clafina le envía por correo un código de seis dígitos. Dura una hora y funciona una sola vez. Después de cuatro intentos incorrectos, el código se descarta y tiene que empezar de nuevo.",
+        "Usted la activa o la desactiva en su configuración, y confirma con su contraseña, así que una computadora que quedó con la sesión abierta no basta para desactivarla. Su organización puede pedir que todos la usen. Cuando inicia sesión a través de su propio proveedor de identidad, el segundo paso de ese proveedor reemplaza al nuestro."
+      ]
+    },
+    {
+      "id": "sessions",
+      "heading": "Sesiones y dispositivos",
+      "paragraphs": [
+        "Cada dispositivo con la sesión iniciada es una sesión. Puede verlas todas, con el dispositivo, cuándo se usó por última vez y aproximadamente desde dónde, y cerrar cualquiera de ellas, o todas menos la que está usando.",
+        "Las personas que administran los accesos pueden hacer lo mismo con otros miembros de su organización. A un celular cuya sesión se cerró también se le puede indicar que borre lo que tiene guardado: recibe la orden la próxima vez que se conecta.",
+        "Su organización define en cuántos dispositivos a la vez puede tener una persona la sesión iniciada. Cerrar sesión termina la sesión de forma definitiva: no se puede recuperar, y las pantallas en vivo de ese dispositivo se cierran de inmediato."
+      ]
+    },
+    {
+      "id": "roles",
+      "heading": "Roles y permisos",
+      "paragraphs": [
+        "Cada persona de su organización tiene un rol en una ubicación: una sucursal, un almacén, una tienda. Un rol es un conjunto de permisos, así que un cajero de una sucursal ve la caja de esa sucursal y no la contabilidad.",
+        "Una organización siempre conserva un propietario, y solo un propietario puede nombrar o quitar a otro propietario. Las personas se unen por invitación, y al aceptarla reciben exactamente lo que ofrecía la invitación. Cuando se retira un acceso, el registro de lo que tenían y de cuándo terminó sigue siendo legible.",
+        "En finanzas, la persona que envía un pago, un asiento o un presupuesto no puede aprobarlo, salvo que sus propios controles financieros lo permitan."
+      ]
+    },
+    {
+      "id": "kept-apart",
+      "heading": "Su organización, separada",
+      "paragraphs": [
+        "Cada registro en Clafina lleva la organización a la que pertenece, y cada consulta la nombra. Las copias rápidas de las pantallas agregan el mismo filtro en un solo lugar, así que ninguna pantalla puede olvidarlo.",
+        "Nuestras pruebas inician sesión como dos organizaciones y verifican, ruta por ruta, que una no pueda ver ni cambiar los registros de la otra. Su correo empresarial, una vez que lo usa, se mantiene separado del de cualquier otra organización de la misma forma."
+      ]
+    },
+    {
+      "id": "secrets",
+      "heading": "Secretos y cifrado",
+      "paragraphs": [
+        "Las contraseñas y claves que le da a Clafina para conectar otros servicios se sellan con AES-256-GCM al guardarlas, y nunca se vuelven a mostrar. Los formularios solo indican que hay algo guardado.",
+        "Las claves de API se muestran una sola vez, cuando se crean. Guardamos solo un hash de cada clave, así que ni siquiera nosotros podemos volver a leerla. Los secretos de firma de los webhooks también se muestran una sola vez.",
+        "Las fichas de clientes para clínicas y salones van más allá: las notas clínicas se cifran otra vez con una clave propia de su organización, y cada apertura de una ficha queda registrada."
+      ],
+      "list": [
+        "Los PIN de caja se guardan como hash y nunca se devuelven.",
+        "Una exportación de los datos de su organización deja fuera todo lo que parezca una contraseña, un token o una clave.",
+        "Las solicitudes que mueven dinero llevan una clave de idempotencia, así que un reintento nunca paga dos veces."
+      ]
+    },
+    {
+      "id": "audit",
+      "heading": "Registros de auditoría",
+      "paragraphs": [
+        "Finanzas mantiene un registro de auditoría de quién hizo qué, en qué registro, qué cambió y por qué. Cada entrada está encadenada por hash a la anterior, así que cambiar, eliminar o reordenar cualquier entrada rompe la cadena en ese punto. Cualquier persona con acceso puede verificar la cadena desde la pantalla del registro de auditoría.",
+        "Los archivos en Drive tienen un registro de auditoría de cada cambio y cada descarga, y las búsquedas en ese registro también quedan registradas. Cada llamada que hace un asistente de IA o una clave de API a través de las herramientas de Clafina queda anotada con su resultado."
+      ]
+    },
+    {
+      "id": "support-access",
+      "heading": "Cuando nuestro equipo de soporte necesita ver",
+      "paragraphs": [
+        "Nuestro personal de soporte no puede abrir su cuenta por iniciativa propia. Lo solicita, y un propietario decide: sí o no, y por cuánto tiempo, de cinco minutos a siete días. Un propietario puede terminar el acceso en cualquier momento.",
+        "Una sesión de soporte solo puede leer, salvo que el propietario permita más. No puede acceder al inicio de sesión, a las claves ni a la facturación, se muestra un aviso en cada página mientras dura, y cada solicitud que hace queda registrada para que sus propietarios la lean."
+      ]
+    },
+    {
+      "id": "backups",
+      "heading": "Copias de seguridad y recuperación",
+      "paragraphs": [
+        "Los registros que usted escribe son el origen. Las copias rápidas que leen sus pantallas se pueden reconstruir a partir de ellos en cualquier momento, y los eventos entre ambos se conservan el tiempo suficiente para volver a procesarlos.",
+        {
+          "text": "Del correo empresarial se hacen copias de seguridad cifradas en un lugar separado, y un solo buzón se puede restaurar por separado.",
+          "prelaunch": "product-email"
+        },
+        "La página de confiabilidad explica más sobre lo que pasa cuando algo sale mal."
+      ]
+    },
+    {
+      "id": "certifications",
+      "heading": "Certificaciones",
+      "paragraphs": [
+        "Solo mencionamos una certificación aquí cuando se ha otorgado.",
+        {
+          "text": "Clafina cuenta con la certificación ISO 27001 y tiene un reporte SOC 2.",
+          "claim": "claims.complianceLabels"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "heading": "Reportar un problema de seguridad",
+      "paragraphs": [
+        "Si cree que encontró una vulnerabilidad en Clafina, envíe un correo a nuestro equipo de seguridad con lo que encontró y los pasos para reproducirla. Por favor, no haga pruebas con cuentas o datos de otras personas, y denos tiempo para corregirla antes de contárselo a alguien más."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "¿Encontró algo?",
+    "body": "Escriba a nuestro equipo de seguridad. Para preguntas sobre su propia cuenta, el centro de ayuda y el soporte son más rápidos.",
+    "email": "security",
+    "routes": [
+      "trust-privacy",
+      "trust-reliability",
+      "help",
+      "contact"
+    ]
+  }
+}

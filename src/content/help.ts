@@ -144,6 +144,8 @@ export const HelpHome = z.strictObject({
       construction: z.string(), healthcare: z.string(), services: z.string(), manufacturing: z.string(),
       farming: z.string(), education: z.string(), property: z.string(), events: z.string(),
     }),
+    /** What a use case's {name}, {places}, {currency} and {country} read as on the site, which has no reader. */
+    general: z.strictObject({ name: z.string(), places: z.string(), currency: z.string(), country: z.string() }),
   }),
 });
 export type HelpHome = z.infer<typeof HelpHome>;

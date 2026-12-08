@@ -1,0 +1,786 @@
+{
+  "kind": "help-module",
+  "module": "manufacturing",
+  "sources": [
+    "commerce-api/documentation/MANUFACTURING.md",
+    "commerce-web/src/app/features/manufacturing/presentation"
+  ],
+  "intro": "Alles zwischen der Entscheidung, was hergestellt wird, und der Fertigware im Lager: woraus ein Produkt besteht und wie es entsteht, die Werke, Maschinen und Menschen, die es herstellen, Fertigungsaufträge und die Produktionshalle, Qualitätsprüfungen und was jeder Auftrag gekostet hat. Größere Aufträge laufen als Projekte, mit Aufgaben, Risiken und einem Budget.",
+  "start": [
+    "Richten Sie Ihre Werke und Arbeitsplätze unter Fertigung › Ressourcen ein, mit den Arbeitszeiten jedes Arbeitsplatzes.",
+    "Erfassen Sie Ihre Maschinen und die Menschen in der Halle, mit den Qualifikationen jeder Person.",
+    "Legen Sie für jedes Produkt, das Sie herstellen, eine Stückliste und einen Arbeitsplan an, und geben Sie beide frei.",
+    "Legen Sie Ihren ersten Fertigungsauftrag an, planen Sie ihn und geben Sie ihn für die Fertigung frei.",
+    "Lassen Sie die Bediener unter Meine Arbeit arbeiten. Bestand wird bewegt und die Kosten wachsen mit jeder Meldung."
+  ],
+  "articles": [
+    {
+      "slug": "set-up-a-plant",
+      "title": "Ein Werk und seine Produktionslinien einrichten",
+      "summary": "Erfassen Sie den Standort, an dem Sie herstellen, geben Sie ihm eine verantwortliche Person und legen Sie die Linien an, auf denen seine Arbeitsplätze stehen.",
+      "page": "/manufacturing/plants",
+      "before": [
+        "Ein Werk ist einer der Standorte Ihrer Organisation. Legen Sie den Standort zuerst an, falls es ihn noch nicht gibt."
+      ],
+      "steps": [
+        {
+          "lead": "Öffnen Sie die Seite Werke",
+          "rest": "und suchen Sie den Standort. Auch ein noch nicht eingerichteter Standort wird angezeigt und kann verwendet werden.",
+          "see": "Der Standort wird angezeigt, eingerichtet oder noch nicht."
+        },
+        {
+          "lead": "Klicken Sie auf „Einrichten“",
+          "rest": "und geben Sie ein Kürzel, eine Art (Werk, Lager oder Werkstatt) und bei Bedarf eine verantwortliche Person an.",
+          "see": "Das Werk ist mit Kürzel, Art und verantwortlicher Person eingerichtet."
+        },
+        {
+          "lead": "Öffnen Sie das Werk,",
+          "rest": "um seine Linien, Arbeitsplätze und Maschinen als Baum zu sehen, mit seinen Werkzeugen.",
+          "see": "Linien, Arbeitsplätze und Maschinen des Werks werden als Baum angezeigt, mit seinen Werkzeugen."
+        },
+        {
+          "lead": "Wählen Sie „Produktionslinie hinzufügen“",
+          "rest": "im Menü „Aktionen“, für jede Linie des Werks.",
+          "see": "Die Linie steht unter dem Werk."
+        }
+      ],
+      "tips": [
+        "Werke, Linien, Arbeitsplätze, Maschinen und Werkzeuge werden deaktiviert, nie gelöscht. Ein Werk oder eine Linie lässt sich erst deaktivieren, wenn darin nichts Aktives mehr steht."
+      ],
+      "related": [
+        "set-up-a-work-centre",
+        "add-a-machine"
+      ]
+    },
+    {
+      "slug": "set-up-a-work-centre",
+      "title": "Einen Arbeitsplatz und seine Arbeitszeiten einrichten",
+      "summary": "Legen Sie fest, wo gearbeitet wird, wie viel dort gleichzeitig möglich ist, was eine Stunde kostet und wann geöffnet ist.",
+      "page": "/manufacturing/work-centres",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Neuer Arbeitsplatz“",
+          "rest": "auf der Seite Arbeitsplätze.",
+          "see": "Das Formular für den Arbeitsplatz öffnet sich."
+        },
+        {
+          "lead": "Geben Sie ein Kürzel und einen Namen an,",
+          "rest": "dazu Werk und Linie, wie viele Aufträge gleichzeitig bearbeitet werden können, die Effizienz und die Kostensätze pro Stunde für Arbeit, Maschine und Gemeinkosten.",
+          "see": "Der Arbeitsplatz steht mit Werk, Linie, Kapazität und Kostensätzen in der Liste."
+        },
+        {
+          "lead": "Öffnen Sie den Arbeitsplatz",
+          "rest": "und wechseln Sie zu „Kalender“.",
+          "see": "Der Arbeitsplatz öffnet sich in seinem Kalender."
+        },
+        {
+          "lead": "Klicken Sie auf „Zeiten hinzufügen“",
+          "rest": "für das Arbeitszeitfenster jedes Tages, mit einer etwaigen Pause, und dann auf „Zeiten speichern“.",
+          "see": "Jeder Tag zeigt sein Arbeitszeitfenster und seine Pause."
+        },
+        {
+          "lead": "Wählen Sie die Schichten, in denen er arbeitet,",
+          "rest": "wenn Ihre Schichten unter Personal in der Zeiterfassung geführt werden, und klicken Sie auf „Schichten speichern“.",
+          "see": "Die Schichten erscheinen im Kalender."
+        },
+        {
+          "lead": "Tragen Sie Schließtage und Zusatzstunden",
+          "rest": "unter „Schließtage und Zusatzstunden“ ein. Die nächsten zwei Wochen werden darunter berechnet, damit Sie sie prüfen können.",
+          "see": "Die nächsten zwei Wochen werden darunter berechnet, damit Sie sie prüfen können."
+        }
+      ],
+      "after": "Die Bedarfsplanung und die Zeitplanung lesen diesen Kalender, um zu berechnen, wann gearbeitet werden kann.",
+      "tips": [
+        "Feiertage schließen einen Arbeitsplatz, außer Sie legen fest, dass er an Feiertagen arbeitet. Zusatzstunden zählen trotzdem.",
+        "Ein Arbeitsplatz ohne eingetragene Zeiten gilt als Montag bis Freitag, acht Stunden am Tag, und die Planung weist darauf hin."
+      ],
+      "related": [
+        "add-a-machine",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "add-a-machine",
+      "title": "Eine Maschine erfassen und ihre Stillstände festhalten",
+      "summary": "Erfassen Sie eine Maschine in ihrem Arbeitsplatz und halten Sie ihren Zustand aktuell, damit Zeitplan und Dashboard wissen, ob sie arbeiten kann.",
+      "page": "/manufacturing/machines",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Neue Maschine“",
+          "rest": "auf der Seite Maschinen.",
+          "see": "Das Formular für die Maschine öffnet sich."
+        },
+        {
+          "lead": "Wählen Sie ihren Arbeitsplatz",
+          "rest": "und geben Sie Hersteller, Modell, Seriennummer, Kapazität pro Stunde und Betriebskosten an.",
+          "see": "Die Maschine steht in der Liste ihres Arbeitsplatzes."
+        },
+        {
+          "lead": "Öffnen Sie die Maschine,",
+          "rest": "um ihren Zustand, ihre Verfügbarkeit und ihre Auslastung der letzten Tage zu sehen.",
+          "see": "Die Maschine zeigt ihren Zustand, ihre Verfügbarkeit und ihre Auslastung der letzten Tage."
+        },
+        {
+          "lead": "Klicken Sie auf „Zustand ändern“,",
+          "rest": "wenn er sich ändert: läuft, Leerlauf, Rüsten, Wartung, Störung und so weiter. Geben Sie den Grund an und, falls es früher war, seit wann.",
+          "see": "Die Maschine zeigt ihren neuen Zustand, mit Grund und Uhrzeit."
+        },
+        {
+          "lead": "Wählen Sie „Außer Betrieb nehmen“",
+          "rest": "im Menü „Aktionen“, wenn sie eine Zeit lang nicht arbeiten wird. „Wieder in Betrieb nehmen“ macht sie wieder verfügbar.",
+          "see": "Die Maschine wird als außer Betrieb angezeigt oder ist wieder verfügbar."
+        }
+      ],
+      "tips": [
+        "Ausfallzeit braucht einen Grund, sofern Ihre Einstellungen nichts anderes vorsehen.",
+        "Fällt eine Maschine aus, werden die Arbeitsgänge darauf pausiert, und der Zeitplan wird für die Aufträge, die auf sie gewartet haben, neu berechnet."
+      ],
+      "related": [
+        "report-a-problem-on-the-floor",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "add-people-and-skills",
+      "title": "Menschen in der Produktionshalle erfassen und ihre Qualifikationen festhalten",
+      "summary": "Geben Sie einem Mitarbeiter ein Profil für die Produktionshalle und seine Qualifikationen, damit Arbeit an Menschen geht, die sie können.",
+      "page": "/manufacturing/people",
+      "before": [
+        "Die Person muss unter Personal als Mitarbeiter geführt sein. Ihre Schichten, Feiertage und Abwesenheiten werden von dort gelesen."
+      ],
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Person hinzufügen“",
+          "rest": "auf der Seite Mitarbeiter und wählen Sie den Mitarbeiter.",
+          "see": "Die Mitarbeiterliste öffnet sich zur Auswahl."
+        },
+        {
+          "lead": "Geben Sie die Rolle an",
+          "rest": "(Bediener, Ingenieur, Vorarbeiter, Prüfer oder Techniker), den Stammarbeitsplatz, den Kostensatz und die Höchststunden pro Tag und pro Woche.",
+          "see": "Die Person wird mit Rolle, Stammarbeitsplatz, Kostensatz und Stunden angezeigt."
+        },
+        {
+          "lead": "Öffnen Sie die Person",
+          "rest": "und klicken Sie für jede Qualifikation auf „Qualifikation hinzufügen“, mit einer Stufe von 1 bis 10.",
+          "see": "Jede Qualifikation wird mit ihrer Stufe von 1 bis 10 angezeigt."
+        },
+        {
+          "lead": "Klicken Sie auf „Qualifikationen speichern“.",
+          "rest": "Zertifikate sowie Schichten und Abwesenheiten der nächsten zwei Wochen stehen auf derselben Seite.",
+          "see": "Zertifikate sowie Schichten und Abwesenheiten der nächsten zwei Wochen stehen auf derselben Seite."
+        }
+      ],
+      "tips": [
+        "Führen Sie Werkzeuge auf der Seite Werkzeuge genauso: Klicken Sie auf „Neues Werkzeug“ und nach jeder Kalibrierung auf „Kalibrierung erfassen“. Vor dem Termin wird ein Werkzeug als bald fällig oder überfällig angezeigt."
+      ],
+      "related": [
+        "make-a-routing",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "make-a-bill-of-materials",
+      "title": "Eine Stückliste anlegen",
+      "summary": "Erfassen Sie, was in ein Produkt eingeht und wie viel davon, prüfen Sie die Liste und geben Sie sie ab einem Tag frei.",
+      "page": "/manufacturing/boms",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Neue Stückliste“",
+          "rest": "und wählen Sie das Produkt, das sie herstellt. Wählen Sie „Gefertigt und gelagert“ oder „Phantom“ für ein Teil, das in die übergeordnete Stückliste aufgelöst und nie einzeln hergestellt wird.",
+          "see": "Die Stückliste öffnet sich als Entwurf, für ein gefertigtes und gelagertes Produkt oder ein Phantom."
+        },
+        {
+          "lead": "Klicken Sie auf „Artikel hinzufügen“",
+          "rest": "für jede Komponente, mit ihrer Menge, einem etwaigen Anfangsausschuss und dem Arbeitsgang, in dem sie entnommen wird.",
+          "see": "Jede Komponente wird mit Menge, Ausschuss und Arbeitsgang angezeigt."
+        },
+        {
+          "lead": "Tragen Sie Kuppel- und Nebenprodukte ein,",
+          "rest": "falls bei der Herstellung noch etwas anderes entsteht, mit dem Kostenanteil jedes Kuppelprodukts.",
+          "see": "Kuppel- und Nebenprodukte werden mit ihrem Kostenanteil angezeigt."
+        },
+        {
+          "lead": "Klicken Sie auf „Positionen speichern“,",
+          "rest": "dann auf „Prüfen“. Alles, was die Freigabe verhindern würde, wird aufgelistet.",
+          "see": "Die Positionen sind gespeichert, und „Prüfen“ listet alles auf, was die Freigabe verhindern würde."
+        },
+        {
+          "lead": "Klicken Sie auf „Freigeben…“",
+          "rest": "und wählen Sie den Tag, ab dem sie gilt, dann „Diese Version freigeben“.",
+          "see": "Die Version ist ab dem gewählten Tag freigegeben."
+        }
+      ],
+      "after": "Die gültige Version endet am Tag, bevor die nächste beginnt. Um eine freigegebene Stückliste zu ändern, wählen Sie im Menü „Aktionen“ eine neue Version: Sie beginnt als Kopie der letzten.",
+      "tips": [
+        "Klicken Sie unter „Bedarf“ auf „Berechnen“, um zu sehen, was eine Menge auf jeder Stufe braucht, zu den heutigen Lagerkosten.",
+        "Ist eine Stückliste deaktiviert, wird ihr Produkt zugekauft statt hergestellt."
+      ],
+      "related": [
+        "make-a-routing",
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "make-a-routing",
+      "title": "Einen Arbeitsplan anlegen: die Schritte, die ein Produkt durchläuft",
+      "summary": "Legen Sie jeden Arbeitsgang fest, wo er ausgeführt wird, wie lange er dauert und welche Qualifikationen und Werkzeuge er braucht.",
+      "page": "/manufacturing/routings",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Neuer Arbeitsplan“",
+          "rest": "auf der Seite Arbeitspläne und wählen Sie das Produkt, das er herstellt, und die zugehörige Stückliste, falls es eine gibt.",
+          "see": "Der Arbeitsplan öffnet sich als Entwurf, für das Produkt und seine Stückliste."
+        },
+        {
+          "lead": "Klicken Sie auf „Arbeitsgang hinzufügen“",
+          "rest": "für jeden Schritt. Arbeitsgänge werden mit 10, 20 und so weiter nummeriert.",
+          "see": "Jeder Arbeitsgang wird angezeigt, nummeriert mit 10, 20 und so weiter."
+        },
+        {
+          "lead": "Geben Sie jedem seinen Arbeitsplatz",
+          "rest": "und seine Minuten: Rüsten (einmal), Bearbeiten (pro Einheit), Liegen, Transport und Prüfen. Tragen Sie die Besetzung und die Arbeitsanweisungen ein.",
+          "see": "Jeder Arbeitsgang zeigt seinen Arbeitsplatz und seine Minuten."
+        },
+        {
+          "lead": "Klicken Sie auf „Qualifikation hinzufügen“ und „Werkzeug hinzufügen“",
+          "rest": "für das, was der Arbeitsgang braucht. Sie können auch die Maschine angeben, auf der er läuft.",
+          "see": "Qualifikationen und Werkzeuge stehen am Arbeitsgang, und die Maschine, falls Sie eine angegeben haben."
+        },
+        {
+          "lead": "Klicken Sie auf „Arbeitsgänge speichern“,",
+          "rest": "dann auf „Prüfen“, dann auf „Freigeben…“ und „Diese Version freigeben“.",
+          "see": "Die Arbeitsgänge sind gespeichert, „Prüfen“ listet alles auf, was die Freigabe verhindern würde, und die Version ist freigegeben."
+        }
+      ],
+      "tips": [
+        "Unter „Benötigte Zeit“ zeigt „Berechnen“, wie lange eine Menge vom Anfang bis zum Ende braucht.",
+        "Ein Arbeitsgang kann stattdessen an einen Lieferanten vergeben werden, mit einem Preis pro Einheit und der Zahl der Tage, die er außer Haus ist."
+      ],
+      "related": [
+        "make-a-bill-of-materials",
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "release-a-product",
+      "title": "Ein Produkt vom Konzept bis zur Freigabe führen",
+      "summary": "Führen Sie ein neues Produkt durch seine Stufen und geben Sie Stückliste und Arbeitsplan gemeinsam als Revision frei.",
+      "page": "/manufacturing/products",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Produkt beginnen“",
+          "rest": "auf der Seite Produktlebenszyklus oder auf „Im Konzept beginnen“ auf der Seite eines Produkts.",
+          "see": "Das Produkt steht im Konzept."
+        },
+        {
+          "lead": "Führen Sie es Stufe für Stufe weiter:",
+          "rest": "Konzept, Konstruktion, Stückliste, Arbeitsplan, Freigabe, freigegeben. Wird ein Schritt abgelehnt, steht der Grund daneben.",
+          "see": "Jede Stufe wird nacheinander als erledigt angezeigt. Ein abgelehnter Schritt zeigt den Grund daneben."
+        },
+        {
+          "lead": "Klicken Sie auf „Neue Revision“",
+          "rest": "und wählen Sie die Entwurfsversion der Stückliste und, falls vorhanden, die Entwurfsversion des Arbeitsplans.",
+          "see": "Die Revision zeigt ihre Stücklistenversion und ihre Arbeitsplanversion."
+        },
+        {
+          "lead": "Klicken Sie auf „Prüfen“,",
+          "rest": "dann auf „Zur Freigabe einreichen“. Mit einer Freigaberichtlinie wartet sie auf eine freigebende Person, ohne Richtlinie wird sie sofort freigegeben.",
+          "see": "Die Revision wird sofort freigegeben oder wartet auf eine freigebende Person."
+        }
+      ],
+      "after": "Die neue Revision tritt an die Stelle der vorherigen. Ein Auftrag bleibt an die Versionen gebunden, mit denen er geplant wurde.",
+      "tips": [
+        "Zeichnungen und Spezifikationen werden aus Drive verknüpft. Jede Verknüpfung bleibt bei der Version, zu der sie angelegt wurde, und meldet, wenn es eine neuere gibt.",
+        "Ist ein Produkt freigegeben, können Ihre Einstellungen vor einer neuen Revision eine freigegebene technische Änderung verlangen."
+      ],
+      "related": [
+        "ask-for-an-engineering-change",
+        "make-a-bill-of-materials"
+      ]
+    },
+    {
+      "slug": "ask-for-an-engineering-change",
+      "title": "Eine Änderung an der Konstruktion eines Produkts beantragen",
+      "summary": "Halten Sie fest, was sich ändern soll und warum, lassen Sie darüber entscheiden und setzen Sie es mit einer neuen Revision um.",
+      "page": "/manufacturing/changes",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Neuer Änderungsantrag“",
+          "rest": "auf der Seite Technische Änderungen und wählen Sie das betroffene Produkt.",
+          "see": "Das Formular für den Änderungsantrag öffnet sich."
+        },
+        {
+          "lead": "Geben Sie an, was sich ändert,",
+          "rest": "warum, was davon betroffen ist, die Priorität und den Tag, ab dem es gelten soll.",
+          "see": "Der Antrag zeigt, was sich ändert, warum und was davon betroffen ist."
+        },
+        {
+          "lead": "Klicken Sie auf „Zur Entscheidung einreichen“.",
+          "rest": "Er wird freigegeben oder abgelehnt, über Ihre Freigaberichtlinie, falls Sie eine haben.",
+          "see": "Die Änderung wird als freigegeben oder abgelehnt angezeigt oder wartet unter Freigaben."
+        },
+        {
+          "lead": "Setzen Sie sie um.",
+          "rest": "Eine Änderung nur an Zeichnungen wird mit „Als erledigt markieren“ abgeschlossen; jede andere wird von der Revision umgesetzt, die sie nennt.",
+          "see": "Eine Änderung nur an Zeichnungen wird als erledigt angezeigt. Jede andere wird als umgesetzt durch ihre Revision angezeigt."
+        }
+      ],
+      "tips": [
+        "Wer sie beantragt hat oder ein Administrator kann sie mit „Zurückziehen“ zurückziehen.",
+        "Grund und Auswirkungen lassen sich formatieren und können per @Erwähnung auf eine Kollegin, einen Kollegen oder einen Datensatz verweisen. Siehe „Eine Notiz schreiben“ im Leitfaden zum Posteingang."
+      ],
+      "related": [
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "make-a-production-order",
+      "title": "Einen Fertigungsauftrag anlegen, planen und freigeben",
+      "summary": "Legen Sie fest, was, wie viel und bis wann hergestellt wird. Die Planung berechnet Arbeitsaufträge, Material und Termine; mit der Freigabe geht der Auftrag in die Halle.",
+      "page": "/manufacturing/production-orders",
+      "before": [
+        "Das Produkt braucht eine gültige Stückliste und für alles, was gefertigt wird, einen Arbeitsplan."
+      ],
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Neuer Fertigungsauftrag“",
+          "rest": "auf der Seite Fertigungsaufträge.",
+          "see": "Das Auftragsformular öffnet sich."
+        },
+        {
+          "lead": "Geben Sie an, wofür hergestellt wird:",
+          "rest": "für einen Liefergegenstand eines Projekts, eine Position eines Kundenauftrags oder nichts Bestimmtes. Bei einem Liefergegenstand oder Auftrag werden Produkt, Menge und Termin ausgefüllt.",
+          "see": "Bei einem Liefergegenstand oder Auftrag werden Produkt, Menge und Termin ausgefüllt."
+        },
+        {
+          "lead": "Prüfen Sie die Menge, den Bedarfstermin und das Werk",
+          "rest": "und klicken Sie dann auf „Fertigungsauftrag hinzufügen“. Er beginnt als Entwurf.",
+          "see": "Der Auftrag steht als Entwurf in der Liste."
+        },
+        {
+          "lead": "Klicken Sie auf „Planen“.",
+          "rest": "Es entsteht ein Arbeitsauftrag für das Produkt und für jede Baugruppe, die der Bestand nicht deckt; der benötigte freie Bestand wird reserviert und die Termine werden berechnet.",
+          "see": "Arbeitsaufträge erscheinen für das Produkt und jede Baugruppe, die der Bestand nicht deckt, mit den Terminen."
+        },
+        {
+          "lead": "Lesen Sie „Zum Plan“.",
+          "rest": "Dort steht, ob der Auftrag zu spät fertig wird oder Material fehlt.",
+          "see": "„Zum Plan“ zeigt, ob der Auftrag zu spät fertig wird oder Material fehlt."
+        },
+        {
+          "lead": "Klicken Sie auf „Für die Fertigung freigeben“,",
+          "rest": "wenn er bereit ist. Seine Arbeitsaufträge erscheinen in der Produktionshalle.",
+          "see": "Der Auftrag wird als freigegeben angezeigt, und seine Arbeitsaufträge erscheinen in der Produktionshalle."
+        }
+      ],
+      "tips": [
+        "Ändern Sie Menge, Termin oder Werk eines geplanten Auftrags, wird er neu geplant. Wählen Sie im Menü „Aktionen“ „Neu planen“, um eine neuere Stückliste oder einen neueren Arbeitsplan zu übernehmen.",
+        "Wählen Sie im Menü „Aktionen“ „Fehlmengen anfordern“, um eine Bedarfsanforderung als Entwurf für das fehlende Material zu erstellen."
+      ],
+      "related": [
+        "check-a-delivery-date",
+        "schedule-the-work",
+        "do-the-work-on-the-floor"
+      ]
+    },
+    {
+      "slug": "check-a-delivery-date",
+      "title": "Prüfen, ob Sie bis zu einem Termin liefern können",
+      "summary": "Fragen Sie, ob eine Menge bis zu einem Tag hergestellt werden kann, ohne etwas zu reservieren, und sehen Sie, wovon es abhängt.",
+      "page": "/manufacturing/planning",
+      "steps": [
+        {
+          "lead": "Öffnen Sie die Seite Bedarfsplanung",
+          "rest": "und wechseln Sie zu „Können wir liefern?“.",
+          "see": "Die Bedarfsplanung öffnet sich unter „Können wir liefern?“."
+        },
+        {
+          "lead": "Wählen Sie das Produkt,",
+          "rest": "die Menge und den Tag und, falls gewünscht, das Werk.",
+          "see": "Das Formular zeigt Produkt, Menge und Tag."
+        },
+        {
+          "lead": "Klicken Sie auf „Termin prüfen“.",
+          "rest": "Sie erhalten Ja oder Nein, den Tag, an dem es fertig wäre, und den spätesten Tag, an dem die Arbeit beginnen muss.",
+          "see": "Die Antwort ist Ja oder Nein, mit dem Tag, an dem es fertig wäre, und dem spätesten Tag, an dem die Arbeit beginnen muss."
+        },
+        {
+          "lead": "Lesen Sie die Faktoren:",
+          "rest": "Material, Lieferanten, Kapazität, Wartung, Personal und Arbeitspläne. Jeder sagt, was den Termin aufhält.",
+          "see": "Jeder Faktor sagt, was den Termin aufhält."
+        }
+      ],
+      "tips": [
+        "„Fehlmengen“ listet auf, was laufenden Arbeitsaufträgen noch fehlt. Klicken Sie auf „Für alle Bedarfsanforderungen erstellen“, um alles als Entwurf anzufordern, oder auf „Bedarfsanforderung erstellen“ in einer Zeile.",
+        "„Zu fertigen“ listet Artikel auf, die auf oder unter ihrem Meldebestand liegen. „Fertigen“ legt dafür einen Fertigungsauftrag an.",
+        "„Kapazität“ zeigt die wartende Arbeit an jedem Arbeitsplatz, Woche für Woche, im Vergleich zu dem, was er leisten kann."
+      ],
+      "related": [
+        "make-a-production-order"
+      ]
+    },
+    {
+      "slug": "schedule-the-work",
+      "title": "Die Arbeit einplanen und auf der Plantafel verschieben",
+      "summary": "Legen Sie jeden Arbeitsgang auf eine Maschine und eine Zeit, und verschieben Sie Arbeit per Ziehen. Ein Verschieben, das gegen eine Regel verstößt, wird abgelehnt, mit dem Grund.",
+      "page": "/manufacturing/schedule",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Zeitplanung ausführen“",
+          "rest": "auf der Seite Zeitplan. Jeder Arbeitsgang wird auf eine Maschine gelegt und bekommt Menschen, das Dringendste zuerst. „Zeitplanung testen“ zeigt das Ergebnis, ohne es zu übernehmen.",
+          "see": "Jeder Arbeitsgang liegt auf einer Maschine und hat Menschen. „Zeitplanung testen“ zeigt das Ergebnis, ohne es zu übernehmen."
+        },
+        {
+          "lead": "Sehen Sie sich die Plantafel an,",
+          "rest": "nach Maschine, Arbeitsplatz, Person, Linie oder Auftrag, als Zeitachse, Kalender oder Kanban.",
+          "see": "Die Plantafel zeigt die gewählte Ansicht."
+        },
+        {
+          "lead": "Ziehen Sie einen Balken auf eine neue Zeit,",
+          "rest": "um ihn zu verschieben. Geht das nicht, erfahren Sie den Grund und können „Verschieben und den Rest neu einplanen“ wählen.",
+          "see": "Der Balken wird verschoben. Geht das nicht, steht der Grund da, und „Verschieben und den Rest neu einplanen“ wird angeboten."
+        },
+        {
+          "lead": "Öffnen Sie „Braucht Aufmerksamkeit“",
+          "rest": "für alles, was noch nicht eingeplant ist. „Auftrag einplanen“ plant ihn ein.",
+          "see": "Was noch nicht eingeplant ist, wird aufgelistet."
+        },
+        {
+          "lead": "Öffnen Sie „Engpässe“,",
+          "rest": "um zu sehen, welche Arbeitsplätze mehr Arbeit haben, als sie leisten können.",
+          "see": "Die Arbeitsplätze mit mehr Arbeit, als sie leisten können, werden aufgelistet."
+        }
+      ],
+      "tips": [
+        "Ein verschobener Arbeitsgang bleibt beim nächsten Lauf der Zeitplanung dort, wo Sie ihn hingelegt haben.",
+        "„Szenarien“ beantwortet Was-wäre-wenn-Fragen, etwa eine ausgefallene Maschine oder verspätete Lieferungen, an einer Kopie des Plans. Klicken Sie auf „Neues Szenario“.",
+        "Offene Wartung an einer Maschine und ihre Störungen nehmen ihre Zeit aus dem Zeitplan."
+      ],
+      "related": [
+        "make-a-production-order",
+        "add-a-machine"
+      ]
+    },
+    {
+      "slug": "do-the-work-on-the-floor",
+      "title": "Einen Arbeitsgang starten, melden und abschließen",
+      "summary": "Bediener öffnen ihre Arbeit, starten sie, melden Gutteile und Ausschuss und schließen sie ab. Material und Fertigware werden dabei im Bestand gebucht.",
+      "page": "/manufacturing/shop-floor/work",
+      "steps": [
+        {
+          "lead": "Öffnen Sie „Meine Arbeit“,",
+          "rest": "um die Ihnen zugeteilten Aufträge zu sehen, laufende zuerst. Oder scannen Sie das Etikett eines Arbeitsauftrags.",
+          "see": "Ihre Aufträge werden aufgelistet, laufende zuerst."
+        },
+        {
+          "lead": "Öffnen Sie den Arbeitsgang.",
+          "rest": "Sie sehen Mengen, Material, Anweisungen, Sicherheitshinweise, Zeichnungen und die Maschine.",
+          "see": "Der Arbeitsgang zeigt Mengen, Material, Anweisungen, Sicherheitshinweise, Zeichnungen und Maschine."
+        },
+        {
+          "lead": "Geben Sie das Material aus,",
+          "rest": "das in diesem Schritt entnommen wird, falls es noch nicht ausgegeben ist. Geben Sie zurück, was Sie nicht brauchen; schreiben Sie Beschädigtes mit „Abschreiben“ ab.",
+          "see": "Das Material wird als ausgegeben, zurückgegeben oder abgeschrieben angezeigt."
+        },
+        {
+          "lead": "Klicken Sie auf „Starten“.",
+          "rest": "Die Maschine wird als laufend angezeigt, und Ihre Zeit beginnt.",
+          "see": "Die Maschine wird als laufend angezeigt, und Ihre Zeit beginnt."
+        },
+        {
+          "lead": "Melden Sie Gutteile und Ausschuss",
+          "rest": "laufend, mit einem Grund für den Ausschuss. Beim letzten Arbeitsgang werden Gutteile ins Lager übernommen.",
+          "see": "Die Zahlen für Gutteile und Ausschuss steigen. Beim letzten Arbeitsgang werden Gutteile ins Lager übernommen."
+        },
+        {
+          "lead": "Klicken Sie auf „Abschließen“,",
+          "rest": "wenn Sie fertig sind. Haben Sie weniger als verlangt gefertigt, geben Sie den Grund an.",
+          "see": "Der Arbeitsgang wird als abgeschlossen angezeigt. Wurde weniger als verlangt gefertigt, wird nach dem Grund gefragt."
+        }
+      ],
+      "after": "Sind alle Arbeitsgänge erledigt, ist der Arbeitsauftrag abgeschlossen, und der Fertigungsauftrag folgt, sobald alle seine Arbeitsaufträge erledigt sind.",
+      "tips": [
+        "Klicken Sie auf „Pausieren“, wenn Sie eine Weile unterbrechen, und auf „Fortsetzen“, um weiterzumachen.",
+        "„Mitarbeiten“ fügt Sie einer bereits laufenden Arbeit hinzu, damit Ihre Zeit gezählt wird.",
+        "Der Bildschirm arbeitet ohne Verbindung weiter und sendet Ihre Eingaben, sobald Sie wieder online sind."
+      ],
+      "related": [
+        "report-a-problem-on-the-floor",
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "report-a-problem-on-the-floor",
+      "title": "Einen Stillstand oder Fehler aus der Halle melden",
+      "summary": "Melden Sie, was die Arbeit aufhält und warum, damit Maschine und Ausfallzeiten stimmen, und schließen Sie die Meldung, wenn es vorbei ist.",
+      "page": "/manufacturing/shop-floor/work",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Problem melden“",
+          "rest": "im Arbeitsgang.",
+          "see": "Das Meldeformular öffnet sich."
+        },
+        {
+          "lead": "Wählen Sie, was nicht stimmt,",
+          "rest": "und beschreiben Sie es auf Wunsch genauer. Der Arbeitsgang pausiert, und die Maschine wechselt in den Zustand, den der Grund vorgibt.",
+          "see": "Der Arbeitsgang pausiert, und die Maschine wechselt in den Zustand, den der Grund vorgibt."
+        },
+        {
+          "lead": "Klicken Sie auf „Problem behoben“",
+          "rest": "nach der Reparatur. Die Maschine ist wieder verfügbar, und die Minuten zählen als Ausfallzeit.",
+          "see": "Die Maschine ist wieder verfügbar, und die Minuten zählen als Ausfallzeit."
+        },
+        {
+          "lead": "Klicken Sie auf „Fortsetzen“,",
+          "rest": "um mit dem Arbeitsgang weiterzumachen.",
+          "see": "Der Arbeitsgang läuft wieder."
+        }
+      ],
+      "tips": [
+        "Klicken Sie bei einem Fehler an dem, was Sie herstellen, auf „Fehler melden“. Daraus kann ein Abweichungsbericht entstehen.",
+        "Ihre Organisation führt ihre eigene Liste von Gründen für Stillstände, Pausen und Ausschuss auf der Seite Produktionshalle unter „Gründe“."
+      ],
+      "related": [
+        "do-the-work-on-the-floor",
+        "deal-with-a-non-conformance"
+      ]
+    },
+    {
+      "slug": "inspect-what-you-make",
+      "title": "Eine Prüfung einrichten und das Ergebnis erfassen",
+      "summary": "Legen Sie fest, was geprüft wird und wie viel von einer Charge, und erfassen Sie jeden Messwert. Die Prüfung besteht oder fällt nach ihren eigenen Regeln durch.",
+      "page": "/manufacturing/quality",
+      "steps": [
+        {
+          "lead": "Öffnen Sie „Pläne“ und klicken Sie auf „Neuer Prüfplan“.",
+          "rest": "Wählen Sie den Artikel und die Art: Eingangsprüfung, fertigungsbegleitend oder Endprüfung.",
+          "see": "Das Formular für den Prüfplan öffnet sich mit Artikel und Art."
+        },
+        {
+          "lead": "Legen Sie fest, wie viel geprüft wird",
+          "rest": "(alle Einheiten, eine feste Anzahl oder ein Teil der Charge) und wie viele fehlerhafte Einheiten zulässig sind.",
+          "see": "Stichprobe und zulässige Fehler werden angezeigt."
+        },
+        {
+          "lead": "Klicken Sie auf „Prüfmerkmal hinzufügen“",
+          "rest": "für alles, was gemessen oder abgehakt wird. Markieren Sie ein Merkmal als kritisch, wenn ein einziger Fehler die Charge durchfallen lassen soll.",
+          "see": "Jedes Prüfmerkmal steht in der Liste, ein kritisches ist markiert."
+        },
+        {
+          "lead": "Öffnen Sie die Prüfung,",
+          "rest": "sobald sie angelegt ist: Der Abschluss eines Arbeitsgangs legt sie an, oder klicken Sie bei Wareneingängen auf „Prüfen“.",
+          "see": "Die Prüfung öffnet sich mit den zu messenden Einheiten."
+        },
+        {
+          "lead": "Klicken Sie auf „Ergebnis erfassen“",
+          "rest": "mit einem Messwert für jedes Merkmal an jeder geprüften Einheit. Sie besteht oder fällt durch, mit den Gründen in Worten.",
+          "see": "Sie besteht oder fällt durch, mit den Gründen in Worten."
+        }
+      ],
+      "after": "Solange eine fertigungsbegleitende Prüfung wartet oder durchgefallen ist, kann der nächste Arbeitsgang nicht beginnen. Solange eine Endprüfung wartet, wird die Fertigware nicht übernommen.",
+      "tips": [
+        "„Sonderfreigabe“ lässt eine Charge weiterlaufen, ohne dass sie bestanden hat. Der Grund wird festgehalten.",
+        "„Rückverfolgbarkeit“ zeigt, was in ein Produkt eingegangen ist oder wohin eine Charge ging. Wählen Sie die Richtung und klicken Sie auf „Verfolgen“."
+      ],
+      "related": [
+        "deal-with-a-non-conformance",
+        "release-held-output"
+      ]
+    },
+    {
+      "slug": "deal-with-a-non-conformance",
+      "title": "Mit einer nicht bestandenen Prüfung umgehen",
+      "summary": "Entscheiden Sie, was mit dem Durchgefallenen geschieht, beheben Sie es und schließen Sie den Bericht, sobald seine Maßnahmen geprüft sind.",
+      "page": "/manufacturing/quality",
+      "steps": [
+        {
+          "lead": "Öffnen Sie den Bericht",
+          "rest": "unter „Berichte“. Eine nicht bestandene Prüfung legt einen an; „Bericht anlegen“ legt einen von Hand an.",
+          "see": "Der Bericht öffnet sich."
+        },
+        {
+          "lead": "Klicken Sie auf „Vorgehen festlegen“:",
+          "rest": "unverändert annehmen, nacharbeiten oder reparieren, eine Menge verschrotten oder an den Lieferanten zurücksenden.",
+          "see": "Die Entscheidung steht im Bericht."
+        },
+        {
+          "lead": "Klicken Sie auf „Behoben: erneut prüfen“",
+          "rest": "nach der Nacharbeit. Bei bestandener Prüfung wird das Gesperrte freigegeben; bei durchgefallener öffnet sich der Bericht für eine neue Entscheidung.",
+          "see": "Bei bestandener Prüfung wird das Gesperrte freigegeben. Bei durchgefallener öffnet sich der Bericht für eine neue Entscheidung."
+        },
+        {
+          "lead": "Klicken Sie auf „Maßnahme hinzufügen“",
+          "rest": "für alles, was eine Wiederholung verhindern soll, mit verantwortlicher Person und Fälligkeitsdatum.",
+          "see": "Jede Maßnahme wird mit verantwortlicher Person und Fälligkeitsdatum angezeigt."
+        },
+        {
+          "lead": "Verifizieren Sie jede Maßnahme,",
+          "rest": "sobald sie als erledigt markiert ist. Verifizieren muss jemand anderes als die Person, die sie erledigt hat.",
+          "see": "Jede Maßnahme wird als verifiziert angezeigt, von jemand anderem als der Person, die sie erledigt hat."
+        },
+        {
+          "lead": "Klicken Sie auf „Bericht schließen“.",
+          "rest": "Ihre Einstellungen können zuerst eine Grundursache verlangen.",
+          "see": "Der Bericht wird als geschlossen angezeigt. Möglicherweise wird zuerst eine Grundursache verlangt."
+        }
+      ],
+      "tips": [
+        "„An den Lieferanten zurücksenden“ legt in der Beschaffung eine Rücksendung als Entwurf an, und die Charge bleibt gesperrt."
+      ],
+      "related": [
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "release-held-output",
+      "title": "Fertigware freigeben, die auf die Qualität wartet",
+      "summary": "Wenn Ihre Einstellungen die Ausbringung zurückhalten, geben Sie sie zum Verkauf frei oder lehnen Sie sie ab und verschrotten Sie sie, ganz oder teilweise.",
+      "page": "/manufacturing/output-holds",
+      "before": [
+        "Das gilt nur, wenn Ihre Einstellungen für die Produktionshalle vorsehen, dass die Ausbringung auf die Freigabe durch die Qualität wartet."
+      ],
+      "steps": [
+        {
+          "lead": "Öffnen Sie „Ausstehende Freigabe“.",
+          "rest": "Jede Zeile zeigt, was ein Arbeitsauftrag gefertigt hat und wie viel noch wartet.",
+          "see": "Jede Zeile zeigt, was ein Arbeitsauftrag gefertigt hat und wie viel noch wartet."
+        },
+        {
+          "lead": "Wählen Sie „Zum Verkauf freigeben“",
+          "rest": "und geben Sie die Menge an. Die Einheiten gehen in den verkaufsfähigen Bestand, zu den Kosten, die sie tragen.",
+          "see": "Die Einheiten gehen in den verkaufsfähigen Bestand, zu den Kosten, die sie tragen."
+        },
+        {
+          "lead": "Oder wählen Sie „Ablehnen“,",
+          "rest": "geben Sie Menge und Ablehnungsgrund an und klicken Sie auf „Ablehnen und verschrotten“. Die Einheiten werden zu ihren Kosten verschrottet.",
+          "see": "Die Einheiten werden zu ihren Kosten verschrottet."
+        }
+      ],
+      "related": [
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "run-a-manufacturing-project",
+      "title": "Ein Fertigungsprojekt durchführen",
+      "summary": "Planen Sie einen großen Auftrag mit Phasen, Liefergegenständen und Aufgaben, lassen Sie ihn freigeben und begleiten Sie ihn bis zum Abschluss.",
+      "page": "/manufacturing/projects",
+      "steps": [
+        {
+          "lead": "Klicken Sie auf „Neues Projekt“",
+          "rest": "und geben Sie Art, Kunde, Projektleitung, Werk, Termine, Priorität und Budget an.",
+          "see": "Das Projekt ist mit Art, Kunde, Projektleitung, Werk, Terminen, Priorität und Budget angelegt."
+        },
+        {
+          "lead": "Öffnen Sie „Plan“",
+          "rest": "und klicken Sie auf „Standardphasen hinzufügen“ oder „Phase hinzufügen“. Tragen Sie Meilensteine und Liefergegenstände ein.",
+          "see": "Phasen, Meilensteine und Liefergegenstände stehen unter „Plan“."
+        },
+        {
+          "lead": "Öffnen Sie „Aufgaben“ und klicken Sie auf „Aufgabe hinzufügen“.",
+          "rest": "Geben Sie Termine, Aufwand, Zuständigkeit und Ort an. Fügen Sie Unteraufgaben hinzu, um sie aufzuteilen; die übergeordnete Aufgabe summiert sie.",
+          "see": "Die Aufgabe wird mit Terminen, Aufwand und zuständiger Person angezeigt. Eine übergeordnete Aufgabe summiert ihre Unteraufgaben."
+        },
+        {
+          "lead": "Tragen Sie Abhängigkeiten",
+          "rest": "an einer Aufgabe ein, damit sie auf das wartet, was vor ihr kommt.",
+          "see": "Die Aufgabe wartet auf das, was vor ihr kommt."
+        },
+        {
+          "lead": "Klicken Sie auf „Zur Freigabe senden“.",
+          "rest": "Ohne Freigaberichtlinie wird es sofort freigegeben. Was noch fehlt, steht unter der Kopfzeile.",
+          "see": "Das Projekt wird als freigegeben angezeigt oder wartet. Was noch fehlt, steht unter der Kopfzeile."
+        },
+        {
+          "lead": "Legen Sie Fertigungsaufträge",
+          "rest": "aus seinen Liefergegenständen an und führen Sie es mit dem Fortschritt weiter: eingeplant, in Produktion, Qualitätsprüfung, fertiggestellt und abgeschlossen.",
+          "see": "Das Projekt durchläuft seine Stufen mit dem Fortschritt der Arbeit."
+        }
+      ],
+      "after": "Nach der Freigabe ändern sich Budget, Termine und Produktion nur noch über eine freigegebene Projektänderung.",
+      "tips": [
+        "„Kritischer Pfad“ im Menü „Aktionen“ zeigt, welche Aufgaben den Endtermin aufhalten. „Was bewirkt das?“ zeigt die Folgen einer Verzögerung.",
+        "Jedes Projekt ist auch ein Wert in der Dimension „Projekt“ Ihres Hauptbuchs, sodass seine Kosten unter Finanzen gelesen werden können."
+      ],
+      "related": [
+        "keep-track-of-project-risks",
+        "see-what-a-job-cost"
+      ]
+    },
+    {
+      "slug": "keep-track-of-project-risks",
+      "title": "Ein Projektrisiko erfassen oder eine Projektänderung beantragen",
+      "summary": "Halten Sie fest, was schiefgehen könnte, sichtbar für alle, und ändern Sie Umfang, Kosten oder Termine eines Projekts, nachdem es freigegeben ist.",
+      "page": "/manufacturing/risks",
+      "steps": [
+        {
+          "lead": "Öffnen Sie die Registerkarte „Risiken“ des Projekts",
+          "rest": "und klicken Sie auf „Risiko erfassen“. Geben Sie Art, Wahrscheinlichkeit und Auswirkung von 1 bis 5 an; die Bewertung ist das Produkt aus beiden.",
+          "see": "Das Risiko wird mit seiner Bewertung angezeigt, Wahrscheinlichkeit mal Auswirkung."
+        },
+        {
+          "lead": "Führen Sie es",
+          "rest": "im Risikoregister weiter: „Minderung beginnen“, „Akzeptieren“, „Eingetreten“ oder „Schließen“.",
+          "see": "Das Risiko zeigt seinen neuen Status."
+        },
+        {
+          "lead": "Öffnen Sie die Registerkarte „Änderungen“ des Projekts",
+          "rest": "und klicken Sie auf „Änderung beantragen“. Geben Sie an, was sie verschiebt: den Termin, das Budget oder die Menge eines Liefergegenstands.",
+          "see": "Der Änderungsantrag öffnet sich."
+        },
+        {
+          "lead": "Klicken Sie auf „Zur Entscheidung senden“.",
+          "rest": "Ist sie freigegeben, klicken Sie auf „Auf das Projekt anwenden“. Die Version des Projekts steigt, und die alte wird aufbewahrt.",
+          "see": "Die Änderung wartet auf eine Entscheidung. Nach der Freigabe steigt die Version des Projekts, und die alte wird aufbewahrt."
+        }
+      ],
+      "tips": [
+        "Die Risikostufe des Projekts ist sein schwerstes offenes Risiko, Problem oder seine schwerste offene Abhängigkeit.",
+        "„Projektänderungen“ listet jede Änderung in Ihren Projekten auf und wo sie jeweils steht."
+      ],
+      "related": [
+        "run-a-manufacturing-project"
+      ]
+    },
+    {
+      "slug": "see-what-a-job-cost",
+      "title": "Sehen, was ein Auftrag gekostet und was er eingebracht hat",
+      "summary": "Lesen Sie die Kosten eines Arbeitsauftrags aus dem, was tatsächlich geschah, vergleichen Sie sie mit den Sollkosten und sehen Sie den Gewinn nach Projekt, Produkt oder Kunde.",
+      "page": "/manufacturing/costing",
+      "steps": [
+        {
+          "lead": "Öffnen Sie die Registerkarte „Kosten“ eines Arbeitsauftrags.",
+          "rest": "Material, Arbeit, Maschinenzeit, Gemeinkosten und Fremdarbeit werden mit den Sollkosten verglichen.",
+          "see": "Material, Arbeit, Maschinenzeit, Gemeinkosten und Fremdarbeit werden mit den Sollkosten verglichen."
+        },
+        {
+          "lead": "Klicken Sie auf „Arbeits- und Maschinenzeit jetzt verbuchen“,",
+          "rest": "wenn die Kosten aktualisiert werden sollen, bevor das von selbst geschieht.",
+          "see": "Die Kosten werden sofort aktualisiert."
+        },
+        {
+          "lead": "Klicken Sie auf „Kosten erfassen“",
+          "rest": "unter „Erfasste Kosten“ auf der Seite Kosten und Gewinn, für Energie, Wartung, Nacharbeit und andere Kosten zu einem Arbeitsauftrag, Auftrag oder Projekt.",
+          "see": "Die Kosten werden beim Arbeitsauftrag, Auftrag oder Projekt angezeigt."
+        },
+        {
+          "lead": "Öffnen Sie „Abweichungen“",
+          "rest": "für die in einem Zeitraum abgeschlossenen Arbeitsaufträge und „Projekte“ für Budget, gebundene, tatsächliche und prognostizierte Kosten jedes Projekts.",
+          "see": "Die im Zeitraum abgeschlossenen Arbeitsaufträge werden angezeigt, jeweils im Vergleich zu ihrem Standard."
+        },
+        {
+          "lead": "Öffnen Sie „Gewinn“",
+          "rest": "und wählen Sie die Gruppierung: nach Projekt, Produkt, Kunde, Auftrag, Abteilung oder Werk.",
+          "see": "Der Gewinn wird in der gewählten Gruppierung angezeigt."
+        }
+      ],
+      "tips": [
+        "Unfertige Erzeugnisse werden mit dem Fortschritt der Arbeit in der Buchhaltung geführt und beim Wareneingang ausgebucht.",
+        "Bei einem Projekt legt „Budget nach Art festlegen“ für jede Kostenart ein Budget fest."
+      ],
+      "related": [
+        "run-a-manufacturing-project"
+      ]
+    }
+  ]
+}

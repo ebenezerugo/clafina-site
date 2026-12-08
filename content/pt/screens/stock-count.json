@@ -1,0 +1,44 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Uma contagem de estoque de fim de mês em andamento na loja principal, com as diferenças encontradas até agora e o que a aprovação da contagem vai lançar.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Loja principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar produtos, locais, contagens…",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "9" }] },
+    { "label": "Estoque", "items": [{ "label": "Estoque" }, { "label": "Transferências" }, { "label": "Pontos de reposição", "badge": "6" }, { "label": "Contagens de estoque", "active": true }, { "label": "Produtos" }, { "label": "Unidades de medida" }] }
+  ],
+  "title": "Contagem do fim do mês",
+  "subtitle": "Loja principal · contagem geral · iniciada hoje às 08:10 por Tobi",
+  "actions": [{ "label": "Cancelar contagem" }, { "label": "Salvar 3 contagens" }, { "label": "Aprovar", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "progress", "label": "212 de 340 itens contados", "value": 62, "note": "Cerca de 40 minutos restantes neste ritmo" },
+    { "type": "stats", "items": [
+      { "icon": "down", "label": "Faltando", "value": { "money": -186400 }, "change": { "tone": "bad", "text": "5 itens" } },
+      { "icon": "up", "label": "Sobrando", "value": { "money": 21600 }, "change": { "tone": "good", "text": "1 item" } },
+      { "icon": "clock", "label": "Ainda não salvo", "value": "3 contagens" }
+    ] },
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "Contagem cega: quem conta não vê o esperado", "columns": [{ "label": "Item" }, { "label": "Código" }, { "label": "Contado", "numeric": true }, { "label": "Diferença" }], "rows": [
+        ["Leite em pó 400 g", "MILK-400-CTN", "38", { "pill": "good", "text": "Confere" }],
+        ["Macarrão instantâneo 70 g", "NOOD-70-CTN", "61", { "pill": "bad", "text": "−14 · −₦137,200" }],
+        ["Açúcar cristal 50 kg", "SUG-50-BAG", "22", { "pill": "good", "text": "Confere" }],
+        ["Sêmola 1 kg", "SEM-1KG-CTN", "18", { "pill": "neutral", "text": "Não salvo" }],
+        ["Óleo vegetal 5 L", "OIL-5L-CTN", "15", { "pill": "info", "text": "+1 · +₦21,600" }],
+        ["Sabonete 150 g", "SOAP-150-CTN", "Ainda não", { "pill": "neutral", "text": "Não contado" }]
+      ] },
+      { "type": "kv", "title": "O que a aprovação fará", "items": [
+        { "label": "Ajustes", "value": "6, um para cada linha que difere" },
+        { "label": "Não contados", "value": "128 itens, deixados como estão" },
+        { "label": "Efeito líquido no valor", "value": { "money": -164800 } },
+        { "label": "Acima de ₦100,000", "value": { "pill": "warn", "text": "1, vai para um aprovador" } }
+      ] }
+    ] },
+    { "type": "attention", "title": "Antes de aprovar", "items": [
+      { "tone": "info", "icon": "check", "title": "Salve suas contagens primeiro", "body": "A aprovação usa o que está salvo. O razão só acrescenta linhas, então uma contagem aprovada é corrigida por outro movimento, nunca editando.", "action": "Salvar 3 contagens" }
+    ] }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "doc",
+  "sources": [
+    "commerce-api/documentation/INTEGRATIONS.md",
+    "commerce-api/documentation/SALES_CHANNELS.md",
+    "commerce-api/documentation/OUTBOX.md",
+    "commerce-api/documentation/STATUS.md",
+    "docs/product-facts.md#product-integrations--integrations-and-api"
+  ],
+  "meta": {
+    "title": "Webhooks · Clafina",
+    "description": "Erfahren Sie, wenn in Clafina etwas passiert: die Ereignisse zur Auswahl, wie jede Zustellung signiert wird, wie Wiederholungen funktionieren und das Zustellprotokoll."
+  },
+  "hero": {
+    "eyebrow": "Entwickler",
+    "title": "Webhooks: erfahren, was passiert, sobald es passiert.",
+    "lede": "Geben Sie Clafina eine Adresse und wählen Sie die Ereignisse. Jedes Mal, wenn eines eintritt, senden wir es signiert dorthin und versuchen es weiter, bis Ihr System antwortet."
+  },
+  "updated": "2026-11-06",
+  "status": "final",
+  "sections": [
+    {
+      "id": "endpoints",
+      "heading": "Endpunkte",
+      "paragraphs": [
+        "Ein Endpunkt ist eine Adresse von Ihnen, die Ereignisse empfängt. Legen Sie unter Integrationen so viele an, wie Sie möchten: einen Namen, die Adresse, die gewünschten Ereignisse und ob er aktiv oder pausiert ist.",
+        "Die Adresse muss eine HTTPS-Adresse im öffentlichen Internet sein. Sie wird beim Speichern und bei jedem Aufruf erneut geprüft, und Weiterleitungen werden nicht verfolgt. Weil eine Adresse oft ein Token enthält, wird sie verschlüsselt gespeichert und ohne ihren Query-Teil angezeigt.",
+        "Wenn Sie einen Endpunkt anlegen, erhalten Sie sein Signaturgeheimnis. Es wird einmal angezeigt, bewahren Sie es also sicher auf."
+      ]
+    },
+    {
+      "id": "events",
+      "heading": "Ereignisse",
+      "paragraphs": [
+        "Jede Art von Datensatz hat vier Ereignisse: erstellt, aktualisiert, Status geändert (eine Aktualisierung, die den Status verändert hat) und gelöscht. Wählen Sie die aus, die jeder Endpunkt braucht.",
+        "Ereignisse sind bewusst schlank gehalten. Jedes enthält seine ID, seinen Typ, den Zeitpunkt, Ihre Organisation sowie Art, ID, Status, vorherigen Status und Ort des Datensatzes. Den Rest liest Ihr System mit seinem eigenen Schlüssel über die API, sodass ein Webhook nie mehr herausgibt, als dieser Schlüssel lesen darf."
+      ],
+      "list": [
+        "Angebote, Kundenaufträge, Rechnungen, Zahlungen und Frachtbriefe",
+        "Bestellungen, Wareneingänge, Lieferantenrechnungen und Lieferantenzahlungen",
+        "Kunden, Lieferanten und Produkte",
+        "Deals und Support-Tickets"
+      ]
+    },
+    {
+      "id": "delivery",
+      "heading": "Wie Ereignisse gesendet werden",
+      "paragraphs": [
+        "Ein Ereignis wird erst gesendet, wenn die Änderung, die es beschreibt, gespeichert ist. Eine fehlgeschlagene Änderung sendet nie eines.",
+        "Jedes Ereignis geht einmal an jeden Endpunkt, der es haben will. Die Ereignis-ID ist für jeden Endpunkt und jede Wiederholung dieselbe: Sehen Sie eine ID zweimal, haben Sie sie bereits verarbeitet."
+      ]
+    },
+    {
+      "id": "signing",
+      "heading": "Die Signatur prüfen",
+      "paragraphs": [
+        "Jede Zustellung wird mit HMAC-SHA256 und dem Geheimnis des Endpunkts signiert. Ein Signatur-Header enthält den Sendezeitpunkt in Sekunden und die Signatur, in der Form t=<seconds>,v1=<hex>. Weitere Header enthalten die Ereignis-ID, den Ereignistyp und die Zustell-ID.",
+        "Um eine Zustellung zu prüfen, nehmen Sie die Sekunden, einen Punkt und den Rohinhalt genau so, wie er empfangen wurde, berechnen damit den HMAC-SHA256 mit Ihrem Geheimnis und vergleichen ihn mit v1. Lehnen Sie eine Zustellung ab, deren Zeitpunkt mehr als fünf Minuten zurückliegt, damit eine alte Nachricht nicht erneut gesendet werden kann."
+      ],
+      "list": [
+        "Verwenden Sie den Rohinhalt vor jedem Parsen, sonst stimmt die Signatur nicht.",
+        "Vergleichen Sie Signaturen in konstanter Zeit.",
+        "Drücken Sie „Neues Geheimnis“, um es zu ändern: Ab dann werden Zustellungen mit dem neuen signiert."
+      ]
+    },
+    {
+      "id": "retries",
+      "heading": "Wiederholungen und Pausieren",
+      "paragraphs": [
+        "Antworten Sie mit einem 2xx-Status, sobald Sie das Ereignis haben. Tut Ihr System das nicht, wird die Zustellung erneut versucht, bis zu acht Versuche insgesamt: anfangs im Abstand von einer Minute, dann jeweils doppelt so lang, über etwa vier Stunden.",
+        "Schlägt ein Endpunkt 15-mal hintereinander fehl, wird er pausiert und der Grund angezeigt. Setzen Sie ihn fort, wenn Ihr System bereit ist. Solange ein Endpunkt pausiert oder entfernt ist, werden seine Zustellungen übersprungen, nicht für später aufgehoben."
+      ]
+    },
+    {
+      "id": "delivery-log",
+      "heading": "Das Zustellprotokoll",
+      "paragraphs": [
+        "Jeder Endpunkt führt ein Protokoll seiner letzten Zustellungen: das Ereignis, den Status, die Zahl der Versuche, wann der nächste fällig ist und was Ihr System geantwortet hat, einschließlich des Anfangs seiner Antwort und eines etwaigen Fehlers.",
+        "Aus dem Protokoll können Sie jede Zustellung genau so erneut senden, wie sie war. „Testen“ sendet einen Ping und zeigt die Antwort sofort. Ein entfernter Endpunkt wird stillgelegt, sein Protokoll bleibt erhalten."
+      ]
+    },
+    {
+      "id": "shops-and-platforms",
+      "heading": "Onlineshops und Integrationsplattformen",
+      "paragraphs": [
+        "Ein Onlineshop, der außerhalb von Clafina läuft, kann für seinen Vertriebskanal einen eigenen Webhook haben, auf dieselbe Weise signiert und wiederholt, mit eigenem Zustellprotokoll und erneutem Senden.",
+        "Integrationsplattformen melden sich mit einem API-Schlüssel an: Sie listen die Ereignistypen auf, rufen von jedem ein Beispiel ab und schalten ein Abonnement ein oder aus. Jedes erscheint als gewöhnlicher Endpunkt, den Ihre Admins testen, pausieren oder entfernen können."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Bereit zum Verbinden?",
+    "body": "Registrieren Sie sich für den Entwicklerzugang, oder gehen Sie zurück zur API-Übersicht für Schlüssel und Limits.",
+    "email": "support",
+    "routes": ["developers", "developers-signup", "product-integrations", "help"]
+  }
+}

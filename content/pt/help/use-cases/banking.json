@@ -1,0 +1,364 @@
+{
+  "kind": "help-use-cases",
+  "module": "banking",
+  "sources": [
+    "content/en/help/guides/banking.json (accounts, transfers, statements, feeds, reconciliation)",
+    "commerce-web src/app/features/liquidity/presentation/cash-flow.component.ts (confirmed cash, expected in and out, adjustments)"
+  ],
+  "story": {
+    "question": "Por que usar Bancos?",
+    "title": "Bancos mostra onde o seu dinheiro está guardado e prova que a contabilidade bate com o banco",
+    "rule": "Um saldo na contabilidade vale pouco até bater com o que o banco diz, com a diferença explicada.",
+    "why": "A sua contabilidade diz o que você tem. O banco diz o que você tem. Bancos é onde as duas versões se encontram. Você lista todos os lugares onde há dinheiro (bancos, dinheiro em espécie, dinheiro móvel, carteiras), traz o que o banco informa, concilia linha a linha com a contabilidade e bloqueia o mês quando outra pessoa concorda.",
+    "steps": [
+      "Você adiciona cada conta onde há dinheiro.",
+      "O extrato de cada conta chega: enviado por você, buscado no banco ou enviado por ele.",
+      "As linhas são conciliadas com a contabilidade por regra e à mão.",
+      "O que difere é explicado, e uma segunda pessoa aprova e bloqueia os lançamentos da conta até esse dia, inclusive."
+    ],
+    "forYou": {
+      "any": "{name} conhece o seu caixa de verdade, não só o que a contabilidade acha, em {places}.",
+      "retail": "Concilie toda semana com a contabilidade o que o caixa recebeu e foi depositado no banco, e veja exatamente o que está faltando.",
+      "wholesale": "Várias contas bancárias e muitas transferências: concilie-as uma vez por semana e veja o que ainda está em aberto.",
+      "restaurant": "O dinheiro do caixa, os repasses de cartão e as tarifas bancárias são conciliados, para que o caixa e o banco batam.",
+      "hotel": "Os repasses de cartão e as transferências das reservas são conciliados com as contas dos hóspedes a que pertencem.",
+      "construction": "As contas dos projetos são conciliadas separadamente, para que o dinheiro de cada obra fique claro.",
+      "services": "Mantenha conciliados os pagamentos dos clientes e as despesas, para que o fim do mês seja uma tarefa curta.",
+      "property": "O aluguel recebido e os pagamentos aos proprietários são conciliados conta a conta."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Importe o extrato bancário do mês passado e concilie-o com a contabilidade.",
+        "example": "Qualquer negócio · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Mova dinheiro entre as suas próprias contas sem contá-lo como receita.",
+        "example": "Loja · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Deposite no banco o dinheiro do caixa e confirme-o no extrato.",
+        "example": "Supermercado · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Bloqueie um mês conciliado para que ninguém o altere por engano.",
+        "example": "Distribuidora · Onitsha"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "question": "Por que listar todas as contas?",
+      "title": "Contas financeiras lista todos os lugares onde está o seu dinheiro, e o que você pode realmente gastar",
+      "why": "Uma conta bancária, uma gaveta de dinheiro, um caixa pequeno, dinheiro móvel, uma carteira e um cartão são lugares onde há dinheiro. Cada um é uma conta financeira. Cada uma mostra o que está disponível: o saldo contábil, menos o que é restrito (separado para um fim) e o que está de saída. Você também pode definir um saldo mínimo que quer manter.",
+      "steps": [
+        "Você clica em Adicionar uma conta e escolhe o tipo: banco, dinheiro, caixa pequeno, dinheiro móvel, carteira ou cartão.",
+        "Você informa o nome, a moeda e os detalhes. Um cartão é guardado só pelos quatro últimos dígitos.",
+        "Você escolhe a conta contábil dela (o lugar dela na contabilidade), ou deixa que ela crie uma.",
+        "Se quiser, você informa um saldo mínimo e o que é restrito. O quadro da conta mostra então o que está disponível, o saldo contábil e o que o banco informou por último."
+      ],
+      "forYou": {
+        "any": "{name} vê todo o seu dinheiro em um só lugar, em {currency} e em outras moedas, em vez de somar aplicativos de banco à mão.",
+        "retail": "Tenha uma conta para o troco de cada caixa e uma para o banco, para que as faltas apareçam onde acontecem.",
+        "restaurant": "Mantenha separados o caixa pequeno, as gorjetas e a conta bancária.",
+        "construction": "Uma conta por projeto mantém separados o dinheiro do cliente e o dinheiro da obra.",
+        "farming": "Mantenha à vista, juntos, o dinheiro móvel, o dinheiro para a mão de obra e o banco.",
+        "events": "Mantenha como restrito um sinal separado para um evento, para que não seja gasto antes da hora."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Adicione uma conta de dinheiro móvel ao lado do banco para que todos os saldos fiquem em um só lugar.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Defina um saldo mínimo para que a conta avise antes de ficar baixa.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Adicione uma conta de caixa pequeno e veja quem gastou dela.",
+          "example": "Restaurante · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Mantenha como dinheiro restrito o adiantamento de um cliente para um projeto.",
+          "example": "Empreiteiro · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "question": "O que há na página Bancos?",
+      "title": "Bancos lista os seus bancos conectados e os extratos que vieram deles",
+      "why": "Um banco conectado é aquele de que o Clafina consegue obter linhas de extrato. A página Bancos mostra cada banco, as contas dele e os extratos que chegaram, para você ver de uma vez quais contas estão em dia e quais pararam de receber extratos.",
+      "steps": [
+        "Você abre Bancos e vê cada banco conectado e as contas dele.",
+        "Você vê quando cada conta recebeu linhas de extrato pela última vez.",
+        "Você abre uma para olhar os extratos dela ou para começar a conciliá-los."
+      ],
+      "forYou": {
+        "any": "{name} vê quais contas estão em dia e quais ficaram dias sem extrato.",
+        "wholesale": "Com contas em vários bancos, veja de relance qual está atrasada.",
+        "hotel": "Veja se as contas de repasse das vendas com cartão têm as linhas de hoje."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Encontre uma conta que não recebeu extrato esta semana.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Abra o extrato mais recente de uma conta para começar a conciliar.",
+          "example": "Loja · Kigali"
+        },
+        {
+          "for": "wholesale",
+          "text": "Confira se as cinco contas bancárias têm as linhas desta semana antes do lote de pagamentos de sexta-feira.",
+          "example": "Distribuidora · Aba"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "question": "Por que registrar transferências?",
+      "title": "Mover dinheiro entre as suas próprias contas não é receita nem gasto, e não deve parecer",
+      "why": "Se você move dinheiro do banco para uma conta de dinheiro móvel, não ganhou nem gastou nada. Uma transferência registra a movimentação para que as duas contas batam, com a tarifa do banco, se houver. Enquanto ela está a caminho, o dinheiro fica em uma conta de dinheiro em trânsito, para que nada desapareça e nada seja contado duas vezes.",
+      "steps": [
+        "Você clica em Nova transferência e escolhe o tipo: entre bancos, depósito em dinheiro no banco ou saque do banco.",
+        "Você escolhe a conta de saída, a conta de chegada, o valor e a tarifa do banco, se houver. Entre moedas diferentes, você informa o que chega.",
+        "Você solicita a transferência. Quando uma política exigir, um aprovador diz sim antes.",
+        "Você a marca como enviada, com a referência do banco, depois a marca como recebida e marca que a saída está no extrato."
+      ],
+      "forYou": {
+        "any": "A receita e os custos de {name} não são distorcidos por dinheiro que se move entre as próprias contas.",
+        "retail": "Deposite no banco o dinheiro do caixa de cada dia e veja qual depósito ainda está a caminho.",
+        "restaurant": "Mova gorjetas e caixa pequeno de uma conta para outra e mantenha os dois saldos certos.",
+        "farming": "Mova dinheiro do banco para o dinheiro móvel para pagar os trabalhadores da safra.",
+        "property": "Mova o aluguel cobrado para a conta do proprietário e veja a tarifa."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Mova dinheiro do banco para uma conta de dinheiro móvel e registre a tarifa.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Marque uma transferência como falha para que o dinheiro volte para a conta de onde saiu.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Deposite no banco o dinheiro do caixa e confirme o depósito quando o banco o mostrar.",
+          "example": "Supermercado · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Abasteça uma carteira de salários no dia anterior ao pagamento.",
+          "example": "Fazenda · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "question": "Por que prever o caixa?",
+      "title": "Fluxo de caixa mostra se você consegue pagar o que vem aí, antes que vença",
+      "why": "Caixa é o que está confirmado na sua contabilidade hoje. O dinheiro esperado não é caixa até o dia dele. A previsão de fluxo de caixa pega o que está na contabilidade e soma o que os documentos dizem que vai entrar e sair nas próximas semanas, para que você veja uma falta de caixa chegando. Você pode acrescentar um valor que conhece e que nenhuma fatura mostra ainda, como o pagamento de um imposto.",
+      "steps": [
+        "Você abre Fluxo de caixa e vê o caixa confirmado hoje, com o caixa restrito contado à parte.",
+        "Você vê o dinheiro que os documentos dizem que vai entrar e o que vai sair, ao longo da previsão.",
+        "Você acrescenta um ajuste para algo que conhece e que nenhum documento mostra ainda.",
+        "Você lê as semanas em que o caixa ficaria curto e age antes que elas cheguem."
+      ],
+      "forYou": {
+        "any": "{name} descobre uma falta de caixa com semanas de antecedência, quando ainda dá para adiar um pagamento ou cobrar uma fatura.",
+        "retail": "Veja que os pagamentos a fornecedores que vencem em três semanas são maiores do que os caixas vão trazer, e planeje o estoque de acordo.",
+        "construction": "Veja que o pagamento de uma etapa que vence em quatro semanas precisa chegar antes da próxima folha de pagamento da equipe.",
+        "restaurant": "Confira se o caixa cobre aluguel e salários antes de uma temporada fraca.",
+        "farming": "Planeje entre as colheitas, quando a receita é irregular e os custos não são.",
+        "education": "Veja o intervalo entre os semestres, quando as mensalidades param e os salários não."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Acrescente como ajuste um pagamento de imposto esperado e veja o efeito na previsão.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Encontre a semana em que o caixa fica curto e adie um pagamento.",
+          "example": "Loja · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Planeje os meses magros antes da colheita, com custos que continuam.",
+          "example": "Fazenda · Kaduna"
+        },
+        {
+          "for": "education",
+          "text": "Veja se o caixa dura durante as férias, quando as mensalidades param.",
+          "example": "Escola · Kampala"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statements",
+      "question": "Por que importar extratos?",
+      "title": "O extrato do banco é a prova do que realmente se moveu, e o ponto de partida da conciliação",
+      "why": "Um extrato bancário é a lista que o próprio banco faz do que entrou e saiu. O Clafina o traz para que cada linha possa ser conciliada com a sua contabilidade. Importar é seguro de repetir: as linhas já trazidas são deixadas de fora, então um arquivo que se sobrepõe a outro não causa problema. A prévia confere se as linhas fecham com os saldos inicial e final.",
+      "steps": [
+        "Você clica em Importar um extrato e escolhe a conta e o arquivo do banco.",
+        "Para uma planilha, você diz qual coluna tem a data, a descrição e os valores.",
+        "Você confere a prévia: as linhas, quais são novas, os saldos e se tudo fecha.",
+        "Você importa as linhas. As que já estavam lá são deixadas de fora."
+      ],
+      "forYou": {
+        "any": "{name} pode trazer um mês de extratos em minutos, e confiar que nada será contado duas vezes.",
+        "retail": "Importe o extrato semanal de cada conta bancária e concilie o que o caixa recebeu.",
+        "wholesale": "Importe extratos de vários bancos, cada um com o seu formato de arquivo, usando um mapeamento de colunas salvo.",
+        "services": "Importe o extrato do mês no fechamento e resolva tudo de uma vez."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Importe a planilha de um banco e mapeie as colunas uma só vez, para a próxima.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Importe com segurança um arquivo que se sobrepõe a outro, deixando de fora as linhas que já estão lá.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Importe os extratos de três bancos na mesma tarde.",
+          "example": "Distribuidora · Onitsha"
+        },
+        {
+          "for": "services",
+          "text": "Confira se um extrato importado fecha com o saldo final do banco.",
+          "example": "Consultoria · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "question": "Por que escolher como os extratos chegam?",
+      "title": "Uma fonte de extrato decide como as linhas de uma conta chegam ao Clafina: enviadas, buscadas ou recebidas",
+      "why": "Cada conta pode receber o extrato de um jeito diferente. Você pode enviar os arquivos por conta própria, pedir que o Clafina os busque no banco, deixar que o banco ou um sistema os envie assim que acontecem, ou pegá-los da própria carteira. Qualquer que seja o jeito, as linhas chegam à espera de conciliação com a contabilidade.",
+      "steps": [
+        "Você abre as Ações da conta e escolhe Fonte de extrato.",
+        "Você escolhe de onde vem o extrato: arquivos enviados, o banco (conectado), o banco enviando por uma chave, ou a própria carteira.",
+        "Para a opção de envio pelo banco, você cria uma chave para colocar nas configurações do banco ou do sistema. Ela é mostrada uma vez e só pode enviar linhas de extrato.",
+        "Você salva. Cada conta pode seguir as próprias configurações ou as da organização."
+      ],
+      "forYou": {
+        "any": "{name} escolhe o menor trabalho para cada conta: automático onde o banco permite, um arquivo onde não permite.",
+        "wholesale": "O banco principal buscado automaticamente, um banco menor com arquivo enviado.",
+        "retail": "Um banco que envia as linhas assim que acontecem mantém o que o caixa recebeu conciliado ao longo do dia.",
+        "services": "As linhas de uma carteira vêm da própria carteira, sem arquivo."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Troque uma conta de arquivos enviados para linhas buscadas assim que o banco estiver conectado.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Crie uma chave para um sistema de pagamentos e revogue-a quando o sistema for desativado.",
+          "example": "Loja · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Misture os métodos: banco conectado para uma conta e arquivos para outra.",
+          "example": "Distribuidora · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "question": "Por que conciliar?",
+      "title": "Conciliar prova que a contabilidade e o banco dizem o mesmo, e que outra pessoa concorda",
+      "why": "Conciliar é comparar o extrato do banco com a sua contabilidade, linha a linha, até que a diferença seja zero, ou esteja totalmente explicada. Linhas com a mesma referência, valor e data são conciliadas para você. O que sobra é conciliado à mão ou explicado: uma tarifa bancária vira um ajuste, o dinheiro que ninguém sabe situar vai para Valores a identificar, um atraso é marcado como diferença de prazo. Uma segunda pessoa aprova, e os lançamentos da conta até esse dia, inclusive, ficam bloqueados.",
+      "steps": [
+        "Você clica em Conciliar uma conta e escolhe a conta e o último dia do extrato.",
+        "Você a inicia. Linhas com a mesma referência, valor e data são conciliadas para você.",
+        "Você concilia o resto à mão e clica em Achar exceções para ver o que não bate.",
+        "Você resolve cada exceção: contabiliza um ajuste, registra o valor em Valores a identificar ou marca uma diferença de prazo.",
+        "Quando a diferença for zero, você a envia. Outra pessoa aprova e bloqueia os lançamentos da conta até esse dia, inclusive."
+      ],
+      "forYou": {
+        "any": "{name} fecha cada mês sabendo que o banco bate, e um bloqueio impede que alguém mude o passado sem um motivo.",
+        "retail": "O dinheiro do caixa que falta aparece como uma lacuna em um dia específico, e você pode olhar aquele caixa.",
+        "wholesale": "Muitas transferências por dia são conciliadas por regra, e só as fora do comum precisam de uma pessoa.",
+        "hotel": "Os repasses de cartão chegam líquidos de tarifas. Conciliar encontra a tarifa e a contabiliza.",
+        "construction": "Cada conta de projeto é conciliada separadamente, para que o dinheiro de cada cliente fique claro.",
+        "property": "O aluguel pago em dias diferentes é conciliado com o extrato e com o contrato de locação."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Concilie a conta bancária principal no fim do mês e bloqueie-a.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Reabra uma conciliação bloqueada, com um motivo, para corrigir uma linha.",
+          "example": "Loja · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Concilie duzentas linhas de extrato por regra e gaste o tempo nas seis que diferem.",
+          "example": "Distribuidora · Aba"
+        },
+        {
+          "for": "hotel",
+          "text": "Contabilize a tarifa de cartão do banco como um ajuste encontrado em uma exceção.",
+          "example": "Hotel · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "question": "Por que olhar todas as movimentações?",
+      "title": "Movimentações é cada movimentação de dinheiro em ordem, para que você encontre qualquer uma",
+      "why": "Quando alguém pergunta “para onde foi esse dinheiro”, você precisa de uma lista só com tudo em ordem de data. Movimentações mostra cada movimentação de dinheiro nas suas contas, em ordem, para que você acompanhe um pagamento do extrato até a fatura de cliente ou de fornecedor que ele quitou.",
+      "steps": [
+        "Você abre Movimentações e vê o dinheiro entrando e saindo, das mais novas para as mais antigas.",
+        "Você filtra por conta, data ou valor para achar a que quer.",
+        "Você abre uma linha para ver a que ela está ligada: uma fatura, um pagamento, uma transferência ou um ajuste."
+      ],
+      "forYou": {
+        "any": "{name} responde “para onde foi esse dinheiro” em uma só lista, não em cinco telas.",
+        "retail": "Acompanhe o que o caixa recebeu em um dia, do caixa até o depósito no banco.",
+        "services": "Encontre o pagamento que um cliente diz ter feito e mostre a data dele.",
+        "property": "Veja todos os pagamentos de um inquilino ao longo do ano."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Encontre um pagamento pelo valor e abra a fatura que ele quitou.",
+          "example": "Qualquer negócio · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Responda a um auditor listando todas as movimentações de uma conta em um trimestre.",
+          "example": "Loja · Johannesburg"
+        },
+        {
+          "for": "services",
+          "text": "Mostre a um cliente a data e a referência do último pagamento dele.",
+          "example": "Agência · Nairobi"
+        }
+      ]
+    }
+  ]
+}

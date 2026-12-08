@@ -1,0 +1,180 @@
+{
+  "kind": "help-manual",
+  "module": "field-service",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/field-service/dispatch",
+      "purpose": "Aufträge nach Techniker und Stunde, die Warteschlange, verspätete Aufträge und die Transporter.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "job-clash",
+          "symptom": "Beim Zuweisen eines Auftrags an einen Techniker erscheint eine Überschneidung",
+          "cause": "Der Techniker hat in diesem Zeitfenster bereits einen anderen Auftrag.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Zeile unter dem Auftrag",
+              "rest": "in der Warteschlange.",
+              "see": "Mit wem und wann es sich überschneidet."
+            },
+            {
+              "lead": "Wählen Sie jemand anderen",
+              "rest": "unter „Zuweisen an“ oder ändern Sie das Zeitfenster des Auftrags.",
+              "see": "Es wird keine Überschneidung angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Zuweisen“.",
+              "rest": "",
+              "see": "Der Auftrag steht in der Zeile des Technikers."
+            }
+          ],
+          "words": [
+            "techniker doppelt gebucht",
+            "aufträge überschneiden sich",
+            "auftrag lässt sich nicht zuweisen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/jobs",
+      "purpose": "Die Aufträge des Tages, wer welchen hat und wo jeder steht.",
+      "covers": [
+        "field-service/jobs/:taskId"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "job-wont-finish",
+          "symptom": "„Auftrag abschließen“ listet auf, was noch fehlt",
+          "cause": "Ein Auftrag lässt sich erst abschließen, wenn seine Pflichtschritte erledigt sind, die Unterschrift vorliegt, wo die Checkliste eine verlangt, und es eine Zahlung oder Rechnung für die Arbeit gibt. Der Techniker muss außerdem als „Vor Ort“ markiert sein.",
+          "steps": [
+            {
+              "lead": "Lesen Sie die Liste,",
+              "rest": "die beim Klick auf „Auftrag abschließen“ erscheint.",
+              "see": "Jeder offene Pflichtschritt, die Unterschrift oder eine Zahlung oder Rechnung."
+            },
+            {
+              "lead": "Erledigen Sie jeden Punkt:",
+              "rest": "Beantworten Sie den Schritt, holen Sie die Unterschrift ein oder geben Sie die erhaltene Zahlung ein bzw. fügen Sie Rechnungszeilen hinzu.",
+              "see": "Die Liste wird kürzer."
+            },
+            {
+              "lead": "Klicken Sie auf „Auftrag abschließen“.",
+              "rest": "",
+              "see": "Der Auftrag wird als erledigt angezeigt."
+            }
+          ],
+          "words": [
+            "auftrag lässt sich nicht abschließen",
+            "pflichtschritt fehlt",
+            "unterschrift nötig",
+            "auftrag hängt vor ort"
+          ]
+        },
+        {
+          "key": "job-no-van-part",
+          "symptom": "Beim Entnehmen eines Teils heißt es, der Auftrag habe keinen Transporter",
+          "cause": "Ein Teil wird aus dem Bestand des Transporters entnommen, daher braucht der Auftrag einen Transporter.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite Disposition",
+              "rest": "und suchen Sie den Auftrag.",
+              "see": "Sein Techniker und sein Transporter."
+            },
+            {
+              "lead": "Wählen Sie einen Transporter",
+              "rest": "unter „Zuweisen an“, da Teile aus einem kommen, und klicken Sie auf „Zuweisen“.",
+              "see": "Der Transporter erscheint im Auftrag."
+            },
+            {
+              "lead": "Entnehmen Sie das Teil erneut",
+              "rest": "im Checklistenschritt.",
+              "see": "Das Teil wird aus dem Bestand des Transporters entnommen."
+            }
+          ],
+          "words": [
+            "teil aus transporter",
+            "kein transporter",
+            "transporterbestand",
+            "teil lässt sich nicht hinzufügen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/checklists",
+      "purpose": "Auftrags-Checklisten mit ihren Versionen; ein Auftrag behält die Version, mit der er begonnen hat.",
+      "covers": [
+        "field-service/checklists/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "checklist-old-version",
+          "symptom": "Ein Auftrag zeigt nach meiner Änderung noch die alte Checkliste",
+          "cause": "Ein Auftrag behält die Version seiner Checkliste, mit der er begonnen hat. Eine neue Version gilt für Aufträge, die danach angelegt werden.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Checkliste",
+              "rest": "und prüfen Sie ihre Versionen.",
+              "see": "Jede Version mit ihren Änderungen."
+            },
+            {
+              "lead": "Legen Sie einen neuen Auftrag an",
+              "rest": "und wählen Sie die Checkliste.",
+              "see": "Der Auftrag beginnt mit der neuesten Version."
+            }
+          ],
+          "words": [
+            "checklistenänderung wird nicht angezeigt",
+            "alte checkliste",
+            "neue version"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/job-templates",
+      "purpose": "Auftragsarten, einmal festgelegt: Titel, Dauer, Priorität, Checkliste und die nötigen Teile.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "template-retired",
+          "symptom": "Beim Anlegen eines Auftrags fehlt eine Auftragsvorlage",
+          "cause": "Eine deaktivierte Vorlage startet keinen neuen Auftrag. Sie bleibt in der Liste, gekennzeichnet als „Deaktiviert“.",
+          "steps": [
+            {
+              "lead": "Suchen Sie die Vorlage",
+              "rest": "auf der Seite Auftragsvorlagen.",
+              "see": "Sie wird als „Deaktiviert“ angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Wiederherstellen“",
+              "rest": "in ihrer Zeile.",
+              "see": "Sie wird als „Aktiv“ angezeigt, mit dem Hinweis, dass sie wieder in Gebrauch ist."
+            },
+            {
+              "lead": "Legen Sie den Auftrag erneut an.",
+              "rest": "",
+              "see": "Die Vorlage wird angeboten."
+            }
+          ],
+          "words": [
+            "vorlage nicht verfügbar",
+            "deaktivierte vorlage",
+            "auftragsvorlage fehlt"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/field-service/service-areas",
+      "purpose": "Die Gebiete, die Ihre Techniker von jedem Standort aus betreuen.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

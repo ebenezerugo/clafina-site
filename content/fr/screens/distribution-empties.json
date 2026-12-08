@@ -1,0 +1,43 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Les casiers et bouteilles que détient chaque client, la consigne qui va avec, et qui dépasse sa limite.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AD", "name": "Aremu Drinks Distribution", "place": "Entrepôt d'Ikeja" },
+  "nav": [
+    { "label": "Distribution", "items": [{ "label": "Tournées et chargements" }, { "label": "Clôturer une camionnette", "badge": "1" }, { "label": "Emballages vides et consignes", "active": true }, { "label": "Facturation du stockage" }] },
+    { "label": "Clients", "items": [{ "label": "Tous", "badge": "312" }, { "label": "Hors limite", "badge": "9" }, { "label": "Rien rendu depuis 60 jours", "badge": "21" }, { "label": "À l'équilibre", "badge": "190" }] }
+  ],
+  "search": "Trouver un client",
+  "title": "Emballages vides et consignes",
+  "subtitle": "Lu dans le journal des vides, casier le plus ancien d'abord. Comptés en casiers de 24 × 60 cl ; bouteilles et fûts ont leurs propres lignes.",
+  "actions": [{ "label": "Saisir les vides rendus", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Casiers sortis", "value": "14,820", "note": "Chez 312 clients" },
+      { "icon": "money", "label": "Consignes détenues", "value": { "money": 148200000 }, "note": "₦10,000 le casier" },
+      { "icon": "alert", "label": "Au-delà de leur limite", "value": "9", "change": { "tone": "bad", "text": "Prochaine livraison retenue" } },
+      { "icon": "up", "label": "Collectés aujourd'hui", "value": "812", "note": "Par 6 camionnettes à ce jour" }
+    ] },
+    { "type": "table", "columns": [{ "label": "Client" }, { "label": "Zone et tournée" }, { "label": "Sortis", "numeric": true }, { "label": "Consigne détenue", "numeric": true }, { "label": "Limite", "numeric": true }, { "label": "État" }, { "label": "Plus ancien casier" }], "rows": [
+      ["Mama Tola Stores", "Ikeja · R1", "184", { "money": 1840000 }, "200", { "pill": "good", "text": "Dans la limite" }, "34 jours"],
+      ["Okechukwu Bar", "Agege · R1", "420", { "money": 4200000 }, "400", { "pill": "bad", "text": "+20 au-delà" }, "71 jours"],
+      ["Ajibola Supermarket", "Surulere · R2", "96", { "money": 960000 }, "150", { "pill": "good", "text": "Dans la limite" }, "12 jours"],
+      ["Mushin Cash and Carry", "Mushin · R6", "612", { "money": 6120000 }, "600", { "pill": "bad", "text": "+12 au-delà" }, "58 jours"],
+      ["Alade Wholesale", "Mushin · R6", "380", { "money": 3800000 }, "500", { "pill": "warn", "text": "Vieux casiers" }, "88 jours"],
+      ["Ikorodu Bakeries", "Ikorodu · R4", "210", { "money": 2100000 }, "250", { "pill": "good", "text": "Dans la limite" }, "22 jours"]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "Okechukwu Bar · mouvements, le plus récent d'abord", "columns": [{ "label": "Date" }, { "label": "Mouvement" }, { "label": "Casiers", "numeric": true }, { "label": "Sortis après", "numeric": true }], "rows": [
+        ["17 oct.", "Livrés, chargement VLD-1015", "+ 40", "420"],
+        ["15 oct.", "Collectés par Segun", "− 36", "380"],
+        ["12 oct.", "Livrés, chargement VLD-1004", "+ 60", "416"],
+        ["10 oct.", "Collectés par Segun", "− 24", "356"]
+      ] },
+      { "type": "attention", "title": "Okechukwu Bar · conditions 14 jours · limite 400", "items": [
+        { "tone": "bad", "icon": "alert", "title": "La prochaine livraison est retenue", "body": "Il dépasse sa limite de 20 casiers. La commande du jour en ajoute 30, donc le chauffeur peut livrer si 50 vides reviennent à l'arrêt.", "action": "Ouvrir le client" }
+      ] }
+    ] }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "kind": "help-use-cases",
+  "module": "restaurant",
+  "sources": [
+    "content/en/help/guides/restaurant.json (menus, options, set menus, stations, recipes, sold out, price rules, waste, tips)",
+    "content/en/help/catalogue.json (restaurant pages and their descriptions)",
+    "commerce-api/documentation/RESTAURANT.md (named in the guide's sources)"
+  ],
+  "story": {
+    "question": "Por que usar o pacote de restaurante?",
+    "title": "Um restaurante vive do que o cliente pediu, do que a cozinha fez e do que isso custou",
+    "rule": "Só se precifica bem um prato quando se sabe o que entra nele. E a gorjeta é do cliente para a equipe, então nunca conta como venda sua.",
+    "why": "O pacote de restaurante reúne todo o serviço num só lugar: as mesas do seu salão, o cardápio com seus preços, as praças da cozinha que preparam cada prato e a receita que diz quanto custa uma porção. Serve para restaurantes, cafés, bares, buffets e lojas de balcão. As gorjetas ficam separadas, porque pertencem à equipe e nunca são vendas suas.",
+    "steps": [
+      "Você desenha o salão e as mesas e monta um cardápio com pratos do seu catálogo.",
+      "Cada prato vai para a praça certa da cozinha, e as escolhas do cliente, como o ponto da carne, seguem com ele.",
+      "Os pratos consomem seus ingredientes do estoque à medida que a cozinha os começa.",
+      "No fim do dia você vê o que se perdeu e quanto cada prato rendeu, e rateia as gorjetas."
+    ],
+    "forYou": {
+      "any": "{name} vê, em {places}, o que foi vendido, quanto custou fazer e o que se perdeu, em vez de descobrir no fim do mês.",
+      "restaurant": "Seu dia é feito de mesas, pedidos e rapidez. As mesas mostram quem está onde, os pedidos chegam à praça que faz o prato, e um prato que acabou deixa de ser vendido em todos os caixas ao mesmo tempo. A receita mostra quais pratos dão dinheiro e quais só parecem movimentados.",
+      "events": "Se você faz buffet, os mesmos cardápios, receitas e custos servem para um serviço fora da sua cozinha. Monte um cardápio para o evento e veja quanto custa cada prato antes de orçar.",
+      "retail": "Uma padaria, uma loja de sucos ou um balcão de café também vendem comida. Use as receitas para saber quanto custa um pão ou um copo, e o desperdício para ver o que foi jogado fora."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Marque um prato como esgotado quando sair a última porção, para que todos os caixas parem de vendê-lo.",
+        "example": "Restaurante · Lekki"
+      },
+      {
+        "for": "restaurant",
+        "text": "Defina um preço menor para as bebidas entre quatro e seis da tarde nos dias úteis, sem manter uma segunda tabela de preços.",
+        "example": "Bar · Westlands, Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Escreva a receita do arroz jollof e veja quanto custa e quanto rende um prato.",
+        "example": "Restaurante · Surulere, Lagos"
+      },
+      {
+        "for": "events",
+        "text": "Monte um menu fixo para um casamento, com um preço por convidado, e veja o custo antes de orçar.",
+        "example": "Buffet · East Legon, Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Registre o pão que não vendeu no fechamento, para que o desperdício apareça por dia.",
+        "example": "Padaria · Kigali"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/restaurant/floor",
+      "question": "Por que acompanhar o salão?",
+      "title": "O salão mostra cada mesa, quem está sentado e o que pediu",
+      "why": "O salão é a sala ou o terraço onde os clientes se sentam. Esta página mostra cada mesa, o grupo que está nela e o pedido, para que um garçom ou um gerente veja o salão inteiro de relance, em vez de percorrê-lo.",
+      "steps": [
+        "Suas mesas aparecem como você as desenhou na planta do salão.",
+        "Cada mesa mostra se há um grupo sentado e o que já pediu.",
+        "Você abre uma mesa para acrescentar ao pedido ou passar para a conta."
+      ],
+      "forYou": {
+        "any": "{name} vê quais mesas estão ocupadas e quais estão livres, sem perguntar por aí.",
+        "restaurant": "Acomode o próximo grupo numa mesa livre e veja o que cada mesa pediu.",
+        "events": "Num evento sentado, o salão mostra quantas mesas estão ocupadas e por quem."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Veja quais mesas estão livres antes de acomodar um grupo que acabou de chegar.",
+          "example": "Restaurante · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Olhe uma mesa para ver o que ela pediu antes de ir até lá.",
+          "example": "Café · Kampala"
+        },
+        {
+          "for": "restaurant",
+          "text": "Abra o pedido de uma mesa para acrescentar uma rodada de bebidas antes da conta.",
+          "example": "Bar · Westlands, Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/sold-out",
+      "question": "Por que marcar um prato como esgotado?",
+      "title": "Esgotado faz todo caixa parar de vender um prato que acabou",
+      "why": "Quando um prato acaba, o cliente que o pede fica decepcionado e a cozinha precisa recusar o pedido. Marcá-lo como esgotado faz todo caixa e cardápio do local parar de oferecê-lo até você trazê-lo de volta.",
+      "steps": [
+        "Você marca o prato como esgotado nesta página.",
+        "Todo caixa e cardápio do local para de vendê-lo na hora.",
+        "Quando ele estiver disponível de novo, você o traz de volta.",
+        "Você pode pedir às Regras do restaurante que marquem automaticamente um prato como esgotado quando os ingredientes não dão para outra porção; ele volta quando chega estoque."
+      ],
+      "forYou": {
+        "any": "{name} deixa de aceitar pedidos que não consegue atender, em todos os caixas ao mesmo tempo.",
+        "restaurant": "Avise o salão inteiro com um clique de que o peixe acabou, para que nenhum garçom anote outro pedido dele.",
+        "retail": "Um balcão que assa em fornadas pode marcar um salgado como esgotado quando a bandeja esvazia."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Marque um prato como esgotado assim que a última porção sair da cozinha.",
+          "example": "Restaurante · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Deixe o estoque marcar sozinho a sopa de pimenta com carne de cabrito como esgotada quando a carne acabar.",
+          "example": "Restaurante · Enugu"
+        },
+        {
+          "for": "retail",
+          "text": "Traga um salgado de volta ao cardápio quando a próxima fornada sair do forno.",
+          "example": "Padaria · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/service",
+      "question": "O que o Atendimento mostra?",
+      "title": "O Atendimento mostra como o dia está indo: clientes, rapidez e o que se perdeu",
+      "why": "O Atendimento é o retrato ao vivo de um dia no seu local. Mostra quantos clientes você atendeu (pessoas atendidas), com que rapidez as mesas giram, quanto a cozinha demora e o que se perdeu em estornos e desperdício.",
+      "steps": [
+        "Durante e depois do serviço, você abre esta página do local que está tocando.",
+        "Ela mostra pessoas atendidas, giro de mesas e tempos da cozinha no dia.",
+        "Mostra também o que se perdeu, para que uma cozinha lenta ou muitos estornos apareçam no mesmo dia."
+      ],
+      "forYou": {
+        "any": "{name} vê como o dia foi em poucos números, não numa pilha de recibos.",
+        "restaurant": "Se os pedidos demoram demais numa noite cheia, você vê na mesma noite e pode pôr mais uma pessoa naquela praça amanhã.",
+        "hotel": "O restaurante de um hotel vê as pessoas atendidas nas noites em que há um congresso no hotel."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Compare os tempos da cozinha de hoje à noite com os da última sexta para ver se a nova praça ajuda.",
+          "example": "Restaurante · Port Harcourt"
+        },
+        {
+          "for": "restaurant",
+          "text": "Conte quantas mesas giraram no almoço, para decidir se abre o terraço.",
+          "example": "Café · Rosebank, Johannesburg"
+        },
+        {
+          "for": "restaurant",
+          "text": "Veja o que se perdeu no fim do dia, antes de o gerente ir embora.",
+          "example": "Bar · Lekki"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/waste",
+      "question": "Por que registrar o desperdício?",
+      "title": "O desperdício mostra o que foi jogado fora ou dado de graça, e quanto custou",
+      "why": "Desperdício é estoque perdido à mão, como comida estragada, derrubada ou vencida, mais os pratos estornados ou dados como cortesia no caixa (um estorno é cancelado; uma cortesia é dada de graça). O Clafina dá baixa no estoque na hora e mostra quanto cada perda custou, para que as perdas sejam vistas, não escondidas na contagem do estoque.",
+      "steps": [
+        "Você registra a perda: o que foi, quanto e por quê.",
+        "O estoque sai na hora e a perda é valorada.",
+        "Os pratos estornados ou dados como cortesia no caixa também aparecem aqui.",
+        "Estornos, cortesias e estoque perdido são totalizados separadamente no período, para que você os compare."
+      ],
+      "forYou": {
+        "any": "{name} vê por onde o dinheiro escapa, por motivo, em vez de achar uma diferença no estoque no fim do mês.",
+        "restaurant": "Peixe estragado e uma bandeja derrubada são problemas diferentes de cortesias demais num turno. Aqui eles são totalizados separadamente.",
+        "retail": "Uma padaria ou um balcão de café pode registrar o que jogou fora no fechamento."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre um engradado de tomates que estragou, para que o custo apareça nas perdas do dia.",
+          "example": "Restaurante · Kumasi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Compare as cortesias por turno para ver se um garçom dá demais.",
+          "example": "Restaurante · Ikeja"
+        },
+        {
+          "for": "retail",
+          "text": "Anote os salgados jogados fora no fechamento e reduza a fornada de amanhã.",
+          "example": "Padaria · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/tips",
+      "question": "Por que manter as gorjetas à parte?",
+      "title": "As gorjetas são dinheiro da equipe, por isso nunca contam como vendas",
+      "why": "A gorjeta é um presente do cliente para quem o serviu. Não é receita sua, então o Clafina a mantém separada das vendas. No fim de um período você rateia as gorjetas por uma política que você define, aprova as partes e as paga em dinheiro ou pela folha de pagamento.",
+      "steps": [
+        "As gorjetas recebidas nos caixas se acumulam no período.",
+        "Você as rateia pela sua política, e as partes sempre somam o que foi rateado, até o centavo.",
+        "Você aprova as partes e as paga em dinheiro ou pela folha de pagamento.",
+        "Um rateio do qual nada foi pago pode ser estornado, e suas gorjetas voltam para serem rateadas de novo."
+      ],
+      "forYou": {
+        "any": "{name} pode mostrar à equipe exatamente como as gorjetas foram rateadas, e a contabilidade fica limpa.",
+        "restaurant": "Garçons, cozinheiros e barmen veem cada um a sua parte e como ela foi calculada, e há menos discussão no fim da semana.",
+        "hotel": "O restaurante ou o bar de um hotel rateia suas gorjetas separadas da receita dos quartos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rateie as gorjetas de uma semana entre garçons e equipe da cozinha pela política que o dono definiu.",
+          "example": "Restaurante · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Pague as gorjetas pela folha de pagamento no fim do mês, para que apareçam em cada holerite.",
+          "example": "Restaurante · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Estorne um rateio feito errado e rateie as gorjetas de novo.",
+          "example": "Bar · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/menus",
+      "question": "Por que montar cardápios aqui?",
+      "title": "Um cardápio diz o que é servido, quando e onde, e nunca guarda um preço",
+      "why": "Um cardápio é a lista de pratos que você oferece em certos horários e lugares: almoço, jantar, o cardápio do terraço. Ele não guarda preços próprios. O preço de cada prato vem da tabela de preços (a lista de preços de um local), então um mesmo prato pode estar em vários cardápios e mudar de preço num só lugar.",
+      "steps": [
+        "Você monta um cardápio, diz quando ele é servido e quais locais o servem.",
+        "Você adiciona seções como Entradas ou Principais e indica a etapa do serviço de cada uma.",
+        "Você adiciona pratos do seu catálogo, com o que os clientes devem saber: o que o prato contém e a quem serve.",
+        "Um prato é tirado do cardápio, nunca excluído, para que você possa recolocá-lo."
+      ],
+      "forYou": {
+        "any": "{name} muda o que vende editando um cardápio, não mexendo em cada caixa.",
+        "restaurant": "Sirva um cardápio de café da manhã até as onze e um de jantar depois das seis, e diga aos clientes o que cada prato contém.",
+        "events": "Monte um cardápio para um evento e sirva-o só nesse serviço."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Monte um cardápio de almoço servido só nos dias úteis, em dois dos seus três locais.",
+          "example": "Rede de restaurantes · Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Acrescente avisos de alergia a cada prato, para que os garçons respondam ao cliente sem ir à cozinha.",
+          "example": "Restaurante · Cape Town"
+        },
+        {
+          "for": "events",
+          "text": "Monte um cardápio avulso para um casamento e tire-o do ar depois.",
+          "example": "Buffet · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/prices",
+      "question": "Por que precificar os pratos por horário?",
+      "title": "Uma regra de preço muda o preço por horário, dia ou tipo de pedido sem uma segunda tabela de preços",
+      "why": "Muitos locais cobram menos no happy hour ou um preço diferente para levar. Uma regra de preço altera o preço da tabela de preços por horário, dia, data ou tipo de pedido. A tabela de preços continua sendo a única lista; as regras ficam por cima dela. Quando duas regras valem, vence a de maior prioridade.",
+      "steps": [
+        "Você escreve a regra: quais pratos, quais horários ou dias e o novo preço.",
+        "Os caixas a usam automaticamente quando um prato é pedido dentro desses horários.",
+        "Um prato mantém o preço que recebeu quando entrou na comanda, mesmo que a conta seja paga depois do fim da regra.",
+        "Quando a venda chega à contabilidade, o Clafina calcula o preço de novo a partir da sua regra e sinaliza qualquer venda que não confere."
+      ],
+      "forYou": {
+        "any": "{name} muda preços para um horário do dia num só lugar, e a contabilidade confere todo preço que uma regra definiu.",
+        "restaurant": "Faça um happy hour, um prato do dia no almoço ou um preço para levar sem manter várias tabelas de preços.",
+        "retail": "Um balcão de café pode vender o café mais barato no horário de pico da manhã."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Defina um preço menor para levar do que para comer no local.",
+          "example": "Restaurante · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Faça um happy hour de cerveja entre cinco e sete da noite às quintas e sextas.",
+          "example": "Bar · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Abra uma venda sinalizada para ver por que o caixa cobrou um preço diferente do da regra.",
+          "example": "Restaurante · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/kitchen",
+      "question": "Por que enviar pratos para praças?",
+      "title": "Uma praça é onde um prato é feito, e cada uma tem sua própria tela",
+      "why": "Uma praça é um ponto da cozinha ou do bar que faz certos pratos: a grelha, a seção fria, o bar. As regras dizem qual praça faz o quê. Quando um pedido é enviado, cada prato aparece na tela da própria praça, para que ninguém leia um pedido longo cheio de pratos que não são seus.",
+      "steps": [
+        "Você adiciona suas praças, como grelha, fria e bar.",
+        "Você define as regras: a praça definida no próprio prato vale mais, depois uma regra do prato, depois uma da categoria e depois uma da etapa do serviço.",
+        "Os pedidos aparecem na tela de cada praça, e cada prato de um menu fixo vai para a própria praça."
+      ],
+      "forYou": {
+        "any": "{name} envia cada item a quem o faz, em vez de gritar pelo salão.",
+        "restaurant": "A grelha vê os pratos da grelha e o bar vê as bebidas.",
+        "hotel": "Um hotel pode direcionar os pedidos de serviço de quarto para a cozinha e o café da manhã para uma praça separada."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Envie toda bebida para a tela do bar e todo prato grelhado para a grelha.",
+          "example": "Restaurante · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Direcione todas as sobremesas para uma praça, mas uma sobremesa especial para o confeiteiro.",
+          "example": "Restaurante · Johannesburg"
+        },
+        {
+          "for": "hotel",
+          "text": "Envie os pedidos de serviço de quarto para uma praça com tela própria perto do elevador.",
+          "example": "Hotel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/recipes",
+      "question": "Por que escrever receitas?",
+      "title": "Uma receita diz quanto custa uma porção e quanto um prato rende",
+      "why": "Uma receita diz o que se usa para preparar uma leva do prato. Quando a cozinha começa o prato, os ingredientes saem do estoque. A partir da receita, o Clafina calcula o custo de uma porção e a margem, que é o que o prato rende depois dos ingredientes.",
+      "steps": [
+        "Você diz o que uma receita usa e quantas porções ela rende.",
+        "A cozinha começa o prato e os ingredientes saem do estoque.",
+        "A página mostra o custo de uma porção e a margem.",
+        "Um ingrediente pode ter receita própria, como um molho ou uma massa."
+      ],
+      "forYou": {
+        "any": "{name} sabe quais pratos dão dinheiro e quais só parecem movimentados.",
+        "restaurant": "Os preços mudam, e o custo do tomate também. Veja qual prato perdeu a margem neste mês antes que os clientes percebam.",
+        "events": "Calcule o custo de um cardápio por prato antes de dar um orçamento de buffet.",
+        "manufacturing": "Uma fábrica de alimentos pode escrever a receita de um molho uma vez e usá-lo como ingrediente em outras receitas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Escreva a receita do ensopado e veja o custo de uma porção.",
+          "example": "Restaurante · Surulere, Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Veja qual prato ficou com margem apertada depois que o preço do arroz subiu.",
+          "example": "Restaurante · Ibadan"
+        },
+        {
+          "for": "events",
+          "text": "Calcule o custo de um menu de três tempos por pessoa antes de enviar um orçamento.",
+          "example": "Buffet · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/option-groups",
+      "question": "Por que adicionar opções aos pratos?",
+      "title": "Uma opção pergunta ao cliente como ele quer o prato e quanto cada escolha soma",
+      "why": "Um grupo de opções é uma pergunta que vem com o prato, como o ponto, o acompanhamento ou extras. Cada escolha diz quanto soma ao preço. Uma opção nunca tira dinheiro do preço.",
+      "steps": [
+        "Você cria um grupo de opções e suas escolhas, com o preço que cada uma soma.",
+        "Você coloca o grupo nos pratos que fazem a pergunta.",
+        "O garçom ou o cliente escolhe, e a escolha segue com o prato para a cozinha e para a conta."
+      ],
+      "forYou": {
+        "any": "{name} para de anotar pedidos especiais em pedaços de papel; a escolha chega à cozinha exatamente como foi feita.",
+        "restaurant": "Pergunte o ponto do bife e se o cliente quer extras, e cobre pelos extras.",
+        "retail": "Um balcão de café pergunta sobre o leite e o tamanho."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pergunte o ponto do bife, sem alterar o preço.",
+          "example": "Restaurante · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ofereça queijo extra e bacon num hambúrguer, cada um com seu preço.",
+          "example": "Restaurante · Westlands, Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Pergunte o tamanho e o leite de um café, e cobre mais pelo grande.",
+          "example": "Café · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/floor-plan",
+      "question": "Por que desenhar o salão?",
+      "title": "Sua planta põe cada mesa na tela no lugar em que ela fica no salão",
+      "why": "A planta do salão é um desenho da sua sala: os salões, como o interno e o terraço, e as mesas neles. Os caixas e a página Salão mostram suas mesas onde elas realmente estão, para que a equipe as encontre olhando, não de memória.",
+      "steps": [
+        "Você adiciona um salão e depois adiciona mesas a ele.",
+        "Você arrasta a mesa para onde ela fica, ou a seleciona e a move com as setas do teclado.",
+        "As mesas nunca ficam uma sobre a outra: um movimento que causaria isso é recusado e nada se move."
+      ],
+      "forYou": {
+        "any": "{name} monta o salão uma vez, e todo caixa o mostra.",
+        "restaurant": "Quando você junta mesas para um grupo, altere a planta uma vez e a equipe toda a vê.",
+        "hotel": "Desenhe o restaurante do hotel e o bar da piscina como salões separados."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Desenhe o salão interno e o terraço como dois salões.",
+          "example": "Restaurante · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Junte duas mesas para uma reserva grande.",
+          "example": "Restaurante · Cape Town"
+        },
+        {
+          "for": "hotel",
+          "text": "Adicione o bar da piscina como um salão à parte.",
+          "example": "Hotel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/settings",
+      "question": "Para que servem as Regras do restaurante?",
+      "title": "As Regras do restaurante definem como seu local trata taxa de serviço, gorjetas, divisão de contas e falta de estoque",
+      "why": "São as escolhas que seu local faz uma vez e que os caixas seguem: a taxa de serviço, como funcionam as gorjetas, se uma conta pode ser dividida, como estornos e cortesias são tratados e o que acontece quando falta estoque.",
+      "steps": [
+        "Você abre as regras do local.",
+        "Você define a taxa de serviço, as gorjetas, a divisão de contas, os estornos e as cortesias.",
+        "Você diz o que a falta de estoque faz, por exemplo marcar automaticamente um prato como esgotado.",
+        "Os caixas seguem as regras daí em diante."
+      ],
+      "forYou": {
+        "any": "{name} decide isso uma vez, para que todo garçom trabalhe do mesmo jeito.",
+        "restaurant": "Decida como funcionam a divisão de contas, os estornos e as cortesias antes da primeira noite cheia.",
+        "hotel": "O restaurante de um hotel pode manter as regras da taxa de serviço separadas das dos quartos."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ative a taxa de serviço para comer no local, mas não para levar.",
+          "example": "Restaurante · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Faça um prato ficar esgotado sozinho quando o estoque não dá para outra porção.",
+          "example": "Restaurante · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Defina como funcionam a divisão de contas, os estornos e as cortesias em todo o local.",
+          "example": "Restaurante · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

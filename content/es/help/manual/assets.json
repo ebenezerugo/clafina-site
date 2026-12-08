@@ -1,0 +1,776 @@
+{
+  "kind": "help-manual",
+  "module": "assets",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/assets",
+      "purpose": "Cómo están sus activos, cuánto valen y qué necesita cuidado.",
+      "covers": [
+        "assets/:id",
+        "assets/acquisitions",
+        "assets/import",
+        "assets/insurance-claims",
+        "assets/scan/:number"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "import-rows-rejected",
+          "symptom": "La importación muestra filas con un problema",
+          "cause": "El archivo se revisa antes de registrar nada, y cada fila con un problema aparece con lo que está mal.",
+          "steps": [
+            {
+              "lead": "Lea el problema",
+              "rest": "junto a cada fila de la lista.",
+              "see": "Cada fila dice qué está mal en ella."
+            },
+            {
+              "lead": "Corrija esas filas en el archivo",
+              "rest": "o déjelas fuera, y elija el archivo de nuevo.",
+              "see": "Pulse Revisar el archivo y la lista será más corta."
+            },
+            {
+              "lead": "Registre las filas correctas",
+              "rest": "",
+              "see": "Las filas correctas quedan registradas, y las demás no."
+            }
+          ],
+          "words": [
+            "importación fallida",
+            "errores de importación de hoja de cálculo",
+            "carga masiva de activos"
+          ]
+        },
+        {
+          "key": "used-stock-no-price",
+          "symptom": "Un activo usado devuelto al inventario no tiene precio",
+          "cause": "Si el artículo usado no tiene precio en una ubicación, hay que fijárselo ahí.",
+          "steps": [
+            {
+              "lead": "Abra la página del producto",
+              "rest": "para ver lo nuevo y lo usado lado a lado.",
+              "see": "Cada uno muestra su inventario."
+            },
+            {
+              "lead": "Pulse Fijar precio",
+              "rest": "en el artículo usado y póngale un precio.",
+              "see": "El artículo usado muestra el precio."
+            }
+          ],
+          "words": [
+            "artículo usado sin precio",
+            "precio de inventario de segunda mano",
+            "clasificación de usado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/register",
+      "purpose": "Todo lo que el negocio posee y conserva: quién lo tiene, dónde está y en qué estado se encuentra.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "duplicate-identifier",
+          "symptom": "Al registrar dice que un número de serie, etiqueta o código de barras ya se usó",
+          "cause": "El número de serie, el código de barras, la etiqueta RFID y la etiqueta NFC solo pueden pertenecer a un activo. Un producto que se maneja por número de serie necesita un número de serie para cada activo.",
+          "steps": [
+            {
+              "lead": "Compare el número o la etiqueta",
+              "rest": "que escribió con el activo que lo tiene.",
+              "see": "El registro muestra el activo que ya lo tiene."
+            },
+            {
+              "lead": "Dé a cada activo su propio",
+              "rest": "número de serie, código de barras o etiqueta, y pulse Registrar activo.",
+              "see": "El activo queda registrado y recibe el siguiente número de activo."
+            }
+          ],
+          "words": [
+            "número de serie ya usado",
+            "etiqueta duplicada",
+            "código de barras en uso",
+            "no puedo registrar el activo"
+          ]
+        },
+        {
+          "key": "category-or-place-not-offered",
+          "symptom": "No puedo elegir una categoría, clase o ubicación",
+          "cause": "Las categorías, clases y ubicaciones se pueden retirar. Siguen en los registros antiguos, pero no se pueden elegir para los nuevos.",
+          "steps": [
+            {
+              "lead": "Elija otra categoría, clase o ubicación",
+              "rest": "de la lista.",
+              "see": "El formulario la acepta."
+            },
+            {
+              "lead": "Pregunte a su administrador",
+              "rest": "si aún necesita la anterior.",
+              "see": "Su administrador le puede decir qué usar en su lugar."
+            }
+          ],
+          "codes": [
+            "RETIRED",
+            "PLACE_RETIRED"
+          ],
+          "words": [
+            "categoría retirada",
+            "ubicación retirada",
+            "categoría faltante",
+            "no puedo elegir la ubicación"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/places",
+      "purpose": "Dónde se guardan los activos, desde la sede hasta el estante.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "place-retired",
+          "symptom": "Una ubicación no aparece al agregar un activo",
+          "cause": "Las ubicaciones retiradas siguen en los registros antiguos, pero no se pueden elegir para los nuevos.",
+          "steps": [
+            {
+              "lead": "Abra Ubicaciones",
+              "rest": "y busque la ubicación.",
+              "see": "Las ubicaciones aparecen en la lista."
+            },
+            {
+              "lead": "Elija una ubicación activa",
+              "rest": "o pregunte a su administrador.",
+              "see": "El nuevo activo acepta una ubicación activa."
+            }
+          ],
+          "codes": [
+            "PLACE_RETIRED"
+          ],
+          "words": [
+            "ubicación faltante",
+            "sede que no aparece en la lista",
+            "ubicación retirada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/bundles",
+      "purpose": "Activos que van juntos y se mueven juntos.",
+      "covers": [
+        "assets/bundles/:id"
+      ],
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/transfers",
+      "purpose": "Activos que pasan a otra ubicación o persona.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-receive-asset",
+          "symptom": "No puedo recibir un activo que nos enviaron",
+          "cause": "Solo puede recibirlo alguien del destino, y un activo debe enviarse antes de poder recibirse. Donde una política de aprobación lo pide, no se puede enviar hasta que se apruebe.",
+          "steps": [
+            {
+              "lead": "Revise quién está en el destino",
+              "rest": "y pida a alguien de ahí que abra Transferencias de activos.",
+              "see": "La transferencia aparece como en camino."
+            },
+            {
+              "lead": "Pulse Recibirlo",
+              "rest": "",
+              "see": "La ubicación del activo cambia al destino."
+            }
+          ],
+          "words": [
+            "transferencia detenida",
+            "activo no recibido",
+            "el activo movido no llega",
+            "no puedo enviarlo"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/fleet",
+      "purpose": "Vehículos, sus recorridos, combustible y choferes.",
+      "covers": [
+        "assets/fleet/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-trips-on-vehicle",
+          "symptom": "Un vehículo no muestra recorridos ni posición",
+          "cause": "Los recorridos y la posición solo aparecen cuando se conecta un rastreador con su identificador en el proveedor y el medidor que alimenta.",
+          "steps": [
+            {
+              "lead": "Abra el vehículo",
+              "rest": "en Flota.",
+              "see": "El vehículo muestra sus datos."
+            },
+            {
+              "lead": "Pulse Conectar un rastreador",
+              "rest": "con su identificador en el proveedor y el medidor que alimenta.",
+              "see": "Sus recorridos y su posición aparecen en el vehículo."
+            }
+          ],
+          "words": [
+            "el gps no funciona",
+            "rastreo de vehículos",
+            "faltan recorridos",
+            "rastreador"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/telemetry",
+      "purpose": "Rastreadores y sensores que reportan desde sus activos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/work-orders",
+      "purpose": "Trabajos de reparación y mantenimiento, y quién los hace.",
+      "covers": [
+        "assets/work-orders/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "still-under-maintenance",
+          "symptom": "Un activo sigue apareciendo en mantenimiento",
+          "cause": "Un activo aparece en mantenimiento desde el día en que empieza el trabajo, y vuelve a su estado solo cuando se completa el trabajo.",
+          "steps": [
+            {
+              "lead": "Abra el trabajo",
+              "rest": "en Trabajos de mantenimiento.",
+              "see": "El trabajo muestra su estado."
+            },
+            {
+              "lead": "Pulse Completarlo",
+              "rest": "con lo que se hizo y el estado en que queda el activo.",
+              "see": "El estado del activo se restablece."
+            }
+          ],
+          "words": [
+            "reparación terminada pero el activo sigue en reparación",
+            "orden de trabajo sin cerrar",
+            "estado atascado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/maintenance/schedules",
+      "purpose": "Mantenimiento que se repite por fecha o por uso.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "schedule-raised-no-job",
+          "symptom": "Un programa de mantenimiento no creó un trabajo",
+          "cause": "Un programa por fecha crea su trabajo con cierto número de días de anticipación, y un programa por medidor lo crea solo cuando una lectura del medidor hace que venza.",
+          "steps": [
+            {
+              "lead": "Abra el programa",
+              "rest": "en la pestaña de mantenimiento del activo.",
+              "see": "El programa muestra si es por fecha o por medidor, y cuándo se hizo por última vez."
+            },
+            {
+              "lead": "Pulse Registrar una lectura",
+              "rest": "en un programa por medidor.",
+              "see": "Una lectura que hace que el programa venza crea su trabajo."
+            }
+          ],
+          "words": [
+            "mantenimiento no generado",
+            "servicio pendiente que no aparece",
+            "lectura del medidor"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/damage",
+      "purpose": "Daños reportados en los activos, y lo que se hizo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/warranties",
+      "purpose": "Qué está en garantía y cuándo termina.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/contracts",
+      "purpose": "Contratos de servicio con quienes dan mantenimiento a sus activos.",
+      "covers": [
+        "assets/contracts/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "contract-covers-nothing",
+          "symptom": "Un contrato de servicio no cubre mi activo",
+          "cause": "Un contrato cubre solo los activos que se le agregaron.",
+          "steps": [
+            {
+              "lead": "Abra el contrato",
+              "rest": "en Contratos de servicio.",
+              "see": "El contrato muestra los activos que cubre."
+            },
+            {
+              "lead": "Agregue el activo",
+              "rest": "al contrato.",
+              "see": "El activo aparece en el contrato."
+            }
+          ],
+          "words": [
+            "activos del contrato de mantenimiento",
+            "contrato sin vincular",
+            "agregar activo al contrato"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/construction",
+      "purpose": "Activos que aún se están construyendo, y lo que han costado hasta ahora.",
+      "covers": [
+        "assets/construction/:id"
+      ],
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/acquisition",
+      "purpose": "Ponga en servicio un activo nuevo y comience su vida en la contabilidad.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "goods-not-listed",
+          "symptom": "Los bienes que recibí no aparecen para ponerlos en servicio",
+          "cause": "La lista muestra los bienes recibidos que aún faltan por poner en servicio. Active Listo para poner en servicio y mostrará solo las líneas marcadas para uso en una recepción.",
+          "steps": [
+            {
+              "lead": "Abra Puesta en servicio",
+              "rest": "y mire la lista.",
+              "see": "Aparecen los bienes recibidos que aún faltan por poner en servicio."
+            },
+            {
+              "lead": "Desactive Listo para poner en servicio",
+              "rest": "para ver todas las líneas recibidas.",
+              "see": "La lista muestra más líneas."
+            },
+            {
+              "lead": "Use Poner inventario en servicio",
+              "rest": "para bienes que ya están en el estante.",
+              "see": "Se abre el formulario para el inventario."
+            }
+          ],
+          "words": [
+            "recepción que no aparece",
+            "capitalizar bienes",
+            "de inventario a activo"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/depreciation",
+      "purpose": "Cómo pierden valor los activos con el tiempo, y los asientos que se contabilizan.",
+      "covers": [
+        "assets/depreciation/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-review-own-run",
+          "symptom": "No puedo revisar mi propia corrida de depreciación",
+          "cause": "Donde su configuración lo pide, alguien distinto de quien hizo la corrida debe revisarla antes de poder contabilizarla.",
+          "steps": [
+            {
+              "lead": "Pida a otra persona",
+              "rest": "que abra la corrida en Depreciación.",
+              "see": "La corrida aparece como borrador con una línea por cada activo."
+            },
+            {
+              "lead": "Pídale que pulse Revisarla y luego Contabilizar en el libro mayor",
+              "rest": "",
+              "see": "Se contabiliza un asiento cuadrado, y el valor de cada activo baja."
+            }
+          ],
+          "words": [
+            "revisar depreciación",
+            "no puedo contabilizar la depreciación",
+            "la misma persona no puede aprobar"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/valuations",
+      "purpose": "Revalúe activos y registre la diferencia.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "valuation-waiting",
+          "symptom": "Una valuación no se ha contabilizado",
+          "cause": "Con una política de aprobación, una valuación espera a un aprobador. Sin ella, se aprueba de inmediato y se contabiliza.",
+          "steps": [
+            {
+              "lead": "Abra la valuación",
+              "rest": "en Revaluaciones.",
+              "see": "Muestra si está en espera."
+            },
+            {
+              "lead": "Pida al aprobador",
+              "rest": "que decida.",
+              "see": "Se contabiliza una vez aprobada."
+            }
+          ],
+          "words": [
+            "revaluación pendiente",
+            "deterioro no contabilizado",
+            "aprobación de valuación"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/insurance",
+      "purpose": "Qué activos están asegurados, por cuánto y hasta cuándo.",
+      "covers": [
+        "assets/insurance/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "asset-not-covered",
+          "symptom": "Un activo asegurado no aparece como cubierto",
+          "cause": "Una póliza cubre solo los activos que se pusieron en ella.",
+          "steps": [
+            {
+              "lead": "Abra la póliza",
+              "rest": "en Seguros.",
+              "see": "La póliza muestra su cobertura y sus fechas."
+            },
+            {
+              "lead": "Pulse Poner un activo en esta póliza",
+              "rest": "por cada activo que cubre.",
+              "see": "Cada activo aparece en la póliza."
+            }
+          ],
+          "words": [
+            "activo sin seguro",
+            "la póliza no incluye el activo",
+            "agregar activo a la póliza"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/budgets",
+      "purpose": "Dinero reservado para comprar o reemplazar activos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/replacement",
+      "purpose": "Qué activos toca reemplazar y cuánto costará.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/verification",
+      "purpose": "Verifique que los activos estén donde dice el registro.",
+      "covers": [
+        "assets/verification/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "count-will-not-close",
+          "symptom": "Un conteo no se cierra",
+          "cause": "Un conteo se cierra solo cuando no hay nada pendiente y cada diferencia está resuelta.",
+          "steps": [
+            {
+              "lead": "Pulse Marcar el resto como faltante",
+              "rest": "cuando haya buscado en todas partes.",
+              "see": "Los activos no encontrados quedan marcados como faltantes."
+            },
+            {
+              "lead": "Pulse Resolverlo",
+              "rest": "en cada diferencia.",
+              "see": "Cada diferencia se corrige, se reporta o se acepta."
+            },
+            {
+              "lead": "Pulse Cerrar el conteo",
+              "rest": "",
+              "see": "El conteo queda cerrado."
+            }
+          ],
+          "words": [
+            "no puedo cerrar el conteo",
+            "conteo atascado",
+            "diferencias pendientes"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/utilisation",
+      "purpose": "Cuánto se usa cada activo, y cuáles están sin uso.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/floor",
+      "purpose": "Lo que la gente encontró en sitio y no está en el registro.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/returns",
+      "purpose": "Activos que quienes se van deben devolver.",
+      "covers": [
+        "assets/returns/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "no-leaver-checklist",
+          "symptom": "No hay lista de verificación para alguien que se va",
+          "cause": "Una lista de verificación se abre sola cuando se marca como saliente, en Personal, a un miembro del personal que tiene activos. Para cualquier otra persona, la abre usted a mano.",
+          "steps": [
+            {
+              "lead": "Pulse Abrir una lista de verificación",
+              "rest": "en Devoluciones por salida.",
+              "see": "Se abre el formulario para elegir a la persona."
+            },
+            {
+              "lead": "Elija a la persona",
+              "rest": "y pulse Abrir la lista de verificación.",
+              "see": "La lista de verificación muestra los activos que tiene."
+            }
+          ],
+          "words": [
+            "activos de quien se va",
+            "personal que se va devuelve equipo",
+            "lista de verificación de desvinculación"
+          ]
+        },
+        {
+          "key": "cannot-close-checklist",
+          "symptom": "No puedo cerrar la lista de verificación de alguien que se va",
+          "cause": "Una lista de verificación se cierra solo cuando ya no queda nada por devolver.",
+          "steps": [
+            {
+              "lead": "Pulse Recibirlo de vuelta",
+              "rest": "en cada activo a medida que lo devuelven.",
+              "see": "El activo aparece como recibido de vuelta."
+            },
+            {
+              "lead": "Elija No devuelto: reportarlo o No pedir que lo devuelva",
+              "rest": "para un activo que no va a regresar, con un motivo.",
+              "see": "El activo ya no está pendiente."
+            },
+            {
+              "lead": "Pulse Cerrar la lista de verificación",
+              "rest": "",
+              "see": "La lista de verificación queda cerrada."
+            }
+          ],
+          "words": [
+            "lista de verificación atascada",
+            "equipo no devuelto",
+            "cerrar lista de verificación de devoluciones"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/losses",
+      "purpose": "Activos reportados como perdidos o robados, y su seguimiento.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/reinstatements",
+      "purpose": "Activos que volvieron a usarse después de darse de baja.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/disposals",
+      "purpose": "Activos vendidos o desechados, y la ganancia o pérdida.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "cannot-carry-out-disposal",
+          "symptom": "No puedo ejecutar una baja",
+          "cause": "Una baja solo se puede ejecutar una vez aprobada, y donde su configuración pide una inspección, esta se registra antes de la aprobación.",
+          "steps": [
+            {
+              "lead": "Abra la baja",
+              "rest": "en Bajas.",
+              "see": "Aparece como pendiente de baja, o pendiente de aprobación."
+            },
+            {
+              "lead": "Pulse Registrar la inspección",
+              "rest": "si su configuración la pide.",
+              "see": "La inspección queda en la baja."
+            },
+            {
+              "lead": "Pulse Ejecutarla",
+              "rest": "una vez aprobada.",
+              "see": "La baja se ejecuta, y aparece la ganancia o pérdida."
+            }
+          ],
+          "words": [
+            "no puedo vender el activo",
+            "desechar activo no funciona",
+            "aprobación de baja",
+            "no puedo ejecutar la baja"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/ask",
+      "purpose": "Haga una pregunta al registro con sus propias palabras.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/predictions",
+      "purpose": "Qué activos probablemente fallen o haya que reemplazar pronto.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/anomalies",
+      "purpose": "Lecturas raras y registros que vale la pena revisar de nuevo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/documents",
+      "purpose": "Documentos leídos automáticamente y asociados a activos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/photo-checks",
+      "purpose": "Fotos revisadas contra lo que dice el registro.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/dashboards/asset",
+      "purpose": "El estado de sus activos: valor, mantenimiento y uso.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/categories",
+      "purpose": "Grupos de activos que comparten reglas de mantenimiento y de valor.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "asset-no-depreciation-figure",
+          "symptom": "Un activo no tiene vida útil ni método propios",
+          "cause": "Una categoría sin cifras propias toma las de la principal, y un activo toma su vida útil, método y valor residual de su clase o categoría.",
+          "steps": [
+            {
+              "lead": "Abra Categorías de activos",
+              "rest": "y busque la categoría.",
+              "see": "La categoría muestra su vida útil, método y valor residual."
+            },
+            {
+              "lead": "Ingrese las cifras",
+              "rest": "en la categoría, o en la principal.",
+              "see": "Los activos que contiene toman las cifras."
+            }
+          ],
+          "words": [
+            "falta la vida útil",
+            "método de depreciación sin definir",
+            "valor residual",
+            "sin depreciación"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/assets/classes",
+      "purpose": "Clases de activos con la depreciación que sigue cada una.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/assets/statuses",
+      "purpose": "Los estados en que puede estar un activo, como en uso o en reparación.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/register",
+      "purpose": "La lista completa de activos con sus valores.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/valuation",
+      "purpose": "Cuánto valen ahora sus activos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/depreciation",
+      "purpose": "Depreciación cargada, por activo y periodo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/movement",
+      "purpose": "Activos que pasaron entre ubicaciones y personas.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/assignments",
+      "purpose": "Quién tiene cada activo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/maintenance-cost",
+      "purpose": "Cuánto ha costado el mantenimiento, por activo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/utilisation",
+      "purpose": "Cuánto se usó cada activo.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/warranty-expiry",
+      "purpose": "Garantías que están por terminar.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/disposals",
+      "purpose": "Activos vendidos o desechados, con el resultado.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/missing",
+      "purpose": "Activos que no se pudieron encontrar.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/verification",
+      "purpose": "Qué se revisó y qué no.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/fleet",
+      "purpose": "Uso, combustible y costo de los vehículos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/anomalies",
+      "purpose": "Registros y lecturas raros de activos.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/reports/asset/lifecycle",
+      "purpose": "La vida de cada activo, desde la compra hasta la baja.",
+      "lastChecked": "2026-12-02"
+    }
+  ]
+}

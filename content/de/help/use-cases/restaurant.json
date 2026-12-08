@@ -1,0 +1,460 @@
+{
+  "kind": "help-use-cases",
+  "module": "restaurant",
+  "sources": [
+    "content/en/help/guides/restaurant.json (menus, options, set menus, stations, recipes, sold out, price rules, waste, tips)",
+    "content/en/help/catalogue.json (restaurant pages and their descriptions)",
+    "commerce-api/documentation/RESTAURANT.md (named in the guide's sources)"
+  ],
+  "story": {
+    "question": "Warum das Restaurant-Paket nutzen?",
+    "title": "Ein Restaurant lebt davon, was der Gast bestellt hat, was die Küche zubereitet hat und was es gekostet hat",
+    "rule": "Sie können ein Gericht nur gut bepreisen, wenn Sie wissen, was hineinkommt. Und das Trinkgeld eines Gastes gehört nicht Ihnen, daher zählt es nie als Ihr Umsatz.",
+    "why": "Das Restaurant-Paket hält einen ganzen Service an einem Ort zusammen: die Tische in Ihrem Gastraum, die Speisekarte mit ihren Preisen, die Küchenstationen, die jedes Gericht zubereiten, und das Rezept, das sagt, was eine Portion kostet. Es ist für Restaurants, Cafés, Bars, Caterer und Thekenbetriebe. Trinkgeld wird getrennt geführt, denn es gehört den Mitarbeitern und ist nie Ihr Umsatz.",
+    "steps": [
+      "Sie zeichnen Ihren Gastraum und Ihre Tische und legen eine Speisekarte mit Gerichten aus Ihrem Katalog an.",
+      "Jedes Gericht geht an die richtige Küchenstation, und die Wünsche des Gastes, etwa die Garstufe, gehen mit.",
+      "Gerichte verbrauchen ihre Zutaten aus dem Bestand, sobald die Küche sie beginnt.",
+      "Am Ende des Tages sehen Sie, was verloren ging und was jedes Gericht eingebracht hat, und Sie verteilen das Trinkgeld."
+    ],
+    "forYou": {
+      "any": "{name} kann über {places} hinweg sehen, was verkauft wurde, was die Zubereitung gekostet hat und was verloren ging, statt es erst am Monatsende zu erfahren.",
+      "restaurant": "Ihr Tag besteht aus Tischen, Bons und Tempo. Die Tische zeigen, wer wo sitzt, die Bons erreichen die Station, die das Gericht zubereitet, und ein Gericht, das aus ist, wird an allen Kassen zugleich nicht mehr verkauft. Das Rezept zeigt Ihnen, welche Gerichte Geld einbringen und welche nur nach Arbeit aussehen.",
+      "events": "Wenn Sie Catering anbieten, funktionieren dieselben Speisekarten, Rezepte und Kosten auch für einen Auftrag außerhalb Ihrer Küche. Legen Sie eine Speisekarte für die Veranstaltung an und sehen Sie, was jeder Teller kostet, bevor Sie ein Angebot abgeben.",
+      "retail": "Auch eine Bäckerei, eine Saftbar oder eine Café-Theke verkauft Essen. Nutzen Sie Rezepte, um zu wissen, was ein Brot oder eine Tasse kostet, und die Verluste, um zu sehen, was weggeworfen wurde."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Ein Gericht als ausverkauft markieren, wenn die letzte Portion weg ist, damit keine Kasse es mehr verkauft.",
+        "example": "Restaurant · Lekki"
+      },
+      {
+        "for": "restaurant",
+        "text": "Getränke werktags zwischen vier und sechs günstiger anbieten, ohne eine zweite Preisliste zu führen.",
+        "example": "Bar · Westlands, Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Das Rezept für den Jollof-Reis schreiben und sehen, was ein Teller kostet und einbringt.",
+        "example": "Restaurant · Surulere, Lagos"
+      },
+      {
+        "for": "events",
+        "text": "Ein Festpreismenü für eine Hochzeit zu einem Preis pro Gast zusammenstellen und seine Kosten vor dem Angebot sehen.",
+        "example": "Caterer · East Legon, Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Das Brot erfassen, das bis Ladenschluss nicht verkauft wurde, damit die Verluste nach Tag sichtbar sind.",
+        "example": "Bäckerei · Kigali"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/restaurant/floor",
+      "question": "Warum den Gastraum im Blick behalten?",
+      "title": "Der Gastraum zeigt jeden Tisch, wer dort sitzt und was bestellt wurde",
+      "why": "Ein Bereich ist der Raum oder die Terrasse, in dem Gäste sitzen. Diese Seite zeigt jeden Tisch, die Gäste daran und ihre Bestellung, sodass eine Bedienung oder ein Manager den ganzen Raum auf einen Blick sieht, statt ihn abzulaufen.",
+      "steps": [
+        "Ihre Tische erscheinen so, wie Sie sie im Raumplan gezeichnet haben.",
+        "Jeder Tisch zeigt, ob dort Gäste sitzen und was sie bisher bestellt haben.",
+        "Sie öffnen einen Tisch, um die Bestellung zu ergänzen oder zur Rechnung überzugehen."
+      ],
+      "forYou": {
+        "any": "{name} sieht, welche Tische besetzt und welche frei sind, ohne herumfragen zu müssen.",
+        "restaurant": "Platzieren Sie die nächsten Gäste an einem freien Tisch und sehen Sie, was jeder Tisch bestellt hat.",
+        "events": "Bei einer Veranstaltung mit gesetztem Essen zeigt der Gastraum, wie viele Tische besetzt sind und von wem."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Sehen, welche Tische frei sind, bevor man Gäste platziert, die gerade ohne Reservierung gekommen sind.",
+          "example": "Restaurant · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Einen Tisch ansehen, um zu wissen, was er bestellt hat, bevor man hingeht.",
+          "example": "Café · Kampala"
+        },
+        {
+          "for": "restaurant",
+          "text": "Die Bestellung eines Tisches öffnen, um vor der Rechnung noch eine Runde Getränke hinzuzufügen.",
+          "example": "Bar · Westlands, Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/sold-out",
+      "question": "Warum ein Gericht als ausverkauft markieren?",
+      "title": "„Ausverkauft“ sorgt dafür, dass keine Kasse ein Gericht verkauft, das aus ist",
+      "why": "Wenn ein Gericht ausgeht, sind Gäste, die es bestellen, enttäuscht, und die Küche muss sie abweisen. Ist es als ausverkauft markiert, bieten alle Kassen und Speisekarten am Standort es nicht mehr an, bis Sie es wieder anbieten.",
+      "steps": [
+        "Sie markieren das Gericht auf dieser Seite als ausverkauft.",
+        "Alle Kassen und Speisekarten am Standort verkaufen es sofort nicht mehr.",
+        "Wenn es wieder verfügbar ist, bieten Sie es wieder an.",
+        "Sie können in den Restaurantregeln festlegen, dass ein Gericht von selbst als ausverkauft markiert wird, wenn die Zutaten für keine weitere Portion reichen; es kommt zurück, wenn Bestand eingeht."
+      ],
+      "forYou": {
+        "any": "{name} nimmt keine Bestellungen mehr an, die es nicht bedienen kann, an allen Kassen zugleich.",
+        "restaurant": "Sagen Sie dem ganzen Gastraum mit einem Klick, dass der Fisch aus ist, damit keine Bedienung ihn noch einmal bestellt.",
+        "retail": "Eine Theke, die in Chargen backt, kann ein Gebäck als ausverkauft markieren, wenn das Blech leer ist."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ein Gericht als ausverkauft markieren, sobald die letzte Portion die Küche verlässt.",
+          "example": "Restaurant · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Die Pepper Soup mit Ziegenfleisch vom Bestand automatisch als ausverkauft markieren lassen, wenn das Fleisch aus ist.",
+          "example": "Restaurant · Enugu"
+        },
+        {
+          "for": "retail",
+          "text": "Ein Gebäck wieder auf die Speisekarte nehmen, wenn die nächste Ladung aus dem Ofen kommt.",
+          "example": "Bäckerei · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/service",
+      "question": "Was zeigt die Seite Service?",
+      "title": "Der Service zeigt, wie der Tag läuft: Gäste, Tempo und was verloren ging",
+      "why": "Der Service ist das aktuelle Bild eines Tages an Ihrem Standort. Er zeigt, wie viele Gäste Sie bedient haben (Gedecke), wie schnell die Tische wechseln, wie lange die Küche braucht und was durch Stornos und Verluste verloren ging.",
+      "steps": [
+        "Während und nach dem Service öffnen Sie diese Seite für den Standort, den Sie leiten.",
+        "Sie zeigt Gedecke, Tischwechsel und Küchenzeiten des Tages.",
+        "Sie zeigt auch, was verloren ging, sodass eine langsame Küche oder viele Stornos noch am selben Tag auffallen."
+      ],
+      "forYou": {
+        "any": "{name} sieht in wenigen Zahlen, wie ein Tag gelaufen ist, nicht in einem Stapel Belege.",
+        "restaurant": "Wenn Bons an einem vollen Abend zu lange brauchen, sehen Sie es noch am selben Abend und können die Station morgen verstärken.",
+        "hotel": "Ein Hotelrestaurant sieht seine Gedecke an den Abenden, an denen eine Konferenz im Haus ist."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Küchenzeiten von heute Abend mit denen vom letzten Freitag vergleichen, um zu sehen, ob die neue Station hilft.",
+          "example": "Restaurant · Port Harcourt"
+        },
+        {
+          "for": "restaurant",
+          "text": "Zählen, wie oft die Tische mittags gewechselt haben, um zu entscheiden, ob die Terrasse geöffnet wird.",
+          "example": "Café · Rosebank, Johannesburg"
+        },
+        {
+          "for": "restaurant",
+          "text": "Am Ende des Tages ansehen, was verloren ging, bevor der Manager nach Hause geht.",
+          "example": "Bar · Lekki"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/waste",
+      "question": "Warum Verluste erfassen?",
+      "title": "Die Verluste zeigen, was weggeworfen oder verschenkt wurde und was es gekostet hat",
+      "why": "Verluste sind von Hand ausgebuchter Bestand, etwa verdorbene, heruntergefallene oder abgelaufene Lebensmittel, dazu an der Kasse stornierte oder aufs Haus gegebene Gerichte (ein Storno wird zurückgenommen, ein Gericht aufs Haus wird verschenkt). Clafina bucht den Bestand sofort aus und zeigt, was jeder Verlust gekostet hat, sodass Verluste sichtbar sind und nicht in der Inventur verschwinden.",
+      "steps": [
+        "Sie erfassen den Verlust: was es war, wie viel und warum.",
+        "Der Bestand wird sofort ausgebucht und der Verlust mit Kosten bewertet.",
+        "An der Kasse stornierte oder aufs Haus gegebene Gerichte erscheinen hier ebenfalls.",
+        "Stornos, Gerichte aufs Haus und Schwund werden für den Zeitraum getrennt summiert, damit Sie sie vergleichen können."
+      ],
+      "forYou": {
+        "any": "{name} sieht nach Grund, wo Geld verloren geht, statt am Monatsende eine Lücke im Bestand zu finden.",
+        "restaurant": "Verdorbener Fisch und ein heruntergefallenes Tablett sind andere Probleme als zu viele Gerichte aufs Haus in einer Schicht. Hier werden sie getrennt summiert.",
+        "retail": "Eine Bäckerei oder Café-Theke kann erfassen, was sie bei Ladenschluss weggeworfen hat."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Kiste verdorbener Tomaten erfassen, damit die Kosten in den Tagesverlusten erscheinen.",
+          "example": "Restaurant · Kumasi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Gerichte aufs Haus nach Schicht vergleichen, um zu sehen, ob eine Bedienung zu viel verschenkt.",
+          "example": "Restaurant · Ikeja"
+        },
+        {
+          "for": "retail",
+          "text": "Das bei Ladenschluss weggeworfene Gebäck erfassen und morgen weniger backen.",
+          "example": "Bäckerei · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/tips",
+      "question": "Warum Trinkgeld getrennt führen?",
+      "title": "Trinkgeld ist das Geld der Mitarbeiter und zählt daher nie als Umsatz",
+      "why": "Trinkgeld ist ein Geschenk des Gastes an die Menschen, die ihn bedient haben. Es ist nicht Ihr Einkommen, daher führt Clafina es getrennt vom Umsatz. Am Ende eines Zeitraums verteilen Sie das Trinkgeld nach einer von Ihnen festgelegten Regel, geben die Anteile frei und zahlen sie bar oder über die Lohnabrechnung aus.",
+      "steps": [
+        "An den Kassen eingenommenes Trinkgeld sammelt sich für den Zeitraum.",
+        "Sie verteilen es nach Ihrer Regel, und die Anteile ergeben immer centgenau den verteilten Betrag.",
+        "Sie geben die Anteile frei und zahlen sie bar oder über die Lohnabrechnung aus.",
+        "Eine Verteilung, aus der noch nichts ausgezahlt wurde, kann storniert werden, und ihr Trinkgeld wird erneut verteilt."
+      ],
+      "forYou": {
+        "any": "{name} kann den Mitarbeitern genau zeigen, wie das Trinkgeld verteilt wurde, und die Buchhaltung bleibt sauber.",
+        "restaurant": "Bedienungen, Köche und Barkeeper sehen jeweils ihren Anteil und wie er berechnet wurde, sodass es am Ende der Woche weniger Streit gibt.",
+        "hotel": "Ein Hotelrestaurant oder eine Hotelbar verteilt sein Trinkgeld getrennt von den Zimmererlösen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Das Trinkgeld einer Woche nach der Regel des Inhabers zwischen Bedienung und Küche verteilen.",
+          "example": "Restaurant · Abuja"
+        },
+        {
+          "for": "restaurant",
+          "text": "Das Trinkgeld am Monatsende über die Lohnabrechnung auszahlen, damit es auf jedem Lohnzettel erscheint.",
+          "example": "Restaurant · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Eine falsch angelegte Verteilung stornieren und das Trinkgeld neu verteilen.",
+          "example": "Bar · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/menus",
+      "question": "Warum Speisekarten hier anlegen?",
+      "title": "Eine Speisekarte sagt, was wann und wo serviert wird, und hat nie einen eigenen Preis",
+      "why": "Eine Speisekarte ist die Liste der Gerichte, die Sie zu bestimmten Zeiten und an bestimmten Orten anbieten: Mittagessen, Abendessen, die Terrassenkarte. Sie hat keine eigenen Preise. Der Preis jedes Gerichts kommt aus der Preisliste (der Liste der Preise für einen Standort), sodass ein Gericht auf mehreren Speisekarten stehen und seinen Preis an einer Stelle ändern kann.",
+      "steps": [
+        "Sie legen eine Speisekarte an und bestimmen, wann sie serviert wird und welche Standorte sie servieren.",
+        "Sie fügen Abschnitte wie Vorspeisen oder Hauptgänge hinzu und geben an, als welcher Gang jeder serviert wird.",
+        "Sie fügen Gerichte aus Ihrem Katalog hinzu, mit dem, was Gäste wissen sollten: was ein Gericht enthält und für wen es geeignet ist.",
+        "Ein Gericht wird von der Speisekarte genommen, nie gelöscht, sodass Sie es zurücksetzen können."
+      ],
+      "forYou": {
+        "any": "{name} ändert sein Angebot, indem es eine Speisekarte bearbeitet, nicht jede Kasse.",
+        "restaurant": "Servieren Sie eine Frühstückskarte bis elf und eine Abendkarte ab sechs, und sagen Sie Gästen, was jedes Gericht enthält.",
+        "events": "Legen Sie eine Speisekarte für eine Veranstaltung an und servieren Sie sie nur bei diesem Auftrag."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Eine Mittagskarte anlegen, die nur werktags an zwei Ihrer drei Standorte serviert wird.",
+          "example": "Restaurantkette · Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Jedem Gericht Allergenhinweise hinzufügen, damit die Bedienung einem Gast antworten kann, ohne in die Küche zu gehen.",
+          "example": "Restaurant · Kapstadt"
+        },
+        {
+          "for": "events",
+          "text": "Eine einmalige Speisekarte für eine Hochzeit anlegen und danach wieder herausnehmen.",
+          "example": "Caterer · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/prices",
+      "question": "Warum Gerichte nach Uhrzeit bepreisen?",
+      "title": "Eine Preisregel ändert einen Preis nach Uhrzeit, Tag oder Bestellart ohne zweite Preisliste",
+      "why": "Viele Betriebe verlangen zur Happy Hour weniger oder zum Mitnehmen einen anderen Preis. Eine Preisregel ändert den Preis aus der Preisliste nach Uhrzeit, Tag, Datum oder Bestellart. Die Preisliste bleibt die eine Liste; Regeln liegen darüber. Wenn zwei Regeln gelten, gewinnt die mit der höheren Priorität.",
+      "steps": [
+        "Sie schreiben die Regel: welche Gerichte, welche Uhrzeiten oder Tage und der neue Preis.",
+        "Die Kassen wenden sie automatisch an, wenn ein Gericht in diesen Zeiten bestellt wird.",
+        "Ein Gericht behält den Preis, den es beim Hinzufügen zur Rechnung hatte, auch wenn die Rechnung erst nach dem Ende der Regel bezahlt wird.",
+        "Wenn der Verkauf in die Buchhaltung gelangt, rechnet Clafina den Preis aus Ihrer Regel neu nach und markiert jeden Verkauf, der nicht übereinstimmt."
+      ],
+      "forYou": {
+        "any": "{name} ändert Preise für eine Tageszeit an einer Stelle, und die Buchhaltung prüft jeden Preis, den eine Regel gesetzt hat.",
+        "restaurant": "Bieten Sie eine Happy Hour, ein Mittagsangebot oder einen Preis zum Mitnehmen an, ohne mehrere Preislisten zu führen.",
+        "retail": "Eine Café-Theke kann Kaffee im morgendlichen Ansturm günstiger verkaufen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Zum Mitnehmen einen günstigeren Preis festlegen als für das Essen im Haus.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Donnerstags und freitags zwischen fünf und sieben eine Happy Hour auf Bier anbieten.",
+          "example": "Bar · Westlands, Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Einen markierten Verkauf öffnen, um zu sehen, warum die Kasse einen anderen Preis als die Regel berechnet hat.",
+          "example": "Restaurant · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/kitchen",
+      "question": "Warum Gerichte an Stationen schicken?",
+      "title": "Eine Station ist der Ort, an dem ein Gericht zubereitet wird, und jede hat ihren eigenen Bildschirm",
+      "why": "Eine Station ist ein Ort in der Küche oder an der Bar, der bestimmte Gerichte zubereitet: der Grill, die kalte Küche, die Bar. Regeln legen fest, welche Station was zubereitet. Wird eine Bestellung gesendet, erscheint jedes Gericht auf dem Bildschirm seiner eigenen Station, sodass niemand einen langen Bon nach Gerichten durchsucht, die ihn nichts angehen.",
+      "steps": [
+        "Sie legen Ihre Stationen an, etwa Grill, kalte Küche und Bar.",
+        "Sie legen Regeln fest: Eine Station direkt am Gericht gewinnt, dann eine Regel für das Gericht, dann eine für seine Kategorie, dann eine für seinen Gang.",
+        "Bestellungen erscheinen auf dem Bildschirm jeder Station, und jedes Gericht eines Festpreismenüs geht an seine eigene Station."
+      ],
+      "forYou": {
+        "any": "{name} schickt jeden Artikel an die Person, die ihn zubereitet, statt quer durch den Raum zu rufen.",
+        "restaurant": "Der Grill sieht die Grillgerichte und die Bar die Getränke.",
+        "hotel": "Ein Hotel kann Bestellungen vom Zimmerservice an die Küche und das Frühstück an eine eigene Station leiten."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Jedes Getränk an den Bildschirm der Bar und jedes Grillgericht an den Grill schicken.",
+          "example": "Restaurant · Ikoyi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Alle Desserts an eine Station leiten, ein besonderes Dessert aber an den Patissier.",
+          "example": "Restaurant · Johannesburg"
+        },
+        {
+          "for": "hotel",
+          "text": "Bestellungen vom Zimmerservice an eine Station mit eigenem Bildschirm beim Aufzug schicken.",
+          "example": "Hotel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/recipes",
+      "question": "Warum Rezepte schreiben?",
+      "title": "Ein Rezept zeigt, was eine Portion kostet und was ein Gericht einbringt",
+      "why": "Ein Rezept sagt, was ein Ansatz eines Gerichts verbraucht. Wenn die Küche das Gericht beginnt, gehen seine Zutaten vom Bestand ab. Aus dem Rezept berechnet Clafina die Kosten einer Portion und die Marge, also das, was das Gericht nach seinen Zutaten einbringt.",
+      "steps": [
+        "Sie geben an, was ein Ansatz verbraucht und wie viele Portionen er ergibt.",
+        "Die Küche beginnt das Gericht, und seine Zutaten gehen vom Bestand ab.",
+        "Die Seite zeigt die Kosten einer Portion und die Marge.",
+        "Eine Zutat kann ein eigenes Rezept haben, etwa eine Soße oder ein Teig."
+      ],
+      "forYou": {
+        "any": "{name} weiß, welche Gerichte Geld einbringen und welche nur nach Arbeit aussehen.",
+        "restaurant": "Preise ändern sich, und die Kosten für Tomaten auch. Sehen Sie, welches Gericht diesen Monat seine Marge verloren hat, bevor die Gäste es merken.",
+        "events": "Kalkulieren Sie eine Speisekarte pro Teller, bevor Sie ein Catering-Angebot abgeben.",
+        "manufacturing": "Ein Lebensmittelhersteller kann ein Rezept für eine Soße einmal schreiben und sie als Zutat in anderen Rezepten verwenden."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Das Rezept für den Eintopf schreiben und die Kosten einer Portion sehen.",
+          "example": "Restaurant · Surulere, Lagos"
+        },
+        {
+          "for": "restaurant",
+          "text": "Prüfen, welches Gericht eine knappe Marge hat, nachdem der Reispreis gestiegen ist.",
+          "example": "Restaurant · Ibadan"
+        },
+        {
+          "for": "events",
+          "text": "Ein Drei-Gänge-Menü pro Person kalkulieren, bevor ein Angebot verschickt wird.",
+          "example": "Caterer · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/option-groups",
+      "question": "Warum Gerichten Optionen geben?",
+      "title": "Eine Option fragt den Gast, wie er das Gericht möchte und was jede Wahl kostet",
+      "why": "Eine Optionsgruppe ist eine Frage, die zu einem Gericht gehört, etwa nach der Garstufe, der Beilage oder nach Extras. Jede Wahl gibt ihren Aufpreis an. Eine Option senkt nie den Preis.",
+      "steps": [
+        "Sie legen eine Optionsgruppe mit ihren Wahlen an, mit dem Aufpreis jeder Wahl.",
+        "Sie hängen die Gruppe an die Gerichte, die danach fragen.",
+        "Die Bedienung oder der Gast wählt, und die Wahl geht mit dem Gericht in die Küche und auf die Rechnung."
+      ],
+      "forYou": {
+        "any": "{name} schreibt Sonderwünsche nicht mehr auf Zettel; die Wahl kommt genau so in der Küche an, wie sie getroffen wurde.",
+        "restaurant": "Fragen Sie, wie ein Steak gebraten sein soll und ob der Gast Extras möchte, und berechnen Sie die Extras.",
+        "retail": "Eine Kaffeetheke fragt nach Milch und Größe."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Fragen, wie ein Steak gebraten sein soll, ohne den Preis zu ändern.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Extra-Käse und Bacon auf einem Burger anbieten, jeweils zu eigenem Preis.",
+          "example": "Restaurant · Westlands, Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Nach Größe und Milch eines Kaffees fragen und für den großen mehr berechnen.",
+          "example": "Café · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/floor-plan",
+      "question": "Warum den Gastraum zeichnen?",
+      "title": "Ihr Raumplan zeigt jeden Tisch auf dem Bildschirm dort, wo er im Raum steht",
+      "why": "Ein Raumplan ist eine Zeichnung Ihres Raums: die Bereiche, etwa Innenraum und Terrasse, und die Tische darin. Die Kassen und die Seite Gastraum zeigen Ihre Tische dort, wo sie wirklich stehen, sodass das Team sie durch Hinsehen findet, nicht aus dem Gedächtnis.",
+      "steps": [
+        "Sie legen einen Bereich an und fügen ihm Tische hinzu.",
+        "Sie ziehen einen Tisch an seinen Platz oder wählen ihn aus und verschieben ihn mit den Pfeiltasten.",
+        "Tische stehen nie übereinander: Eine Verschiebung, die das bewirken würde, wird abgelehnt, und nichts bewegt sich."
+      ],
+      "forYou": {
+        "any": "{name} richtet den Raum einmal ein, und jede Kasse zeigt ihn.",
+        "restaurant": "Wenn Sie die Tische für eine Gesellschaft umstellen, ändern Sie den Plan einmal, und das ganze Team sieht es.",
+        "hotel": "Zeichnen Sie das Hotelrestaurant und die Poolbar als getrennte Bereiche."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Innenraum und Terrasse als zwei Bereiche zeichnen.",
+          "example": "Restaurant · Victoria Island"
+        },
+        {
+          "for": "restaurant",
+          "text": "Zwei Tische für eine große Reservierung zusammenstellen.",
+          "example": "Restaurant · Kapstadt"
+        },
+        {
+          "for": "hotel",
+          "text": "Die Poolbar als eigenen Bereich hinzufügen.",
+          "example": "Hotel · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/restaurant/settings",
+      "question": "Wofür sind die Restaurantregeln da?",
+      "title": "Die Restaurantregeln legen fest, wie Ihr Betrieb mit Servicegebühr, Trinkgeld, getrennten Rechnungen und knappem Bestand umgeht",
+      "why": "Das sind die Entscheidungen, die Ihr Betrieb einmal trifft und denen die Kassen folgen: die Servicegebühr, wie Trinkgeld funktioniert, ob eine Rechnung getrennt werden kann, wie Stornos und Gerichte aufs Haus behandelt werden und was bei knappem Bestand geschieht.",
+      "steps": [
+        "Sie öffnen die Regeln für den Standort.",
+        "Sie legen Servicegebühr, Trinkgeld, getrennte Rechnungen, Stornos und Gerichte aufs Haus fest.",
+        "Sie legen fest, was bei knappem Bestand geschieht, zum Beispiel, dass ein Gericht von selbst als ausverkauft markiert wird.",
+        "Die Kassen folgen den Regeln ab dann."
+      ],
+      "forYou": {
+        "any": "{name} entscheidet das einmal, sodass jede Bedienung gleich arbeitet.",
+        "restaurant": "Entscheiden Sie vor dem ersten vollen Abend, wie getrennte Rechnungen, Stornos und Gerichte aufs Haus funktionieren.",
+        "hotel": "Ein Hotelrestaurant kann seine Regeln zur Servicegebühr getrennt von den Zimmern führen."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Die Servicegebühr für das Essen im Haus einschalten, aber nicht für Speisen zum Mitnehmen.",
+          "example": "Restaurant · Lekki"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ein Gericht von selbst als ausverkauft markieren lassen, wenn der Bestand für keine weitere Portion reicht.",
+          "example": "Restaurant · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Für den ganzen Standort festlegen, wie getrennte Rechnungen, Stornos und Gerichte aufs Haus funktionieren.",
+          "example": "Restaurant · Johannesburg"
+        }
+      ]
+    }
+  ]
+}

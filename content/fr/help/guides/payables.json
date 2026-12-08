@@ -1,0 +1,312 @@
+{
+  "kind": "help-module",
+  "module": "payables",
+  "sources": [
+    "commerce-api/documentation/PROCUREMENT.md",
+    "commerce-api/documentation/FINANCE_MANAGEMENT.md",
+    "commerce-web/src/app/features/payables/presentation",
+    "commerce-web/src/app/features/schedules/presentation",
+    "commerce-api/src/modules/support/guide/guide-articles.ts"
+  ],
+  "intro": "Ce que vous devez aux fournisseurs et comment c'est payé : leurs factures, contrôlées par rapport à ce que vous avez commandé et reçu, ce qui arrive à échéance et quand, et les paiements qui les soldent. Rien n'est comptabilisé tant qu'une facture n'est pas approuvée et comptabilisée.",
+  "start": [
+    "Vérifiez les conditions de paiement de chaque fournisseur, pour que ses factures arrivent à échéance le bon jour.",
+    "Saisissez votre première facture, ou appuyez sur Facturer sur une réception, puis soumettez-la et comptabilisez-la.",
+    "Ouvrez À payer chaque semaine et payez ce qui arrive à échéance avec Payer les fournisseurs.",
+    "Jetez un œil à Factures bloquées de temps en temps, pour que rien ne reste coincé."
+  ],
+  "articles": [
+    {
+      "slug": "enter-a-supplier-bill",
+      "title": "Saisir une facture d'un fournisseur",
+      "summary": "Enregistrez la facture du fournisseur, laissez-la se rapprocher de ce que vous avez commandé et reçu, et comptabilisez-la pour qu'elle soit due.",
+      "page": "/payables/bills",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvelle facture fournisseur",
+          "rest": "dans Factures fournisseurs, ou sur Facturer sur la réception de marchandises concernée. Remplir depuis un fichier lit pour vous une photo ou un fichier de la facture.",
+          "see": "Le formulaire de facture s'ouvre. Avec Remplir depuis un fichier, les champs sont remplis à partir du fichier, pour que vous les vérifiiez.",
+          "picture": "payables-enter-a-supplier-bill"
+        },
+        {
+          "lead": "Choisissez le fournisseur",
+          "rest": "et saisissez son numéro de facture, tel qu'il est imprimé sur sa facture.",
+          "see": "Le fournisseur et son numéro de facture apparaissent en haut de la facture."
+        },
+        {
+          "lead": "Vérifiez les dates.",
+          "rest": "L'échéance vient des conditions du fournisseur.",
+          "see": "L'échéance s'affiche, calculée à partir des conditions de paiement du fournisseur."
+        },
+        {
+          "lead": "Ajoutez ce qui est facturé :",
+          "rest": "les articles ou prestations, la quantité, le prix unitaire et la taxe.",
+          "see": "Chaque ligne affiche son montant et sa taxe, et le total de la facture est calculé pour vous."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer et soumettre.",
+          "rest": "Rien n'est comptabilisé tant qu'elle n'est pas soumise et approuvée. Avec une politique d'approbation, appuyez sur Approuver, ou attendez l'approbateur.",
+          "see": "La facture apparaît comme soumise. Avec une politique d'approbation, elle attend son approbateur."
+        },
+        {
+          "lead": "Appuyez sur Comptabiliser.",
+          "rest": "La facture est rapprochée de ce qui a été reçu. Si elle concorde, elle est comptabilisée et due ; sinon, elle est bloquée et apparaît dans Factures bloquées.",
+          "see": "La facture apparaît comme comptabilisée et due, ou comme bloquée, avec la raison dans Factures bloquées."
+        }
+      ],
+      "after": "La facture montre le rapprochement à trois voies ligne par ligne : ce qui a été commandé, reçu et facturé, et tout écart de prix.",
+      "tips": [
+        "Une autre personne que celle qui a saisi ou soumis la facture la comptabilise, sauf si une politique d'approbation couvre la comptabilisation.",
+        "Le même numéro de facture de fournisseur ne peut pas être saisi deux fois pour un même fournisseur.",
+        "Le transport, les droits ou le dédouanement sur des marchandises que vous avez reçues peuvent être ajoutés à ce que ces marchandises ont coûté, au lieu d'être comptabilisés en dépense."
+      ],
+      "related": [
+        "sort-out-a-held-bill",
+        "pay-suppliers"
+      ]
+    },
+    {
+      "slug": "sort-out-a-held-bill",
+      "title": "Régler une facture qui ne se comptabilise pas",
+      "summary": "Factures bloquées liste les factures que le rapprochement retient, pour le prix ou la quantité, et celles qui semblent en double. Laissez passer chacune avec une raison, ou corrigez-la.",
+      "page": "/payables/exceptions",
+      "steps": [
+        {
+          "lead": "Ouvrez Factures bloquées.",
+          "rest": "Les onglets les classent par type de blocage, avec les nombres.",
+          "see": "Factures bloquées liste les factures bloquées dans des onglets par type de blocage, chacun avec un nombre."
+        },
+        {
+          "lead": "Lisez pourquoi elle est bloquée :",
+          "rest": "prix supérieur à celui auquel les marchandises ont été reçues, facturation de plus que ce qui est arrivé, ou autre facture avec le même numéro, ou la même date et le même total.",
+          "see": "Chaque ligne dit pourquoi la facture est bloquée."
+        },
+        {
+          "lead": "Ouvrez la facture",
+          "rest": "pour voir le rapprochement ligne par ligne, si vous avez besoin de vérifier.",
+          "see": "La facture s'ouvre avec ce qui a été commandé, reçu et facturé, ligne par ligne."
+        },
+        {
+          "lead": "Choisissez Accepter le prix, Accepter la quantité ou Pas un doublon",
+          "rest": "dans le menu Actions de la ligne, et donnez une raison d'au moins cinq caractères.",
+          "see": "La facture n'est plus bloquée."
+        },
+        {
+          "lead": "Comptabilisez la facture.",
+          "rest": "Elle passe maintenant que le blocage est levé.",
+          "see": "La facture est comptabilisée et due."
+        }
+      ],
+      "tips": [
+        "Afficher les libérées liste les factures déjà libérées et pas encore comptabilisées, avec la personne qui les a libérées, la date et la raison.",
+        "Une facture dont le transport porte sur une réception pas encore approuvée attend que la réception soit approuvée."
+      ],
+      "related": [
+        "enter-a-supplier-bill"
+      ]
+    },
+    {
+      "slug": "pay-suppliers",
+      "title": "Payer ce que vous devez aux fournisseurs",
+      "summary": "Cochez les factures à payer, en totalité ou en partie, et faites un seul paiement par fournisseur, envoyé pour approbation.",
+      "page": "/payables/due",
+      "steps": [
+        {
+          "lead": "Ouvrez À payer.",
+          "rest": "Chaque facture encore due est listée avec son échéance, et celles qui sont en retard.",
+          "see": "À payer liste chaque facture encore due, avec son échéance et celles en retard signalées."
+        },
+        {
+          "lead": "Appuyez sur Payer sur une facture,",
+          "rest": "ou sur Payer les fournisseurs dans Vue d'ensemble ou dans Factures fournisseurs pour partir de toutes les factures dues, celles qui arrivent à échéance dans la semaine étant cochées.",
+          "see": "Le formulaire de paiement s'ouvre avec les factures à payer."
+        },
+        {
+          "lead": "Choisissez d'où part le paiement,",
+          "rest": "le jour et le moyen de paiement.",
+          "see": "Le compte, le jour et le moyen de paiement apparaissent dans le formulaire."
+        },
+        {
+          "lead": "Cochez les factures à solder.",
+          "rest": "Modifiez la colonne À payer pour un paiement partiel, et saisissez toute remise ou taxe retenue.",
+          "see": "Le montant à payer apparaît à côté de chaque facture cochée."
+        },
+        {
+          "lead": "Ajoutez la référence",
+          "rest": "du virement.",
+          "see": "La référence apparaît sur le paiement."
+        },
+        {
+          "lead": "Appuyez sur Payer le fournisseur, ou sur Payer les fournisseurs pour plusieurs.",
+          "rest": "Un paiement est fait pour chaque fournisseur et envoyé comme le prévoit sa politique d'approbation. Enregistrer en brouillons n'envoie rien.",
+          "see": "Un paiement est fait pour chaque fournisseur. Avec Enregistrer en brouillons, rien n'est envoyé et les paiements restent des brouillons."
+        }
+      ],
+      "after": "Une fois un paiement approuvé et comptabilisé, chaque facture qu'il solde apparaît comme partiellement payée ou payée.",
+      "tips": [
+        "Seules les factures comptabilisées avec un reste à payer peuvent être payées.",
+        "Pour payer une facture par une demande de paiement, ouvrez la facture et utilisez Demander le paiement dans sa section Paiement."
+      ],
+      "related": [
+        "post-a-supplier-payment",
+        "enter-a-supplier-bill"
+      ]
+    },
+    {
+      "slug": "post-a-supplier-payment",
+      "title": "Enregistrer et comptabiliser un paiement à un fournisseur",
+      "summary": "Dites quelles factures un paiement solde, faites-le approuver, et comptabilisez-le pour que les factures et votre comptabilité concordent.",
+      "page": "/payables/payments",
+      "steps": [
+        {
+          "lead": "Appuyez sur Payer un fournisseur",
+          "rest": "dans Paiements fournisseurs, ou sur Payer sur la facture.",
+          "see": "Le formulaire de paiement s'ouvre.",
+          "picture": "payables-post-a-supplier-payment"
+        },
+        {
+          "lead": "Choisissez le fournisseur,",
+          "rest": "le jour, le moyen de paiement et le compte d'où l'argent est parti.",
+          "see": "Le fournisseur, le jour, le moyen de paiement et le compte apparaissent dans le formulaire."
+        },
+        {
+          "lead": "Choisissez les factures qu'il solde",
+          "rest": "et la part de chacune, avec toute remise ou taxe retenue.",
+          "see": "Chaque facture montre la part que ce paiement solde."
+        },
+        {
+          "lead": "Appuyez sur Enregistrer et payer.",
+          "rest": "Avec une politique d'approbation, il attend un approbateur.",
+          "see": "Le paiement est enregistré. Avec une politique d'approbation, il attend un approbateur."
+        },
+        {
+          "lead": "Appuyez sur Comptabiliser",
+          "rest": "une fois qu'il est approuvé. Le montant dû de chaque facture baisse.",
+          "see": "Le paiement apparaît comme comptabilisé et le montant dû de chaque facture baisse."
+        }
+      ],
+      "tips": [
+        "La personne qui a soumis un paiement ne le comptabilise pas. Approuvés, non comptabilisés liste les paiements qui attendent qu'une autre personne les comptabilise.",
+        "Un paiement autre qu'en espèces doit nommer le compte d'où il part.",
+        "Invalider un paiement comptabilisé rend de nouveau due chaque facture qu'il avait payée."
+      ],
+      "related": [
+        "pay-suppliers"
+      ]
+    },
+    {
+      "slug": "set-up-a-recurring-bill",
+      "title": "Configurer une facture qui se répète, comme le loyer",
+      "summary": "Un échéancier émet la facture du fournisseur à chacune de ses dates, une fois approuvé.",
+      "page": "/payables/recurring-bills",
+      "steps": [
+        {
+          "lead": "Appuyez sur Nouvelle facture fournisseur récurrente",
+          "rest": "dans Factures fournisseurs récurrentes.",
+          "see": "Le formulaire de facture récurrente s'ouvre.",
+          "picture": "payables-set-up-a-recurring-bill"
+        },
+        {
+          "lead": "Choisissez le fournisseur",
+          "rest": "et ajoutez les lignes. Des mots comme {month} dans une ligne sont remplacés à chaque date.",
+          "see": "Le fournisseur et les lignes apparaissent sur la facture récurrente."
+        },
+        {
+          "lead": "Fixez la fréquence,",
+          "rest": "la date de départ et la date de fin.",
+          "see": "L'échéancier montre la fréquence, la date de départ et la date de fin."
+        },
+        {
+          "lead": "Choisissez ce qui arrive à chaque facture :",
+          "rest": "la laisser en brouillon pour la vérifier, la soumettre pour approbation, ou l'approuver et la comptabiliser.",
+          "see": "La facture récurrente montre ce qui arrive à chaque facture quand elle est émise."
+        },
+        {
+          "lead": "Appuyez sur Afficher les prochaines dates",
+          "rest": "pour les vérifier, puis sur Enregistrer en brouillon.",
+          "see": "Les prochaines dates sont listées pour que vous les vérifiiez. Enregistrée comme brouillon, elle n'émet encore rien."
+        },
+        {
+          "lead": "Appuyez sur Soumettre pour approbation.",
+          "rest": "Une autre personne que vous l'approuve. À partir de là, elle émet une facture à chaque date.",
+          "see": "Elle attend qu'une autre personne l'approuve. Une fois approuvée, elle émet une facture à chaque date."
+        }
+      ],
+      "tips": [
+        "Modifier le montant, les dates ou le fournisseur la renvoie en approbation. Elle n'émet rien tant qu'elle n'est pas de nouveau approuvée.",
+        "Vous pouvez la mettre en pause, sauter la prochaine date, ou y mettre fin."
+      ]
+    },
+    {
+      "slug": "check-a-supplier-statement",
+      "title": "Comparer le relevé d'un fournisseur à votre comptabilité",
+      "summary": "Téléversez son relevé et voyez, ligne par ligne, ce qui concorde, ce qui diffère et ce que l'un des deux seulement a.",
+      "page": "/payables/statement-checks",
+      "steps": [
+        {
+          "lead": "Appuyez sur Vérifier un relevé",
+          "rest": "dans Relevés fournisseurs, et choisissez le fournisseur.",
+          "see": "La vérification s'ouvre avec le fournisseur choisi.",
+          "picture": "payables-check-a-supplier-statement"
+        },
+        {
+          "lead": "Ajoutez son relevé",
+          "rest": "sous forme de tableur enregistré en CSV, une ligne par facture, paiement ou avoir.",
+          "see": "Ses lignes sont listées, une par facture, paiement ou avoir."
+        },
+        {
+          "lead": "Dites quelle colonne est quoi :",
+          "rest": "la date, sa référence et les montants, et comment les dates et les décimales sont écrites.",
+          "see": "Chaque colonne est nommée, pour que les dates et les montants soient lus correctement."
+        },
+        {
+          "lead": "Fixez la Date d'arrêté",
+          "rest": "et appuyez sur Vérifier le relevé.",
+          "see": "Le relevé est vérifié à cette date."
+        },
+        {
+          "lead": "Lisez les lignes par résultat :",
+          "rest": "concorde, montant différent, uniquement sur son relevé, ou uniquement dans notre comptabilité. Reste inexpliqué devrait tomber à zéro.",
+          "see": "Les lignes sont regroupées par résultat : concorde, montant différent, uniquement sur son relevé, ou uniquement dans notre comptabilité."
+        }
+      ],
+      "tips": [
+        "Les lignes sont rapprochées d'abord par référence, puis par montant identique à moins d'une semaine d'écart."
+      ]
+    },
+    {
+      "slug": "see-goods-not-yet-billed",
+      "title": "Voir les marchandises reçues pas encore facturées",
+      "summary": "Reçu non facturé liste les marchandises que les fournisseurs ont livrées et pas facturées, par ancienneté, et compare le total à votre grand livre.",
+      "page": "/payables/received-not-billed",
+      "steps": [
+        {
+          "lead": "Ouvrez Reçu non facturé",
+          "rest": "et choisissez la Date d'arrêté.",
+          "see": "Le rapport est calculé à cette date."
+        },
+        {
+          "lead": "Lisez les anciennetés :",
+          "rest": "ce qui est entré dans les 30 jours, de 31 à 60, de 61 à 90, et au-delà de 90.",
+          "see": "Les marchandises pas encore facturées sont regroupées par ancienneté : dans les 30 jours, de 31 à 60, de 61 à 90 et au-delà de 90."
+        },
+        {
+          "lead": "Regardez Comparaison avec le grand livre.",
+          "rest": "L'écart entre votre grand livre et les documents est montré par type d'écriture.",
+          "see": "L'écart entre le grand livre et les documents est montré par type d'écriture."
+        },
+        {
+          "lead": "Appuyez sur Télécharger en tableur",
+          "rest": "pour la charge à payer de fin de mois.",
+          "see": "Un tableur du rapport est téléchargé."
+        }
+      ],
+      "tips": [
+        "Les lignes anciennes signifient souvent qu'une facture n'a jamais été saisie. Demandez-la au fournisseur, puis saisissez-la sur la réception."
+      ],
+      "related": [
+        "enter-a-supplier-bill"
+      ]
+    }
+  ]
+}

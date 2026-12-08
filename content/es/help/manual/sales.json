@@ -1,0 +1,2079 @@
+{
+  "kind": "help-manual",
+  "module": "sales",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/sales/home",
+      "purpose": "Todo lo que ocurre entre que un cliente pide un precio y que el dinero llega a su banco.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/sales/quotations",
+      "purpose": "Un precio ofrecido a un cliente, que se convierte en orden de venta cuando lo acepta.",
+      "covers": [
+        "sales/quotations/:id",
+        "sales/quotations/:id/edit",
+        "sales/quotations/new"
+      ],
+      "questions": [
+        {
+          "key": "send-quotation",
+          "question": "Envíe una cotización y conviértala en orden",
+          "answer": "Vender › Ventas › Cotizaciones › Nueva cotización: elija el cliente, agregue las líneas y una fecha de validez, y luego envíela a aprobación; un descuento superior a su límite espera a un gerente. Envíe el enlace, registre la respuesta y haga una orden de venta. La aplicación para celular hace lo mismo, y para guardar se necesita conexión.",
+          "words": [
+            "cotización",
+            "cotizaciones",
+            "presupuesto",
+            "estimación",
+            "oferta de precio",
+            "válida hasta",
+            "caducidad",
+            "contraoferta",
+            "convertir en orden",
+            "orden de venta"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quotation-cannot-send",
+          "symptom": "No puedo enviar mi cotización",
+          "cause": "Solo se puede enviar una cotización aprobada. Un borrador debe enviarse primero a aprobación y, donde una política de aprobación lo cubre, espera a un aprobador.",
+          "steps": [
+            {
+              "lead": "Abra la cotización",
+              "rest": "y mire su estado.",
+              "see": "Borrador, en espera de aprobación o aprobada."
+            },
+            {
+              "lead": "Pulse Enviar a aprobación",
+              "rest": "si todavía es borrador.",
+              "see": "Se aprueba al instante, o espera a un aprobador."
+            },
+            {
+              "lead": "Pida al aprobador que la resuelva",
+              "rest": "en la bandeja de aprobaciones, si está en espera.",
+              "see": "La cotización aparece como aprobada y se puede enviar."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "cotización atascada en borrador",
+            "cotización en espera de aprobación",
+            "no puedo enviar la cotización"
+          ]
+        },
+        {
+          "key": "quotation-no-order",
+          "symptom": "No puedo convertir mi cotización en orden de venta",
+          "cause": "Solo una cotización aceptada se convierte en orden, y solo una cotización enviada se puede marcar como aceptada. Una cotización sin líneas no tiene nada que ordenar, y una que ya se convirtió en orden no se puede convertir otra vez.",
+          "steps": [
+            {
+              "lead": "Abra la cotización",
+              "rest": "y compruebe que aparece como enviada y tiene líneas.",
+              "see": "Su estado y sus líneas."
+            },
+            {
+              "lead": "Marque lo que respondió el cliente:",
+              "rest": "aceptada o rechazada.",
+              "see": "La cotización aparece como aceptada."
+            },
+            {
+              "lead": "Pulse Hacer orden de venta.",
+              "rest": "",
+              "see": "Se abre la orden, con las mismas líneas y precios."
+            }
+          ],
+          "words": [
+            "falta hacer orden de venta",
+            "cotización no aceptada",
+            "convertir cotización"
+          ]
+        },
+        {
+          "key": "quotation-cannot-edit",
+          "symptom": "No puedo cambiar mi cotización",
+          "cause": "Una cotización se puede editar solo mientras es borrador. Una vez enviada a aprobación se conserva tal como estaba, para que lo que se ofreció al cliente quede registrado.",
+          "steps": [
+            {
+              "lead": "Abra la cotización",
+              "rest": "y mire su estado.",
+              "see": "Todo lo que no sea borrador queda fijo."
+            },
+            {
+              "lead": "Devuélvala a borrador",
+              "rest": "si está aprobada y aún no enviada. Si no, cancélela y haga una nueva cotización con el cambio.",
+              "see": "Un borrador que puede editar."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "editar cotización",
+            "cotización bloqueada",
+            "no puedo editar una cotización enviada"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/proformas",
+      "purpose": "Pida el pago antes de entregar, con una factura que puede enviar ahora.",
+      "covers": [
+        "sales/proformas/:id",
+        "sales/proformas/:id/edit",
+        "sales/proformas/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "proforma-cannot-change",
+          "symptom": "No puedo cambiar mi factura proforma",
+          "cause": "Una proforma que ya se envió o recibió pagos no se modifica. Una vez que se paga algo, se cancela o se convierte, para que lo pagado no cambie sin que el cliente lo sepa.",
+          "steps": [
+            {
+              "lead": "Abra la proforma",
+              "rest": "y mire su estado y lo que se pagó.",
+              "see": "Su estado y el monto pagado."
+            },
+            {
+              "lead": "Modifíquela",
+              "rest": "si todavía no se ha pagado nada.",
+              "see": "La proforma se puede cambiar otra vez."
+            },
+            {
+              "lead": "Cancélela o conviértala",
+              "rest": "si ya se pagó dinero.",
+              "see": "La proforma aparece como cancelada, o se convierte en la orden o en la factura."
+            }
+          ],
+          "words": [
+            "editar proforma",
+            "proforma bloqueada",
+            "proforma ya pagada"
+          ]
+        },
+        {
+          "key": "proforma-already-asks",
+          "symptom": "Dice que ya hay una proforma que pide pago en esta cotización u orden",
+          "cause": "Solo una proforma a la vez pide pago sobre la misma cotización u orden.",
+          "steps": [
+            {
+              "lead": "Abra la proforma que nombra el mensaje.",
+              "rest": "",
+              "see": "La proforma que ya pide pago."
+            },
+            {
+              "lead": "Cancélela",
+              "rest": "si quiere hacer otra, o úsela tal como está.",
+              "see": "La proforma aparece como cancelada y se puede hacer una nueva."
+            }
+          ],
+          "words": [
+            "proforma duplicada",
+            "no puedo hacer otra proforma"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/orders",
+      "purpose": "Lo que un cliente aceptó comprar, antes de entregarse y facturarse.",
+      "covers": [
+        "sales/orders/:id",
+        "sales/orders/:id/edit",
+        "sales/orders/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-not-for-sale",
+          "symptom": "Un artículo se rechaza por no estar a la venta cuando lo agrego a una orden",
+          "cause": "El artículo se guarda como un tipo de inventario que no está a la venta, como equipo o suministros que se conservan para uso. Una orden de venta solo acepta mercancía cuyo tipo de inventario esté a la venta. El mensaje nombra el artículo y el tipo.",
+          "steps": [
+            {
+              "lead": "Abra Tipos de inventario",
+              "rest": "y busque el tipo que nombra el mensaje.",
+              "see": "Cada tipo, con indicación de si está a la venta."
+            },
+            {
+              "lead": "Elija otro tipo para el artículo,",
+              "rest": "o agregue un tipo propio que esté a la venta. Un tipo integrado no se puede cambiar.",
+              "see": "El artículo queda guardado como un tipo que está a la venta."
+            },
+            {
+              "lead": "Agregue el artículo a la orden otra vez.",
+              "rest": "",
+              "see": "La línea se acepta."
+            }
+          ],
+          "words": [
+            "no se puede agregar a una orden",
+            "artículo no vendible",
+            "no está a la venta, así que no se puede agregar a una orden"
+          ]
+        },
+        {
+          "key": "order-cannot-fulfil",
+          "symptom": "No puedo despachar mi orden de venta",
+          "cause": "Solo una orden confirmada se puede despachar, y un borrador debe enviarse primero a aprobación y ser aprobado.",
+          "steps": [
+            {
+              "lead": "Abra la orden",
+              "rest": "y mire su estado.",
+              "see": "Borrador, en espera de aprobación, aprobada o confirmada."
+            },
+            {
+              "lead": "Envíela a aprobación",
+              "rest": "si es un borrador, y pida al aprobador que la resuelva si queda en espera.",
+              "see": "La orden aparece como aprobada."
+            },
+            {
+              "lead": "Pulse Confirmar,",
+              "rest": "y luego Despachar.",
+              "see": "La orden aparece como despachada."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "orden atascada",
+            "falta el botón despachar",
+            "orden en espera de aprobación"
+          ]
+        },
+        {
+          "key": "order-no-invoice",
+          "symptom": "No puedo facturar mi orden de venta",
+          "cause": "Una orden se factura una vez despachada, y necesita líneas y una ubicación, porque una factura se numera y se contabiliza en un solo lugar. Una orden ya facturada no se factura dos veces.",
+          "steps": [
+            {
+              "lead": "Abra la orden",
+              "rest": "y compruebe que aparece como despachada y tiene líneas.",
+              "see": "Su estado y sus líneas."
+            },
+            {
+              "lead": "Defina la ubicación",
+              "rest": "en la orden si no tiene ninguna.",
+              "see": "La ubicación aparece en la orden."
+            },
+            {
+              "lead": "Pulse Facturar.",
+              "rest": "",
+              "see": "Se abre una factura en borrador con los precios de la orden."
+            }
+          ],
+          "words": [
+            "falta facturar",
+            "orden ya facturada",
+            "sin ubicación en la orden"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/waybills",
+      "purpose": "Las notas de entrega: qué sale, quién lo transporta y si ya llegó.",
+      "covers": [
+        "sales/waybills/:id",
+        "sales/waybills/:id/edit",
+        "sales/waybills/new"
+      ],
+      "questions": [
+        {
+          "key": "waybill-make-and-dispatch",
+          "question": "Haga una guía de remisión para la mercancía que envía",
+          "answer": "Guías de remisión › Nueva guía de remisión: empieza como Borrador. Envíela a aprobación, o Despáchela cuando no se pida aprobación. Al despacharla, su mercancía sale del inventario de la ubicación.",
+          "words": [
+            "nota de entrega",
+            "despacho",
+            "salida de mercancía",
+            "enviar mercancía",
+            "chofer",
+            "entrega",
+            "guía de transporte"
+          ]
+        },
+        {
+          "key": "waybill-follow-delivery",
+          "question": "Siga una entrega y registre que llegó",
+          "answer": "Abra la guía de remisión: Actualizar posición mientras está En camino, Marcar entregada cuando llega y Registrar la recepción cuando la firman de recibido. Nota de entrega (PDF) le da la copia en papel.",
+          "words": [
+            "entregada",
+            "firmada de recibido",
+            "comprobante de entrega",
+            "en camino",
+            "nota de entrega pdf",
+            "recepción de mercancía"
+          ]
+        },
+        {
+          "key": "waybill-disputed-delivery",
+          "question": "Atienda una entrega que el cliente disputa",
+          "answer": "Abra la guía de remisión y pulse Disputar (su estado pasa a En disputa), y pulse Resolver cuando se aclare el problema. Para encontrar una guía de remisión, use Buscar guía de remisión con su número, cliente, orden o chofer.",
+          "words": [
+            "disputa",
+            "mercancía equivocada",
+            "entrega incompleta",
+            "dañado",
+            "reclamo",
+            "buscar guía de remisión",
+            "cancelar guía de remisión"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "waybill-cannot-dispatch",
+          "symptom": "No puedo despachar mi guía de remisión",
+          "cause": "Su Configuración de documentos puede pedir cosas antes de que una guía de remisión salga: su aprobación, la ubicación desde la que sale, su vehículo y chofer, o el transportista. El mensaje indica qué falta.",
+          "steps": [
+            {
+              "lead": "Abra la guía de remisión",
+              "rest": "y lea el mensaje para ver qué falta.",
+              "see": "El mensaje lo indica, por ejemplo el vehículo o el chofer."
+            },
+            {
+              "lead": "Complete lo que falta",
+              "rest": "en la guía de remisión, o envíela a aprobación si eso es lo que se pide.",
+              "see": "La guía de remisión muestra lo que agregó."
+            },
+            {
+              "lead": "Pulse Despachar",
+              "rest": "de nuevo.",
+              "see": "La guía de remisión aparece como en camino."
+            }
+          ],
+          "words": [
+            "la guía de remisión no se despacha",
+            "vehículo y chofer obligatorios",
+            "la guía de remisión necesita aprobación"
+          ]
+        },
+        {
+          "key": "waybill-too-many",
+          "symptom": "Mi guía de remisión dice que supera lo que queda en la orden",
+          "cause": "Su Configuración de documentos puede impedir que entregue más de lo pedido. El mensaje indica el artículo y cuánto queda en la orden de venta.",
+          "steps": [
+            {
+              "lead": "Lea el mensaje",
+              "rest": "para ver el artículo y la cantidad que queda.",
+              "see": "El artículo y lo que queda por entregar."
+            },
+            {
+              "lead": "Baje la cantidad",
+              "rest": "en esa línea de la guía de remisión.",
+              "see": "La cantidad de la línea ya no supera lo pendiente."
+            },
+            {
+              "lead": "Guarde la guía de remisión.",
+              "rest": "",
+              "see": "La guía de remisión queda guardada."
+            }
+          ],
+          "words": [
+            "más de lo pedido",
+            "entrega en exceso",
+            "cantidad superior a la orden"
+          ]
+        },
+        {
+          "key": "waybill-cannot-deliver",
+          "symptom": "No puedo marcar mi guía de remisión como entregada",
+          "cause": "Solo una guía de remisión en camino puede entregarse, y su configuración puede pedir el nombre de quien la recibió.",
+          "steps": [
+            {
+              "lead": "Compruebe que la guía de remisión aparece como en camino.",
+              "rest": "Si no, despáchela primero.",
+              "see": "La guía de remisión aparece como en camino."
+            },
+            {
+              "lead": "Márquela como entregada",
+              "rest": "y escriba quién firmó de recibido.",
+              "see": "La guía de remisión aparece como entregada."
+            }
+          ],
+          "codes": [
+            "STATE_CONFLICT"
+          ],
+          "words": [
+            "falta marcar la guía de remisión como entregada",
+            "quién la recibió"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/invoices",
+      "purpose": "Las facturas que ha enviado a sus clientes, y si ya se pagaron. Los borradores también están aquí; su cliente no puede ver un borrador.",
+      "covers": [
+        "d/:token",
+        "sales/invoices/:id",
+        "sales/invoices/:id/edit",
+        "sales/invoices/new"
+      ],
+      "words": [
+        {
+          "word": "Borrador",
+          "meaning": "Guardada pero no enviada. Su cliente no puede verla y todavía no debe nada."
+        },
+        {
+          "word": "Vencida",
+          "meaning": "Pasó la fecha de vencimiento y aún no está pagada por completo."
+        },
+        {
+          "word": "Pendiente",
+          "meaning": "Lo que queda por pagar de una factura después de los pagos registrados en ella."
+        },
+        {
+          "word": "Sección de pago",
+          "meaning": "En cada factura: lo que vence, lo pagado y lo que queda, cada pago y cada forma en que el cliente puede pagarla."
+        },
+        {
+          "word": "En camino",
+          "meaning": "Un pago iniciado pero aún no liquidado: un pago en proceso, o una solicitud de pago aún no pagada."
+        },
+        {
+          "word": "IVA",
+          "meaning": "Impuesto al valor agregado, que se cobra sobre lo que vende. Pertenece a la autoridad fiscal, no a usted."
+        }
+      ],
+      "numbers": [
+        {
+          "name": "Enviadas",
+          "how": "Facturas enviadas que esperan pago y aún no están atrasadas, y a cuánto suman."
+        },
+        {
+          "name": "Vencidas",
+          "how": "Facturas con la fecha de vencimiento pasada y algo aún pendiente, y lo que se debe en ellas."
+        },
+        {
+          "name": "Pagadas este mes",
+          "how": "Pagos recibidos este mes calendario por las facturas que envió."
+        }
+      ],
+      "questions": [
+        {
+          "key": "send-invoice",
+          "question": "Envíe una factura y cobre",
+          "answer": "Haga la factura y pulse Enviar: el cliente recibe el PDF y un link de pago, y usted ve cuándo la abre y la paga.",
+          "words": [
+            "cobrar al cliente",
+            "factura",
+            "link de pago",
+            "enviar factura por correo",
+            "enviar"
+          ]
+        },
+        {
+          "key": "invoice-payment-section",
+          "question": "Vea qué se pagó de una factura y cómo puede pagar el cliente",
+          "answer": "Abra la factura: su Sección de pago muestra lo que vence, lo pagado y lo que queda, cada recibo y cada forma de pagar (en línea, un link de pago para copiar, sus cuentas bancarias, el número de cuenta propio del cliente), y le permite registrar un pago.",
+          "words": [
+            "estado del pago",
+            "saldo",
+            "monto adeudado",
+            "pago parcial",
+            "link de pago",
+            "copiar link",
+            "cuenta virtual",
+            "número de cuenta",
+            "datos bancarios",
+            "cómo pagar"
+          ]
+        },
+        {
+          "key": "get-paid-after-sending",
+          "question": "Cobre después de enviar una factura desde el celular",
+          "answer": "Después de enviar una factura, la hoja Cobrar ofrece las formas disponibles: Link de pago y QR, Un número de cuenta para este cliente, Datos bancarios o Registrar efectivo o transferencia. Solo aparecen las formas que su negocio haya configurado.",
+          "words": [
+            "cobrar",
+            "link de pago",
+            "código qr",
+            "el cliente paga",
+            "recibir dinero",
+            "después de enviar la factura",
+            "cómo pagar"
+          ]
+        },
+        {
+          "key": "get-paid-share-bank-details",
+          "question": "Comparta sus datos bancarios para que un cliente pague por transferencia",
+          "answer": "En la hoja Cobrar elija Datos bancarios y pulse Compartir para enviar su cuenta al cliente para una transferencia.",
+          "words": [
+            "datos bancarios",
+            "número de cuenta",
+            "enviar cuenta",
+            "transferencia",
+            "compartir"
+          ]
+        },
+        {
+          "key": "get-paid-only-record-open",
+          "question": "Cobrar solo ofrece Registrar efectivo o transferencia",
+          "answer": "Que aparezca Ahora solo se puede registrar un pago significa que aún no hay ninguna forma en línea configurada. Pulse Configurar más formas de cobro. Registrar efectivo o transferencia es para el dinero que ya recibió por esta factura.",
+          "words": [
+            "sin link de pago",
+            "falta el link",
+            "solo registrar",
+            "configurar más formas",
+            "registrar efectivo",
+            "sin qr"
+          ]
+        },
+        {
+          "key": "send-an-invoice",
+          "question": "Envíe una factura",
+          "answer": "Pulse Nueva factura arriba a la derecha.",
+          "steps": [
+            {
+              "lead": "Pulse Nueva factura",
+              "rest": "arriba a la derecha."
+            },
+            {
+              "lead": "Elija un cliente.",
+              "rest": "Se llenan su correo y sus condiciones."
+            },
+            {
+              "lead": "Agregue lo que vendió.",
+              "rest": "El IVA se calcula automáticamente."
+            },
+            {
+              "lead": "Pulse Enviar factura.",
+              "rest": "El cliente recibe un PDF y un link de pago."
+            }
+          ]
+        },
+        {
+          "key": "record-a-payment",
+          "question": "Registre un pago",
+          "answer": "Abra la factura desde la lista.",
+          "steps": [
+            {
+              "lead": "Abra la factura",
+              "rest": "desde la lista."
+            },
+            {
+              "lead": "Pulse Registrar pago.",
+              "rest": "Ingrese el monto y cómo llegó."
+            },
+            {
+              "lead": "Pulse Guardar.",
+              "rest": "Lo pendiente baja; si llega a cero, la factura queda Pagada."
+            }
+          ]
+        },
+        {
+          "key": "get-paid-through-a-payment-link",
+          "question": "Cobre con un link de pago",
+          "answer": "Abra la factura y vaya a su Sección de pago.",
+          "steps": [
+            {
+              "lead": "Abra la factura",
+              "rest": "y vaya a su Sección de pago."
+            },
+            {
+              "lead": "Pulse Obtener link de pago.",
+              "rest": "Queda copiado: péguelo en un mensaje al cliente."
+            },
+            {
+              "lead": "Vigile la sección.",
+              "rest": "Cada pago aparece al llegar, y el saldo baja."
+            }
+          ]
+        },
+        {
+          "key": "remind-a-customer",
+          "question": "Recuerde el pago a un cliente",
+          "answer": "Abra la pestaña Vencidas.",
+          "steps": [
+            {
+              "lead": "Abra la pestaña Vencidas.",
+              "rest": ""
+            },
+            {
+              "lead": "Abra Acciones en la factura",
+              "rest": "y pulse Enviar recordatorio."
+            },
+            {
+              "lead": "Revise el mensaje y envíelo.",
+              "rest": "El recordatorio queda anotado en la factura."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "invoice-not-received",
+          "symptom": "Mi cliente no recibió la factura",
+          "cause": "El cliente recibe el correo solo cuando usted pulsa Enviar factura, y la factura debe estar contabilizada antes. Si el cliente no tiene dirección de correo, no hay adónde enviarla.",
+          "steps": [
+            {
+              "lead": "Abra el cliente",
+              "rest": "y compruebe que tiene una dirección de correo.",
+              "see": "Su correo en la página del cliente."
+            },
+            {
+              "lead": "Abra la factura",
+              "rest": "y compruebe que está contabilizada. Si no lo está, envíela a aprobación y contabilícela.",
+              "see": "La factura aparece como contabilizada."
+            },
+            {
+              "lead": "Pulse Enviar factura.",
+              "rest": "O copie su link de pago y compártalo usted.",
+              "see": "El cliente recibe un PDF y un link de pago."
+            }
+          ],
+          "codes": [
+            "NO_EMAIL_TO_SEND"
+          ],
+          "words": [
+            "el cliente dice que no recibió la factura",
+            "el correo de la factura no llega",
+            "factura no enviada"
+          ]
+        },
+        {
+          "key": "invoice-no-price",
+          "symptom": "Una línea de mi factura no tiene precio",
+          "cause": "Una factura toma el precio de la lista de precios de la ubicación donde se vende, en la moneda de la factura. Si ahí no hay precio, la línea se rechaza y el mensaje nombra el artículo.",
+          "steps": [
+            {
+              "lead": "Abra Listas de precios",
+              "rest": "y abra la lista de precios de esa ubicación.",
+              "see": "Los artículos que incluye, con sus precios."
+            },
+            {
+              "lead": "Agregue el artículo",
+              "rest": "con su precio en la moneda de la factura, y guarde.",
+              "see": "El artículo aparece en la lista con su precio."
+            },
+            {
+              "lead": "Agregue la línea a la factura otra vez.",
+              "rest": "",
+              "see": "La línea muestra su precio."
+            }
+          ],
+          "words": [
+            "falta el precio en la factura",
+            "sin precio en esta ubicación",
+            "definirlo en la lista de precios"
+          ]
+        },
+        {
+          "key": "invoice-not-for-sale",
+          "symptom": "Mi factura dice que un artículo no está a la venta, así que no se puede facturar",
+          "cause": "El artículo se guarda como un tipo de inventario que no está a la venta. Una factura, como una orden, solo acepta mercancía cuyo tipo de inventario esté a la venta.",
+          "steps": [
+            {
+              "lead": "Abra Tipos de inventario",
+              "rest": "y busque el tipo que nombra el mensaje.",
+              "see": "Cada tipo, con indicación de si está a la venta."
+            },
+            {
+              "lead": "Elija para el artículo un tipo que esté a la venta,",
+              "rest": "o agregue uno propio. Un tipo integrado no se puede cambiar.",
+              "see": "El artículo queda guardado como un tipo que está a la venta."
+            },
+            {
+              "lead": "Agregue la línea otra vez.",
+              "rest": "",
+              "see": "La línea se acepta."
+            }
+          ],
+          "words": [
+            "no se puede facturar",
+            "artículo no vendible factura"
+          ]
+        },
+        {
+          "key": "invoice-cannot-change",
+          "symptom": "No puedo cambiar ni borrar mi factura",
+          "cause": "Un borrador se puede editar o borrar. Una vez enviado a aprobación o contabilizado, forma parte de la contabilidad, así que se cancela si no está contabilizado, o se anula si lo está.",
+          "steps": [
+            {
+              "lead": "Abra la factura",
+              "rest": "y mire su estado.",
+              "see": "Borrador, aprobada, contabilizada, con pago parcial o pagada."
+            },
+            {
+              "lead": "Cancélela",
+              "rest": "si no está contabilizada. Anúlela si está contabilizada. Una factura contabilizada con pagos aplicados exige anular primero esos recibos.",
+              "see": "La factura aparece como cancelada o anulada."
+            },
+            {
+              "lead": "Haga una factura nueva",
+              "rest": "con las cifras correctas.",
+              "see": "Un borrador que puede editar."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT",
+            "ALREADY_POSTED"
+          ],
+          "words": [
+            "editar factura contabilizada",
+            "borrar factura",
+            "factura bloqueada"
+          ]
+        },
+        {
+          "key": "invoice-tax-wrong",
+          "symptom": "El impuesto de mi factura no es el que esperaba",
+          "cause": "El impuesto sigue las reglas de impuestos del cliente, del artículo y de la ubicación. Una categoría de impuesto en el artículo, una regla para el cliente o una exención pueden cambiarlo.",
+          "steps": [
+            {
+              "lead": "Abra Impuestos",
+              "rest": "y revise la categoría de impuesto del artículo.",
+              "see": "La categoría y el impuesto que cobra."
+            },
+            {
+              "lead": "Revise las reglas",
+              "rest": "del cliente y de la ubicación, y cualquier exención del cliente.",
+              "see": "La regla que se aplica."
+            },
+            {
+              "lead": "Abra la factura",
+              "rest": "de nuevo y revise el impuesto de la línea.",
+              "see": "El impuesto coincide con la regla."
+            }
+          ],
+          "words": [
+            "iva incorrecto",
+            "impuesto no cobrado",
+            "monto de impuesto distinto"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/recurring-invoices",
+      "purpose": "Facturas que se repiten según un calendario, por ejemplo cada mes.",
+      "covers": [
+        "sales/recurring-invoices/:id",
+        "sales/recurring-invoices/:id/edit",
+        "sales/recurring-invoices/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "recurring-not-raising",
+          "symptom": "Mi factura recurrente no generó una factura",
+          "cause": "Una factura recurrente genera facturas solo cuando está aprobada, y una pausada se detiene hasta que la reanude. Donde una política de aprobación la cubre, espera a un aprobador.",
+          "steps": [
+            {
+              "lead": "Abra la factura recurrente",
+              "rest": "y mire su estado.",
+              "see": "Espera aprobación, activa o pausada."
+            },
+            {
+              "lead": "Pida al aprobador que la resuelva,",
+              "rest": "o reanúdela si estaba pausada.",
+              "see": "Aparece como activa, con su próxima fecha."
+            },
+            {
+              "lead": "Revise su próxima fecha",
+              "rest": "con el calendario.",
+              "see": "La factura se genera en esa fecha."
+            }
+          ],
+          "words": [
+            "factura recurrente pausada",
+            "no se genera",
+            "falta la factura mensual"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "purpose": "Dinero recibido de los clientes: aplicado a sus facturas, o guardado como saldo a favor.",
+      "covers": [
+        "sales/receipts/:id",
+        "sales/receipts/new"
+      ],
+      "questions": [
+        {
+          "key": "record-payment",
+          "question": "Registre un pago que hizo un cliente",
+          "answer": "Abra Vender › Ventas › Recibos, elija quién pagó y la factura correspondiente; los pagos parciales están permitidos y la factura muestra lo que aún se debe.",
+          "words": [
+            "recibo",
+            "pagado",
+            "pago",
+            "pago parcial",
+            "transferencia recibida"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receipt-more-than-owed",
+          "symptom": "Mi recibo dice que es más de lo que se debe",
+          "cause": "Un recibo nunca aplica más de lo que ingresó, ni más de lo que aún se debe en una factura. Solo las facturas contabilizadas y sin pagar aceptan pagos.",
+          "steps": [
+            {
+              "lead": "Abra la factura",
+              "rest": "y lea lo que aún se debe.",
+              "see": "El monto que aún se debe."
+            },
+            {
+              "lead": "Registre el pago",
+              "rest": "por ese monto o menos.",
+              "see": "El pago queda guardado."
+            },
+            {
+              "lead": "Guarde el resto como saldo a favor",
+              "rest": "en la cuenta del cliente si su configuración lo permite.",
+              "see": "El resto aparece como saldo a favor del cliente."
+            }
+          ],
+          "words": [
+            "la asignación excede",
+            "pago en exceso",
+            "recibo demasiado grande"
+          ]
+        },
+        {
+          "key": "receipt-cannot-void",
+          "symptom": "No puedo cancelar un recibo que ingresé por error",
+          "cause": "Solo se borra un recibo en borrador. Un recibo contabilizado se anula. Si parte de él se reembolsó, se conserva tal como está, y usted registra lo que está mal con una nota de crédito.",
+          "steps": [
+            {
+              "lead": "Abra el recibo",
+              "rest": "y mire su estado.",
+              "see": "Borrador o contabilizado."
+            },
+            {
+              "lead": "Anúlelo",
+              "rest": "si está contabilizado y no se reembolsó nada.",
+              "see": "El recibo aparece como anulado."
+            },
+            {
+              "lead": "Use una nota de crédito",
+              "rest": "si parte de él se reembolsó.",
+              "see": "La nota de crédito registra la corrección."
+            }
+          ],
+          "words": [
+            "anular recibo",
+            "borrar recibo",
+            "pago equivocado registrado"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/refunds",
+      "purpose": "Dinero que devuelve a un cliente, con el motivo.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "refund-over-limit",
+          "symptom": "Mi reembolso se rechaza por superar el límite",
+          "cause": "Su Configuración de documentos, en Reembolsos a clientes, puede fijar el máximo de un reembolso hecho a mano, y puede pedir un motivo en cada uno.",
+          "steps": [
+            {
+              "lead": "Abra Configuración de documentos",
+              "rest": "y mire Reembolsos a clientes.",
+              "see": "El máximo de un reembolso a mano, y si se pide un motivo."
+            },
+            {
+              "lead": "Indique el motivo",
+              "rest": "en el reembolso si se pide uno.",
+              "see": "El motivo aparece en el reembolso."
+            },
+            {
+              "lead": "Baje el monto,",
+              "rest": "o pida a alguien que pueda cambiar el límite en Configuración de documentos.",
+              "see": "El reembolso queda contabilizado."
+            }
+          ],
+          "words": [
+            "máximo de reembolso",
+            "monto del reembolso demasiado grande",
+            "decir por qué se devuelve el dinero al cliente"
+          ]
+        },
+        {
+          "key": "refund-no-credit",
+          "symptom": "No puedo elegir un saldo a favor para reembolsar",
+          "cause": "Solo se devuelve el saldo a favor de un recibo contabilizado o de una nota de crédito contabilizada, y debe ser del propio cliente. Un saldo a favor ya usado en facturas no tiene nada que devolver.",
+          "steps": [
+            {
+              "lead": "Abra el cliente",
+              "rest": "y mire sus recibos y notas de crédito.",
+              "see": "Lo que a cada uno le queda como saldo a favor."
+            },
+            {
+              "lead": "Contabilice el recibo o la nota de crédito",
+              "rest": "si todavía es borrador.",
+              "see": "Aparece como contabilizado."
+            },
+            {
+              "lead": "Haga el reembolso otra vez.",
+              "rest": "",
+              "see": "El saldo a favor aparece en la lista para elegirlo."
+            }
+          ],
+          "words": [
+            "sin saldo a favor para reembolsar",
+            "falta el saldo a favor del reembolso",
+            "nota de crédito no contabilizada"
+          ]
+        },
+        {
+          "key": "refund-no-account",
+          "symptom": "Dice que la cuenta no tiene cuenta contable",
+          "cause": "El reembolso se paga desde una cuenta, y la contabilidad necesita que esa cuenta esté configurada con una cuenta contable.",
+          "steps": [
+            {
+              "lead": "Elija otra cuenta activa",
+              "rest": "desde la cual pagar el reembolso.",
+              "see": "Se acepta la cuenta."
+            },
+            {
+              "lead": "Abra Finanzas",
+              "rest": "y configure la cuenta contable de la cuenta si quiere usar esta.",
+              "see": "La cuenta muestra su cuenta contable."
+            }
+          ],
+          "words": [
+            "falta la cuenta del reembolso",
+            "elegir una cuenta activa"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards",
+      "purpose": "Lo que las tarjetas aún guardan es lo que la tienda debe.",
+      "covers": [
+        "sales/gift-cards/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-cannot-spend",
+          "symptom": "Se rechaza una tarjeta de regalo cuando recibo el pago",
+          "cause": "Una tarjeta no se puede gastar si está bloqueada, caducó, tiene menos que el monto de la venta o está en una moneda distinta de la de la venta. El mensaje indica cuál es el caso.",
+          "steps": [
+            {
+              "lead": "Abra la tarjeta",
+              "rest": "y revise su estado, su caducidad y su saldo.",
+              "see": "Activa, bloqueada o caducada, con lo que guarda."
+            },
+            {
+              "lead": "Desbloquéela",
+              "rest": "si se bloqueó por error, o cobre el resto del pago de otra manera.",
+              "see": "La tarjeta aparece como activa."
+            },
+            {
+              "lead": "Cobre el pago otra vez.",
+              "rest": "",
+              "see": "La venta acepta la tarjeta."
+            }
+          ],
+          "words": [
+            "tarjeta de regalo rechazada",
+            "tarjeta de regalo bloqueada",
+            "tarjeta caducada en la caja"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/gift-cards/expired",
+      "purpose": "Saldos de tarjetas de regalo que se quedaron sin tiempo, y qué hacer con ellos.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "gift-card-expired-balance",
+          "symptom": "Un cliente dice que su tarjeta de regalo se quedó sin tiempo",
+          "cause": "Una tarjeta no se puede gastar después de su fecha de caducidad. Su saldo pasa a la lista de vencidas, y una nueva fecha de caducidad debe ser de mañana en adelante para que la tarjeta se pueda gastar otra vez.",
+          "steps": [
+            {
+              "lead": "Busque la tarjeta",
+              "rest": "en la lista de vencidas.",
+              "see": "Su saldo y cuándo caducó."
+            },
+            {
+              "lead": "Dele una nueva fecha de caducidad",
+              "rest": "de mañana en adelante, si decide respetarla.",
+              "see": "La tarjeta se puede gastar otra vez."
+            }
+          ],
+          "words": [
+            "tarjeta de regalo caducada",
+            "ampliar tarjeta de regalo",
+            "saldos no usados de tarjetas de regalo"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/channels",
+      "purpose": "Los lugares donde vende (una tienda, una caja o un marketplace), cuyas órdenes llegan como órdenes de venta.",
+      "covers": [
+        "sales/channels/:id"
+      ],
+      "questions": [
+        {
+          "key": "shop-start-online-store",
+          "question": "Abra una tienda en línea desde su celular",
+          "answer": "Tienda en línea › Iniciar su tienda en línea: seis pasos cortos (Nombre y dirección, Aspecto, Páginas, Productos, Formas de pago y Entrega). Puede parar y volver después. Necesita conexión.",
+          "words": [
+            "tienda en línea",
+            "comercio electrónico",
+            "sitio web",
+            "vender en línea",
+            "tienda web",
+            "escaparate",
+            "canal"
+          ]
+        },
+        {
+          "key": "shop-go-live",
+          "question": "Publique su tienda en línea, o póngala en pausa",
+          "answer": "Tienda en línea › Publicar, cuando la lista de verificación diga Todo está listo. Su estado puede ser Borrador, Publicada o En pausa; Pausar y Reanudar la apagan y la vuelven a encender.",
+          "words": [
+            "publicar",
+            "publicar tienda",
+            "pausar tienda",
+            "tienda cerrada",
+            "lanzar",
+            "no conectada",
+            "reconectar"
+          ]
+        },
+        {
+          "key": "shop-payment-and-delivery",
+          "question": "Elija cómo pagan los compradores y cómo reciben su mercancía",
+          "answer": "En la configuración de la tienda, Formas de pago de los clientes le permite activar cada forma: al finalizar la compra, por transferencia, contra entrega o a cuenta. Una tarjeta necesita un proveedor de pago que funcione con su moneda. La entrega es Los clientes recogen o Un precio fijo.",
+          "words": [
+            "finalizar compra",
+            "pago con tarjeta",
+            "pago contra entrega",
+            "recoger",
+            "precio de envío",
+            "tarifa fija",
+            "costo de entrega"
+          ]
+        },
+        {
+          "key": "till-kind",
+          "question": "Convierta una caja en mostrador de tienda o en caja de restaurante",
+          "answer": "Cada caja indica qué es. Un mostrador de tienda vende, cobra y lleva su turno; una caja de restaurante también tiene salón, cuentas abiertas, cocina y menús. En el canal de la caja, abra Cajas: la columna Tipo muestra cada una. Para cambiarla, abra las Acciones de la caja y elija Convertir en mostrador de tienda o Convertir en caja de restaurante; la caja lo toma en un minuto. Una caja nueva toma el tipo que usted elija al registrarla o, si se deja en Según su ubicación, será de restaurante donde la ubicación atiende mesas y mostrador de tienda en las demás. Cambiarlo requiere el permiso para elegir el tipo de una caja.",
+          "words": [
+            "tipo de caja",
+            "mostrador de tienda",
+            "caja de restaurante",
+            "mesas en la caja",
+            "salón en la caja",
+            "cocina en la caja",
+            "clase de caja",
+            "caja minorista"
+          ]
+        },
+        {
+          "key": "till-calculator",
+          "question": "Use la calculadora en la caja",
+          "answer": "En la pantalla de venta, toque Calculadora, o pulse F9 en un teclado. Haga la cuenta; las últimas cuentas se ven encima. Luego toque Usar como cantidad para poner el resultado en la línea elegida, Usar como precio para fijar su precio o, en la pantalla de pago, Usar como efectivo recibido. Un precio fijado así queda sujeto a sus propios límites: por debajo del precio de lista cuenta como descuento, y por encima de su límite un supervisor ingresa su PIN. Si no tiene permiso para cambiar precios, no se ofrece Usar como precio. Funciona sin conexión. Esc o F9 la cierran.",
+          "words": [
+            "calculadora",
+            "calc",
+            "calcular",
+            "suma",
+            "multiplicar",
+            "cantidad",
+            "precio por peso",
+            "efectivo recibido",
+            "F9"
+          ]
+        },
+        {
+          "key": "till-saved-sales",
+          "question": "Guarde una venta y atienda al siguiente cliente",
+          "answer": "En la pantalla de venta, toque Guardar venta. La venta se conserva como Venta 1, Venta 2 y así sucesivamente, con el nombre del cliente cuando lo tiene, y empieza una venta nueva. Todas las cajas de la misma ubicación la ven: abra Ventas guardadas en el menú, donde las ventas de su caja aparecen primero y las demás bajo En otras cajas de aquí. Toque Retomar para continuarla, en esta caja o en otra de la ubicación; cuando una caja la retoma, desaparece de todas las listas, y a una caja que lo intente después se le indica qué caja la tiene. Descartar elimina una venta guardada. Guardar, y retomar las ventas de su propia caja, funcionan sin conexión; muestran Aún sin enviar hasta que la caja vuelva a estar en línea. Retomar la venta de otra caja necesita conexión.",
+          "words": [
+            "guardar venta",
+            "en espera",
+            "venta en espera",
+            "estacionar",
+            "venta pausada",
+            "retomar",
+            "recoger venta",
+            "siguiente cliente",
+            "otra caja",
+            "ventas guardadas"
+          ]
+        },
+        {
+          "key": "till-scale",
+          "question": "Pese un artículo en la caja con una báscula",
+          "answer": "Elija la báscula una sola vez en Dispositivos (caja de computadora o Android) o en Configuración, Báscula (caja web). Luego agregue un artículo que se vende por peso, tocándolo o escaneándolo: la caja lee la báscula y pone el peso en la venta. Solo se usa un peso estable. Si el plato aún se mueve, la caja dice El peso aún se mueve, no agrega nada, y usted lo intenta de nuevo un momento después. Si no hay báscula elegida, o para un artículo que se vende en litros o metros, la caja le pide que escriba el peso.",
+          "words": [
+            "báscula",
+            "pesar",
+            "peso",
+            "pesaje",
+            "se vende por peso",
+            "kilogramos",
+            "kg",
+            "plato",
+            "aún se mueve",
+            "escribir el peso"
+          ]
+        },
+        {
+          "key": "till-scale-connect",
+          "question": "Conecte una báscula a la caja",
+          "answer": "Conecte la báscula a la caja con su cable serial o USB. En una computadora o en una caja Android, abra Dispositivos, Báscula, elija la marca de su báscula (Mettler-Toledo, CAS, Toledo o Dibal), escriba el puerto (por ejemplo /dev/ttyUSB0 o COM3 en una computadora, usb en Android) y elija la velocidad a la que está configurada la báscula, normalmente 9600. Pulse Leer la báscula: muestra el peso, o dice por qué no puede. En la caja web, abra Configuración, Báscula, elija la marca, Elegir un puerto y permítalo en el navegador (Chrome o Edge). Báscula de prueba lee un peso estable de 0.500 kg sin cable, para practicar.",
+          "words": [
+            "conectar báscula",
+            "serial",
+            "usb",
+            "puerto",
+            "COM",
+            "baudios",
+            "velocidad",
+            "Mettler",
+            "CAS",
+            "Toledo",
+            "Dibal",
+            "leer la báscula",
+            "báscula de prueba"
+          ]
+        },
+        {
+          "key": "till-weighed-labels",
+          "question": "Venda con etiquetas de precio y peso",
+          "answer": "Las etiquetas que imprime una báscula de tienda para productos a granel llevan el artículo y el peso, o el precio, en su código de barras (13 dígitos que empiezan con 20 a 29). Escanee una y la caja pone el artículo en la venta con ese peso, o con la cantidad que ese precio compra al precio del artículo. El artículo se encuentra por su código de barras o SKU. Una etiqueta de un artículo que no se vende por peso se rechaza. Para cambiar el formato que siguen las etiquetas, abra Dispositivos, Báscula, Etiquetas con peso, y escriba el tipo, el número de dígitos del artículo, de dígitos del valor y de decimales, y el primer y el último prefijo; apagado desactiva la lectura de etiquetas.",
+          "words": [
+            "etiqueta con peso",
+            "etiqueta de precio",
+            "código de barras de peso",
+            "etiqueta de báscula",
+            "prefijo 20",
+            "código de barras interno",
+            "EAN-13",
+            "productos a granel",
+            "charcutería",
+            "carnicería",
+            "mercado"
+          ]
+        },
+        {
+          "key": "till-card-terminal-network",
+          "question": "Conecte un lector de tarjetas a la caja por la red",
+          "answer": "Abra Dispositivos, Terminal de tarjeta y elija Terminal de red: nexo Retailer, o Terminal de red: ZVT, el protocolo que usa su equipo (su proveedor de tarjetas se lo dice, y puede que deba activar la conexión con la caja registradora). Escriba la dirección del equipo, por ejemplo 192.168.1.60, y, para el primer tipo, su id de terminal. Para ZVT, escriba la contraseña del equipo una sola vez; se guarda en el almacén seguro del dispositivo y nunca se muestra. La línea de estado indica si el equipo responde. Un Terminal de prueba de cada tipo le permite practicar: un monto que termina en .01 se rechaza y uno que termina en .02 no recibe respuesta.",
+          "words": [
+            "lector de tarjetas",
+            "terminal de tarjeta",
+            "terminal pos",
+            "nexo",
+            "ZVT",
+            "red",
+            "dirección",
+            "ip",
+            "contraseña",
+            "conectar",
+            "terminal de práctica"
+          ]
+        },
+        {
+          "key": "till-card-terminal-says-no",
+          "question": "El lector de tarjetas rechaza, cancela o no responde",
+          "answer": "La caja muestra las palabras del propio equipo cuando las dio, por ejemplo Rechazada por el emisor. Un pago rechazado o cancelado no agrega nada a la venta: cobre de otra manera o inténtelo de nuevo. Si el equipo no responde a tiempo, la caja le pide al equipo que se detenga y lo indica: compruebe que está encendido, en la misma red y en la dirección que figura en Dispositivos, y luego pulse Revisar los dispositivos. Un pago que el equipo aprobó pero del que la caja no se enteró debe comprobarse en el propio reporte del equipo antes de volver a cobrarlo.",
+          "words": [
+            "rechazado",
+            "cancelado",
+            "sin respuesta",
+            "tiempo agotado",
+            "lector de tarjetas sin conexión",
+            "denegado",
+            "mensaje del terminal",
+            "intentar de nuevo"
+          ]
+        },
+        {
+          "key": "till-label-printer",
+          "question": "Imprima etiquetas de precio y de estante",
+          "answer": "Abra Dispositivos, Impresora de etiquetas, elija Impresora de etiquetas en red (ZPL), el tipo que usan las impresoras Zebra, escriba su dirección (por ejemplo 192.168.1.70; se usa el puerto 9100) y el tamaño de sus etiquetas en milímetros, por ejemplo 50x30. Pulse Imprimir una etiqueta de prueba. Las etiquetas de estante muestran el nombre, el precio en grande y el precio por unidad; las etiquetas de precio muestran el nombre y el precio; las etiquetas con peso muestran el peso, el precio por kilogramo, el total y un código de barras que la caja puede volver a leer en el mostrador. La línea de estado le avisa cuando la impresora se queda sin etiquetas, está en pausa o está abierta.",
+          "words": [
+            "impresora de etiquetas",
+            "etiqueta de estante",
+            "etiqueta de precio",
+            "Zebra",
+            "ZPL",
+            "etiquetas",
+            "etiqueta con código de barras",
+            "9100",
+            "tamaño de etiqueta"
+          ]
+        },
+        {
+          "key": "till-customer-display",
+          "question": "Muestre la venta al cliente en una segunda pantalla",
+          "answer": "En la caja web abra Configuración, Pantalla del cliente, Abrir la pantalla del cliente, y arrastre la ventana nueva a la pantalla del cliente. Muestra cada artículo al agregarlo, el total y el cambio tras un pago en efectivo, y Bienvenido cuando no hay una venta abierta. En una caja Android con segunda pantalla se muestra sola; Dispositivos, Pantalla del cliente tiene una venta de prueba. Si el navegador bloquea la ventana, permita las ventanas emergentes en la página de la caja.",
+          "words": [
+            "pantalla del cliente",
+            "segunda pantalla",
+            "pantalla de cliente",
+            "de cara al cliente",
+            "cambio",
+            "total en pantalla",
+            "ventana emergente"
+          ]
+        },
+        {
+          "key": "till-web-devices",
+          "question": "Use una báscula, una impresora de recibos y un cajón de dinero en la caja web",
+          "answer": "La caja web usa el acceso propio del navegador a los dispositivos, en Chrome o Edge con una conexión segura. En Configuración elija la impresora de recibos (USB, o serial y serial Bluetooth) y el puerto de la báscula: el navegador le pide una vez que permita cada uno. El cajón de dinero se abre a través de la impresora de recibos. Si un navegador no puede hacerlo, Configuración lo dice en una línea: use Chrome o Edge, o imprima con el cuadro de impresión y escriba los pesos a mano. Un lector de tarjetas en la red necesita la computadora o la caja Android.",
+          "words": [
+            "caja web",
+            "navegador",
+            "Chrome",
+            "Edge",
+            "serial web",
+            "impresora usb",
+            "cajón de dinero",
+            "permitir",
+            "permiso"
+          ]
+        },
+        {
+          "key": "till-sale-discount",
+          "question": "Dé un descuento a toda la venta",
+          "answer": "En la pantalla de venta, toque Descuento a la venta. Elija Porcentaje o Monto, ingréselo, indique el motivo en Motivo y toque Aplicar. La caja reparte el descuento entre las líneas, en proporción a lo que suma cada una tras su propio descuento, de modo que cada línea y el recibo muestran su parte. Su límite sigue vigente: el descuento de la venta en conjunto y el de cada línea se comparan con lo máximo que puede dar, y por encima de él un supervisor ingresa su PIN. Para cambiarlo, toque Cambiar el descuento; Quitar descuento devuelve a cada línea su propio descuento. Una venta guardada conserva su descuento.",
+          "words": [
+            "descuento",
+            "toda la venta",
+            "descuento de venta",
+            "porcentaje de descuento",
+            "rebaja en dinero",
+            "reducir el total",
+            "descuento de personal"
+          ]
+        },
+        {
+          "key": "till-gift-receipt",
+          "question": "Imprima un recibo de regalo",
+          "answer": "Después de una venta, toque Imprimir recibo de regalo. Enumera los artículos, las cantidades, el número de recibo y la fecha, y omite todos los precios, el total y los pagos, para que el cliente pueda entregarlo junto con el regalo. La misma opción aparece al enviar el recibo.",
+          "words": [
+            "recibo de regalo",
+            "sin precios",
+            "obsequio",
+            "regalo"
+          ]
+        },
+        {
+          "key": "till-send-receipt",
+          "question": "Envíe el recibo por correo, aplicación de mensajería o mensaje de texto",
+          "answer": "Después de una venta, toque Enviar recibo. Elija correo, aplicación de mensajería o mensaje de texto; el correo o el celular del cliente se llena si la venta tiene cliente, o escríbalo. Active Recibo de regalo para enviar la copia sin precios y toque Enviar. Muestra Enviado cuando va en camino. Sin conexión, o antes de que la venta haya llegado a Clafina, muestra Se enviará al haber conexión y sale solo en cuanto puede.",
+          "words": [
+            "enviar recibo",
+            "recibo por correo",
+            "recibo por sms",
+            "recibo por mensaje de texto",
+            "recibo electrónico",
+            "recibo digital",
+            "recibo por aplicación de mensajería"
+          ]
+        },
+        {
+          "key": "till-open-price",
+          "question": "Venda un artículo cuyo precio escribe en la caja",
+          "answer": "Algunos artículos no tienen precio fijo, como un pastel a medida o una reparación. Márquelos como Precio escrito en la caja en el producto (vea Agregar un artículo para vender). Cuando agrega uno en la caja, esta pregunta ¿Cuál es el precio?: ingréselo y el artículo entra en la venta con ese precio. Un precio de cero se rechaza. Es el precio propio del artículo, no un cambio de precio, así que no hace falta un supervisor, y la línea se puede cambiar después desde Editar.",
+          "words": [
+            "precio abierto",
+            "sin precio",
+            "precio del día",
+            "precio personalizado",
+            "ingresar precio",
+            "precio variable"
+          ]
+        },
+        {
+          "key": "till-age-check",
+          "question": "Compruebe la edad de un cliente para un artículo",
+          "answer": "Un artículo con una Edad mínima en su producto pregunta ¿El cliente tiene 18 años o más? (o la edad que corresponda) al agregarlo. Toque Documento visto cuando haya comprobado su documento, o Fecha de nacimiento para ingresarla como día, mes y año; la caja calcula la edad y rechaza el artículo cuando el cliente es demasiado joven. No tiene la edad quita el artículo de la venta. Se le pregunta una vez por venta: un artículo posterior con la misma edad o menor queda cubierto. La venta registra que se comprobó la edad, cómo y quién lo hizo; una fecha de nacimiento nunca se guarda ni se envía.",
+          "words": [
+            "comprobación de edad",
+            "edad",
+            "documento de identidad",
+            "prueba de edad",
+            "alcohol",
+            "tabaco",
+            "mayor de 18",
+            "edad mínima",
+            "pedir identificación"
+          ]
+        },
+        {
+          "key": "till-ask-for-it",
+          "question": "Pida un artículo que la caja no puede vender",
+          "answer": "Cuando un artículo muestra Sin inventario o Sin precio bajo su nombre, toque Pedirlo. La caja nombra la ubicación que lo tiene y le pide inventario, o pide un precio, para su ubicación: toque Enviar. La caja muestra el número de la transferencia o de la solicitud de precio, y el artículo pasa a poder venderse en todas las cajas de la ubicación en cuanto llega el inventario o el precio. Si usted puede hacer que los artículos se vendan aquí, la hoja también muestra Vender esto aquí: indica de dónde viene el inventario y el precio, y luego Hacerlo vendible aquí, o Enviar a aprobación cuando un gerente debe estar de acuerdo. Pedirlo requiere conexión.",
+          "words": [
+            "pedirlo",
+            "sin inventario",
+            "sin precio",
+            "agotado",
+            "otra ubicación",
+            "transferencia",
+            "solicitud de precio",
+            "vender esto aquí",
+            "hacerlo vendible"
+          ]
+        },
+        {
+          "key": "till-exchange",
+          "question": "Cambie artículos en la caja",
+          "answer": "En la pantalla Devoluciones busque la venta por su número de recibo, marque lo que vuelve y toque Cambiar. Los artículos devueltos aparecen arriba de la venta como líneas Devueltas con un monto negativo. Agregue los artículos nuevos. El total muestra Diferencia: si el cliente debe dinero, lo paga como de costumbre; si se le debe dinero, la caja se lo devuelve de la misma forma en que se pagó la venta; y si no hay nada, toque Completar. Un solo recibo titulado Cambio muestra las dos partes. Un cambio funciona sin conexión cuando la venta está en la copia propia de la caja.",
+          "words": [
+            "cambio de artículo",
+            "canje",
+            "devolver y vender",
+            "devuelto",
+            "diferencia",
+            "saldo por cambio"
+          ]
+        },
+        {
+          "key": "till-return-without-receipt",
+          "question": "Reciba una devolución sin recibo",
+          "answer": "En la pantalla Devoluciones toque Sin recibo (solo aparece cuando su ubicación lo permite). Busque o escanee cada artículo, indique la cantidad y el precio: empieza en el precio de hoy y se puede bajar, pero no subir. Indique un motivo. El dinero vuelve como saldo a favor a un cliente que usted elija, o a una tarjeta de regalo, nueva o existente, y en efectivo solo cuando su ubicación lo permite. Un cajero que no puede hacer esto, o un monto superior al límite de la ubicación, pide el PIN de un supervisor.",
+          "words": [
+            "sin recibo",
+            "devolución sin recibo",
+            "recibo perdido",
+            "saldo a favor",
+            "tarjeta de regalo",
+            "motivo"
+          ]
+        },
+        {
+          "key": "till-quick-keys",
+          "question": "Use teclas rápidas en la caja",
+          "answer": "Cuando el cuadro de búsqueda está vacío, la pantalla de venta muestra las páginas de teclas rápidas de su ubicación: una pestaña por página y un botón de color por artículo. Toque un botón para agregar el artículo exactamente como al tocar su tarjeta. Si su ubicación no tiene páginas de teclas rápidas, los favoritos aparecen como antes. Un artículo que ya no está en el catálogo de la caja se omite. En una caja de restaurante, el menú muestra las mismas páginas encima de sus secciones, solo con las teclas cuyo artículo es un plato de ese menú; tocar una pide el plato, y un plato con opciones sigue preguntándolas.",
+          "words": [
+            "teclas rápidas",
+            "botones",
+            "páginas",
+            "pestañas",
+            "favoritos",
+            "colores"
+          ]
+        },
+        {
+          "key": "till-coupons",
+          "question": "Agregue un cupón a una venta",
+          "answer": "En la venta toque Agregar cupón, luego escriba o escanee el código y toque Aplicar. Si el código se aplica, la venta muestra una fila Cupón con su monto y cada línea lleva su parte; si no, la hoja dice por qué, por ejemplo que el cupón caducó o ya se agotó. Toque Quitar cupón para retirarlo. Hay un cupón por venta. Un cupón necesita conexión: sin conexión el botón dice Los cupones necesitan conexión. La parte de un cupón no cuenta contra su límite de descuento. Una venta guardada conserva su cupón y lo vuelve a comprobar al abrirla.",
+          "words": [
+            "cupón",
+            "código promocional",
+            "código de descuento",
+            "quitar cupón",
+            "agotado",
+            "caducado"
+          ]
+        },
+        {
+          "key": "till-layby",
+          "question": "Ponga mercancía en apartado en la caja",
+          "answer": "Donde su negocio tiene apartados activados, una venta con cliente y sin pago todavía tiene un botón Apartado junto a Cobrar. Tóquelo, revise la fecha de vencimiento, defina el anticipo (no puede ser menor que su mínimo, y un anticipo que paga todo es una venta) y luego reciba el anticipo como cualquier pago. La mercancía se aparta para que nadie más pueda venderla, y el recibo titulado Apartado muestra el número, lo que se pagó y lo que falta. Las tarjetas de regalo, los artículos con precio abierto, los artículos bajo pedido y los servicios no pueden ir en apartado. Funciona sin conexión: la caja envía el apartado cuando vuelve a estar en línea, y el ERP aparta entonces la mercancía.",
+          "words": [
+            "apartado",
+            "apartado de mercancía",
+            "mercancía separada",
+            "anticipo",
+            "apartar",
+            "pagar en partes",
+            "reservar mercancía"
+          ]
+        },
+        {
+          "key": "till-layby-pay",
+          "question": "Reciba un pago de un apartado o entregue la mercancía",
+          "answer": "Abra Más, luego Apartados, y busque al cliente por nombre o el apartado por su número (LB, el código de la caja y un número). Toque Pagar, escriba un monto de hasta lo que falta y cóbrelo en la pantalla de pago; el recibo se titula Pago de apartado. Cuando ya no falta nada, toque Entregar: la caja hace la venta de esa mercancía, pagada con el apartado, e imprime un recibo titulado Apartado retirado. La mercancía sale del inventario en la entrega, no antes. Un apartado conocido puede recibir un pago sin conexión.",
+          "words": [
+            "pago de apartado",
+            "cuota",
+            "pagar el resto",
+            "entregar",
+            "retirar mercancía",
+            "recoger mercancía"
+          ]
+        },
+        {
+          "key": "till-layby-cancel",
+          "question": "Cancele un apartado",
+          "answer": "Abra el apartado en Más, luego Apartados, y toque Cancelar. Un supervisor escribe su PIN. La caja muestra lo que se pagó, el cargo por cancelación que su negocio se queda y lo que se devuelve al cliente y cómo: como saldo a favor, o de la misma forma en que se hizo cada pago, según lo haya configurado su negocio. La mercancía vuelve al estante y el recibo se titula Apartado cancelado. Un gerente también puede cancelar desde Ventas, luego Apartados.",
+          "words": [
+            "cancelar apartado",
+            "cargo por cancelación",
+            "reembolsar apartado",
+            "el cliente cambió de opinión"
+          ]
+        },
+        {
+          "key": "till-layby-setup",
+          "question": "Configure los apartados de una caja",
+          "answer": "Abra Canales de venta, elija el canal, luego su configuración de Punto de venta, y active Apartado. Defina el anticipo mínimo como porcentaje, el apartado más largo en días, el cargo por cancelación como porcentaje de lo pagado, si el dinero vuelve como saldo a favor o de la forma en que llegó, y cuántos días antes del vencimiento se avisa al cliente (por correo o por la aplicación de mensajería, una sola vez). El límite Iniciar apartados de cada cajero decide quién puede iniciar uno. Los gerentes ven todos los apartados en Ventas, luego Apartados, donde pueden cancelar uno o mover su fecha de vencimiento.",
+          "words": [
+            "configuración de apartados",
+            "activar apartado",
+            "porcentaje de anticipo",
+            "recordatorio",
+            "límites de apartados"
+          ]
+        },
+        {
+          "key": "till-layby-credit",
+          "question": "Por qué el dinero del apartado de un cliente no es saldo a favor",
+          "answer": "El dinero que un cliente pagó para un apartado se guarda para ese apartado. En la página del cliente aparece como Crédito de apartado, aparte del Saldo a favor, y la caja no puede gastarlo en otras ventas. Cuando se entrega la mercancía, la paga. Cuando el apartado se cancela o pasa de su fecha de vencimiento, lo que queda después del cargo se convierte en saldo a favor normal, o vuelve de la forma en que llegó.",
+          "words": [
+            "crédito de apartado",
+            "dinero reservado",
+            "saldo a favor",
+            "anticipo del cliente"
+          ]
+        },
+        {
+          "key": "till-offers",
+          "question": "Cómo funcionan las ofertas automáticas en la caja",
+          "answer": "Las ofertas que su negocio configura, como un porcentaje de descuento, compre algunos y lleve más gratis o más baratos, un paquete a un solo precio, o gaste un monto y ahorre, se aplican solas en la caja cuando la venta cumple las condiciones, sin código que escribir. Cada línea que toca una oferta muestra Oferta y su monto debajo, y los totales muestran una fila por cada oferta con su nombre. Una oferta rige solo en sus días y horas y entre sus fechas, según el reloj de la propia caja, y funciona sin conexión. El descuento propio de un cajero, un precio cambiado o un precio abierto deja esa línea fuera de las ofertas. La parte de una oferta no cuenta contra su límite de descuento, y un cupón se aplica solo a las líneas que ninguna oferta ha tocado. El ERP vuelve a calcular cada oferta cuando se envía la venta.",
+          "words": [
+            "oferta",
+            "descuento automático",
+            "2x1",
+            "paquete",
+            "happy hour",
+            "gaste y ahorre"
+          ]
+        },
+        {
+          "key": "till-who-served",
+          "question": "Indique quién atendió a un cliente",
+          "answer": "Donde su ubicación lo pide, la venta tiene un botón ¿Quién atendió? encima de Guardar venta. Tóquelo y elija a la persona; la caja recuerda su elección para la venta siguiente. Cuando otra persona atendió un artículo, toque Editar en esa línea, luego Lo atendió otra persona, y elíjala; Igual que la venta lo deshace. Si su ubicación exige un nombre, Cobrar dice Elija quién atendió hasta que cada artículo tenga a alguien. Quién atendió es la base con la que se calcula la comisión.",
+          "words": [
+            "quién atendió",
+            "atendido por",
+            "vendedor",
+            "comisión",
+            "personal",
+            "encargado"
+          ]
+        },
+        {
+          "key": "till-clock-in",
+          "question": "Marque entrada y salida en la caja",
+          "answer": "Donde su ubicación usa el registro de asistencia, la pantalla de inicio de sesión tiene Marcar entrada o salida. Tóquela, elija su nombre, escriba su PIN y toque Marcar entrada, o Marcar salida si ya está dentro. Una vez iniciada la sesión, abra Más y toque Marcar entrada o salida. Si su ubicación pide marcar entrada antes de vender, la caja dice Marque entrada primero hasta que lo haga, y otra vez después de marcar salida. El registro funciona sin conexión: la caja guarda la hora en que usted tocó y la envía cuando vuelve a estar en línea, y su asistencia en el ERP muestra la hora de la caja.",
+          "words": [
+            "marcar entrada",
+            "marcar salida",
+            "asistencia",
+            "hoja de horas",
+            "inicio de turno",
+            "marcar tarjeta"
+          ]
+        },
+        {
+          "key": "till-quick-keys-setup",
+          "question": "Configure teclas rápidas para una caja",
+          "answer": "Abra Canales de venta, abra el canal de la caja, luego POS y Teclas rápidas. Agregue páginas (hasta 12), dé un nombre a cada una y agregue botones (hasta 48 por página): elija el artículo, una etiqueta corta opcional y un color, y arrastre los botones al orden que quiera. Una ubicación puede tener sus propias páginas; una que no tiene usa las del canal. Necesita el permiso para administrar teclas rápidas. Las cajas toman el cambio la próxima vez que se actualizan.",
+          "words": [
+            "teclas rápidas",
+            "páginas",
+            "botones",
+            "color",
+            "etiqueta",
+            "arrastrar",
+            "ubicación"
+          ]
+        },
+        {
+          "key": "till-no-receipt-setup",
+          "question": "Permita devoluciones sin recibo",
+          "answer": "Abra Canales de venta, abra el canal de la caja, luego Configuración de POS, junto a Plazo de devolución. Active Devoluciones sin recibo, elija si se permiten reembolsos en efectivo y, si quiere, defina el monto máximo que una caja puede devolver sin un supervisor. Luego abra cada cajero en Personal y marque Puede devolver sin recibo en los que puedan hacerlo. Desactivado de forma predeterminada.",
+          "words": [
+            "devoluciones sin recibo",
+            "sin recibo",
+            "reembolso en efectivo",
+            "límite",
+            "permiso del cajero",
+            "supervisor"
+          ]
+        },
+        {
+          "key": "till-coupon-limits",
+          "question": "Limite cuántas veces se puede usar un cupón",
+          "answer": "Abra Precios, abra la promoción y defina Usos máximos y Usos máximos por cliente; déjelos vacíos si no quiere límite. La promoción muestra Usado N veces. Un código agotado se rechaza en la caja con un motivo breve, y una venta que usó un código que la oficina ya no acepta se conserva pero se lista para que un gerente la revise. Devolver una venta no devuelve un uso.",
+          "words": [
+            "cupón",
+            "promoción",
+            "usos máximos",
+            "por cliente",
+            "agotado",
+            "canjes"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "till-not-for-sale",
+          "symptom": "Los artículos muestran “No está a la venta” en la caja",
+          "cause": "El canal de la caja solo vende lo que incluyen sus reglas de surtido. Un artículo que ninguna regla incluye no está a la venta ahí, aunque haya inventario.",
+          "steps": [
+            {
+              "lead": "Abra Canales de venta",
+              "rest": "y abra el canal de la caja.",
+              "see": "La página del canal, con sus pestañas a un lado."
+            },
+            {
+              "lead": "Abra Surtido",
+              "rest": "y agregue una regla que incluya el artículo: su tipo y categoría, una etiqueta o el propio artículo.",
+              "see": "Debajo de las reglas, el artículo aparece con el precio al que se venderá."
+            },
+            {
+              "lead": "Abra la caja otra vez",
+              "rest": "",
+              "see": "El artículo está a la venta, o muestra lo siguiente que necesita: un precio o inventario."
+            }
+          ],
+          "words": [
+            "no está a la venta en la caja",
+            "artículo no disponible en pos",
+            "no puedo vender el artículo",
+            "artículo en gris en la caja"
+          ]
+        },
+        {
+          "key": "till-no-price",
+          "symptom": "Los artículos muestran “Sin precio” en la caja",
+          "cause": "La caja vende al precio de la lista de precios de su ubicación. Un artículo sin precio ahí no se puede vender, así que la caja muestra Sin precio.",
+          "steps": [
+            {
+              "lead": "Abra Listas de precios",
+              "rest": "y abra la lista de precios de la ubicación de la caja.",
+              "see": "Los artículos que incluye, con sus precios."
+            },
+            {
+              "lead": "Agregue el artículo",
+              "rest": "con su precio, y guarde.",
+              "see": "El artículo aparece en la lista con su precio."
+            },
+            {
+              "lead": "Abra la caja otra vez",
+              "rest": "",
+              "see": "El artículo muestra su precio."
+            }
+          ],
+          "words": [
+            "sin precio en la caja",
+            "falta el precio en pos",
+            "el artículo no tiene precio"
+          ]
+        },
+        {
+          "key": "till-sold-out",
+          "symptom": "Los artículos muestran “Agotado” en la caja",
+          "cause": "Una caja vende solo lo que tiene su ubicación, de los tipos de inventario de los que vende su canal, menos cualquier inventario de seguridad y hasta la parte del canal. Si no hay nada ahí, el artículo muestra Agotado, aunque otra ubicación lo tenga.",
+          "steps": [
+            {
+              "lead": "Abra Canales de venta",
+              "rest": "y abra el canal de la caja, luego Disponibilidad.",
+              "see": "Cada artículo que vende, con lo que tienen sus ubicaciones y lo que el canal puede vender ahora."
+            },
+            {
+              "lead": "Lleve inventario a esa ubicación:",
+              "rest": "reciba mercancía ahí, o traslade inventario desde otra ubicación con una transferencia.",
+              "see": "El inventario de la ubicación sube en cuanto se hace la recepción o la transferencia."
+            },
+            {
+              "lead": "Revise la configuración del canal",
+              "rest": "si hay inventario pero aún no se ofrece: los tipos de inventario de los que vende, el inventario de seguridad y su parte.",
+              "see": "La Disponibilidad muestra que el artículo se puede vender."
+            }
+          ],
+          "words": [
+            "agotado en la caja",
+            "artículos agotados pos",
+            "agotado en la caja pero hay inventario",
+            "todo agotado"
+          ]
+        },
+        {
+          "key": "till-shows-restaurant",
+          "symptom": "La caja de una tienda muestra mesas, cuentas abiertas o una cocina",
+          "cause": "La caja es una caja de restaurante. Antes de los tipos de caja, cualquier caja de una ubicación con el paquete de restaurante activado mostraba el salón.",
+          "steps": [
+            {
+              "lead": "Abra Canales de venta",
+              "rest": "y abra el canal de la caja, luego Cajas.",
+              "see": "Cada caja con su Tipo: Mostrador de tienda o Restaurante."
+            },
+            {
+              "lead": "Abra las Acciones de la caja",
+              "rest": "y elija Convertir en mostrador de tienda.",
+              "see": "El Tipo dice Mostrador de tienda; en un minuto la caja deja de mostrar salón, cuentas abiertas o cocina."
+            }
+          ]
+        },
+        {
+          "key": "till-restaurant-not-set-up",
+          "symptom": "Una caja de restaurante dice “No hay restaurante configurado”",
+          "cause": "La caja es una caja de restaurante, pero su ubicación aún no tiene salón ni menú, o el paquete de restaurante está desactivado ahí.",
+          "steps": [
+            {
+              "lead": "Elija Dibujar el salón",
+              "rest": "junto al mensaje y dibuje las mesas de la ubicación, o agregue un menú para la ubicación.",
+              "see": "El mensaje desaparece cuando la ubicación tiene un salón o un menú."
+            },
+            {
+              "lead": "O, si la caja solo vende sobre un mostrador,",
+              "rest": "abra sus Acciones y elija Convertir en mostrador de tienda.",
+              "see": "El Tipo dice Mostrador de tienda y el mensaje desaparece."
+            }
+          ]
+        },
+        {
+          "key": "till-saved-sale-not-on-other-till",
+          "symptom": "Una venta guardada no aparece en otra caja",
+          "cause": "La otra caja está en otra ubicación, o la caja que la guardó está sin conexión, así que la venta aún no se ha compartido.",
+          "steps": [
+            {
+              "lead": "En la caja que la guardó, abra Ventas guardadas",
+              "rest": "en el menú.",
+              "see": "La venta muestra Aún sin enviar mientras esa caja esté sin conexión; se comparte en cuanto la caja vuelve a estar en línea."
+            },
+            {
+              "lead": "Abra Canales de venta",
+              "rest": "y abra el canal, luego Cajas.",
+              "see": "Cada caja con su ubicación. Las ventas guardadas solo se comparten entre cajas de la misma ubicación."
+            }
+          ]
+        },
+        {
+          "key": "till-layby-not-held",
+          "symptom": "Un apartado sigue vigente pero su mercancía no se apartó",
+          "cause": "El apartado se hizo sin conexión, o el estante tenía menos de lo que el cliente eligió cuando llegó al ERP. El acuerdo y el anticipo siguen vigentes; la mercancía no está reservada.",
+          "steps": [
+            {
+              "lead": "Abra las excepciones de sincronización",
+              "rest": "del canal y busque la entrada Inventario de apartado sin reservar.",
+              "see": "Indica el apartado y cuánto de cada artículo se pudo reservar."
+            },
+            {
+              "lead": "Cuente el inventario",
+              "rest": "en la ubicación, o traslade la mercancía allí.",
+              "see": "El estante muestra lo suficiente para el apartado."
+            },
+            {
+              "lead": "Marque la entrada como aceptada",
+              "rest": "cuando la mercancía esté reservada para el cliente.",
+              "see": "La entrada sale de la lista de abiertas."
+            }
+          ],
+          "words": [
+            "mercancía de apartado sin reservar",
+            "inventario de apartado",
+            "mercancía vendida de un apartado"
+          ]
+        },
+        {
+          "key": "till-ask-for-it-refused",
+          "symptom": "Pedirlo aparece en gris o se rechaza en la caja",
+          "cause": "La caja está sin conexión, la caja no tiene ubicación, o el cajero no tiene acceso para iniciar sesión o tiene un rol que no puede pedir.",
+          "steps": [
+            {
+              "lead": "Compruebe que la caja está en línea",
+              "rest": "en la parte superior de la pantalla de venta.",
+              "see": "Pedirlo vuelve a funcionar cuando la caja está de nuevo en línea."
+            },
+            {
+              "lead": "Abra Canales de venta",
+              "rest": "luego Cajas del canal, y asigne una ubicación a la caja.",
+              "see": "La caja muestra el nombre de su ubicación."
+            },
+            {
+              "lead": "Abra al cajero en Personal",
+              "rest": "y asegúrese de que puede iniciar sesión y de que tiene en la ubicación un rol que puede pedir inventario o precios.",
+              "see": "Pedirlo se envía y muestra el número de solicitud."
+            }
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "page": "/pricing",
+      "purpose": "Quién paga qué y cuándo: las reglas que fijan un precio.",
+      "covers": [
+        "pricing/agreements",
+        "pricing/agreements/:id",
+        "pricing/books",
+        "pricing/check",
+        "pricing/commitments",
+        "pricing/offers",
+        "pricing/overview",
+        "pricing/promotions",
+        "pricing/rebates",
+        "pricing/reports",
+        "pricing/tiers",
+        "pricing/tiers/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "price-not-what-expected",
+          "symptom": "El precio de un documento no es el que esperaba",
+          "cause": "Un precio sale de la lista de precios de la ubicación del documento, y luego reglas como los niveles, las promociones y los acuerdos de ese cliente lo cambian. Se aplica la primera regla que corresponde.",
+          "steps": [
+            {
+              "lead": "Abra Precios",
+              "rest": "y use la consulta de precio para el cliente, el artículo y la ubicación.",
+              "see": "El precio, y qué regla lo dio."
+            },
+            {
+              "lead": "Abra la regla que nombra",
+              "rest": "y cambie sus fechas, el cliente o el monto si está mal.",
+              "see": "La regla muestra su cambio."
+            },
+            {
+              "lead": "Abra el documento otra vez",
+              "rest": "y vuelva a fijar el precio de la línea.",
+              "see": "La línea muestra el precio que dio la consulta."
+            }
+          ],
+          "words": [
+            "precio equivocado",
+            "precio distinto",
+            "promoción no aplicada",
+            "precio del cliente no usado"
+          ]
+        },
+        {
+          "key": "price-book-no-rules",
+          "symptom": "Mi lista de precios no fija ningún precio",
+          "cause": "Una lista de precios sin reglas no fija ningún precio, y una vigente necesita al menos una regla. Una lista vigente conserva su moneda, y los precios nunca se convierten.",
+          "steps": [
+            {
+              "lead": "Abra la lista de precios",
+              "rest": "y agregue una regla.",
+              "see": "La regla aparece en la lista."
+            },
+            {
+              "lead": "Póngala en vigor",
+              "rest": "cuando tenga una regla y sus fechas sean correctas.",
+              "see": "La lista aparece como vigente."
+            },
+            {
+              "lead": "Cópiela en una lista nueva",
+              "rest": "si necesita otra moneda.",
+              "see": "Una lista nueva en esa moneda."
+            }
+          ],
+          "words": [
+            "lista de precios vacía",
+            "lista de precios no vigente",
+            "lista terminada"
+          ]
+        },
+        {
+          "key": "agreement-approval",
+          "symptom": "Un acuerdo con un cliente está detenido en espera",
+          "cause": "Debe aprobarlo alguien distinto de quien lo redactó, lo envió o es su propietario, y el propietario no puede ser el aprobador. Se decide en la bandeja de aprobaciones, donde su política indica quién.",
+          "steps": [
+            {
+              "lead": "Abra el acuerdo",
+              "rest": "y lea su estado y el aprobador indicado.",
+              "see": "Espera aprobación, con quién decide."
+            },
+            {
+              "lead": "Pida a esa persona",
+              "rest": "que lo resuelva en la bandeja de aprobaciones.",
+              "see": "El acuerdo aparece como vigente, o devuelto con un motivo."
+            }
+          ],
+          "words": [
+            "acuerdo pendiente",
+            "descuento por volumen en espera de aprobación",
+            "ajuste final en espera"
+          ]
+        },
+        {
+          "key": "offer-not-applied",
+          "symptom": "Una caja no aplica mi oferta",
+          "cause": "Una oferta se aplica solo mientras está activada, dentro de sus fechas, días y horas, en las ubicaciones y cajas que nombra, y a los artículos o categorías que nombra. Cuando dos ofertas encajan en la misma línea, gana la de mayor prioridad.",
+          "steps": [
+            {
+              "lead": "Abra Precios › Ofertas",
+              "rest": "y abra la oferta.",
+              "see": "Muestra Activada, sus fechas, días, ubicaciones y cajas."
+            },
+            {
+              "lead": "Revise a qué se aplica",
+              "rest": "y agregue el artículo o su categoría si falta.",
+              "see": "El artículo aparece en Se aplica a."
+            },
+            {
+              "lead": "Espere a que la caja se actualice",
+              "rest": "o cierre la sesión y vuelva a iniciarla en la caja.",
+              "see": "La próxima venta de ese artículo muestra la oferta."
+            }
+          ],
+          "words": [
+            "la oferta no funciona",
+            "descuento no aplicado",
+            "falta la promoción en la caja"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "make-an-offer",
+          "question": "Haga una oferta que las cajas apliquen solas",
+          "answer": "Precios › Ofertas › Nueva oferta: póngale nombre, elija qué hace (porcentaje de descuento, un monto de descuento, compre algunos y lleve más, un precio por paquete, o gaste y ahorre), los artículos o categorías a los que se aplica, los días y horas, las ubicaciones y cajas, y su prioridad. Guárdela y actívela. Las cajas la toman en su siguiente actualización y la aplican a toda venta que cumpla las condiciones; el carrito muestra la oferta debajo de la línea y en los totales. Desactivar la detiene sin perderla.",
+          "words": [
+            "oferta",
+            "ofertas",
+            "descuento automático",
+            "2x1",
+            "paquete",
+            "happy hour",
+            "gaste y ahorre",
+            "promoción en la caja"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/tax",
+      "purpose": "Los impuestos que cobra y cómo se calcula cada uno.",
+      "covers": [
+        "tax/categories",
+        "tax/certificates",
+        "tax/changes",
+        "tax/filings",
+        "tax/groups",
+        "tax/locations",
+        "tax/parties",
+        "tax/presets",
+        "tax/registrations",
+        "tax/return",
+        "tax/rules",
+        "tax/taxes",
+        "tax/test",
+        "tax/withholding"
+      ],
+      "questions": [
+        {
+          "key": "vat-setup",
+          "question": "Configure el IVA y otros impuestos",
+          "answer": "Impuestos: elija los impuestos y las tasas de su país; cada línea puede llevar más de un impuesto, y la declaración de IVA se calcula automáticamente.",
+          "words": [
+            "iva",
+            "impuesto",
+            "retención",
+            "tasa",
+            "7.5"
+          ]
+        },
+        {
+          "key": "business-settings-tax-question",
+          "question": "Diga a Clafina si cobra impuestos",
+          "answer": "Vender › Ventas › Impuestos: responda ¿Cobra impuestos sobre lo que vende? Si responde Sí, elija Cómo funcionan los impuestos para usted, agregue un Número de identificación fiscal si lo tiene y pulse Configurar impuestos; luego se muestra una lista de lo que cambió. Si responde No, no cambia nada y puede configurarlo después.",
+          "words": [
+            "iva",
+            "número de identificación fiscal",
+            "si cobro impuestos",
+            "códigos de impuesto",
+            "reglas de impuestos",
+            "configurar impuestos",
+            "identificación fiscal"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "tax-not-charged",
+          "symptom": "No se cobra impuesto en una venta, o el monto es incorrecto",
+          "cause": "Cada artículo tiene una categoría de impuesto, y las reglas de impuestos deciden el grupo de impuestos según el cliente, el artículo y la ubicación. Un cliente con exención, o un artículo sin categoría, puede cambiar lo que se cobra.",
+          "steps": [
+            {
+              "lead": "Abra el artículo",
+              "rest": "y revise su categoría de impuesto.",
+              "see": "La categoría."
+            },
+            {
+              "lead": "Abra Reglas de impuestos",
+              "rest": "y revise la regla del cliente y de la ubicación.",
+              "see": "El grupo de impuestos que cobra esa regla."
+            },
+            {
+              "lead": "Abra el cliente",
+              "rest": "y revise si tiene una exención.",
+              "see": "Cualquier exención y sus fechas."
+            }
+          ],
+          "words": [
+            "falta el iva",
+            "sin impuesto en la factura",
+            "tasa de impuesto incorrecta"
+          ]
+        },
+        {
+          "key": "tax-override-approval",
+          "symptom": "Quitar el impuesto de una línea pide una aprobación",
+          "cause": "Quitar el impuesto de una línea sobre la que las reglas lo cobran necesita el permiso de eximir, y su configuración puede pedir una aprobación por cada cambio. Una aprobación cubre un cambio, para un cliente, un artículo y un impuesto, y se puede usar una sola vez.",
+          "steps": [
+            {
+              "lead": "Pida la aprobación",
+              "rest": "para este cambio, nombrando el artículo.",
+              "see": "La solicitud espera a un aprobador."
+            },
+            {
+              "lead": "Espere a que la aprueben,",
+              "rest": "luego guarde la línea con el cambio.",
+              "see": "La línea queda guardada sin el impuesto."
+            },
+            {
+              "lead": "Pídala de nuevo",
+              "rest": "si el mensaje dice que la aprobación es para otro cambio o que ya se usó.",
+              "see": "Una solicitud nueva para este cambio."
+            }
+          ],
+          "codes": [
+            "TAX_OVERRIDE_NEEDS_APPROVAL",
+            "TAX_OVERRIDE_APPROVAL_MISMATCH",
+            "TAX_OVERRIDE_APPROVAL_UNAVAILABLE",
+            "TAX_WARNINGS_UNACKNOWLEDGED"
+          ],
+          "words": [
+            "eximir una línea",
+            "quitar impuesto de una línea",
+            "aviso de impuesto"
+          ]
+        },
+        {
+          "key": "tax-rule-preset",
+          "symptom": "No puedo cambiar una regla de impuestos que venía con mi país",
+          "cause": "Una regla de un preajuste de país se puede desactivar o cambiar de prioridad, pero no reescribir. Para cambiarla, haga primero su propia copia.",
+          "steps": [
+            {
+              "lead": "Abra la regla",
+              "rest": "y elija personalizarla.",
+              "see": "Una copia que usted puede editar."
+            },
+            {
+              "lead": "Cambie la copia",
+              "rest": "y desactive la original.",
+              "see": "Solo se aplica su regla."
+            }
+          ],
+          "words": [
+            "regla preajustada bloqueada",
+            "editar regla de impuestos"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/discount-policies",
+      "purpose": "Hasta dónde puede llegar un descuento, y cuándo decide un aprobador.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "discount-over-limit",
+          "symptom": "Un descuento supera mi límite, o el documento espera aprobación",
+          "cause": "Un descuento superior al límite de la política espera al aprobador que la política nombra. Si ninguna política de aprobación lo cubre, el documento se rechaza con un mensaje para agregar una.",
+          "steps": [
+            {
+              "lead": "Abra Políticas de descuento",
+              "rest": "y lea el límite y quién aprueba por encima de él.",
+              "see": "El límite y el aprobador."
+            },
+            {
+              "lead": "Pida al aprobador que lo resuelva",
+              "rest": "en la bandeja de aprobaciones, o baje el descuento.",
+              "see": "El documento queda aprobado, o el descuento queda dentro del límite."
+            },
+            {
+              "lead": "Abra Aprobaciones y sus políticas",
+              "rest": "para agregar una política si el mensaje dice que ninguna lo cubre.",
+              "see": "La política aparece en la lista."
+            }
+          ],
+          "words": [
+            "descuento requiere aprobación",
+            "descuento demasiado alto",
+            "descuento rechazado"
+          ]
+        },
+        {
+          "key": "discount-policy-wrong",
+          "symptom": "Mi política de descuento no se guarda",
+          "cause": "Una política necesita un límite o un punto por encima del cual decide un aprobador. Un límite no puede superar un precio completo, un punto de aprobación por encima del límite nunca se aplica, y las cantidades deben ir de menor a mayor.",
+          "steps": [
+            {
+              "lead": "Lea el mensaje",
+              "rest": "para la regla que está mal.",
+              "see": "La regla queda señalada."
+            },
+            {
+              "lead": "Corrija el límite,",
+              "rest": "el punto de aprobación o las cantidades.",
+              "see": "La regla queda en orden."
+            },
+            {
+              "lead": "Guárdela.",
+              "rest": "",
+              "see": "La política queda guardada."
+            }
+          ],
+          "words": [
+            "no se puede guardar la política de descuento",
+            "la aprobación superior nunca se aplica"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/sales/laybys",
+      "purpose": "Mercancía apartada mientras el cliente paga en partes: quién, qué mercancía, lo que se paga y cuándo vence el resto.",
+      "covers": [
+        "sales/laybys/:id"
+      ],
+      "questions": [
+        {
+          "key": "office-layby",
+          "question": "Siga un apartado desde la oficina",
+          "answer": "Vender › Ventas › Apartados enumera todos los apartados que hicieron las cajas, con su cliente, ubicación, lo pagado y cuándo vence el resto; filtre por estado o busque uno por su número. Abra uno para ver su mercancía y cada pago. Con el permiso para administrar apartados puede mover su día de vencimiento o cancelarlo: la página muestra el cargo y lo que se devuelve al cliente, y la mercancía vuelve al estante.",
+          "words": [
+            "apartado",
+            "apartado de mercancía",
+            "mercancía separada",
+            "lista de apartados",
+            "fecha de vencimiento",
+            "cancelar apartado",
+            "ampliar apartado"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-05"
+    }
+  ]
+}

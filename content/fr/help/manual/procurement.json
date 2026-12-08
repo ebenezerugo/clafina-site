@@ -1,0 +1,417 @@
+{
+  "kind": "help-manual",
+  "module": "procurement",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/procurement/overview",
+      "purpose": "Où en sont les achats, ce qui est en retard et ce qui demande une intervention.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/procurement/requisitions",
+      "purpose": "Des demandes d'achat, en attente de devenir une commande.",
+      "covers": [
+        "procurement/requisitions/:id",
+        "procurement/requisitions/:id/edit",
+        "procurement/requisitions/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "requisition-locked",
+          "symptom": "Je ne peux pas modifier une demande d'achat",
+          "cause": "Une demande d'achat ne peut être modifiée que tant qu'elle est un brouillon. Une fois envoyée pour approbation ou approuvée, elle est conservée telle quelle.",
+          "steps": [
+            {
+              "lead": "Ouvrez Approbations",
+              "rest": "et trouvez la demande sous Mes demandes.",
+              "see": "La demande indique qui elle attend."
+            },
+            {
+              "lead": "Retirez la demande",
+              "rest": "si elle attend encore. La demande d'achat revient à son état d'avant l'envoi.",
+              "see": "La demande d'achat apparaît comme brouillon."
+            },
+            {
+              "lead": "Modifiez la demande d'achat",
+              "rest": "et envoyez-la de nouveau pour approbation.",
+              "see": "Elle attend l'approbation."
+            }
+          ],
+          "codes": [
+            "ONLY_DRAFT"
+          ],
+          "words": [
+            "modifier une demande d'achat",
+            "impossible de modifier la demande d'achat"
+          ]
+        },
+        {
+          "key": "requisition-waiting",
+          "symptom": "Ma demande d'achat n'a pas avancé",
+          "cause": "Sans politique d'approbation et avec plus d'une personne dans l'organisation, c'est quelqu'un d'autre que la personne qui l'a demandée qui l'approuve. Elle attend cette personne.",
+          "steps": [
+            {
+              "lead": "Ouvrez Mes demandes",
+              "rest": "sous Approbations.",
+              "see": "La ligne indique qui la demande attend et depuis combien de temps."
+            },
+            {
+              "lead": "Demandez à cette personne",
+              "rest": "de l'approuver, ou retirez-la et choisissez un autre circuit.",
+              "see": "La demande d'achat apparaît comme approuvée."
+            }
+          ],
+          "words": [
+            "demande d'achat bloquée",
+            "demande d'achat en attente d'approbation"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/rfqs",
+      "purpose": "Demandez des prix aux fournisseurs avant de choisir chez qui acheter.",
+      "covers": [
+        "procurement/rfqs/:id",
+        "procurement/rfqs/:id/edit",
+        "procurement/rfqs/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "quote-cannot-award",
+          "symptom": "Je ne peux pas attribuer un devis",
+          "cause": "Une demande de devis ne peut être attribuée qu'une fois envoyée aux fournisseurs et un devis choisi. Si le devis choisi n'est pas le plus bas, un motif est nécessaire.",
+          "steps": [
+            {
+              "lead": "Ouvrez la demande",
+              "rest": "et vérifiez qu'elle a été envoyée aux fournisseurs.",
+              "see": "Sous Fournisseurs sollicités, chaque fournisseur est listé avec son lien."
+            },
+            {
+              "lead": "Appuyez sur Choisir",
+              "rest": "sur le devis que vous voulez.",
+              "see": "Le devis apparaît comme choisi."
+            },
+            {
+              "lead": "Appuyez sur Attribuer",
+              "rest": "et donnez un motif s'il n'est pas le plus bas.",
+              "see": "Les autres devis sont mis de côté, et Créer la commande est proposé."
+            }
+          ],
+          "words": [
+            "attribuer une demande de devis",
+            "impossible de choisir le devis d'un fournisseur",
+            "devis pas le plus bas"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/orders",
+      "purpose": "Ce que vous avez commandé aux fournisseurs, et ce qui est arrivé.",
+      "covers": [
+        "procurement/orders/:id",
+        "procurement/orders/:id/edit",
+        "procurement/orders/:id/receive",
+        "procurement/orders/new"
+      ],
+      "questions": [
+        {
+          "key": "purchase-order",
+          "question": "Commander chez un fournisseur et réceptionner les marchandises",
+          "answer": "Acheter › Bons de commande : envoyez-le ; à l'arrivée des marchandises, réceptionnez-les sur la commande et la facture suit.",
+          "words": [
+            "achat",
+            "fournisseur",
+            "commande",
+            "réceptionner",
+            "bon de réception",
+            "réception de marchandises"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "order-late",
+          "symptom": "Ma commande apparaît en retard",
+          "cause": "Une commande qui attend encore des marchandises après sa date attendue apparaît en retard.",
+          "steps": [
+            {
+              "lead": "Ouvrez la commande",
+              "rest": "et lisez sa date attendue et ce qui a été reçu.",
+              "see": "Chaque ligne affiche ce qui est reçu, facturé et encore à venir."
+            },
+            {
+              "lead": "Demandez au fournisseur",
+              "rest": "quand viendra le reste, ou réceptionnez les marchandises si elles sont arrivées.",
+              "see": "La ligne affiche ce qui a été reçu."
+            },
+            {
+              "lead": "Clôturez la commande",
+              "rest": "depuis son menu si plus rien n'arrivera.",
+              "see": "La commande apparaît comme clôturée et n'est plus en retard."
+            }
+          ],
+          "words": [
+            "bon de commande en retard",
+            "commande en retard de livraison",
+            "le fournisseur n'a pas livré"
+          ]
+        },
+        {
+          "key": "order-not-sent",
+          "symptom": "Mon bon de commande n'est pas parti chez le fournisseur",
+          "cause": "Avec une politique d'approbation, ou une deuxième personne pour l'approuver, la commande attend d'abord l'approbation. Une fois approuvée, elle est envoyée.",
+          "steps": [
+            {
+              "lead": "Ouvrez Mes demandes",
+              "rest": "sous Approbations.",
+              "see": "La ligne indique qui la commande attend."
+            },
+            {
+              "lead": "Demandez à cette personne",
+              "rest": "de l'approuver.",
+              "see": "La commande apparaît comme approuvée et envoyée."
+            },
+            {
+              "lead": "Partagez la commande",
+              "rest": "avec le fournisseur en PDF, par e-mail ou par lien.",
+              "see": "Le fournisseur l'a."
+            }
+          ],
+          "words": [
+            "bon de commande non envoyé",
+            "bon de commande bloqué",
+            "commande en attente d'approbation"
+          ]
+        },
+        {
+          "key": "order-cannot-cancel",
+          "symptom": "Je ne peux pas annuler une commande",
+          "cause": "Une commande clôturée ne peut pas être annulée. Clôturez une commande quand plus rien n'arrivera ; n'annulez-la que si elle n'aurait jamais dû partir.",
+          "steps": [
+            {
+              "lead": "Ouvrez la commande",
+              "rest": "et regardez son état.",
+              "see": "Elle apparaît comme clôturée ou ouverte."
+            },
+            {
+              "lead": "Laissez une commande clôturée telle quelle.",
+              "rest": "Elle reste comme trace de ce qui a été commandé."
+            }
+          ],
+          "words": [
+            "annuler un bon de commande",
+            "annuler une commande clôturée"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/grns",
+      "purpose": "Les marchandises reçues des fournisseurs, contrôlées par rapport à la commande.",
+      "covers": [
+        "procurement/grns/:id",
+        "procurement/grns/:id/edit",
+        "procurement/grns/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "receive-too-many",
+          "symptom": "Il ne me laisse pas réceptionner plus que ce qui a été commandé",
+          "cause": "Vous ne pouvez pas réceptionner plus que ce que la commande demandait, au-delà de la tolérance de vos paramètres.",
+          "steps": [
+            {
+              "lead": "Comptez de nouveau les marchandises",
+              "rest": "et saisissez ce qui est vraiment arrivé sur chaque ligne.",
+              "see": "Chaque ligne affiche la quantité comptée."
+            },
+            {
+              "lead": "Si le fournisseur en a envoyé plus exprès,",
+              "rest": "demandez à la personne qui gère vos paramètres de relever la tolérance, ou modifiez d'abord la commande.",
+              "see": "La réception s'enregistre."
+            }
+          ],
+          "words": [
+            "surréception",
+            "reçu plus que commandé",
+            "quantité supérieure à la commande"
+          ]
+        },
+        {
+          "key": "goods-not-in-stock",
+          "symptom": "Les marchandises que j'ai réceptionnées ne sont pas en stock",
+          "cause": "Rien n'est compté en stock tant que vous n'avez pas appuyé sur Enregistrer et réceptionner. Avec une politique d'approbation, la réception attend ensuite un approbateur.",
+          "steps": [
+            {
+              "lead": "Ouvrez la réception",
+              "rest": "depuis Réceptions de marchandises et regardez son statut.",
+              "see": "Elle apparaît comme brouillon, en attente d'approbation ou approuvée."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer et réceptionner",
+              "rest": "si c'est encore un brouillon.",
+              "see": "La réception attend l'approbation ou est approuvée."
+            },
+            {
+              "lead": "Demandez à l'approbateur",
+              "rest": "si elle attend.",
+              "see": "Les marchandises sont en stock et la commande les affiche comme reçues."
+            }
+          ],
+          "words": [
+            "stock non mis à jour",
+            "réception non comptée",
+            "bon de réception en attente"
+          ]
+        },
+        {
+          "key": "no-for-use-box",
+          "symptom": "Je ne vois pas la zone Pour usage sur une réception",
+          "cause": "La zone Pour usage ne s'affiche que pour les personnes autorisées à mettre des marchandises en service. Une unité qui ne peut pas encore être mise en service, comme un numéro de série déjà enregistré, reste dans Prêt à mettre en service, dans Immobilisations.",
+          "steps": [
+            {
+              "lead": "Demandez à une personne autorisée à mettre des marchandises en service",
+              "rest": "de réceptionner ces unités.",
+              "see": "La zone Pour usage s'affiche sur sa réception."
+            },
+            {
+              "lead": "Ouvrez Prêt à mettre en service",
+              "rest": "dans Immobilisations pour une unité qui y est restée.",
+              "see": "L'unité est listée avec ce qui manque."
+            }
+          ],
+          "words": [
+            "immobilisations à la réception",
+            "mise en service",
+            "numéro de série déjà utilisé"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/inspections",
+      "purpose": "Les contrôles qualité des marchandises reçues.",
+      "covers": [
+        "procurement/inspections/:id",
+        "procurement/inspections/:id/edit",
+        "procurement/inspections/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "rejected-still-in-stock",
+          "symptom": "Les marchandises rejetées sont toujours dans mon stock",
+          "cause": "Une inspection ne déplace aucun stock : ce qui a été reçu est déjà en stock. Les marchandises rejetées sortent par un retour au fournisseur, ou par un ajustement de stock pour le rebut.",
+          "steps": [
+            {
+              "lead": "Ouvrez l'inspection terminée",
+              "rest": "et appuyez sur Retourner les marchandises rejetées pour les renvoyer.",
+              "see": "Le retour se remplit à partir des lignes rejetées."
+            },
+            {
+              "lead": "Pour le rebut,",
+              "rest": "faites plutôt un ajustement de stock.",
+              "see": "Le stock diminue de ce qui a été mis au rebut."
+            }
+          ],
+          "words": [
+            "stock d'inspection",
+            "stock de marchandises rejetées",
+            "stock en quarantaine"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/procurement/returns",
+      "purpose": "Les marchandises que vous renvoyez à un fournisseur, avec le motif.",
+      "covers": [
+        "procurement/debit-notes/:id",
+        "procurement/returns/:id",
+        "procurement/returns/:id/edit",
+        "procurement/returns/new"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "return-stock-unchanged",
+          "symptom": "Le stock n'a pas changé après mon retour",
+          "cause": "Le stock ne change que lorsque le retour est approuvé. Les marchandises sortent alors du stock, à ce qu'elles ont coûté sur la réception.",
+          "steps": [
+            {
+              "lead": "Ouvrez le retour",
+              "rest": "et regardez son statut.",
+              "see": "Il apparaît comme brouillon ou en attente d'approbation."
+            },
+            {
+              "lead": "Appuyez sur Envoyer pour approbation",
+              "rest": "si c'est un brouillon, et demandez à l'approbateur.",
+              "see": "Une fois approuvé, les marchandises sortent du stock."
+            }
+          ],
+          "words": [
+            "stock du retour fournisseur",
+            "marchandises non retirées",
+            "retour en attente"
+          ]
+        },
+        {
+          "key": "return-too-many",
+          "symptom": "Je ne peux pas retourner plus que ce qui est arrivé",
+          "cause": "Un retour ne peut pas renvoyer plus que ce qui est arrivé sur la réception, et il lui faut au moins un article.",
+          "steps": [
+            {
+              "lead": "Ouvrez le retour",
+              "rest": "et regardez la quantité de chaque ligne.",
+              "see": "Chaque ligne affiche combien sont arrivés."
+            },
+            {
+              "lead": "Baissez la quantité",
+              "rest": "à ce qui est arrivé ou moins.",
+              "see": "Le retour s'enregistre."
+            }
+          ],
+          "words": [
+            "quantité retournée",
+            "trop de marchandises retournées"
+          ]
+        },
+        {
+          "key": "debit-note-owed-same",
+          "symptom": "La note de débit n'a pas réduit ce que je dois",
+          "cause": "Une note de débit ne comptabilise rien. C'est l'avoir du fournisseur, saisi sous Finances, Ajustements, qui réduit ce que vous lui devez.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Lier leur avoir",
+              "rest": "sur la note de débit quand il arrive.",
+              "see": "L'avoir est listé sur la note de débit."
+            },
+            {
+              "lead": "Saisissez leur avoir",
+              "rest": "sous Finances, Ajustements, si ce n'est pas fait.",
+              "see": "L'avoir est comptabilisé et appliqué à la facture."
+            },
+            {
+              "lead": "Ouvrez les factures du fournisseur",
+              "rest": "",
+              "see": "Le montant dû a diminué."
+            }
+          ],
+          "words": [
+            "note de débit sans effet",
+            "avoir du fournisseur",
+            "je dois encore au fournisseur après un retour"
+          ]
+        }
+      ]
+    }
+  ]
+}

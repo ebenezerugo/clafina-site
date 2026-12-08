@@ -1,0 +1,428 @@
+{
+  "kind": "industry-story",
+  "sources": [
+    "RESTAURANT.md",
+    "INDUSTRY_PACKS.md",
+    "ROADMAP.md",
+    "STOREFRONT_STUDIO.md",
+    "docs/industry-facts.md#industry-restaurant"
+  ],
+  "meta": {
+    "title": "Restaurants: Gastraum, Küche und Kasse · Clafina",
+    "description": "Tische und Tischrechnungen an der Kasse, Bons auf dem Küchenbildschirm, Speisenkalkulation aus dem Rezept und fair verteiltes Trinkgeld. Das Restaurantpaket für Clafina."
+  },
+  "core": false,
+  "hero": {
+    "eyebrow": "Restaurant",
+    "title": "Gastraum, Küche und Buchhaltung an einer Kasse.",
+    "lede": "Jeder Tisch mit seinem Status in Worten, jedes Gericht an die richtige Station, und was jeder Teller wirklich einbringt.",
+    "screen": "restaurant-floor"
+  },
+  "business": {
+    "name": "⟦n:restaurant⟧",
+    "place": "⟦n:restaurantPlace⟧",
+    "label": true,
+    "about": "Ein Restaurant mit einem Innenraum, einer Terrasse und einer Bar, werktags mit Mittagstisch und jeden Abend mit Abendessen."
+  },
+  "story": "restaurant",
+  "photos": "restaurant",
+  "dayTitle": "Ein Montag bei ⟦n:restaurant⟧",
+  "moments": [
+    {
+      "time": "10:00",
+      "title": "Was bringt jedes Gericht heute ein?",
+      "problem": "Hähnchen ist wieder teurer geworden. ⟦k:chef⟧, der Küchenchef, möchte wissen, was ⟦n:dishMain⟧ zu den heutigen Kosten einbringt.",
+      "handles": "Die Speisenkalkulation berechnet eine Portion aus dem Rezept zu den heutigen Bestandskosten, stellt sie dem Preis ohne Steuer gegenüber und zeigt die Marge. Zwei Gerichte, die den Bestand doppelt abbuchen würden, werden markiert, und ein Klick behebt das.",
+      "surface": "web",
+      "screen": "restaurant-dish-costs",
+      "scene": "costing",
+      "card": {
+        "app": "Speisenkalkulation",
+        "kicker": "Speisenkalkulation · heute",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Kosten je Portion",
+            "value": "Seit letzter Woche gestiegen",
+            "tone": "warn"
+          },
+          {
+            "label": "Preis ohne MwSt.",
+            "value": "Unverändert"
+          },
+          {
+            "label": "Marge",
+            "value": "Niedriger als geplant",
+            "tone": "warn"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "2 Gerichte werden doppelt vom Bestand abgebucht · ein Klick behebt das"
+        }
+      }
+    },
+    {
+      "time": "11:30",
+      "title": "Der Fisch ist nicht gekommen",
+      "problem": "Die Lieferung ⟦n:fish⟧ ist nicht angekommen, und in einer halben Stunde beginnt der Mittagstisch.",
+      "handles": "⟦k:floorManager⟧ markiert den gegrillten ⟦n:fish⟧ einmal als ausverkauft, mit Grund. Jede Kasse und jede Speisekarte zeigt es sofort. Bei eingeschalteter Einstellung wird ein Gericht, dessen Zutaten ausgehen, von selbst ausverkauft.",
+      "surface": "web",
+      "scene": "nofish",
+      "card": {
+        "app": "Speisekarte",
+        "kicker": "Speisekarte · ausverkauft",
+        "title": "⟦n:fish⟧ vom Grill",
+        "rows": [
+          {
+            "label": "Status",
+            "value": "Ausverkauft",
+            "tone": "bad"
+          },
+          {
+            "label": "Grund",
+            "value": "Lieferung nicht angekommen"
+          },
+          {
+            "label": "Angezeigt auf",
+            "value": "Allen Kassen und Speisekarten"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Einmal markiert von ⟦n:floorManager⟧"
+        }
+      }
+    },
+    {
+      "time": "12:30",
+      "title": "Eine reservierte Vierergruppe kommt",
+      "problem": "⟦k:partyFamily⟧ stehen an der Tür, und ⟦n:host⟧ muss wissen, welcher Tisch ihrer ist und welche frei sind.",
+      "handles": "Der Gastraum zeigt jeden Tisch in der Farbe und den Worten seines Status und wie lange er schon so ist, mit Tisch 5, der für ihre Reservierung freigehalten wird. ⟦k:host⟧ setzt sie und öffnet die Tischrechnung.",
+      "surface": "till",
+      "scene": "party",
+      "card": {
+        "app": "Gastraum",
+        "kicker": "Gastraum · Innenraum",
+        "title": "Tisch 5",
+        "rows": [
+          {
+            "label": "Buchung",
+            "value": "Gruppe mit 4 Personen"
+          },
+          {
+            "label": "Vorher",
+            "value": "Für die Buchung freigehalten"
+          },
+          {
+            "label": "Jetzt",
+            "value": "Platziert",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Tischrechnung eröffnet von ⟦n:host⟧"
+        }
+      }
+    },
+    {
+      "time": "12:45",
+      "title": "Die Bestellung muss zu den richtigen Köchen",
+      "problem": "Bestellungen von ⟦n:dishGrill⟧ gehen an den Grill, Hauptgerichte in die Küche und Getränke an die Bar.",
+      "handles": "Die Kasse fragt die Auswahlen ab, die beantwortet sein müssen, etwa wie ⟦n:dishGrill⟧ gegart sein soll, bevor sie sendet. Jedes Gericht geht nach Ihren Regeln an seine Station. Auf dem Küchenbildschirm werden Bons gelb und dann rot, je länger sie warten, und die Köche haken sie ab, wenn sie fertig sind.",
+      "surface": "till",
+      "screen": "pos-kitchen",
+      "scene": "stations",
+      "card": {
+        "app": "Küchenbildschirm",
+        "kicker": "Tisch 5 · Bestellung gesendet",
+        "rows": [
+          {
+            "label": "⟦k:dishGrill⟧",
+            "value": "Grill"
+          },
+          {
+            "label": "Hauptgänge",
+            "value": "Küche"
+          },
+          {
+            "label": "Getränke",
+            "value": "Bar"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Bons werden erst gelb, dann rot, je länger sie warten"
+        }
+      }
+    },
+    {
+      "time": "13:10",
+      "title": "Fast kein ⟦n:dishSide⟧ mehr",
+      "problem": "Ein Tisch bestellt ⟦n:dishSide⟧, und in der Küche wird ⟦n:sideIngredient⟧ knapp.",
+      "handles": "Mit der Einstellung „Bedienung warnen“ listet die Kasse, was fehlt, und ⟦n:host⟧ kann trotzdem senden. Sie wählen je Standort, ob erlaubt und markiert, gewarnt, das Senden gesperrt oder das Gericht als ausverkauft markiert wird.",
+      "surface": "till",
+      "scene": "low",
+      "card": {
+        "app": "Kasse",
+        "kicker": "Bevor die Bestellung gesendet wird",
+        "title": "⟦k:dishSide⟧",
+        "rows": [
+          {
+            "label": "Knapp",
+            "value": "⟦k:sideIngredient⟧",
+            "tone": "warn"
+          },
+          {
+            "label": "Regel hier",
+            "value": "Bedienung warnen"
+          }
+        ],
+        "button": "Trotzdem senden"
+      }
+    },
+    {
+      "time": "14:00",
+      "title": "Zum Mitnehmen während des Mittagsangebots",
+      "problem": "Ein Kunde am Tresen möchte ⟦n:dishMain⟧ zum Mitnehmen, zum Mittagspreis unter der Woche.",
+      "handles": "Die Tischrechnung wird als „Zum Mitnehmen“ markiert. Preisregeln nach Bestellart, Tag und Uhrzeit ändern den Preis aus der Preisliste, und die Kasse zeigt den Namen der angewendeten Regel.",
+      "surface": "till",
+      "scene": "takeaway",
+      "card": {
+        "app": "Kasse",
+        "kicker": "Tischrechnung · zum Mitnehmen",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Bestellart",
+            "value": "Zum Mitnehmen"
+          },
+          {
+            "label": "Preisregel",
+            "value": "Mittagsangebot unter der Woche",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Die Kasse nennt die angewandte Regel"
+        }
+      }
+    },
+    {
+      "time": "15:00",
+      "title": "Ein verspätetes Hauptgericht geht aufs Haus",
+      "problem": "Tisch 9 hat vierzig Minuten auf ⟦n:dishLate⟧ gewartet, und ⟦n:floorManager⟧ gibt es aufs Haus.",
+      "handles": "Das Gericht aufs Haus wird mit seinen Kosten und dem Preis erfasst, zu dem es verkauft worden wäre, getrennt von Stornos und von Hand ausgebuchtem Bestand.",
+      "surface": "till",
+      "screen": "restaurant-waste",
+      "scene": "comp",
+      "card": {
+        "app": "Kasse",
+        "kicker": "Tisch 9 · aufs Haus",
+        "title": "⟦k:dishLate⟧",
+        "rows": [
+          {
+            "label": "Grund",
+            "value": "40 Minuten gewartet"
+          },
+          {
+            "label": "Erfasst",
+            "value": "Kosten und Verkaufspreis"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Getrennt von Stornos und Bestandsverlusten"
+        }
+      }
+    },
+    {
+      "time": "16:30",
+      "title": "Das Trinkgeld der letzten Woche, fair verteilt",
+      "problem": "Es ist Montag, und Bedienungen, Läufer, Bar und Küche wollen alle ihren Anteil am Trinkgeld der letzten Woche.",
+      "handles": "Eine Trinkgeldverteilung legt das Trinkgeld der Woche zusammen und verteilt es nach den Stunden aus der Stempeluhr und den Punkten jeder Rolle, auf die kleinste Münze genau. Mit der Freigabe wird sie verbucht. Baranteile werden ausgezahlt, der Rest geht in die nächste Lohnabrechnung.",
+      "surface": "web",
+      "screen": "restaurant-tips",
+      "scene": "tips",
+      "card": {
+        "app": "Trinkgeld",
+        "kicker": "Trinkgeldverteilung · letzte Woche",
+        "rows": [
+          {
+            "label": "Verteilt nach",
+            "value": "Stunden und Rollenpunkten"
+          },
+          {
+            "label": "Baranteile",
+            "value": "Ausgezahlt"
+          },
+          {
+            "label": "Der Rest",
+            "value": "Nächste Lohnabrechnung"
+          }
+        ],
+        "button": "Trinkgeldverteilung freigeben"
+      }
+    }
+  ],
+  "wordsTitle": "Ihre Begriffe in Clafina",
+  "words": [
+    {
+      "word": "Gastraum",
+      "meaning": "Die Tische eines Raums, dort eingezeichnet, wo sie stehen. Ein Standort kann mehrere Gasträume haben."
+    },
+    {
+      "word": "Gedecke",
+      "meaning": "Die Gäste an einem Tisch, und die Grundlage für den Umsatz pro Gedeck."
+    },
+    {
+      "word": "Tischrechnung",
+      "meaning": "Die offene Bestellung eines Tisches, vom Platznehmen bis zum Bezahlen."
+    },
+    {
+      "word": "Gänge",
+      "meaning": "Vorspeisen, Hauptgerichte und Desserts, einzeln gesendet und getaktet."
+    },
+    {
+      "word": "Station",
+      "meaning": "Wo ein Gericht zubereitet wird: Küche, Grill, Bar oder Pass. Jede hat ihren eigenen Bildschirm."
+    },
+    {
+      "word": "Abhaken und zurückholen",
+      "meaning": "Ein Koch hakt einen fertigen Bon auf dem Küchenbildschirm ab und kann ihn zurückholen."
+    },
+    {
+      "word": "86",
+      "meaning": "Ausverkauft, auf jeder Kasse und jeder Speisekarte zugleich."
+    },
+    {
+      "word": "Aufs Haus und Storno",
+      "meaning": "Aufs Haus ist ein Gericht, das kostenlos ausgegeben wird. Ein Storno ist ein Gericht, das von der Rechnung genommen wird. Beides wird mit Kosten erfasst."
+    },
+    {
+      "word": "Trinkgeldkasse",
+      "meaning": "Trinkgeld, verteilt nach Stunden, Rollenpunkten oder zu gleichen Teilen."
+    },
+    {
+      "word": "Gerichte",
+      "meaning": "So nennt das Paket Produkte. Ein Gericht ist ein Katalogartikel mit Preis aus der Preisliste."
+    }
+  ],
+  "switchesTitle": "Was das Paket „Restaurant“ einschaltet",
+  "switchesOn": [
+    {
+      "text": "Gasträume und Tische, auf einem Raster gezeichnet, mit Live-Tischstatus von der Kasse"
+    },
+    {
+      "text": "Speisekarten mit den Tagen, Zeiten und Standorten, an denen sie gelten, in Abschnitten und Gängen"
+    },
+    {
+      "text": "Gerichte mit Allergenen, Ernährungshinweisen, Kalorien und Schärfegrad, und Auswahlen mit Preisen, die sich addieren"
+    },
+    {
+      "text": "Ausverkauft auf jeder Kasse und Speisekarte, mit Grund und optionalem Ende"
+    },
+    {
+      "text": "Stationen, Weiterleitungsregeln und ein Küchenbildschirm mit Abhaken, Zurückholen und Gangtaktung"
+    },
+    {
+      "text": "Rezepte mit Unterrezepten und Zubereitungsverlust, und Speisenkalkulation mit Marge"
+    },
+    {
+      "text": "Abfall, Stornos und Gerichte aufs Haus, jeweils mit Kosten erfasst"
+    },
+    {
+      "text": "Vor Ort, zum Mitnehmen und Lieferung, mit Preisregeln nach Bestellart, Tag und Uhrzeit"
+    },
+    {
+      "text": "Menüs mit Auswahl und Aufpreisen für Upgrades"
+    },
+    {
+      "text": "Trinkgeld getrennt vom Umsatz, verteilt pro Person oder über die Trinkgeldkasse, bar oder über die Lohnabrechnung"
+    },
+    {
+      "text": "Rollenvorlagen für Bedienung, Empfang und Küchenchef"
+    },
+    {
+      "text": "Fotos auf der Speisekarte und Speisekarten in mehr als einer Sprache",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "sharesTitle": "Was es mit dem Rest von Clafina teilt",
+  "shares": [
+    {
+      "route": "product-pos",
+      "text": "Tischrechnungen werden an derselben Kasse und mit denselben Zahlungen bezahlt wie jeder andere Verkauf."
+    },
+    {
+      "route": "product-bookings",
+      "text": "Tische sind buchbar, so hält eine Reservierung einen Tisch im Gastraum frei."
+    },
+    {
+      "route": "product-stock",
+      "text": "Zutaten werden aus dem Bestand gebucht, wenn die Küche ein Gericht beginnt, und Abfall geht vom selben Bestand ab."
+    },
+    {
+      "route": "product-hr",
+      "text": "Trinkgeldverteilungen lesen die Stunden aus der Stempeluhr und zahlen Anteile über die Lohnabrechnung."
+    },
+    {
+      "route": "product-finance",
+      "text": "Trinkgeld, das den Mitarbeitern zusteht, und Trinkgeld, das im Haus bleibt, wird im Hauptbuch verbucht."
+    },
+    {
+      "route": "product-business-health",
+      "text": "Gedecke, Umsatz pro Gedeck, Tischbelegungen, Küchenzeit, Stornos, Gerichte aufs Haus und Abfall in Ihren Berichten."
+    }
+  ],
+  "modulesTitle": "Was ein Restaurant in Clafina nutzt",
+  "modules": [
+    "product-pos",
+    "product-bookings",
+    "product-stock",
+    "product-online-shop",
+    "product-hr",
+    "product-finance",
+    "product-business-health"
+  ],
+  "faqTitle": "Fragen, die Restaurants stellen",
+  "faq": [
+    {
+      "q": "Funktioniert das Paket auch für ein Café oder eine Bar?",
+      "a": "Ja. Restaurants, Cafés, Bars und Thekenservice sind Betriebsarten desselben Pakets, festgelegt in seinen Einstellungen. Sie können es an einem Standort einschalten und an einem anderen aus lassen."
+    },
+    {
+      "q": "Wie kommt ein Gericht an den Grill und nicht an die Bar?",
+      "a": "Sie legen Regeln nach Gericht, Kategorie oder Gang fest, mit einer für alles andere. Eine Vorschau zeigt, wohin jedes Gericht geht, und warum."
+    },
+    {
+      "q": "Was passiert, wenn eine Zutat knapp wird?",
+      "a": "Sie wählen: Senden erlauben und markieren, die Bedienung warnen, das Senden sperren oder das Gericht als ausverkauft markieren."
+    },
+    {
+      "q": "Kann ein Gericht nach dem Senden auf eine andere Tischrechnung wechseln?",
+      "a": "Ja. Sein Küchenbon geht mit."
+    },
+    {
+      "q": "Können Gäste in unserem Onlineshop vorbestellen?",
+      "a": "Ja, für ein Abholfenster, mit einer Obergrenze, wie viele Bestellungen jedes Fenster annimmt. Sie kommen als Kundenaufträge an."
+    },
+    {
+      "q": "Kann die Speisekarte Fotos und andere Sprachen zeigen?",
+      "a": "Ja. Jedes Gericht kann ein Foto haben, und eine Speisekarte lässt sich in mehr als einer Sprache anzeigen.",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "relatedTitle": "Verwandte Branchen",
+  "related": [
+    "industry-accommodation",
+    "industry-events",
+    "industry-retail"
+  ],
+  "cta": {
+    "title": "Zeichnen Sie noch heute Ihren Gastraum.",
+    "body": "Starten Sie kostenlos, schalten Sie das Paket „Restaurant“ für Ihren Standort ein und richten Sie Küche und Bar in einem Schritt ein."
+  }
+}

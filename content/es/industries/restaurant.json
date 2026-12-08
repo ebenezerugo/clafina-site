@@ -1,0 +1,428 @@
+{
+  "kind": "industry-story",
+  "sources": [
+    "RESTAURANT.md",
+    "INDUSTRY_PACKS.md",
+    "ROADMAP.md",
+    "STOREFRONT_STUDIO.md",
+    "docs/industry-facts.md#industry-restaurant"
+  ],
+  "meta": {
+    "title": "Restaurantes: el salón, la cocina y la caja · Clafina",
+    "description": "Mesas y cuentas abiertas en la caja, comandas en la pantalla de cocina, costo por plato según la receta y propinas bien repartidas. Paquete de Restaurante para Clafina."
+  },
+  "core": false,
+  "hero": {
+    "eyebrow": "Restaurante",
+    "title": "El salón, la cocina y la contabilidad, en una sola caja.",
+    "lede": "Cada mesa con el nombre de su estado, cada plato a la estación correcta y lo que realmente deja cada plato.",
+    "screen": "restaurant-floor"
+  },
+  "business": {
+    "name": "⟦n:restaurant⟧",
+    "place": "⟦n:restaurantPlace⟧",
+    "label": true,
+    "about": "Un restaurante con un salón interior, una terraza y un bar, que sirve almuerzos entre semana y cenas todas las noches."
+  },
+  "story": "restaurant",
+  "photos": "restaurant",
+  "dayTitle": "Un lunes en ⟦n:restaurant⟧",
+  "moments": [
+    {
+      "time": "10:00",
+      "title": "¿Cuánto deja hoy cada plato?",
+      "problem": "El pollo volvió a subir. ⟦k:chef⟧, el chef principal, quiere saber cuánto deja el plato de ⟦n:dishMain⟧ con los costos de hoy.",
+      "handles": "Costo de platos calcula una porción a partir de la receta al costo de inventario de hoy, la compara con el precio sin impuestos y muestra el margen. Dos platos configurados para descontar inventario dos veces se señalan, y un clic los corrige.",
+      "surface": "web",
+      "screen": "restaurant-dish-costs",
+      "scene": "costing",
+      "card": {
+        "app": "Costo de platos",
+        "kicker": "Costo de platos · hoy",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Costo por porción",
+            "value": "Subió desde la semana pasada",
+            "tone": "warn"
+          },
+          {
+            "label": "Precio sin impuestos",
+            "value": "Sin cambios"
+          },
+          {
+            "label": "Margen",
+            "value": "Menor que lo planeado",
+            "tone": "warn"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "2 platos descuentan inventario dos veces · un clic los corrige"
+        }
+      }
+    },
+    {
+      "time": "11:30",
+      "title": "El pescado no llegó",
+      "problem": "La entrega de ⟦n:fish⟧ no ha llegado, y el almuerzo abre en media hora.",
+      "handles": "⟦k:floorManager⟧ marca el plato de ⟦n:fish⟧ a la parrilla como agotado una sola vez, con un motivo. Todas las cajas y todos los menús lo muestran al instante. Con la opción activada, un plato cuyos ingredientes se acaban queda agotado solo.",
+      "surface": "web",
+      "scene": "nofish",
+      "card": {
+        "app": "Menú",
+        "kicker": "Menú · agotado",
+        "title": "⟦k:fish⟧ a la parrilla",
+        "rows": [
+          {
+            "label": "Estado",
+            "value": "Agotado",
+            "tone": "bad"
+          },
+          {
+            "label": "Motivo",
+            "value": "La entrega no llegó"
+          },
+          {
+            "label": "Se muestra en",
+            "value": "Todas las cajas y menús"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Marcado una sola vez por ⟦n:floorManager⟧"
+        }
+      }
+    },
+    {
+      "time": "12:30",
+      "title": "Llega una reserva para cuatro",
+      "problem": "⟦k:partyFamily⟧ están en la puerta, y ⟦n:host⟧ necesita saber qué mesa es la suya y cuáles están libres.",
+      "handles": "El salón muestra cada mesa con el color y el nombre de su estado y cuánto tiempo lleva así, con la mesa 5 apartada para su reserva. ⟦k:host⟧ los sienta y abre la cuenta.",
+      "surface": "till",
+      "scene": "party",
+      "card": {
+        "app": "Salón",
+        "kicker": "Salón · sala interior",
+        "title": "Mesa 5",
+        "rows": [
+          {
+            "label": "Reserva",
+            "value": "Grupo de 4"
+          },
+          {
+            "label": "Antes",
+            "value": "Apartada para la reserva"
+          },
+          {
+            "label": "Ahora",
+            "value": "Sentados",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Cuenta abierta por ⟦n:host⟧"
+        }
+      }
+    },
+    {
+      "time": "12:45",
+      "title": "El pedido tiene que llegar a los cocineros correctos",
+      "problem": "Los pedidos de ⟦n:dishGrill⟧ van a la parrilla, los platos fuertes a la cocina y las bebidas al bar.",
+      "handles": "La caja pide las opciones que hay que responder, como el término de cocción de ⟦n:dishGrill⟧, antes de enviar. Cada plato va a su estación según las reglas que usted defina. En la pantalla de cocina, las comandas se ponen ámbar y luego rojas mientras esperan, y los cocineros las despachan cuando están listas.",
+      "surface": "till",
+      "screen": "pos-kitchen",
+      "scene": "stations",
+      "card": {
+        "app": "Pantalla de cocina",
+        "kicker": "Mesa 5 · pedido enviado",
+        "rows": [
+          {
+            "label": "⟦k:dishGrill⟧",
+            "value": "Parrilla"
+          },
+          {
+            "label": "Fuertes",
+            "value": "Cocina"
+          },
+          {
+            "label": "Bebidas",
+            "value": "Barra"
+          }
+        ],
+        "note": {
+          "tone": "warn",
+          "text": "Las comandas se ponen ámbar y luego rojas mientras esperan"
+        }
+      }
+    },
+    {
+      "time": "13:10",
+      "title": "Casi sin ⟦n:dishSide⟧",
+      "problem": "Una mesa pide ⟦n:dishSide⟧, y en la cocina quedan pocas existencias de ⟦n:sideIngredient⟧.",
+      "handles": "Con la opción de avisar al mesero activada, la caja lista lo que falta y ⟦n:host⟧ puede enviarlo de todos modos. Usted elige para cada ubicación si permitir y señalar, avisar, bloquear el envío o marcar el plato como agotado.",
+      "surface": "till",
+      "scene": "low",
+      "card": {
+        "app": "Caja",
+        "kicker": "Antes de enviar el pedido",
+        "title": "⟦k:dishSide⟧",
+        "rows": [
+          {
+            "label": "Falta",
+            "value": "⟦k:sideIngredient⟧",
+            "tone": "warn"
+          },
+          {
+            "label": "Regla aquí",
+            "value": "Avisar al mesero"
+          }
+        ],
+        "button": "Enviar de todos modos"
+      }
+    },
+    {
+      "time": "14:00",
+      "title": "Un pedido para llevar durante la oferta de almuerzo",
+      "problem": "Un cliente en el mostrador quiere un plato de ⟦n:dishMain⟧ para llevar, al precio de almuerzo entre semana.",
+      "handles": "La cuenta se marca como para llevar. Las reglas de precios por tipo de pedido, día y hora cambian el precio de la lista de precios, y la caja muestra el nombre de la regla que se aplicó.",
+      "surface": "till",
+      "scene": "takeaway",
+      "card": {
+        "app": "Caja",
+        "kicker": "Cuenta · para llevar",
+        "title": "⟦k:dishMain⟧",
+        "rows": [
+          {
+            "label": "Tipo de pedido",
+            "value": "Para llevar"
+          },
+          {
+            "label": "Regla de precios",
+            "value": "Almuerzo entre semana",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "La caja muestra la regla que se aplicó"
+        }
+      }
+    },
+    {
+      "time": "15:00",
+      "title": "Un plato fuerte atrasado va por cuenta de la casa",
+      "problem": "La mesa 9 esperó cuarenta minutos su ⟦n:dishLate⟧, y ⟦n:floorManager⟧ decide no cobrarlo.",
+      "handles": "La cortesía se registra con lo que costó el plato y el precio al que se habría vendido, aparte de las anulaciones y del inventario dado de baja a mano.",
+      "surface": "till",
+      "screen": "restaurant-waste",
+      "scene": "comp",
+      "card": {
+        "app": "Caja",
+        "kicker": "Mesa 9 · cortesía",
+        "title": "⟦k:dishLate⟧",
+        "rows": [
+          {
+            "label": "Motivo",
+            "value": "Esperó 40 minutos"
+          },
+          {
+            "label": "Registrado",
+            "value": "Costo y precio de venta"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Aparte de las anulaciones y del inventario perdido"
+        }
+      }
+    },
+    {
+      "time": "16:30",
+      "title": "Las propinas de la semana pasada, repartidas con justicia",
+      "problem": "Es lunes, y los meseros, los ayudantes de mesero, el bar y la cocina quieren su parte de las propinas de la semana pasada.",
+      "handles": "Un reparto de propinas junta las propinas de la semana según las horas del reloj de asistencia y los puntos de cada rol, hasta la moneda más pequeña. Al aprobarlo se contabiliza. Las partes en efectivo se pagan, y el resto va en la siguiente nómina.",
+      "surface": "web",
+      "screen": "restaurant-tips",
+      "scene": "tips",
+      "card": {
+        "app": "Propinas",
+        "kicker": "Reparto de propinas · semana pasada",
+        "rows": [
+          {
+            "label": "Repartidas por",
+            "value": "Horas y puntos por rol"
+          },
+          {
+            "label": "Partes en efectivo",
+            "value": "Pagadas"
+          },
+          {
+            "label": "El resto",
+            "value": "Próxima nómina"
+          }
+        ],
+        "button": "Aprobar reparto de propinas"
+      }
+    }
+  ],
+  "wordsTitle": "Sus palabras, en Clafina",
+  "words": [
+    {
+      "word": "Salón",
+      "meaning": "Las mesas de un ambiente, dibujadas donde están. Una ubicación puede tener varios salones."
+    },
+    {
+      "word": "Cubiertos",
+      "meaning": "Los comensales de una mesa, y la base sobre la que se calcula el consumo por cubierto."
+    },
+    {
+      "word": "Cuenta abierta",
+      "meaning": "El pedido abierto de una mesa, desde que se sienta hasta que paga."
+    },
+    {
+      "word": "Tiempos",
+      "meaning": "Entradas, platos fuertes y postres, que se envían y se sirven cada uno a su ritmo."
+    },
+    {
+      "word": "Estación",
+      "meaning": "Donde se prepara un plato: la cocina, la parrilla, el bar o el pase. Cada una tiene su propia pantalla."
+    },
+    {
+      "word": "Despachar y recuperar",
+      "meaning": "Un cocinero despacha una comanda terminada de la pantalla de cocina, y puede recuperarla."
+    },
+    {
+      "word": "86",
+      "meaning": "Agotado, en todas las cajas y todos los menús a la vez."
+    },
+    {
+      "word": "Cortesía y anulación",
+      "meaning": "Una cortesía es un plato que no se cobra. Una anulación es un plato que se quita de la cuenta. Ambas se costean."
+    },
+    {
+      "word": "Fondo común de propinas",
+      "meaning": "Propinas repartidas por horas, por puntos de rol o en partes iguales."
+    },
+    {
+      "word": "Platos",
+      "meaning": "Lo que el paquete llama productos. Un plato es un artículo del catálogo con precio de la lista de precios."
+    }
+  ],
+  "switchesTitle": "Lo que activa el paquete de Restaurante",
+  "switchesOn": [
+    {
+      "text": "Salones y mesas dibujados en una cuadrícula, y estados de mesa en vivo desde la caja"
+    },
+    {
+      "text": "Menús con los días, horarios y ubicaciones en que se sirven, en secciones y tiempos"
+    },
+    {
+      "text": "Platos con alérgenos, etiquetas de dieta, calorías y nivel de picante, y opciones con precios que se suman"
+    },
+    {
+      "text": "Agotado en todas las cajas y todos los menús, con un motivo y un fin opcional"
+    },
+    {
+      "text": "Estaciones, reglas de envío y una pantalla de cocina con despacho, recuperación y ritmo por tiempos"
+    },
+    {
+      "text": "Recetas con subrecetas y merma de preparación, y costo y margen por plato"
+    },
+    {
+      "text": "Desperdicios, anulaciones y cortesías, cada uno costeado"
+    },
+    {
+      "text": "Para comer aquí, para llevar y a domicilio, con reglas de precios por tipo de pedido, día y hora"
+    },
+    {
+      "text": "Menús fijos con opciones y suplementos por mejora"
+    },
+    {
+      "text": "Propinas separadas de las ventas y repartidas por persona o en fondo común, en efectivo o por nómina"
+    },
+    {
+      "text": "Plantillas de rol para Mesero, Anfitrión y Chef"
+    },
+    {
+      "text": "Fotos en el menú, y menús en más de un idioma",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "sharesTitle": "Lo que comparte con el resto de Clafina",
+  "shares": [
+    {
+      "route": "product-pos",
+      "text": "Las cuentas abiertas se pagan en la misma caja y con los mismos pagos que cualquier otra venta."
+    },
+    {
+      "route": "product-bookings",
+      "text": "Las mesas se pueden reservar, así que una reserva aparta una mesa en el salón."
+    },
+    {
+      "route": "product-stock",
+      "text": "Los ingredientes salen del inventario cuando la cocina empieza un plato, y los desperdicios salen del mismo conteo."
+    },
+    {
+      "route": "product-hr",
+      "text": "Los repartos de propinas leen las horas del reloj de asistencia y pagan las partes por nómina."
+    },
+    {
+      "route": "product-finance",
+      "text": "Las propinas que se deben al personal y las que se queda la casa se contabilizan en el libro mayor."
+    },
+    {
+      "route": "product-business-health",
+      "text": "Cubiertos, consumo por cubierto, rotación de mesas, tiempo de cocina, anulaciones, cortesías y desperdicios en sus reportes."
+    }
+  ],
+  "modulesTitle": "Las partes de Clafina que usa un restaurante",
+  "modules": [
+    "product-pos",
+    "product-bookings",
+    "product-stock",
+    "product-online-shop",
+    "product-hr",
+    "product-finance",
+    "product-business-health"
+  ],
+  "faqTitle": "Preguntas que hacen los restaurantes",
+  "faq": [
+    {
+      "q": "¿El paquete sirve también para una cafetería o un bar?",
+      "a": "Sí. Restaurantes, cafeterías, bares y servicio en mostrador son formas de usar el mismo paquete, definidas en su configuración. Puede activarlo en una ubicación y dejarlo desactivado en otra."
+    },
+    {
+      "q": "¿Cómo llega un plato a la parrilla y no al bar?",
+      "a": "Usted define reglas por plato, categoría o tiempo, con una para todo lo demás. Una vista previa muestra adónde va cada plato, y por qué."
+    },
+    {
+      "q": "¿Qué pasa cuando falta un ingrediente?",
+      "a": "Usted elige: permitir el envío y señalarlo, avisar al mesero, bloquear el envío o marcar el plato como agotado."
+    },
+    {
+      "q": "¿Un plato puede pasar a otra cuenta después de enviado?",
+      "a": "Sí. Su comanda de cocina se va con él."
+    },
+    {
+      "q": "¿Los clientes pueden pedir por adelantado en nuestra tienda en línea?",
+      "a": "Sí, para una franja de recogida con un límite de pedidos por franja. Llegan como órdenes de venta."
+    },
+    {
+      "q": "¿El menú puede mostrar fotos y otros idiomas?",
+      "a": "Sí. Cada plato puede llevar una foto, y un menú se puede mostrar en más de un idioma.",
+      "prelaunch": "industry-restaurant"
+    }
+  ],
+  "relatedTitle": "Rubros cercanos al suyo",
+  "related": [
+    "industry-accommodation",
+    "industry-events",
+    "industry-retail"
+  ],
+  "cta": {
+    "title": "Dibuje su salón hoy.",
+    "body": "Comience gratis, active el paquete de Restaurante en su local y configure una cocina y un bar en un solo paso."
+  }
+}

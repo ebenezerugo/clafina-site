@@ -1,0 +1,28 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Conexión del dominio propio de un negocio al correo de Clafina. Cuatro registros pasan, uno aún falta y el dominio entra en vivo cuando pasan todos los registros requeridos.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Lagos" },
+  "nav": [
+    { "label": "Correo", "items": [{ "label": "Buzones" }, { "label": "Alias" }, { "label": "Dominios", "active": true }, { "label": "Políticas" }, { "label": "Registro de auditoría" }] }
+  ],
+  "title": "brightharbour.example",
+  "subtitle": "Publique estos registros donde se administra su dominio y luego presione Verificar.",
+  "actions": [{ "label": "Copiar todos los registros" }, { "label": "Verificar", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Agregar el dominio", "Publicar registros", "Verificar", "En vivo"], "current": 2 },
+    { "type": "table", "title": "Registros", "columns": [{ "label": "Registro" }, { "label": "Qué hace" }, { "label": "Necesario" }, { "label": "Revisión" }], "rows": [
+      ["TXT _commerce-mail", "Prueba que el dominio es suyo", "Obligatorio", { "pill": "good", "text": "Encontrado" }],
+      ["MX", "El correo del dominio llega a sus buzones", "Obligatorio", { "pill": "good", "text": "Encontrado" }],
+      ["TXT (SPF)", "Los receptores confían en los servidores que envían por usted", "Obligatorio", { "pill": "good", "text": "Encontrado" }],
+      ["TXT (DKIM)", "Cada mensaje que envía va firmado", "Obligatorio", { "pill": "good", "text": "Encontrado" }],
+      ["TXT _dmarc", "Indica a los receptores qué hacer con el correo que falla", "Obligatorio", { "pill": "bad", "text": "Falta" }],
+      ["CNAME autoconfig", "Las aplicaciones de correo se configuran solas", "Recomendado", { "pill": "warn", "text": "No agregado" }]
+    ] },
+    { "type": "attention", "title": "Falta un registro requerido", "items": [
+      { "tone": "warn", "icon": "alert", "title": "Agregue el registro DMARC y luego presione Verificar", "body": "El dominio entra en vivo cuando pasan todos los registros requeridos, así sus primeros mensajes ya llegan bien a las bandejas de entrada.", "action": "Mostrar el registro" }
+    ] }
+  ]
+}

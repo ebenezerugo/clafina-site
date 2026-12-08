@@ -1,0 +1,954 @@
+{
+  "kind": "help-use-cases",
+  "module": "manufacturing",
+  "sources": [
+    "content/en/help/guides/manufacturing.json (the articles on plants, work centres, machines, people, bills, routings, lifecycle, changes, production orders, planning, scheduling, shop floor, quality, held output, projects, risks and costing)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/production/work-orders.component.ts and work-order-detail.component.ts (statuses, material filters, actions)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/shopfloor/shop-floor.component.ts (windows, tabs, OEE parts)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/automation, audit and search components"
+  ],
+  "story": {
+    "question": "Por que usar a Manufatura?",
+    "title": "Saiba o que você consegue produzir, o que isso exige e quanto custou, antes e depois do trabalho feito",
+    "rule": "Uma promessa de entrega só vale tanto quanto o seu conhecimento dos materiais, máquinas, pessoas e tempo que há por trás dela.",
+    "why": "A Manufatura reúne tudo o que vai da decisão do que produzir até os produtos acabados chegarem ao estoque. Uma lista de materiais é a relação do que entra em um produto. Um roteiro é a relação das etapas por onde ele passa. Uma ordem de produção diz quantos produzir e até quando. O planejamento a transforma em ordens de serviço (os serviços do chão de fábrica), reserva os materiais e avisa cedo se a data corre risco.",
+    "steps": [
+      "Você descreve cada produto uma vez: a lista de materiais e o roteiro, liberados a partir de um dia que você escolhe.",
+      "Você configura as fábricas, os centros de trabalho (os lugares onde o trabalho é feito), as máquinas, as ferramentas e as pessoas, com horários de trabalho e habilidades.",
+      "Você cria uma ordem de produção. O planejamento calcula as ordens de serviço, os materiais e as datas. Você libera para o chão de fábrica.",
+      "Os operadores iniciam, informam e concluem cada etapa pelo celular ou por uma tela no chão de fábrica. O estoque se movimenta e o custo se forma conforme eles informam.",
+      "Verificações de qualidade, paradas e unidades perdidas são registradas na hora, e você lê quanto o serviço custou em comparação com o que deveria ter custado."
+    ],
+    "forYou": {
+      "any": "{name} pode responder a um cliente sim ou não sobre uma data de entrega, com os motivos, e ver em {places} o que está rodando, o que está parado e o que está atrasado.",
+      "manufacturing": "É toda a sua linha de produção em um único registro: projeto, programação, chão de fábrica, qualidade e custo. Uma alteração em uma lista ou roteiro é liberada como nova versão, então uma ordem em andamento mantém a versão com que foi planejada.",
+      "wholesale": "Se você embala, mistura ou monta o que vende, produza aqui. Os produtos acabados entram no estoque, prontos para pedidos de venda, pelo custo de produção.",
+      "restaurant": "Uma cozinha central é uma fábrica. A receita é a lista de materiais, as etapas de preparo são o roteiro e cada lote é uma ordem de produção que abastece o estoque das suas unidades.",
+      "construction": "Peças feitas para uma obra, como esquadrias, painéis ou acabamentos, podem ser produzidas como um projeto de manufatura, com tarefas, riscos e orçamento próprios.",
+      "farming": "O processamento do que você cultiva, como prensar óleo, moer ou embalar, pode rodar como ordens de produção, com o rendimento e o desperdício registrados."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Verifique se um novo pedido pode ser entregue na data do cliente e veja qual material ou máquina o segura",
+        "example": "Marceneiro · Lagos"
+      },
+      {
+        "for": "manufacturing",
+        "text": "Libere uma lista de materiais e um roteiro para um produto novo e crie a primeira ordem de produção a partir deles",
+        "example": "Fábrica de plásticos · Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Faça os molhos e os assados de cada dia como uma ordem de produção, para que o estoque de cada unidade seja contado e custeado",
+        "example": "Cozinha central · Accra"
+      },
+      {
+        "for": "farming",
+        "text": "Registre um lote de mandioca moída em farinha, com as unidades perdidas e o custo da rodada",
+        "example": "Agroprocessador · Ibadan"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "question": "Por que criar ordens de produção?",
+      "title": "Uma ordem de produção diz o que produzir, quanto e até quando, e a transforma em trabalho",
+      "rule": "A promessa de produzir algo precisa ser registrada antes de usar material. Uma ordem de produção é essa promessa.",
+      "why": "Uma ordem de produção é sua instrução para produzir uma quantidade de um produto até uma data. O planejamento a transforma em ordens de serviço (uma para o produto e uma para cada subconjunto que o estoque não cobre), reserva o estoque livre de que ela precisa e calcula as datas. Você vê na hora se ela vai terminar atrasada ou se faltam materiais.",
+      "steps": [
+        "Você clica em Nova ordem de produção e escolhe o produto, a quantidade, o dia em que é necessária e a fábrica. Ela pode ser para a entrega de um projeto, uma linha de um pedido de venda ou nada em particular.",
+        "Ela começa como rascunho. Você clica em Planejar e lê Sobre o plano, que diz se ela vai terminar atrasada ou se faltam materiais.",
+        "Se faltam materiais, você pede o que falta em Ações e uma requisição de compra em rascunho é criada para eles.",
+        "Você clica em Liberar para o chão de fábrica e as ordens de serviço aparecem para as pessoas que fazem o trabalho."
+      ],
+      "forYou": {
+        "any": "Você só promete uma data depois que o planejamento mostrou os materiais e o tempo que há por trás dela.",
+        "manufacturing": "Crie uma ordem por serviço de cliente ou por lote. Alterar a quantidade, a data ou a fábrica de uma ordem planejada faz o planejamento de novo, então os números nunca ficam velhos.",
+        "wholesale": "Vincule a ordem a uma linha de um pedido de venda, para que a quantidade e a data do cliente sejam preenchidas e os produtos acabados voltem para essa venda.",
+        "construction": "Vincule a ordem à entrega de um projeto, para que o que você produz para uma obra seja contado nessa obra.",
+        "restaurant": "Use uma ordem por lote de preparo de um dia ou de um evento, para que os ingredientes estejam reservados antes de a cozinha começar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Planeje uma ordem de 500 unidades, descubra que faltam dois materiais e crie a requisição na mesma página",
+          "example": "Fabricante de sabão · Kumasi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Crie uma ordem a partir de uma linha do pedido de venda de um cliente, para que os produtos acabados fiquem ligados a essa venda",
+          "example": "Distribuidor de alimentos embalados · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Crie uma ordem para a entrega de um projeto, como 40 esquadrias de janela, para que o custo vá para o projeto",
+          "example": "Marcenaria · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Planeje a ordem de novo depois que uma nova lista de materiais for liberada, para que ela use a versão mais nova",
+          "example": "Confecção · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "question": "O que é uma ordem de serviço?",
+      "title": "Uma ordem de serviço é um serviço do chão de fábrica: o que produzir, quanto, onde e até quando",
+      "rule": "As pessoas do chão de fábrica precisam de um serviço claro por vez, com os materiais e as etapas ao lado.",
+      "why": "Uma ordem de serviço é criada quando uma ordem de produção é planejada. Ela reúne o produto ou subconjunto, as operações copiadas do roteiro, os materiais e a situação de cada um no estoque, e quem está fazendo. Você usa esta página para ver quais serviços esperam, estão em andamento, pausados ou concluídos e quais estão sem material.",
+      "steps": [
+        "Abra Ordens de serviço e filtre pela situação ou pelos materiais: disponíveis, parciais ou em falta.",
+        "Abra uma ordem de serviço para ver suas operações, seus materiais e os subconjuntos abaixo dela.",
+        "Pelas ações dela, você reserva o que está livre, pede o que falta, encomenda o trabalho enviado a um fornecedor ou devolve o estoque reservado.",
+        "Escolha um operador e conclua a ordem de serviço quando ela estiver pronta. Você também pode imprimir a etiqueta para o chão de fábrica."
+      ],
+      "forYou": {
+        "any": "Uma lista mostra o que está aberto, em espera, em andamento, pausado e concluído, para que nada passe despercebido.",
+        "manufacturing": "Filtre por materiais em falta para ver quais serviços não podem começar e peça o que falta em um só passo.",
+        "wholesale": "Imprima a etiqueta para que os embaladores leiam a ordem de serviço e a abram na tela do chão de fábrica.",
+        "restaurant": "Um preparo de um item do cardápio é uma ordem de serviço, e o cozinheiro vê os ingredientes a retirar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Filtre as ordens de serviço com material em falta na manhã de segunda e peça os itens que faltam antes de alguém começar",
+          "example": "Padaria · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Encomende o trabalho enviado a um fornecedor de revestimento para uma ordem de serviço, enquanto o resto fica na casa",
+          "example": "Metalúrgica · Durban"
+        },
+        {
+          "for": "any",
+          "text": "Cancele uma ordem de serviço de um pedido de cliente cancelado e devolva o estoque reservado",
+          "example": "Marceneiro · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "question": "Como verifico uma data de entrega?",
+      "title": "Responda sim ou não a um cliente sobre uma data, e saiba por quê, sem se comprometer com nada",
+      "rule": "Você não deve prometer uma data que não pode cumprir.",
+      "why": "O Planejamento pergunta se uma quantidade pode ser produzida até um dia, sem reservar estoque nem marcar tempo. Você recebe sim ou não, o dia em que terminaria e o último dia para o trabalho começar. Ele mostra o que segura a data: materiais, fornecedores, capacidade, manutenção, equipe e roteiros. Também lista as faltas de material, o que produzir porque o estoque está no ponto de reposição ou abaixo dele, e a carga semanal de cada centro de trabalho.",
+      "steps": [
+        "Abra Planejamento e vá para Conseguimos entregar?, depois escolha o produto, a quantidade e o dia e, se quiser, uma fábrica.",
+        "Clique em Verificar a data e leia a resposta, o dia de término e o último dia para começar.",
+        "Leia os fatores: cada um diz o que segura a data.",
+        "Abra Faltas e crie requisições para o que as ordens de serviço em andamento ainda não têm, ou abra A produzir para iniciar uma ordem de produção de itens no ponto de reposição ou abaixo dele."
+      ],
+      "forYou": {
+        "any": "Você responde a um cliente em minutos, com motivos, e nada fica reservado até você decidir.",
+        "manufacturing": "Use Capacidade para ver qual centro de trabalho tem mais espera do que consegue fazer em uma semana, antes de aceitar outro pedido.",
+        "wholesale": "A produzir mostra os itens no ponto de reposição ou abaixo dele, para você produzir estoque antes que um cliente peça.",
+        "farming": "Verifique se uma rodada de processamento para a quantidade de um comprador pode ser feita antes de a janela da colheita fechar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Diga a um comprador sim, até o dia 14, e o último dia para começar, pela resposta na tela",
+          "example": "Gráfica · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Leia a visão Capacidade e descubra que o centro de solda está sobrecarregado na semana 3, depois mova o trabalho",
+          "example": "Serralheria · Johannesburg"
+        },
+        {
+          "for": "wholesale",
+          "text": "Inicie ordens de produção a partir da lista A produzir para itens que chegaram ao ponto de reposição",
+          "example": "Fabricante de cosméticos · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "question": "Como funciona a programação?",
+      "title": "Coloque cada operação em uma máquina e em um horário e mova arrastando",
+      "rule": "Máquinas e pessoas só fazem uma coisa de cada vez. Uma programação que ignora isso é um desejo.",
+      "why": "A Programação coloca cada operação em uma máquina e dá pessoas a ela, as mais urgentes primeiro, usando os horários de trabalho, as habilidades, a situação das máquinas e os turnos que você configurou. Um movimento que quebra uma regra é recusado, com o motivo. Você vê o resultado por máquina, centro de trabalho, pessoa, linha ou ordem, em linha do tempo, calendário ou quadro.",
+      "steps": [
+        "Clique em Rodar a programação. Cada operação é colocada em uma máquina, as mais urgentes primeiro. Testar a programação mostra o resultado sem guardá-lo.",
+        "Veja o quadro por máquina, centro de trabalho, pessoa, linha ou ordem.",
+        "Arraste uma barra para um novo horário. Se ela não puder ir para lá, você é avisado do motivo e pode optar por movê-la e planejar o resto em volta.",
+        "Abra Precisa de atenção para ver o que ainda não foi programado e Gargalos para os centros de trabalho com mais trabalho do que conseguem fazer."
+      ],
+      "forYou": {
+        "any": "Uma operação movida fica onde você a colocou na próxima vez que a programação rodar, então suas decisões são mantidas.",
+        "manufacturing": "Quando uma máquina quebra, suas operações param e as ordens que esperavam por ela são programadas de novo. Use Cenários para fazer perguntas do tipo e se em uma cópia do plano.",
+        "construction": "O trabalho da oficina para um projeto pode ser visto por ordem, para você dizer à equipe da obra quando as peças estarão prontas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Teste a programação em uma cópia primeiro, confira o resultado e só depois guarde",
+          "example": "Fábrica de embalagens · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Arraste uma ordem urgente para antes das outras e aceite o motivo da recusa quando a máquina está fechada naquele dia",
+          "example": "Fábrica de moldagem de plástico · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Abra Gargalos e encontre o único centro que segura três ordens, depois adicione um turno",
+          "example": "Metalúrgica · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Rode um cenário com uma máquina parada por uma semana e veja quais entregas mudam",
+          "example": "Marceneiro · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "question": "O que a página Chão de fábrica mostra?",
+      "title": "Veja o que está sendo produzido, por quem, em qual máquina e como está indo",
+      "rule": "Quem dirige uma fábrica precisa saber a situação do chão de fábrica sem andar por ele.",
+      "why": "Chão de fábrica é a visão ao vivo da fábrica: ordens de serviço em andamento e atrasadas, máquinas rodando e paradas, pessoas apontadas em uma operação e números de uma janela de tempo: unidades produzidas, ritmo de produção, refugo, tempo de parada e eficiência (OEE, que combina quanto a produção esteve disponível, quão rápida e quão boa foi). Ela se atualiza sempre que algo no chão de fábrica é informado.",
+      "steps": [
+        "Escolha a janela: as últimas 8 horas, 24 horas, 3 dias ou uma semana.",
+        "Leia Agora para o trabalho em andamento e Máquinas e pessoas para o que está rodando ou parado e por quê.",
+        "Abra Paradas para ver onde o tempo foi e clique em Meu trabalho para abrir seus próprios serviços.",
+        "Os administradores mantêm a lista de motivos de paradas, pausas e refugo em Motivos."
+      ],
+      "forYou": {
+        "any": "Uma página diz ao supervisor o que está atrasado, o que está parado e quem está em quê, com o motivo de cada parada.",
+        "manufacturing": "Leia o refugo e o tempo de parada da janela e o OEE, com suas três partes em palavras ao lado, para ver qual delas corrigir.",
+        "wholesale": "Se você embala ou monta, a mesma página mostra as linhas de embalagem e quem está nelas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Abra a página no início de um turno e veja qual máquina está parada e o motivo informado",
+          "example": "Envasadora · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare o refugo e o tempo de parada da última semana para descobrir qual motivo de parada custou mais tempo",
+          "example": "Fábrica de plásticos · Mombasa"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Confira no fim do dia se ninguém ficou apontado em uma operação já concluída",
+          "example": "Confecção · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "question": "Como os operadores usam Meu trabalho?",
+      "title": "Inicie, informe e conclua uma etapa pelo celular ou por uma tela no chão de fábrica",
+      "rule": "O registro do que foi produzido deve ser feito por quem produziu, na hora.",
+      "why": "Meu trabalho lista os serviços dados a você, os que estão rodando primeiro. Você abre uma operação e vê as quantidades, os materiais, as instruções, os avisos de segurança, os desenhos e a máquina. Você inicia, informa unidades boas e perdidas, informa qualquer problema e conclui. O estoque e o custo se movimentam conforme você informa. Ele continua funcionando sem conexão e envia o que você fez quando voltar a ficar online.",
+      "steps": [
+        "Abra Meu trabalho, ou leia a etiqueta de uma ordem de serviço, e abra a operação.",
+        "Retire os materiais consumidos nesta etapa. Devolva o que não usar e dê baixa no que estiver danificado.",
+        "Clique em Iniciar: a máquina aparece como rodando e seu tempo começa a contar. Informe as unidades boas e perdidas conforme avança, com o motivo das perdidas.",
+        "Clique em Concluir quando terminar. Na última operação, as unidades boas entram no estoque. Se você produziu menos do que o pedido, diga o motivo."
+      ],
+      "forYou": {
+        "any": "Os operadores não escrevem em papel e ninguém digita de novo depois. O que eles informam é o que a fábrica registra.",
+        "manufacturing": "Informe uma parada ou um defeito pela mesma tela. Uma parada pausa a operação, define a situação da máquina e conta como tempo de parada até você clicar em O problema acabou.",
+        "restaurant": "Os cozinheiros podem informar a quantidade preparada e o que foi perdido, para que o estoque da cozinha fique certo sem uma contagem no fim do dia."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Leia a etiqueta de uma ordem de serviço, retire os materiais e clique em Iniciar",
+          "example": "Padaria · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Informe 3 unidades perdidas com o motivo e depois conclua com menos do que o pedido, explicando por quê",
+          "example": "Montagem de eletrônicos · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Pause por uma queda de energia e retome quando ela voltar, trabalhando offline nesse meio tempo",
+          "example": "Chão de fábrica · Kano"
+        },
+        {
+          "for": "any",
+          "text": "Entre em uma operação que já está rodando para que o tempo de um segundo operador seja contado",
+          "example": "Marcenaria · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "question": "O que é o ciclo de vida do produto?",
+      "title": "Leve um produto novo da ideia à liberação, com a lista de materiais e o roteiro liberados juntos",
+      "rule": "O que você produz deve ser aprovado antes de ser produzido, e as alterações devem deixar registro.",
+      "why": "O Ciclo de vida do produto leva um produto por suas etapas: conceito, engenharia, lista, roteiro, aprovação e liberado. Um avanço recusado mostra o motivo. A lista de materiais e o roteiro são reunidos em uma revisão e liberados juntos. Uma ordem continua ligada às versões com que foi planejada, então uma alteração não surpreende o trabalho em andamento.",
+      "steps": [
+        "Clique em Iniciar produto, ou inicie no conceito na página de um produto.",
+        "Avance uma etapa de cada vez. Quando um avanço é recusado, o motivo aparece ao lado.",
+        "Clique em Nova revisão e escolha a lista em rascunho e, se houver, o roteiro em rascunho. Clique em Verificar e depois Enviar para liberação.",
+        "Com uma política de aprovação, ela espera um aprovador. Sem política, é liberada na hora."
+      ],
+      "forYou": {
+        "any": "Você sabe qual versão de um produto está em vigor, quem a liberou e quando. Desenhos e especificações são vinculados a partir do seu Drive e avisam quando há uma versão mais nova.",
+        "manufacturing": "Depois da liberação, suas configurações podem exigir uma alteração de engenharia aprovada antes de uma nova revisão.",
+        "construction": "Use para itens que você projeta e produz com frequência, como portas ou painéis padronizados."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Leve um produto novo do conceito à liberação e envie a lista de materiais e o roteiro como uma só revisão",
+          "example": "Marca de cosméticos · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Vincule um desenho a partir do Drive e veja um aviso quando houver um desenho mais novo",
+          "example": "Metalúrgica · Pretoria"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Envie uma revisão para aprovação e peça que o líder de engenharia a libere",
+          "example": "Marceneiro · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "question": "Por que manter uma lista de materiais?",
+      "title": "Liste o que entra em cada produto, para que custo, estoque e planejamento fiquem certos",
+      "rule": "Você não consegue custear, planejar nem comprar para um produto que não anotou.",
+      "why": "Uma lista de materiais (BOM) relaciona cada componente e quanto dele entra no produto, com o refugo com que já começa e a operação em que é consumido. Uma lista fantasma é um subconjunto lido dentro da lista acima, nunca produzido sozinho. Coprodutos e subprodutos são o que mais a produção gera, com a parcela do custo de cada coproduto. Uma lista é liberada a partir de um dia que você escolhe, e cada nova versão encerra a anterior.",
+      "steps": [
+        "Clique em Nova lista de materiais e escolha o produto. Escolha Produzido e estocado ou Fantasma.",
+        "Adicione um item para cada componente, com a quantidade e o refugo, se houver.",
+        "Adicione coprodutos e subprodutos se a produção gera também outra coisa. Clique em Salvar linhas e depois Verificar.",
+        "Clique em Liberar e escolha o dia em que passa a valer. Para alterar uma lista liberada, escolha uma nova versão, que começa como cópia da última."
+      ],
+      "forYou": {
+        "any": "Clique em Calcular para ver o que uma quantidade exige em cada nível, ao custo de estoque de hoje.",
+        "manufacturing": "As listas fantasma mantêm um subconjunto compartilhado em um só lugar, então você o altera uma vez para todos os produtos que o usam.",
+        "restaurant": "A lista é a sua receita: ingredientes, quantidades e perda no preparo. Subprodutos, como o caldo feito de ossos, podem carregar parte do custo.",
+        "farming": "Uma lista de moagem pode mostrar a farinha como produto e o farelo como subproduto, com sua parcela do custo."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Adicione todos os componentes de um produto novo e clique em Verificar para achar um item que falta antes da liberação",
+          "example": "Confecção · Accra"
+        },
+        {
+          "for": "restaurant",
+          "text": "Escreva uma receita como lista, com a perda no preparo de cada ingrediente, e veja o custo aos preços de hoje",
+          "example": "Grupo de restaurantes · Dubai"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Libere uma nova versão a partir do primeiro dia do mês que vem, para que as ordens em andamento mantenham a antiga",
+          "example": "Fábrica de tintas · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Registre a farinha como produto e o farelo como subproduto que leva uma parcela do custo",
+          "example": "Moinho de grãos · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "question": "O que um roteiro contém?",
+      "title": "Defina cada etapa, onde é feita, quanto tempo leva e do que precisa",
+      "rule": "Tempo e capacidade só podem ser planejados para etapas que foram anotadas.",
+      "why": "Um roteiro é a relação de operações por onde um produto passa. Cada operação tem um centro de trabalho e tempos de preparação (uma vez), execução (por unidade), fila, transporte e inspeção. Ela pode indicar o tamanho da equipe, as instruções de trabalho, as habilidades e ferramentas necessárias e a máquina. Uma operação pode ser enviada a um fornecedor, com um valor por unidade e os dias de ausência.",
+      "steps": [
+        "Clique em Novo roteiro e escolha o produto e sua lista de materiais.",
+        "Adicione uma operação para cada etapa, numerada 10, 20 e assim por diante, com seu centro de trabalho e seus minutos.",
+        "Adicione as habilidades e ferramentas de que ela precisa. Você também pode indicar a máquina.",
+        "Clique em Salvar operações, depois Verificar, depois Liberar e Liberar esta versão."
+      ],
+      "forYou": {
+        "any": "Em Tempo necessário, Calcular mostra quanto tempo uma quantidade leva do início ao fim.",
+        "manufacturing": "A programação usa as habilidades e ferramentas, então uma etapa vai para alguém que sabe fazer e para uma ferramenta com a calibração em dia.",
+        "wholesale": "Uma linha de embalagem ou de rotulagem também é um roteiro, então você pode planejar as horas dela."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Liste corte, costura e acabamento como três operações e veja as horas para 200 unidades",
+          "example": "Confecção · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Envie a etapa de revestimento a um fornecedor externo, com um valor por unidade e três dias de ausência",
+          "example": "Metalúrgica · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Adicione a uma operação uma habilidade de solda e um gabarito, para que só um soldador habilitado seja programado",
+          "example": "Serralheria · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "question": "Por que usar alterações de engenharia?",
+      "title": "Anote o que deve mudar em um projeto, por quê e quem decidiu",
+      "rule": "Uma alteração no que você produz deve ser decidida e registrada antes de chegar ao chão de fábrica.",
+      "why": "Uma alteração de engenharia é uma solicitação para mudar o projeto de um produto: o que muda, por quê, o que afeta, a prioridade e o dia a partir do qual é desejada. Ela é decidida, pela sua política de aprovação, se houver, e executada por uma nova revisão que a cita. Uma alteração só de desenhos é marcada como feita diretamente.",
+      "steps": [
+        "Clique em Nova solicitação de alteração e escolha o produto.",
+        "Diga o que muda, por quê, o que afeta, a prioridade e o dia a partir do qual é desejada. O motivo pode ser formatado e pode mencionar um colega ou um registro.",
+        "Clique em Enviar para decisão. Ela é aprovada ou rejeitada.",
+        "Execute: uma alteração só de desenhos é marcada como feita, e qualquer outra é executada pela revisão que a cita."
+      ],
+      "forYou": {
+        "any": "Quem a pediu, ou um administrador, pode cancelá-la. A decisão e o motivo ficam registrados.",
+        "manufacturing": "Depois que um produto é liberado, suas configurações podem exigir uma alteração aprovada antes de uma nova revisão, então ninguém edita um projeto em uso sem registro.",
+        "construction": "Use quando um cliente muda uma especificação e as peças em produção precisam acompanhar."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Peça para trocar um material de um produto porque o fornecedor parou de fabricá-lo",
+          "example": "Fabricante de tintas · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Marque como feita uma correção só de desenhos, sem nova revisão",
+          "example": "Usinagem · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Rejeite uma alteração porque o efeito dela no custo não foi mostrado e peça de novo",
+          "example": "Fabricante de eletrônicos · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "question": "O que são projetos de manufatura?",
+      "title": "Conduza um serviço grande com fases, entregas, tarefas, orçamento e aprovação",
+      "rule": "Um serviço grande são muitos serviços pequenos. Sem um plano, é difícil ver qual está atrasado.",
+      "why": "Um projeto de manufatura é um serviço grande com fases, marcos, entregas e tarefas. Ele tem tipo, cliente, gerente, fábrica, datas, prioridade e orçamento. É enviado para aprovação e depois passa de programado para em produção, revisão de qualidade, concluído e encerrado. As ordens de produção são criadas a partir de suas entregas, e cada projeto também é um valor da dimensão Projeto do seu razão, então seus custos podem ser lidos em Finanças.",
+      "steps": [
+        "Clique em Novo projeto e informe tipo, cliente, gerente, fábrica, datas, prioridade e orçamento.",
+        "Abra Plano e clique em Adicionar as fases padrão ou Adicionar uma fase. Adicione marcos e entregas.",
+        "Adicione tarefas com datas, esforço e quem as faz, e adicione dependências para que uma tarefa espere o que vem antes.",
+        "Clique em Enviar para aprovação. Crie ordens de produção a partir das entregas e depois avance o projeto conforme o trabalho anda."
+      ],
+      "forYou": {
+        "any": "Caminho crítico, em Ações, mostra quais tarefas seguram a data final, e O que isso faz? mostra o efeito de um atraso.",
+        "manufacturing": "Use para serviços sob encomenda, como uma linha de produção para um cliente ou um lote de equipamentos sob medida.",
+        "construction": "Use para trabalho feito fora da obra para um projeto de construção, com as datas de que a obra precisa."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Planeje uma encomenda sob medida para um cliente, com fases de projeto, montagem e teste e um orçamento por tipo de custo",
+          "example": "Fabricante de equipamentos · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Planeje a fabricação de 60 estruturas de aço para uma obra, com um marco para cada entrega",
+          "example": "Serralheria de aço · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Abra o caminho crítico para ver qual tarefa segura a data final",
+          "example": "Marcenaria · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "question": "Como funcionam as tarefas de projeto?",
+      "title": "Divida um projeto em tarefas com responsáveis, datas e dependências",
+      "rule": "A data de um projeto é a soma de suas tarefas. Quando as tarefas têm responsáveis e datas, os atrasos ficam visíveis.",
+      "why": "As tarefas são as etapas de um projeto de manufatura. Cada uma tem datas, esforço, alguém que a faz e um lugar. Uma subtarefa detalha uma tarefa, e a tarefa principal soma as subtarefas. Uma dependência faz uma tarefa esperar o que vem antes. Esta página mostra as tarefas de todos os seus projetos.",
+      "steps": [
+        "Abra Tarefas de um projeto e clique em Adicionar tarefa.",
+        "Informe as datas, o esforço, quem faz e onde.",
+        "Adicione uma subtarefa para detalhar e adicione dependências para que ela espere o que vem antes.",
+        "Acompanhe as tarefas aqui e abra o caminho crítico do projeto em Ações."
+      ],
+      "forYou": {
+        "any": "Você vê quem é dono de quê e qual tarefa segura a data final.",
+        "manufacturing": "As tarefas podem ficar ao lado das ordens de produção no mesmo projeto, então o trabalho de engenharia e a produção ficam em um só plano.",
+        "construction": "As dependências mantêm uma tarefa de instalação atrás da tarefa de fabricação de que ela precisa."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Atribua cada tarefa a uma pessoa com um prazo e veja as atrasadas em uma só lista",
+          "example": "Fabricante de equipamentos · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Divida a montagem em três subtarefas para que a tarefa principal mostre o esforço total",
+          "example": "Usinagem · Pretoria"
+        },
+        {
+          "for": "construction",
+          "text": "Adicione uma dependência para que a instalação na obra espere as estruturas ficarem prontas",
+          "example": "Marcenaria · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "question": "Por que manter um registro de riscos?",
+      "title": "Mantenha o que pode dar errado onde todos veem, com pontuação e acompanhamento",
+      "rule": "Um risco anotado pode ser reduzido. Um risco lembrado por uma só pessoa é uma surpresa para os outros.",
+      "why": "Cada risco de projeto tem um tipo, uma probabilidade e um impacto de 1 a 5. A pontuação é o produto dos dois. Você avança o risco pelo registro: começar a mitigar, aceitar, marcar que aconteceu ou encerrar. O nível de risco do projeto é o do pior risco, problema ou dependência em aberto.",
+      "steps": [
+        "Na aba Riscos de um projeto, clique em Registrar um, com tipo, probabilidade e impacto.",
+        "Leia a pontuação e o nível de risco do projeto.",
+        "Avance o risco pelo registro: Começar a mitigar, Aceitar, Aconteceu ou Encerrar.",
+        "Revise aqui o registro de todos os projetos."
+      ],
+      "forYou": {
+        "any": "Todos veem a mesma lista, então um risco que alguém percebeu não se perde quando essa pessoa sai.",
+        "manufacturing": "Um material em falta pode aumentar sozinho o risco de um projeto, como a Automação registra.",
+        "construction": "Registre atrasos de fornecedores e riscos de acesso à obra ao lado das tarefas que eles ameaçam."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre o risco de um fornecedor atrasar, com probabilidade 4 e impacto 5, e comece a mitigá-lo",
+          "example": "Fabricante de equipamentos · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Encerre um risco quando o segundo fornecedor for confirmado",
+          "example": "Usinagem · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Aceite um risco de clima e mantenha-o registrado para a revisão do projeto",
+          "example": "Serralheria de aço · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "question": "O que são alterações de projeto?",
+      "title": "Altere o escopo, o custo ou as datas de um projeto depois de aprovado e guarde a versão antiga",
+      "rule": "Depois que o cliente concorda, uma alteração deve ser pedida e decidida, não feita em silêncio.",
+      "why": "Uma alteração de projeto muda a data, o orçamento ou a quantidade de uma entrega. Você a pede, envia para decisão e, depois de aprovada, aplica ao projeto. A versão do projeto sobe e a antiga é guardada. Esta página lista todas as alterações de todos os seus projetos e em que pé está cada uma.",
+      "steps": [
+        "Na aba Alterações de um projeto, clique em Pedir alteração e diga o que ela muda.",
+        "Clique em Enviar para decisão.",
+        "Depois de aprovada, clique em Aplicar ao projeto. A versão sobe.",
+        "Use esta página para ver todas as alterações em uma só lista."
+      ],
+      "forYou": {
+        "any": "Você pode mostrar a um cliente o que mudou, quando e quem aprovou.",
+        "manufacturing": "Use quando um cliente aumenta a quantidade ou muda a data de entrega depois que o pedido começou.",
+        "construction": "Use para um aditivo: uma mudança de escopo que altera o custo e as datas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Peça um atraso de duas semanas em uma data do projeto e aplique quando o gerente aprovar",
+          "example": "Fabricante de equipamentos · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Aumente a quantidade de uma entrega de 80 para 100 e aplique a alteração aprovada",
+          "example": "Marceneiro · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Adicione orçamento para acabamentos extras de um cliente e mantenha a versão anterior registrada",
+          "example": "Marcenaria · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/quality",
+      "question": "Como funciona a qualidade?",
+      "title": "Diga o que é verificado, registre o resultado e decida o que acontece com o que foi reprovado",
+      "rule": "Um defeito achado na fábrica custa bem menos do que um achado pelo cliente.",
+      "why": "Qualidade reúne seus planos de inspeção, as inspeções criadas a partir deles, os relatórios de não conformidade e a rastreabilidade. Um plano diz o que é verificado: mercadorias de entrada, trabalho em processo ou produção final, quanto de um lote é amostrado e quantas unidades defeituosas são permitidas. Uma inspeção é aprovada ou reprovada pelas próprias regras, com os motivos. Uma reprovada abre um relatório em que você decide: aceitar como está, retrabalhar ou reparar, refugar uma quantidade ou devolver ao fornecedor.",
+      "steps": [
+        "Abra Planos e clique em Novo plano. Escolha o item, o tipo e quanto é amostrado, depois adicione cada verificação. Marque uma verificação como crítica se uma falha deve reprovar o lote.",
+        "Uma inspeção é criada quando uma operação é concluída, ou clique em Inspecionar para mercadorias recebidas. Clique em Registrar o resultado com uma leitura de cada verificação.",
+        "Uma inspeção reprovada abre um relatório. Decida o que fazer e depois adicione ações com um responsável e um prazo.",
+        "Verifique cada ação, com uma pessoa diferente da que a fez, e encerre o relatório."
+      ],
+      "forYou": {
+        "any": "Rastreabilidade mostra o que entrou em um produto, ou para onde um lote foi. Isso ajuda se for preciso um recall.",
+        "manufacturing": "Deixar seguir (dispensar) permite que um lote siga sem ser aprovado, com o motivo registrado. O retrabalho é inspecionado de novo, e se passar o que estava retido é liberado.",
+        "restaurant": "Use verificações de entrada para as entregas, como temperatura e estado, e guarde o lote para poder rastrear o que foi servido.",
+        "farming": "Verifique por amostragem os produtos frescos que chegam, conforme o seu padrão de qualidade, e registre o que foi rejeitado."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Defina uma amostra de 8 unidades de cada lote de 200 e permita um defeituoso",
+          "example": "Engarrafadora de bebidas · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Devolva ao fornecedor um lote reprovado de matéria-prima e mantenha o lote retido até a devolução ser feita",
+          "example": "Fábrica de plásticos · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Rastreie um lote de vedante até os lotes de resina que entraram nele",
+          "example": "Fabricante de tintas · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Registre a temperatura de uma entrega de produtos refrigerados e rejeite se ela falhar",
+          "example": "Cozinha central · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "question": "O que é a produção aguardando liberação?",
+      "title": "Retenha os produtos acabados até a qualidade liberar e depois libere ou rejeite",
+      "rule": "Mercadorias que não passaram em uma verificação não devem ser vendidas.",
+      "why": "Quando suas configurações retêm a produção, os produtos acabados esperam aqui em vez de ir para o estoque vendável. Cada linha mostra o que uma ordem de serviço produziu e quanto ainda espera. Você libera parte ou tudo para venda, ou rejeita e refuga, com um motivo.",
+      "steps": [
+        "Abra Produção aguardando liberação.",
+        "Escolha Liberar para venda e diga quantas. Elas vão para o estoque que você pode vender, pelo custo que carregam.",
+        "Ou escolha Rejeitar, diga quantas e por quê e clique em Rejeitar e refugar. Elas são refugadas pelo custo que têm.",
+        "O resto continua esperando."
+      ],
+      "forYou": {
+        "any": "Você pode liberar parte de um lote agora e decidir o resto depois.",
+        "manufacturing": "Um lote reprovado fica retido até você decidir, então nada escapa em uma remessa.",
+        "farming": "Retenha os produtos frescos até o padrão de qualidade ser verificado e depois libere o lote que passou."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Libere 180 de 200 unidades depois da inspeção e rejeite 20 com o motivo",
+          "example": "Fabricante de cosméticos · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Retenha um lote até o resultado do laboratório chegar e depois libere para venda",
+          "example": "Fábrica de tintas · Mombasa"
+        },
+        {
+          "for": "any",
+          "text": "Rejeite e refugue um lote que reprovou e veja o custo baixado",
+          "example": "Processadora de alimentos · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "question": "O que o custeio mostra?",
+      "title": "Veja quanto um serviço custou pelo que realmente aconteceu e quanto rendeu",
+      "rule": "Saber um preço não é o mesmo que saber um lucro.",
+      "why": "O custeio compara o custo real de uma ordem de serviço (materiais, mão de obra, tempo de máquina, custos indiretos e trabalho enviado para fora) com o que deveria ter custado e mostra o lucro por projeto, produto, cliente, ordem, departamento ou fábrica. A produção em processo é lançada na contabilidade conforme o trabalho anda e baixada quando as mercadorias são recebidas.",
+      "steps": [
+        "Abra a aba Custo de uma ordem de serviço e leia cada tipo de custo em comparação com o valor esperado.",
+        "Clique em Aplicar mão de obra e tempo de máquina agora se quiser atualizar o custo antes de isso acontecer sozinho.",
+        "Clique em Registrar um custo em Custos registrados para energia, manutenção, retrabalho e outros custos de uma ordem de serviço, ordem ou projeto.",
+        "Abra Variações para as ordens de serviço concluídas em um período, Projetos para o orçamento em comparação com o custo realizado e previsto, e Lucro para agrupar por projeto, produto, cliente ou fábrica."
+      ],
+      "forYou": {
+        "any": "Você sabe qual produto dá dinheiro e qual só parece dar.",
+        "manufacturing": "As variações mostram onde um serviço estourou: materiais usados, tempo gasto ou uma máquina mais lenta do que o previsto.",
+        "wholesale": "Os produtos acabados entram no estoque pelo que custaram para produzir, então sua margem na venda é real."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Leia o relatório de variações do mês passado e ache o produto cujos materiais mais passaram do padrão",
+          "example": "Marceneiro · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Registre o custo de uma conta de energia em uma ordem de produção",
+          "example": "Fábrica de plásticos · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare o lucro por cliente e ache um cujos pedidos dão prejuízo",
+          "example": "Fabricante de equipamentos · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "question": "Como configuro as fábricas?",
+      "title": "Cadastre onde você produz, suas linhas e o que há nela",
+      "rule": "Capacidade, custo e pessoas estão todos ligados a um lugar. Configure o lugar primeiro.",
+      "why": "Uma fábrica é um dos locais da sua organização usados para produzir. Você dá a ela um código curto, um tipo (fábrica, depósito ou oficina) e um responsável. Sob ela, você adiciona linhas de produção e depois centros de trabalho, máquinas e ferramentas, mostrados em árvore. Fábricas, linhas, centros de trabalho, máquinas e ferramentas são desativados, nunca excluídos, e uma fábrica ou linha só pode ser desativada quando nada ativo estiver nela.",
+      "steps": [
+        "Abra Fábricas e encontre o local. Clique em Configurar.",
+        "Informe um código curto, um tipo e, se quiser, um responsável.",
+        "Abra a fábrica para ver suas linhas, centros de trabalho e máquinas em árvore, com as ferramentas.",
+        "Escolha Adicionar linha de produção em Ações para cada linha."
+      ],
+      "forYou": {
+        "any": "As funções podem ser limitadas a fábricas, então uma pessoa vê apenas as fábricas em que trabalha.",
+        "manufacturing": "Cada fábrica é planejada, programada e custeada separadamente.",
+        "restaurant": "Sua cozinha central é uma fábrica, com as praças de preparo como linhas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Configure a fábrica principal com duas linhas de produção e um responsável",
+          "example": "Fabricante de sabão · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Adicione uma segunda oficina em outra cidade como fábrica própria",
+          "example": "Marceneiro · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Configure a cozinha central como fábrica, com uma linha quente e uma fria",
+          "example": "Grupo de restaurantes · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "question": "O que é um centro de trabalho?",
+      "title": "Diga onde o trabalho é feito, quanto ele comporta de uma vez, quanto custa uma hora e quando está aberto",
+      "rule": "O planejamento só é tão bom quanto os horários e os custos que recebe.",
+      "why": "Um centro de trabalho é um lugar onde o trabalho é feito: uma bancada de corte, uma linha de embalagem ou uma bateria de fornos. Ele tem código, fábrica e linha, quantos serviços faz de uma vez, sua eficiência e custos por hora de mão de obra, máquina e custos indiretos. O calendário dele reúne horários de trabalho, turnos, dias fechados e horas extras. Um centro de trabalho sem horário definido é tratado como segunda a sexta, oito horas por dia, e o plano avisa isso.",
+      "steps": [
+        "Clique em Novo centro de trabalho e informe código, nome, fábrica, linha, capacidade, eficiência e custos.",
+        "Abra-o e vá para Calendário. Clique em Adicionar horário para a faixa de cada dia, com a pausa se houver.",
+        "Escolha os turnos em que ele funciona, se seus turnos ficam em Pessoas, em Controle de ponto.",
+        "Adicione dias fechados e horas extras. As próximas duas semanas são calculadas para você conferir."
+      ],
+      "forYou": {
+        "any": "O planejamento e a programação leem este calendário para calcular quando o trabalho pode ser feito.",
+        "manufacturing": "Feriados fecham o centro de trabalho, a menos que você indique que ele trabalha em feriados. Horas extras continuam valendo.",
+        "restaurant": "Defina o horário de preparo da cozinha para que o trabalho seja planejado para quando a equipe está presente."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Defina o forno da padaria para trabalhar das 5h às 13h com uma pausa e veja as próximas duas semanas",
+          "example": "Padaria · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Adicione custos por hora de mão de obra, máquina e custos indiretos para o custeio ficar certo",
+          "example": "Fábrica de plásticos · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Feche o centro em um dia de folga da empresa e adicione horas extras em um sábado",
+          "example": "Confecção · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "question": "Por que cadastrar máquinas?",
+      "title": "Mantenha a situação de cada máquina, para que a programação saiba se ela pode trabalhar",
+      "rule": "Uma programação que não sabe que uma máquina quebrou não serve para nada.",
+      "why": "Uma máquina pertence a um centro de trabalho. Você registra marca, modelo, número de série, capacidade por hora e custo de operação. Você muda a situação dela quando ela muda: rodando, ociosa, preparação, manutenção, quebra e assim por diante, com um motivo. A página dela mostra situação, disponibilidade e utilização nos últimos dias. Quando uma máquina quebra, as operações que rodavam nela pausam e as ordens que esperavam por ela são programadas de novo.",
+      "steps": [
+        "Clique em Nova máquina e escolha o centro de trabalho. Informe marca, modelo, número de série, capacidade e custo.",
+        "Abra-a para ver situação, disponibilidade e utilização.",
+        "Clique em Mudar situação quando ela mudar e diga o motivo e, se foi antes, desde quando.",
+        "Escolha Tirar de uso em Ações quando ela ficar um tempo sem funcionar. Voltar ao uso a deixa disponível de novo."
+      ],
+      "forYou": {
+        "any": "A parada exige um motivo, a menos que suas configurações digam o contrário, então você descobre o que mais te para.",
+        "manufacturing": "Abra a manutenção de uma máquina e as quebras dela tiram seu tempo da programação."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre uma quebra com o motivo e veja as ordens que esperavam serem programadas de novo",
+          "example": "Envasadora · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tire uma prensa antiga de uso por um mês e volte a usá-la depois do conserto",
+          "example": "Metalúrgica · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Compare a utilização de cinco máquinas e ache a que fica ociosa",
+          "example": "Fábrica de plásticos · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "question": "Por que manter ferramentas?",
+      "title": "Acompanhe as ferramentas e a calibração delas, para não usar uma que está vencida",
+      "rule": "Um calibrador ou gabarito vencido pode estragar um lote sem ninguém perceber.",
+      "why": "Ferramentas são os gabaritos, moldes, calibradores e instrumentos de que uma operação precisa. Clique em Nova ferramenta para adicionar uma e Registrar calibração feita depois de cada calibração. Uma ferramenta aparece como a vencer em breve ou vencida antes da data. Os roteiros citam as ferramentas de que uma operação precisa.",
+      "steps": [
+        "Clique em Nova ferramenta e descreva-a.",
+        "Registre Calibração feita depois de cada calibração.",
+        "Fique de olho nas ferramentas marcadas como a vencer em breve ou vencidas.",
+        "Indique a ferramenta na operação do roteiro que precisa dela."
+      ],
+      "forYou": {
+        "any": "Você descobre que um calibrador vai vencer antes que ele reprove uma inspeção.",
+        "manufacturing": "Um molde ou matriz pode ser indicado na operação, para que a programação saiba que ele é necessário.",
+        "healthcare": "Se você produz ou testa itens como curativos ou amostras de laboratório, um instrumento calibrado mantém seus resultados confiáveis."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Registre uma calibração feita em uma chave de torque e veja a próxima data de vencimento",
+          "example": "Usinagem · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Perceba uma ferramenta de moldagem vencida para revisão antes de um pedido grande começar",
+          "example": "Fábrica de plásticos · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Adicione um calibrador de medição à etapa de inspeção de um roteiro",
+          "example": "Montagem de eletrônicos · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/people",
+      "question": "Por que adicionar pessoas e habilidades?",
+      "title": "Dê aos membros da equipe um perfil de chão de fábrica e as habilidades que eles têm, para que o trabalho vá para quem sabe fazer",
+      "rule": "Dar um serviço a quem não foi treinado põe em risco a segurança e a qualidade.",
+      "why": "As pessoas do chão de fábrica são membros da equipe em Pessoas, com uma função (operador, engenheiro, supervisor, inspetor ou técnico), um centro de trabalho de origem, um custo por hora e o máximo de horas que trabalham por dia e por semana. Os turnos, as férias e as ausências delas são lidos de RH. Você adiciona cada habilidade com um nível de 1 a 10. Certificados e as próximas duas semanas de turnos e ausências aparecem na mesma página.",
+      "steps": [
+        "Clique em Adicionar pessoa e escolha o membro da equipe.",
+        "Informe a função, o centro de trabalho de origem, o custo por hora e os limites de horas.",
+        "Abra a pessoa e clique em Adicionar habilidade para cada habilidade que ela tem, com um nível de 1 a 10.",
+        "Clique em Salvar habilidades."
+      ],
+      "forYou": {
+        "any": "A programação dá trabalho às pessoas que têm a habilidade e estão de turno, não de ausência.",
+        "manufacturing": "Adicione habilidades como soldagem ou operação da linha de embalagem, para que essas operações não vão para alguém sem treinamento."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Dê a um soldador a habilidade nível 8 e veja que só chegam a ele operações de solda",
+          "example": "Serralheria · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Adicione um inspetor com um certificado e veja suas próximas duas semanas de turnos",
+          "example": "Fabricante de eletrônicos · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Defina um limite diário de horas para um operador, para que a programação não o sobrecarregue",
+          "example": "Confecção · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/automation",
+      "question": "O que a Automação faz?",
+      "title": "Veja o que o sistema fez sozinho quando faltaram materiais ou o trabalho atrasou",
+      "rule": "Problemas no chão de fábrica precisam de resposta na hora. Alguém não deveria ter de percebê-los primeiro.",
+      "why": "A Automação registra o que o sistema fez sozinho. Um material em falta cria uma requisição e eleva o risco do projeto. Uma operação que atrasa é programada de novo e a previsão do projeto muda. Uma máquina que quebra para suas operações e tem as ordens programadas de novo. Cada evento diz o que foi feito e o que foi deixado de lado e por quê.",
+      "steps": [
+        "Abra Automação e leia a lista de eventos, com o tipo e a ordem de cada um.",
+        "Filtre por tipo: falta de material, atraso de produção ou quebra de máquina, ou mostre só o que ainda vale.",
+        "Clique em Procurar faltas e atrasos agora para varrer sem esperar.",
+        "Abra a ordem a que um evento se refere para agir sobre ela."
+      ],
+      "forYou": {
+        "any": "Você vê por que uma requisição apareceu ou uma ordem se moveu, com uma frase simples a cada vez."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Leia por que uma requisição de resina foi criada durante a noite",
+          "example": "Fábrica de plásticos · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Descubra que uma quebra fez três ordens serem programadas de novo",
+          "example": "Metalúrgica · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Procure faltas agora, antes da reunião da manhã",
+          "example": "Marceneiro · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/audit",
+      "question": "O que a trilha de auditoria mostra?",
+      "title": "Veja quem alterou o quê na manufatura, de quê para quê, quando e de onde",
+      "rule": "Para registros que decidem o que você produz e quanto custa, é preciso saber quem os alterou.",
+      "why": "Toda alteração importante na manufatura é registrada: quem a fez, o que era e o que virou, quando e de onde. Você filtra por tipo de registro, pelo que foi feito e por data. A lista mostra os mais novos primeiro e exibe o total.",
+      "steps": [
+        "Abra Trilha de auditoria.",
+        "Escolha o tipo de registro, o que foi feito e uma data.",
+        "Leia cada alteração, quem a fez e o endereço e o dispositivo de onde veio.",
+        "Use os filtros para chegar a um único registro."
+      ],
+      "forYou": {
+        "any": "Quando um número parece errado, você vê a alteração que o deixou assim.",
+        "manufacturing": "Revise as liberações de listas de materiais e roteiros e as mudanças de situação de máquinas."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Descubra quem liberou uma lista de materiais e quando",
+          "example": "Fabricante de tintas · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Filtre as mudanças de situação de uma máquina no fim de semana",
+          "example": "Fábrica de plásticos · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Confira o que mudou em uma ordem de produção antes de uma disputa com um cliente",
+          "example": "Marceneiro · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/search",
+      "question": "Como pesquiso na manufatura?",
+      "title": "Encontre qualquer ordem, produto, máquina, lote ou pessoa pelo nome ou número",
+      "rule": "Achar um registro rápido vale mais do que rolar listas.",
+      "why": "A pesquisa cobre projetos, tarefas, ordens de produção e de serviço, produtos, materiais, máquinas, pessoas, fornecedores, clientes, registros de qualidade e documentos. Cada tipo só aparece se você puder lê-lo, e só nas fábricas que a sua função cobre. Use duas letras ou mais de um nome, número ou lote.",
+      "steps": [
+        "Abra Pesquisar na manufatura e digite um nome, número ou lote.",
+        "Leia os resultados agrupados por tipo.",
+        "Abra o que você quer."
+      ],
+      "forYou": {
+        "any": "Os resultados seguem suas permissões e suas fábricas, então você nunca vê o que não deveria.",
+        "manufacturing": "Digite um número de lote para achar a ordem de serviço e os registros de qualidade que passaram por ele."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Digite o nome de um cliente e encontre seus pedidos e projetos",
+          "example": "Marceneiro · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Pesquise um número de lote para achar a inspeção que o liberou",
+          "example": "Fabricante de tintas · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Encontre uma máquina pelo número de série",
+          "example": "Metalúrgica · Durban"
+        }
+      ]
+    }
+  ]
+}

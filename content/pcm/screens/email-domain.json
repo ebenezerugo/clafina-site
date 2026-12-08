@@ -1,0 +1,28 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "How one business dey connect im own domain to Clafina email. Four records don pass, one still dey miss, and di domain go live wen all di required records pass.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Lagos" },
+  "nav": [
+    { "label": "Email", "items": [{ "label": "Mailboxes" }, { "label": "Aliases" }, { "label": "Domains", "active": true }, { "label": "Policies" }, { "label": "Audit log" }] }
+  ],
+  "title": "brightharbour.example",
+  "subtitle": "Publish dis records wia dem dey manage your domain, den press Verify.",
+  "actions": [{ "label": "Copy all records" }, { "label": "Verify", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Add di domain", "Publish records", "Verify", "Live"], "current": 2 },
+    { "type": "table", "title": "Records", "columns": [{ "label": "Record" }, { "label": "Wetin e dey do" }, { "label": "Needed" }, { "label": "Check" }], "rows": [
+      ["TXT _commerce-mail", "E show say di domain na your own", "Required", { "pill": "good", "text": "Found" }],
+      ["MX", "Mail for di domain go come your mailboxes", "Required", { "pill": "good", "text": "Found" }],
+      ["TXT (SPF)", "Receivers go trust di servers wey dey send for you", "Required", { "pill": "good", "text": "Found" }],
+      ["TXT (DKIM)", "Every message wey you send dey signed", "Required", { "pill": "good", "text": "Found" }],
+      ["TXT _dmarc", "E tell receivers wetin to do wit mail wey fail", "Required", { "pill": "bad", "text": "Missing" }],
+      ["CNAME autoconfig", "Mail apps go set demsef up", "Recommended", { "pill": "warn", "text": "Not added" }]
+    ] },
+    { "type": "attention", "title": "One required record remain", "items": [
+      { "tone": "warn", "icon": "alert", "title": "Add di DMARC record, den press Verify", "body": "Di domain go live wen every required record pass, so your first messages go reach inboxes well.", "action": "Show di record" }
+    ] }
+  ]
+}

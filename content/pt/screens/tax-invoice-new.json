@@ -1,0 +1,51 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Uma nova fatura sendo preenchida, com o IVA calculado em cada linha e os totais mudando conforme você digita.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Loja principal" },
+  "goTo": "Ir para a página…",
+  "search": "Buscar clientes, faturas, produtos…",
+  "nav": [
+    { "items": [{ "label": "Painel" }, { "label": "Caixa de entrada", "badge": "9" }] },
+    { "label": "Vender", "items": [{ "label": "Vendas" }, { "label": "Orçamentos" }, { "label": "Pedidos de venda" }, { "label": "Faturas", "badge": "7", "active": true }, { "label": "Recibos" }] }
+  ],
+  "title": "Nova fatura",
+  "subtitle": "Ainda não salva · os totais mudam conforme você digita",
+  "actions": [{ "label": "Salvar rascunho" }, { "label": "Enviar fatura", "primary": true }],
+  "blocks": [
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Para quem é e de onde?", "items": [
+        { "label": "Cliente", "value": { "avatar": "TS", "text": "Tide Street Stores" } },
+        { "label": "Deve", "value": { "money": 1236000 } },
+        { "label": "Vender de", "value": "Loja principal" },
+        { "label": "Vencimento, condições", "value": "2 nov. 2026 · 14 dias" },
+        { "label": "Preços", "value": "Atacado" }
+      ] },
+      { "type": "kv", "title": "Imposto", "items": [
+        { "label": "Moeda", "value": "NGN" },
+        { "label": "Imposto", "value": { "pill": "info", "text": "IVA de 7,5% somado ao preço" } },
+        { "label": "Por quê", "value": "Das suas regras de imposto. Abra uma linha para ver como foi decidido." },
+        { "label": "Sem IVA", "value": "Escolha “Sem IVA” para itens que não têm IVA" }
+      ] }
+    ] },
+    { "type": "table", "title": "O que você está vendendo?", "columns": [{ "label": "Item" }, { "label": "Quantidade" }, { "label": "Preço unit.", "numeric": true }, { "label": "Imposto" }, { "label": "Valor", "numeric": true }], "rows": [
+      ["Leite em pó 400 g · restam 38", "10 caixas", { "money": 38500 }, "IVA 7,5%", { "money": 385000 }],
+      ["Macarrão instantâneo 70 g · restam 61", "25 caixas", { "money": 9800 }, "IVA 7,5%", { "money": 245000 }],
+      ["Açúcar cristal 50 kg · restam 22", "4 sacos", { "money": 77000 }, "IVA 7,5%", { "money": 308000 }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "Totais", "items": [
+        { "label": "Subtotal, antes do IVA", "value": { "money": 938000 } },
+        { "label": "Abaixo do preço de tabela, conta como desconto", "value": { "money": -6000 } },
+        { "label": "IVA de 7,5% sobre ₦938,000, repassado", "value": { "money": 70350 } },
+        { "label": "Total a pagar, IVA incluído", "value": { "strong": "₦1,008,350" } }
+      ] },
+      { "type": "attention", "title": "O que acontece depois", "items": [
+        { "tone": "info", "icon": "receipt", "title": "Numerada INV-2026-0419 e marcada como Enviada", "body": "Um PDF e um link de pagamento são enviados por e-mail ao cliente. Os 3 itens são reservados na loja principal." },
+        { "tone": "info", "icon": "clock", "title": "Avisamos você se não for paga em 2 de novembro", "body": "Nada é enviado até você clicar em Enviar fatura." }
+      ] }
+    ] }
+  ]
+}

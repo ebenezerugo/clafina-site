@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "El estado de las máquinas en una planta de alimentos, con una llenadora averiada, una etiquetadora en mantenimiento planificado y dos servicios vencidos.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Planta de Ikeja" },
+  "goTo": "Ir a página…",
+  "search": "Buscar órdenes, productos, máquinas…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "6" }] },
+    { "label": "Producción", "items": [{ "label": "Órdenes de producción" }, { "label": "Órdenes de trabajo" }, { "label": "Materiales" }, { "label": "Programación" }, { "label": "Planta" }, { "label": "Máquinas", "active": true }, { "label": "Calidad" }] }
+  ],
+  "title": "Máquinas",
+  "subtitle": "Qué máquinas funcionan, cuáles están detenidas y qué servicios vencen. 8 máquinas en la planta de Ikeja. Últimos 30 días.",
+  "actions": [{ "label": "Pedir mantenimiento", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "Disponibilidad de máquinas", "value": "91%", "change": { "tone": "good", "text": "2 pts mejor", "dir": "up" } },
+      { "icon": "alert", "label": "Averiada ahora", "value": "1", "note": "Llenadora FL-01 · 3 averías más en lo que va del mes" },
+      { "icon": "chart", "label": "Tiempo entre fallas", "value": "138 h", "change": { "tone": "good", "text": "14 h más", "dir": "up" } },
+      { "icon": "check", "label": "Tiempo de reparación", "value": "3.4 h", "change": { "tone": "good", "text": "0.6 h menos", "dir": "down" } }
+    ] },
+    { "type": "attention", "title": "Requiere su atención", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Reparar primero FL-01", "body": "El aceite de maní de 1 L depende de ella. El juego de empaques está en inventario en el almacén de Ikeja; la reparación toma unas 3 a 4 h. Emeka Nwosu está en ello.", "action": "Abrir el trabajo" },
+      { "tone": "info", "icon": "check", "title": "La avería se atendió a las 07:40", "body": "Se pausaron las operaciones en FL-01, se reprogramaron todas las órdenes que la esperaban y se avisó al gerente de planta. FL-02 está en el mismo centro de trabajo; pasarle trabajo es decisión de una persona.", "action": "Ver qué hizo" },
+      { "tone": "warn", "icon": "clock", "title": "2 servicios están vencidos", "body": "Selladora SL-02 por 2 días y envolvedora termoencogible SW-01 por 1 día.", "action": "Crear el trabajo" }
+    ] },
+    { "type": "table", "title": "Las máquinas ahora", "columns": [{ "label": "Máquina" }, { "label": "Código" }, { "label": "Estado" }, { "label": "Servicio" }, { "label": "Nota" }], "rows": [
+      ["Llenadora, línea 1", "FL-01", { "pill": "bad", "text": "Averiada desde las 07:40" }, "Trabajo de mantenimiento abierto", "WO-2026-0148 depende de ella"],
+      ["Llenadora, línea 2", "FL-02", { "pill": "good", "text": "En marcha" }, "Próximo 24 oct, en 5 días", "Mismo centro de trabajo que FL-01"],
+      ["Selladora", "SL-02", { "pill": "good", "text": "En marcha" }, { "pill": "warn", "text": "Vencido hace 2 días" }, "Vencía el 17 oct"],
+      ["Etiquetadora", "LB-01", { "pill": "warn", "text": "En mantenimiento" }, "Servicio planificado", "Vuelve el 20 oct a las 14:00, ya están los repuestos"],
+      ["Tapadora", "CP-01", { "pill": "good", "text": "En marcha" }, "Próximo 30 oct, en 11 días", "Torque de tapas revisado hoy"],
+      ["Línea de empaque", "PK-01", { "pill": "good", "text": "En marcha" }, "Próximo 4 nov, en 16 días", "Última avería el 3 oct"],
+      ["Mezcladora de pimienta", "MX-01", { "pill": "neutral", "text": "Inactiva" }, "Próximo 23 oct, en 4 días", "Sin orden de trabajo hoy"],
+      ["Envolvedora termoencogible", "SW-01", { "pill": "good", "text": "En marcha" }, { "pill": "warn", "text": "Vencido hace 1 día" }, "Vencía el 18 oct"]
+    ] }
+  ]
+}

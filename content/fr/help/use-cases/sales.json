@@ -1,0 +1,177 @@
+{
+  "kind": "help-use-cases",
+  "module": "sales",
+  "sources": [
+    "commerce-web src/app/features/channels/presentation/ui/channel-pos-fiscal-items.component.ts (what a mapping holds; unmapped items take the country's fiscal defaults; Kenya refuses an item with no code)",
+    "commerce-web src/app/features/channels/domain/models/pos.model.ts (Kenya's tax types A to E; Ghana's standard, zero-rated and exempt)",
+    "Kenya Revenue Authority, eTIMS: kra.go.ke",
+    "Ghana Revenue Authority, E-VAT: gra.gov.gh",
+    "Nigeria Revenue Service (NRS, formerly FIRS): e-invoicing applies to large businesses now and is extended to smaller ones in phases (Nigeria Tax Administration Act 2025, s.23; FIRS onboarding notice, Aug 2025). Phase dates unconfirmed, so none are quoted. Clafina's connection is being prepared.",
+    "content/en/help/guides/sales.json (how a document moves from draft to posted)"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Ventes ?",
+    "title": "Chaque vente est d'abord une promesse, puis une dette, puis de l'argent en banque",
+    "rule": "Un client ne vous doit que ce que vous pouvez prouver : ce qu'il a demandé, ce que vous avez livré et ce que vous avez facturé. Sans cette trace écrite, l'argent est difficile à recouvrer et l'administration fiscale n'a aucune raison de croire vos chiffres.",
+    "why": "Ventes garde chaque étape d'une vente dans son propre document, de sorte que rien ne repose sur la mémoire. Un prix que vous avez proposé (un devis) devient une commande, la commande devient une livraison et une facture, et la facture est soldée par un reçu quand l'argent arrive.",
+    "steps": [
+      "Vous proposez un prix avec un devis, ou vous partez directement d'une commande client ou d'une facture.",
+      "Chaque document commence comme un brouillon que vous pouvez modifier. Une fois comptabilisé, vous l'annulez ou vous l'invalidez, pour que l'historique reste fidèle.",
+      "Comptabiliser une facture enregistre aussitôt, dans votre comptabilité, ce que le client vous doit et la taxe correspondante.",
+      "Quand l'argent arrive, un reçu paie la facture, et le solde du client diminue."
+    ],
+    "forYou": {
+      "any": "{name} voit à tout moment qui lui doit de l'argent, pour quoi et depuis quand, sur {places}, en {currency}.",
+      "retail": "La plupart de vos ventes passent par la caisse et se comptabilisent toutes seules. Utilisez Ventes pour ce que la caisse ne couvre pas : les commandes avec livraison, les ventes à crédit aux clients réguliers et les remboursements.",
+      "wholesale": "Vos clients sont d'autres entreprises qui achètent à crédit. Ventes transforme chaque commande en bon de livraison et en facture au prix convenu avec ce client, et montre qui paie en retard avant que vous le livriez à nouveau.",
+      "restaurant": "Les ventes en salle et au comptoir passent par la caisse. Utilisez Ventes pour les prestations de traiteur, les comptes d'entreprise qui paient chaque mois et les réservations d'événements qui demandent d'abord un acompte.",
+      "hotel": "Les frais de chambre s'accumulent sur le folio du client. Ventes sert aux réservations de groupe, aux comptes d'entreprise et aux forfaits de conférence facturés à une société.",
+      "construction": "Vous facturez par étapes. Ventes garde la pro forma de l'acompte, puis une facture pour chaque étape des travaux, pour que le paiement du client suive ce qui a été convenu.",
+      "healthcare": "Les patients paient surtout à l'accueil. Ventes sert aux factures envoyées aux entreprises et aux assureurs qui paient plus tard, pour que vous puissiez relancer chacune.",
+      "services": "Vous vendez du temps et des compétences. Chiffrez la mission par un devis, facturez-la à la fin ou chaque mois avec une facture récurrente, et voyez quels clients n'ont pas payé.",
+      "manufacturing": "Les commandes arrivent souvent avant la fabrication. Une commande client garde la promesse du client pendant la production, puis devient la livraison et la facture."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Envoyez un devis par lien, puis transformez-le en commande d'une simple pression quand le client dit oui.", "example": "Toute entreprise · Lagos" },
+      { "for": "any", "text": "Créez une facture récurrente pour un abonnement mensuel, pour que personne n'ait à penser à l'envoyer.", "example": "Entreprise de services · Abuja" },
+      { "for": "wholesale", "text": "Donnez à chaque client professionnel un plafond de crédit et voyez les commandes qui le dépasseraient avant qu'elles soient confirmées.", "example": "Distributeur · Onitsha" },
+      { "for": "construction", "text": "Demandez une avance de démarrage sur une facture pro forma avant le début des travaux sur le chantier.", "example": "Entreprise de bâtiment · Port Harcourt" },
+      { "for": "restaurant", "text": "Facturez à une entreprise, en une seule facture, les déjeuners de son personnel commandés sur le mois.", "example": "Restaurant · Victoria Island" },
+      { "for": "retail", "text": "Prenez par téléphone une commande avec livraison et facturez-la quand le livreur la remet.", "example": "Magasin d'électronique · Ikeja" },
+      { "for": "hotel", "text": "Facturez un forfait de conférence à l'entreprise qui l'a réservé, avec un acompte d'abord.", "example": "Hôtel · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/sales/invoices",
+      "question": "Pourquoi envoyer les factures d'ici ?",
+      "title": "Une facture est le document qui dit ce qu'un client doit et pourquoi",
+      "rule": "Un client n'est tenu de payer que ce qui a été convenu et facturé, et les administrations fiscales attendent que chaque vente imposable soit appuyée par une facture qui indique la taxe.",
+      "why": "Les factures transforment une vente en une dette que vous pouvez recouvrer. Chacune nomme le client, ce qui a été fourni, le prix et la taxe, et reçoit son propre numéro qui ne se répète jamais, pour que rien ne se perde ni ne soit modifié discrètement.",
+      "steps": [
+        "Vous créez la facture à partir d'une commande ou seule, en brouillon que vous pouvez encore modifier.",
+        "Vous la soumettez. Avec une politique d'approbation, elle attend un approbateur ; sans politique, elle est approuvée aussitôt.",
+        "Vous la comptabilisez. Le client la doit désormais, et votre comptabilité enregistre la vente et la taxe due.",
+        "Vous l'envoyez par e-mail ou sous forme de lien, et le client peut payer en ligne là où vous acceptez les paiements en ligne.",
+        "Quand l'argent arrive, un reçu la paie, et la facture s'affiche comme payée."
+      ],
+      "forYou": {
+        "any": "{name} voit chaque facture impayée avec le temps depuis lequel elle attend, pour savoir qui appeler en premier.",
+        "wholesale": "Les clients professionnels achètent à crédit. Les factures émises d'ici portent les prix et les conditions de paiement propres à chaque client, et celles en retard apparaissent avant que vous livriez à nouveau ce client.",
+        "construction": "Facturez chaque étape des travaux au fur et à mesure, selon le contrat, pour que le client paie l'avancement et que vous n'avanciez jamais trop d'argent.",
+        "services": "Facturez la mission quand elle est terminée, ou chaque mois avec une facture récurrente, et voyez quels clients n'ont pas payé.",
+        "healthcare": "Facturez en une seule facture par mois les entreprises et les assureurs qui paient les soins des patients, et relancez ce qui reste impayé.",
+        "hotel": "Facturez ici les comptes d'entreprise et les réservations de groupe ; le séjour d'un client à titre individuel se règle sur son folio."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envoyez une facture sous forme de lien que le client ouvre sur son téléphone et paie aussitôt.", "example": "Toute entreprise · Lagos" },
+        { "for": "any", "text": "Invalidez une facture émise par erreur au lieu de la supprimer, pour que la numérotation reste continue.", "example": "Magasin · Kano" },
+        { "for": "wholesale", "text": "Facturez une chaîne de supermarchés à ses prix professionnels convenus, avec 30 jours pour payer.", "example": "Distributeur · Aba" },
+        { "for": "construction", "text": "Facturez à un client chaque étage terminé d'un immeuble, sur le montant du contrat.", "example": "Entrepreneur · Abuja" },
+        { "for": "services", "text": "Facturez un forfait chaque mois, avec les heures supplémentaires en plus.", "example": "Cabinet de conseil · Nairobi" }
+      ]
+    },
+    {
+      "page": "/sales/quotations",
+      "question": "Pourquoi envoyer un devis ?",
+      "title": "Un devis fixe le prix avant que quiconque s'engage",
+      "why": "Les clients comparent les prix, et un prix dit au téléphone se conteste facilement plus tard. Un devis écrit ce que vous avez proposé, pour combien de temps et à quelles conditions. Quand le client est d'accord, il devient la commande client avec les mêmes lignes et les mêmes prix, sans rien ressaisir.",
+      "steps": [
+        "Vous créez le devis avec le client, le site d'où vous vendez et les articles. Les prix viennent de la grille tarifaire de ce site.",
+        "Vous le soumettez ; avec une politique d'approbation, une remise importante attend un approbateur.",
+        "Vous l'envoyez par e-mail, par lien ou en PDF, et il s'affiche comme envoyé.",
+        "Vous notez la réponse du client. Un devis accepté devient une commande client d'une simple pression."
+      ],
+      "forYou": {
+        "any": "{name} garde chaque prix qu'il a proposé, pour qu'un client qui revient des mois plus tard reçoive la même réponse de n'importe qui dans l'équipe.",
+        "construction": "Chiffrez le chantier à partir de votre métré, pour que le client accepte un montant avant l'achat des matériaux.",
+        "wholesale": "Proposez des prix de gros à un nouveau client professionnel et gardez l'offre au dossier quand il commande.",
+        "manufacturing": "Chiffrez un travail sur commande avec son délai, avant de planifier la production.",
+        "events": "Chiffrez un forfait d'événement complet (salle, traiteur, matériel), et transformez-le en réservation quand le client accepte."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envoyez trois options sous forme de trois devis et transformez celui qui est choisi en commande.", "example": "Toute entreprise · Ibadan" },
+        { "for": "construction", "text": "Chiffrez une rénovation, faites-la accepter, puis émettez la facture d'acompte à partir de la commande.", "example": "Entrepreneur · Lekki" },
+        { "for": "wholesale", "text": "Proposez un prix à la palette à un nouveau supermarché et gardez-le valable 14 jours.", "example": "Distributeur · Kumasi" }
+      ]
+    },
+    {
+      "page": "/sales/receipts",
+      "question": "Pourquoi enregistrer des reçus ?",
+      "title": "Un reçu dit que l'argent est arrivé, et quelle facture il paie",
+      "why": "L'argent qui arrive en banque ne dit pas à quoi il sert. Un reçu relie chaque paiement au client et aux factures qu'il solde, pour que les soldes soient justes et que personne ne soit relancé pour de l'argent déjà payé.",
+      "steps": [
+        "Vous enregistrez un paiement reçu, ou il arrive tout seul depuis un paiement en ligne.",
+        "Vous l'imputez aux factures ouvertes du client, les plus anciennes d'abord ou comme le client l'a demandé.",
+        "Ce qui reste est conservé comme crédit du client, à utiliser sur une facture ultérieure.",
+        "Votre comptabilité montre l'argent sur le compte où il a été versé."
+      ],
+      "forYou": {
+        "any": "{name} ne relance jamais un client pour de l'argent déjà payé, et voit le crédit qu'un client détient avant qu'il achète à nouveau.",
+        "wholesale": "Les clients professionnels paient souvent plusieurs factures en un seul virement. Répartissez un reçu entre elles, et gardez le surplus comme crédit.",
+        "services": "Les clients qui paient une partie maintenant et le reste plus tard sont faciles à suivre : chaque partie est un reçu sur la même facture."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Imputez un virement bancaire à trois factures et gardez le surplus comme crédit.", "example": "Toute entreprise · Lagos" },
+        { "for": "wholesale", "text": "Enregistrez, facture par facture, l'argent encaissé par un commercial pendant sa tournée.", "example": "Distributeur · Onitsha" },
+        { "for": "services", "text": "Prenez un acompte sur une mission et imputez-le à la facture finale.", "example": "Décoratrice d'intérieur · Accra" }
+      ]
+    },
+    {
+      "page": "/tax",
+      "question": "Pourquoi définir les taxes ici ?",
+      "title": "La taxe que vous facturez appartient à l'État, elle doit donc être facturée correctement",
+      "rule": "Là où une entreprise est assujettie à la taxe sur les ventes ou à la TVA, elle doit la facturer sur les ventes imposables, l'indiquer sur la facture et la reverser à l'administration fiscale.",
+      "why": "Se tromper de taxe vous coûte deux fois : trop peu, et vous payez la différence vous-même ; trop, et les clients sont facturés en trop. Définir chaque taxe une seule fois ici fait que chaque facture, chaque vente en caisse et chaque commande en ligne la facture de la même façon.",
+      "steps": [
+        "Vous définissez les taxes que vous facturez et comment chacune se calcule.",
+        "Les articles et les clients portent la taxe qui leur correspond, y compris les articles exonérés et à taux zéro.",
+        "Chaque facture et chaque vente en caisse facture la taxe d'elle-même et l'affiche sur le document.",
+        "Votre comptabilité garde ce que vous devez à l'administration fiscale, prêt pour votre déclaration."
+      ],
+      "forYou": {
+        "any": "{name} facture la même taxe sur le même article partout où il vend, et voit ce qu'il doit à l'administration fiscale en {currency}."
+      },
+      "countries": [
+        { "country": "NG", "authority": "Nigeria Revenue Service (anciennement FIRS)", "role": "L'administration fiscale du Nigeria", "status": "info", "says": "La TVA est facturée sur les biens et services imposables par les entreprises enregistrées et reversée chaque mois.", "forYou": "Définissez ici la TVA que vous facturez au Nigeria ; les factures de {name} l'affichent alors et votre comptabilité garde ce qui est dû chaque mois." },
+        { "country": "KE", "authority": "Kenya Revenue Authority", "role": "L'administration fiscale du Kenya", "status": "info", "says": "Les vendeurs assujettis à la TVA la facturent, et les entreprises déclarent leurs ventes par le système électronique de l'administration.", "forYou": "Définissez ici votre TVA, et associez les articles dans Codes articles de vos caisses pour que chaque vente parvienne à l'administration avec le bon type de taxe." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "role": "L'administration fiscale du Ghana", "status": "info", "says": "Les vendeurs assujettis à la TVA la facturent avec les prélèvements que la loi y ajoute.", "forYou": "Définissez ici la TVA et chaque prélèvement pour que les factures les affichent ligne par ligne, comme l'administration l'attend." }
+      ],
+      "scenarios": [
+        { "for": "any", "text": "Marquez les denrées de base à taux zéro pour que la caisse n'y facture pas de TVA.", "example": "Supermarché · Nairobi" },
+        { "for": "any", "text": "Facturez un client exonéré de taxe sans modifier la taxe propre de l'article.", "example": "Fournisseur d'une ambassade · Abuja" },
+        { "for": "services", "text": "Définissez séparément la taxe sur les services et celle sur les biens quand elles diffèrent.", "example": "Atelier de réparation · Accra" }
+      ]
+    },
+    {
+      "page": "/sales/channels/:id?tab=fiscal-items",
+      "question": "Pourquoi associer les articles ?",
+      "title": "Certains pays veulent que chaque vente soit déclarée à l'administration fiscale au moment où elle a lieu",
+      "rule": "Dans certains pays, une caisse doit envoyer chaque vente à l'administration fiscale en quelques instants, et le reçu doit porter la référence propre à l'administration. C'est ce qu'on appelle la déclaration des ventes en temps réel.",
+      "why": "L'administration ne lit pas le nom de vos produits : pour elle, « Riz jollof, grande portion » ne veut rien dire. Elle veut chaque article sous son propre code de classification (un numéro de sa liste pour ce type de biens) et un type de taxe (quel traitement de TVA s'applique), pour pouvoir vérifier la taxe de chaque vente.",
+      "steps": [
+        "Vous donnez à un article, ou à toute une catégorie à la fois, le code de l'administration et le type de taxe sur cette page. L'association propre à un article l'emporte sur celle de sa catégorie.",
+        "Un article que vous n'avez pas associé utilise les valeurs par défaut des paramètres fiscaux du pays.",
+        "Chaque vente en caisse est envoyée avec ces codes au moment du paiement.",
+        "Le reçu imprime le numéro de référence de l'administration et un code QR que le client peut scanner pour le vérifier."
+      ],
+      "forYou": {
+        "any": "Associer une seule fois, par catégorie, couvre l'essentiel de ce que vend {name} ; seules les exceptions ont besoin de leur propre ligne.",
+        "restaurant": "Associez le menu une seule fois par service ou par catégorie, et gardez les boissons sur leur propre type de taxe là où la loi les traite différemment.",
+        "retail": "Associez par rayon : une association couvre tout un rayon, et seuls les articles taxés autrement ont besoin de la leur.",
+        "wholesale": "Associez par gamme de produits, et vérifiez les conditionnements : l'administration demande aussi comment un article est emballé et compté."
+      },
+      "countries": [
+        { "country": "KE", "authority": "Kenya Revenue Authority", "scheme": "eTIMS", "role": "L'administration fiscale du Kenya", "status": "live", "says": "Les entreprises déclarent leurs ventes par le système électronique de l'administration, avec ses codes d'articles et ses types de taxe de A à E.", "forYou": "Chaque vente en caisse sur {places} est envoyée à l'administration avec ces codes. Un article sans aucun code est refusé tant qu'il n'est pas associé : associez-le avant de le vendre." },
+        { "country": "GH", "authority": "Ghana Revenue Authority", "scheme": "E-VAT", "role": "L'administration fiscale du Ghana", "status": "live", "says": "Les entreprises assujetties à la TVA et rattachées au système électronique de l'administration déclarent chaque vente par ce système ; un article sans taxe doit préciser s'il est exonéré ou à taux zéro.", "forYou": "Chaque vente en caisse sur {places} est déclarée avec son type de taxe. Précisez pour chaque article non taxé s'il est exonéré ou à taux zéro." },
+        { "country": "NG", "authority": "Nigeria Revenue Service (NRS, anciennement FIRS)", "scheme": "facturation électronique", "role": "L'administration fiscale du Nigeria", "status": "not-yet", "says": "La facturation électronique s'applique aujourd'hui aux grandes entreprises et s'étend par phases aux plus petites. La connexion de Clafina est en préparation.", "forYou": "Clafina n'envoie pas encore vos ventes en caisse à l'administration fiscale. Si {name} est une grande entreprise, la facturation électronique s'applique déjà à vous ; gardez vos articles associés, pour que vos ventes portent les bons codes dès que la connexion sera prête. Les plus petites entreprises sont intégrées par phases. Une succursale ouverte au Kenya ou au Ghana doit déclarer dès sa première vente." }
+      ],
+      "scenarios": [
+        { "for": "restaurant", "text": "Associez tout le menu une seule fois par service, pour qu'un nouveau plat n'ait besoin que de sa catégorie.", "example": "Chaîne de 3 restaurants · Nairobi" },
+        { "for": "restaurant", "text": "Gardez les boissons et la nourriture sur des types de taxe différents, car l'administration les traite différemment.", "example": "Bar-grill · Accra" },
+        { "for": "retail", "text": "Mettez les denrées de base à taux zéro sur leur propre type de taxe et laissez le reste du magasin sur le type standard.", "example": "Supermarché · Mombasa" },
+        { "for": "any", "text": "Associez d'abord des catégories entières, puis corrigez les quelques articles que l'administration refuse.", "example": "Toute entreprise · Nairobi" }
+      ]
+    }
+  ]
+}

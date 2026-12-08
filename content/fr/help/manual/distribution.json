@@ -1,0 +1,217 @@
+{
+  "kind": "help-manual",
+  "module": "distribution",
+  "sources": [
+    "Migrated 2 Dec 2026 from the catalogue (page sentences), commerce-web page-help.ts (purpose, words, numbers) and commerce-api guide-articles.ts (questions)."
+  ],
+  "pages": [
+    {
+      "page": "/distribution/routes",
+      "purpose": "Les camionnettes sorties, les arrêts faits, les ventes face à la semaine dernière, et le chargement de chaque camionnette.",
+      "questions": [
+        {
+          "key": "van-routes-today",
+          "question": "Voir quelles camionnettes sont sorties aujourd'hui et comment elles s'en sortent",
+          "answer": "Les tournées de camionnettes montrent chaque camionnette sur une tournée pour la journée : combien sont sorties, combien d'arrêts sont faits et ce qui a été vendu. Utilisez Veille, Aujourd'hui et Lendemain pour changer de jour.",
+          "words": [
+            "camionnette",
+            "tournée",
+            "chauffeur",
+            "tournée de livraison",
+            "commercial itinérant",
+            "arrêts",
+            "distribution"
+          ]
+        },
+        {
+          "key": "van-route-stops-and-payments",
+          "question": "Voir les arrêts, le chargement et les paiements d'une camionnette",
+          "answer": "Ouvrez une tournée : les Arrêts dans l'ordre s'affichent comme Prévu, Fait ou Ignoré ; la Feuille de chargement montre ce qui a été chargé et ce qui reste ; les Paiements sont listés comme Espèces, Virement, Carte ou À crédit.",
+          "words": [
+            "feuille de chargement",
+            "arrêts",
+            "visité",
+            "ignoré",
+            "vente en camionnette",
+            "espèces encaissées",
+            "à crédit"
+          ]
+        },
+        {
+          "key": "van-route-load-and-empties",
+          "question": "Vérifier ce qu'une camionnette a emporté et ce qui doit revenir",
+          "answer": "Une tournée montre ce qu'elle a Chargé et ce qui a été Vendu, ainsi que les Vides attendus au retour. Son chargement passe de Sortie à Rentrée, à clôturer, puis Clôturée.",
+          "words": [
+            "vides",
+            "bouteilles",
+            "casiers",
+            "chargement retour",
+            "clôturer la camionnette",
+            "stock dans la camionnette",
+            "reste dans la camionnette"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-02",
+      "covers": [
+        "distribution/van-loads/:id"
+      ],
+      "troubles": [
+        {
+          "key": "van-cannot-load",
+          "symptom": "Je ne peux pas démarrer un chargement pour une camionnette",
+          "cause": "Une camionnette a un seul chargement par jour. La camionnette et la tournée doivent être dans le même entrepôt, et la camionnette doit être libre pour être chargée ; sinon, le message indique son statut.",
+          "steps": [
+            {
+              "lead": "Ouvrez les chargements du jour",
+              "rest": "et cherchez un chargement pour cette camionnette.",
+              "see": "Tout chargement que la camionnette a déjà ce jour-là."
+            },
+            {
+              "lead": "Choisissez une tournée dans l'entrepôt de la camionnette,",
+              "rest": "ou une autre camionnette.",
+              "see": "La camionnette et la tournée sont dans le même entrepôt."
+            },
+            {
+              "lead": "Appuyez sur Démarrer le chargement.",
+              "rest": "",
+              "see": "Le chargement s'ouvre."
+            }
+          ],
+          "words": [
+            "la camionnette a un chargement",
+            "entrepôts différents",
+            "impossible de démarrer le chargement de la camionnette"
+          ]
+        },
+        {
+          "key": "stop-cannot-record",
+          "symptom": "Je ne peux pas saisir un arrêt",
+          "cause": "Les arrêts ne se saisissent que lorsque la camionnette est sortie, donc le chargement doit d'abord être envoyé. Un arrêt ne peut pas vendre plus que ce que la camionnette transporte encore, ni encaisser plus que ce qui y a été vendu.",
+          "steps": [
+            {
+              "lead": "Vérifiez que la camionnette s'affiche comme sortie.",
+              "rest": "Appuyez sur Envoyer en tournée si ce n'est pas le cas.",
+              "see": "La camionnette s'affiche comme sortie."
+            },
+            {
+              "lead": "Baissez la quantité",
+              "rest": "à ce qui reste dans la camionnette, indiqué sur la feuille de chargement.",
+              "see": "La quantité est dans la limite de ce qui reste."
+            },
+            {
+              "lead": "Saisissez des paiements",
+              "rest": "dont le total ne dépasse pas la vente.",
+              "see": "L'arrêt est enregistré."
+            }
+          ],
+          "words": [
+            "l'arrêt ne s'enregistre pas",
+            "plus que ce qui reste dans la camionnette",
+            "paiement supérieur à la vente"
+          ]
+        },
+        {
+          "key": "load-fixed",
+          "symptom": "Je ne peux pas modifier le chargement d'une camionnette",
+          "cause": "Le chargement se fait tant que la camionnette est en chargement. Une fois partie, son chargement est figé, et un chargement a une limite au nombre de lignes qu'il contient.",
+          "steps": [
+            {
+              "lead": "Ouvrez le chargement",
+              "rest": "et regardez son statut.",
+              "see": "En chargement ou sorti."
+            },
+            {
+              "lead": "Saisissez ce qui a changé",
+              "rest": "comme un arrêt ou une livraison échouée.",
+              "see": "Les marchandises restent dans la camionnette, ou la vente est enregistrée."
+            }
+          ],
+          "words": [
+            "ajouter au chargement après le départ",
+            "chargement verrouillé",
+            "la camionnette est partie"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/settlement",
+      "purpose": "Comptez une camionnette au retour : paiements, stock et vides face à ce qui a été vendu.",
+      "covers": [
+        "distribution/settlement/:id"
+      ],
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "settlement-difference",
+          "symptom": "La clôture d'une camionnette montre des écarts",
+          "cause": "Le comptage des paiements, du stock et des vides est comparé à ce qui a été vendu et chargé. Un petit manque en caisse dans votre tolérance est soldé. Tout autre écart va au compte du chauffeur pour que vous l'examiniez.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Voir le résultat.",
+              "rest": "",
+              "see": "Chaque écart, avec sa signification."
+            },
+            {
+              "lead": "Recomptez",
+              "rest": "la ligne qui diffère, si elle vous semble fausse.",
+              "see": "L'écart change."
+            },
+            {
+              "lead": "Clôturez la camionnette,",
+              "rest": "puis choisissez Retenir sur le chauffeur ou Passer en perte sous Écarts des chauffeurs.",
+              "see": "Chaque écart est soldé."
+            }
+          ],
+          "words": [
+            "manque en caisse",
+            "manque dans la camionnette",
+            "écart de stock",
+            "chauffeur débité"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/distribution/empties",
+      "purpose": "Les casiers sortis, les consignes détenues, les clients au-delà de leur limite.",
+      "lastChecked": "2026-12-02"
+    },
+    {
+      "page": "/distribution/storage",
+      "purpose": "La facturation de fin de mois du stockage pour un entrepôt de logistique pour tiers : calculs et factures.",
+      "lastChecked": "2026-12-02",
+      "troubles": [
+        {
+          "key": "storage-cannot-invoice",
+          "symptom": "Je ne peux pas créer les factures de stockage",
+          "cause": "Le stockage est facturé comme une prestation que vous choisissez dans les paramètres de distribution, d'après une grille de tarifs de l'entrepôt. Le mois doit d'abord être calculé, et un mois facturé est figé.",
+          "steps": [
+            {
+              "lead": "Choisissez la prestation",
+              "rest": "sous laquelle le stockage est facturé, dans les paramètres de distribution.",
+              "see": "La prestation est choisie."
+            },
+            {
+              "lead": "Créez une grille de tarifs",
+              "rest": "pour l'entrepôt.",
+              "see": "La grille de tarifs est listée."
+            },
+            {
+              "lead": "Calculez le mois,",
+              "rest": "puis créez les factures.",
+              "see": "Une facture pour chaque client."
+            }
+          ],
+          "words": [
+            "mois non calculé",
+            "le mois est facturé",
+            "grille de tarifs manquante",
+            "facturation du stockage"
+          ]
+        }
+      ]
+    }
+  ]
+}

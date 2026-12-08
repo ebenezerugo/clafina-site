@@ -1,0 +1,364 @@
+{
+  "kind": "help-use-cases",
+  "module": "banking",
+  "sources": [
+    "content/en/help/guides/banking.json (accounts, transfers, statements, feeds, reconciliation)",
+    "commerce-web src/app/features/liquidity/presentation/cash-flow.component.ts (confirmed cash, expected in and out, adjustments)"
+  ],
+  "story": {
+    "question": "Pourquoi utiliser Banque ?",
+    "title": "Banque montre où votre argent est détenu, et prouve que la comptabilité concorde avec la banque",
+    "rule": "Un solde en comptabilité ne veut pas dire grand-chose tant qu'il ne correspond pas à ce que dit la banque, avec l'écart expliqué.",
+    "why": "Votre comptabilité dit ce que vous avez. La banque dit ce que vous avez. Banque est l'endroit où les deux se rejoignent. Vous listez chaque endroit où se trouve de l'argent (banques, caisse, mobile money, portefeuilles), vous importez ce que la banque indique, vous le rapprochez ligne par ligne de la comptabilité, et vous verrouillez le mois quand quelqu'un d'autre est d'accord.",
+    "steps": [
+      "Vous ajoutez chaque compte où de l'argent est détenu.",
+      "Le relevé de chaque compte arrive : importé, récupéré auprès de la banque ou envoyé par elle.",
+      "Les lignes sont rapprochées de la comptabilité par règle et à la main.",
+      "Ce qui diffère est expliqué, et une deuxième personne approuve et verrouille le compte jusqu'à cette date incluse."
+    ],
+    "forYou": {
+      "any": "{name} connaît sa trésorerie réelle, et pas seulement ce que croit la comptabilité, sur {places}.",
+      "retail": "Rapprochez chaque semaine les recettes de caisse versées en banque de la comptabilité et voyez exactement ce qui manque.",
+      "wholesale": "Plusieurs comptes bancaires et de nombreux transferts : rapprochez-les une fois par semaine et voyez ce qui reste ouvert.",
+      "restaurant": "Les recettes en espèces, les règlements par carte et les frais bancaires sont rapprochés, si bien que la caisse et la banque concordent.",
+      "hotel": "Les règlements par carte et les virements des réservations sont rapprochés des folios auxquels ils appartiennent.",
+      "construction": "Les comptes de projet sont rapprochés séparément, si bien que la trésorerie de chaque chantier est claire.",
+      "services": "Gardez rapprochés les paiements des clients et vos dépenses, pour que la fin de mois soit vite faite.",
+      "property": "Les loyers reçus et les versements aux propriétaires sont rapprochés compte par compte."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Importez le relevé bancaire du mois dernier et rapprochez-le de la comptabilité.",
+        "example": "Toute entreprise · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Déplacez de l'argent entre vos propres comptes sans le compter comme un revenu.",
+        "example": "Boutique · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Versez les recettes en espèces à la banque et confirmez-le sur le relevé.",
+        "example": "Supermarché · Kano"
+      },
+      {
+        "for": "wholesale",
+        "text": "Verrouillez un mois rapproché pour que personne ne le modifie par accident.",
+        "example": "Distributeur · Onitsha"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/treasury/accounts",
+      "question": "Pourquoi lister tous les comptes ?",
+      "title": "Comptes financiers liste chaque endroit où se trouve votre argent, et ce que vous pouvez réellement dépenser",
+      "why": "Un compte bancaire, un tiroir-caisse, la petite caisse, un compte de mobile money, un portefeuille et une carte sont tous des endroits où de l'argent est détenu. Chacun est un compte financier. Chacun montre ce qui est disponible : le solde comptable, moins ce qui est bloqué (mis de côté dans un but précis) et ce qui est en cours de sortie. Vous pouvez aussi fixer un solde minimum que vous voulez garder.",
+      "steps": [
+        "Vous appuyez sur Ajouter un compte et choisissez le type : banque, caisse, petite caisse, mobile money, portefeuille ou carte.",
+        "Vous indiquez son nom, sa devise et ses détails. Une carte n'est conservée que par ses quatre derniers chiffres.",
+        "Vous choisissez son compte comptable (sa place dans la comptabilité), ou vous le laissez en créer un.",
+        "Vous ajoutez un solde minimum et ce qui est bloqué si vous le souhaitez. Sa carte montre alors ce qui est disponible, le solde comptable et le dernier solde indiqué par la banque."
+      ],
+      "forYou": {
+        "any": "{name} voit toute sa trésorerie au même endroit, en {currency} et dans d'autres devises, au lieu d'additionner à la main des applications bancaires.",
+        "retail": "Ayez un compte pour chaque fond de caisse et un pour la banque, pour que les manques apparaissent là où ils se produisent.",
+        "restaurant": "Gardez à part la petite caisse, les pourboires et le compte bancaire.",
+        "construction": "Un compte par projet sépare l'argent des clients et la caisse du chantier.",
+        "farming": "Gardez sous les yeux, ensemble, le mobile money, les espèces pour la main-d'œuvre et la banque.",
+        "events": "Gardez un acompte mis de côté pour un événement comme bloqué, pour qu'il ne soit pas dépensé trop tôt."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ajoutez un compte de mobile money à côté de la banque pour que tous les soldes soient au même endroit.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Fixez un solde minimum pour que le compte vous prévienne avant qu'il ne soit trop bas.",
+          "example": "Boutique · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Ajoutez un compte de petite caisse et voyez qui y a puisé.",
+          "example": "Restaurant · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Gardez l'avance d'un client pour un projet comme de l'argent bloqué.",
+          "example": "Entrepreneur · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/banks",
+      "question": "Que contient la page Banque ?",
+      "title": "Banque liste vos banques connectées et les relevés qui en proviennent",
+      "why": "Une banque connectée est une banque dont Clafina peut obtenir les lignes de relevé. La page Banque montre chaque banque, ses comptes et les relevés arrivés, pour que vous voyiez d'un coup d'œil quels comptes sont à jour et lesquels sont silencieux.",
+      "steps": [
+        "Vous ouvrez Banque et voyez chaque banque connectée et ses comptes.",
+        "Vous voyez quand chaque compte a reçu des lignes de relevé pour la dernière fois.",
+        "Vous en ouvrez un pour consulter ses relevés ou pour commencer à les rapprocher."
+      ],
+      "forYou": {
+        "any": "{name} voit quels comptes sont à jour et lesquels n'ont pas reçu de relevé depuis des jours.",
+        "wholesale": "Avec des comptes dans plusieurs banques, voyez d'un coup d'œil laquelle est en retard.",
+        "hotel": "Vérifiez que les comptes de règlement des ventes par carte ont les lignes du jour."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Repérez un compte qui n'a pas reçu de relevé cette semaine.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Ouvrez le dernier relevé d'un compte pour commencer à le rapprocher.",
+          "example": "Boutique · Kigali"
+        },
+        {
+          "for": "wholesale",
+          "text": "Vérifiez que les cinq comptes bancaires ont les lignes de la semaine avant le lot de paiements du vendredi.",
+          "example": "Distributeur · Aba"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transfers",
+      "question": "Pourquoi enregistrer les transferts ?",
+      "title": "Déplacer de l'argent entre vos propres comptes n'est ni un revenu ni une dépense, et ne doit pas y ressembler",
+      "why": "Si vous déplacez de l'argent de la banque vers un compte de mobile money, vous n'avez rien gagné ni dépensé. Un transfert enregistre le mouvement pour que les deux comptes concordent, avec les frais bancaires éventuels. Tant qu'il est en route, l'argent se trouve sur un compte de fonds en transit, si bien que rien ne disparaît et que rien n'est compté deux fois.",
+      "steps": [
+        "Vous appuyez sur Nouveau transfert et choisissez le type : entre banques, espèces versées en banque, ou espèces retirées.",
+        "Vous choisissez le compte de départ, le compte d'arrivée, le montant et les frais bancaires éventuels. Entre devises, vous indiquez ce qui arrive.",
+        "Vous demandez le transfert. Quand une politique l'exige, un approbateur doit d'abord donner son accord.",
+        "Vous le marquez envoyé avec la référence de la banque, puis vous le marquez arrivé et vous indiquez que sa sortie figure sur le relevé."
+      ],
+      "forYou": {
+        "any": "Les revenus et les coûts de {name} ne sont pas faussés par l'argent qui circule entre ses propres comptes.",
+        "retail": "Versez chaque jour les recettes en espèces à la banque, et voyez quel dépôt est encore en route.",
+        "restaurant": "Déplacez les pourboires et la petite caisse et gardez les deux soldes justes.",
+        "farming": "Déplacez de l'argent de la banque vers le mobile money pour payer les ouvriers saisonniers.",
+        "property": "Déplacez les loyers perçus vers le compte du propriétaire et voyez les frais."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Déplacez de l'argent de la banque vers un compte de mobile money et enregistrez les frais.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Marquez un transfert comme échoué pour que l'argent revienne sur le compte de départ.",
+          "example": "Boutique · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Versez les recettes en espèces à la banque et confirmez le dépôt quand la banque l'affiche.",
+          "example": "Supermarché · Kano"
+        },
+        {
+          "for": "farming",
+          "text": "Alimentez un portefeuille de salaires la veille de la paie.",
+          "example": "Ferme · Eldoret"
+        }
+      ]
+    },
+    {
+      "page": "/finance/cash-flow",
+      "question": "Pourquoi prévoir la trésorerie ?",
+      "title": "Trésorerie montre si vous pouvez payer ce qui arrive, avant l'échéance",
+      "why": "La trésorerie, c'est ce qui est confirmé dans votre comptabilité aujourd'hui. L'argent attendu n'est pas de la trésorerie avant son jour. La prévision de trésorerie prend ce qui est en comptabilité et ajoute ce que les documents annoncent en entrées et en sorties dans les semaines à venir, pour que vous voyiez venir un manque. Vous pouvez ajouter une somme que vous connaissez et qu'aucune facture ne montre encore, comme un paiement d'impôt.",
+      "steps": [
+        "Vous ouvrez Trésorerie et voyez la trésorerie confirmée aujourd'hui, la trésorerie bloquée étant comptée à part.",
+        "Vous voyez l'argent que les documents annoncent en entrée, et celui qu'ils annoncent en sortie, sur la période prévue.",
+        "Vous ajoutez un ajustement pour quelque chose que vous connaissez et qu'aucun document ne montre encore.",
+        "Vous lisez les semaines où la trésorerie serait insuffisante et vous agissez avant leur arrivée."
+      ],
+      "forYou": {
+        "any": "{name} découvre un trou de trésorerie des semaines à l'avance, quand il peut encore retarder un paiement ou relancer une facture.",
+        "retail": "Voyez que les paiements aux fournisseurs dus dans trois semaines dépassent ce que les caisses vont rapporter, et planifiez votre stock en conséquence.",
+        "construction": "Voyez qu'un paiement d'étape dû dans quatre semaines doit arriver avant la prochaine paie de l'équipe.",
+        "restaurant": "Vérifiez que la trésorerie couvre le loyer et les salaires avant une saison creuse.",
+        "farming": "Planifiez entre deux récoltes, quand les revenus sont irréguliers et les coûts ne le sont pas.",
+        "education": "Voyez le creux entre deux trimestres, quand les frais s'arrêtent et pas les salaires."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Ajoutez un paiement d'impôt attendu comme ajustement et voyez son effet sur la prévision.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Trouvez la semaine où la trésorerie est insuffisante et repoussez un paiement.",
+          "example": "Boutique · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Planifiez les mois maigres avant la récolte, avec des coûts qui continuent.",
+          "example": "Ferme · Kaduna"
+        },
+        {
+          "for": "education",
+          "text": "Voyez si la trésorerie tient pendant les vacances, quand les frais s'arrêtent.",
+          "example": "École · Kampala"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statements",
+      "question": "Pourquoi importer les relevés ?",
+      "title": "Un relevé de la banque prouve ce qui a réellement bougé, et sert de point de départ au rapprochement",
+      "why": "Un relevé bancaire est la liste que la banque tient elle-même de ce qui est entré et sorti. Clafina l'importe pour que chaque ligne puisse être rapprochée de votre comptabilité. L'import peut se répéter sans risque : les lignes déjà importées sont écartées, si bien qu'un fichier qui en chevauche un autre ne fait aucun mal. L'aperçu vérifie que les lignes concordent avec les soldes d'ouverture et de clôture.",
+      "steps": [
+        "Vous appuyez sur Importer un relevé et choisissez le compte et le fichier de la banque.",
+        "Pour un tableur, vous indiquez quelle colonne contient la date, le libellé et les montants.",
+        "Vous vérifiez l'aperçu : les lignes, lesquelles sont nouvelles, les soldes et si le total concorde.",
+        "Vous importez les lignes. Celles qui sont déjà présentes sont écartées."
+      ],
+      "forYou": {
+        "any": "{name} peut importer un mois de relevés en quelques minutes, et être sûr que rien n'est compté deux fois.",
+        "retail": "Importez le relevé hebdomadaire de chaque compte bancaire et rapprochez les recettes.",
+        "wholesale": "Importez les relevés de plusieurs banques, chacune avec sa propre présentation de fichier, grâce à une correspondance de colonnes enregistrée.",
+        "services": "Importez le relevé d'un mois à la clôture et rapprochez-le en une seule fois."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Importez le tableur d'une banque et faites correspondre ses colonnes une fois pour toutes.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Importez sans risque un fichier qui en chevauche un autre, en écartant les lignes déjà présentes.",
+          "example": "Boutique · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Importez les relevés de trois banques le même après-midi.",
+          "example": "Distributeur · Onitsha"
+        },
+        {
+          "for": "services",
+          "text": "Vérifiez qu'un relevé importé concorde avec le solde de clôture de la banque.",
+          "example": "Cabinet de conseil · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/statement-feeds",
+      "question": "Pourquoi choisir comment les relevés arrivent ?",
+      "title": "Une source de relevé décide comment les lignes d'un compte parviennent à Clafina : importées, récupérées ou envoyées",
+      "why": "Chaque compte peut recevoir son relevé d'une façon différente. Vous pouvez charger vous-même des fichiers, demander à Clafina de les récupérer auprès de la banque, laisser la banque ou un système les envoyer au fil de l'eau, ou les prendre sur le portefeuille lui-même. Quelle que soit la façon, les lignes arrivent en attente d'être rapprochées de la comptabilité.",
+      "steps": [
+        "Vous ouvrez les Actions du compte et choisissez Source du relevé.",
+        "Vous choisissez d'où vient le relevé : fichiers importés, la banque (connectée), la banque qui l'envoie avec une clé, ou le portefeuille lui-même.",
+        "Pour l'envoi par la banque, vous créez une clé à mettre dans les paramètres de la banque ou du système. Elle s'affiche une seule fois et ne peut qu'envoyer des lignes de relevé.",
+        "Vous enregistrez. Chaque compte peut suivre ses propres paramètres ou ceux de l'organisation."
+      ],
+      "forYou": {
+        "any": "{name} choisit le moins de travail pour chaque compte : automatique quand la banque le permet, un fichier quand elle ne le permet pas.",
+        "wholesale": "Banque principale récupérée automatiquement, petite banque importée par fichier.",
+        "retail": "Une banque qui envoie les lignes au fil de l'eau garde les recettes rapprochées tout au long de la journée.",
+        "services": "Les lignes d'un portefeuille viennent du portefeuille lui-même, sans fichier."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Passez un compte des fichiers importés aux lignes récupérées une fois la banque connectée.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Créez une clé pour un système de paiement et révoquez-la quand le système est retiré.",
+          "example": "Boutique · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Mélangez les méthodes : banque connectée pour un compte et fichiers pour un autre.",
+          "example": "Distributeur · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reconciliation",
+      "question": "Pourquoi rapprocher ?",
+      "title": "Rapprocher prouve que la comptabilité et la banque disent la même chose, et que quelqu'un d'autre est d'accord",
+      "why": "Rapprocher, c'est faire correspondre le relevé de la banque à votre comptabilité, ligne par ligne, jusqu'à ce que l'écart soit nul, ou entièrement expliqué. Les lignes qui ont la même référence, le même montant et la même date sont rapprochées pour vous. Le reste est rapproché à la main ou expliqué : des frais bancaires deviennent un ajustement, l'argent que personne ne sait attribuer va dans Fonds à identifier, un retard est marqué comme décalage de date. Une deuxième personne approuve, et le compte est verrouillé jusqu'à cette date incluse.",
+      "steps": [
+        "Vous appuyez sur Rapprocher un compte et choisissez le compte et le dernier jour du relevé.",
+        "Vous le démarrez. Les lignes qui ont la même référence, le même montant et la même date sont rapprochées pour vous.",
+        "Vous rapprochez le reste à la main, et vous appuyez sur Trouver les exceptions pour voir ce qui ne concorde pas.",
+        "Vous traitez chaque exception : passez un ajustement, enregistrez des fonds à identifier, ou marquez un décalage de date.",
+        "Quand l'écart est nul, vous le soumettez. Quelqu'un d'autre approuve et verrouille le compte jusqu'à cette date incluse."
+      ],
+      "forYou": {
+        "any": "{name} clôture chaque mois en sachant que la banque concorde, et un verrou empêche quiconque de modifier le passé sans motif.",
+        "retail": "Des recettes manquantes apparaissent comme un écart un jour précis, si bien que vous pouvez regarder cette caisse.",
+        "wholesale": "De nombreux transferts par jour sont rapprochés par règle, et seuls les cas isolés demandent une personne.",
+        "hotel": "Les règlements par carte arrivent nets de frais. Le rapprochement trouve les frais et les comptabilise.",
+        "construction": "Chaque compte de projet est rapproché séparément, si bien que l'argent de chaque client est clair.",
+        "property": "Les loyers payés à des dates différentes sont rapprochés du relevé et du bail."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rapprochez le compte bancaire principal en fin de mois et verrouillez-le.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Rouvrez un rapprochement verrouillé, avec un motif, pour corriger une ligne.",
+          "example": "Boutique · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Rapprochez deux cents lignes de relevé par règle et consacrez votre temps aux six qui diffèrent.",
+          "example": "Distributeur · Aba"
+        },
+        {
+          "for": "hotel",
+          "text": "Comptabilisez les frais de carte de la banque comme un ajustement trouvé dans une exception.",
+          "example": "Hôtel · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/finance/transactions",
+      "question": "Pourquoi regarder chaque transaction ?",
+      "title": "Transactions liste tous les mouvements d'argent dans l'ordre, pour que vous puissiez retrouver n'importe lequel",
+      "why": "Quand quelqu'un demande « où est passé cet argent », il faut une seule liste avec tout, par ordre de date. Transactions montre chaque mouvement d'argent sur vos comptes, dans l'ordre, pour que vous puissiez suivre un paiement depuis le relevé jusqu'à la facture qu'il a réglée.",
+      "steps": [
+        "Vous ouvrez Transactions et voyez l'argent qui entre et qui sort, du plus récent au plus ancien.",
+        "Vous filtrez par compte, date ou montant pour trouver celui que vous voulez.",
+        "Vous ouvrez une ligne pour voir à quoi elle se rattache : une facture, un paiement, un transfert ou un ajustement."
+      ],
+      "forYou": {
+        "any": "{name} répond à « où est passé cet argent » à partir d'une seule liste, et non de cinq écrans.",
+        "retail": "Suivez les recettes d'une journée, de la caisse au dépôt en banque.",
+        "services": "Retrouvez le paiement qu'un client dit avoir fait et montrez sa date.",
+        "property": "Voyez tous les paiements d'un locataire sur l'année."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Retrouvez un paiement par son montant et ouvrez la facture qu'il a réglée.",
+          "example": "Toute entreprise · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Répondez à un auditeur en listant tous les mouvements d'un compte sur un trimestre.",
+          "example": "Boutique · Johannesburg"
+        },
+        {
+          "for": "services",
+          "text": "Montrez à un client la date et la référence de son dernier paiement.",
+          "example": "Agence · Nairobi"
+        }
+      ]
+    }
+  ]
+}

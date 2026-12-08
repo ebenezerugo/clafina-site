@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Fechamento de um turno de caixa em uma loja de utilidades domésticas. A gaveta é contada por cédula, a diferença para o esperado aparece e o relatório Z está pronto para imprimir.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "AH", "name": "Maple & Co. Home", "place": "Mill Road · Caixa 2 · Lily" },
+  "nav": [
+    { "label": "Caixa", "items": [{ "label": "Vender" }, { "label": "Pedidos" }, { "label": "Clientes" }, { "label": "Devoluções" }, { "label": "Dinheiro", "active": true }, { "label": "Relatórios" }] }
+  ],
+  "title": "Fechar turno · aberto às 08:30",
+  "subtitle": "Conte a gaveta por cédula. O caixa compara com o que espera.",
+  "actions": [{ "label": "Imprimir relatório X" }, { "label": "Fechar e imprimir relatório Z", "primary": true, "icon": "receipt" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "sales", "label": "Vendas do turno", "value": { "money": 1284500 }, "note": "62 vendas" },
+      { "icon": "money", "label": "Dinheiro esperado", "value": { "money": 412300 }, "note": "Fundo de troco de ₦20,000 incluído" },
+      { "icon": "check", "label": "Dinheiro contado", "value": { "money": 411800 } },
+      { "icon": "alert", "label": "Diferença", "value": { "money": -500 }, "change": { "tone": "warn", "text": "Faltando" } }
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "table", "title": "A contagem", "columns": [{ "label": "Cédula" }, { "label": "Qtd.", "numeric": true }, { "label": "Valor", "numeric": true }], "rows": [
+        ["₦1,000", "312", { "money": 312000 }],
+        ["₦500", "164", { "money": 82000 }],
+        ["₦200", "71", { "money": 14200 }],
+        ["₦100", "28", { "money": 2800 }],
+        ["Moedas", "8", { "money": 800 }],
+        [{ "strong": "Contado" }, "", { "money": 411800 }]
+      ] },
+      { "type": "kv", "title": "Resumo do turno", "items": [
+        { "label": "Cartão", "value": { "money": 538700 } },
+        { "label": "Transferência", "value": { "money": 214000 } },
+        { "label": "Pontos e crédito na loja", "value": { "money": 49500 } },
+        { "label": "Entradas e saídas de dinheiro", "value": "1 sangria · ₦300,000" },
+        { "label": "Devoluções", "value": "1 · ₦18,500 de volta no cartão" },
+        { "label": "Aprovações do supervisor", "value": "2 descontos" }
+      ] }
+    ] }
+  ]
+}

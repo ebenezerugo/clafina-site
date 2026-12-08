@@ -1,0 +1,954 @@
+{
+  "kind": "help-use-cases",
+  "module": "manufacturing",
+  "sources": [
+    "content/en/help/guides/manufacturing.json (the articles on plants, work centres, machines, people, bills, routings, lifecycle, changes, production orders, planning, scheduling, shop floor, quality, held output, projects, risks and costing)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/production/work-orders.component.ts and work-order-detail.component.ts (statuses, material filters, actions)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/shopfloor/shop-floor.component.ts (windows, tabs, OEE parts)",
+    "commerce-web src/app/features/manufacturing/presentation/pages/automation, audit and search components"
+  ],
+  "story": {
+    "question": "Gịnị mere ị ga-eji Mmepụta?",
+    "title": "Mara ihe ị pụrụ imepụta, ihe ọ chọrọ na ọnụ ego ya, tupu na mgbe e mechara ọrụ ahụ",
+    "rule": "Nkwa inye ihe dị mma naanị ka ihe ị maara gbasara ihe eji arụ, igwe, ndị mmadụ na oge dị n'azụ ya.",
+    "why": "Mmepụta na-ejide ihe niile dị n'etiti ikpebi ihe a ga-emepụta na mgbe ngwaahịa e mechara emecha ruru ngwaahịa n'aka. Ndepụta ihe eji emepụta bụ ndepụta ihe na-aba na ngwaahịa. Usoro mmepụta bụ ndepụta nzọụkwụ ọ na-agafe. Ọda mmepụta na-ekwu ole a ga-emepụta na mgbe a chọrọ ya. Ime atụmatụ na-eme ya ọda ọrụ (ọrụ maka ebe mmepụta), na-ejide ihe eji arụ, ma na-agwa gị n'oge ma ụbọchị ahụ ọ nọ n'ihe ize ndụ.",
+    "steps": [
+      "Ị na-akọwa ngwaahịa ọ bụla otu ugboro: ndepụta ihe eji emepụta ya na usoro mmepụta ya, e wepụtara site n'ụbọchị ị họrọ.",
+      "Ị na-ahazi ụlọ mmepụta, ọdụ ọrụ (ebe a na-arụ ọrụ), igwe, ngwa ọrụ na ndị mmadụ, ya na awa ọrụ ha na nka ha.",
+      "Ị na-eme ọda mmepụta. Ime atụmatụ na-agbakọ ọda ọrụ, ihe eji arụ na ụbọchị. Ị na-enyefe ya n'ebe mmepụta.",
+      "Ndị na-arụ igwe na-amalite, na-akọ ma na-emecha nzọụkwụ ọ bụla site n'ekwentị ha ma ọ bụ ihuenyo ebe mmepụta. Ngwaahịa n'aka na-agbanwe ma ọnụ ego na-arị elu ka ha na-akọ.",
+      "A na-edekọ nlele ogo, nkwụsị na ihe mebiri ka ha na-eme, ị na-agụkwa ọnụ ego ọrụ ahụ tụnyere ihe o kwesịrị ịdị."
+    ],
+    "forYou": {
+      "any": "{name} nwere ike ịgwa onye ahịa ee ma ọ bụ mba maka ụbọchị nnyefe ya na ihe kpatara ya, ma hụ n'ime {places} ihe na-aga, ihe kwụsịrị na ihe gafere oge.",
+      "manufacturing": "Nke a bụ ahịrị mmepụta gị niile n'otu ndekọ: nhazi, usoro oge, ebe mmepụta, ogo na ọnụ ego. A na-ewepụta mgbanwe na ndepụta ma ọ bụ usoro mmepụta dị ka ụdị ọhụrụ, ka ọda na-aga debe ụdị e ji zube ya.",
+      "wholesale": "Ọ bụrụ na ị na-akwakọ, na-agwakọta ma ọ bụ na-agbakọ ihe ị na-ere, mepụta ya ebe a. Ngwaahịa e mechara emecha na-abata na ngwaahịa n'aka, dị njikere maka ọda ahịa, n'ọnụ ego e ji mepụta ha.",
+      "restaurant": "Kichin etiti bụ ụlọ mmepụta. Usoro isi nri bụ ndepụta ihe eji emepụta, nzọụkwụ nkwadebe bụ usoro mmepụta, ìgwè ọ bụla a sịrị bụkwa ọda mmepụta na-enye ngwaahịa n'aka maka alaka gị.",
+      "construction": "Akụkụ e mere maka ọrụ, dị ka okpokoro, mbadamba ma ọ bụ ihe nkwado, pụrụ ịbụ ọrụ atụmatụ mmepụta nwere ihe a ga-eme, ihe ize ndụ na atụmatụ mmefu nke ya.",
+      "farming": "Ịhazi ihe ị na-akụ, dị ka ịpị mmanụ, igwe ọka ma ọ bụ ịkwakọ, pụrụ ịga dị ka ọda mmepụta, ya na ihe e nwetara na ihe mfu e dekọrọ."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Lelee ma a pụrụ inye ọda ọhụrụ tupu ụbọchị onye ahịa chọrọ, ma hụ ihe eji arụ ma ọ bụ igwe na-egbochi ya",
+        "example": "Onye na-akpụ ngwongwo ụlọ · Lagos"
+      },
+      {
+        "for": "manufacturing",
+        "text": "Wepụta ndepụta ihe eji emepụta na usoro mmepụta maka ngwaahịa ọhụrụ, wee mee ọda mmepụta mbụ site na ya",
+        "example": "Ụlọ mmepụta plastik · Nairobi"
+      },
+      {
+        "for": "restaurant",
+        "text": "Mee ofe na nri a sịrị n'oven nke ụbọchị ọ bụla dị ka ọda mmepụta, ka a gụọ ngwaahịa n'aka nke alaka ọ bụla ma gbakọọ ọnụ ego ya",
+        "example": "Kichin etiti · Accra"
+      },
+      {
+        "for": "farming",
+        "text": "Dekọọ ìgwè akpụ e gwere ka ọ bụrụ ntụ ọka, ya na ihe mebiri na ọnụ ego ọrụ ahụ",
+        "example": "Onye na-ahazi ihe ugbo · Ibadan"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/manufacturing/production-orders",
+      "question": "Gịnị mere ị ga-eji mee ọda mmepụta?",
+      "title": "Ọda mmepụta na-ekwu ihe a ga-emepụta, ole na mgbe a chọrọ ya, ma mee ya ọrụ",
+      "rule": "A ga-ede nkwa imepụta ihe tupu e jiri ihe eji arụ. Ọda mmepụta bụ nkwa ahụ.",
+      "why": "Ọda mmepụta bụ ntụziaka gị imepụta ọnụọgụ ngwaahịa tupu otu ụbọchị. Ime atụmatụ na-eme ya ọda ọrụ (otu maka ngwaahịa ahụ na otu maka akụkụ ọ bụla ngwaahịa n'aka na-apụghị ikpuchi), na-ejide ngwaahịa n'aka tọgbọrọ ọ chọrọ ma na-agbakọ ụbọchị. Ị na-ahụ ozugbo ma ọ ga-agwụ n'azụ oge ma ọ bụ ma ihe eji arụ ọ kọrọ.",
+      "steps": [
+        "Ị na-apị Ọda mmepụta ọhụrụ ma họrọ ngwaahịa, ọnụọgụ, ụbọchị a chọrọ ya na ụlọ mmepụta. Ọ pụrụ ịbụ maka ihe ọrụ atụmatụ ga-enyefe, ahịrị ọda ahịa, ma ọ bụ ọ dịghị ihe ọ bụla kpọmkwem.",
+        "Ọ na-amalite dị ka ndepụta mbụ. Ị na-apị Zube ya ma gụọ Gbasara atụmatụ ahụ, nke na-ekwu ma ọ ga-agwụ n'azụ oge ma ọ bụ ma ihe eji arụ ọ kọrọ.",
+        "Ọ bụrụ na ihe eji arụ kọrọ, ị na-arịọ ihe kọrọ site na Omume, a na-ewelitekwa arịrịọ ịzụ ahịa dị ka ndepụta mbụ maka ha.",
+        "Ị na-apị Nyefee n'ebe mmepụta, ọda ọrụ ya na-egosikwa ndị na-arụ ọrụ ahụ."
+      ],
+      "forYou": {
+        "any": "Ị na-ekwe nkwa ụbọchị naanị mgbe ime atụmatụ gosiri gị ihe eji arụ na oge dị n'azụ ya.",
+        "manufacturing": "Mee otu ọda maka ọrụ onye ahịa ọ bụla ma ọ bụ maka ìgwè ọ bụla. Ịgbanwe ọnụọgụ, ụbọchị ma ọ bụ ụlọ mmepụta nke ọda e zubere na-ezughachi ya, ka ọnụọgụ ndị ahụ ghara ịka nka.",
+        "wholesale": "Jikọọ ọda ahụ na ahịrị ọda ahịa, ka ọnụọgụ na ụbọchị onye ahịa jupụta n'onwe ha, ngwaahịa e mechara emecha alaghachikwa megide ahịa ahụ.",
+        "construction": "Jikọọ ọda ahụ n'ihe ọrụ atụmatụ ga-enyefe, ka a gụọ ihe ị mepụtara maka ọrụ megide ọrụ ahụ.",
+        "restaurant": "Jiri otu ọda maka ìgwè nkwadebe ọ bụla maka otu ụbọchị ma ọ bụ mmemme, ka e jide ihe a na-eji esi nri tupu kichin amalite."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Zube ọda nke ihe 500 ma chọpụta na ihe eji arụ abụọ kọrọ, wee welite arịrịọ ịzụ ahịa site n'otu ibe ahụ",
+          "example": "Onye na-eme ncha · Kumasi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Mee ọda site n'ahịrị ọda ahịa onye ahịa ka e jikọọ ngwaahịa e mechara emecha na ahịa ahụ",
+          "example": "Onye na-ekesa nri a kwakọrọ akwakọ · Onitsha"
+        },
+        {
+          "for": "construction",
+          "text": "Mee ọda maka ihe ọrụ atụmatụ ga-enyefe, dị ka okpokoro windo 40, ka ọnụ ego ya daba n'ọrụ atụmatụ ahụ",
+          "example": "Ụlọ ọrụ ịkpụ osisi · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Zughachi ọda ahụ mgbe e wepụtara ndepụta ihe eji emepụta ọhụrụ, ka o were ụdị ọhụrụ ahụ",
+          "example": "Ụlọ mmepụta uwe · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-orders",
+      "question": "Gịnị bụ ọda ọrụ?",
+      "title": "Ọda ọrụ bụ otu ọrụ maka ebe mmepụta: ihe a ga-emepụta, ole, ebe na mgbe a chọrọ ya",
+      "rule": "Ndị nọ n'ebe mmepụta chọrọ otu ọrụ doro anya n'otu oge, ya na ihe eji arụ na nzọụkwụ ya n'akụkụ ya.",
+      "why": "A na-eme ọda ọrụ mgbe e zubere ọda mmepụta. Ọ na-ejide ngwaahịa ma ọ bụ akụkụ ahụ, ọrụ e depụtara site n'usoro mmepụta ya, ihe eji arụ na ebe nke ọ bụla ruru na ngwaahịa n'aka, na onye na-eme ya. Ị na-eji ibe a ahụ ọrụ na-eche, na-aga, kwụsịtụrụ ma ọ bụ emechara, na ndị kọrọ ihe eji arụ.",
+      "steps": [
+        "Mepee Ọda ọrụ ma zachaa dị ka ọnọdụ, ma ọ bụ dị ka ihe eji arụ dị, dị ụfọdụ ma ọ bụ kọrọ.",
+        "Mepee ọda ọrụ ka ị hụ ọrụ ya, ihe eji arụ ya na akụkụ ndị dị n'okpuru ya.",
+        "Site n'omume ya, ị na-ejide ihe tọgbọrọ, na-arịọ ihe kọrọ, na-enye ọda maka ọrụ e zigara onye na-eweta ngwaahịa, ma ọ bụ na-eweghachi ngwaahịa n'aka e jidere.",
+        "Họrọ onye na-arụ igwe, wee mechaa ọda ọrụ ahụ mgbe e mechara ya. I nwekwara ike ibipụta akara ya maka ebe mmepụta."
+      ],
+      "forYou": {
+        "any": "Otu ndepụta na-egosi ihe emeghe, na-eche, na-aga, kwụsịtụrụ na emechara, ka ọ dịghị ihe na-anọ n'ahụghị ya.",
+        "manufacturing": "Zachaa dị ka ihe eji arụ kọrọ ka ị hụ ọrụ ndị na-apụghị ịmalite, wee rịọ ihe kọrọ n'otu nzọụkwụ.",
+        "wholesale": "Bipụta akara ahụ ka ndị na-akwakọ nwee ike ịsikanụ ọda ọrụ ahụ ma mepee ya n'ihuenyo ebe mmepụta.",
+        "restaurant": "Ọrụ nkwadebe maka nri dị na menu bụ ọda ọrụ, onye na-esi nri na-ahụkwa ihe a na-eji esi nri ọ ga-ewe."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Zachaa ọda ọrụ kọrọ ihe eji arụ n'ụtụtụ Mọnde ma rịọ ihe na-adịghị tupu onye ọ bụla amalite",
+          "example": "Ụlọ achịcha · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Nye ọda maka ọrụ e zigara onye na-eweta ngwaahịa na-ete agba maka otu ọda ọrụ ebe ndị ọzọ na-anọ n'ime ụlọ",
+          "example": "Ụlọ ọrụ ígwè · Durban"
+        },
+        {
+          "for": "any",
+          "text": "Kagbuo ọda ọrụ maka ọda onye ahịa e kagburu ma weghachi ngwaahịa n'aka e jidere",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/planning",
+      "question": "Kedu otú m ga-esi lelee ụbọchị nnyefe?",
+      "title": "Zaa onye ahịa ee ma ọ bụ mba maka ụbọchị, mara ihe kpatara ya, n'ekweghị nkwa ihe ọ bụla",
+      "rule": "I kwesịghị ikwe nkwa ụbọchị ị na-apụghị idebe.",
+      "why": "Ime atụmatụ na-ajụ ma a pụrụ imepụta otu ọnụọgụ tupu otu ụbọchị, n'edebeghị ngwaahịa n'aka ọ bụla ma ọ bụ idebe oge ọ bụla. Ị na-enweta ee ma ọ bụ mba, ụbọchị ọ ga-agwụ na ụbọchị ikpeazụ ọrụ ga-amalite. Ọ na-egosi ihe na-egbochi ụbọchị ahụ: ihe eji arụ, ndị na-eweta ngwaahịa, ike mmepụta, mmezi, ndị ọrụ na usoro mmepụta. Ọ na-edepụtakwa ụkọ ihe eji arụ, ihe a ga-emepụta n'ihi na ngwaahịa n'aka ruru ma ọ bụ dị n'okpuru ọkwa ịzụghachi ya, na ọrụ dị n'ọdụ ọrụ ọ bụla kwa izu ụka.",
+      "steps": [
+        "Mepee Ime atụmatụ ma gaa na Anyị nwere ike inye ya?, wee họrọ ngwaahịa, ọnụọgụ na ụbọchị, na ụlọ mmepụta ma ọ bụrụ na ịchọrọ.",
+        "Pịa Lelee ụbọchị ahụ ma gụọ azịza ya, ụbọchị ọ ga-agwụ na ụbọchị ikpeazụ ọ ga-amalite.",
+        "Gụọ ihe ndị na-ekpebi ya: nke ọ bụla na-ekwu ihe na-egbochi ụbọchị ahụ.",
+        "Mepee Ụkọ ma welite arịrịọ ịzụ ahịa maka ihe ọda ọrụ na-aga ka na-enweghị, ma ọ bụ mepee Ihe a ga-emepụta iji malite ọda mmepụta maka ihe ruru ma ọ bụ dị n'okpuru ọkwa ịzụghachi ha."
+      ],
+      "forYou": {
+        "any": "Ị na-aza onye ahịa n'ime nkeji ole na ole, ya na ihe kpatara ya, a naghịkwa edebe ihe ọ bụla ruo mgbe i kpebiri.",
+        "manufacturing": "Jiri Ike mmepụta hụ ọdụ ọrụ nwere ọrụ na-eche karịrị ihe ọ pụrụ ime n'otu izu ụka, tupu ị nabata ọda ọzọ.",
+        "wholesale": "Ihe a ga-emepụta na-egosi ihe ruru ma ọ bụ dị n'okpuru ọkwa ịzụghachi ha, ka ị mepụta ngwaahịa n'aka tupu onye ahịa arịọ.",
+        "farming": "Lelee ma a pụrụ ime ọrụ nhazi maka ọnụọgụ onye na-azụ ahịa chọrọ tupu oge owuwe ihe ubi agwụ."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gwa onye na-azụ ahịa ee, tupu ụbọchị 14, na ụbọchị ikpeazụ a ga-amalite, site n'azịza dị n'ihuenyo",
+          "example": "Ụlọ ọrụ mbipụta · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Gụọ nlele Ike mmepụta ma chọpụta na ọdụ ịgbado ígwè nwere ọrụ karịrị akarị n'izu ụka 3, wee bugharịa ọrụ",
+          "example": "Ụlọ ọrụ ịkpụ ígwè · Johannesburg"
+        },
+        {
+          "for": "wholesale",
+          "text": "Malite ọda mmepụta site na ndepụta Ihe a ga-emepụta maka ihe dara ruo ọkwa ịzụghachi ha",
+          "example": "Onye na-eme ihe ịchọ mma · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/schedule",
+      "question": "Kedu otú nhazi oge si arụ ọrụ?",
+      "title": "Tinye ọrụ ọ bụla n'igwe na n'oge, ma bugharịa ya site n'ịdọkpụ ya",
+      "rule": "Igwe na ndị mmadụ pụrụ ime naanị otu ihe n'otu oge. Usoro oge na-eleghara nke ahụ anya bụ nrọ.",
+      "why": "Usoro oge na-etinye ọrụ ọ bụla n'igwe ma nye ya ndị mmadụ, nke kacha ọsọ ọsọ mbụ, site n'iji awa ọrụ, nka, ọnọdụ igwe na oge ọrụ ị hazịrị. A na-ajụ mbugharị mebiri iwu, ya na ihe kpatara ya. Ị pụrụ ịhụ ihe si na ya pụta dị ka igwe, ọdụ ọrụ, onye, ahịrị ma ọ bụ ọda, dị ka ahịrị oge, kalenda ma ọ bụ mbadamba.",
+      "steps": [
+        "Pịa Mee nhazi oge. A na-etinye ọrụ ọ bụla n'igwe, nke kacha ọsọ ọsọ mbụ. Nwalee nhazi oge na-egosi ihe si na ya pụta n'edebeghị ya.",
+        "Lee mbadamba ahụ anya dị ka igwe, ọdụ ọrụ, onye, ahịrị ma ọ bụ ọda.",
+        "Dọkpụ ogwe gaa n'oge ọhụrụ. Ọ bụrụ na ọ pụghị ịga ebe ahụ, a na-agwa gị ihe kpatara ya, i nwekwara ike ịhọrọ ibugharị ya ma zube ndị ọzọ gburugburu ya.",
+        "Mepee Chọrọ nlebara anya maka ihe a na-ahazibeghị oge ya, na Ebe ọrụ na-akpachi maka ọdụ ọrụ nwere ọrụ karịrị ihe ha pụrụ ime."
+      ],
+      "forYou": {
+        "any": "Ọrụ e bugharịrị na-anọ ebe i tinyere ya n'oge ọzọ nhazi oge na-agba, ka e debe mkpebi gị.",
+        "manufacturing": "Mgbe igwe mebiri, ọrụ ya na-akwụsị, a na-ahazikwa oge ọzọ maka ọda ndị na-eche ya. Jiri Ọnọdụ nnwale jụọ ajụjụ \"ọ bụrụ na\" n'oyiri atụmatụ ahụ.",
+        "construction": "A pụrụ ịhụ ọrụ ụlọ ọrụ aka maka ọrụ atụmatụ dị ka ọda, ka i nwee ike ịgwa ndị otu ebe owuwu mgbe akụkụ ga-adị njikere."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Buru ụzọ nwalee nhazi oge n'oyiri, lelee ihe si na ya pụta, wee debe ya",
+          "example": "Ụlọ mmepụta ihe nkwakọ · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Dọkpụ ọda dị ọsọ ọsọ gaa n'ihu ndị ọzọ ma nabata ihe kpatara a jụrụ ya mgbe e mechiri igwe ahụ n'ụbọchị ahụ",
+          "example": "Ụlọ mmepụta ịkpụ plastik · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Mepee Ebe ọrụ na-akpachi ma chọta otu ọdụ na-egbochi ọda atọ, wee tinye oge ọrụ",
+          "example": "Onye na-akpụ ígwè · Johannesburg"
+        },
+        {
+          "for": "any",
+          "text": "Mee ọnọdụ nnwale maka igwe na-agaghị arụ ọrụ otu izu ụka ma hụ nnyefe ndị na-agbanwe",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Kumasi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor",
+      "question": "Gịnị ka ibe Ebe mmepụta na-egosi?",
+      "title": "Hụ ihe a na-emepụta, onye na-eme ya, n'igwe ole, na otú ọ na-aga",
+      "rule": "Onye na-elekọta ụlọ mmepụta chọrọ ọnọdụ ebe mmepụta n'agaghị agagharị na ya.",
+      "why": "Ebe mmepụta bụ nlele ndụ nke ụlọ mmepụta: ọda ọrụ dị n'aka na ndị gafere oge, igwe na-arụ ọrụ na ndị kwụsịrị, ndị mmadụ banyere n'otu ọrụ, na ọnụọgụ maka otu oge: ihe e mepụtara, ọsọ mmepụta, ihe mfu, oge nkwụsịtụ na ịrụ ọrụ nke ọma (OEE, nke na-ejikọta otú o si dị njikere, otú o si dị ọsọ na otú ihe e mepụtara si dị mma). Ọ na-agbanwe mgbe a kọrọ ihe ọ bụla n'ebe mmepụta.",
+      "steps": [
+        "Họrọ oge ahụ: awa 8 gara aga, awa 24, ụbọchị 3 ma ọ bụ otu izu ụka.",
+        "Gụọ Ugbu a maka ọrụ dị n'aka, na Igwe na ndị mmadụ maka ihe na-arụ ọrụ ma ọ bụ kwụsịrị na ihe kpatara ya.",
+        "Mepee Nkwụsị ka ị hụ ebe oge gara, ma pịa Ọrụ m iji mepee ọrụ nke gị.",
+        "Ndị nchịkwa na-edebe ndepụta ihe na-akpata nkwụsị, nkwụsịtụ na ihe mfu n'okpuru Ihe kpatara."
+      ],
+      "forYou": {
+        "any": "Otu ibe na-agwa onye nlekọta ihe gafere oge, ihe kwụsịrị na onye nọ n'ọrụ ole, ya na ihe kpatara nkwụsị ọ bụla.",
+        "manufacturing": "Gụọ ihe mfu na oge nkwụsịtụ maka oge ahụ, na OEE ya na akụkụ atọ ya n'okwu n'akụkụ ya, ka ị hụ akụkụ ị ga-edozi.",
+        "wholesale": "Ọ bụrụ na ị na-akwakọ ma ọ bụ na-agbakọ, otu ibe ahụ na-egosi ahịrị nkwakọ na ndị nọ na ha."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Mepee ibe ahụ na mmalite oge ọrụ ma hụ igwe kwụsịrị na ihe kpatara e nyere",
+          "example": "Ụlọ mmepụta ihe ọṅụṅụ · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tụnyere ihe mfu na oge nkwụsịtụ nke izu ụka gara aga iji chọpụta ihe kpatara nkwụsị nke were oge kacha",
+          "example": "Ụlọ mmepụta plastik · Mombasa"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Lelee na ọ dịghị onye ka banyere n'ọrụ emechara na njedebe ụbọchị",
+          "example": "Ụlọ mmepụta uwe · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/shop-floor/work",
+      "question": "Kedu otú ndị na-arụ igwe si eji Ọrụ m?",
+      "title": "Malite, kọọ ma mechaa nzọụkwụ site n'ekwentị gị ma ọ bụ ihuenyo ebe mmepụta",
+      "rule": "Onye mepụtara ihe ga-edekọ ihe e mepụtara, n'oge ahụ.",
+      "why": "Ọrụ m na-edepụta ọrụ e nyere gị, nke na-aga mbụ. Ị na-emeghe ọrụ ma hụ ọnụọgụ, ihe eji arụ, ntụziaka, ndetu nchekwa, eserese na igwe. Ị na-amalite ya, na-akọ ihe dị mma na ihe mebiri, na-akọ nsogbu ọ bụla, ma na-emecha ya. Ngwaahịa n'aka na ọnụ ego na-agbanwe ka ị na-akọ. Ọ na-arụ ọrụ n'enweghị ịntanetị, ọ na-ezipụkwa ihe i mere mgbe ị laghachiri n'ịntanetị.",
+      "steps": [
+        "Mepee Ọrụ m, ma ọ bụ sikanụ akara ọda ọrụ, ma mepee ọrụ ahụ.",
+        "Nye ihe eji arụ a na-ewe na nzọụkwụ a. Weghachi ihe ị na-ejighị, ma wepụ ihe mebiri emebi.",
+        "Pịa Malite: igwe ahụ na-egosi na ọ na-arụ ọrụ, oge gị amalitekwa. Kọọ ihe dị mma na ihe mebiri ka ị na-aga, ya na ihe kpatara nke mebiri.",
+        "Pịa Mechaa mgbe ị mechara. N'ọrụ ikpeazụ, a na-etinye ihe dị mma na ngwaahịa n'aka. Ọ bụrụ na i mepụtara ihe na-erughị ihe a rịọrọ, kwuo ihe kpatara ya."
+      ],
+      "forYou": {
+        "any": "Ndị na-arụ igwe anaghị ede n'akwụkwọ, ọ dịghịkwa onye na-edegharị ya emechaa. Ihe ha kọrọ bụ ihe ụlọ mmepụta na-edekọ.",
+        "manufacturing": "Kọọ nkwụsị ma ọ bụ ntụpọ site n'otu ihuenyo ahụ. Nkwụsị na-akwụsịtụ ọrụ ahụ, na-etọ ọnọdụ igwe ahụ ma na-agụ dị ka oge nkwụsịtụ ruo mgbe ị pịara na nsogbu ahụ agwụla.",
+        "restaurant": "Ndị na-esi nri pụrụ ịkọ ọnụọgụ e siri na ihe mebiri, ka ngwaahịa n'aka kichin ziri ezi n'enweghị ngụkọ na njedebe ụbọchị."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Sikanụ akara dị n'ọda ọrụ, nye ihe eji arụ ma pịa Malite",
+          "example": "Ụlọ achịcha · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kọọ ihe 3 mebiri ya na ihe kpatara ya, wee mechaa ya na ihe na-erughị ihe a rịọrọ ma kọwaa ihe kpatara ya",
+          "example": "Mgbakọ ngwa eletrọnịk · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kwụsịtụ maka ọkụ nkwụsị ma gaa n'ihu mgbe ọ lọghachiri, na-arụ ọrụ n'enweghị ịntanetị n'etiti",
+          "example": "Ebe mmepụta ụlọ ọrụ · Kano"
+        },
+        {
+          "for": "any",
+          "text": "Sonye n'ọrụ na-aga ugbu a ka a gụọ oge onye nke abụọ na-arụ igwe",
+          "example": "Ụlọ ọrụ ịkpụ osisi · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/products",
+      "question": "Gịnị bụ ndụ ngwaahịa?",
+      "title": "Bugaa ngwaahịa ọhụrụ site n'echiche ruo mgbe e wepụtara ya, ya na ndepụta ya na usoro mmepụta ya e wepụtara ọnụ",
+      "rule": "A ga-anabata ihe ị na-emepụta tupu e mepụta ya, mgbanwe kwesịkwara ịhapụ ndekọ.",
+      "why": "Ndụ ngwaahịa na-eduga ngwaahịa gafee nkebi ya: echiche, nhazi, ndepụta, usoro mmepụta, nnabata na e wepụtara. Mbugharị a jụrụ na-egosi ihe kpatara ya. A na-ejikọ ndepụta ihe eji emepụta ya na usoro mmepụta ya dị ka mmezigharị, a na-ewepụtakwa ha ọnụ. Ọda na-anọgide na-ejikọ na ụdị ndị e ji zube ya, ka mgbanwe ghara ịtụ ọrụ na-aga n'ihu n'anya.",
+      "steps": [
+        "Pịa Malite ngwaahịa, ma ọ bụ malite ya n'echiche n'ibe ngwaahịa.",
+        "Bugaa ya n'ihu otu nkebi n'otu oge. Mgbe a jụrụ mbugharị, ihe kpatara ya na-egosi n'akụkụ ya.",
+        "Pịa Mmezigharị ọhụrụ ma họrọ ndepụta mbụ nke ndepụta ihe eji emepụta, na ndepụta mbụ nke usoro mmepụta ma ọ bụrụ na i nwere otu. Pịa Lelee, wee pịa Nyefee ka e wepụta ya.",
+        "Ọ bụrụ na e nwere iwu nnabata, ọ na-eche onye nnabata. Ọ bụrụ na enweghị, a na-ewepụta ya ozugbo."
+      ],
+      "forYou": {
+        "any": "Ị maara ụdị ngwaahịa na-arụ ọrụ, onye wepụtara ya na mgbe. E jikọrọ eserese na nkọwa nkenke site na Drive gị, ha na-agwakwa gị mgbe ụdị ọhụrụ pụtara.",
+        "manufacturing": "Mgbe e wepụtara ya, ntọala gị nwere ike ịchọ mgbanwe nhazi e nabatara tupu mmezigharị ọhụrụ.",
+        "construction": "Jiri ya maka ihe ị na-ahazi ma na-emepụta ugboro ugboro, dị ka ọnụ ụzọ ma ọ bụ mbadamba nkịtị."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Bugaa ngwaahịa ọhụrụ site n'echiche ruo mgbe e wepụtara ya ma nyefee ndepụta na usoro mmepụta ya dị ka otu mmezigharị",
+          "example": "Akara ihe ịchọ mma · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Jikọọ eserese site na Drive ma hụ ịdọ aka na ntị mgbe eserese ọhụrụ pụtara",
+          "example": "Ụlọ ọrụ ígwè · Pretoria"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Nyefee mmezigharị maka nnabata ma mee ka onye isi nhazi wepụta ya",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/boms",
+      "question": "Gịnị mere ị ga-eji debe ndepụta ihe eji emepụta?",
+      "title": "Depụta ihe na-aba na ngwaahịa ọ bụla, ka ọnụ ego, ngwaahịa n'aka na ime atụmatụ ziri ezi",
+      "rule": "Ị pụghị ịgbakọ ọnụ ego, ime atụmatụ ma ọ bụ ịzụ ihe maka ngwaahịa i debeghị n'akwụkwọ.",
+      "why": "Ndepụta ihe eji emepụta (BOM) na-edepụta ihe ọ bụla e ji mee ngwaahịa na ole n'ime ya na-eme ngwaahịa ahụ, ya na ihe mfu ọ bụla ọ na-amalite na ya na ọrụ ebe a na-ewe ya. Ndepụta onyinyo bụ akụkụ a na-agụnye na ndepụta dị n'elu ya, nke a naghị emepụta n'onwe ya. Ngwaahịa ibe na ngwaahịa ndị so ya pụta bụ ihe ọzọ imepụta ya na-enye gị, ya na òkè ọnụ ego nke ngwaahịa ibe ọ bụla. A na-ewepụta ndepụta site n'ụbọchị ị họrọ, ụdị ọhụrụ ọ bụla na-akwụsịkwa nke bu ya ụzọ.",
+      "steps": [
+        "Pịa Ndepụta ihe eji emepụta ọhụrụ ma họrọ ngwaahịa ahụ. Họrọ E mepụtara ma debe n'aka, ma ọ bụ Onyinyo.",
+        "Tinye ihe maka ihe ọ bụla e ji mee ya, ya na ọnụọgụ ya na ihe mfu ọ bụla.",
+        "Tinye ngwaahịa ibe na ngwaahịa ndị so ya pụta ma ọ bụrụ na imepụta ya na-enyekwa gị ihe ọzọ. Pịa Chekwaa ahịrị, wee pịa Lelee.",
+        "Pịa Wepụta ma họrọ ụbọchị ọ ga-amalite ịrụ ọrụ. Iji gbanwee ndepụta e wepụtara, họrọ ụdị ọhụrụ, nke na-amalite dị ka oyiri nke ikpeazụ."
+      ],
+      "forYou": {
+        "any": "Pịa Gbakọọ ya ka ị hụ ihe otu ọnụọgụ chọrọ n'ọkwa ọ bụla, n'ọnụ ego ngwaahịa n'aka nke taa.",
+        "manufacturing": "Ndepụta onyinyo na-edebe akụkụ a na-ekekọrịta n'otu ebe, ka ị gbanwee ya otu ugboro maka ngwaahịa ọ bụla na-eji ya.",
+        "restaurant": "Ndepụta ahụ bụ usoro isi nri gị: ihe a na-eji esi nri, ọnụọgụ ha na ihe a na-ebipụ ebipụ. Ngwaahịa ndị so ya pụta dị ka ofe ọkpụkpụ pụrụ ibu otu akụkụ nke ọnụ ego ahụ.",
+        "farming": "Ndepụta igwe ọka pụrụ igosi ntụ ọka dị ka ngwaahịa ahụ na ahụ ọka dị ka ngwaahịa so ya pụta ya na òkè ọnụ ego ya."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tinye ihe ọ bụla e ji mee ngwaahịa ọhụrụ ma pịa Lelee iji chọta ihe na-adịghị tupu e wepụta ya",
+          "example": "Onye na-akwa uwe · Accra"
+        },
+        {
+          "for": "restaurant",
+          "text": "Dee usoro isi nri dị ka ndepụta ya na ihe a na-ebipụ ebipụ n'ihe ọ bụla a na-eji esi nri ma hụ ọnụ ego ya n'ọnụahịa taa",
+          "example": "Ìgwè ụlọ nri · Dubai"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Wepụta ụdị ọhụrụ site n'ụbọchị mbụ nke ọnwa na-abịa ka ọda na-aga debe nke ochie",
+          "example": "Ụlọ mmepụta agba · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Dekọọ ntụ ọka dị ka ngwaahịa ahụ na ahụ ọka dị ka ngwaahịa so ya pụta nke na-ebu òkè ọnụ ego",
+          "example": "Igwe ọka · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/routings",
+      "question": "Gịnị ka usoro mmepụta na-ejide?",
+      "title": "Depụta nzọụkwụ ọ bụla, ebe a na-eme ya, ogologo oge ọ na-ewe na ihe ọ chọrọ",
+      "rule": "A pụrụ ime atụmatụ oge na ike mmepụta naanị maka nzọụkwụ e dere ede.",
+      "why": "Usoro mmepụta bụ ndepụta ọrụ ngwaahịa na-agafe. Ọrụ ọ bụla nwere ọdụ ọrụ na oge maka nhazi (otu ugboro), ịrụ (kwa ihe), nchere, mbugharị na nlele. Ọ pụrụ ịkpọ aha ọnụọgụ ndị ọrụ, ntụziaka ọrụ, nka na ngwa ọrụ achọrọ na igwe. A pụrụ iziga ọrụ n'aka onye na-eweta ngwaahịa ya na ụgwọ kwa ihe na ụbọchị ole ọ ga-anọ n'ebe ahụ.",
+      "steps": [
+        "Pịa Usoro mmepụta ọhụrụ ma họrọ ngwaahịa ahụ na ndepụta ya.",
+        "Tinye ọrụ maka nzọụkwụ ọ bụla, nọmba 10, 20 na ndị ọzọ, ya na ọdụ ọrụ ya na nkeji ya.",
+        "Tinye nka na ngwa ọrụ ọ chọrọ. I nwekwara ike ịkpọ aha igwe ahụ.",
+        "Pịa Chekwaa ọrụ, wee pịa Lelee, wee pịa Wepụta na Wepụta ụdị a."
+      ],
+      "forYou": {
+        "any": "N'okpuru Oge achọrọ, Gbakọọ ya na-egosi ogologo oge otu ọnụọgụ na-ewe site na mmalite ruo ngwụcha.",
+        "manufacturing": "Ngwa nhazi oge na-eji nka na ngwa ọrụ, ka nzọụkwụ gaa n'aka onye pụrụ ime ya na ngwa ọrụ nhazi ngwa ya ka dị n'oge.",
+        "wholesale": "Ahịrị nkwakọ ma ọ bụ itinye akara bụkwa usoro mmepụta, ka i nwee ike ime atụmatụ awa ya."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Depụta ịkpụ, ịkwa na imecha dị ka ọrụ atọ ma hụ awa maka ihe 200",
+          "example": "Onye na-akwa uwe · Accra"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Ziga nzọụkwụ itinye agba n'aka onye na-eweta ngwaahịa n'èzí ya na ụgwọ kwa ihe na ụbọchị atọ ọ ga-anọ n'ebe ahụ",
+          "example": "Ụlọ ọrụ ígwè · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tinye nka ịgbado ígwè na ihe nkwado n'ọrụ ka a hazie oge naanị maka onye ọkachamara n'ịgbado ígwè",
+          "example": "Onye na-akpụ ígwè · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/changes",
+      "question": "Gịnị mere ị ga-eji mgbanwe nhazi?",
+      "title": "Dee ihe kwesịrị ịgbanwe na nhazi, ihe kpatara ya na onye kpebiri",
+      "rule": "A ga-ekpebi ma dekọọ mgbanwe n'ihe ị na-emepụta tupu ọ ruo ebe mmepụta.",
+      "why": "Mgbanwe nhazi bụ arịrịọ ịgbanwe nhazi ngwaahịa: ihe na-agbanwe, ihe kpatara ya, ihe ọ metụtara, otú o si dị mkpa na ụbọchị a chọrọ ya ka ọ malite. A na-ekpebi ya, site n'iwu nnabata gị ma ọ bụrụ na i nwere otu, a na-emezukwa ya site na mmezigharị ọhụrụ na-akpọ ya aha. Mgbanwe metụtara naanị eserese ka a na-aka ozugbo dị ka emechara.",
+      "steps": [
+        "Pịa Arịrịọ mgbanwe ọhụrụ ma họrọ ngwaahịa ahụ.",
+        "Kwuo ihe na-agbanwe, ihe kpatara ya, ihe ọ metụtara, otú o si dị mkpa na ụbọchị a chọrọ ya ka ọ malite. A pụrụ ịhazi ihe kpatara ya, ọ pụkwara ịkpọ aha onye ọrụ ibe ma ọ bụ ndekọ.",
+        "Pịa Nyefee maka mkpebi. A na-anabata ya ma ọ bụ jụ ya.",
+        "Mezuo ya: a na-aka mgbanwe metụtara naanị eserese dị ka emechara, mmezigharị kpọrọ ya aha na-emezukwa nke ọ bụla ọzọ."
+      ],
+      "forYou": {
+        "any": "Onye ọ bụla rịọrọ ya, ma ọ bụ onye nchịkwa, nwere ike ịkagbu ya. Mkpebi na ihe kpatara ya na-anọ na ndekọ.",
+        "manufacturing": "Mgbe e wepụtara ngwaahịa, ntọala gị nwere ike ịchọ mgbanwe e nabatara tupu mmezigharị ọhụrụ, ka ọ dịghị onye na-edezi nhazi na-arụ ọrụ n'enweghị ndekọ.",
+        "construction": "Jiri ya mgbe onye ahịa gbanwere nkọwa nkenke, akụkụ a na-emepụta ga-esokwa ya."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rịọ ịgbanwe ihe eji arụ dị na ngwaahịa n'ihi na onye na-eweta ngwaahịa kwụsịrị imepụta ya",
+          "example": "Onye na-eme agba · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kaa mmezi metụtara naanị eserese dị ka emechara n'enweghị mmezigharị ọhụrụ",
+          "example": "Ụlọ ọrụ igwe · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Jụ mgbanwe n'ihi na e gosighị mmetụta ya n'ọnụ ego, ma rịọ ya ọzọ",
+          "example": "Onye na-eme ngwa eletrọnịk · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/projects",
+      "question": "Gịnị bụ ọrụ atụmatụ mmepụta?",
+      "title": "Duzie nnukwu ọrụ nwere nkebi, ihe a ga-enyefe, ihe a ga-eme, atụmatụ mmefu na nnabata",
+      "rule": "Nnukwu ọrụ bụ ọtụtụ obere ọrụ. Ọ bụrụ na enweghị atụmatụ, o siri ike ịhụ nke gafere oge.",
+      "why": "Ọrụ atụmatụ mmepụta bụ nnukwu ọrụ nwere nkebi, akara ọganihu, ihe a ga-enyefe na ihe a ga-eme. O nwere ụdị, onye ahịa, onye njikwa, ụlọ mmepụta, ụbọchị, otú o si dị mkpa na atụmatụ mmefu. A na-eziga ya maka nnabata, wee si na e haziri oge gaa na-emepụta, nlele ogo, emechara na e mechiri. A na-eme ọda mmepụta site n'ihe ọ ga-enyefe, ọrụ atụmatụ ọ bụla bụkwa uru n'akụkụ Ọrụ atụmatụ nke akwụkwọ ndekọ gị, ka a pụrụ ịgụ ọnụ ego ya na Ego.",
+      "steps": [
+        "Pịa Ọrụ atụmatụ ọhụrụ ma nye ụdị ya, onye ahịa, onye njikwa, ụlọ mmepụta, ụbọchị, otú o si dị mkpa na atụmatụ mmefu.",
+        "Mepee Atụmatụ ma pịa Tinye nkebi nkịtị, ma ọ bụ Tinye nkebi. Tinye akara ọganihu na ihe a ga-enyefe.",
+        "Tinye ihe a ga-eme ya na ụbọchị, ike ọ ga-ewe na onye ga-eme ya, ma tinye ihe ọ dabere na ya ka ihe a ga-eme chere ihe bu ya ụzọ.",
+        "Pịa Zipu maka nnabata. Mee ọda mmepụta site n'ihe ọ ga-enyefe, wee bugaa ọrụ atụmatụ ahụ n'ihu ka ọrụ na-aga."
+      ],
+      "forYou": {
+        "any": "Ụzọ dị oke mkpa, site na Omume, na-egosi ihe a ga-eme na-egbochi ụbọchị njedebe, Gịnị ka nke ahụ na-eme? na-egosikwa mmetụta igbu oge.",
+        "manufacturing": "Jiri ya maka ọrụ a na-eme ka a tụrụ, dị ka ahịrị mmepụta maka onye ahịa ma ọ bụ ìgwè akụrụngwa a haziri iche.",
+        "construction": "Jiri ya maka ọrụ e mere n'ebe ọzọ maka ọrụ atụmatụ owuwu, ya na ụbọchị ebe owuwu chọrọ ya."
+      },
+      "scenarios": [
+        {
+          "for": "manufacturing",
+          "text": "Zube ọda a haziri iche maka onye ahịa nwere nkebi maka nhazi, iwu na nnwale, na atụmatụ mmefu dị ka ụdị ọnụ ego",
+          "example": "Onye na-eme akụrụngwa · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Zube ịkpụ okpokoro ígwè 60 maka ebe owuwu, ya na akara ọganihu maka nnyefe ọ bụla",
+          "example": "Onye na-akpụ ígwè · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Mepee ụzọ dị oke mkpa ka ị hụ ihe a ga-eme na-egbochi ụbọchị njedebe",
+          "example": "Ụlọ ọrụ ịkpụ osisi · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tasks",
+      "question": "Kedu otú ihe a ga-eme n'ọrụ atụmatụ si arụ ọrụ?",
+      "title": "Kewaa ọrụ atụmatụ ka ọ bụrụ ihe a ga-eme nwere ndị nwe ha, ụbọchị na ihe ha dabere na ya",
+      "rule": "Ụbọchị ọrụ atụmatụ bụ nchịkọta ihe a ga-eme ya. Mgbe ihe a ga-eme nwere ndị nwe ha na ụbọchị, a na-ahụ igbu oge.",
+      "why": "Ihe a ga-eme bụ nzọụkwụ nke ọrụ atụmatụ mmepụta. Nke ọ bụla nwere ụbọchị, ike ọ ga-ewe, onye ga-eme ya na ebe. Obere ihe a ga-eme na-ekewa ihe a ga-eme, nke nne ya na-agbakọkwa ha ọnụ. Ihe ọ dabere na ya na-eme ka ihe a ga-eme chere ihe bu ya ụzọ. Ibe a na-egosi ihe a ga-eme n'ọrụ atụmatụ gị niile.",
+      "steps": [
+        "Mepee Ihe a ga-eme nke ọrụ atụmatụ ma pịa Tinye ihe a ga-eme.",
+        "Nye ụbọchị ya, ike ọ ga-ewe, onye ga-eme ya na ebe.",
+        "Tinye obere ihe a ga-eme iji kewaa ya, ma tinye ihe ọ dabere na ya ka o chere ihe bu ya ụzọ.",
+        "Soro ihe a ga-eme ebe a, ma mepee ụzọ dị oke mkpa nke ọrụ atụmatụ ahụ site na Omume ya."
+      ],
+      "forYou": {
+        "any": "Ị na-ahụ onye nwe gịnị, na ihe a ga-eme na-egbochi ụbọchị njedebe.",
+        "manufacturing": "Ihe a ga-eme pụrụ ịnọ n'akụkụ ọda mmepụta n'otu ọrụ atụmatụ, ka ọrụ nhazi na imepụta dị n'otu atụmatụ.",
+        "construction": "Ihe ọ dabere na ya na-eme ka ihe a ga-eme ntinye chere ihe a ga-eme ịkpụ ọ chọrọ."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nye onye ọ bụla ihe a ga-eme ya na ụbọchị njedebe ya ma hụ ndị gafere oge n'otu ndepụta",
+          "example": "Onye na-eme akụrụngwa · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kewaa iwu ka ọ bụrụ obere ihe a ga-eme atọ ka nke nne gosi ike niile ọ ga-ewe",
+          "example": "Ụlọ ọrụ igwe · Pretoria"
+        },
+        {
+          "for": "construction",
+          "text": "Tinye ihe ọ dabere na ya ka ntinye n'ebe owuwu chere ka e mepụta okpokoro ndị ahụ",
+          "example": "Ụlọ ọrụ ịkpụ osisi · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/risks",
+      "question": "Gịnị mere ị ga-eji debe ndekọ ihe ize ndụ?",
+      "title": "Debe ihe nwere ike imehie n'ebe onye ọ bụla na-ahụ ya, nwee akara ma na-esochi ya",
+      "rule": "A pụrụ ibelata ihe ize ndụ e dere ede. Ihe ize ndụ naanị otu onye na-echeta bụ ihe ijuanya nye ndị ọzọ.",
+      "why": "Ihe ize ndụ ọrụ atụmatụ ọ bụla nwere ụdị, ohere ọ ga-eme na mmetụta site na 1 ruo 5. Akara ya bụ abụọ ndị ahụ a mụbara ọnụ. Ị na-ebuga ya n'ihu site na ndekọ ahụ: malite ibelata ya, nabata ya, kaa na o mere, ma ọ bụ mechie ya. Ọkwa ihe ize ndụ ọrụ atụmatụ bụ ihe ize ndụ, nsogbu ma ọ bụ ihe ọ dabere na ya kacha njọ nke ka dị ndụ.",
+      "steps": [
+        "Na taabụ Ihe ize ndụ nke ọrụ atụmatụ, pịa Dekọọ otu, ya na ụdị ya, ohere ọ ga-eme na mmetụta ya.",
+        "Gụọ akara ya na ọkwa ihe ize ndụ ọrụ atụmatụ ahụ.",
+        "Bugaa ya n'ihu site na ndekọ ahụ: Malite ibelata ya, Nabata ya, O mere, ma ọ bụ Mechie.",
+        "Lelee ndekọ ahụ n'ọrụ atụmatụ niile ebe a."
+      ],
+      "forYou": {
+        "any": "Onye ọ bụla na-ahụ otu ndepụta ahụ, ka ihe ize ndụ mmadụ hụrụ ghara ịla n'iyi mgbe ọ pụrụ.",
+        "manufacturing": "Ihe eji arụ a chọpụtara na ọ kọrọ pụrụ n'onwe ya ibuli ihe ize ndụ ọrụ atụmatụ, dị ka Akpaaka na-edekọ.",
+        "construction": "Dekọọ igbu oge ndị na-eweta ngwaahịa na ihe ize ndụ ịbanye n'ebe owuwu n'akụkụ ihe a ga-eme ha na-eyi egwu."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Dekọọ ihe ize ndụ onye na-eweta ngwaahịa ga-egbu oge nwere ohere 4 na mmetụta 5, ma malite ibelata ya",
+          "example": "Onye na-eme akụrụngwa · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Mechie ihe ize ndụ ozugbo e kwadoro onye na-eweta ngwaahịa nke abụọ",
+          "example": "Ụlọ ọrụ igwe · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Nabata ihe ize ndụ ihu igwe ma debe ya na ndekọ maka nlele ọrụ atụmatụ ahụ",
+          "example": "Onye na-akpụ ígwè · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/project-changes",
+      "question": "Gịnị bụ mgbanwe ọrụ atụmatụ?",
+      "title": "Gbanwee oke ọrụ, ọnụ ego ma ọ bụ ụbọchị ọrụ atụmatụ mgbe e nabatara ya, ma debe ụdị ochie ya",
+      "rule": "Mgbe onye ahịa kwetara, a ga-arịọ ma kpebie mgbanwe, ọ bụghị ime ya na nzuzo.",
+      "why": "Mgbanwe ọrụ atụmatụ na-agbanwe ụbọchị, atụmatụ mmefu ma ọ bụ ọnụọgụ ihe a ga-enyefe. Ị na-arịọ ya, na-eziga ya maka mkpebi, ozugbo e nabatakwara ya, ị na-etinye ya n'ọrụ atụmatụ ahụ. Ụdị ọrụ atụmatụ ahụ na-arị elu, a na-edebekwa nke ochie. Ibe a na-edepụta mgbanwe ọ bụla n'ọrụ atụmatụ gị niile na ebe nke ọ bụla ruru.",
+      "steps": [
+        "Na taabụ Mgbanwe nke ọrụ atụmatụ, pịa Rịọ mgbanwe ma kwuo ihe ọ na-agbanwe.",
+        "Pịa Zipu maka mkpebi.",
+        "Ozugbo e nabatara ya, pịa Tinye n'ọrụ atụmatụ ahụ. Ụdị ya na-arị elu.",
+        "Jiri ibe a hụ mgbanwe niile n'otu ndepụta."
+      ],
+      "forYou": {
+        "any": "Ị pụrụ igosi onye ahịa ihe gbanwere, mgbe na onye nabatara ya.",
+        "manufacturing": "Jiri ya mgbe onye ahịa mụbara ọnụọgụ ma ọ bụ gbanwee ụbọchị nnyefe mgbe ọda ahụ malitere.",
+        "construction": "Jiri ya maka mgbanwe ọrụ: oke ọrụ gbanwere nke na-agbanwe ọnụ ego na ụbọchị."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Rịọ igbu oge izu ụka abụọ n'ụbọchị ọrụ atụmatụ ma tinye ya ozugbo onye njikwa nabatara ya",
+          "example": "Onye na-eme akụrụngwa · Kigali"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Bulie ọnụọgụ ihe a ga-enyefe site na 80 ruo 100 ma tinye mgbanwe e nabatara",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Accra"
+        },
+        {
+          "for": "construction",
+          "text": "Tinye atụmatụ mmefu maka ihe nkwado mgbakwunye onye ahịa ma debe ụdị mbụ na ndekọ",
+          "example": "Ụlọ ọrụ ịkpụ osisi · Lagos"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/quality",
+      "question": "Kedu otú ogo si arụ ọrụ?",
+      "title": "Kwuo ihe a na-elele, dekọọ ihe si na ya pụta, ma kpebie ihe a ga-eme ihe dara",
+      "rule": "Ntụpọ a chọpụtara n'ụlọ mmepụta na-efu obere ego karịa nke onye ahịa chọpụtara.",
+      "why": "Ogo na-ejide atụmatụ nlele gị, nlele e welitere site na ha, akụkọ ihe adabaghị n'usoro na nchọpụta ebe o si. Atụmatụ na-ekwu ihe a na-elele: ngwaahịa na-abata, ọrụ n'etiti mmepụta ma ọ bụ ihe e mepụtara n'ikpeazụ, ole n'ime ìgwè ngwaahịa a na-ahọpụta ilele na ole ihe nwere ntụpọ a ga-anabata. Nlele na-agafe ma ọ bụ na-ada dabere n'iwu nke ya, ya na ihe kpatara ya. Nke dara na-emeghe akụkọ ebe ị na-ekpebi: nabata ya otú ọ dị, rụgharịa ya ma ọ bụ mezie ya, tụfuo otu ọnụọgụ, ma ọ bụ weghachi ya n'aka onye na-eweta ngwaahịa.",
+      "steps": [
+        "Mepee Atụmatụ ma pịa Atụmatụ ọhụrụ. Họrọ ihe ahụ, ụdị ya na ole a ga-ahọpụta ilele, wee tinye nlele ọ bụla. Kaa nlele akara dị oke mkpa ma ọ bụrụ na otu ọdịda kwesịrị ime ka ìgwè ngwaahịa ahụ daa.",
+        "A na-ewelite nlele mgbe ọrụ mechara, ma ọ bụ pịa Lelee maka ngwaahịa a natara. Pịa Dekọọ ihe si na ya pụta ya na ihe a gụrụ maka nlele ọ bụla.",
+        "Nlele dara na-emeghe akụkọ. Kpebie ihe a ga-eme, wee tinye ihe ndozi nwere onye nwe ya na ụbọchị njedebe.",
+        "Nyochaa ihe ndozi ọ bụla, site n'aka onye ọzọ na-abụghị onye mere ya, ma mechie akụkọ ahụ."
+      ],
+      "forYou": {
+        "any": "Nchọpụta ebe o si na-egosi ihe banyere na ngwaahịa, ma ọ bụ ebe ìgwè ngwaahịa gara. Nke ahụ na-enyere aka ma ọ bụrụ na a ga-akpọghachi ngwaahịa.",
+        "manufacturing": "Hapụ ya ka ọ gaa n'ihu (hapụ nlele) na-ekwe ka ìgwè ngwaahịa gaa n'ihu n'agafeghị, a na-edebekwa ihe kpatara ya. A na-elele ihe e rụgharịrị ọzọ, ngafe na-atọhapụkwa ihe e jidere.",
+        "restaurant": "Jiri nlele ihe na-abata maka nnyefe, dị ka okpomọkụ na ọnọdụ, ma debe ìgwè ngwaahịa ahụ ka i nwee ike ịchọpụta ihe e nyere ndị mmadụ.",
+        "farming": "Lelee ihe ugbo na-abata site n'ihe a họpụtara megide ọkwa gị, ma dekọọ ihe a jụrụ."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tọọ ihe 8 a ga-ahọpụta ilele n'ìgwè ngwaahịa ọ bụla nke 200 ma nabata otu nwere ntụpọ",
+          "example": "Onye na-etinye ihe ọṅụṅụ na karama · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Weghachi ìgwè ihe eji arụ dara nlele n'aka onye na-eweta ngwaahịa ma jide ìgwè ngwaahịa ahụ ruo mgbe e mere nlọghachi ahụ",
+          "example": "Ụlọ mmepụta plastik · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Chọpụta ìgwè ngwaahịa nke ihe nkechi ruo n'ìgwè resin ndị banyere na ya",
+          "example": "Onye na-eme agba · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Dekọọ okpomọkụ nke nnyefe ngwaahịa oyi ma jụ ya ma ọ bụrụ na ọ dara",
+          "example": "Kichin etiti · Dubai"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/output-holds",
+      "question": "Gịnị bụ ihe e mepụtara na-eche ntọhapụ?",
+      "title": "Jide ngwaahịa e mechara emecha ruo mgbe ndị ogo kwadoro ha, wee tọhapụ ma ọ bụ jụ ha",
+      "rule": "E kwesịghị ire ngwaahịa na-agafebeghị nlele.",
+      "why": "Mgbe ntọala gị na-ejide ihe e mepụtara, ngwaahịa e mechara emecha na-eche ebe a kama ịga na ngwaahịa n'aka a pụrụ ire. Ahịrị ọ bụla bụ ihe ọda ọrụ mepụtara na ole ka na-eche. Ị na-atọhapụ ụfọdụ ma ọ bụ ha niile maka ire, ma ọ bụ jụ ma tụfuo ha, ya na ihe kpatara ya.",
+      "steps": [
+        "Mepee Ihe e mepụtara na-eche ntọhapụ.",
+        "Họrọ Tọhapụ maka ire ma kwuo ole. Ha na-abanye na ngwaahịa n'aka ị pụrụ ire, n'ọnụ ego ha na-ebu.",
+        "Ma ọ bụ họrọ Jụ, kwuo ole na ihe kpatara ya, ma pịa Jụ ma tụfuo. A na-atụfu ha n'ọnụ ego ha.",
+        "Ndị fọdụrụ na-anọgide na-eche."
+      ],
+      "forYou": {
+        "any": "Ị pụrụ ịtọhapụ otu akụkụ nke ìgwè ngwaahịa ugbu a ma kpebie maka ndị fọdụrụ emechaa.",
+        "manufacturing": "Ìgwè ngwaahịa dara nlele na-anọ ebe e jidere ya ruo mgbe i kpebiri, ka ọ dịghị ihe banyere na nziga n'amaghị ama.",
+        "farming": "Jide ihe ugbo ruo mgbe e lelere ọkwa ya, wee tọhapụ ìgwè ngwaahịa gafere."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tọhapụ 180 n'ime ihe 200 mgbe nlele gasịrị ma jụ 20 ya na ihe kpatara ya",
+          "example": "Onye na-eme ihe ịchọ mma · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Jide ìgwè ruo mgbe ihe si n'ụlọ nyocha pụta bịarutere, wee tọhapụ ya maka ire",
+          "example": "Ụlọ mmepụta agba · Mombasa"
+        },
+        {
+          "for": "any",
+          "text": "Jụ ma tụfuo ìgwè ngwaahịa dara nlele ma hụ ọnụ ego e wepụrụ",
+          "example": "Onye na-akwadebe nri · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/costing",
+      "question": "Gịnị ka mgbakọ ọnụ ego na-egosi?",
+      "title": "Hụ ọnụ ego ọrụ site n'ihe mere n'ezie, na ihe o wetara",
+      "rule": "Ịmara ọnụahịa abụghị otu ihe na ịmara uru.",
+      "why": "Mgbakọ ọnụ ego na-atụnyere ezigbo ọnụ ego ọda ọrụ (ihe eji arụ, ọrụ aka, oge igwe, mmefu izugbe na ọrụ e zipụrụ n'èzí) na ihe o kwesịrị ịdị, ma na-egosi uru dị ka ọrụ atụmatụ, ngwaahịa, onye ahịa, ọda, ngalaba ma ọ bụ ụlọ mmepụta. A na-edebe ọrụ na-aga n'ihu na ndekọ ego ka ọrụ na-aga, a na-ehichapụkwa ya mgbe a natara ngwaahịa ahụ.",
+      "steps": [
+        "Mepee taabụ Ọnụ ego nke ọda ọrụ ma gụọ ụdị ọnụ ego ọ bụla megide ọnụọgụ a tụrụ anya.",
+        "Pịa Tinye ọrụ aka na oge igwe ugbu a ma ọ bụrụ na ịchọrọ ka ọnụ ego ahụ dị ọhụrụ tupu ọ mee n'onwe ya.",
+        "Pịa Dekọọ ọnụ ego n'okpuru Ọnụ ego e dekọrọ maka ike ọkụ, mmezi, ndozi na ọnụ ego ndị ọzọ megide ọda ọrụ, ọda ma ọ bụ ọrụ atụmatụ.",
+        "Mepee Ndịiche maka ọda ọrụ e mechara n'otu oge, Ọrụ atụmatụ maka atụmatụ mmefu megide ọnụ ego n'ezie na amụma, na Uru iji chịkọta dị ka ọrụ atụmatụ, ngwaahịa, onye ahịa ma ọ bụ ụlọ mmepụta."
+      ],
+      "forYou": {
+        "any": "Ị pụrụ ịmata ngwaahịa na-ewete ego na nke na-eme ka ọ na-ewete.",
+        "manufacturing": "Ndịiche na-egosi ebe ọrụ gafere oke: ihe eji arụ e jiri, oge o were ma ọ bụ igwe dị nwayọ karịa ka e chere.",
+        "wholesale": "A na-etinye ngwaahịa e mechara emecha na ngwaahịa n'aka n'ọnụ ego e ji mepụta ha, ka uru gị n'ire ha bụrụ eziokwu."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gụọ akụkọ ndịiche nke ọnwa gara aga ma chọta ngwaahịa nke ihe eji arụ ya kacha gafee ọnụ nkịtị",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Dekọọ ọnụ ego akwụkwọ ụgwọ ọkụ megide ọda mmepụta",
+          "example": "Ụlọ mmepụta plastik · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tụnyere uru dị ka onye ahịa ma chọta onye ọda ya na-efu ego",
+          "example": "Onye na-eme akụrụngwa · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/plants",
+      "question": "Kedu otú m ga-esi hazie ụlọ mmepụta?",
+      "title": "Debanye ebe ị na-emepụta ihe, ahịrị ya na ihe dị n'ime ya",
+      "rule": "Ike mmepụta, ọnụ ego na ndị mmadụ niile jikọrọ na otu ebe. Buru ụzọ tọọ ebe ahụ.",
+      "why": "Ụlọ mmepụta bụ otu n'ime ebe ụlọ ọrụ gị dị nke a na-eji emepụta ihe. Ị na-enye ya koodu dị mkpụmkpụ, ụdị (ụlọ mmepụta, ụlọ nkwakọba ma ọ bụ ụlọ ọrụ aka) na onye njikwa. N'okpuru ya ị na-etinye ahịrị mmepụta, wee ọdụ ọrụ, igwe na ngwa ọrụ, na-egosi dị ka osisi. A na-ewepụ ụlọ mmepụta, ahịrị, ọdụ ọrụ, igwe na ngwa ọrụ n'ọrụ, a naghị ehichapụ ha, a pụkwara iwepụ ụlọ mmepụta ma ọ bụ ahịrị n'ọrụ naanị mgbe ọ dịghị ihe na-arụ ọrụ dị n'ime ya.",
+      "steps": [
+        "Mepee Ụlọ mmepụta ma chọta ebe ahụ. Pịa Hazie.",
+        "Nye koodu dị mkpụmkpụ, ụdị na onye njikwa ma ọ bụrụ na ịchọrọ.",
+        "Mepee ụlọ mmepụta ahụ ka ị hụ ahịrị ya, ọdụ ọrụ ya na igwe ya dị ka osisi, ya na ngwa ọrụ ya.",
+        "Họrọ Tinye ahịrị mmepụta site na Omume maka ahịrị ọ bụla."
+      ],
+      "forYou": {
+        "any": "A pụrụ ịmachi ọkwa n'ụlọ mmepụta, ka onye ọ bụla hụ naanị ụlọ mmepụta ọ na-arụ ọrụ na ya.",
+        "manufacturing": "A na-eme atụmatụ, hazie oge ma gbakọọ ọnụ ego ụlọ mmepụta ọ bụla iche.",
+        "restaurant": "Kichin etiti gị bụ ụlọ mmepụta, ọdụ nkwadebe ya bụkwa ahịrị."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Hazie ụlọ mmepụta isi ya na ahịrị mmepụta abụọ na onye njikwa",
+          "example": "Onye na-eme ncha · Kano"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tinye ụlọ ọrụ aka nke abụọ n'obodo ọzọ dị ka ụlọ mmepụta nke ya",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Hazie kichin etiti dị ka ụlọ mmepụta nwere ahịrị nri ọkụ na ahịrị nri oyi",
+          "example": "Ìgwè ụlọ nri · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/work-centres",
+      "question": "Gịnị bụ ọdụ ọrụ?",
+      "title": "Kwuo ebe a na-arụ ọrụ, ole ọ na-ebu n'otu oge, ọnụ ego otu awa na mgbe ọ na-emeghe",
+      "rule": "Ime atụmatụ pụrụ ịdị mma naanị ka awa na ọnụ ego e nyere ya.",
+      "why": "Ọdụ ọrụ bụ ebe a na-arụ ọrụ: tebụl ịkpụ, ahịrị nkwakọ ma ọ bụ ìgwè oven. O nwere koodu, ụlọ mmepụta na ahịrị, ọrụ ole ọ pụrụ ime n'otu oge, otú ọ na-esi arụ ọrụ nke ọma na ọnụ ego ya kwa awa maka ọrụ aka, igwe na mmefu izugbe. Kalenda ya na-ejide awa ọrụ, oge ọrụ, ụbọchị e mechiri na awa mgbakwunye. Ọdụ ọrụ e tọghị awa ọ bụla na-arụ ọrụ site na Mọnde ruo Fraịdee, awa asatọ kwa ụbọchị, atụmatụ ahụ na-ekwukwa ya.",
+      "steps": [
+        "Pịa Ọdụ ọrụ ọhụrụ ma nye koodu ya, aha ya, ụlọ mmepụta ya, ahịrị ya, ike mmepụta ya, otú ọ na-esi arụ ọrụ nke ọma na ọnụ ego ya.",
+        "Mepee ya ma gaa na Kalenda. Pịa Tinye awa maka oge ọrụ ụbọchị ọ bụla ya na oge ezumike ọ bụla.",
+        "Họrọ oge ọrụ ọ na-arụ, ma ọ bụrụ na e debere oge ọrụ gị n'okpuru Ndị ọrụ, na Oge na ọbịbịa.",
+        "Tinye ụbọchị e mechiri na awa mgbakwunye. A na-agbakọ izu ụka abụọ na-abịa ka i nwee ike ilele ha."
+      ],
+      "forYou": {
+        "any": "Ime atụmatụ na ngwa nhazi oge na-agụ kalenda a iji mata mgbe a pụrụ ịrụ ọrụ.",
+        "manufacturing": "Ụbọchị ezumike ọha na-emechi ọdụ ọrụ ma ọ bụrụ na i kwughị na ọ na-arụ ọrụ n'ụbọchị ezumike. Awa mgbakwunye ka na-agụ.",
+        "restaurant": "Tọọ awa nkwadebe kichin ka e zube ọrụ maka mgbe ndị otu nọ."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tọọ oven ụlọ achịcha ka ọ rụọ ọrụ site n'elekere 5 ụtụtụ ruo elekere 1 ehihie ya na oge ezumike ma hụ izu ụka abụọ na-abịa",
+          "example": "Ụlọ achịcha · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tinye ọnụ ego ọrụ aka, igwe na mmefu izugbe kwa awa ka mgbakọ ọnụ ego zie ezi",
+          "example": "Ụlọ mmepụta plastik · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Mechie ọdụ ahụ n'ụbọchị ezumike ụlọ ọrụ ma tinye awa mgbakwunye na Satọdee",
+          "example": "Ụlọ mmepụta uwe · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/machines",
+      "question": "Gịnị mere ị ga-eji debanye igwe?",
+      "title": "Debe ọnọdụ igwe ọ bụla, ka usoro oge mara ma ọ pụrụ ịrụ ọrụ",
+      "rule": "Usoro oge na-amaghị na igwe mebiri enweghị uru.",
+      "why": "Igwe dị n'ọdụ ọrụ. Ị na-edekọ onye mere ya, ụdị ya, nọmba usoro ya, ike ya kwa awa na ọnụ ego ọ na-eri ịrụ ọrụ. Ị na-agbanwe ọnọdụ ya mgbe ọ gbanwere: na-arụ ọrụ, na-ezu ike, nhazi, mmezi, mmebi na ndị ọzọ, ya na ihe kpatara ya. Ibe ya na-egosi ọnọdụ ya, ịdị njikere ya na ojiji ya n'ụbọchị ole na ole gara aga. Mgbe igwe mebiri, ọrụ ndị na-aga na ya na-akwụsịtụ, a na-ahazikwa oge ọzọ maka ọda ndị na-eche ya.",
+      "steps": [
+        "Pịa Igwe ọhụrụ ma họrọ ọdụ ọrụ ya. Tinye onye mere ya, ụdị ya, nọmba usoro ya, ike ya na ọnụ ego ya.",
+        "Mepee ya ka ị hụ ọnọdụ ya, ịdị njikere ya na ojiji ya.",
+        "Pịa Gbanwee ọnọdụ mgbe ọ gbanwere, ma kwuo ihe kpatara ya, na kemgbe ole ma ọ bụrụ na ọ malitere tupu mgbe ahụ.",
+        "Họrọ Kwụsị iji ya site na Omume mgbe ọ na-agaghị arụ ọrụ ruo oge ụfọdụ. Weghachi n'ọrụ na-eme ka ọ dị njikere ọzọ."
+      ],
+      "forYou": {
+        "any": "Oge nkwụsịtụ chọrọ ihe kpatara ya ma ọ bụrụ na ntọala gị ekwughị ihe ọzọ, ka ị mụta ihe na-akwụsị gị kacha.",
+        "manufacturing": "Mmezi na-emeghe n'igwe na mmebi ya na-ewepụ oge ya n'usoro oge."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Dekọọ mmebi ya na ihe kpatara ya ma hụ ka a hazigharịrị oge ọda ndị na-eche",
+          "example": "Ụlọ mmepụta ihe ọṅụṅụ · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Kwụsị iji igwe mkpịsị ochie otu ọnwa ma weghachi ya n'ọrụ mgbe e meziri ya",
+          "example": "Ụlọ ọrụ ígwè · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tụnyere ojiji igwe ise ma chọta nke na-anọ efu",
+          "example": "Ụlọ mmepụta plastik · Mombasa"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/tools",
+      "question": "Gịnị mere ị ga-eji debe ngwa ọrụ?",
+      "title": "Soro ngwa ọrụ na nhazi ngwa ha, ka a ghara iji ngwa ọrụ ruru nhazi",
+      "rule": "Ihe nlele ma ọ bụ ihe nkwado gafere oge nhazi ya pụrụ imebi ìgwè ngwaahịa n'enweghị onye hụrụ ya.",
+      "why": "Ngwa ọrụ bụ ihe nkwado, ebu, ihe nlele na ngwa nleta ọrụ chọrọ. Pịa Ngwa ọrụ ọhụrụ iji tinye otu, na Dekọọ nhazi ngwa e mere mgbe nhazi ngwa ọ bụla gasịrị. Ngwa ọrụ na-egosi dị ka nke na-aga iru ma ọ bụ nke gafere oge tupu ụbọchị ahụ. Usoro mmepụta na-akpọ aha ngwa ọrụ ọrụ chọrọ.",
+      "steps": [
+        "Pịa Ngwa ọrụ ọhụrụ ma kọwaa ya.",
+        "Dekọọ nhazi ngwa e mere mgbe nhazi ngwa ọ bụla gasịrị.",
+        "Lezie anya maka ngwa ọrụ na-egosi dị ka nke na-aga iru ma ọ bụ nke gafere oge.",
+        "Kpọọ aha ngwa ọrụ ahụ n'ọrụ usoro mmepụta chọrọ ya."
+      ],
+      "forYou": {
+        "any": "Ị na-achọpụta na ihe nlele ruru nhazi tupu o mee ka nlele daa.",
+        "manufacturing": "A pụrụ ịkpọ aha ebu ma ọ bụ ihe nkpụ n'ọrụ ahụ, ka usoro oge mara na a chọrọ ya.",
+        "healthcare": "Ọ bụrụ na ị na-eme ma ọ bụ na-anwale ihe dị ka akwa ọnya ma ọ bụ ihe nlele ụlọ nyocha, ngwa nleta e hazịrị na-eme ka ihe si na ya pụta bụrụ ihe a pụrụ ịtụkwasị obi."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Dekọọ nhazi ngwa e mere na spana torque ma hụ ụbọchị ọ ga-eru ọzọ",
+          "example": "Ụlọ ọrụ igwe · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Hụ ngwa ọrụ ịkpụ plastik gafere oge mmezi tupu nnukwu ọda amalite",
+          "example": "Ụlọ mmepụta plastik · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tinye ihe nlele na nzọụkwụ nlele nke usoro mmepụta",
+          "example": "Mgbakọ ngwa eletrọnịk · Cape Town"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/people",
+      "question": "Gịnị mere ị ga-eji tinye ndị mmadụ na nka?",
+      "title": "Nye ndị ọrụ profaịlụ ebe mmepụta na nka ha nwere, ka ọrụ gaa n'aka ndị pụrụ ịrụ ya",
+      "rule": "Inye onye a na-azụbeghị ọrụ ahụ ọrụ na-etinye nchekwa na ogo n'ihe ize ndụ.",
+      "why": "Ndị nọ n'ebe mmepụta bụ ndị ọrụ n'okpuru Ndị ọrụ nwere ọkwa (onye na-arụ igwe, onye injinia, onye nlekọta, onye nlele ma ọ bụ onye mmezi), ọdụ ọrụ ha, ọnụ ego ha kwa awa na awa kacha ha na-arụ n'otu ụbọchị na n'otu izu ụka. A na-agụ oge ọrụ ha, ezumike ọha ha na ezumike ha site na Ndị ọrụ. Ị na-etinye nka ọ bụla ya na ọkwa site na 1 ruo 10. Asambodo na oge ọrụ na ezumike n'izu ụka abụọ na-abịa na-egosi n'otu ibe ahụ.",
+      "steps": [
+        "Pịa Tinye onye ma họrọ onye ọrụ ahụ.",
+        "Nye ọkwa ya, ọdụ ọrụ ya, ọnụ ego ya na oke awa ya.",
+        "Mepee onye ahụ ma pịa Tinye nka maka nka ọ bụla o nwere, ya na ọkwa site na 1 ruo 10.",
+        "Pịa Chekwaa nka."
+      ],
+      "forYou": {
+        "any": "Ngwa nhazi oge na-enye ọrụ ndị nwere nka ahụ ma nọ n'oge ọrụ, ndị na-anọghị n'ezumike.",
+        "manufacturing": "Tinye nka dị ka ịgbado ígwè ma ọ bụ ịrụ ahịrị nkwakọ, ka ọrụ ndị ahụ ghara ịga n'aka onye a na-azụbeghị."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nye onye na-agbado ígwè nka ọkwa 8 ma hụ na naanị ọrụ ịgbado ígwè na-abịakwute ya",
+          "example": "Onye na-akpụ ígwè · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tinye onye nlele nwere asambodo ma hụ oge ọrụ ya n'izu ụka abụọ na-abịa",
+          "example": "Onye na-eme ngwa eletrọnịk · Johannesburg"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Tọọ oke awa kwa ụbọchị maka onye na-arụ igwe ka usoro oge ghara ibokwasị ya ọrụ karịrị akarị",
+          "example": "Ụlọ mmepụta uwe · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/automation",
+      "question": "Gịnị ka Akpaaka na-eme?",
+      "title": "Hụ ihe sistemụ mere n'onwe ya mgbe ihe eji arụ kọrọ ma ọ bụ ọrụ dara n'azụ",
+      "rule": "Nsogbu n'ebe mmepụta chọrọ nzaghachi ozugbo. Ọ dịghị mkpa ka mmadụ buru ụzọ hụ ha.",
+      "why": "Akpaaka na-edekọ ihe sistemụ mere n'onwe ya. Ihe eji arụ a chọpụtara na ọ kọrọ na-ewelite arịrịọ ịzụ ahịa na ihe ize ndụ ọrụ atụmatụ. A na-ahazigharị oge ọrụ dara n'azụ, amụma ọrụ atụmatụ na-agbanwekwa. Igwe mebiri na-akwụsị ọrụ ya, a na-ahazigharịkwa oge ọda ya. Ihe omume ọ bụla na-ekwu ihe e mere, na ihe a hapụrụ otú ọ dị na ihe kpatara ya.",
+      "steps": [
+        "Mepee Akpaaka ma gụọ ndepụta ihe omume, ya na ụdị ya na ọda nke ọ bụla metụtara.",
+        "Zachaa dị ka ụdị: ụkọ ihe eji arụ, igbu oge mmepụta ma ọ bụ mmebi igwe, ma ọ bụ gosi naanị ndị ka dị otú ahụ.",
+        "Pịa Chọọ ụkọ na igbu oge ugbu a iji chọọ n'echeghị.",
+        "Mepee ọda ihe omume metụtara iji mee ihe gbasara ya."
+      ],
+      "forYou": {
+        "any": "Ị pụrụ ịhụ ihe mere arịrịọ ịzụ ahịa ji pụta ma ọ bụ ọda ji bugharịa, ya na ahịrịokwu doro anya oge ọ bụla."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gụọ ihe mere e ji welite arịrịọ ịzụ ahịa maka resin n'abalị",
+          "example": "Ụlọ mmepụta plastik · Lagos"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Chọpụta na mmebi mere ka a hazigharịa oge ọda atọ",
+          "example": "Ụlọ ọrụ ígwè · Durban"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Chọọ ụkọ ugbu a tupu nzukọ ụtụtụ",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/audit",
+      "question": "Gịnị ka ndekọ nlele na-egosi?",
+      "title": "Hụ onye gbanwere gịnị na mmepụta, site n'ihe ọ bụ gaa n'ihe ọ ghọrọ, mgbe na ebe o si",
+      "rule": "Maka ndekọ na-ekpebi ihe ị na-emepụta na ọnụ ego ya, ịchọrọ ịmara onye gbanwere ha.",
+      "why": "A na-edekọ mgbanwe ọ bụla dị mkpa na mmepụta: onye mere ya, ihe ọ bụ na ihe ọ ghọrọ, mgbe, na ebe o si. Ị na-azacha dị ka ụdị ndekọ, dị ka ihe e mere na dị ka ụbọchị. Ọ na-edepụta nke kacha ọhụrụ mbụ ma na-egosi mkpokọta ya.",
+      "steps": [
+        "Mepee Ndekọ nlele.",
+        "Họrọ ụdị ndekọ na ihe e mere, na ụbọchị.",
+        "Gụọ mgbanwe ọ bụla, onye mere ya na adreesị na ngwaọrụ o si na ya bịa.",
+        "Jiri nzacha belata ya ruo otu ndekọ."
+      ],
+      "forYou": {
+        "any": "Mgbe ọnụọgụ yiri ihe na-ezighị ezi, ị pụrụ ịhụ mgbanwe mere ya otú ahụ.",
+        "manufacturing": "Lelee mwepụta ndepụta na usoro mmepụta, na mgbanwe ọnọdụ igwe."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Chọpụta onye wepụtara ndepụta ihe eji emepụta na mgbe",
+          "example": "Onye na-eme agba · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Zachaa mgbanwe ọnọdụ n'igwe n'oge ngwụsị izu ụka",
+          "example": "Ụlọ mmepụta plastik · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Lelee ihe gbanwere n'ọda mmepụta tupu esemokwu na onye ahịa",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/manufacturing/search",
+      "question": "Kedu otú m ga-esi chọọ na mmepụta?",
+      "title": "Chọta ọda, ngwaahịa, igwe, ìgwè ngwaahịa ma ọ bụ onye ọ bụla site n'aha ma ọ bụ nọmba",
+      "rule": "Ịchọta ndekọ ngwa ngwa ka mma karịa ịgagharị na ndepụta.",
+      "why": "Ọchụchọ na-ekpuchi ọrụ atụmatụ, ihe a ga-eme, ọda mmepụta na ọda ọrụ, ngwaahịa, ihe eji arụ, igwe, ndị mmadụ, ndị na-eweta ngwaahịa, ndị ahịa, ndekọ ogo na akwụkwọ. Ụdị ọ bụla na-egosi naanị ma ọ bụrụ na e kwere gị ịgụ ya, na naanị n'ụlọ mmepụta ọkwa gị na-ekpuchi. Jiri mkpụrụedemede abụọ ma ọ bụ karịa nke aha, nọmba ma ọ bụ ìgwè ngwaahịa.",
+      "steps": [
+        "Mepee Chọọ na mmepụta ma pịnye aha, nọmba ma ọ bụ ìgwè ngwaahịa.",
+        "Gụọ ihe ndị a chọtara, a chịkọtara dị ka ụdị.",
+        "Mepee nke ịchọrọ."
+      ],
+      "forYou": {
+        "any": "Ihe ndị a chọtara na-eso ikike gị na ụlọ mmepụta gị, ka ị ghara ịhụ ihe e kwesịghị ka ị hụ.",
+        "manufacturing": "Pịnye nọmba ìgwè ngwaahịa iji chọta ọda ọrụ na ndekọ ogo metụtara ya."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Pịnye aha onye ahịa ma chọta ọda ya na ọrụ atụmatụ ya",
+          "example": "Onye na-akpụ ngwongwo ụlọ · Nairobi"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Chọọ nọmba ìgwè ngwaahịa iji chọta nlele kwadoro ya",
+          "example": "Onye na-eme agba · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Chọta igwe site na nọmba usoro ya",
+          "example": "Ụlọ ọrụ ígwè · Durban"
+        }
+      ]
+    }
+  ]
+}

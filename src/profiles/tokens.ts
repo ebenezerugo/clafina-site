@@ -70,8 +70,9 @@ export function splitTokens(text: string): (string | { kind: string; key: string
 /**
  * Money already written in naira (the app screens and a few page lines), converted to the visitor's currency at
  * the same price levels as the stories. "₦842,000" in a UK visit becomes "£673.60"; "₦1.2m" becomes "£960".
+ * A scale letter counts only when no letter of any script follows it: the "m" of "₦380,000 más" is a word, not millions.
  */
-export const NAIRA = /(−|-)?₦\s?(\d[\d,]*(?:\.\d+)?)(?:\s?(k|m|bn)(?![\w]))?/gi;
+export const NAIRA = /(−|-)?₦\s?(\d[\d,]*(?:\.\d+)?)(?:\s?(k|m|bn)(?![\p{L}\p{N}_]))?/giu;
 const NAIRA_SCALE = PROFILES.ng.scale;
 export function convertNaira(text: string, id: ProfileId): string {
   if (id === 'ng') return text;

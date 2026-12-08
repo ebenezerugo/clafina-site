@@ -1,0 +1,240 @@
+{
+  "kind": "help-use-cases",
+  "module": "payables",
+  "sources": [
+    "content/en/help/guides/payables.json (enter a bill, held bills, pay suppliers, post a payment, recurring bills, supplier statements, received not billed)",
+    "content/en/help/catalogue.json (descriptions of Payables overview and What is due)"
+  ],
+  "story": {
+    "question": "Por que gerir as faturas de fornecedores aqui?",
+    "title": "Pague o que você deve, uma só vez, ao fornecedor certo, por mercadorias que você de fato recebeu",
+    "rule": "Uma fatura só deve ser paga se for real, correta e ainda não paga. A conferência entre o que você pediu, o que chegou e o que foi faturado é o que impede que dinheiro saia por engano.",
+    "why": "Contas a pagar é o que você deve aos fornecedores e como isso é pago. A fatura de um fornecedor é conferida com o que você pediu e com o que recebeu, o que se chama de conferência em três vias. Se os três batem, a fatura é contabilizada e passa a ser devida. Se não, fica retida até alguém decidir. Nada chega à sua contabilidade até que uma fatura seja aprovada e contabilizada.",
+    "steps": [
+      "Você registra a fatura do fornecedor, a partir de um documento ou do recebimento a que ela se refere.",
+      "Você a envia. Com uma política de aprovação, um aprovador concorda primeiro.",
+      "Você a contabiliza. Ela é conferida com o pedido e o recebimento: se bater, passa a ser devida; se não, fica retida.",
+      "Você vê o que vence e paga as faturas, no todo ou em parte. Os pagamentos são enviados para aprovação como a sua política determina.",
+      "Cada fatura aparece como parcialmente paga ou paga depois que o pagamento é contabilizado."
+    ],
+    "forYou": {
+      "any": "{name} sabe o que deve, a quem e até quando, em {currency}, e paga só faturas que foram conferidas.",
+      "retail": "Pague o fornecedor de cada marca nas condições dele e tenha certeza de que está pagando por estoque que chegou.",
+      "wholesale": "Pague vários fornecedores de uma só vez, com as faturas que vencem esta semana já marcadas.",
+      "restaurant": "Pague os fornecedores de hortifrúti no dia em que cada fatura vence e configure o aluguel como uma fatura que se repete.",
+      "hotel": "Pague os fornecedores de comida, lavanderia e manutenção, com faturas recorrentes para os fixos.",
+      "construction": "Pague fornecedores de materiais e subempreiteiros conforme o que foi entregue, com retenção em qualquer fatura que não bata.",
+      "healthcare": "Pague os fornecedores de medicamentos nas condições deles, depois de conferir com o que foi recebido.",
+      "manufacturing": "Pague os fornecedores de matéria-prima conforme o que foi recebido e veja as mercadorias que chegaram mas ainda não foram faturadas.",
+      "education": "Pague os fornecedores pelas compras de cada período, com faturas recorrentes para os custos fixos."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Registre a fatura de um fornecedor e deixe que ela seja conferida com o pedido e o recebimento antes de ser contabilizada.", "example": "Qualquer empresa · Lagos" },
+      { "for": "any", "text": "Configure o aluguel mensal como uma conta recorrente que se gera sozinha para aprovação.", "example": "Loja · Nairobi" },
+      { "for": "wholesale", "text": "Marque todas as faturas que vencem esta semana e pague vários fornecedores de uma vez, um pagamento para cada um.", "example": "Distribuidor · Onitsha" },
+      { "for": "construction", "text": "Retenha uma fatura que cobra mais cimento do que chegou e acerte a diferença com o fornecedor.", "example": "Empreiteiro · Abuja" },
+      { "for": "restaurant", "text": "Confira o extrato de um fornecedor com a sua contabilidade antes do fim do mês.", "example": "Restaurante · Accra" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/payables/overview",
+      "question": "O que a Visão geral de Contas a pagar mostra?",
+      "title": "Veja o que você deve, o que vence e quais faturas pagar primeiro",
+      "rule": "Uma empresa que não sabe o que deve vai pagar atrasado, ou pagar duas vezes.",
+      "why": "A visão geral mostra o que você deve aos fornecedores, o que vence e quais faturas pagar primeiro. A partir dela você pode começar a pagar fornecedores, com as faturas que vencem em até uma semana já marcadas.",
+      "steps": [
+        "Você abre a visão geral e lê o que é devido e o que está vencido.",
+        "Você clica em Pagar fornecedores para começar com todas as faturas devidas.",
+        "Você abre qualquer valor para ver as faturas por trás dele."
+      ],
+      "forYou": {
+        "any": "{name} vê suas dívidas com fornecedores antes de planejar o caixa da semana.",
+        "wholesale": "Veja quais fornecedores precisam ser pagos esta semana para que o abastecimento não pare.",
+        "restaurant": "Veja o que vence antes da próxima grande entrega.",
+        "construction": "Veja o que é devido aos fornecedores antes de o cliente fazer o pagamento da próxima etapa."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Comece a segunda-feira pela visão geral para ver o que vence esta semana.", "example": "Empresa comercial · Lagos" },
+        { "for": "wholesale", "text": "Veja as faturas vencidas mais antigas e pague esses fornecedores primeiro.", "example": "Distribuidor · Onitsha" },
+        { "for": "construction", "text": "Planeje os pagamentos da semana de acordo com o caixa que vai entrar.", "example": "Empreiteiro · Nairobi" }
+      ]
+    },
+    {
+      "page": "/payables/bills",
+      "question": "Por que registrar faturas aqui?",
+      "title": "A fatura de um fornecedor vira uma dívida que você pode ver, conferir e pagar",
+      "rule": "A fatura de um fornecedor é uma cobrança sobre o seu dinheiro. Você deve conferi-la com o que pediu e recebeu antes de aceitá-la.",
+      "why": "Uma fatura de fornecedor registra o que um fornecedor diz que você deve. Ela mostra a conferência em três vias linha por linha: o que foi pedido, recebido e faturado, e qualquer diferença de preço. Se bater, é contabilizada e passa a ser devida. Se não, fica retida. Preencher a partir de arquivo pode ler por você uma foto ou um arquivo da fatura.",
+      "steps": [
+        "Você clica em Nova fatura, ou em Faturar no recebimento a que ela se refere.",
+        "Você escolhe o fornecedor e informa o número da fatura dele, como está impresso na fatura.",
+        "Você confere as datas. A data de vencimento vem das condições do fornecedor.",
+        "Você adiciona o que está sendo faturado: itens ou serviços, quantidade, preço unitário e imposto.",
+        "Você clica em Salvar e enviar. Depois, com uma política de aprovação, ela é aprovada. Você clica em Contabilizar, e ela é conferida e passa a ser devida."
+      ],
+      "forYou": {
+        "any": "Em {name}, uma fatura que não bate com o pedido e o recebimento fica retida, então não é paga às cegas.",
+        "retail": "Fature a partir do recebimento de cada entrega, para que a fatura já esteja conferida com o que chegou.",
+        "wholesale": "Contabilize muitas faturas por dia com a conferência feita por você.",
+        "restaurant": "Registre a fatura de cada entrega e veja as mudanças de preço em relação aos seus pedidos.",
+        "construction": "Confira cada fatura de material com a nota de entrega contada na obra."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Fotografe a fatura de um fornecedor e use Preencher a partir de arquivo para começar o registro.", "example": "Loja · Nairobi" },
+        { "for": "any", "text": "Fature uma entrega a partir do recebimento, para que quantidades e preços venham do pedido.", "example": "Empresa comercial · Lagos" },
+        { "for": "wholesale", "text": "Veja uma diferença de preço na linha da conferência e questione-a com o fornecedor antes de contabilizar.", "example": "Distribuidor · Aba" },
+        { "for": "restaurant", "text": "Registre a fatura semanal de hortifrúti e veja-a em relação ao que foi recebido.", "example": "Restaurante · Accra" }
+      ]
+    },
+    {
+      "page": "/payables/recurring-bills",
+      "question": "Como as contas recorrentes ajudam?",
+      "title": "Uma fatura que chega todo mês se gera sozinha",
+      "rule": "Faturas como o aluguel chegam no mesmo dia de cada período. Ninguém deveria precisar lembrar de digitá-las.",
+      "why": "Uma conta recorrente é uma programação que gera a fatura de um fornecedor em cada uma das datas. Depois de aprovada, ela continua sozinha. Você escolhe o que acontece com cada fatura: deixá-la como rascunho para conferir, enviá-la para aprovação, ou aprová-la e contabilizá-la. Palavras como o mês em uma linha são preenchidas em cada data.",
+      "steps": [
+        "Você clica em Nova conta recorrente, escolhe o fornecedor e adiciona as linhas.",
+        "Você define a frequência com que ela se repete, a partir de quando e quando termina.",
+        "Você escolhe o que acontece com cada fatura: rascunho, enviada para aprovação, ou aprovada e contabilizada.",
+        "Você clica em Mostrar as próximas datas para conferi-las e depois em Salvar rascunho.",
+        "Você clica em Enviar para aprovação. Outra pessoa, e não você, a aprova. A partir daí ela gera uma fatura em cada data."
+      ],
+      "forYou": {
+        "any": "{name} nunca perde uma fatura fixa e nunca digita a mesma duas vezes.",
+        "retail": "Configure o aluguel de cada loja como uma conta recorrente.",
+        "restaurant": "Configure aluguel, internet e locação de equipamentos para se repetirem todo mês.",
+        "hotel": "Configure as faturas regulares de fornecedores que se repetem.",
+        "property": "Configure o aluguel e os contratos de manutenção que se repetem."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Configure o aluguel do escritório para gerar uma fatura no dia primeiro de cada mês e seguir para aprovação.", "example": "Empresa · Lagos" },
+        { "for": "retail", "text": "Configure o aluguel de cada uma de três lojas como contas recorrentes separadas.", "example": "Varejista · Nairobi" },
+        { "for": "restaurant", "text": "Faça a fatura mensal de locação de equipamentos ser gerada como rascunho para conferência.", "example": "Restaurante · Accra" }
+      ]
+    },
+    {
+      "page": "/payables/due",
+      "question": "Por que acompanhar o que vence?",
+      "title": "Pague no dia, nem antes nem depois",
+      "rule": "Pagar atrasado abala a confiança de um fornecedor. Pagar adiantado tira um caixa de que você pode precisar.",
+      "why": "Vencimentos lista toda fatura ainda devida com a data de vencimento e quais estão vencidas. A partir dela você paga faturas no todo ou em parte. É feito um pagamento para cada fornecedor, enviado como a sua política de aprovação determina.",
+      "steps": [
+        "Você abre Vencimentos e vê toda fatura ainda devida.",
+        "Você clica em Pagar em uma fatura, ou em Pagar fornecedores para começar com as faturas que vencem em até uma semana marcadas.",
+        "Você escolhe de onde pagar, o dia e a forma.",
+        "Você marca as faturas a quitar. Pode alterar Pagar agora para um pagamento parcial e informar o desconto ou o imposto retido, se houver.",
+        "Você adiciona a referência e clica em Pagar fornecedor. Salvar rascunhos não envia nada."
+      ],
+      "forYou": {
+        "any": "{name} paga os fornecedores com um plano, não no desespero.",
+        "wholesale": "Pague muitos fornecedores de uma vez no dia de pagamento.",
+        "restaurant": "Pague os fornecedores cujas faturas vencem esta semana e adie os outros.",
+        "construction": "Pague parte a um fornecedor agora e o resto quando o cliente pagar."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Pague uma fatura em parte agora e o resto no mês que vem.", "example": "Empresa comercial · Lagos" },
+        { "for": "wholesale", "text": "Faça um pagamento na sexta-feira com toda fatura que vence em até uma semana marcada.", "example": "Distribuidor · Onitsha" },
+        { "for": "any", "text": "Salve os pagamentos como rascunhos para revisá-los com o dono antes de enviar qualquer coisa.", "example": "Loja · Nairobi" }
+      ]
+    },
+    {
+      "page": "/payables/exceptions",
+      "question": "Por que algumas faturas ficam retidas?",
+      "title": "Uma fatura que não bate espera uma pessoa decidir",
+      "rule": "Uma fatura de mais do que você recebeu, por um preço maior, ou em dobro, deve ser barrada antes que lhe custe dinheiro.",
+      "why": "Faturas retidas lista as faturas que a conferência segura. Uma fatura fica retida se o preço está acima do que as mercadorias foram recebidas, se fatura mais do que chegou, ou se outra fatura tem o mesmo número, ou a mesma data e o mesmo total. Você abre a fatura para ver a conferência linha por linha e depois a aceita com um motivo de pelo menos cinco caracteres, ou a corrige.",
+      "steps": [
+        "Você abre Faturas retidas. As abas as separam pelo tipo de retenção, com contagens.",
+        "Você lê por que uma fatura está retida.",
+        "Você abre a fatura para ver a conferência linha por linha, se precisar checar.",
+        "Você escolhe Aceitar o preço, Aceitar a quantidade ou Não é duplicata e dá um motivo.",
+        "Você contabiliza a fatura. Agora que a retenção foi liberada, ela segue."
+      ],
+      "forYou": {
+        "any": "Em {name}, ninguém pode pagar uma fatura que não bate sem escrever o motivo.",
+        "wholesale": "Pegue aumentos de preço de fornecedores que não foram combinados.",
+        "construction": "Pegue faturas de mais material do que a obra recebeu.",
+        "restaurant": "Pegue uma fatura registrada duas vezes para a mesma entrega."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Descubra que uma fatura tem o mesmo número de uma já contabilizada e marque-a como duplicata.", "example": "Empresa comercial · Lagos" },
+        { "for": "wholesale", "text": "Aceite um preço mais alto depois que o fornecedor confirma a nova lista, com o motivo anotado.", "example": "Distribuidor · Aba" },
+        { "for": "construction", "text": "Rejeite uma fatura de quarenta sacos de cimento quando chegaram trinta.", "example": "Empreiteiro · Nairobi" }
+      ]
+    },
+    {
+      "page": "/payables/received-not-billed",
+      "question": "O que é recebido não faturado?",
+      "title": "Mercadorias que você tem e que o fornecedor ainda não faturou",
+      "rule": "As mercadorias no seu depósito são uma dívida mesmo antes de a fatura chegar. Se você as deixar de fora, vai achar que deve menos do que deve.",
+      "why": "Recebido não faturado lista as mercadorias que os fornecedores entregaram e não faturaram, por idade, e confere o total com o seu razão. Ele diz pelo que você será faturado em breve e quais fornecedores demoram a enviar faturas.",
+      "steps": [
+        "Você abre Recebido não faturado e vê as mercadorias que chegaram sem fatura.",
+        "Você as lê por idade, para ver quais são as mais antigas.",
+        "Você confere o total com o seu razão.",
+        "Você pede ao fornecedor que fature, ou registra a fatura quando ela chegar."
+      ],
+      "forYou": {
+        "any": "{name} conhece suas dívidas de verdade, inclusive o que os fornecedores ainda não faturaram.",
+        "wholesale": "Veja quais fornecedores entregaram e não faturaram, e cobre-os.",
+        "manufacturing": "Saiba que material você tem em mãos e pelo qual ainda não deve uma fatura.",
+        "construction": "Saiba o que chegou às obras antes de a fatura do fornecedor chegar."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Olhe as mercadorias recebidas mais antigas e ligue para o fornecedor pedindo a fatura.", "example": "Empresa comercial · Lagos" },
+        { "for": "any", "text": "Confira o total com o razão no fim do mês.", "example": "Loja · Nairobi" },
+        { "for": "wholesale", "text": "Veja as entregas de um mês inteiro que ainda não foram faturadas.", "example": "Distribuidor · Onitsha" }
+      ]
+    },
+    {
+      "page": "/payables/statement-checks",
+      "question": "Por que conferir extratos de fornecedores?",
+      "title": "Confronte a versão do fornecedor do que você deve com a sua",
+      "rule": "Duas contabilidades sobre o mesmo fato devem bater. Quando não batem, alguém errou, e é melhor descobrir antes de pagar.",
+      "why": "O extrato de um fornecedor é a lista dele de faturas, pagamentos e notas de crédito. Você o envia como uma planilha salva em CSV, e a página mostra, linha por linha, o que bate, o que difere e o que só um dos lados tem.",
+      "steps": [
+        "Você clica em Conferir um extrato e escolhe o fornecedor.",
+        "Você adiciona o extrato dele como um arquivo CSV, com uma linha para cada fatura, pagamento ou nota de crédito.",
+        "Você diz qual é cada coluna.",
+        "Você lê o que bate, o que difere e o que só um dos lados tem."
+      ],
+      "forYou": {
+        "any": "{name} encontra faturas que faltam e pagamentos não registrados antes de pagar o saldo.",
+        "wholesale": "Confira seus principais fornecedores no fim do mês, antes de pagá-los.",
+        "restaurant": "Confira o extrato de um fornecedor de hortifrúti com as suas entregas.",
+        "construction": "Confira o extrato de um fornecedor de materiais com o que cada obra recebeu."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Envie o extrato de um fornecedor e encontre um pagamento que ele não registrou.", "example": "Empresa comercial · Lagos" },
+        { "for": "wholesale", "text": "Encontre uma fatura que o fornecedor lista e que você nunca recebeu.", "example": "Distribuidor · Onitsha" },
+        { "for": "restaurant", "text": "Encontre uma nota de crédito que você ainda não tinha registrado.", "example": "Restaurante · Accra" }
+      ]
+    },
+    {
+      "page": "/payables/payments",
+      "question": "Como registro um pagamento a fornecedor?",
+      "title": "Diga quais faturas um pagamento quita, para que a contabilidade e o fornecedor concordem",
+      "rule": "Um pagamento deve estar ligado às faturas que ele quita, ou ninguém sabe o que ainda é devido.",
+      "why": "Um pagamento a fornecedor registra o dinheiro pago a um fornecedor e as faturas que ele quita, e quanto de cada uma, com o desconto ou o imposto retido, se houver. Com uma política de aprovação, ele espera um aprovador. Depois de aprovado, você o contabiliza, e o valor devido de cada fatura diminui.",
+      "steps": [
+        "Você clica em Pagar um fornecedor, ou em Pagar na fatura.",
+        "Você escolhe o fornecedor, o dia, a forma como foi pago e a conta de onde saiu.",
+        "Você escolhe as faturas que ele quita e quanto de cada uma.",
+        "Você clica em Salvar e pagar. Com uma política de aprovação, ele espera um aprovador.",
+        "Você clica em Contabilizar depois que ele for aprovado. O valor devido de cada fatura diminui."
+      ],
+      "forYou": {
+        "any": "{name} sabe dizer, para cada pagamento, quais faturas ele quitou e quem o aprovou.",
+        "wholesale": "Quite várias faturas em um só pagamento a um fornecedor.",
+        "restaurant": "Registre pagamentos em dinheiro ou por transferência a fornecedores no dia em que são feitos.",
+        "construction": "Registre pagamentos parciais de uma fatura até que ela seja quitada."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Pague três faturas a um fornecedor com uma única transferência e registre-a uma vez.", "example": "Empresa comercial · Lagos" },
+        { "for": "any", "text": "Espere a aprovação do dono antes que um pagamento grande possa ser contabilizado.", "example": "Loja · Nairobi" },
+        { "for": "construction", "text": "Registre um pagamento parcial e veja a fatura aparecer como parcialmente paga.", "example": "Empreiteiro · Abuja" }
+      ]
+    }
+  ]
+}

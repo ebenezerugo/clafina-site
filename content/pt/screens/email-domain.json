@@ -1,0 +1,28 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Conectar o domínio próprio de uma empresa ao e-mail do Clafina. Quatro registros passam, um ainda falta, e o domínio entra no ar quando todos os registros obrigatórios passam.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Lagos" },
+  "nav": [
+    { "label": "E-mail", "items": [{ "label": "Caixas de e-mail" }, { "label": "Aliases" }, { "label": "Domínios", "active": true }, { "label": "Políticas" }, { "label": "Trilha de auditoria" }] }
+  ],
+  "title": "brightharbour.example",
+  "subtitle": "Publique estes registros onde seu domínio é gerenciado e depois clique em Verificar.",
+  "actions": [{ "label": "Copiar todos os registros" }, { "label": "Verificar", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Incluir o domínio", "Publicar registros", "Verificar", "No ar"], "current": 2 },
+    { "type": "table", "title": "Registros", "columns": [{ "label": "Registro" }, { "label": "O que faz" }, { "label": "Necessário" }, { "label": "Verificação" }], "rows": [
+      ["TXT _commerce-mail", "Prova que o domínio é seu", "Obrigatório", { "pill": "good", "text": "Encontrado" }],
+      ["MX", "O e-mail do domínio chega às suas caixas", "Obrigatório", { "pill": "good", "text": "Encontrado" }],
+      ["TXT (SPF)", "Os destinatários confiam nos servidores que enviam por você", "Obrigatório", { "pill": "good", "text": "Encontrado" }],
+      ["TXT (DKIM)", "Toda mensagem enviada é assinada", "Obrigatório", { "pill": "good", "text": "Encontrado" }],
+      ["TXT _dmarc", "Diz aos destinatários o que fazer com e-mails que falham", "Obrigatório", { "pill": "bad", "text": "Ausente" }],
+      ["CNAME autoconfig", "Os aplicativos de e-mail se configuram sozinhos", "Recomendado", { "pill": "warn", "text": "Não incluído" }]
+    ] },
+    { "type": "attention", "title": "Falta um registro obrigatório", "items": [
+      { "tone": "warn", "icon": "alert", "title": "Inclua o registro DMARC e clique em Verificar", "body": "O domínio entra no ar quando todos os registros obrigatórios passam, para que suas primeiras mensagens já cheguem direito às caixas de entrada.", "action": "Mostrar o registro" }
+    ] }
+  ]
+}

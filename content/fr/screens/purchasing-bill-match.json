@@ -1,0 +1,40 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Une facture fournisseur retenue par le rapprochement à trois voies, avec une ligne facturée avant réception et une ligne au-dessus du prix de la commande.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Magasin principal" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher fournisseurs, commandes, factures…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "9" }] },
+    { "label": "Acheter", "items": [{ "label": "Achats" }, { "label": "Bons de commande" }, { "label": "Réceptions de marchandises" }, { "label": "Factures fournisseurs", "badge": "3", "active": true }, { "label": "Payer les fournisseurs" }, { "label": "Fournisseurs" }] }
+  ],
+  "title": "Facture fournisseur BILL-2026-0219",
+  "subtitle": "De Lantern Household Goods · leur LH/7782 · échéance 15 nov. (net 30) · pour le magasin Market Road",
+  "actions": [{ "label": "Rejeter" }, { "label": "Approuver", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "steps", "items": ["Reçue", "Rapprochée", "Approuvée", "Comptabilisée", "Payée"], "current": 1 },
+    { "type": "attention", "title": "Cette facture ne peut pas encore être comptabilisée. Deux lignes ne concordent pas.", "items": [
+      { "tone": "bad", "icon": "alert", "title": "Liquide antiseptique 500 ml : 12 facturés, aucun reçu", "body": "Vos paramètres autorisent à ne facturer que ce qui a été reçu. Réceptionnez d'abord les 12 cartons, ou demandez une facture corrigée.", "action": "Réceptionner" },
+      { "tone": "warn", "icon": "money", "title": "Savon de toilette 150 g : ₦440 le carton au-dessus de la commande", "body": "Soit ₦10,560 en tout. Les écarts de prix vont en écart sur prix d'achat à la comptabilisation de la facture.", "action": "Écrire au fournisseur" }
+    ] },
+    { "type": "table", "title": "Commandé, puis reçu, puis facturé", "columns": [{ "label": "Article" }, { "label": "Commandé, PO-0141" }, { "label": "Reçu, GRN-0186" }, { "label": "Sur cette facture" }, { "label": "Rapprochement" }], "rows": [
+      ["Savon de toilette 150 g", "40 cart. à ₦11,000", "24 cart.", "24 cart. à ₦11,440", { "pill": "warn", "text": "Prix +4 %" }],
+      ["Liquide antiseptique 500 ml", "30 cart. à ₦24,500", "Rien pour l'instant", "12 cart. à ₦24,500", { "pill": "bad", "text": "12 facturés d'avance" }]
+    ] },
+    { "type": "row", "widths": "1fr 1fr", "blocks": [
+      { "type": "kv", "title": "La facture", "items": [
+        { "label": "Hors taxe", "value": { "money": 568560 } },
+        { "label": "TVA 7,5 %", "value": { "money": 42642 } },
+        { "label": "Total", "value": { "money": 611202 } }
+      ] },
+      { "type": "kv", "title": "Les règles en vigueur", "items": [
+        { "label": "Ne facturer que ce qui est reçu", "value": "Actif, 0 % de dépassement" },
+        { "label": "Les écarts de prix vont en", "value": "Écart de prix" },
+        { "label": "Approuver les factures au-dessus de", "value": { "money": 500000 } }
+      ] }
+    ] }
+  ]
+}

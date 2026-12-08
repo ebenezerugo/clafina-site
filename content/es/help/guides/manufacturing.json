@@ -1,0 +1,786 @@
+{
+  "kind": "help-module",
+  "module": "manufacturing",
+  "sources": [
+    "commerce-api/documentation/MANUFACTURING.md",
+    "commerce-web/src/app/features/manufacturing/presentation"
+  ],
+  "intro": "Todo lo que va desde decidir qué producir hasta que los productos terminados llegan al inventario: de qué y cómo se hace un producto, las plantas, máquinas y personas que lo hacen, las órdenes de producción y la planta, los controles de calidad y lo que costó cada trabajo. Los trabajos más grandes se llevan como proyectos, con tareas, riesgos y presupuesto.",
+  "start": [
+    "Configure sus plantas y centros de trabajo en Manufactura › Recursos, con el horario de cada centro de trabajo.",
+    "Agregue sus máquinas y a las personas de la planta, con las habilidades de cada una.",
+    "Cree una lista de materiales y una ruta de producción para cada producto que fabrique, y libérelas.",
+    "Cree su primera orden de producción, planifíquela y libérela a la planta.",
+    "Deje que los operarios trabajen desde Mi trabajo. El inventario se mueve y el costo se acumula a medida que reportan."
+  ],
+  "articles": [
+    {
+      "slug": "set-up-a-plant",
+      "title": "Configure una planta y sus líneas de producción",
+      "summary": "Registre la ubicación donde produce, asígnele un responsable y agregue las líneas donde se ubican sus centros de trabajo.",
+      "page": "/manufacturing/plants",
+      "before": [
+        "Una planta es una de las ubicaciones de su organización. Si todavía no está, agregue primero la ubicación."
+      ],
+      "steps": [
+        {
+          "lead": "Abra Plantas",
+          "rest": "y busque la ubicación. Una que aún no está configurada también aparece, y se puede usar.",
+          "see": "La ubicación aparece, configurada o todavía no."
+        },
+        {
+          "lead": "Pulse Configurar",
+          "rest": "y asígnele un código corto, un tipo (planta, almacén o taller) y, si quiere, un responsable.",
+          "see": "La planta queda configurada con su código, tipo y responsable."
+        },
+        {
+          "lead": "Abra la planta",
+          "rest": "para ver sus líneas, centros de trabajo y máquinas como un árbol, con sus herramientas.",
+          "see": "Las líneas, centros de trabajo y máquinas de la planta aparecen como un árbol, con sus herramientas."
+        },
+        {
+          "lead": "Elija Agregar una línea de producción",
+          "rest": "en Acciones, por cada línea de la planta.",
+          "see": "La línea aparece en la lista de la planta."
+        }
+      ],
+      "tips": [
+        "Las plantas, líneas, centros de trabajo, máquinas y herramientas se retiran, nunca se eliminan. Una planta o una línea solo se puede retirar cuando ya no tiene nada activo."
+      ],
+      "related": [
+        "set-up-a-work-centre",
+        "add-a-machine"
+      ]
+    },
+    {
+      "slug": "set-up-a-work-centre",
+      "title": "Configure un centro de trabajo y su horario",
+      "summary": "Indique dónde se trabaja, cuánto puede atender a la vez, cuánto cuesta una hora y cuándo está abierto.",
+      "page": "/manufacturing/work-centres",
+      "steps": [
+        {
+          "lead": "Pulse Nuevo centro de trabajo",
+          "rest": "en Centros de trabajo.",
+          "see": "Se abre el formulario del centro de trabajo."
+        },
+        {
+          "lead": "Asígnele un código y un nombre,",
+          "rest": "su planta y línea, cuántos trabajos puede atender a la vez, su eficiencia y sus tarifas por hora de mano de obra, máquina y gastos indirectos.",
+          "see": "El centro de trabajo aparece en la lista con su planta, línea, capacidad y tarifas."
+        },
+        {
+          "lead": "Abra el centro de trabajo",
+          "rest": "y vaya a Calendario.",
+          "see": "El centro de trabajo se abre en su Calendario."
+        },
+        {
+          "lead": "Pulse Agregar horario",
+          "rest": "por la jornada de cada día, con su descanso si lo hay, y luego Guardar horario.",
+          "see": "Cada día muestra su jornada y su descanso."
+        },
+        {
+          "lead": "Elija los turnos en que funciona,",
+          "rest": "si sus turnos están en Personal, en Control de asistencia, y pulse Guardar turnos.",
+          "see": "Los turnos aparecen en el calendario."
+        },
+        {
+          "lead": "Agregue días cerrados y horas extra",
+          "rest": "en Días cerrados y horas extra. Las próximas dos semanas se calculan abajo, para que pueda revisarlas.",
+          "see": "Las próximas dos semanas se calculan abajo, para que pueda revisarlas."
+        }
+      ],
+      "after": "La planificación y el programador leen este calendario para calcular cuándo se puede trabajar.",
+      "tips": [
+        "Los feriados cierran un centro de trabajo, a menos que indique que trabaja en feriados. Las horas extra se cuentan igual.",
+        "Un centro de trabajo sin horario se toma como de lunes a viernes, ocho horas al día, y el plan lo indica."
+      ],
+      "related": [
+        "add-a-machine",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "add-a-machine",
+      "title": "Agregue una máquina y registre cuándo se detiene",
+      "summary": "Registre una máquina en su centro de trabajo y mantenga su estado al día, para que la programación y el panel sepan si puede trabajar.",
+      "page": "/manufacturing/machines",
+      "steps": [
+        {
+          "lead": "Pulse Nueva máquina",
+          "rest": "en Máquinas.",
+          "see": "Se abre el formulario de la máquina."
+        },
+        {
+          "lead": "Elija su centro de trabajo",
+          "rest": "y agregue su marca, modelo, número de serie, capacidad por hora y costo de operación.",
+          "see": "La máquina aparece en la lista de su centro de trabajo."
+        },
+        {
+          "lead": "Abra la máquina",
+          "rest": "para ver su estado, disponibilidad y utilización en los últimos días.",
+          "see": "La máquina muestra su estado, disponibilidad y utilización en los últimos días."
+        },
+        {
+          "lead": "Pulse Cambiar estado",
+          "rest": "cuando cambie: en marcha, inactiva, preparación, mantenimiento, avería y otros. Indique el motivo y, si fue antes, desde cuándo.",
+          "see": "La máquina muestra su nuevo estado, con el motivo y la hora."
+        },
+        {
+          "lead": "Elija Sacar de uso",
+          "rest": "en Acciones cuando no vaya a trabajar por un tiempo. Volver a poner en uso la deja disponible otra vez.",
+          "see": "La máquina aparece fuera de uso, o disponible otra vez."
+        }
+      ],
+      "tips": [
+        "Un tiempo de inactividad necesita un motivo, salvo que su configuración diga otra cosa.",
+        "Cuando una máquina se avería, las operaciones que corren en ella se pausan y la programación se calcula de nuevo para las órdenes que la esperaban."
+      ],
+      "related": [
+        "report-a-problem-on-the-floor",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "add-people-and-skills",
+      "title": "Agregue personas a la planta y registre sus habilidades",
+      "summary": "Dé a un integrante del personal un perfil de planta y las habilidades que tiene, para que el trabajo llegue a quienes pueden hacerlo.",
+      "page": "/manufacturing/people",
+      "before": [
+        "La persona debe ser parte del personal en Personal. De ahí se leen sus turnos, vacaciones y ausencias."
+      ],
+      "steps": [
+        {
+          "lead": "Pulse Agregar una persona",
+          "rest": "en Personal y elija al integrante del personal.",
+          "see": "Se abre la lista del personal para elegir."
+        },
+        {
+          "lead": "Indique su función",
+          "rest": "(operario, ingeniero, supervisor, inspector o técnico), su centro de trabajo de origen, su tarifa de costo y el máximo de horas que trabaja al día y a la semana.",
+          "see": "La persona aparece con su función, centro de trabajo de origen, tarifa de costo y horas."
+        },
+        {
+          "lead": "Abra a la persona",
+          "rest": "y pulse Agregar una habilidad por cada habilidad que tenga, con un nivel del 1 al 10.",
+          "see": "Cada habilidad aparece con su nivel del 1 al 10."
+        },
+        {
+          "lead": "Pulse Guardar habilidades.",
+          "rest": "Sus certificados y los turnos y ausencias de las próximas dos semanas aparecen en la misma página.",
+          "see": "Sus certificados y los turnos y ausencias de las próximas dos semanas aparecen en la misma página."
+        }
+      ],
+      "tips": [
+        "Lleve las herramientas en Herramientas de la misma forma: pulse Nueva herramienta y, después de cada calibración, Registrar una calibración hecha. Una herramienta aparece como por vencer o vencida antes de la fecha."
+      ],
+      "related": [
+        "make-a-routing",
+        "schedule-the-work"
+      ]
+    },
+    {
+      "slug": "make-a-bill-of-materials",
+      "title": "Cree una lista de materiales",
+      "summary": "Anote qué entra en un producto y cuánto de cada cosa, verifíquela y libérela desde un día.",
+      "page": "/manufacturing/boms",
+      "steps": [
+        {
+          "lead": "Pulse Nueva lista de materiales",
+          "rest": "y elija el producto que fabrica. Elija Fabricado y almacenado, o Fantasma para una pieza que se lee dentro de la lista superior y nunca se fabrica por separado.",
+          "see": "La lista se abre como borrador, para un producto fabricado y almacenado o para uno fantasma."
+        },
+        {
+          "lead": "Pulse Agregar un artículo",
+          "rest": "por cada componente, con su cantidad, la merma con que parte y la operación donde se toma.",
+          "see": "Cada componente aparece con su cantidad, merma y operación."
+        },
+        {
+          "lead": "Agregue coproductos y subproductos",
+          "rest": "si al fabricarlo también obtiene otra cosa, con la parte del costo que corresponde a cada coproducto.",
+          "see": "Los coproductos y subproductos aparecen con su parte del costo."
+        },
+        {
+          "lead": "Pulse Guardar líneas,",
+          "rest": "y luego Verificar. Se anota todo lo que impediría la liberación.",
+          "see": "Las líneas quedan guardadas, y Verificar muestra todo lo que impediría la liberación."
+        },
+        {
+          "lead": "Pulse Liberar…",
+          "rest": "y elija el día en que entra en vigor, y luego Liberar esta versión.",
+          "see": "La versión queda liberada desde el día que eligió."
+        }
+      ],
+      "after": "La versión vigente termina el día antes de que empiece la siguiente. Para cambiar una lista liberada, elija una versión nueva en Acciones: empieza como copia de la última.",
+      "tips": [
+        "Pulse Calcular en Lo que necesita para ver lo que requiere una cantidad en cada nivel, al costo de inventario de hoy.",
+        "Una lista retirada deja su producto para comprarse en vez de fabricarse."
+      ],
+      "related": [
+        "make-a-routing",
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "make-a-routing",
+      "title": "Cree una ruta de producción: los pasos por los que pasa un producto",
+      "summary": "Defina cada operación, dónde se hace, cuánto dura y las habilidades y herramientas que necesita.",
+      "page": "/manufacturing/routings",
+      "steps": [
+        {
+          "lead": "Pulse Nueva ruta de producción",
+          "rest": "en Rutas de producción y elija el producto que fabrica y, si tiene una, su lista de materiales.",
+          "see": "La ruta de producción se abre como borrador, para el producto y su lista."
+        },
+        {
+          "lead": "Pulse Agregar una operación",
+          "rest": "por cada paso. Las operaciones se numeran 10, 20 y así sucesivamente.",
+          "see": "Cada operación aparece numerada 10, 20 y así sucesivamente."
+        },
+        {
+          "lead": "Asigne a cada una su centro de trabajo",
+          "rest": "y sus minutos: preparación (una vez), ejecución (por unidad), espera, traslado e inspección. Agregue el tamaño de la cuadrilla y las instrucciones de trabajo.",
+          "see": "Cada operación muestra su centro de trabajo y sus minutos."
+        },
+        {
+          "lead": "Pulse Agregar una habilidad y Agregar una herramienta",
+          "rest": "para lo que la operación necesita. También puede indicar la máquina en la que se hace.",
+          "see": "Las habilidades y herramientas aparecen en la operación, y la máquina si la indicó."
+        },
+        {
+          "lead": "Pulse Guardar operaciones,",
+          "rest": "luego Verificar, luego Liberar… y Liberar esta versión.",
+          "see": "Las operaciones quedan guardadas, Verificar muestra todo lo que impediría la liberación, y la versión queda liberada."
+        }
+      ],
+      "tips": [
+        "En Tiempo necesario, Calcular muestra cuánto tarda una cantidad de principio a fin.",
+        "Una operación puede enviarse a un proveedor, con un cargo por unidad y los días que está fuera."
+      ],
+      "related": [
+        "make-a-bill-of-materials",
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "release-a-product",
+      "title": "Lleve un producto del concepto a liberado",
+      "summary": "Pase un producto nuevo por sus etapas y libere su lista de materiales y su ruta de producción juntas como una revisión.",
+      "page": "/manufacturing/products",
+      "steps": [
+        {
+          "lead": "Pulse Iniciar un producto",
+          "rest": "en Ciclo de vida del producto, o Iniciarlo en concepto en la página de un producto.",
+          "see": "El producto aparece en concepto."
+        },
+        {
+          "lead": "Avance una etapa a la vez:",
+          "rest": "concepto, ingeniería, lista de materiales, ruta de producción, aprobación, liberado. Si se rechaza un avance, el motivo aparece al lado.",
+          "see": "Cada etapa aparece hecha en su turno. Un avance rechazado muestra el motivo al lado."
+        },
+        {
+          "lead": "Pulse Nueva revisión",
+          "rest": "y elija la versión borrador de la lista de materiales y, si la tiene, la versión borrador de la ruta de producción.",
+          "see": "La revisión muestra su versión de lista de materiales y de ruta de producción."
+        },
+        {
+          "lead": "Pulse Verificar,",
+          "rest": "y luego Enviar para liberación. Con una política de aprobación, espera a un aprobador; sin ella, se libera de inmediato.",
+          "see": "La revisión se libera de inmediato, o espera a un aprobador."
+        }
+      ],
+      "after": "La revisión nueva ocupa el lugar de la anterior. Una orden sigue ligada a las versiones con que se planificó.",
+      "tips": [
+        "Los planos y las especificaciones se vinculan desde Drive. Cada vínculo se queda en la versión en que se hizo y avisa cuando hay una más nueva.",
+        "Cuando un producto ya está liberado, su configuración puede pedir un cambio de ingeniería aprobado antes de una revisión nueva."
+      ],
+      "related": [
+        "ask-for-an-engineering-change",
+        "make-a-bill-of-materials"
+      ]
+    },
+    {
+      "slug": "ask-for-an-engineering-change",
+      "title": "Pida un cambio en el diseño de un producto",
+      "summary": "Anote qué debe cambiar y por qué, consiga que se decida y llévelo a cabo con una revisión nueva.",
+      "page": "/manufacturing/changes",
+      "steps": [
+        {
+          "lead": "Pulse Nueva solicitud de cambio",
+          "rest": "en Cambios de ingeniería y elija el producto al que se refiere.",
+          "see": "Se abre el formulario de la solicitud de cambio."
+        },
+        {
+          "lead": "Indique qué cambia,",
+          "rest": "por qué, qué afecta, su prioridad y el día desde el que se quiere.",
+          "see": "La solicitud muestra qué cambia, por qué y qué afecta."
+        },
+        {
+          "lead": "Pulse Enviar para decisión.",
+          "rest": "Se aprueba o se rechaza, según su política de aprobación si tiene una.",
+          "see": "El cambio aparece como aprobado o rechazado, o espera en Aprobaciones."
+        },
+        {
+          "lead": "Llévelo a cabo.",
+          "rest": "Un cambio que solo toca planos se marca como hecho con Marcar como hecho; cualquier otro lo lleva a cabo la revisión que lo nombra.",
+          "see": "Un cambio solo de planos aparece como hecho. Cualquier otro aparece como realizado por su revisión."
+        }
+      ],
+      "tips": [
+        "Quien lo pidió, o un administrador, puede cancelarlo con Cancelar.",
+        "El motivo y lo que afecta pueden tener formato, y pueden mencionar con @ a un colega o un registro. Vea “Escriba una nota” en la guía de Bandeja de entrada."
+      ],
+      "related": [
+        "release-a-product"
+      ]
+    },
+    {
+      "slug": "make-a-production-order",
+      "title": "Cree una orden de producción, planifíquela y libérela",
+      "summary": "Indique qué producir, cuántos y para cuándo. La planificación calcula las órdenes de trabajo, los materiales y las fechas; liberarla la entrega a la planta.",
+      "page": "/manufacturing/production-orders",
+      "before": [
+        "El producto necesita una lista de materiales vigente y una ruta de producción para todo lo que se fabrique."
+      ],
+      "steps": [
+        {
+          "lead": "Pulse Nueva orden de producción",
+          "rest": "en Órdenes de producción.",
+          "see": "Se abre el formulario de la orden."
+        },
+        {
+          "lead": "Indique para qué se fabrica:",
+          "rest": "el entregable de un proyecto, una línea de una orden de venta, o nada en particular. Desde un entregable o una orden, el producto, la cantidad y la fecha se completan solos.",
+          "see": "Desde un entregable o una orden, el producto, la cantidad y la fecha se completan solos."
+        },
+        {
+          "lead": "Revise la cantidad, el día en que se necesita y la planta,",
+          "rest": "y pulse Agregar la orden de producción. Empieza como borrador.",
+          "see": "La orden aparece en la lista como borrador."
+        },
+        {
+          "lead": "Pulse Planificar.",
+          "rest": "Crea una orden de trabajo para el producto y para cada subensamble que el inventario no cubre, reserva el inventario libre que necesita y calcula las fechas.",
+          "see": "Aparecen órdenes de trabajo para el producto y para cada subensamble que el inventario no cubre, con las fechas."
+        },
+        {
+          "lead": "Lea Sobre el plan.",
+          "rest": "Le dice si la orden terminará tarde o si faltan materiales.",
+          "see": "Sobre el plan dice si la orden terminará tarde o si faltan materiales."
+        },
+        {
+          "lead": "Pulse Liberar a la planta",
+          "rest": "cuando esté lista. Sus órdenes de trabajo aparecen en la planta.",
+          "see": "La orden aparece como liberada, y sus órdenes de trabajo aparecen en la planta."
+        }
+      ],
+      "tips": [
+        "Cambiar la cantidad, la fecha o la planta de una orden planificada la planifica de nuevo. Elija Planificar de nuevo en Acciones para tomar una lista de materiales o una ruta de producción más nuevas.",
+        "Elija Pedir lo que falta en Acciones para crear una requisición de compra en borrador con los materiales que faltan."
+      ],
+      "related": [
+        "check-a-delivery-date",
+        "schedule-the-work",
+        "do-the-work-on-the-floor"
+      ]
+    },
+    {
+      "slug": "check-a-delivery-date",
+      "title": "Compruebe si puede entregar para una fecha",
+      "summary": "Pregunte si una cantidad se puede producir para un día, sin guardar nada, y vea qué lo decide.",
+      "page": "/manufacturing/planning",
+      "steps": [
+        {
+          "lead": "Abra Planificación",
+          "rest": "y vaya a ¿Podemos entregar?",
+          "see": "Planificación se abre en ¿Podemos entregar?"
+        },
+        {
+          "lead": "Elija el producto,",
+          "rest": "la cantidad y el día, y la planta si quiere indicar una.",
+          "see": "El formulario muestra su producto, cantidad y día."
+        },
+        {
+          "lead": "Pulse Comprobar la fecha.",
+          "rest": "Obtiene un sí o un no, el día en que terminaría y el último día en que debe empezar el trabajo.",
+          "see": "La respuesta es sí o no, con el día en que terminaría y el último día en que debe empezar el trabajo."
+        },
+        {
+          "lead": "Lea los factores:",
+          "rest": "materiales, proveedores, capacidad, mantenimiento, personal y rutas de producción. Cada uno dice qué frena la fecha.",
+          "see": "Cada factor dice qué frena la fecha."
+        }
+      ],
+      "tips": [
+        "Faltantes lista lo que aún les falta a las órdenes de trabajo activas. Pulse Crear requisiciones para todo para pedirlo en borrador, o Crear una requisición en una sola línea.",
+        "Por fabricar lista los artículos que están en su punto de reorden o por debajo. Fabricar inicia una orden de producción para ellos.",
+        "Capacidad muestra el trabajo que espera en cada centro de trabajo, semana a semana, frente a lo que puede hacer."
+      ],
+      "related": [
+        "make-a-production-order"
+      ]
+    },
+    {
+      "slug": "schedule-the-work",
+      "title": "Programe el trabajo y muévalo en el tablero",
+      "summary": "Ubique cada operación en una máquina y en un horario, y mueva el trabajo arrastrándolo. Un cambio que rompe una regla se rechaza, con el motivo.",
+      "page": "/manufacturing/schedule",
+      "steps": [
+        {
+          "lead": "Pulse Ejecutar el programador",
+          "rest": "en Programación. Cada operación se ubica en una máquina y se le asignan personas, la más urgente primero. Probar el programador muestra el resultado sin guardarlo.",
+          "see": "Cada operación se ubica en una máquina y se le asignan personas. Probar el programador muestra el resultado sin guardarlo."
+        },
+        {
+          "lead": "Mire el Tablero",
+          "rest": "por máquina, centro de trabajo, persona, línea u orden, como línea de tiempo, calendario o kanban.",
+          "see": "El tablero muestra la vista que eligió."
+        },
+        {
+          "lead": "Arrastre una barra a otro horario",
+          "rest": "para moverla. Si no puede ir ahí, se le dice por qué, y puede elegir Moverla y planificar el resto alrededor.",
+          "see": "La barra se mueve. Si no puede ir ahí, aparece el motivo y se ofrece Moverla y planificar el resto alrededor."
+        },
+        {
+          "lead": "Abra Requiere atención",
+          "rest": "para ver lo que aún no está programado. Programar la orden la ubica.",
+          "see": "Se lista lo que aún no está programado."
+        },
+        {
+          "lead": "Abra Cuellos de botella",
+          "rest": "para ver qué centros de trabajo tienen más trabajo del que pueden hacer.",
+          "see": "Se listan los centros de trabajo con más trabajo del que pueden hacer."
+        }
+      ],
+      "tips": [
+        "Una operación movida se queda donde la puso la próxima vez que se ejecute el programador.",
+        "Escenarios responde a los “qué pasaría si”, como una máquina fuera de servicio o entregas atrasadas, sobre una copia del plan. Pulse Nuevo escenario.",
+        "Abra el mantenimiento de una máquina y sus averías quitan su tiempo de la programación."
+      ],
+      "related": [
+        "make-a-production-order",
+        "add-a-machine"
+      ]
+    },
+    {
+      "slug": "do-the-work-on-the-floor",
+      "title": "Inicie, reporte y complete una operación",
+      "summary": "Los operarios abren su trabajo, lo inician, reportan las unidades buenas y dañadas, y lo completan. Los materiales y los productos terminados se mueven en el inventario a medida que avanzan.",
+      "page": "/manufacturing/shop-floor/work",
+      "steps": [
+        {
+          "lead": "Abra Mi trabajo",
+          "rest": "para ver los trabajos que le asignaron, primero los que están en marcha. O escanee la etiqueta de una orden de trabajo.",
+          "see": "Sus trabajos aparecen en la lista, primero los que están en marcha."
+        },
+        {
+          "lead": "Abra la operación.",
+          "rest": "Verá las cantidades, los materiales, las instrucciones, las notas de seguridad, los planos y la máquina.",
+          "see": "La operación muestra sus cantidades, materiales, instrucciones, notas de seguridad, planos y máquina."
+        },
+        {
+          "lead": "Entregue los materiales",
+          "rest": "que se toman en este paso, si aún no se entregaron. Devuelva lo que no use; dé de baja lo que se dañó.",
+          "see": "Los materiales aparecen como entregados, devueltos o dados de baja."
+        },
+        {
+          "lead": "Pulse Iniciar.",
+          "rest": "La máquina aparece en marcha y empieza a contar su tiempo.",
+          "see": "La máquina aparece en marcha y empieza a contar su tiempo."
+        },
+        {
+          "lead": "Reporte las unidades buenas y dañadas",
+          "rest": "a medida que avanza, con un motivo para las dañadas. En la última operación, las unidades buenas se reciben en el inventario.",
+          "see": "Los conteos de unidades buenas y dañadas suben. En la última operación, las unidades buenas se reciben en el inventario."
+        },
+        {
+          "lead": "Pulse Completar",
+          "rest": "cuando termine. Si hizo menos de lo pedido, indique por qué.",
+          "see": "La operación aparece como completada. Si hizo menos de lo pedido, pregunta por qué."
+        }
+      ],
+      "after": "Cuando todas las operaciones están hechas, la orden de trabajo se completa, y la orden de producción la sigue cuando todas sus órdenes de trabajo están hechas.",
+      "tips": [
+        "Pulse Pausar cuando se detenga por un rato, y Reanudar para seguir.",
+        "Unirme a esta operación lo suma a un trabajo que ya está en marcha, para que se cuente su tiempo.",
+        "La pantalla sigue funcionando sin conexión y envía lo que hizo cuando vuelve a tener conexión."
+      ],
+      "related": [
+        "report-a-problem-on-the-floor",
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "report-a-problem-on-the-floor",
+      "title": "Reporte un paro o un defecto desde la planta",
+      "summary": "Indique qué detuvo el trabajo y por qué, para que la máquina y las cifras de tiempo de inactividad sean correctas, y ciérrelo cuando pase.",
+      "page": "/manufacturing/shop-floor/work",
+      "steps": [
+        {
+          "lead": "Pulse Reportar un problema",
+          "rest": "en la operación.",
+          "see": "Se abre el formulario del reporte."
+        },
+        {
+          "lead": "Elija qué pasa",
+          "rest": "y cuéntenos más si quiere. La operación se pausa y la máquina pasa al estado que indica el motivo.",
+          "see": "La operación se pausa y la máquina pasa al estado que indica el motivo."
+        },
+        {
+          "lead": "Pulse El problema terminó",
+          "rest": "cuando esté resuelto. La máquina queda disponible otra vez y los minutos cuentan como tiempo de inactividad.",
+          "see": "La máquina queda disponible otra vez, y los minutos cuentan como tiempo de inactividad."
+        },
+        {
+          "lead": "Pulse Reanudar",
+          "rest": "para seguir con la operación.",
+          "see": "La operación vuelve a marchar."
+        }
+      ],
+      "tips": [
+        "Pulse Reportar un defecto cuando haya una falla en lo que está fabricando. Puede generar un reporte de no conformidad.",
+        "Su organización lleva su propia lista de motivos de paros, pausas y merma en Planta, en Motivos."
+      ],
+      "related": [
+        "do-the-work-on-the-floor",
+        "deal-with-a-non-conformance"
+      ]
+    },
+    {
+      "slug": "inspect-what-you-make",
+      "title": "Configure una inspección y registre el resultado",
+      "summary": "Indique qué se revisa y cuánto de un lote, y registre cada medición. La inspección se aprueba o se reprueba según sus propias reglas.",
+      "page": "/manufacturing/quality",
+      "steps": [
+        {
+          "lead": "Abra Planes y pulse Nuevo plan.",
+          "rest": "Elija el artículo y el tipo: de recepción, en proceso o final.",
+          "see": "Se abre el formulario del plan con el artículo y el tipo."
+        },
+        {
+          "lead": "Defina cuánto se toma como muestra",
+          "rest": "(todas las unidades, un número fijo o una parte del lote) y cuántas unidades defectuosas se permiten.",
+          "see": "Aparecen el muestreo y los defectos permitidos."
+        },
+        {
+          "lead": "Pulse Agregar un control",
+          "rest": "por cada cosa que se mide o se aprueba. Marque un control como crítico si una sola falla debe reprobar el lote.",
+          "see": "Cada control aparece en la lista, y uno crítico aparece marcado."
+        },
+        {
+          "lead": "Abra la inspección",
+          "rest": "cuando se genere: completar una operación la genera, o pulse Inspeccionar en la recepción de mercancía.",
+          "see": "La inspección se abre con sus unidades por medir."
+        },
+        {
+          "lead": "Pulse Registrar el resultado",
+          "rest": "con una medición de cada control en cada unidad de la muestra. Se aprueba o se reprueba, con los motivos en palabras.",
+          "see": "Se aprueba o se reprueba, con los motivos en palabras."
+        }
+      ],
+      "after": "Mientras una inspección en proceso espera o fue reprobada, la operación siguiente no puede empezar. Mientras una final espera, los productos terminados no se reciben.",
+      "tips": [
+        "Dejar pasar (dispensar) permite que un lote siga sin aprobarse. El motivo queda registrado.",
+        "Trazabilidad muestra qué entró en un producto, o adónde fue un lote. Elija en qué sentido y pulse Rastrear."
+      ],
+      "related": [
+        "deal-with-a-non-conformance",
+        "release-held-output"
+      ]
+    },
+    {
+      "slug": "deal-with-a-non-conformance",
+      "title": "Atienda una inspección reprobada",
+      "summary": "Decida qué pasa con lo que no pasó, corríjalo y cierre el reporte cuando sus acciones estén verificadas.",
+      "page": "/manufacturing/quality",
+      "steps": [
+        {
+          "lead": "Abra el reporte",
+          "rest": "en Reportes. Una inspección reprobada abre uno; Crear un reporte abre uno a mano.",
+          "see": "Se abre el reporte."
+        },
+        {
+          "lead": "Pulse Decidir qué hacer:",
+          "rest": "aceptarlo como está, reprocesarlo o repararlo, mandar una cantidad a merma o devolverlo al proveedor.",
+          "see": "La decisión aparece en el reporte."
+        },
+        {
+          "lead": "Pulse Ya se corrigió: inspeccionar de nuevo",
+          "rest": "después del reproceso. Si aprueba, se libera lo retenido; si reprueba, el reporte se abre para una decisión nueva.",
+          "see": "Si aprueba, se libera lo retenido. Si reprueba, el reporte se abre para una decisión nueva."
+        },
+        {
+          "lead": "Pulse Agregar una acción",
+          "rest": "por cada cosa que evite que vuelva a pasar, con un responsable y una fecha de vencimiento.",
+          "see": "Cada acción aparece con su responsable y fecha de vencimiento."
+        },
+        {
+          "lead": "Verifique cada acción",
+          "rest": "cuando esté marcada como hecha. La verifica una persona distinta de la que la hizo.",
+          "see": "Cada acción aparece como verificada, por una persona distinta de la que la hizo."
+        },
+        {
+          "lead": "Pulse Cerrar el reporte.",
+          "rest": "Su configuración puede pedir primero una causa raíz.",
+          "see": "El reporte aparece como cerrado. Puede pedir primero una causa raíz."
+        }
+      ],
+      "tips": [
+        "Devolver al proveedor crea una devolución en borrador en Compras, y el lote sigue retenido."
+      ],
+      "related": [
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "release-held-output",
+      "title": "Libere los productos terminados que esperan a calidad",
+      "summary": "Cuando su configuración retiene la producción, libérela para la venta o recházela y mándela a merma, una parte o todo a la vez.",
+      "page": "/manufacturing/output-holds",
+      "before": [
+        "Esto solo aplica cuando la configuración de su planta indica que la producción espera la liberación de calidad."
+      ],
+      "steps": [
+        {
+          "lead": "Abra Producción pendiente de liberación.",
+          "rest": "Cada línea es lo que hizo una orden de trabajo y cuánto sigue esperando.",
+          "see": "Cada línea muestra lo que hizo una orden de trabajo y cuánto sigue esperando."
+        },
+        {
+          "lead": "Elija Liberar para venta",
+          "rest": "e indique cuántas. Las unidades pasan al inventario que puede vender, al costo que llevan.",
+          "see": "Las unidades pasan al inventario que puede vender, al costo que llevan."
+        },
+        {
+          "lead": "O elija Rechazar,",
+          "rest": "indique cuántas y por qué se rechazan, y pulse Rechazar y mandar a merma. Las unidades se mandan a merma a su costo.",
+          "see": "Las unidades se mandan a merma a su costo."
+        }
+      ],
+      "related": [
+        "inspect-what-you-make"
+      ]
+    },
+    {
+      "slug": "run-a-manufacturing-project",
+      "title": "Lleve un proyecto de manufactura",
+      "summary": "Planifique un trabajo grande con fases, entregables y tareas, consiga su aprobación y sígalo hasta cerrarlo.",
+      "page": "/manufacturing/projects",
+      "steps": [
+        {
+          "lead": "Pulse Nuevo proyecto",
+          "rest": "e indique su tipo, cliente, responsable, planta, fechas, prioridad y presupuesto.",
+          "see": "El proyecto se crea con su tipo, cliente, responsable, planta, fechas, prioridad y presupuesto."
+        },
+        {
+          "lead": "Abra Plan",
+          "rest": "y pulse Agregar las fases estándar, o Agregar una fase. Agregue hitos y entregables.",
+          "see": "Las fases, hitos y entregables aparecen en Plan."
+        },
+        {
+          "lead": "Abra Tareas y pulse Agregar tarea.",
+          "rest": "Indique sus fechas, esfuerzo, quién la hace y dónde. Agregue una subtarea para desglosarla; la tarea principal las suma.",
+          "see": "La tarea aparece con sus fechas, esfuerzo y responsable. Una tarea principal suma sus subtareas."
+        },
+        {
+          "lead": "Agregue dependencias",
+          "rest": "a una tarea, para que espere lo que viene antes.",
+          "see": "La tarea espera lo que viene antes."
+        },
+        {
+          "lead": "Pulse Enviar a aprobación.",
+          "rest": "Sin política de aprobación, se aprueba de inmediato. Lo que aún falta aparece bajo el encabezado.",
+          "see": "El proyecto aparece como aprobado, o espera. Lo que aún falta aparece bajo el encabezado."
+        },
+        {
+          "lead": "Cree órdenes de producción",
+          "rest": "desde sus entregables, y avance el proyecto a medida que va el trabajo: programado, en producción, revisión de calidad, completado y cerrado.",
+          "see": "El proyecto pasa por sus etapas a medida que va el trabajo."
+        }
+      ],
+      "after": "Después de la aprobación, el presupuesto, las fechas y la producción solo cambian mediante un cambio de proyecto aprobado.",
+      "tips": [
+        "Ruta crítica, en Acciones, muestra qué tareas retrasan la fecha final. ¿Qué efecto tiene? muestra el efecto de un retraso.",
+        "Cada proyecto es además un valor de la dimensión Proyecto de su libro mayor, así que sus costos se pueden leer en Finanzas."
+      ],
+      "related": [
+        "keep-track-of-project-risks",
+        "see-what-a-job-cost"
+      ]
+    },
+    {
+      "slug": "keep-track-of-project-risks",
+      "title": "Registre un riesgo del proyecto o pida un cambio de proyecto",
+      "summary": "Mantenga lo que podría salir mal a la vista de todos, y cambie el alcance, el costo o las fechas de un proyecto una vez aprobado.",
+      "page": "/manufacturing/risks",
+      "steps": [
+        {
+          "lead": "Abra la pestaña Riesgos del proyecto",
+          "rest": "y pulse Registrar uno. Indique su tipo, probabilidad e impacto del 1 al 5; la puntuación es el producto de los dos.",
+          "see": "El riesgo aparece con su puntuación, probabilidad por impacto."
+        },
+        {
+          "lead": "Avance su estado",
+          "rest": "desde el Registro de riesgos: Empezar a mitigar, Aceptarlo, Ocurrió o Cerrar.",
+          "see": "El riesgo muestra su nuevo estado."
+        },
+        {
+          "lead": "Abra la pestaña Cambios del proyecto",
+          "rest": "y pulse Pedir un cambio. Indique qué mueve: la fecha, el presupuesto o la cantidad de un entregable.",
+          "see": "Se abre la solicitud de cambio."
+        },
+        {
+          "lead": "Pulse Enviar para decisión.",
+          "rest": "Cuando esté aprobado, pulse Aplicar al proyecto. La versión del proyecto sube y se conserva la anterior.",
+          "see": "El cambio espera una decisión. Una vez aprobado, la versión del proyecto sube y se conserva la anterior."
+        }
+      ],
+      "tips": [
+        "El nivel de riesgo del proyecto es el de su peor riesgo, problema o dependencia activos.",
+        "Cambios de proyecto lista todos los cambios de sus proyectos y en qué punto está cada uno."
+      ],
+      "related": [
+        "run-a-manufacturing-project"
+      ]
+    },
+    {
+      "slug": "see-what-a-job-cost",
+      "title": "Vea cuánto costó un trabajo y cuánto ganó",
+      "summary": "Lea el costo de una orden de trabajo según lo que realmente pasó, compárelo con lo que debió costar y vea la utilidad por proyecto, producto o cliente.",
+      "page": "/manufacturing/costing",
+      "steps": [
+        {
+          "lead": "Abra la pestaña Costo de una orden de trabajo.",
+          "rest": "Los materiales, la mano de obra, el tiempo de máquina, los gastos indirectos y el trabajo enviado fuera se comparan con lo que debieron costar.",
+          "see": "Los materiales, la mano de obra, el tiempo de máquina, los gastos indirectos y el trabajo enviado fuera se comparan con lo que debieron costar."
+        },
+        {
+          "lead": "Pulse Aplicar ahora mano de obra y tiempo de máquina",
+          "rest": "si quiere poner el costo al día antes de que ocurra solo.",
+          "see": "El costo se pone al día de inmediato."
+        },
+        {
+          "lead": "Pulse Registrar un costo",
+          "rest": "en Costos registrados, en Costo y utilidad, para energía, mantenimiento, reproceso y otros costos de una orden de trabajo, una orden o un proyecto.",
+          "see": "El costo aparece en la orden de trabajo, la orden o el proyecto."
+        },
+        {
+          "lead": "Abra Variaciones",
+          "rest": "para las órdenes de trabajo terminadas en un periodo, y Proyectos para el presupuesto, el costo comprometido, el real y el pronosticado de cada proyecto.",
+          "see": "Aparecen las órdenes de trabajo terminadas en el periodo, cada una frente a su estándar."
+        },
+        {
+          "lead": "Abra Utilidad",
+          "rest": "y elija cómo agruparla: por proyecto, producto, cliente, orden, departamento o planta.",
+          "see": "La utilidad aparece agrupada como la eligió."
+        }
+      ],
+      "tips": [
+        "La producción en proceso se lleva en la contabilidad a medida que avanza el trabajo, y se salda cuando se reciben los productos.",
+        "En un proyecto, Fijar el presupuesto por tipo establece un presupuesto para cada tipo de costo."
+      ],
+      "related": [
+        "run-a-manufacturing-project"
+      ]
+    }
+  ]
+}

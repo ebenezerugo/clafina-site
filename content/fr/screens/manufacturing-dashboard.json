@@ -1,0 +1,49 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Le tableau de bord de production d'une usine alimentaire : TRS et ses trois composantes, débit, rebut, ce qui est bloqué et où le temps a été perdu.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Usine d'Ikeja" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher ordres, produits, machines…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord", "active": true }, { "label": "Boîte de réception", "badge": "6" }] },
+    { "label": "Fabrication", "items": [{ "label": "Ordres de fabrication" }, { "label": "Ordres de travail" }, { "label": "Matières" }, { "label": "Planification" }, { "label": "Atelier" }, { "label": "Machines" }, { "label": "Qualité" }] }
+  ],
+  "title": "Tableau de bord de production",
+  "subtitle": "Comment tourne la production : usage des lignes, ce qui est en retard et ce qui manque. 30 derniers jours, comparés aux 30 précédents.",
+  "actions": [{ "label": "Nouvel ordre de fabrication", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "clock", "label": "Disponibilité", "value": "91%", "change": { "tone": "good", "text": "2 pts de mieux", "dir": "up" }, "note": "Temps de marche ÷ (marche + arrêts non planifiés)" },
+      { "icon": "chart", "label": "Performance", "value": "92%", "change": { "tone": "good", "text": "1 pt de mieux", "dir": "up" }, "note": "Minutes standard produites ÷ temps de marche" },
+      { "icon": "check", "label": "Taux de conformité", "value": "98%", "change": { "tone": "good", "text": "0,4 pt de mieux", "dir": "up" }, "note": "Bonnes unités ÷ (bonnes + rebut)" },
+      { "icon": "up", "label": "TRS", "value": "82%", "change": { "tone": "good", "text": "3 pts de mieux", "dir": "up" }, "note": "91% × 92% × 98%" }
+    ] },
+    { "type": "stats", "items": [
+      { "icon": "box", "label": "Débit", "value": "18 420 bonnes", "change": { "tone": "good", "text": "8 % de plus", "dir": "up" } },
+      { "icon": "down", "label": "Taux de rebut", "value": "2.0%", "change": { "tone": "good", "text": "0,4 point de moins", "dir": "down" }, "note": "380 rebutées ÷ 18 800 produites" },
+      { "icon": "alert", "label": "Ordres hors délai", "value": "3", "change": { "tone": "bad", "text": "En retard" }, "note": "Sur 12 ordres en cours" },
+      { "icon": "table", "label": "Machines hors service", "value": "2", "note": "1 en panne, 1 en maintenance" }
+    ] },
+    { "type": "row", "widths": "3fr 2fr", "blocks": [
+      { "type": "attention", "title": "Où la production est bloquée en ce moment", "items": [
+        { "tone": "bad", "icon": "alert", "title": "La remplisseuse FL-01 est tombée en panne à 07:40", "body": "L'huile d'arachide 1 L sur la ligne de remplissage 1 est à l'arrêt. WO-2026-0148 l'attend, et PRO-2026-0061 pourrait finir un jour après le 23 oct.", "action": "Ouvrir la machine" },
+        { "tone": "warn", "icon": "box", "title": "3 ordres de fabrication manquent de matières", "body": "Le concentré de tomate demande 3 000 boîtes métalliques ; aucune en stock, aucune commandée.", "action": "Voir ce qui manque" },
+        { "tone": "warn", "icon": "clock", "title": "PRO-2026-0058 Mélange de piment 200 g a 3 jours de retard", "body": "Prévu le 16 oct. La fin est maintenant attendue le 20 oct.", "action": "Ouvrir l'ordre" }
+      ] },
+      { "type": "table", "title": "Où le temps a été perdu : 25,5 h d'arrêt, dont 18,5 h non planifiées", "columns": [{ "label": "Cause" }, { "label": "Heures", "numeric": true }, { "label": "Type" }], "rows": [
+        ["Pannes", "11 h", { "pill": "bad", "text": "Non planifié" }],
+        ["Changements de produit", "7 h", { "pill": "neutral", "text": "Planifié" }],
+        ["Attente de matière", "5 h", { "pill": "bad", "text": "Non planifié" }],
+        ["Pas d'opérateur", "2,5 h", { "pill": "bad", "text": "Non planifié" }]
+      ] }
+    ] },
+    { "type": "kv", "title": "Dans l'atelier", "items": [
+      { "label": "Ordres en cours", "value": "12, pas encore terminés" },
+      { "label": "Ordres de travail en cours", "value": "7" },
+      { "label": "Lancés, aucun opérateur n'a commencé", "value": "4" }
+    ] }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Les matières dont la production a besoin, ce qui est réservé pour chaque ordre, ce qui manque et ce qui est fait pour y remédier.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "RF", "name": "Riverbend Foods", "place": "Usine principale" },
+  "goTo": "Aller à la page…",
+  "search": "Rechercher ordres, produits, machines…",
+  "nav": [
+    { "items": [{ "label": "Tableau de bord" }, { "label": "Boîte de réception", "badge": "6" }] },
+    { "label": "Fabrication", "items": [{ "label": "Ordres de fabrication" }, { "label": "Ordres de travail" }, { "label": "Matières", "active": true }, { "label": "Planification" }, { "label": "Atelier" }, { "label": "Qualité" }] }
+  ],
+  "title": "Matières",
+  "subtitle": "Si la production a ce qu'il lui faut, et ce qui est en route.",
+  "actions": [{ "label": "Nouvelle demande d'achat", "primary": true, "icon": "plus" }],
+  "blocks": [
+    { "type": "stats", "items": [
+      { "icon": "alert", "label": "Ordres en manque", "value": "3", "change": { "tone": "bad", "text": "5 ordres de travail touchés" } },
+      { "icon": "clock", "label": "Demandes en attente", "value": "4", "note": "La plus ancienne : 3 jours" },
+      { "icon": "cart", "label": "En route", "value": { "money": 6800000 }, "note": "7 bons de commande" },
+      { "icon": "down", "label": "Livraisons en retard", "value": "2", "change": { "tone": "warn", "text": "2 fournisseurs" } }
+    ] },
+    { "type": "table", "title": "Ce qui manque. Réservé est mis de côté pour un ordre de fabrication ; manquant est le besoin moins le réservé.", "columns": [{ "label": "Matière" }, { "label": "Besoin", "numeric": true }, { "label": "Réservé", "numeric": true }, { "label": "Manquant", "numeric": true }, { "label": "Pour le" }, { "label": "Action en cours" }], "rows": [
+      ["Boîte métallique 400 g, vernie", "3,000", "0", "3,000", "30 oct.", { "pill": "bad", "text": "Rien de commandé" }],
+      ["Bouteille PET 1 L, transparente", "2,400", "1,900", "500", "23 oct.", { "pill": "info", "text": "PO-2026-0418, prévu le 21 oct." }],
+      ["Piment séché, moulu", "1 100 kg", "700 kg", "400 kg", "26 oct.", { "pill": "warn", "text": "PR-2026-0204 à approuver" }],
+      ["Bouchon 38 mm, blanc", "5,000", "4,200", "800", "26 oct.", { "pill": "bad", "text": "2 jours de retard" }],
+      ["Carton, 12 × 1 L", "200", "120", "80", "28 oct.", { "pill": "info", "text": "PO-2026-0421, prévu le 24 oct." }]
+    ] },
+    { "type": "kv", "title": "Fournisseurs selon la livraison : à la date promise ou avant, 90 derniers jours", "items": [
+      { "label": "Clearline Plastics", "value": { "pill": "bad", "text": "62 %, en retard deux fois" } },
+      { "label": "Tincraft Cans", "value": "78%" },
+      { "label": "Boxwell Packaging", "value": "94%" },
+      { "label": "Spice Road Traders", "value": "97%" }
+    ] }
+  ]
+}

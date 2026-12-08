@@ -1,0 +1,44 @@
+{
+  "spec": 1,
+  "illustrative": true,
+  "label": "Un conteo de inventario de fin de mes en curso en la tienda principal, con las diferencias halladas hasta ahora y lo que contabilizará la aprobación del conteo.",
+  "currency": "NGN",
+  "frame": "app",
+  "org": { "initials": "BH", "name": "Bright Harbour Traders", "place": "Tienda principal" },
+  "goTo": "Ir a página…",
+  "search": "Buscar productos, ubicaciones, conteos…",
+  "nav": [
+    { "items": [{ "label": "Panel" }, { "label": "Bandeja de entrada", "badge": "9" }] },
+    { "label": "Existencias", "items": [{ "label": "Inventario" }, { "label": "Transferencias" }, { "label": "Puntos de reorden", "badge": "6" }, { "label": "Conteos", "active": true }, { "label": "Productos" }, { "label": "Unidades de medida" }] }
+  ],
+  "title": "Conteo de fin de mes",
+  "subtitle": "Tienda principal · todo contado · iniciado hoy 08:10 por Tobi",
+  "actions": [{ "label": "Cancelar conteo" }, { "label": "Guardar 3 conteos" }, { "label": "Aprobar", "primary": true, "icon": "check" }],
+  "blocks": [
+    { "type": "progress", "label": "212 de 340 artículos contados", "value": 62, "note": "Faltan unos 40 minutos a este ritmo" },
+    { "type": "stats", "items": [
+      { "icon": "down", "label": "Faltante", "value": { "money": -186400 }, "change": { "tone": "bad", "text": "5 artículos" } },
+      { "icon": "up", "label": "Sobrante", "value": { "money": 21600 }, "change": { "tone": "good", "text": "1 artículo" } },
+      { "icon": "clock", "label": "Sin guardar", "value": "3 conteos" }
+    ] },
+    { "type": "row", "widths": "2fr 1fr", "blocks": [
+      { "type": "table", "title": "Conteo ciego: quienes cuentan no ven lo esperado", "columns": [{ "label": "Artículo" }, { "label": "Código" }, { "label": "Contado", "numeric": true }, { "label": "Diferencia" }], "rows": [
+        ["Leche en polvo 400 g", "MILK-400-CTN", "38", { "pill": "good", "text": "Coincide" }],
+        ["Fideos instantáneos 70 g", "NOOD-70-CTN", "61", { "pill": "bad", "text": "−14 · −₦137,200" }],
+        ["Azúcar granulada 50 kg", "SUG-50-BAG", "22", { "pill": "good", "text": "Coincide" }],
+        ["Sémola 1 kg", "SEM-1KG-CTN", "18", { "pill": "neutral", "text": "Sin guardar" }],
+        ["Aceite vegetal 5 L", "OIL-5L-CTN", "15", { "pill": "info", "text": "+1 · +₦21,600" }],
+        ["Jabón de baño 150 g", "SOAP-150-CTN", "Aún no", { "pill": "neutral", "text": "Sin contar" }]
+      ] },
+      { "type": "kv", "title": "Qué hará la aprobación", "items": [
+        { "label": "Ajustes", "value": "6, uno por cada línea que difiere" },
+        { "label": "Sin contar", "value": "128 artículos, no se tocan" },
+        { "label": "Efecto neto en el valor", "value": { "money": -164800 } },
+        { "label": "Más de ₦100,000", "value": { "pill": "warn", "text": "1, pasa a un aprobador" } }
+      ] }
+    ] },
+    { "type": "attention", "title": "Antes de aprobar", "items": [
+      { "tone": "info", "icon": "check", "title": "Guarde primero sus conteos", "body": "La aprobación usa lo que está guardado. El libro mayor solo agrega líneas, así que un conteo aprobado se corrige con otro movimiento, nunca editándolo.", "action": "Guardar 3 conteos" }
+    ] }
+  ]
+}

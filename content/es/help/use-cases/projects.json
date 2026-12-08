@@ -1,0 +1,142 @@
+{
+  "kind": "help-use-cases",
+  "module": "projects",
+  "sources": [
+    "content/en/help/guides/projects.json (start a project, approve timesheets, bill a project)",
+    "commerce-api/documentation/PROJECTS.md, as named by that guide",
+    "commerce-web src/app/features/projects/presentation/pages/projects-overview.component.ts and projects-settings.component.ts (overview headings: needs your attention, hours used against the plan, billable utilisation; settings hold the cost an hour and bill rate)",
+    "No country rule is stated."
+  ],
+  "story": {
+    "question": "¿Por qué llevar el trabajo como proyectos?",
+    "title": "El trabajo que se vende por horas o por encargo necesita un presupuesto, un equipo y una forma de facturarse",
+    "rule": "Si vende el tiempo de las personas, solo gana lo que pueda demostrar que se trabajó y se acordó, y pierde dinero sin notarlo cuando las horas se pasan del presupuesto.",
+    "why": "Un proyecto reúne un trabajo para un cliente: el equipo, las tareas en un tablero, un presupuesto en horas y en dinero, y cómo se factura. Los integrantes del equipo registran sus horas en hojas de horas, un aprobador las revisa, y las horas aprobadas se convierten en una factura. Usted ve lo que gana y lo que cuesta cada proyecto mientras avanza.",
+    "steps": [
+      "Defina lo que cuesta cada persona y lo que se factura por hora en Configuración de proyectos.",
+      "Cree el proyecto con su cliente, sus fechas, su presupuesto y su forma de facturar, y luego agregue el equipo, los hitos y las tareas.",
+      "El equipo registra sus horas cada semana y envía su hoja de horas, y un aprobador la aprueba o la devuelve.",
+      "Las horas facturables aprobadas se convierten en un borrador de factura, así que se facturan una sola vez.",
+      "Usted vigila las horas usadas frente al plan y lo que está pendiente de facturar."
+    ],
+    "forYou": {
+      "any": "{name} sabe si cada proyecto va dentro del presupuesto antes de que termine, y factura las horas que se le debían.",
+      "services": "Siga las horas de los consultores frente al presupuesto de cada cliente, y facture cada mes o por hitos.",
+      "construction": "Trate cada obra como un proyecto con hitos que el cliente acepta, y facture por etapas.",
+      "manufacturing": "Lleve trabajos únicos, como un pedido a medida o una instalación, y costee las horas que se invirtieron en ellos.",
+      "events": "Planifique cada evento como un proyecto con tareas y un equipo, y facture al cliente un depósito y luego el saldo.",
+      "education": "Lleve un programa financiado o la construcción de una escuela como un proyecto con su propio presupuesto e hitos.",
+      "property": "Lleve la remodelación de un edificio como un proyecto con tareas, un presupuesto y un equipo de contratistas."
+    },
+    "scenarios": [
+      { "for": "any", "text": "Revise qué proyectos requieren su atención y cuáles han usado la mayor parte de sus horas.", "example": "Cualquier negocio · Lagos" },
+      { "for": "any", "text": "Guarde como plantilla un proyecto que repite y empiece el siguiente a partir de ella.", "example": "Agencia · Nairobi" },
+      { "for": "services", "text": "Facture cada mes a un cliente con las horas aprobadas de tres consultores.", "example": "Consultora · Accra" },
+      { "for": "construction", "text": "Facture a un cliente en cada hito cuando lo acepte, por cada piso terminado.", "example": "Contratista · Abuja" },
+      { "for": "events", "text": "Planifique una conferencia como un proyecto, con tareas para la sede, el servicio de comida y los ponentes, y facture primero un depósito.", "example": "Empresa de eventos · Kigali" },
+      { "for": "manufacturing", "text": "Lleve un trabajo de instalación como un proyecto y vea su costo frente al valor del contrato.", "example": "Instalador solar · Johannesburg" }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/projects",
+      "question": "¿Qué muestra el resumen?",
+      "title": "Vea qué proyectos lo necesitan antes de que salgan mal",
+      "why": "Un dueño con muchos proyectos no puede abrir cada uno. El resumen reúne lo que requiere su atención, las horas usadas frente al plan y qué parte del tiempo del equipo es facturable, para que sepa dónde mirar primero.",
+      "steps": [
+        "Abra el resumen. Requiere su atención lista los proyectos con algo pendiente.",
+        "Horas usadas frente al plan muestra cuánto del tiempo presupuestado ya se gastó.",
+        "Utilización facturable muestra qué parte del tiempo del equipo es facturable.",
+        "Abra Todos los proyectos para ir al proyecto mismo."
+      ],
+      "forYou": {
+        "any": "{name} ve todos los proyectos a la vez, y va directo al que se está atrasando.",
+        "services": "Revise si el tiempo de los consultores se está facturando, o se pierde en trabajo que nadie paga.",
+        "construction": "Detecte la obra que ha usado la mayor parte de sus horas antes de llegar a la mitad del trabajo."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Empiece el lunes abriendo los proyectos que requieren su atención.", "example": "Cualquier negocio · Lagos" },
+        { "for": "any", "text": "Mire la utilización facturable para ver si el equipo está ocupado en trabajo pagado.", "example": "Agencia · Nairobi" },
+        { "for": "services", "text": "Note un proyecto de un cliente que ya usó la mayor parte de sus horas y hable con el cliente sobre un alcance adicional.", "example": "Consultora · Accra" },
+        { "for": "construction", "text": "Vea qué obras han gastado sus horas por delante del plan.", "example": "Contratista · Port Harcourt" }
+      ]
+    },
+    {
+      "page": "/projects/all",
+      "question": "¿Cómo preparo un proyecto?",
+      "title": "Un proyecto empieza con el cliente, el presupuesto y cómo se facturará",
+      "rule": "Acuerde cómo le van a pagar antes de empezar el trabajo: un precio fijo, tiempo y materiales, hitos, o sin facturar.",
+      "why": "Un proyecto escrito desde el principio, con su presupuesto en horas y en dinero, su valor de contrato y su tarifa de facturación habitual, le dice el margen si se mantiene dentro del presupuesto. No se comparte nada hasta que lo pase a planificación, y el equipo puede registrar horas solo cuando usted inicia el trabajo.",
+      "steps": [
+        "Pulse Nuevo proyecto y póngale un nombre, un tipo, el cliente y un gerente de proyecto. Puede partir de una plantilla.",
+        "Defina las fechas y la prioridad, y elija cómo se factura.",
+        "Ingrese el presupuesto en horas y en dinero, el valor del contrato y la tarifa de facturación habitual por hora.",
+        "Agregue el equipo y los hitos, y luego las tareas con sus estimaciones y quién las tiene.",
+        "Pulse Iniciar el trabajo. Más adelante completa el proyecto y lo cierra. Ponerlo en pausa o cancelarlo pide un motivo."
+      ],
+      "forYou": {
+        "any": "{name} ve el margen de un proyecto antes de que empiece, y puede facturarlo desde su pestaña Facturación.",
+        "services": "Elija tiempo y materiales para asesorías abiertas, y precio fijo para un entregable claro.",
+        "construction": "Elija hitos, para que cada etapa se facture cuando el cliente la acepte.",
+        "events": "Parta de una plantilla del tipo de evento que más realiza.",
+        "manufacturing": "Use un precio fijo para un trabajo a medida y siga las horas frente a él."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Guarde un proyecto como plantilla después de que salga bien, y empiece el siguiente a partir de ella.", "example": "Cualquier negocio · Lagos" },
+        { "for": "any", "text": "Ponga un proyecto en pausa con un motivo cuando un cliente detiene el trabajo.", "example": "Agencia · Accra" },
+        { "for": "services", "text": "Prepare un proyecto de asesoría de seis meses en tiempo y materiales a una tarifa por hora acordada.", "example": "Consultora · Nairobi" },
+        { "for": "construction", "text": "Cree un proyecto con un hito por cada piso, que se facture cuando el cliente lo acepte.", "example": "Contratista · Abuja" },
+        { "for": "events", "text": "Inicie un proyecto de boda a partir de una plantilla, con tareas para la sede, la comida y la decoración.", "example": "Organizadora de eventos · Lekki" }
+      ]
+    },
+    {
+      "page": "/projects/approvals",
+      "question": "¿Por qué aprobar las hojas de horas?",
+      "title": "Las horas solo se facturan y se costean cuando alguien más las ha revisado",
+      "rule": "Nadie debería aprobar su propia semana. Un segundo par de ojos mantiene honestas tanto la factura del cliente como sus costos.",
+      "why": "Cada persona llena su semana y la envía. El aprobador ve las horas por día y lo que es facturable, y luego la aprueba o la devuelve con lo que hay que corregir. Aprobar costea las horas a la tarifa de cada persona y deja las facturables listas para facturar.",
+      "steps": [
+        "Cada persona llena su hoja de horas y pulsa Enviar la semana. Queda bloqueada hasta que se resuelva.",
+        "El aprobador abre Aprobar horas y elige una semana a la izquierda.",
+        "Lee las horas por día y lo que es facturable.",
+        "Pulsa Aprobar esta semana, o indica qué corregir y pulsa Devolver.",
+        "Las horas facturables aprobadas quedan listas para facturar. Una semana aprobada que todavía no se factura se puede reabrir, con un motivo."
+      ],
+      "forYou": {
+        "any": "{name} factura solo las horas que alguien ha revisado, y sabe cuánto costó cada hora.",
+        "services": "Apruebe las semanas de los consultores antes de la factura de fin de mes, para que el cliente vea solo horas revisadas.",
+        "construction": "Apruebe las horas de las cuadrillas de obra por proyecto, para que el costo de mano de obra caiga en el trabajo correcto.",
+        "manufacturing": "Apruebe las horas dedicadas a trabajos a medida, para que cada uno se costee con justicia."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Devuelva una semana con una nota, porque las horas se cargaron al proyecto equivocado.", "example": "Cualquier negocio · Lagos" },
+        { "for": "any", "text": "Apruebe todas las semanas el lunes por la mañana para que la facturación esté lista al mediodía.", "example": "Agencia · Nairobi" },
+        { "for": "services", "text": "Apruebe la semana de un consultor antes de que salga la factura de fin de mes.", "example": "Consultora · Johannesburg" },
+        { "for": "construction", "text": "Revise la semana de un supervisor de obra y apruebe las horas frente al trabajo.", "example": "Contratista · Port Harcourt" }
+      ]
+    },
+    {
+      "page": "/projects/settings",
+      "question": "¿Qué deciden los ajustes de proyectos?",
+      "title": "Defina las reglas y las tarifas una vez, y todos los proyectos las siguen",
+      "why": "Sin tarifas acordadas, las horas no se pueden costear ni facturar. Configuración de proyectos guarda sus reglas y su tarifario: lo que cuesta cada persona por hora y lo que se le factura por hora. Las reglas deciden qué necesita un proyecto antes de cada paso, por ejemplo un gerente antes de planificar, o todas las tareas hechas antes de completarlo.",
+      "steps": [
+        "Defina el costo por hora de cada persona, que es lo que le cuesta su tiempo.",
+        "Defina la tarifa de facturación de cada persona, que es lo que el cliente paga por hora.",
+        "Elija las reglas que un proyecto debe cumplir antes de avanzar.",
+        "Los proyectos nuevos las siguen. Un proyecto puede conservar su propia tarifa de facturación habitual."
+      ],
+      "forYou": {
+        "any": "{name} costea cada hora de la misma manera en todos los proyectos, así que los márgenes se pueden comparar.",
+        "services": "Dé tarifas de facturación distintas al personal sénior y al júnior, para poder contrastar un precio fijo con los costos reales.",
+        "construction": "Defina tarifas para cuadrillas y supervisores, para que la mano de obra se costee a cada trabajo."
+      },
+      "scenarios": [
+        { "for": "any", "text": "Suba la tarifa de facturación de una persona desde el nuevo trimestre y deje los registros anteriores como estaban.", "example": "Cualquier negocio · Lagos" },
+        { "for": "any", "text": "Exija un gerente de proyecto antes de que cualquier proyecto pueda pasar a planificación.", "example": "Agencia · Accra" },
+        { "for": "services", "text": "Defina tres tarifas de facturación: socio, gerente y asociado.", "example": "Consultora · Nairobi" },
+        { "for": "construction", "text": "Defina un costo por hora para cada oficio, para que cada obra muestre su costo de mano de obra.", "example": "Contratista · Abuja" }
+      ]
+    }
+  ]
+}
