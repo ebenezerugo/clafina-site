@@ -1,12 +1,11 @@
 import { visible } from '@/lib/visible';
-import { ClaimText } from './ui';
 
-type Para = string | { text: string; claim?: string; prelaunch?: string };
+type Para = string | { text: string; prelaunch?: string };
 
 const shown = (p: Para) => (typeof p === 'string' ? true : visible(p));
-const Text = ({ p }: { p: Para }) => (typeof p === 'string' ? <>{p}</> : <ClaimText text={p.text} claim={p.claim} />);
+const Text = ({ p }: { p: Para }) => (typeof p === 'string' ? <>{p}</> : <>{p.text}</>);
 
-/** Long-form paragraphs and an optional list: a switched claim or pre-launch item drops out cleanly. */
+/** Long-form paragraphs and an optional list: a pre-launch item drops out cleanly. */
 export function Paragraphs({ paragraphs, list }: { paragraphs: Para[]; list?: Para[] }) {
   const items = (list ?? []).filter(shown);
   return (

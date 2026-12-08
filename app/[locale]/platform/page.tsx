@@ -14,7 +14,7 @@ import { SalesHome } from '@/screens/SalesHome';
 import { ShopPhone } from '@/screens/ShopPhone';
 import { TillSell } from '@/screens/TillSell';
 import { OneRecordDiagram } from '@/components/sections/OneRecordDiagram';
-import { ClaimText, CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
+import { CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string }> };
 const localeOf = async (p: Props['params']): Promise<Locale> => { const { locale } = await p; return isLocale(locale) ? locale : 'en'; };
@@ -85,7 +85,7 @@ export default async function Platform({ params }: Props) {
           {c.security.items.map((item) => (
             <li key={item.text} className="flex gap-3 border-t border-line pt-4">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" className="mt-1 shrink-0 text-good"><path d="M20 6 9 17l-5-5" /></svg>
-              <ClaimText text={item.text} claim={item.claim} />
+              <>{item.text}</>
             </li>
           ))}
         </ul>

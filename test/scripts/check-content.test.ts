@@ -12,10 +12,6 @@ describe('checkContent', () => {
   it('catches exclamation marks', () => {
     expect(problems).toContain('en/bad.json hero.lede has an exclamation mark');
   });
-  it('catches figures and compliance words outside a claim switch', () => {
-    expect(problems).toContain('en/bad.json features[0].text says "99.9%" outside a claim');
-    expect(problems.some((p) => p.includes('features[1]'))).toBe(false);
-  });
   it('requires a labelled illustrative business on every story', () => {
     expect(problems).toContain('en/story.json has no labelled illustrative business');
   });
@@ -39,11 +35,8 @@ describe('checkContent', () => {
   });
 });
 
-describe('claim and pre-launch names', () => {
+describe('pre-launch names', () => {
   const problems = checkContent('test/fixtures/content-claims', 'preview');
-  it('rejects a misspelt claim switch', () => {
-    expect(problems).toContain('en/page.json items[0] names unknown claim switch "claims.uptme"');
-  });
   it('rejects an unknown pre-launch area', () => {
     expect(problems).toContain('en/page.json items[1] names unknown pre-launch area "industry-nope"');
   });

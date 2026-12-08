@@ -7,7 +7,7 @@ import { WhatsNewContent } from '@/content/pages';
 import { localePath } from '@/lib/paths';
 import { enabledLocales, pageLocale, pageMetadata } from '@/lib/simple-page';
 import { visible } from '@/lib/visible';
-import { ClaimText, Eyebrow, HeroAura } from '@/components/sections/ui';
+import { Eyebrow, HeroAura } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string }> };
 export const generateStaticParams = enabledLocales;
@@ -42,7 +42,7 @@ export default async function WhatsNewPage({ params }: Props) {
             <li key={`${e.date}-${e.title}`} data-prelaunch={e.prelaunch} className="border-s-2 border-line ps-6 pb-10">
               <time dateTime={e.date} className="text-sm font-semibold text-muted">{date(e.date)}</time>
               <h2 className="mt-1 text-xl font-bold">{e.title}</h2>
-              <p className="mt-2"><ClaimText text={e.body} claim={e.claim} /></p>
+              <p className="mt-2"><>{e.body}</></p>
               {href && <a href={href} className="mt-2 inline-block font-semibold hover:underline" aria-label={`${c.readMore}: ${t(`routes.${e.route}` as never)}`}>{c.readMore}</a>}
             </li>
           );

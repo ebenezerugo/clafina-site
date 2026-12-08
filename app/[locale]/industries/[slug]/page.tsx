@@ -16,7 +16,7 @@ import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { visible } from '@/lib/visible';
 import { Screen, isPhoneScreen } from '@/screens/Screen';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
+import { CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -145,7 +145,7 @@ export default async function IndustryPage({ params }: Props) {
 
       <Section id="switches" title={c.switchesTitle} tone="surface">
         <ul className="grid gap-3 md:grid-cols-2">
-          {c.switchesOn.filter(visible).map((item) => <li key={item.text} data-prelaunch={item.prelaunch} className="flex gap-3 border-t border-line pt-3"><Tick /><ClaimText text={item.text} claim={item.claim} /></li>)}
+          {c.switchesOn.filter(visible).map((item) => <li key={item.text} data-prelaunch={item.prelaunch} className="flex gap-3 border-t border-line pt-3"><Tick /><>{item.text}</></li>)}
         </ul>
       </Section>
 

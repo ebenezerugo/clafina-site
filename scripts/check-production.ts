@@ -1,9 +1,8 @@
-import { productionProblems } from '../src/config/switches';
 import { LOCALES, reviewedProblems } from '../src/config/locales';
 import { settingsProblems } from '../src/config/site';
 import { legalDrafts } from '../src/lib/docs';
 
-const problems = [...productionProblems(), ...reviewedProblems(LOCALES), ...settingsProblems(), ...legalDrafts()];
+const problems = [...reviewedProblems(LOCALES), ...settingsProblems(), ...legalDrafts()];
 if (problems.length) {
   console.error('Production build blocked. Fix these in src/config/switches.ts, src/config/locales.ts, src/config/site.ts and the legal pages:');
   for (const p of problems) console.error(`  - ${p}`);

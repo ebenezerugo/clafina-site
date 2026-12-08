@@ -31,11 +31,6 @@ test('module links open pages that exist, and the rest are plain text', async ({
   }
 });
 
-test('switched claims show in preview', async ({ page }) => {
-  await page.goto('/en/');
-  await expect(page.locator('#trust [data-claim="claims.uptime"]')).toBeVisible();
-});
-
 test('the home page fits a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en/');

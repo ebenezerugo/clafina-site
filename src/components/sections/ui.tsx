@@ -35,11 +35,6 @@ export function Section({ id, eyebrow, title, intro, children, tone = 'page', al
   );
 }
 
-/** A sentence that makes a switched claim: shown only while its switch is on. */
-export function ClaimText({ text, claim }: { text: string; claim?: string }) {
-  if (claim && !isOn(claim as SwitchKey)) return null;
-  return <span data-claim={claim}>{text}</span>;
-}
 
 const PRIMARY = 'group inline-flex min-h-12 items-center gap-2 rounded-control bg-primary px-6 font-semibold text-on-primary shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--c-primary)_70%,transparent)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-[0_12px_28px_-8px_color-mix(in_srgb,var(--c-primary)_80%,transparent)]';
 const SECONDARY = 'inline-flex min-h-12 items-center rounded-control border border-line bg-raised px-6 font-semibold shadow-sm transition-colors hover:border-ink/30 hover:bg-surface';
