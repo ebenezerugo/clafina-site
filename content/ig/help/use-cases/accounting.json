@@ -1,0 +1,539 @@
+{
+  "kind": "help-use-cases",
+  "module": "accounting",
+  "sources": [
+    "content/en/help/guides/accounting.json (journals, notes, closing, reports, VAT return note)",
+    "commerce-web src/app/features/finance/presentation/books.component.ts, dimensions.component.ts, currencies.component.ts; tax/presentation (tabs: presets, rules, filing calendar, withholding certificates); intercompany.component.ts; consolidation.models.ts (full, proportional, equity)"
+  ],
+  "story": {
+    "question": "Gịnị mere ị ga-eji Ndekọ ego?",
+    "title": "Ndekọ ego na-edebe otu ndekọ n'eziokwu nke naira, dọla ma ọ bụ shilin ọ bụla azụmahịa ahụ na-enweta ma na-emefu",
+    "rule": "Ndekọ ego a pụrụ ịgbanwe na nzuzo abaghị uru ịtụkwasị obi. Ndekọ ga-egosi onye gbanwere gịnị, na ihe mere o ji gbanwee ya.",
+    "why": "Ahịa ọ bụla, akwụkwọ ụgwọ onye na-eweta ngwaahịa, ịkwụ ụgwọ na ụgwọ ọrụ na-abịa ebe a dị ka ndenye na ndekọ ego gị, n'ụdị onye ndekọ ego, ụlọ akụ ma ọ bụ ụlọ ọrụ ụtụ nwere ike ịgụ. A na-edebe ndekọ ego n'ụzọ na-anaghị ehichapụ ihe: a na-atụgharị mmejọ ya na ihe kpatara ya e debere, a naghị ehichapụ ya. Imechi ọnwa na-akpọchi ya ka ọnụọgụ kwụsị ịgbanwe mgbe i kọchara ha.",
+    "steps": [
+      "Akwụkwọ na ịkwụ ụgwọ na-edebanye ndenye na ndekọ ego gị ka ha na-eme.",
+      "Ị na-etinye ndenye nke gị na akwụkwọ mbelata ụgwọ ma ọ bụ akwụkwọ mgbakwunye ụgwọ ebe ihe chọrọ mmezi.",
+      "Kwa ọnwa, ị na-agafe ndepụta mmechi ma mechie oge ahụ.",
+      "Ị na-agbakọ akụkọ site na ndekọ ego, a na-edebekwa mgbanwe ọ bụla na ndekọ nlele."
+    ],
+    "forYou": {
+      "any": "{name} nwere otu ndekọ ego n'ofe {places}, ya mere uru ị na-agụ bụ uru onye ndekọ ego gị na-ahụ.",
+      "retail": "Ego a natara, ọnụ ngwaahịa n'aka na mmefu na-abanye n'uru na mfu ị nwere ike ịgụ kwa ọnwa.",
+      "wholesale": "Ụgwọ a ga-anata, ụgwọ a ga-akwụ na uru ngwaahịa n'aka dị n'otu ndekọ ego ahụ dị ka ahịa gị.",
+      "restaurant": "Ọnụ nri, ụgwọ ọrụ na ụgwọ ụlọ na-anọ megide ahịa ka i hụ ezigbo oke uru.",
+      "construction": "A na-ekenye mmefu mkpado site n'ọrụ atụmatụ, ka uru nke ọrụ ọ bụla doo anya.",
+      "healthcare": "Mbata ego sitere n'aka ndị ọrịa na ụlọ inshọransị na-anọ iche na mmefu ọgwụ na ngwa ọrụ.",
+      "services": "Oge na mmefu na-abanye n'uru nke onye ahịa ọ bụla.",
+      "manufacturing": "Mmefu ihe eji emepụta, ọrụ aka na mmefu ndị ọzọ na-anọ megide ihe ị na-ere.",
+      "farming": "A na-ekenye mmefu mkpado site n'oge na ihe ọkụkụ, ka e nwee ike ịgụ uru owuwe ihe ubi.",
+      "property": "Mbata ego na mmefu site n'ụlọ, ka uru ụlọ na ala ọ bụla doo anya.",
+      "education": "Mbata ụgwọ akwụkwọ site na term na mmefu site na ngalaba.",
+      "events": "Mmefu na mbata ego site na mmemme, ka nke ọ bụla gosi uru nke ya."
+    },
+    "scenarios": [
+      {
+        "for": "any",
+        "text": "Mechie ọnwa ahụ mgbe ndepụta mmechi gafere, ka ọnụọgụ a kọrọ ghara ịgbanwe.",
+        "example": "Azụmahịa ọ bụla · Lagos"
+      },
+      {
+        "for": "any",
+        "text": "Tụgharịa ndenye na-ezighị ezi kama ihichapụ ya, ka ndekọ ahụ nọgide n'eziokwu.",
+        "example": "Ụlọ ahịa · Accra"
+      },
+      {
+        "for": "retail",
+        "text": "Nye onye ndekọ ego nguzozi nnwale na uru na mfu n'enweghị spredshiit.",
+        "example": "Ụlọ ahịa ngwa eletrọnịkị · Ikeja"
+      },
+      {
+        "for": "construction",
+        "text": "Kenye mmefu ọ bụla mkpado site n'ọrụ atụmatụ ma gụọ uru nke ọrụ ọ bụla.",
+        "example": "Onye kọntraktọ · Abuja"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": "/finance/accounts",
+      "question": "Gịnị mere ị ga-eji nwee ndepụta akaụntụ?",
+      "title": "Ndepụta akaụntụ bụ ndepụta isiokwu a na-ahazi ego gị n'okpuru ha",
+      "why": "Akaụntụ dị na ndekọ ego gị bụ isiokwu dị ka Ahịa, Ụgwọ ụlọ ma ọ bụ Ụlọ akụ. Ha niile ọnụ bụ ndepụta akaụntụ. Ndenye ọ bụla na ndekọ ego na-emetụ opekata mpe abụọ n'ime ha, ya mere a na-ahazi ego mgbe niile site n'ebe o si na ebe ọ gara. Ezi ndepụta dị mkpụmkpụ nke a pụrụ ịgụ ma doo anya nke ọma maka akụkọ ị chọrọ.",
+      "steps": [
+        "Ị na-emepe ndepụta ahụ ma hụ akaụntụ ọ bụla, site n'ụdị: akụ, ụgwọ i ji, òkè ndị nwe, mbata ego na mmefu.",
+        "Ị na-etinye akaụntụ mgbe ị chọrọ isiokwu ọhụrụ, dị ka ụlọ akụ ọhụrụ ma ọ bụ mmefu ọhụrụ.",
+        "Ị na-akwụsị iji akaụntụ ị na-achọghịzi, n'ehichapụghị akụkọ ihe mere na ya.",
+        "Akụkọ ọ bụla na-agụ site n'akaụntụ ndị a."
+      ],
+      "forYou": {
+        "any": "Akụkọ {name} na-ekwu naanị ihe ndepụta ahụ kwere. Kpọọ akaụntụ aha dị ka ihe ị chọrọ ịhụ.",
+        "retail": "Akaụntụ dị iche maka ụgwọ ụlọ ahịa, ngwaahịa furu efu na nnyefe na-egosi ebe oke uru na-agbapụ.",
+        "restaurant": "Kewaa ọnụ nri, ihe ọṅụṅụ na ihe nkwakọ ka i hụ ezigbo uru mbụ.",
+        "construction": "Akaụntụ dị iche maka ihe owuwu, ọrụ aka na ndị nkwekọrịta n'okpuru site n'ụdị mmefu.",
+        "farming": "Akaụntụ dị iche maka mkpụrụ, fatịlaịza, ọrụ aka na mmanụ.",
+        "property": "Kewaa mbata ụgwọ ụlọ, mmezi na ụtụ ụlọ."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tinye akaụntụ maka ụlọ akụ ọhụrụ ka ịkwụ ụgwọ ya banye n'ebe kwesịrị ya.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Gbanwee aha akaụntụ ka ọ dabara n'otú onye ndekọ ego gị si ekwu okwu.",
+          "example": "Ụlọ ahịa · Nairobi"
+        },
+        {
+          "for": "restaurant",
+          "text": "Kewaa ọnụ nri na ọnụ ihe ọṅụṅụ ka nke ọ bụla nwee oke uru nke ya.",
+          "example": "Ụlọ nri · Accra"
+        },
+        {
+          "for": "farming",
+          "text": "Tinye akaụntụ maka ihe a na-etinye n'ihe ọkụkụ ọ bụla.",
+          "example": "Ugbo · Kaduna"
+        }
+      ]
+    },
+    {
+      "page": "/finance/journals",
+      "question": "Olee mgbe m na-ede ndenye?",
+      "title": "Ndenye ndekọ ego na-etinye debit na kredit ozugbo n'ime ndekọ ego, maka ihe akwụkwọ ọ bụla na-ekpuchighị",
+      "why": "Debit na kredit bụ akụkụ abụọ nke otu ndenye: ebe ego gara na ebe o si. Ndenye ndekọ ego na-edekọ ihe na-enweghị akwụkwọ ụgwọ ma ọ bụ ịkwụ ụgwọ nke ya, dị ka mmezi, mbelata uru ma ọ bụ nguzozi mmalite. Nke ọ bụla nwere ụbọchị na ihe kpatara ya n'otu ahịrịokwu onye na-anabata ga-agụ. Ozugbo e debanyere ya, a naghị agbanwe ya. Iji mezie ya, ị na-atụgharị ya: ndenye ọhụrụ nwere debit na kredit e gbanwere ọnọdụ ha.",
+      "steps": [
+        "Ị na-apị Ndenye ọhụrụ, nye ụbọchị na ihe kpatara ya.",
+        "Ị na-etinye ahịrị. Nke ọ bụla bụ debit ma ọ bụ kredit n'akaụntụ, ọ dịghị mgbe ọ bụ ha abụọ, ha ga-adịkwa opekata mpe abụọ.",
+        "Ị na-agụ Lelee tupu i zipu: ọ na-ekwu ma ndenye ahụ hà nhata, ma oge ahụ mepere emepe nakwa ma akaụntụ ndị ahụ na-anabata ntinye ndekọ.",
+        "Ị na-ezipu ya maka nnabata, ma debanye ya ozugbo a nabatara ya. Ọ na-adịzi n'akwụkwọ ndekọ na n'akụkọ ọ bụla."
+      ],
+      "forYou": {
+        "any": "Onye ndekọ ego {name} nwere ike imezi ihe sistemụ na-apụghị ịma, mmezi ọ bụla nwekwara ihe kpatara ya na onye nabatara ya.",
+        "retail": "Dekọọ ngwaahịa furu efu ma ọ bụ ngwaahịa n'aka e wepụrụ nke sistemụ ahụghị.",
+        "construction": "Bufee mmefu site n'otu ọrụ atụmatụ gaa n'ọzọ mgbe e debanyere ya n'ụzọ na-ezighị ezi.",
+        "services": "Dekọọ n'ihu (dekọọ tupu oge eruo) mmefu e zitebeghị gị akwụkwọ ụgwọ ya.",
+        "manufacturing": "Dekọọ mbelata uru igwe kwa ọnwa, ma mee ka ọ na-emegharị."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tụgharịa ndenye e debanyere nke na-ezighị ezi, ya na ihe kpatara ya.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Mee ka ndenye kwa ọnwa na-emegharị ka ọ na-edebanye onwe ya mgbe nnabata mbụ gasịrị.",
+          "example": "Ụlọ ahịa · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Bufee mmefu gaa n'ọrụ atụmatụ kwesịrị ya ma kọwaa ihe kpatara ya.",
+          "example": "Onye kọntraktọ · Port Harcourt"
+        },
+        {
+          "for": "manufacturing",
+          "text": "Debanye mbelata uru kwa ọnwa n'igwe.",
+          "example": "Ụlọ mmepụta · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/adjustments",
+      "question": "Gịnị mere ị ga-eji akwụkwọ mbelata ụgwọ na mgbakwunye ụgwọ?",
+      "title": "Akwụkwọ mbelata ụgwọ na-ewepụ ihe n'ihe a ji, akwụkwọ mgbakwunye ụgwọ na-agbakwunye na ya, ya na ihe kpatara ya",
+      "why": "Ọ bụrụ na ngwaahịa lọghachiri ma ọ bụ ọnụahịa ezighị ezi, a pụghị ịgbanwe akwụkwọ ụgwọ mbụ ahụ. Akwụkwọ mbelata ụgwọ na-ebelata ihe onye ahịa ji. Ma ọ bụ ọ na-ebelata ihe i ji onye na-eweta ngwaahịa. Akwụkwọ mgbakwunye ụgwọ na-agbakwunye na ya. Nke ọ bụla na-ekwu ihe kpatara ya, a na-etinye ya n'akwụkwọ ụgwọ a kapịrị ọnụ, o nwekwara ụtụ nke ya, ka ndekọ ego na onye nke ọzọ kwekọọ.",
+      "steps": [
+        "Ị na-apị Akwụkwọ ọhụrụ ma họrọ ụdị ya na onye ọ gbasara: onye ahịa ma ọ bụ onye na-eweta ngwaahịa, na ihe kpatara ya.",
+        "Ị na-etinye ahịrị ndị ahụ, ya na ụtụ. A na-agbakọrọ gị mkpokọta.",
+        "Ị na-ekwu akwụkwọ ụgwọ ndị ọ metụtara, na ego ole maka nke ọ bụla.",
+        "Ị na-ezipu ya maka nnabata, wee debanye ma tinye ya ozugbo a nabatara ya."
+      ],
+      "forYou": {
+        "any": "{name} na-emezi mmejọ site n'akwụkwọ onye nke ọzọ nwere ike ịhụ, ọ bụghị mgbanwe na nzuzo.",
+        "retail": "Nye onye ahịa kredit maka ngwaahịa a lọghachiri.",
+        "wholesale": "Nye onye ahịa azụmahịa kredit maka katọn mebiri emebi, e tinyere n'akwụkwọ ụgwọ ya mepere emepe.",
+        "construction": "Gbakwunye ụgwọ onye na-eweta ngwaahịa maka nnyefe erughị eru.",
+        "services": "Nye onye ahịa kredit maka ọnụahịa e mezigharịrị."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nye onye ahịa kredit maka ngwaahịa a lọghachiri ma tinye ya n'akwụkwọ ụgwọ ya.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Kwụghachi onye ahịa kredit fọdụrụ n'akwụkwọ.",
+          "example": "Ụlọ ahịa · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Nye nnukwu ụlọ ahịa kredit maka ngwaahịa mebiri emebi n'akwụkwọ ụgwọ atọ.",
+          "example": "Onye nkesa · Aba"
+        },
+        {
+          "for": "construction",
+          "text": "Gbakwunye ụgwọ onye na-eweta ngwaahịa wetara blọk erughị eru.",
+          "example": "Onye kọntraktọ · Abuja"
+        }
+      ]
+    },
+    {
+      "page": "/finance/books",
+      "question": "Gịnị ka Ndekọ ego na ntinye ndekọ na-eme?",
+      "title": "Ndekọ ego na ntinye ndekọ na-ekpebi ndekọ ego ndị mepere emepe, ma malite ha na ego fọdụrụ ziri ezi",
+      "why": "Ntinye ndekọ bụ mgbe ndenye na-aghọ akụkụ nke ndekọ ego. Ebe a ị na-ahụ ndekọ ego ndị mepere emepe na mgbe ntinye ndekọ na-eme. Ị nwekwara ike ibubata nguzozi mmalite: ọnụọgụ ị na-amalite na ha mgbe ị si na sistemụ ọzọ ma ọ bụ akwụkwọ bịa. Ị na-amado spredshiit nke koodu akaụntụ, debit na kredit, otu akaụntụ n'otu ahịrị, a na-edebanyekwa otu ndenye mmalite n'ụbọchị ị họọrọ.",
+      "steps": [
+        "Ị na-emepe Ndekọ ego na ntinye ndekọ ma hụ ndekọ ego ndị mepere emepe.",
+        "Ị na-ahọrọ ụbọchị ndekọ ego gị ga-amalite.",
+        "Ị na-amado nguzozi mmalite gị: koodu akaụntụ, debit na kredit maka akaụntụ ọ bụla.",
+        "Ị na-edebanye. A na-eme otu ndenye mmalite n'ụbọchị ahụ, ndekọ ego gị na-amalitekwa na ya."
+      ],
+      "forYou": {
+        "any": "{name} nwere ike ịmalite n'ebe ọ dị, ọ bụghị site na efu, ọnọdụ mmalite bụkwa otu ndenye onye ọ bụla nwere ike ịhụ.",
+        "retail": "Malite na uru ngwaahịa n'aka afọ gara aga, ego fọdụrụ n'ụlọ akụ na ihe ndị ahịa ji.",
+        "wholesale": "Bubata ihe ndị ahịa ji na ihe a ji ndị na-eweta ngwaahịa, site na ndekọ ochie gị.",
+        "property": "Malite na ego fọdụrụ nke ụlọ ọ bụla."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Bubata nguzozi mmalite site na nguzozi nnwale ikpeazụ nke sistemụ ochie gị.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Malite ndekọ ego n'ụbọchị mbụ nke ọnwa, ka akụkọ mbụ dị ọcha.",
+          "example": "Ụlọ ahịa · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Si na spredshiit kwaga: mado ego fọdụrụ na njedebe otu ugboro ma malite ọhụrụ.",
+          "example": "Onye nkesa · Onitsha"
+        }
+      ]
+    },
+    {
+      "page": "/finance/fiscal-calendar",
+      "question": "Gịnị mere ị ga-eji mechie ọnwa?",
+      "title": "Imechi ọnwa na-akpọchi ya, ka ọnụọgụ kwụsị ịgbanwe mgbe i kọchara ha",
+      "why": "Ozugbo i nyere ụlọ akụ, onye mmekọ ma ọ bụ ụlọ ọrụ ụtụ ọnụọgụ uru, o kwesịghị ịgbanwe. Oge ọ bụla nwere ndepụta mmechi nke ihe ga-ebu ụzọ zie ezi, dị ka ndenye a ka edebanyebeghị ma ọ bụ ego fọdụrụ n'ụdị ego mba ọzọ a ka atụleghachibeghị ọnụ ya (e gbakọrọ ya ọzọ n'ọnụ mgbanwe taa). Mgbe nlele ọ bụla gafere, ị na-emechi oge ahụ, a pụghịkwa idebanye ihe ọzọ n'ime ya. Na njedebe afọ, imechi afọ ahụ na-ebuga uru n'uru e debere, uru a hapụrụ n'azụmahịa ahụ ka oge na-aga.",
+      "steps": [
+        "Ị na-emepe Kalenda afọ ego ma họrọ oge ahụ.",
+        "Ị na-agụ ndepụta mmechi ahụ. Mba ọ bụla na-ekwu ihe a ga-emezi.",
+        "Ị na-apị Mezie ya n'akụkụ nke ọ bụla iji mepee ihuenyo na-edozi ya.",
+        "Ị na-atụleghachi ọnụ ego fọdụrụ n'ụdị ego mba ọzọ ma ọ bụrụ na i nwere ya.",
+        "Ị na-emechi oge ahụ mgbe o kwuru Dị njikere imechi. Mgbe e mechiri oge niile, ị na-emechi afọ ahụ."
+      ],
+      "forYou": {
+        "any": "{name} na-akọ site n'ọnụọgụ na-apụghị ịgbanwe na nzuzo emesịa.",
+        "retail": "Mechie ọnwa ọ bụla mgbe e lechara ngwaahịa n'aka na ụlọ akụ.",
+        "wholesale": "Tụleghachi ọnụ ego fọdụrụ n'ụdị ego mba ọzọ na njedebe ọnwa ma ọ bụrụ na ị na-ebubata ngwaahịa.",
+        "services": "Mechie ọnwa ahụ ozugbo e debanyere oge na mmefu niile."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Mechie ọnwa mgbe i doziri Mba ọ bụla dị na ndepụta mmechi.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Mechie afọ ahụ ma buga uru n'uru e debere.",
+          "example": "Ụlọ ahịa · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Tụleghachi ọnụ ego fọdụrụ ndị na-eweta ngwaahịa na dọla tupu imechi ọnwa.",
+          "example": "Onye na-ebubata ngwaahịa · Lagos"
+        },
+        {
+          "for": "services",
+          "text": "Mechie n'agbanyeghị ya na ihe kpatara ya e dere mgbe a pụbeghị idozi otu nlele.",
+          "example": "Ụlọ ọrụ mgbasa ahịa · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/dimensions",
+      "question": "Gịnị mere ị ga-eji kenye ndenye mkpado?",
+      "title": "Mkpado ndenye na-enye gị ohere ikewa otu ndekọ ego ahụ site na ngalaba, ọrụ atụmatụ ma ọ bụ alaka",
+      "why": "Mkpado ndenye bụ mkpado ọzọ dị na ndenye, dị ka ebe mmefu, ọrụ atụmatụ ma ọ bụ ngalaba. Mkpado ọ bụla nwere uru dị iche iche, uru nwekwara ike ịnọ n'okpuru ọzọ, dị ka alaka n'okpuru mpaghara. Ozugbo ndenye nwere mkpado, a pụrụ ikewa akụkọ ọ bụla site na ha, ya mere otu ndekọ ego na-aza 'gịnị ka ọrụ atụmatụ a nwetara' na 'ego ole ka alaka a fụrụ'.",
+      "steps": [
+        "Ị na-etinye mkpado: ụzọ isi kewaa ndekọ ego, dị ka ọrụ atụmatụ ma ọ bụ ngalaba.",
+        "Ị na-etinye uru ya ndị ọzọ, ma tinye otu n'okpuru ọzọ ebe ọ na-enyere aka.",
+        "Ị na-ekenye ndenye mkpado otu uru.",
+        "Ị na-ekewa akụkọ site na mkpado ahụ."
+      ],
+      "forYou": {
+        "any": "{name} na-ahụ uru site n'ọrụ atụmatụ, alaka ma ọ bụ otu n'edebeghị ndekọ ego dị iche iche.",
+        "construction": "Kenye mmefu ọ bụla mkpado nke ọrụ atụmatụ ma gụọ uru nke ọrụ atụmatụ ọ bụla.",
+        "restaurant": "Kenye mkpado site n'alaka iji tụnyere alaka.",
+        "retail": "Kenye mkpado site n'ụlọ ahịa na mpaghara.",
+        "education": "Kenye mkpado site na ngalaba na mmemme ọmụmụ.",
+        "events": "Kenye mkpado site na mmemme."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tinye mkpado ọrụ atụmatụ ma kenye mmefu ọnwa a mkpado.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Tinye alaka n'okpuru mpaghara ma gụọ uru site na mpaghara.",
+          "example": "Ụlọ ahịa nwere alaka · Nairobi"
+        },
+        {
+          "for": "construction",
+          "text": "Tụnyere uru nke ọrụ atụmatụ owuwu atọ.",
+          "example": "Onye kọntraktọ · Abuja"
+        },
+        {
+          "for": "events",
+          "text": "Kenye mmefu mkpado nke mmemme ọ bụla ma gụọ uru nke mmemme ọ bụla.",
+          "example": "Ụlọ ọrụ mmemme · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/currencies",
+      "question": "Gịnị mere ị ga-eji lekọta ụdị ego na ọnụ mgbanwe?",
+      "title": "Ọ bụrụ na ị na-azụ ma ọ bụ na-ere n'ụdị ego ọzọ, akwụkwọ dị na ya pụrụ idebanye naanị ozugbo o nwere ọnụ mgbanwe ego",
+      "why": "A na-edebe ndekọ ego gị n'otu ụdị ego, ụdị ego isi. A na-atụgharị akwụkwọ dị n'ụdị ego ọzọ n'ọnụ mgbanwe nke ụbọchị ya. Ị na-ahọrọ ụdị ego ọ bụla site na ndepụta nkịtị, wee setịa ọnụ mgbanwe ya megide ụdị ego isi gị. Ọnụ mgbanwe bụ ọnụọgụ nkeji ego isi maka otu n'ime nke ọ bụla, site n'ụbọchị e nyere. A na-atụleghachi ọnụ ego fọdụrụ n'ụdị ego ndị ọzọ mgbe ị na-emechi ọnwa.",
+      "steps": [
+        "Ị na-etinye ụdị ego site na ndepụta. Aha ya na akara ya na-ejupụta.",
+        "Ị na-esetị ọnụ mgbanwe ya megide ụdị ego isi, ya na ụbọchị ọ ga-amalite.",
+        "Akwụkwọ dị n'ụdị ego ahụ nwezi ike idebanye.",
+        "Kwa ọnwa, ị na-emelite ọnụ mgbanwe ma tụleghachi ọnụ ego fọdụrụ mepere emepe."
+      ],
+      "forYou": {
+        "any": "{name} nwere ike ire ma zụọ n'ụdị ego ndị ọzọ ma ka na-agụ otu uru na {currency}.",
+        "wholesale": "Bubata ngwaahịa site n'aka ndị na-eweta ngwaahịa na-ede akwụkwọ ụgwọ na dọla ma hụ ezigbo ọnụ ya na {currency}.",
+        "hotel": "Nye ndị ọbịa si mba ọzọ nkọwa ọnụahịa na akwụkwọ ụgwọ n'ụdị ego nke ha.",
+        "services": "Zipu ndị ahịa nọ ná mba ọzọ akwụkwọ ụgwọ n'ụdị ego ha.",
+        "farming": "Ree ihe ubi a na-ebupụ na dọla na yuro."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Tinye dọla ma setịa ọnụ mgbanwe taa ka akwụkwọ ụgwọ onye na-eweta ngwaahịa nwee ike idebanye.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Melite ọnụ mgbanwe kwa ọnwa tupu imechi.",
+          "example": "Ụlọ ahịa · Accra"
+        },
+        {
+          "for": "wholesale",
+          "text": "Tụleghachi ọnụ ego fọdụrụ onye na-eweta ngwaahịa na dọla na njedebe ọnwa.",
+          "example": "Onye na-ebubata ngwaahịa · Lagos"
+        },
+        {
+          "for": "farming",
+          "text": "Zipu onye na-azụ ihe a na-ebupụ akwụkwọ ụgwọ na yuro.",
+          "example": "Onye na-ebupụ ahịa · Nairobi"
+        }
+      ]
+    },
+    {
+      "page": "/finance/tax",
+      "question": "Gịnị ka ibe Ụtụ na-eme?",
+      "title": "Ụtụ na-egosi ihe ị natara na ihe ị kwụrụ, ka nkwupụta ụtụ ghara ịbụ nkọ",
+      "why": "Mgbe ị na-ere, ị na-anakarị ụtụ maka ụlọ ọrụ ụtụ. Mgbe ị na-azụ, ị nwere ike ịkwụ ụtụ ị nwere ike ịnwetaghachi. Ụtụ na-achịkọta ha abụọ, site n'akwụkwọ gị e debanyere, ya mere a na-agụ ihe i ji ma ọ bụ ihe ị nwere ike ịnwetaghachi site na ndekọ ego. Clafina anaghị ezipụrụ gị ya: ị na-ezipu ya n'ụlọ ọrụ ụtụ n'onwe gị, nkwupụta ahụ na-ebu ụzọ elele onwe ya megide akaụntụ ụtụ gị. A na-esetị iwu na ọnụ ụtụ maka mba ọ bụla, ngwaahịa ọ bụla na ebe ọ bụla.",
+      "steps": [
+        "Ị na-emepe Ụtụ ma hụ ihe a natara na ihe a kwụrụ n'oge ahụ.",
+        "Ị na-elele ọnụ ụtụ, otu na iwu metụtara ya, na kalenda nzipu.",
+        "Ị na-edebe asambodo ụtụ e jidere, ihe akaebe na e jidere ụtụ n'ịkwụ ụgwọ a kwụrụ gị.",
+        "Ị na-ezipu ya n'ụlọ ọrụ ụtụ n'onwe gị, ma dekọọ ụbọchị, ntụaka ha na ihe a kwụrụ."
+      ],
+      "forYou": {
+        "any": "{name} na-enweta ọnụọgụ ụtụ ya site n'otu ndekọ ego ahụ dị ka ihe ndị ọzọ niile, ya mere nkwupụta ụtụ na akaụntụ anaghị esemokwu.",
+        "retail": "Setịa ụtụ site n'otu ngwaahịa, ka ahịa ọ bụla bu ụtụ kwesịrị ekwesị.",
+        "wholesale": "A na-edebe ụtụ n'ịzụ ahịa na n'ire ahịa ka i hụ ihe fọdụrụ ịkwụ.",
+        "services": "Dekọọ ụtụ ndị ahịa jidere n'akwụkwọ ụgwọ gị, ya na asambodo ha.",
+        "construction": "Soro ụtụ e jidere n'ọrụ a nabatara ma debe ihe akaebe ya."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Nwalee ahịa iji hụ ụtụ ọ ga-ebu tupu ịgbanwe ọnụ ụtụ.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Dekọọ na e zipụrụ nkwupụta ụtụ, ya na ụbọchị na ntụaka ya.",
+          "example": "Ụlọ ahịa · Accra"
+        },
+        {
+          "for": "services",
+          "text": "Debe asambodo maka ụtụ onye ahịa jidere.",
+          "example": "Ụlọ ọrụ ndụmọdụ · Nairobi"
+        },
+        {
+          "for": "retail",
+          "text": "Nye ngwaahịa nri na ndị na-abụghị nri otu ụtụ nke ha.",
+          "example": "Supamaket · Kano"
+        }
+      ]
+    },
+    {
+      "page": "/finance/intercompany",
+      "question": "Gịnị mere ị ga-eji N'etiti ụlọ ọrụ?",
+      "title": "Mgbe ụlọ ọrụ abụọ n'otu ìgwè na-azụ ahịa ma ọ bụ na-agbazinye ego, akụkụ nke ọ bụla ga-edekọ otu ihe ahụ",
+      "why": "N'etiti ụlọ ọrụ na-ekpuchi ego na ụgwọ n'etiti ụlọ ọrụ nwere otu onye nwe. Otu ụlọ ọrụ na-eme ụgwọ nkesa, mbinye ego ma ọ bụ nkwụcha ụgwọ. Nke ọzọ na-anabata ya, a na-edebanyekwa ya n'akụkụ abụọ n'otu oge. N'ụzọ dị otú a, ihe otu ụlọ ọrụ na-egosi dị ka a ji ya bụ kpọmkwem ihe nke ọzọ na-egosi dị ka o ji.",
+      "steps": [
+        "Otu ụlọ ọrụ na-eme ụgwọ nkesa, mbinye ego ma ọ bụ nkwụcha ụgwọ nye nke ọzọ.",
+        "Ụlọ ọrụ nke ọzọ na-anabata ya.",
+        "A na-edebanye ya n'akụkụ abụọ n'otu oge.",
+        "A na-edebe ego fọdụrụ n'etiti ha, ndekọ ego ìgwè na-ewepụkwa ya."
+      ],
+      "forYou": {
+        "any": "{name} na-ezere esemokwu ebe otu ụlọ ọrụ chere na a ji ya ma nke ọzọ ekwetaghị.",
+        "retail": "Isi ụlọ ọrụ na-ekesa mmefu a na-ekekọrịta n'ụlọ ọrụ ụlọ ahịa ọ bụla.",
+        "hotel": "Ụlọ ọrụ njikwa na-ekesa mmefu n'ụlọ ọrụ ndị nwe họtel.",
+        "property": "Ụlọ ọrụ nwe ndị ọzọ na-agbazinye ụlọ ọrụ ụlọ ego.",
+        "healthcare": "Ìgwè na-ekesa mmefu ụlọ nyocha na nchịkwa a na-ekekọrịta n'ụlọ ọrụ ụlọ ọgwụ ọ bụla."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Kesaa ụgwọ ụlọ a na-ekekọrịta site n'isi ụlọ ọrụ gaa n'ụlọ ọrụ alaka.",
+          "example": "Ìgwè ụlọ ọrụ · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Dekọọ mbinye ego site n'otu ụlọ ọrụ ìgwè gaa n'ọzọ na ịkwụghachi ya.",
+          "example": "Ìgwè ụlọ ọrụ · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Kesaa mmefu mgbasa ahịa a na-ekekọrịta n'ụlọ ọrụ họtel ọ bụla.",
+          "example": "Ìgwè họtel · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Kwụchaa ihe ụlọ ọrụ ụlọ ji ụlọ ọrụ nwe ha.",
+          "example": "Ìgwè ụlọ na ala · Kigali"
+        }
+      ]
+    },
+    {
+      "page": "/finance/consolidation",
+      "question": "Gịnị mere ị ga-eji jikọta ìgwè?",
+      "title": "Ijikọta akaụntụ ìgwè na-agbakọ ndekọ ego ọtụtụ ụlọ ọrụ ọnụ dị ka à ga-asị na ha bụ otu",
+      "why": "Ọ bụrụ na i nwe ọtụtụ ụlọ ọrụ, ezigbo nha ìgwè ahụ abụghị mgbakọ ndekọ ego ha: a ga-ewepụ ihe ha ji onwe ha. Ijikọta akaụntụ ìgwè na-agbakọ ndekọ ego ụlọ ọrụ ndị ahụ ọnụ, kagbuo ihe dị n'etiti ha, ma gosi ìgwè ahụ. Ị na-esetị otú a ga-esi tinye òkè ọ bụla: zuru oke (ahịrị ọ bụla, ya na òkè na-adịghị achịkwa e gosiri), n'òkè (naanị òkè e nwere, ahịrị n'ahịrị) ma ọ bụ equity (òkè nke uru ya na akụ ya fọdụrụ, otu ahịrị nke ọ bụla).",
+      "steps": [
+        "Ị na-edepụta ụlọ ọrụ ndị so n'ìgwè ahụ na òkè e nwere na nke ọ bụla.",
+        "Ị na-ahọrọ otú a ga-esi tinye òkè ọ bụla: zuru oke, n'òkè ma ọ bụ equity.",
+        "Ị na-esetị ọnụ mgbanwe ego ebe ụlọ ọrụ na-eji ụdị ego ndị ọzọ.",
+        "Ị na-agụ nkwupụta ìgwè ahụ, ya na ihe ha ji onwe ha e kagbuola, ma tinye mmezi ebe ọ dị mkpa."
+      ],
+      "forYou": {
+        "any": "{name} na-agụ ìgwè ahụ dị ka otu azụmahịa, ọ bụghị ọnụọgụ anọ dị iche iche.",
+        "retail": "Ìgwè ụlọ ọrụ ụlọ ahịa na-agụ ahịa na uru dị ka otu ụlọ ahịa nwere alaka.",
+        "hotel": "Họtel dị ná mba dị iche iche na-agụ dị ka otu ìgwè n'otu ụdị ego.",
+        "property": "Ụlọ ọrụ ụlọ na ụlọ ọrụ nwe ha na-agụ dị ka otu akụ.",
+        "healthcare": "Ọtụtụ ụlọ ọrụ ụlọ ọgwụ na-agụ dị ka otu netwọk."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Gụọ uru ìgwè niile n'otu ụdị ego.",
+          "example": "Ìgwè ụlọ ọrụ · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Tinye ụlọ ọrụ i nwe naanị akụkụ ya, site n'òkè gị.",
+          "example": "Ụlọ ọrụ nwe ndị ọzọ · Accra"
+        },
+        {
+          "for": "hotel",
+          "text": "Jikọta họtel dị ná mba abụọ, ya na ọnụ mgbanwe maka nke ọ bụla.",
+          "example": "Ìgwè họtel · Nairobi"
+        },
+        {
+          "for": "property",
+          "text": "Hụ ndepụta akụ na ụgwọ nke akụ ahụ niile mgbe e kagbuchara mbinye ego n'etiti ụlọ ọrụ.",
+          "example": "Ìgwè ụlọ na ala · Johannesburg"
+        }
+      ]
+    },
+    {
+      "page": "/finance/reports",
+      "question": "Gịnị mere ị ga-eji gbakọọ akụkọ ego?",
+      "title": "Akụkọ ego na-eme ndekọ ego ka ọ ghọọ nkwupụta ise ndị mmadụ na-arịọ",
+      "why": "Uru na mfu, ndepụta akụ na ụgwọ, mbata na mpụta ego, nguzozi nnwale na ihe a ji bụ akụkọ nkịtị nke azụmahịa ọ bụla. Ha na-agụ ozugbo site na ndekọ ego gị e debanyere maka oge ọ bụla ị họọrọ, a pụrụ ịtụnyere ha na oge ọzọ ma budata ha dị ka PDF ma ọ bụ spredshiit. A na-agụ ndenye dị n'oge ahụ a ka edebanyebeghị iche, ya na ihe uru ga-abụ ozugbo e debanyere ha. Nkwupụta VAT na-elele onwe ya megide akaụntụ ụtụ gị, ị na-ezipụkwa ya n'onwe gị.",
+      "steps": [
+        "Ị na-emepe Akụkọ ego ma họrọ akụkọ ahụ.",
+        "Ị na-ahọrọ oge ahụ, ma ọ bụ ụbọchị ọ na-agụ ruo, na ihe ị ga-atụnyere ya.",
+        "Ị na-agụ ya. A na-egosi ndenye a ka edebanyebeghị iche.",
+        "Ị na-ebudata ya dị ka PDF ma ọ bụ spredshiit."
+      ],
+      "forYou": {
+        "any": "{name} na-enye onye ndekọ ego, ụlọ akụ ma ọ bụ onye mmekọ nkwupụta nkịtị ndị ahụ, n'edeghachighị ihe ọ bụla.",
+        "retail": "Tụnyere uru na mfu ọnwa a na nke ọnwa gara aga.",
+        "wholesale": "Gụọ ihe ndị ahịa ji na ihe a ji ndị na-eweta ngwaahịa na njedebe ọnwa.",
+        "services": "Tụnyere uru nkeji afọ ọ bụla na otu nkeji afọ ahụ n'afọ gara aga."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Budata uru na mfu maka arịrịọ mbinye ego n'ụlọ akụ.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Tụnyere nkeji afọ a na nke gara aga.",
+          "example": "Ụlọ ahịa · Nairobi"
+        },
+        {
+          "for": "wholesale",
+          "text": "Gụọ ndepụta akụ na ụgwọ dị ka ọ dị n'ụbọchị ikpeazụ nke ọnwa.",
+          "example": "Onye nkesa · Kano"
+        },
+        {
+          "for": "services",
+          "text": "Gbakọọ nguzozi nnwale tupu nzukọ njedebe afọ.",
+          "example": "Ụlọ ọrụ ndụmọdụ · Accra"
+        }
+      ]
+    },
+    {
+      "page": "/finance/audit",
+      "question": "Gịnị mere ị ga-eji debe ndekọ nlele?",
+      "title": "Ndekọ nlele na-egosi onye gbanwere gịnị na ego, na mgbe",
+      "why": "Ndị mmadụ na-atụkwasị obi na ndekọ ego ha nwere ike ilele. Ndekọ nlele bụ ndekọ a na-apụghị idezi, nke mgbanwe ọ bụla e mere na ndekọ ego: onye mere ya, ihe ọ bụ na mgbe. Ọ bụrụ na ọnụọgụ yiri ka ọ dị njọ, ị nwere ike ịchọta onye metụrụ ya aka. Ọ na-enyere ọrụ onye nyocha akaụntụ aka n'achọghị ihe n'ime email.",
+      "steps": [
+        "Ị na-emepe Ndekọ nlele ma hụ mgbanwe n'usoro ụbọchị.",
+        "Ị na-ahọcha site n'onye, ụbọchị ma ọ bụ ụdị ndekọ.",
+        "Ị na-emepe mgbanwe iji hụ ihe ọ dị tupu na mgbe e mesịrị.",
+        "Ị na-enye onye nyocha akaụntụ ya ma ọ bụrụ na ọ rịọ."
+      ],
+      "forYou": {
+        "any": "{name} nwere ike ịza 'onye gbanwere nke ahụ' n'otu nkeji.",
+        "retail": "Hụ onye gbanwere ọnụọgụ e debanyere mgbe mmechi gasịrị.",
+        "construction": "Gosi onye ahịa ma ọ bụ onye binyere ego onye nabatara ịkwụ ụgwọ ọ bụla.",
+        "healthcare": "Gosi onye gbanwere ndekọ akaụntụ onye ọrịa."
+      },
+      "scenarios": [
+        {
+          "for": "any",
+          "text": "Chọta onye tụgharịrị ndenye n'izu ụka gara aga na ihe mere o ji mee ya.",
+          "example": "Azụmahịa ọ bụla · Lagos"
+        },
+        {
+          "for": "any",
+          "text": "Nye onye nyocha akaụntụ ndepụta mgbanwe ọ bụla e mere na ndekọ ego n'otu nkeji afọ.",
+          "example": "Ụlọ ahịa · Johannesburg"
+        },
+        {
+          "for": "construction",
+          "text": "Gosi onye na-enye ego onye nabatara ịkwụ ụgwọ nzọụkwụ ọ bụla.",
+          "example": "Onye kọntraktọ · Abuja"
+        }
+      ]
+    }
+  ]
+}
