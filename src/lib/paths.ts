@@ -5,7 +5,7 @@ import type { Locale } from '../config/locales';
  * copy only once it is translated; until then its visitors read the English guide. Add a code here with its
  * content/<code>/help/ files.
  */
-export const HELP_LOCALES: readonly Locale[] = ['en', 'fr', 'es', 'pt'];
+export const HELP_LOCALES: readonly Locale[] = ['en', 'fr', 'es', 'pt', 'pcm', 'ha', 'yo', 'ig', 'de'];
 export const isHelpPath = (path: string) => path === '/help/' || path.startsWith('/help/');
 export const helpLocale = (locale: Locale): Locale => (HELP_LOCALES.includes(locale) ? locale : 'en');
 

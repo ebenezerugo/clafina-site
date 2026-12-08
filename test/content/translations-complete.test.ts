@@ -14,7 +14,7 @@ import { HELP_LOCALES } from '../../src/lib/paths';
  * A language is either whole or not started: one file in `content/<code>/` (or a `messages/<code>.json`) puts it
  * under this rule. `npm run check:translations -- <language> --missing` lists what a failing language lacks.
  */
-const SHIPPED = ['fr', 'es', 'pt'] as const;
+const SHIPPED = ['fr', 'es', 'pt', 'pcm', 'ha', 'yo', 'ig', 'de'] as const;
 
 const hasJson = (dir: string): boolean =>
   existsSync(dir) && readdirSync(dir, { withFileTypes: true }).some((e) => (e.isDirectory() ? hasJson(join(dir, e.name)) : e.name.endsWith('.json')));

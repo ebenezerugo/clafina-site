@@ -1452,9 +1452,10 @@ translated, none is stale, and no error is reported. It is not yet reviewed. A r
 ### What a reviewer gets
 
 - The preview. Drafts are built but kept out of search engines and sitemaps, and are reached by path:
-  `/fr/`, `/es/` and `/pt/` on the site. The home page is `/<locale>/`, the help centre is
+  `/fr/`, `/es/`, `/pt/`, `/pcm/`, `/ha/`, `/yo/`, `/ig/` and `/de/` on the site. The home page is `/<locale>/`, the help centre is
   `/<locale>/help/`, and every other page is under `/<locale>/`. To read them locally, run
-  `npm run build` and `npm run serve:out`. French, Spanish and Portuguese are listed in
+  `npm run build` and `npm run serve:out`. Every finished language (French, Spanish, Portuguese,
+  Nigerian Pidgin, Hausa, Yoruba, Igbo, German) is listed in
   `HELP_LOCALES` (`src/lib/paths.ts`), so their help links stay in the language.
 - The check output for the language: `npm run check:translations -- fr`. It prints one line (`fr:
   <translated>/<total> files, <n> errors, <n> stale, <n> to check by eye`), then the errors, the
@@ -1487,7 +1488,7 @@ draft('fr', 'Français', 'French', 'latin', { status: 'reviewed', reviewer: '<na
 
 From then on the language is indexed and enters the sitemaps (unless its switch in
 `SWITCHES.languages` is off), and a missing file fails the production build. `reviewedProblems` fails a language marked reviewed without a reviewer and a date.
-`e2e/translations.spec.ts` asserts that French, Spanish and Portuguese are noindexed drafts, so change
+`e2e/translations.spec.ts` asserts that every finished language is a noindexed draft, so change
 that test in the same commit: a reviewed language is indexed. Run `npm run check:translations` and the
 full suite before the commit.
 
@@ -1501,7 +1502,7 @@ A unit test, `test/content/translations-complete.test.ts`, holds every translate
 English site: it fails when an English file has no translation, when an English string has changed
 since it was translated, when a translation is broken or has no English file left, and when a
 language whose help is published is no longer translated. So a change to the English site passes
-`npm test` only once French, Spanish and Portuguese (and any language started later) are updated
+`npm test` only once every finished language (and any language started later) is updated
 and, after translating, locked again file by file: `npm run translations:lock -- <locale> <file>`.
 
 ### Known gaps in the build

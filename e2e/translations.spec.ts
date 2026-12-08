@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 const PAGES = ['', 'pricing/', 'platform/', 'product/finance/', 'industries/accommodation/', 'help/', 'help/sales/', 'help/sales/send-an-invoice/'];
-const LANGUAGES: Record<string, string> = { fr: 'Français', es: 'Español', pt: 'Português' };
+const LANGUAGES: Record<string, string> = { fr: 'Français', es: 'Español', pt: 'Português', pcm: 'Naijá', ha: 'Hausa', yo: 'Yorùbá', ig: 'Igbo', de: 'Deutsch' };
 
-for (const l of ['fr', 'es', 'pt']) {
+for (const l of Object.keys(LANGUAGES)) {
   test(`${l}: the page says its language and is a draft, the help centre too`, async ({ page }) => {
     for (const p of ['', 'help/', 'help/sales/send-an-invoice/']) {
       await page.goto(`/${l}/${p}`);

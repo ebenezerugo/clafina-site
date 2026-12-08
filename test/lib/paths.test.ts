@@ -23,11 +23,11 @@ describe('the help centre language', () => {
     expect(localePath('ar', '/help/sales/send-an-invoice/')).toBe('/en/help/sales/send-an-invoice/');
     expect(localePath('fr', '/pricing/')).toBe('/fr/pricing/');
     expect(localePath('en', '/help/')).toBe('/en/help/');
-    expect(helpLocale('yo')).toBe('en');
+    expect(helpLocale('sw')).toBe('en');
   });
   it('lists only the published help languages as alternates', async () => {
     const { alternates } = await import('../../src/lib/seo');
-    expect(Object.keys(alternates('fr', '/help/').languages).sort()).toEqual(['en', 'es', 'fr', 'pt', 'x-default']);
+    expect(Object.keys(alternates('fr', '/help/').languages).sort()).toEqual(['de', 'en', 'es', 'fr', 'ha', 'ig', 'pcm', 'pt', 'x-default', 'yo']);
     expect(Object.keys(alternates('fr', '/pricing/').languages).length).toBeGreaterThan(10);
   });
 });
