@@ -35,29 +35,44 @@ const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'ligh
   company: { at: [52, 50], more: ['b', 'c'] },
   weekend: { at: [45, 48], more: ['b', 'c'] },
   move: { at: [55, 45], more: ['b', 'c'] },
+  breakdown: { at: [36, 40], more: ['b', 'c'] },
+  held: { at: [45, 45], more: ['b', 'c'] },
+  promise: { at: [50, 45], more: ['b', 'c'] },
+  tins: { at: [40, 45], more: ['b', 'c'] },
+  floor: { at: [38, 45], more: ['b', 'c'] },
+  caps: { at: [50, 40], more: ['b', 'c'] },
+  release: { at: [45, 45], more: ['b', 'c'] },
+  costs: { at: [45, 42], more: ['b', 'c'] },
 };
 
 /**
  * One picture from an industry's day, in public/stories/<set>/<scene>-640.avif and -1280.avif. It rises into place
- * as it is scrolled to, then the camera drifts; a scene with weather has it moving over the picture. Its card is the
- * product's window on that moment, drawn here and not in the picture so its names and money follow the visitor: it
- * hangs from the picture's bottom corner, lapping only its edge, so the picture stays clear. All of it is CSS,
- * and none of it moves for a visitor who has asked for less motion.
+ * as it is scrolled to, then the camera drifts; a scene with weather has it moving over the picture. Nothing is laid
+ * over the picture but its own weather: the product's card (SceneCard) stands beside it. All of it is CSS, and none of
+ * it moves for a visitor who has asked for less motion.
  */
-export function ScenePhoto({ set, scene, label, n = 0, card }: { set: string; scene: string; label: string; n?: number; card?: MomentCard }) {
+export function ScenePhoto({ set, scene, label, n = 0 }: { set: string; scene: string; label: string; n?: number }) {
   const d: (typeof DIRECT)[string] = DIRECT[scene] ?? { at: [50, 50] };
   const src = `/stories/${set}/${scene}`;
   return (
-    <div className="sp-wrap">
-      <div className="sp" style={{ '--sp-x': `${d.at[0]}%`, '--sp-y': `${d.at[1]}%`, '--sp-late': `${-(n % 4) * 3.5}s` } as CSSProperties}>
-        <img className="sp-img" src={`${src}-1280.avif`} srcSet={`${src}-640.avif 640w, ${src}-1280.avif 1280w`} sizes="(min-width: 1024px) 55vw, 100vw" width={1280} height={720} alt={label} loading="lazy" decoding="async" />
+    <div className="sp" style={{ '--sp-x': `${d.at[0]}%`, '--sp-y': `${d.at[1]}%`, '--sp-late': `${-(n % 4) * 3.5}s` } as CSSProperties}>
+        <img className="sp-img" src={`${src}-1280.avif`} srcSet={`${src}-640.avif 640w, ${src}-1280.avif 1280w`} sizes="(min-width: 1024px) 58vw, 100vw" width={1280} height={720} alt={label} loading="lazy" decoding="async" />
         {d.more?.map((f, i) => (
-          <img key={f} aria-hidden="true" className={`sp-img sp-more sp-more-${i + 1}`} src={`${src}-${f}-1280.avif`} srcSet={`${src}-${f}-640.avif 640w, ${src}-${f}-1280.avif 1280w`} sizes="(min-width: 1024px) 55vw, 100vw" width={1280} height={720} alt="" loading="lazy" decoding="async" />
+          <img key={f} aria-hidden="true" className={`sp-img sp-more sp-more-${i + 1}`} src={`${src}-${f}-1280.avif`} srcSet={`${src}-${f}-640.avif 640w, ${src}-${f}-1280.avif 1280w`} sizes="(min-width: 1024px) 58vw, 100vw" width={1280} height={720} alt="" loading="lazy" decoding="async" />
         ))}
-        {d.fx && <span aria-hidden="true" className={`sp-fx sp-${d.fx}`} />}
-      </div>
-      {card && (
-        <div className="sp-card">
+      {d.fx && <span aria-hidden="true" className={`sp-fx sp-${d.fx}`} />}
+    </div>
+  );
+}
+
+/**
+ * The product's window on a moment, drawn in the page and not in the picture so its names and money follow the
+ * visitor. On a wide page it stands under the moment's words and reaches across the gap to touch the picture's edge;
+ * on a narrow one it follows the picture, lapping its foot by a thin strip. Either way the picture stays clear.
+ */
+export function SceneCard({ card, className = '' }: { card: MomentCard; className?: string }) {
+  return (
+        <div className={`sp-card ${className}`}>
           <p className="sp-app"><span aria-hidden="true" className="sp-mark">C</span><span>Clafina · {card.app}</span><span aria-hidden="true" className="sp-dots"><i /><i /><i /></span></p>
           <div className="sp-body">
             <p className="sp-kicker"><Tk text={card.kicker} /></p>
@@ -67,7 +82,5 @@ export function ScenePhoto({ set, scene, label, n = 0, card }: { set: string; sc
             {card.button && <p className="sp-button">{card.button}</p>}
           </div>
         </div>
-      )}
-    </div>
   );
 }
