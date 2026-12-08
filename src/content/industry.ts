@@ -14,7 +14,15 @@ const Moment = z.strictObject({
   /** The illustrated frame for this moment, from the industry's drawn story. */
   scene: z.string().regex(/^[a-z-]+$/).optional(),
   prelaunch: z.string().optional(),
+  /** What the product shows at this moment, drawn as a small window over the scene's picture. Names and money are tokens. */
+  card: z.strictObject({
+    app: z.string().min(1), kicker: z.string().min(1), title: z.string().min(1).optional(),
+    rows: z.array(z.strictObject({ label: z.string().min(1), value: z.string().min(1), tone: z.enum(['ok', 'warn', 'bad']).optional() })).min(1).max(4),
+    note: z.strictObject({ tone: z.enum(['info', 'ok', 'warn', 'bad']), text: z.string().min(1) }).optional(),
+    button: z.string().min(1).optional(),
+  }).optional(),
 });
+export type MomentCard = NonNullable<z.infer<typeof Moment>['card']>;
 
 /**
  * One industry story: a day at an illustrative business, in the trade's own words.
@@ -31,6 +39,8 @@ export const IndustryStory = z
     business: z.strictObject({ name: z.string().min(1), place: z.string().min(1), label: z.literal(true), about: z.string().min(1) }),
     /** The drawn story in public/illustrations/<story>/ that the moments' scenes come from. */
     story: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    /** Photographs for the moments' scenes, in public/stories/<photos>/<scene>-640.avif and -1280.avif. Shown in place of the drawings. */
+    photos: z.string().regex(/^[a-z0-9-]+$/).optional(),
     dayTitle: z.string(),
     moments: z.array(Moment).min(6).max(8),
     wordsTitle: z.string(),

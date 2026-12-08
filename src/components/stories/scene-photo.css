@@ -1,0 +1,63 @@
+/* A picture from an industry's day. The frame holds still; the picture inside it moves like a slow film shot. */
+.sp { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 1rem; border: 1px solid var(--c-line); box-shadow: 0 24px 48px -32px rgb(11 16 32 / .55); isolation: isolate; }
+.sp-img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: var(--sp-x, 50%) var(--sp-y, 50%); }
+/* Later frames of the same picture lie over the first, unseen until their turn. */
+.sp-more { position: absolute; inset: 0; opacity: 0; }
+.sp-fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+
+/* The product's window on the moment (SceneCard). It stands beside the words under the picture, never on the picture. */
+.sp-card { position: relative; z-index: 1; margin: 0; max-width: 23rem; overflow: hidden; border-radius: .9rem; background: #fff; color: #1b2033; font-size: 13px; line-height: 1.35;
+  box-shadow: 0 0 0 1px rgb(27 32 51 / .08), 0 18px 40px -18px rgb(27 32 51 / .45); }
+.sp-app { display: flex; align-items: center; gap: .55em; padding: .6em .9em; background: #f1f3fb; border-bottom: 1px solid #e3e6f2; font-weight: 700; color: #4a5468; }
+.sp-mark { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: .45em; background: #6d4bd8; color: #fff; font-weight: 900; }
+.sp-dots { margin-inline-start: auto; display: flex; gap: .3em; }
+.sp-dots i { width: .55em; height: .55em; border-radius: 50%; background: #cfd5e6; }
+.sp-body { display: grid; gap: .55em; padding: .8em .9em .95em; }
+.sp-kicker { font-size: .92em; font-weight: 700; color: #3d4a66; }
+.sp-title { font-size: 1.2em; font-weight: 800; }
+.sp-card dl { display: grid; gap: .32em; margin: 0; }
+.sp-card dl > div { display: flex; justify-content: space-between; gap: 1em; padding-bottom: .32em; border-bottom: 1px solid #eceef5; }
+.sp-card dt { color: #5b6178; }
+.sp-card dd { margin: 0; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
+.sp-card .t-ok dd, .sp-note.t-ok { color: #15803d; }
+.sp-card .t-warn dd, .sp-note.t-warn { color: #a15c07; }
+.sp-card .t-bad dd, .sp-note.t-bad { color: #be123c; }
+.sp-note { font-weight: 700; padding: .5em .7em; border-radius: .6em; background: #f4f6fb; color: #3d4a66; }
+.sp-note.t-ok { background: #e9f8ee; }
+.sp-note.t-warn { background: #fdf1c9; }
+.sp-note.t-bad { background: #fde8ec; }
+.sp-button { justify-self: start; padding: .5em 1em; border-radius: .7em; background: #2f6bed; color: #fff; font-weight: 800; }
+@media (min-width: 64rem) { .sp-card { width: 100%; } }
+
+/* The window pops in a moment after its picture. */
+@keyframes sp-pop { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+/* The camera eases in on the point of the scene and back out. Each picture starts at a different place in the move
+   (--sp-late), so a page of them never breathes in step. */
+@keyframes sp-cam { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+/* A scene drawn in three frames plays them as three beats of 4.5 seconds: the second frame dissolves in over the
+   first, the third over the second, then both clear together and the first is seen again. */
+@keyframes sp-more-1 { 0%, 31% { opacity: 0; } 37%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sp-more-2 { 0%, 63% { opacity: 0; } 69%, 94% { opacity: 1; } 100% { opacity: 0; } }
+/* The picture rises into place as the visitor scrolls to it. */
+@keyframes sp-rise { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: none; } }
+/* Dawn: the low sun swells and fades, and a band of mist slides across the fields. */
+@keyframes sp-sun { from { opacity: .35; transform: scale(.9); } to { opacity: .95; transform: scale(1.15); } }
+/* Rain: streaks fall on a slant, out of the storm side of the sky. */
+@keyframes sp-rain { from { background-position: 0 0, 0 0; } to { background-position: -70px 220px, -45px 160px; } }
+/* Evening light through a doorway: a soft beam that slowly sweeps. */
+@keyframes sp-light { from { opacity: .25; transform: translateX(-4%) skewX(-14deg); } to { opacity: .7; transform: translateX(4%) skewX(-14deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-img { animation: sp-cam 16s ease-in-out var(--sp-late, 0s) infinite alternate; will-change: transform; }
+  .sp-more-1 { animation-name: sp-cam, sp-more-1; animation-duration: 16s, 13.5s; animation-timing-function: ease-in-out; animation-delay: var(--sp-late, 0s), 0s; animation-iteration-count: infinite; animation-direction: alternate, normal; }
+  .sp-more-2 { animation-name: sp-cam, sp-more-2; animation-duration: 16s, 13.5s; animation-timing-function: ease-in-out; animation-delay: var(--sp-late, 0s), 0s; animation-iteration-count: infinite; animation-direction: alternate, normal; }
+  .sp-sun { opacity: 1; background: radial-gradient(circle at 92% 31%, rgb(255 214 140 / .75) 0, rgb(255 190 120 / .28) 12%, transparent 30%); transform-origin: 92% 31%; mix-blend-mode: screen; animation: sp-sun 5s ease-in-out infinite alternate; }
+  .sp-rain { opacity: .4; inset: -10% 0 35% 40%; -webkit-mask-image: linear-gradient(to left, #000 35%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent);
+    background-image: repeating-linear-gradient(108deg, transparent 0 9px, rgb(225 235 255 / .5) 9px 10px, transparent 10px 23px), repeating-linear-gradient(108deg, transparent 0 15px, rgb(225 235 255 / .32) 15px 16px, transparent 16px 37px);
+    background-size: 70px 220px, 45px 160px; animation: sp-rain .9s linear infinite; }
+  .sp-light { inset: 0 0 0 52%; background: linear-gradient(100deg, transparent 20%, rgb(255 226 170 / .38) 45%, rgb(255 226 170 / .1) 60%, transparent 75%); mix-blend-mode: screen; animation: sp-light 7s ease-in-out infinite alternate; }
+  @supports (animation-timeline: view()) {
+    .sp { animation: sp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .sp-card { animation: sp-pop linear both; animation-timeline: view(); animation-range: entry 55% entry 100%; }
+  }
+}

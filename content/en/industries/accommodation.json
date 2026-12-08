@@ -24,6 +24,7 @@
     "about": "A 24-room hotel with a restaurant and a bar, taking guests on holiday and on business."
   },
   "story": "hotel",
+  "photos": "accommodation",
   "dayTitle": "A day at ⟦n:hotel⟧",
   "moments": [
     {
@@ -32,7 +33,30 @@
       "problem": "Before the new day starts, every guest in the house needs last night on their folio.",
       "handles": "The night audit runs by itself after the hotel's audit time. It posts one room night to each guest in the house, marks arrivals who never came as no-shows with the fee rule, counts the folios still owing and closes the day.",
       "surface": "web",
-      "scene": "night"
+      "scene": "night",
+      "card": {
+        "app": "Night audit",
+        "kicker": "Night audit · 03:00",
+        "rows": [
+          {
+            "label": "Room nights",
+            "value": "Posted to every folio",
+            "tone": "ok"
+          },
+          {
+            "label": "Arrivals who never came",
+            "value": "No-show, fee rule applied"
+          },
+          {
+            "label": "Folios still owing",
+            "value": "Counted"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "Yesterday is closed"
+        }
+      }
     },
     {
       "time": "08:00",
@@ -41,7 +65,31 @@
       "handles": "Her phone lists each room's tasks for the day. Room 108 is at the top, marked as an early-arrival priority because ⟦n:earlyGuest⟧ arrives at 11:00.",
       "surface": "phone",
       "screen": "accommodation-housekeeping-phone",
-      "scene": "housekeeping"
+      "scene": "housekeeping",
+      "card": {
+        "app": "Housekeeping",
+        "kicker": "Today · 5 rooms",
+        "title": "Room 108",
+        "rows": [
+          {
+            "label": "Priority",
+            "value": "Early arrival",
+            "tone": "warn"
+          },
+          {
+            "label": "Guest",
+            "value": "⟦n:earlyGuest⟧"
+          },
+          {
+            "label": "Arrives",
+            "value": "11:00"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "First on ⟦n:housekeeper⟧’s list"
+        }
+      }
     },
     {
       "time": "10:50",
@@ -49,7 +97,27 @@
       "problem": "The front desk keeps phoning upstairs to ask.",
       "handles": "Rooms go from dirty to clean to inspected. Each change ⟦n:housekeeper⟧ or the inspector makes reaches the desk at once, with no refresh.",
       "surface": "phone",
-      "scene": "ready"
+      "scene": "ready",
+      "card": {
+        "app": "Front desk",
+        "kicker": "Rooms · live",
+        "title": "Room 109",
+        "rows": [
+          {
+            "label": "Before",
+            "value": "Clean"
+          },
+          {
+            "label": "Now",
+            "value": "Inspected",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "Reaches the desk at once, with no refresh"
+        }
+      }
     },
     {
       "time": "11:00",
@@ -57,7 +125,28 @@
       "problem": "⟦n:earlyGuest⟧ is at the desk three hours before check-in, and room 108 is still being cleaned.",
       "handles": "Check-in only puts a guest into an inspected room, or a clean one if you allow it. The desk sees that 109 is inspected and free tonight, and moves him there.",
       "surface": "web",
-      "scene": "arrive"
+      "scene": "arrive",
+      "card": {
+        "app": "Front desk",
+        "kicker": "Check-in · ⟦n:earlyGuest⟧",
+        "rows": [
+          {
+            "label": "Room 108",
+            "value": "Being cleaned",
+            "tone": "warn"
+          },
+          {
+            "label": "Room 109",
+            "value": "Inspected",
+            "tone": "ok"
+          },
+          {
+            "label": "Tonight",
+            "value": "109 is free"
+          }
+        ],
+        "button": "Move to 109"
+      }
     },
     {
       "time": "13:00",
@@ -65,7 +154,31 @@
       "problem": "⟦n:lunchGuest⟧ has lunch in the restaurant and asks for it to go on her room.",
       "handles": "The restaurant till posts the bill by room number to her open folio, once only. It is there before she is back upstairs.",
       "surface": "till",
-      "scene": "lunch"
+      "scene": "lunch",
+      "card": {
+        "app": "Till",
+        "kicker": "Restaurant · charge to room",
+        "title": "⟦n:lunchGuest⟧",
+        "rows": [
+          {
+            "label": "Bill",
+            "value": "Lunch"
+          },
+          {
+            "label": "Goes to",
+            "value": "Her open folio"
+          },
+          {
+            "label": "Posted",
+            "value": "Once only",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "On the folio before she is upstairs"
+        }
+      }
     },
     {
       "time": "14:00",
@@ -74,7 +187,27 @@
       "handles": "The folio names the company and what it covers, room nights or everything. A charge can be moved to the company bill, and the company's share becomes one customer invoice. The guest pays her own lunch, bar and laundry.",
       "surface": "web",
       "screen": "accommodation-folio",
-      "scene": "company"
+      "scene": "company",
+      "card": {
+        "app": "Folio",
+        "kicker": "Folio · who pays",
+        "title": "⟦n:company⟧",
+        "rows": [
+          {
+            "label": "Room nights",
+            "value": "Company bill",
+            "tone": "ok"
+          },
+          {
+            "label": "Lunch, bar, laundry",
+            "value": "Guest pays"
+          }
+        ],
+        "note": {
+          "tone": "info",
+          "text": "The company’s share becomes one invoice"
+        }
+      }
     },
     {
       "time": "16:00",
@@ -83,7 +216,23 @@
       "handles": "The manager adds a special date with a higher price and a two-night minimum stay. Try a price shows each step from the base rate to the night's price.",
       "surface": "web",
       "screen": "accommodation-rates",
-      "scene": "weekend"
+      "scene": "weekend",
+      "card": {
+        "app": "Rates",
+        "kicker": "Special date · trade fair",
+        "rows": [
+          {
+            "label": "Price",
+            "value": "Higher than the base rate",
+            "tone": "warn"
+          },
+          {
+            "label": "Minimum stay",
+            "value": "2 nights"
+          }
+        ],
+        "button": "Try a price"
+      }
     },
     {
       "time": "17:30",
@@ -91,7 +240,31 @@
       "problem": "⟦n:movingGuest⟧ would like a quieter room for her last two nights.",
       "handles": "The stay is dragged on the room rack. A move onto a room already held for those nights is refused, so no room is ever sold twice.",
       "surface": "web",
-      "scene": "move"
+      "scene": "move",
+      "card": {
+        "app": "Room rack",
+        "kicker": "Move · ⟦n:movingGuest⟧",
+        "rows": [
+          {
+            "label": "Stay",
+            "value": "Last 2 nights"
+          },
+          {
+            "label": "Onto a held room",
+            "value": "Refused",
+            "tone": "bad"
+          },
+          {
+            "label": "Onto a free room",
+            "value": "Moved",
+            "tone": "ok"
+          }
+        ],
+        "note": {
+          "tone": "ok",
+          "text": "No room is ever sold twice"
+        }
+      }
     }
   ],
   "wordsTitle": "Your words, in Clafina",
