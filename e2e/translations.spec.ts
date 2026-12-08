@@ -30,6 +30,8 @@ for (const l of Object.keys(LANGUAGES)) {
   });
 
   test(`${l}: a help module page says "your business" in its own language`, async ({ page }) => {
+    // Nigerian Pidgin says "your business" and "your places" itself: the English words are its own.
+    test.skip(l === 'pcm', 'Pidgin shares these words with English');
     await page.goto(`/${l}/help/accommodation/`);
     await expect(page.locator('main')).not.toContainText(/your (business|places|currency|country)/i);
   });
