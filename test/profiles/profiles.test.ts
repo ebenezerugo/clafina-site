@@ -13,7 +13,7 @@ describe('country profiles', () => {
     expect(profileFor('CH')).toBe('global'); // no profile in Swiss francs, so never a neighbour's money
     expect(profileFor(null)).toBe('global');
     expect(pricingCountryFor('ng')).toBe('ng');
-    expect(pricingCountryFor('mx')).toBe('latam');
+    expect(pricingCountryFor('mx')).toBe('global');
   });
 
   it('keeps every story total equal to its lines in every currency', () => {

@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { READY_LANGUAGES } from '../src/config/switches';
+import { HELP_LOCALES } from '../src/lib/paths';
 
 type Catalogue = { sections: { modules: { slug: string; groups: { pages: unknown[] }[] }[] }[] };
 const catalogue = JSON.parse(readFileSync('content/en/help/catalogue.json', 'utf8')) as Catalogue;
@@ -60,9 +62,12 @@ test.describe('help centre', () => {
 
 const helpLinks = (page: Page) => page.locator('a[href*="/help/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
 
-test('a language not yet started reads the English guide', async ({ page, request }) => {
-  expect((await request.get('/sw/help/')).status()).toBe(404);
-  await page.goto('/sw/');
+test('a language without its own guide reads the English guide', async ({ page, request }) => {
+  // Every language on offer has its own guide today, so this waits for one that does not.
+  const noGuide = READY_LANGUAGES.find((l) => !HELP_LOCALES.includes(l));
+  test.skip(!noGuide, 'every language on offer has its own guide');
+  expect((await request.get(`/${noGuide}/help/`)).status()).toBe(404);
+  await page.goto(`/${noGuide}/`);
   const links = await helpLinks(page);
   expect(links.length).toBeGreaterThan(0);
   expect(links.every((h) => h!.startsWith('/en/help/'))).toBe(true);

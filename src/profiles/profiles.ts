@@ -62,6 +62,6 @@ const COUNTRY_PROFILE: Record<string, ProfileId> = {
 export const profileFor = (country: string | null | undefined): ProfileId => COUNTRY_PROFILE[(country ?? '').toUpperCase()] ?? 'global';
 
 /** The pricing country the footer switcher uses, for a profile. */
-export function pricingCountryFor(id: ProfileId): 'global' | 'ng' | 'latam' {
-  return id === 'ng' ? 'ng' : id === 'br' || id === 'mx' ? 'latam' : 'global';
+export function pricingCountryFor(id: ProfileId): 'global' | 'ng' {
+  return id === 'ng' ? 'ng' : 'global';
 }

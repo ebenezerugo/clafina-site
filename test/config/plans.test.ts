@@ -8,7 +8,7 @@ describe('plans', () => {
   });
   it('prices Growth and Business in dollars for the global edition', () => {
     expect(planPrice('growth', 'global')).toEqual({ amount: 29, currency: 'USD' });
-    expect(planPrice('business', 'latam')).toEqual({ amount: 99, currency: 'USD' });
+    expect(planPrice('business', 'global')).toEqual({ amount: 99, currency: 'USD' });
     expect(planPrice('free', 'global')).toEqual({ amount: 0, currency: 'USD' });
   });
   it('prices the Nigeria edition in naira', () => {

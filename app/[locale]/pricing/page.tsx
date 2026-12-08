@@ -32,13 +32,13 @@ export default async function Pricing({ params }: Props) {
   const contactSales = pageAvailable('contact-sales') ? localePath(locale, routeById('contact-sales')!.path) : null;
   const compare = pageAvailable('pricing-compare') ? localePath(locale, routeById('pricing-compare')!.path) : null;
   // Every plan's price for every country, written here once so the browser never formats currencies.
-  const prices = Object.fromEntries(PLANS.map((p) => [p.id, Object.fromEntries((['global', 'ng', 'latam'] as const).map((code) => {
+  const prices = Object.fromEntries(PLANS.map((p) => [p.id, Object.fromEntries((['global', 'ng'] as const).map((code) => {
     const { amount, currency } = p.price[code];
     const shown = amount === null ? c.talkToUs : amount === 0 ? c.free
       : new Intl.NumberFormat(lang, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(amount);
     return [code, shown];
-  }))])) as Record<PlanId, Record<'global' | 'ng' | 'latam', string>>;
-  const countries = (['global', 'ng', 'latam'] as const).filter((code) => isOn(`countries.${code}`)).map((code) => ({ code, name: t(`switcher.countries.${code}`) }));
+  }))])) as Record<PlanId, Record<'global' | 'ng', string>>;
+  const countries = (['global', 'ng'] as const).filter((code) => isOn(`countries.${code}`)).map((code) => ({ code, name: t(`switcher.countries.${code}`) }));
   const text = Object.fromEntries(PLANS.map((p) => [p.id, {
     ...c.plans[p.id],
     href: p.id === 'enterprise' ? (contactSales ?? signupUrl({ locale })) : signupUrl({ locale, plan: p.id }),
