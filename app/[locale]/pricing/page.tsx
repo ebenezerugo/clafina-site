@@ -8,7 +8,7 @@ import { PricingContent } from '@/content/pricing';
 import { PlanCards } from '@/components/pricing/PlanCards';
 import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
-import { PLANS, featureLines, limitLines, plansVisible, pricesConfirmed, type PlanId } from '@/lib/pricing-page';
+import { PLANS, featureLines, limitLines, plansVisible, type PlanId } from '@/lib/pricing-page';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { Eyebrow, HeroAura } from '@/components/sections/ui';
 
@@ -46,7 +46,7 @@ export default async function Pricing({ params }: Props) {
     limits: limitLines(p, c, number),
   }])) as Record<PlanId, { name: string; tagline: string; cta: string; href: string; features: string[]; limits: string[] }>;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-  const appLd = pricesConfirmed() ? { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers: PLANS.filter((p) => p.price.global.amount !== null).map((p) => ({ '@type': 'Offer', name: c.plans[p.id].name, price: p.price.global.amount, priceCurrency: 'USD' })) } : null;
+  const appLd = plansVisible() ? { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers: PLANS.filter((p) => p.price.global.amount !== null).map((p) => ({ '@type': 'Offer', name: c.plans[p.id].name, price: p.price.global.amount, priceCurrency: 'USD' })) } : null;
 
   return (
     <main className="relative isolate">
@@ -62,7 +62,6 @@ export default async function Pricing({ params }: Props) {
           <PlanCards plans={PLANS} text={text} prices={prices} countries={countries} labels={{ pricesFor: c.pricesFor, perMonth: c.perMonth, free: c.free, talkToUs: c.talkToUs, mostChosen: c.mostChosen, notes: c.editionNote }} />
           <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-muted">
             {compare && <a href={compare} className="font-semibold text-ink underline underline-offset-4">{c.compareLink}</a>}
-            {!pricesConfirmed() && <span>{c.samples}</span>}
           </div>
         </section>
       ) : (

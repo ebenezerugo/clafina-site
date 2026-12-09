@@ -19,7 +19,7 @@ import { resolveText } from '@/profiles/tokens';
 import { AskBand } from '@/components/sections/AskBand';
 import { FloatingCards } from '@/components/sections/FloatingCards';
 import { PhoneDevice } from '@/components/devices/Devices';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
+import { CtaBand, CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
 import { IconTile, MODULE_ICONS, POINT_ICONS, SiteIcon, isSiteIcon } from '@/components/icons/SiteIcon';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -231,7 +231,7 @@ export default async function Home({ params }: Props) {
       <Section id="trust" eyebrow={c.trust.eyebrow} title={c.trust.title} tone="night">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.trust.items.map((item) => {
-            const text = <ClaimText text={item.text} claim={item.claim} />;
+            const text = <>{item.text}</>;
             return text ? (
               <li key={item.text} className="flex gap-4 rounded-xl border border-night-line bg-night-raised/70 p-5">
                 <IconTile name="shield" tone="night" />

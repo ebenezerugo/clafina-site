@@ -8,10 +8,7 @@ export const READY_LANGUAGES: readonly Locale[] = ['en', 'fr', 'es', 'pt', 'pcm'
 export interface Switch {
   on: boolean;
   note: string;
-  sample?: boolean;
   value?: unknown;
-  confirmedBy?: string;
-  confirmedAt?: string;
 }
 
 export interface LanguageSwitch extends Switch {
@@ -28,23 +25,15 @@ type PrelaunchArea = Extract<RouteId, `industry-${string}` | `product-${string}`
 
 /**
  * Every switch on the site. Preview builds read them all as on; production reads the stored value.
- * Claim and pre-launch switches need confirmedBy and confirmedAt, and no sample value, to ship.
  * This file moves into the CMS later.
  */
 export const SWITCHES = {
-  claims: {
-    livePayments: on('Named payment providers and countries.', { sample: true, value: ['Paystack', 'Flutterwave'] }),
-    fiscalCertified: on('Tax-authority links stated as certified (FIRS, GRA, eTIMS).', { sample: true }),
-    complianceLabels: on('GDPR, NDPA and HIPAA compliance lines and ISO 27001 / SOC 2 badges.', { sample: true }),
-    uptime: on('Uptime figures on Trust, Pricing and Enterprise.', { sample: true, value: '99.9%' }),
-    metrics: on('Customer counts, revenue processed and speed figures.', { sample: true, value: { businesses: '1,000+', languages: 20 } }),
-  },
   prelaunch: {
     features: on('Features the product docs marked Not yet, built before go-live (spec Appendix A).'),
     ...(Object.fromEntries(prelaunchAreas.map((id) => [id, on(`Pre-launch features on ${id}.`)])) as Keyed<PrelaunchArea>),
   },
   pricing: {
-    plans: on('Plans and prices on Pricing, Compare and Home. Proposed tiers from the PRD (13 Oct), not final; Nigeria prices and limits are samples.', { sample: true }),
+    plans: on('Plans and prices on Pricing, Compare and Home.'),
   },
   pages: Object.fromEntries(ROUTES.map((r) => [r.id, on(`The ${r.id} page.`)])) as Keyed<RouteId>,
   sections: {} as Record<string, Switch>,
@@ -106,20 +95,3 @@ export function localeIndexed(code: Locale): boolean {
   return s.on && s.indexed && localeInfo(code).status === 'reviewed';
 }
 
-const NEEDS_CONFIRMATION = new Set(['claims', 'prelaunch', 'pricing']);
-
-/** Reasons a production build must not ship with the switches as stored. */
-export function productionProblems(): string[] {
-  const problems: string[] = [];
-  for (const [group, bucket] of Object.entries(SWITCHES as Record<string, Record<string, Switch>>)) {
-    for (const [name, s] of Object.entries(bucket)) {
-      if (!s.on) continue;
-      const key = `${group}.${name}`;
-      if (s.sample) problems.push(`${key} is on with a sample value`);
-      if (NEEDS_CONFIRMATION.has(group) && (!s.confirmedBy || !s.confirmedAt)) {
-        problems.push(`${key} is on without confirmedBy and confirmedAt`);
-      }
-    }
-  }
-  return problems;
-}

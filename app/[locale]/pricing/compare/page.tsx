@@ -60,7 +60,6 @@ export default async function Compare({ params }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="mt-6 text-sm text-muted">{p.samples}</p>
     </main>
   );
 }

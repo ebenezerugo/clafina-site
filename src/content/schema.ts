@@ -1,9 +1,8 @@
 import { z } from 'zod';
 
-/** A sentence that may make a switched claim or depend on a pre-launch feature. */
+/** A sentence that may depend on a pre-launch feature. */
 export const Claim = z.object({
   text: z.string().min(1),
-  claim: z.string().optional(),
   prelaunch: z.string().optional(),
 });
 

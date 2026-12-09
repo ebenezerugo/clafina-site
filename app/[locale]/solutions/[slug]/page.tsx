@@ -12,7 +12,7 @@ import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { visible } from '@/lib/visible';
 import { Screen, isPhoneScreen } from '@/screens/Screen';
-import { ClaimText, CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
+import { CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -115,7 +115,7 @@ export default async function SolutionPage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
           <h2 id="faq-title" className="text-3xl font-extrabold tracking-tight">{c.faqTitle}</h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
-            {faq.map((f) => <details key={f.q} className="group py-4" data-prelaunch={f.prelaunch}><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted"><ClaimText text={f.a} claim={f.claim} /></p></details>)}
+            {faq.map((f) => <details key={f.q} className="group py-4" data-prelaunch={f.prelaunch}><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted"><>{f.a}</></p></details>)}
           </div>
         </div>
       </section>

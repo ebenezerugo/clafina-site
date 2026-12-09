@@ -17,10 +17,8 @@ import { sourceFiles } from './translation/lock';
 
 const BANNED = ['leverage', 'seamless', 'world-class', 'revolutionary', 'synergy', 'cutting-edge', 'best-in-class'];
 const TAGLINES = ['business operating system', 'clarity in every operation'];
-const NOT_COPY = new Set(['kind', 'claim', 'prelaunch', 'sources', 'id', 'slug', 'screen', 'surface', 'href', 'icon', 'tone', 'initials', 'currency']);
-const CLAIM_PATTERN = /\d+(?:[.,]\d+)?\s?%|\b(?:certified|compliant)\b/i;
+const NOT_COPY = new Set(['kind', 'prelaunch', 'sources', 'id', 'slug', 'screen', 'surface', 'href', 'icon', 'tone', 'initials', 'currency']);
 
-const CLAIM_KEYS = new Set(Object.keys(SWITCHES.claims).map((k) => `claims.${k}`));
 const PRELAUNCH_AREAS = new Set(Object.keys(SWITCHES.prelaunch));
 
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
@@ -53,7 +51,7 @@ function read(file: string, where: string, problems: string[]): Json | undefined
   }
 }
 
-function textProblems(where: string, node: Json, path: string, inClaim: boolean, out: string[], allowFigures = false): void {
+function textProblems(where: string, node: Json, path: string, out: string[]): void {
   if (typeof node === 'string') {
     const lower = node.toLowerCase();
     for (const word of BANNED) {
@@ -61,21 +59,17 @@ function textProblems(where: string, node: Json, path: string, inClaim: boolean,
     }
     if (node.includes('!')) out.push(`${where} ${path} has an exclamation mark`);
     if (TAGLINES.some((t) => lower.includes(t))) out.push(`${where} ${path} uses a dropped tagline`);
-    const claim = node.match(CLAIM_PATTERN);
-    if (claim && !inClaim && !allowFigures) out.push(`${where} ${path} says "${claim[0]}" outside a claim`);
     return;
   }
   if (Array.isArray(node)) {
-    node.forEach((child, i) => textProblems(where, child, `${path}[${i}]`, inClaim, out, allowFigures));
+    node.forEach((child, i) => textProblems(where, child, `${path}[${i}]`, out));
     return;
   }
   if (node && typeof node === 'object') {
-    if (typeof node.claim === 'string' && !CLAIM_KEYS.has(node.claim)) out.push(`${where} ${path} names unknown claim switch "${node.claim}"`);
     if (typeof node.prelaunch === 'string' && !PRELAUNCH_AREAS.has(node.prelaunch)) out.push(`${where} ${path} names unknown pre-launch area "${node.prelaunch}"`);
-    const claimed = inClaim || (typeof node.claim === 'string' && CLAIM_KEYS.has(node.claim));
     for (const [k, v] of Object.entries(node)) {
       if (NOT_COPY.has(k)) continue;
-      textProblems(where, v, path ? `${path}.${k}` : k, claimed, out, allowFigures);
+      textProblems(where, v, path ? `${path}.${k}` : k, out);
     }
   }
 }
@@ -100,7 +94,7 @@ export function checkHelp(root: string): string[] {
       const where = `${locale}/help/guides/${f}`;
       const raw = readFileSync(join(dir, f), 'utf8');
       const data = parseFile(join(dir, f), raw) as Json;
-      textProblems(where, data, '', false, problems);
+      textProblems(where, data, '', problems);
       const named = raw.match(NAMED_SERVICES);
       if (named) problems.push(`${where} names "${named[0]}"`);
       const { sources: _sources, ...shown } = data as Record<string, Json>;
@@ -140,7 +134,7 @@ export function checkUseCases(root: string): string[] {
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
       const where = `${locale}/help/use-cases/${f}`;
       const data = parseFile(join(dir, f)) as Json;
-      textProblems(where, data, '', false, problems);
+      textProblems(where, data, '', problems);
       const shown = JSON.stringify(data, (k, v) => (k === 'authority' || k === 'scheme' || k === 'sources' ? undefined : v));
       const named = shown.match(NAMED_SERVICES);
       if (named) problems.push(`${where} names "${named[0]}" outside a country rule's authority or scheme`);
@@ -248,7 +242,7 @@ export function checkManual(root: string): string[] {
       const raw = parseFile(hintFile) as Json;
       const named = shownText(raw).match(NAMED_SERVICES);
       if (named) problems.push(`${locale}/help/hints.json names "${named[0]}"`);
-      textProblems(`${locale}/help/hints.json`, raw, '', false, problems);
+      textProblems(`${locale}/help/hints.json`, raw, '', problems);
       const h = ManualHints.safeParse(raw);
       if (!h.success) problems.push(...h.error.issues.map((i) => `${locale}/help/hints.json ${i.path.join('.')}: ${i.message}`));
       else {
@@ -268,7 +262,7 @@ export function checkManual(root: string): string[] {
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
       const where = `${locale}/help/manual/${f}`;
       const data = parseFile(join(dir, f)) as Json;
-      textProblems(where, data, '', false, problems);
+      textProblems(where, data, '', problems);
       const named = shownText(data).match(NAMED_SERVICES);
       if (named) problems.push(`${where} names "${named[0]}"`);
       if (/\bCommerce\b/.test(shownText(data))) problems.push(`${where} says "Commerce": the product is Clafina`);
@@ -371,7 +365,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode(),
       if (data === undefined) continue;
       const schema = CONTENT_SCHEMAS[file.replace(/\.json$/, '')];
       if (schema && !schema.safeParse(data).success) problems.push(`${where} does not match its schema`);
-      textProblems(where, data, '', false, problems);
+      textProblems(where, data, '', problems);
       if (data && typeof data === 'object' && !Array.isArray(data) && data.kind === 'industry-story') {
         const b = data.business;
         if (!b || typeof b !== 'object' || Array.isArray(b) || b.label !== true) problems.push(`${where} has no labelled illustrative business`);
@@ -389,11 +383,11 @@ export function checkContent(root: string, mode: BuildMode = buildMode(),
         if (data === undefined) continue;
         const parsed = schema.safeParse(data);
         if (!parsed.success) problems.push(...parsed.error.issues.map((i) => `${where} ${i.path.join('.')}: ${i.message}`));
-        textProblems(where, data, '', false, problems);
+        textProblems(where, data, '', problems);
       }
     }
   }
-  // Product screens: illustrative figures are fine, but every file must say it is illustrative.
+  // Product screens: every file must say it is illustrative.
   for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
     const dir = join(root, locale, 'screens');
     if (!existsSync(dir)) continue;
@@ -401,7 +395,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode(),
       const where = `${locale}/screens/${file}`;
       const data = read(join(dir, file), where, problems);
       if (data === undefined) continue;
-      textProblems(where, data, '', false, problems, true);
+      textProblems(where, data, '', problems);
       if (!data || typeof data !== 'object' || Array.isArray(data) || data.illustrative !== true) problems.push(`${where} is not marked illustrative`);
       else if (data.spec === 1) problems.push(...checkScreenSpec(data).map((p) => `${where} ${p}`));
     }

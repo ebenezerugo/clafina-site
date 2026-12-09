@@ -11,7 +11,7 @@ export const PricingContent = z.object({
   plans: z.object({ free: plan, growth: plan, business: plan, enterprise: plan }),
   limits: z.object({ users: z.string(), locations: z.string(), tills: z.string(), unlimited: z.string() }),
   features: z.record(z.string(), z.string()),
-  compareLink: z.string(), samples: z.string(), faqTitle: z.string(),
+  compareLink: z.string(), faqTitle: z.string(),
   faq: z.array(z.object({ q: z.string(), a: z.string() })),
   fallback: z.object({ title: z.string(), body: z.string(), cta: z.string() }),
 });

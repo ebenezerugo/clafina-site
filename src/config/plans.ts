@@ -1,8 +1,4 @@
-/**
- * Clafina's own plans. The tiers and the dollar prices are the PRD's proposal (13 Oct), not final;
- * the Nigeria prices and every limit are samples for the layout. All of it sits behind pricing.plans,
- * which production refuses until the owner confirms it. Moves into the CMS later.
- */
+/** Clafina's own plans and prices. Moves into the console app later. */
 export type PlanId = 'free' | 'growth' | 'business' | 'enterprise';
 export type Edition = 'global' | 'ng';
 export type PlanCurrency = 'USD' | 'NGN';

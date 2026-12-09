@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { Claim, PageMeta } from './schema';
 
 const Hero = z.strictObject({ eyebrow: z.string(), title: z.string(), lede: z.string() });
-const Faq = z.array(z.strictObject({ q: z.string(), a: z.string(), claim: z.string().optional(), prelaunch: z.string().optional() }));
+const Faq = z.array(z.strictObject({ q: z.string(), a: z.string(), prelaunch: z.string().optional() }));
 const Cta = z.strictObject({ title: z.string(), body: z.string() });
 
 /** A solution page: a kind of business or a role, its pains, a short labelled story, and what fixes them. */
@@ -25,7 +25,7 @@ export const SolutionContent = z.strictObject({
 });
 export type SolutionContent = z.infer<typeof SolutionContent>;
 
-/** A paragraph that may make a switched claim or depend on a pre-launch feature. */
+/** A paragraph that may depend on a pre-launch feature. */
 const Para = z.union([z.string(), Claim]);
 
 /** A Why Clafina explainer: long-form prose in sections, with key points and an optional diagram. */
@@ -122,7 +122,7 @@ export type GlossaryContent = z.infer<typeof GlossaryContent>;
 export const WhatsNewContent = z.strictObject({
   meta: PageMeta,
   hero: Hero,
-  entries: z.array(z.strictObject({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), title: z.string(), body: z.string(), route: z.string().optional(), claim: z.string().optional(), prelaunch: z.string().optional() })).min(1),
+  entries: z.array(z.strictObject({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), title: z.string(), body: z.string(), route: z.string().optional(), prelaunch: z.string().optional() })).min(1),
   readMore: z.string(),
 });
 export type WhatsNewContent = z.infer<typeof WhatsNewContent>;
