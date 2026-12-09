@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { isLocale, localeInfo, type Locale } from '@/config/locales';
 import { loadContent } from '@/content/load';
 import { CompareContent, PricingContent } from '@/content/pricing';
-import { ALL_FEATURES, PLANS, plansVisible } from '@/lib/pricing-page';
+import { ALL_FEATURES, PLANS } from '@/lib/pricing-page';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 
@@ -23,7 +23,6 @@ const No = ({ label }: { label: string }) => <><span aria-hidden="true" classNam
 export default async function Compare({ params }: Props) {
   const locale = await localeOf(params);
   setRequestLocale(locale);
-  if (!plansVisible()) notFound();
   const c = loadContent(locale, 'pricing-compare', CompareContent);
   const p = loadContent(locale, 'pricing', PricingContent);
   const number = (n: number | null) => (n === null ? p.limits.unlimited : new Intl.NumberFormat(localeInfo(locale).hreflang).format(n));

@@ -2,7 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import { Logo } from '@/brand/Logo';
 import { LOCALES, type Locale } from '@/config/locales';
 import { routeById } from '@/config/routes';
-import { isOn, localeEnabled, pageAvailable } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
+import { pageAvailable } from '@/config/routes';
 import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
 import { CountrySwitcher } from '@/components/switchers/CountrySwitcher';
@@ -21,7 +22,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
   const model = footerModel();
   const languages = LOCALES.filter((l) => localeEnabled(l.code)).map((l) => ({ code: l.code, endonym: l.endonym, hreflang: l.hreflang, dir: l.dir }));
-  const countries = (['global', 'ng'] as const).filter((c) => isOn(`countries.${c}`)).map((code) => ({ code, name: t(`switcher.countries.${code}`) }));
+  const countries = (['global', 'ng'] as const).map((code) => ({ code, name: t(`switcher.countries.${code}`) }));
   const badges = Object.entries(model.top.appBadges) as [('appStore' | 'googlePlay'), string][];
   const column = (id: FooterColumnId) => model.columns.find((c) => c.id === id);
   const href = (id: string) => localePath(locale, routeById(id)!.path);
@@ -59,7 +60,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               </ul>
             )}
             <LanguageSwitcher current={locale} options={languages} label={t('switcher.language')} />
-            {isOn('features.countrySwitcher') && countries.length > 1 && <CountrySwitcher label={t('switcher.country')} options={countries} />}
+            {countries.length > 1 && <CountrySwitcher label={t('switcher.country')} options={countries} />}
           </div>
         </div>
 

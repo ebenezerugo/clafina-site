@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fitScale } from '@/screens/kit/scale';
-import { pageAvailable } from '@/config/switches';
+import { pageAvailable } from '@/config/routes';
 
 describe('fitScale', () => {
   it('shrinks a screen to fit a narrow column', () => { expect(fitScale(390, 1280)).toBeCloseTo(0.3047, 3); });

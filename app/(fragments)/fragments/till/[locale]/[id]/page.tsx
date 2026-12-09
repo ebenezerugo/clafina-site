@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LOCALES, isLocale } from '@/config/locales';
-import { localeEnabled } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
 import { loadContent } from '@/content/load';
 import { TillIndustriesScreen } from '@/content/screens';
 import { industryParts } from '@/components/till/TillShowcase';

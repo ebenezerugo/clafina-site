@@ -1,5 +1,4 @@
 import { ROUTES, type RouteDef, type RouteId } from './routes';
-import { isOn, type SwitchKey } from './switches';
 import { buildMode, type BuildMode } from '../lib/build-mode';
 
 export interface NavGroup { id: string; items: RouteId[] }
@@ -45,10 +44,10 @@ export function navItemIds(menu: NavMenu): RouteId[] {
 }
 
 /** The navigation with unavailable pages removed, and empty groups and menus dropped. */
-export function visibleNavFor(routes: readonly RouteDef[], mode: BuildMode): { menus: NavMenu[]; links: RouteId[] } {
+export function visibleNavFor(routes: readonly RouteDef[]): { menus: NavMenu[]; links: RouteId[] } {
   const available = (id: string) => {
     const route = routes.find((r) => r.id === id);
-    return !!route && route.built && isOn(`pages.${id}` as SwitchKey, mode);
+    return !!route && route.built;
   };
   const menus = NAV.menus
     .map((m) => ({ ...m, groups: m.groups.map((g) => ({ ...g, items: g.items.filter(available) })).filter((g) => g.items.length) }))
@@ -56,6 +55,6 @@ export function visibleNavFor(routes: readonly RouteDef[], mode: BuildMode): { m
   return { menus, links: NAV.links.filter(available) };
 }
 
-export function visibleNav(mode: BuildMode = buildMode()) {
-  return visibleNavFor(ROUTES, mode);
+export function visibleNav() {
+  return visibleNavFor(ROUTES);
 }

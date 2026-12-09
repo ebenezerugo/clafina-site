@@ -12,11 +12,11 @@ describe('site settings', () => {
     expect(problems).toContain('SITE.emails.support is a placeholder');
     expect(problems).toContain('SITE.signupUrl is a placeholder');
   });
-  it('only asks for store and app IDs when deep links are on', () => {
-    expect(settingsProblems().some((p) => p.startsWith('SITE.stores') || p.startsWith('SITE.ios') || p.startsWith('SITE.android'))).toBe(false);
+  it('asks for store and app IDs while deep links are on', () => {
+    expect(settingsProblems().some((p) => p.startsWith('SITE.stores') || p.startsWith('SITE.ios') || p.startsWith('SITE.android'))).toBe(true);
   });
-  it('only asks for the CRM and Turnstile when a form is on', () => {
-    expect(settingsProblems().some((p) => p.startsWith('SITE.crmEndpoint') || p.startsWith('SITE.turnstileSiteKey'))).toBe(false);
+  it('asks for the CRM and Turnstile while a form is on', () => {
+    expect(settingsProblems().some((p) => p.startsWith('SITE.crmEndpoint') || p.startsWith('SITE.turnstileSiteKey'))).toBe(true);
   });
   it('starts every fact as a placeholder with a hint', () => {
     expect('placeholder' in SITE.legalName && SITE.legalName.placeholder.length).toBeGreaterThan(5);

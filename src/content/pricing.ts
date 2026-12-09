@@ -13,7 +13,6 @@ export const PricingContent = z.object({
   features: z.record(z.string(), z.string()),
   compareLink: z.string(), faqTitle: z.string(),
   faq: z.array(z.object({ q: z.string(), a: z.string() })),
-  fallback: z.object({ title: z.string(), body: z.string(), cta: z.string() }),
 });
 export type PricingContent = z.infer<typeof PricingContent>;
 

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
-import { localeEnabled } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 
 /** The locale of a one-path page, English when unknown. */

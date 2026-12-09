@@ -10,16 +10,15 @@ import { UseCaseFile, pageBase } from '../src/content/use-cases';
 import { Inventory, ManualErrors, ManualFile, ManualHints, ManualPermissions, ManualSynonyms, fixBase } from '../src/content/manual';
 import { DocContent, ExplainerContent, GuidesContent, SolutionContent } from '../src/content/pages';
 import { LOCALE_CODES, isLocale, type LocaleInfo } from '../src/config/locales';
-import { SWITCHES, localeIndexed } from '../src/config/switches';
+import { localeIndexed } from '../src/config/locales';
 import { buildMode, type BuildMode } from '../src/lib/build-mode';
 import { reviewedGaps, translationProblems, translationReport } from './check-translations';
 import { sourceFiles } from './translation/lock';
 
 const BANNED = ['leverage', 'seamless', 'world-class', 'revolutionary', 'synergy', 'cutting-edge', 'best-in-class'];
 const TAGLINES = ['business operating system', 'clarity in every operation'];
-const NOT_COPY = new Set(['kind', 'prelaunch', 'sources', 'id', 'slug', 'screen', 'surface', 'href', 'icon', 'tone', 'initials', 'currency']);
+const NOT_COPY = new Set(['kind', 'sources', 'id', 'slug', 'screen', 'surface', 'href', 'icon', 'tone', 'initials', 'currency']);
 
-const PRELAUNCH_AREAS = new Set(Object.keys(SWITCHES.prelaunch));
 
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 
@@ -66,7 +65,6 @@ function textProblems(where: string, node: Json, path: string, out: string[]): v
     return;
   }
   if (node && typeof node === 'object') {
-    if (typeof node.prelaunch === 'string' && !PRELAUNCH_AREAS.has(node.prelaunch)) out.push(`${where} ${path} names unknown pre-launch area "${node.prelaunch}"`);
     for (const [k, v] of Object.entries(node)) {
       if (NOT_COPY.has(k)) continue;
       textProblems(where, v, path ? `${path}.${k}` : k, out);

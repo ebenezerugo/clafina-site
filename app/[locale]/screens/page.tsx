@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { isLocale, localeInfo } from '@/config/locales';
-import { pageAvailable } from '@/config/switches';
+import { pageAvailable } from '@/config/routes';
 import { ScaledScreen } from '@/screens/kit/ScaledScreen';
 import { AppFrame, PhoneFrame } from '@/screens/kit/frames';
 import { AttentionRow, Avatar, Card, DataTable, KitButton, Pill, Progress, StatCard } from '@/screens/kit/parts';

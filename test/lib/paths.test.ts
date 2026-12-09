@@ -29,7 +29,7 @@ describe('the help centre language', () => {
     const { alternates } = await import('../../src/lib/seo');
     expect(Object.keys(alternates('fr', '/help/').languages).sort()).toEqual(['de', 'en', 'es', 'fr', 'ha', 'ig', 'pcm', 'pt', 'x-default', 'yo']);
     // Other pages list every language on offer; today each of those also has its own guide.
-    const { READY_LANGUAGES } = await import('../../src/config/switches');
+    const { READY_LANGUAGES } = await import('../../src/config/locales');
     expect(Object.keys(alternates('fr', '/pricing/').languages).length).toBe(READY_LANGUAGES.length + 1);
   });
 });

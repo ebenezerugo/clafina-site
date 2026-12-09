@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { isOn, type SwitchKey } from '@/config/switches';
 import { SiteIcon } from '@/components/icons/SiteIcon';
 
 /** A small label over a heading: plain text in the brand colour, with no box around it. */

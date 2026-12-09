@@ -1,6 +1,5 @@
 import { ROUTES, type RouteDef, type RouteId } from '../../config/routes';
 import { SITE, fact } from '../../config/site';
-import { isOn, type SwitchKey } from '../../config/switches';
 import { buildMode, type BuildMode } from '../../lib/build-mode';
 import { NAV } from '../../config/nav';
 
@@ -35,14 +34,13 @@ export interface FooterModel {
 }
 
 /** What the footer shows: only pages that exist, and only facts that are set. */
-export function footerModelFor(routes: readonly RouteDef[], mode: BuildMode): FooterModel {
+export function footerModelFor(routes: readonly RouteDef[]): FooterModel {
   const available = (id: string) => {
     const r = routes.find((x) => x.id === id);
-    return !!r && r.built && isOn(`pages.${id}` as SwitchKey, mode);
+    return !!r && r.built;
   };
-  const deepLinks = isOn('features.deepLinks', mode);
-  const appStore = deepLinks ? fact(SITE.stores.appStore) : undefined;
-  const googlePlay = deepLinks ? fact(SITE.stores.googlePlay) : undefined;
+  const appStore = fact(SITE.stores.appStore);
+  const googlePlay = fact(SITE.stores.googlePlay);
   return {
     // The newsletter form arrives in phase 2; until then the slot stays closed.
     top: { newsletter: false, appBadges: { ...(appStore && { appStore }), ...(googlePlay && { googlePlay }) } },
@@ -57,6 +55,6 @@ export function footerModelFor(routes: readonly RouteDef[], mode: BuildMode): Fo
   };
 }
 
-export function footerModel(mode: BuildMode = buildMode()): FooterModel {
-  return footerModelFor(ROUTES, mode);
+export function footerModel(): FooterModel {
+  return footerModelFor(ROUTES);
 }

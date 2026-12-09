@@ -3,14 +3,14 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { ROUTES, routeById } from '@/config/routes';
-import { localeEnabled, mentionable, pageAvailable } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
+import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { SolutionContent } from '@/content/pages';
 import { PricingContent } from '@/content/pricing';
 import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
-import { visible } from '@/lib/visible';
 import { Screen, isPhoneScreen } from '@/screens/Screen';
 import { CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
 
@@ -47,7 +47,7 @@ export default async function SolutionPage({ params }: Props) {
   const link = (id: string) => (pageAvailable(id) ? localePath(locale, routeById(id)!.path) : null);
   const demo = link('demo');
   const plan = pricing.plans[c.plan.id];
-  const faq = c.faq.filter(visible);
+  const faq = c.faq;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
   return (
@@ -69,8 +69,8 @@ export default async function SolutionPage({ params }: Props) {
 
       <Section id="pains" title={c.painsTitle}>
         <ul className="grid gap-6 md:grid-cols-2">
-          {c.pains.filter(visible).map((p) => (
-            <li key={p.pain} data-prelaunch={p.prelaunch} className="lift shadow-sm rounded-xl border border-line bg-raised p-6">
+          {c.pains.map((p) => (
+            <li key={p.pain} className="lift shadow-sm rounded-xl border border-line bg-raised p-6">
               <p className="text-lg font-bold">{p.pain}</p>
               <p className="mt-3 text-muted">{p.fix}</p>
             </li>
@@ -91,7 +91,7 @@ export default async function SolutionPage({ params }: Props) {
 
       <Section id="modules" title={c.modulesTitle}>
         <ul className="grid gap-4 md:grid-cols-2">
-          {c.modules.filter((m) => mentionable(m.route)).map((m) => {
+          {c.modules.map((m) => {
             const href = link(m.route);
             const name = t(`routes.${m.route}` as never);
             return <li key={m.route} className="lift shadow-sm rounded-xl border border-line bg-raised p-5">{href ? <a href={href} className="font-bold hover:underline">{name}</a> : <span className="font-bold">{name}</span>}<p className="mt-1 text-muted">{m.why}</p></li>;
@@ -115,7 +115,7 @@ export default async function SolutionPage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
           <h2 id="faq-title" className="text-3xl font-extrabold tracking-tight">{c.faqTitle}</h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
-            {faq.map((f) => <details key={f.q} className="group py-4" data-prelaunch={f.prelaunch}><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted"><>{f.a}</></p></details>)}
+            {faq.map((f) => <details key={f.q} className="group py-4"><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted"><>{f.a}</></p></details>)}
           </div>
         </div>
       </section>

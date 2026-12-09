@@ -37,8 +37,3 @@ for (const slug of PRODUCTS) {
     });
   });
 }
-
-test('pre-launch features show in preview builds', async ({ page }) => {
-  await page.goto('/en/product/sales/');
-  await expect(page.locator('#features [data-prelaunch="product-sales"]').first()).toBeVisible();
-});

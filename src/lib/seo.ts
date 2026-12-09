@@ -1,6 +1,6 @@
 import { LOCALES, localeInfo, type Locale } from '../config/locales';
 import { SITE, fact } from '../config/site';
-import { localeEnabled, localeIndexed } from '../config/switches';
+import { localeEnabled, localeIndexed } from '../config/locales';
 import { HELP_LOCALES, isHelpPath, localePath } from './paths';
 
 export const SITE_ORIGIN = 'https://clafina.com';

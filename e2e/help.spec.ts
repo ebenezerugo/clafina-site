@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { READY_LANGUAGES } from '../src/config/switches';
+import { READY_LANGUAGES } from '../src/config/locales';
 import { HELP_LOCALES } from '../src/lib/paths';
 
 type Catalogue = { sections: { modules: { slug: string; groups: { pages: unknown[] }[] }[] }[] };

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { localeEnabled } from '../src/config/switches';
+import { localeEnabled } from '../src/config/locales';
 import type { Locale } from '../src/config/locales';
 
 /**

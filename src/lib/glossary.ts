@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import type { Locale } from '@/config/locales';
 import { ROUTES } from '@/config/routes';
-import { pageAvailable } from '@/config/switches';
+import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { IndustryStory } from '@/content/industry';
 import { helpCatalogue, helpManual, helpModulePath } from '@/lib/help';

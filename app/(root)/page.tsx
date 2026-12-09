@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LOCALES } from '@/config/locales';
-import { localeEnabled } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
 
 export const metadata: Metadata = { title: 'Clafina', robots: { index: false, follow: true } };
 

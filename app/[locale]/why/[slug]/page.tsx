@@ -3,13 +3,13 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { ROUTES, routeById } from '@/config/routes';
-import { localeEnabled, pageAvailable } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
+import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { ExplainerContent } from '@/content/pages';
 import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
-import { visible } from '@/lib/visible';
 import { OneRecordDiagram } from '@/components/sections/OneRecordDiagram';
 import { CtaBand, CtaButtons, Eyebrow, HeroAura } from '@/components/sections/ui';
 import { Paragraphs } from '@/components/sections/Prose';
@@ -45,7 +45,7 @@ export default async function WhyPage({ params }: Props) {
   const t = await getTranslations({ locale });
   const demo = pageAvailable('demo') ? localePath(locale, routeById('demo')!.path) : null;
   const others = whyRoutes().filter((r) => r.id !== route.id);
-  const faq = c.faq.filter(visible);
+  const faq = c.faq;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
   return (
@@ -83,7 +83,7 @@ export default async function WhyPage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
           <h2 id="faq-title" className="text-3xl font-extrabold tracking-tight">{c.faqTitle}</h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
-            {faq.map((f) => <details key={f.q} className="group py-4" data-prelaunch={f.prelaunch}><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted"><>{f.a}</></p></details>)}
+            {faq.map((f) => <details key={f.q} className="group py-4"><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted"><>{f.a}</></p></details>)}
           </div>
           {others.length > 0 && (
             <nav aria-label={t('nav.groups.why')} className="mt-12">

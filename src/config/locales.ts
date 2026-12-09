@@ -61,3 +61,16 @@ export function localeInfo(code: Locale): LocaleInfo {
   if (!info) throw new Error(`Unknown locale: ${code}`);
   return info;
 }
+
+/** The languages translated in full (English is the source). Every other language has no pages until it is finished. */
+export const READY_LANGUAGES: readonly Locale[] = ['en', 'fr', 'es', 'pt', 'pcm', 'ha', 'yo', 'ig', 'de'];
+
+/** Whether a language has pages: it is translated in full. */
+export function localeEnabled(code: Locale): boolean {
+  return READY_LANGUAGES.includes(code);
+}
+
+/** Whether search engines are offered a language: it has pages and a native speaker has reviewed it. */
+export function localeIndexed(code: Locale): boolean {
+  return localeEnabled(code) && localeInfo(code).status === 'reviewed';
+}

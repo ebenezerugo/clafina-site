@@ -78,7 +78,6 @@ const Article = z.strictObject({
   after: z.string().optional(),
   tips: z.array(z.string()).optional(),
   related: z.array(z.string()).optional(),
-  prelaunch: z.string().optional(),
   /** The date this how-to was last checked against the product. */
   lastChecked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
