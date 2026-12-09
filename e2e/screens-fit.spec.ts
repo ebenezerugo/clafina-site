@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { localeEnabled } from '../src/config/switches';
+import type { Locale } from '../src/config/locales';
 
 /**
  * Every illustrative screen must hold its content: nothing may cross a card's edge or be cut off by a box,
  * in either direction of writing. A row that scrolls sideways (a phone's category chips) is allowed.
  */
-for (const locale of ['en', 'ar', 'fr', 'es', 'pt']) {
+for (const locale of (['en', 'ar', 'fr', 'es', 'pt'] as Locale[]).filter(localeEnabled)) {
   test(`every screen holds its content (${locale})`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 1000 });

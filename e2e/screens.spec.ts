@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { localeEnabled } from '../src/config/switches';
 
 test('the screen kit fits a phone without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -25,6 +26,7 @@ test('the screen kit has no accessibility violations', async ({ page }) => {
 });
 
 test('Arabic money and layout on screens', async ({ page }) => {
+  test.skip(!localeEnabled('ar'), 'Arabic is not offered yet');
   await page.goto('/ar/screens/');
   await expect(page.locator('[data-screen] .s-root').first()).toHaveAttribute('dir', 'rtl');
 });

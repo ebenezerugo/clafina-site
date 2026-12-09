@@ -2,14 +2,15 @@
 
 import { useId, useSyncExternalStore } from 'react';
 
-export type CountryCode = 'global' | 'ng' | 'latam';
+export type CountryCode = 'global' | 'ng';
 export const COUNTRY_STORAGE_KEY = 'clafina.country';
 
 export function readCountry(): CountryCode {
   if (memory) return memory;
   try {
     const v = localStorage.getItem(COUNTRY_STORAGE_KEY);
-    return v === 'ng' || v === 'latam' ? v : 'global';
+    // Anything else, including the Latin America choice an earlier version offered, reads as Global.
+    return v === 'ng' ? v : 'global';
   } catch {
     return 'global';
   }

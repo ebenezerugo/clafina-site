@@ -7,7 +7,7 @@ export const PricingContent = z.object({
   meta: PageMeta,
   hero: z.object({ eyebrow: z.string(), title: z.string(), lede: z.string() }),
   pricesFor: z.string(), perMonth: z.string(), free: z.string(), talkToUs: z.string(), mostChosen: z.string(),
-  editionNote: z.object({ global: z.string(), ng: z.string(), latam: z.string() }),
+  editionNote: z.object({ global: z.string(), ng: z.string() }),
   plans: z.object({ free: plan, growth: plan, business: plan, enterprise: plan }),
   limits: z.object({ users: z.string(), locations: z.string(), tills: z.string(), unlimited: z.string() }),
   features: z.record(z.string(), z.string()),
