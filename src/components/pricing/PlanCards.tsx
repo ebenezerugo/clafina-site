@@ -12,14 +12,14 @@ export interface PlanCardText { name: string; tagline: string; cta: string; href
  */
 export function PlanCards({ plans, text, labels, countries, prices }: {
   plans: Plan[];
-  prices: Record<PlanId, Record<CountryCode, string>>;
+  prices: Record<PlanId, Record<CountryCode, { text: string; monthly: boolean }>>;
   text: Record<PlanId, PlanCardText>;
   labels: { pricesFor: string; perMonth: string; free: string; talkToUs: string; mostChosen: string; notes: Record<CountryCode, string> };
   countries: { code: CountryCode; name: string }[];
 }) {
   const id = useId();
   const country = useCountry();
-  const price = (p: Plan) => prices[p.id][country];
+  const price = (p: Plan) => prices[p.id][country] ?? { text: '', monthly: false };
 
   return (
     <div>
@@ -28,7 +28,7 @@ export function PlanCards({ plans, text, labels, countries, prices }: {
         <select id={id} value={country} onChange={(e) => setCountry(e.target.value as CountryCode)} className="min-h-11 rounded-md border border-line bg-raised px-3">
           {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </select>
-        <span className="text-sm text-muted">{labels.notes[country]}</span>
+        <span className="text-sm text-muted">{labels.notes[country] ?? ''}</span>
       </div>
       <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {plans.map((p) => {
@@ -41,8 +41,8 @@ export function PlanCards({ plans, text, labels, countries, prices }: {
                 <p className="mt-1 text-sm text-muted">{t.tagline}</p>
               </div>
               <p>
-                <span data-testid={`price-${p.id}`} className="text-4xl font-extrabold tracking-tight tabular">{price(p)}</span>
-                {p.price[country].amount ? <span className="ms-1 text-sm text-muted">{labels.perMonth}</span> : null}
+                <span data-testid={`price-${p.id}`} className="text-4xl font-extrabold tracking-tight tabular">{price(p).text}</span>
+                {price(p).monthly ? <span className="ms-1 text-sm text-muted">{labels.perMonth}</span> : null}
               </p>
               <a data-testid={`cta-${p.id}`} href={t.href} data-signup={p.id === 'enterprise' ? undefined : ''} className={`inline-flex min-h-12 items-center justify-center rounded-control px-5 font-semibold ${p.highlighted ? 'bg-primary text-on-primary hover:bg-primary-hover' : 'border border-line hover:bg-surface'}`}>{t.cta}</a>
               <ul className="grid gap-1 text-sm text-muted">{t.limits.map((l) => <li key={l}>{l}</li>)}</ul>

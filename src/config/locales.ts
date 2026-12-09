@@ -1,3 +1,5 @@
+import { LANGUAGES } from '../console/data';
+
 export const LOCALE_CODES = ['en','es','pt','fr','ha','yo','ig','pcm','sw','ar','zh','hi','de','id','tr','ja','ru','am','zu','tw'] as const;
 export type Locale = (typeof LOCALE_CODES)[number];
 
@@ -62,8 +64,8 @@ export function localeInfo(code: Locale): LocaleInfo {
   return info;
 }
 
-/** The languages translated in full (English is the source). Every other language has no pages until it is finished. */
-export const READY_LANGUAGES: readonly Locale[] = ['en', 'fr', 'es', 'pt', 'pcm', 'ha', 'yo', 'ig', 'de'];
+/** The languages the site offers, from the console app. Every other language has no pages. */
+export const READY_LANGUAGES: readonly Locale[] = LANGUAGES;
 
 /** Whether a language has pages: it is translated in full. */
 export function localeEnabled(code: Locale): boolean {

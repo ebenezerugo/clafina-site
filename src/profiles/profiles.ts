@@ -1,3 +1,4 @@
+import { knownLocation, type LocationCode } from '../console/data';
 /**
  * The illustrated world follows the visitor's country: popular local names for each character, a real city and
  * neighbourhood, the local currency at a natural price level, and the local sales tax.
@@ -61,7 +62,7 @@ const COUNTRY_PROFILE: Record<string, ProfileId> = {
 };
 export const profileFor = (country: string | null | undefined): ProfileId => COUNTRY_PROFILE[(country ?? '').toUpperCase()] ?? 'global';
 
-/** The pricing country the footer switcher uses, for a profile. */
-export function pricingCountryFor(id: ProfileId): 'global' | 'ng' {
-  return id === 'ng' ? 'ng' : 'global';
+/** The pricing location the switchers use, for a profile: its own when the console sells there, else the default. */
+export function pricingCountryFor(id: ProfileId): LocationCode {
+  return knownLocation(id);
 }

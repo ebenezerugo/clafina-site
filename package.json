@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 4310",
-    "build": "tsx scripts/generate-well-known.ts && tsx scripts/script-fonts.ts && tsx scripts/draw-illustrations.mjs && next build && tsx scripts/postbuild.ts",
+    "build": "tsx scripts/console-pull.ts && tsx scripts/check-console.ts && tsx scripts/generate-well-known.ts && tsx scripts/script-fonts.ts && tsx scripts/draw-illustrations.mjs && next build && tsx scripts/postbuild.ts",
     "build:production": "CLAFINA_BUILD=production npm run check:production && CLAFINA_BUILD=production npm run build && CLAFINA_BUILD=production npm run check:content && npm run check:output && npm run check:links",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && npm run lint:security",
@@ -19,6 +19,8 @@
     "check:production": "tsx --tsconfig tsconfig.json scripts/check-production.ts",
     "check:css": "tsx scripts/check-logical-css.ts",
     "check:content": "tsx scripts/check-content.ts",
+    "check:console": "tsx scripts/check-console.ts",
+    "console:pull": "tsx scripts/console-pull.ts",
     "check:translations": "tsx scripts/check-translations.ts",
     "translations:lock": "tsx scripts/check-translations.ts --lock",
     "translations:typography": "tsx scripts/check-translations.ts --typography",

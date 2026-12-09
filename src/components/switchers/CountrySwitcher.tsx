@@ -1,18 +1,18 @@
 'use client';
 
 import { useId, useSyncExternalStore } from 'react';
+import { DEFAULT_LOCATION, knownLocation, type LocationCode } from '@/console/data';
 
-export type CountryCode = 'global' | 'ng';
+export type CountryCode = LocationCode;
 export const COUNTRY_STORAGE_KEY = 'clafina.country';
 
 export function readCountry(): CountryCode {
   if (memory) return memory;
   try {
-    const v = localStorage.getItem(COUNTRY_STORAGE_KEY);
-    // Anything else, including the Latin America choice an earlier version offered, reads as Global.
-    return v === 'ng' ? v : 'global';
+    // A code the console no longer sends (such as the Latin America choice an earlier version offered) reads as the default.
+    return knownLocation(localStorage.getItem(COUNTRY_STORAGE_KEY));
   } catch {
-    return 'global';
+    return DEFAULT_LOCATION;
   }
 }
 
@@ -33,7 +33,7 @@ export function setCountry(value: CountryCode): void {
 
 /** Country changes currency and prices only; it never changes the page address. */
 export function useCountry(): CountryCode {
-  return useSyncExternalStore(subscribeCountry, readCountry, () => 'global' as CountryCode);
+  return useSyncExternalStore(subscribeCountry, readCountry, () => DEFAULT_LOCATION);
 }
 
 export function CountrySwitcher({ label, options }: { label: string; options: { code: CountryCode; name: string }[] }) {

@@ -9,6 +9,7 @@ import { PlanCards } from '@/components/pricing/PlanCards';
 import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
 import { PLANS, featureLines, limitLines, type PlanId } from '@/lib/pricing-page';
+import { DEFAULT_LOCATION, LOCATIONS, priceFor, type LocationCode } from '@/console/data';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { Eyebrow, HeroAura } from '@/components/sections/ui';
 
@@ -32,13 +33,13 @@ export default async function Pricing({ params }: Props) {
   const contactSales = pageAvailable('contact-sales') ? localePath(locale, routeById('contact-sales')!.path) : null;
   const compare = pageAvailable('pricing-compare') ? localePath(locale, routeById('pricing-compare')!.path) : null;
   // Every plan's price for every country, written here once so the browser never formats currencies.
-  const prices = Object.fromEntries(PLANS.map((p) => [p.id, Object.fromEntries((['global', 'ng'] as const).map((code) => {
-    const { amount, currency } = p.price[code];
-    const shown = amount === null ? c.talkToUs : amount === 0 ? c.free
+  const prices = Object.fromEntries(PLANS.map((p) => [p.id, Object.fromEntries(LOCATIONS.map(({ code }) => {
+    const { amount, currency } = priceFor(p.id, code);
+    const text = amount === null ? c.talkToUs : amount === 0 ? c.free
       : new Intl.NumberFormat(lang, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(amount);
-    return [code, shown];
-  }))])) as Record<PlanId, Record<'global' | 'ng', string>>;
-  const countries = (['global', 'ng'] as const).map((code) => ({ code, name: t(`switcher.countries.${code}`) }));
+    return [code, { text, monthly: !!amount }];
+  }))])) as Record<PlanId, Record<LocationCode, { text: string; monthly: boolean }>>;
+  const countries = LOCATIONS.map(({ code }) => ({ code, name: t(`switcher.countries.${code}` as never) }));
   const text = Object.fromEntries(PLANS.map((p) => [p.id, {
     ...c.plans[p.id],
     href: p.id === 'enterprise' ? (contactSales ?? signupUrl({ locale })) : signupUrl({ locale, plan: p.id }),
@@ -46,7 +47,7 @@ export default async function Pricing({ params }: Props) {
     limits: limitLines(p, c, number),
   }])) as Record<PlanId, { name: string; tagline: string; cta: string; href: string; features: string[]; limits: string[] }>;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-  const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers: PLANS.filter((p) => p.price.global.amount !== null).map((p) => ({ '@type': 'Offer', name: c.plans[p.id].name, price: p.price.global.amount, priceCurrency: 'USD' })) };
+  const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers: PLANS.map((p) => ({ plan: p, ...priceFor(p.id, DEFAULT_LOCATION) })).filter((o) => o.amount !== null).map((o) => ({ '@type': 'Offer', name: c.plans[o.plan.id].name, price: o.amount, priceCurrency: o.currency })) };
 
   return (
     <main className="relative isolate">
