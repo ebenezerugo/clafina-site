@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { localeEnabled } from '../src/config/switches';
 
 test('English pages load no fonts for other scripts', async ({ page }) => {
   const fonts: string[] = [];
@@ -9,6 +10,7 @@ test('English pages load no fonts for other scripts', async ({ page }) => {
 });
 
 test('Arabic pages link the Arabic font only', async ({ page }) => {
+  test.skip(!localeEnabled('ar'), 'Arabic is not offered yet');
   await page.goto('/ar/');
   await expect(page.locator('link[href^="/fonts/"]')).toHaveAttribute('href', '/fonts/arabic.css');
 });

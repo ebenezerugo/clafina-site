@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { alternates, organizationJsonLd, robotsFor, sitemapXml } from '@/lib/seo';
+import { READY_LANGUAGES } from '@/config/switches';
 
 describe('seo', () => {
   it('points the canonical at the page in its own language', () => {
@@ -8,8 +9,9 @@ describe('seo', () => {
   it('lists every enabled language and an English default', () => {
     const langs = alternates('en', '/').languages;
     expect(langs['x-default']).toBe('https://clafina.com/en/');
-    expect(langs['zh-Hans']).toBe('https://clafina.com/zh/');
-    expect(Object.keys(langs)).toHaveLength(21);
+    expect(langs['de']).toBe('https://clafina.com/de/');
+    expect(langs['zh-Hans']).toBeUndefined();
+    expect(Object.keys(langs)).toHaveLength(READY_LANGUAGES.length + 1);
   });
   it('keeps draft languages out of search', () => {
     expect(robotsFor('yo')).toEqual({ index: false, follow: true });

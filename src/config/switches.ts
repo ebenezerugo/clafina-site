@@ -2,6 +2,9 @@ import { LOCALES, localeInfo, type Locale } from './locales';
 import { ROUTES, routeById, type RouteId } from './routes';
 import { buildMode, type BuildMode } from '../lib/build-mode';
 
+/** The languages translated in full (English is the source). Every other language stays off until it is finished. */
+export const READY_LANGUAGES: readonly Locale[] = ['en', 'fr', 'es', 'pt', 'pcm', 'ha', 'yo', 'ig', 'de'];
+
 export interface Switch {
   on: boolean;
   note: string;
@@ -45,11 +48,12 @@ export const SWITCHES = {
   },
   pages: Object.fromEntries(ROUTES.map((r) => [r.id, on(`The ${r.id} page.`)])) as Keyed<RouteId>,
   sections: {} as Record<string, Switch>,
-  languages: Object.fromEntries(LOCALES.map((l) => [l.code, { on: true, indexed: true, note: `${l.englishName}.` }])) as Keyed<Locale, LanguageSwitch>,
+  // Only finished languages are offered: a language that is still being translated has no pages, is not in the
+  // language menu and is not offered to search engines. Turn one on here when it is translated in full.
+  languages: Object.fromEntries(LOCALES.map((l) => [l.code, { on: READY_LANGUAGES.includes(l.code), indexed: true, note: `${l.englishName}.` }])) as Keyed<Locale, LanguageSwitch>,
   countries: {
     global: on('Global edition, prices in US dollars.'),
     ng: on('Nigeria edition, prices in naira.'),
-    latam: on('Latin America edition.'),
   },
   features: {
     newsletter: off('Newsletter sign-up in the footer.'),

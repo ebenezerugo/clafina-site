@@ -7,9 +7,17 @@ test('an unknown language shows the 404 page', async ({ page }) => {
 });
 
 test('a missing page in a language shows that language’s 404 page', async ({ page }) => {
-  // Swahili is not translated yet, so its 404 page still reads English while it carries the language.
-  const response = await page.goto('/sw/does-not-exist/');
+  const response = await page.goto('/pcm/does-not-exist/');
   expect(response?.status()).toBe(404);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'sw');
-  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/sw/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pcm');
+  await expect(page.getByRole('link', { name: 'Go di home page' })).toHaveAttribute('href', '/pcm/');
+});
+
+test('a language still being translated has no pages and is not offered', async ({ page }) => {
+  // Swahili is not finished, so it is switched off: its address is a 404 and the language menu leaves it out.
+  expect((await page.goto('/sw/'))?.status()).toBe(404);
+  await page.goto('/en/');
+  await page.getByRole('button', { name: /Language/ }).click();
+  await expect(page.getByRole('link', { name: 'Deutsch' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Kiswahili' })).toHaveCount(0);
 });

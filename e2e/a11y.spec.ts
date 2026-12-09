@@ -1,7 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { localeEnabled } from '../src/config/switches';
 
-for (const path of ['/en/', '/ar/', '/fr/', '/ja/', '/en/does-not-exist/', '/']) {
+// Arabic and Japanese come back here when they are turned on; until then they have no pages.
+const PATHS = ['/en/', '/ar/', '/fr/', '/ja/', '/en/does-not-exist/', '/'].filter((p) => !/^\/(ar|ja)\//.test(p) || localeEnabled(p.slice(1, 3) as 'ar' | 'ja'));
+for (const path of PATHS) {
   test(`no accessibility violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     // The home hero's cards fade from one moment to the next. Caught half-way through a fade, their text is paler

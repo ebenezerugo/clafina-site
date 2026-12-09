@@ -1,11 +1,17 @@
 import { expect, test } from '@playwright/test';
+import { localeEnabled } from '../src/config/switches';
+
+// Arabic is off until it is translated in full; these come back when it is turned on.
+const ARABIC_OFF = !localeEnabled('ar');
 
 test('Arabic is right to left', async ({ page }) => {
+  test.skip(ARABIC_OFF, 'Arabic is not offered yet');
   await page.goto('/ar/');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
 
 test('the mobile menu opens from the start side in Arabic and English', async ({ page }) => {
+  test.skip(ARABIC_OFF, 'Arabic is not offered yet');
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [locale, side] of [['ar', 'right'], ['en', 'left']] as const) {
     await page.goto(`/${locale}/`);

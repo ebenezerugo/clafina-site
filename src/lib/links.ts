@@ -2,7 +2,7 @@ import type { Locale } from '../config/locales';
 import { PREVIEW_APP_URL, PREVIEW_SIGNUP_URL, SITE, fact } from '../config/site';
 import { CAMPAIGN_KEYS, type Campaign } from './campaign';
 
-export type Country = 'global' | 'ng' | 'latam';
+export type Country = 'global' | 'ng';
 
 const MARKETING_ORIGIN = 'https://clafina.com';
 
