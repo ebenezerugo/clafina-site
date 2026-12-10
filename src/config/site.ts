@@ -74,7 +74,7 @@ export const SITE = {
   /** Open roles on Careers. Empty or a placeholder: the page says there are none open. */
   openRoles: todo<{ title: string; place: string; href: string }[]>('Open roles: title, place and the application link'),
   crmEndpoint: todo<string>('Where form leads are sent (CRM endpoint or webhook)'),
-  turnstileSiteKey: todo<string>('Cloudflare Turnstile site key'),
+  turnstileSiteKey: todo<string>('Bot-check site key for the lead form'),
 };
 
 /** Fallbacks preview builds use while the app addresses are placeholders. */
