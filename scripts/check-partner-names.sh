@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Partner-name gate: no outside partner's name may reach a merchant (notes/partners-billing-plan.md, "Nobody sees a
 # partner's name"). On every push and in CI. The same file in every Clafina repository; what differs is .partner-names.json.
-#   scripts/check-partner-names.sh    exit 1 on a partner name in user-facing text; exit 2 on a missing file or tool
+#   scripts/check-partner-names.sh    exit 1 on a partner name in user-facing text; exit 2 on a missing file or tool,
+#                                     or a path that names no tracked file (a gate that checks nothing fails)
 # There is no baseline: a hit is fixed, or its path is exempted in .partner-names.json with a reason, in the same change.
 # Never push with --no-verify.
 #
@@ -29,6 +30,12 @@ FIXED=(); while IFS= read -r w; do FIXED+=(-e "$w"); done < <(jq -r '.names[]' "
 PATHS=(); while IFS= read -r g; do PATHS+=("$g"); done < <(jq -r '.paths[]' "$CONFIG")
 EXEMPT=(); while IFS= read -r g; do EXEMPT+=("$g"); done < <(jq -r '(.exempt // [])[].glob' "$CONFIG")
 ALWAYS=('test/*' 'tests/*' 'e2e/*' 'cypress/*' 'docs/*' 'documentation/*' '*.md' '*.spec.*' '*.test.*' '*_test.go' '*Test.kt' '*Tests.kt' '*/test/*' '*/tests/*' '*/__tests__/*' '*/fixtures/*' '*/cypress/*' '*/e2e/*' '*/docs/*' '*/documentation/*' '*.md.bak' '.partner-names.json' 'scripts/check-partner-names.sh' 'package-lock.json' '*/generated/*' '*.generated.*')
+
+# A repository that checks nothing is not checked: every path must name tracked files.
+for g in "${PATHS[@]}"; do
+  [ -n "$(git ls-files -- "$g" | head -1)" ] \
+    || { echo "partner-names: path '$g' in $CONFIG names no tracked file, so nothing there is checked" >&2; exit 2; }
+done
 
 # The glob is deliberately unquoted: it is a pattern.
 matches() { local f="$1"; shift; local g; for g in "$@"; do # shellcheck disable=SC2053
