@@ -54,6 +54,9 @@ CI runs all of them on every pull request (`.github/workflows/ci.yml`).
 
 ## Console data
 
+The full description of every API the site uses (console data, the form endpoint `POST /api/lead` and
+`GET /api/where`), with requests, responses, errors and settings, is in [docs/api.md](docs/api.md).
+
 The console app manages the languages on offer, the locations the site sells in, each location's currency and
 prices, and its payment gateways. The site builds from the last copy in `data/console/`:
 
