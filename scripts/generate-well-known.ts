@@ -2,7 +2,6 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, fact } from '../src/config/site';
-import { isOn } from '../src/config/switches';
 
 export interface AppIds { teamId: string; bundleId: string; packageName: string; sha256Fingerprints: string[] }
 
@@ -15,9 +14,8 @@ export function wellKnownFilesWith(ids: AppIds): Record<string, string> {
   return { 'apple-app-site-association': JSON.stringify(aasa, null, 2), 'assetlinks.json': JSON.stringify(assetlinks, null, 2) };
 }
 
-/** The deep-link files, or null while deep links are off or their values are placeholders. */
+/** The deep-link files, or null while their values are placeholders. */
 export function wellKnownFiles(): Record<string, string> | null {
-  if (!isOn('features.deepLinks')) return null;
   const teamId = fact(SITE.ios.teamId);
   const bundleId = fact(SITE.ios.bundleId);
   const packageName = fact(SITE.android.packageName);

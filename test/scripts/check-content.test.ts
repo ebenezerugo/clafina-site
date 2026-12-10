@@ -35,16 +35,6 @@ describe('checkContent', () => {
   });
 });
 
-describe('pre-launch names', () => {
-  const problems = checkContent('test/fixtures/content-claims', 'preview');
-  it('rejects an unknown pre-launch area', () => {
-    expect(problems).toContain('en/page.json items[1] names unknown pre-launch area "industry-nope"');
-  });
-  it('accepts real names', () => {
-    expect(problems.some((p) => p.includes('items[2]'))).toBe(false);
-  });
-});
-
 describe('screen content', () => {
   it('requires the illustrative mark and keeps copy rules, but allows figures', () => {
     expect(checkContent('test/fixtures/content-screens', 'preview')).toEqual([

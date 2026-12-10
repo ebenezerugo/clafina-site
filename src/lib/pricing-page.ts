@@ -1,11 +1,5 @@
 import { ALL_FEATURES, PLANS, type Plan, type PlanId } from '../config/plans';
-import { isOn } from '../config/switches';
 import type { PricingContent } from '../content/pricing';
-
-/** Whether plans may be shown: preview always, production only once pricing.plans is on. */
-export function plansVisible(): boolean {
-  return isOn('pricing.plans');
-}
 
 
 export function limitLines(plan: Plan, c: PricingContent, number: (n: number) => string): string[] {

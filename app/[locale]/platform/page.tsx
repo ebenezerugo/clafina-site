@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { isLocale, type Locale } from '@/config/locales';
 import { routeById } from '@/config/routes';
-import { pageAvailable } from '@/config/switches';
+import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { PlatformContent } from '@/content/platform';
 import { signupUrl } from '@/lib/links';

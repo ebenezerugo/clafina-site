@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
-import { localeEnabled } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
 import { loadContent } from '@/content/load';
 import { HelpHome } from '@/content/help';
 import { helpArticlePath, helpArticles, helpGuide, helpManual, helpModulePath, helpModules, helpUseCases, openPage } from '@/lib/help';
@@ -94,7 +94,7 @@ export default async function HelpModulePage({ params }: Props) {
             <h2 id="how-to-title" className="text-2xl font-extrabold tracking-tight">{c.howTo}</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {articles.map((a) => (
-                <li key={a.slug} data-prelaunch={a.prelaunch}>
+                <li key={a.slug}>
                   <a href={path(helpArticlePath(m.slug, a.slug))} className="lift shadow-sm block h-full rounded-xl border border-line bg-raised p-4 hover:border-ink">
                     <span className="font-semibold">{a.title}</span>
                     <span className="mt-1 block text-sm text-muted">{a.summary}</span>

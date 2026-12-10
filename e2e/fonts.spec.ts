@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { localeEnabled } from '../src/config/switches';
+import { localeEnabled } from '../src/config/locales';
 
 test('English pages load no fonts for other scripts', async ({ page }) => {
   const fonts: string[] = [];

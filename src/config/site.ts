@@ -1,4 +1,3 @@
-import { isOn } from './switches';
 
 /** A checkable fact: either its real value or a note on what to put there. */
 export type Fact<T> = { value: T } | { placeholder: string };
@@ -90,7 +89,7 @@ function placeholders(prefix: string, node: unknown): string[] {
   return [];
 }
 
-/** Placeholders a production build cannot ship with, given the switches as stored. */
+/** Placeholders a production build cannot ship with. */
 export function settingsProblems(): string[] {
   const required: [string, unknown][] = [
     ['SITE.legalName', SITE.legalName],
@@ -99,11 +98,7 @@ export function settingsProblems(): string[] {
     ['SITE.appUrl', SITE.appUrl],
     ['SITE.signupUrl', SITE.signupUrl],
   ];
-  if (isOn('features.deepLinks', 'production')) {
-    required.push(['SITE.stores', SITE.stores], ['SITE.ios', SITE.ios], ['SITE.android', SITE.android]);
-  }
-  if (isOn('features.demoBooking', 'production') || isOn('features.newsletter', 'production')) {
-    required.push(['SITE.crmEndpoint', SITE.crmEndpoint], ['SITE.turnstileSiteKey', SITE.turnstileSiteKey]);
-  }
+  required.push(['SITE.stores', SITE.stores], ['SITE.ios', SITE.ios], ['SITE.android', SITE.android]);
+  required.push(['SITE.crmEndpoint', SITE.crmEndpoint], ['SITE.turnstileSiteKey', SITE.turnstileSiteKey]);
   return required.flatMap(([name, node]) => placeholders(name, node));
 }

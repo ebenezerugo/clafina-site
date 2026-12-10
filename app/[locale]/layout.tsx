@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getMessages } from 'next-intl/server';
 import { LOCALES, isLocale, localeInfo } from '@/config/locales';
-import { localeEnabled } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
 import { fontClassFor } from '@/theme/fonts';
 import { scriptFontFor } from '@/theme/script-fonts';
 import type { CSSProperties } from 'react';

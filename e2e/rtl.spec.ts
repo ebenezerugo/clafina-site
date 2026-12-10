@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { localeEnabled } from '../src/config/switches';
+import { localeEnabled } from '../src/config/locales';
 
 // Arabic is off until it is translated in full; these come back when it is turned on.
 const ARABIC_OFF = !localeEnabled('ar');

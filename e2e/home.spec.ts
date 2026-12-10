@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { READY_LANGUAGES } from '../src/config/switches';
+import { READY_LANGUAGES } from '../src/config/locales';
 
 test('home renders in English', async ({ page }) => {
   await page.goto('/en/');

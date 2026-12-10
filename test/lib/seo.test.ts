@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { alternates, organizationJsonLd, robotsFor, sitemapXml } from '@/lib/seo';
-import { READY_LANGUAGES } from '@/config/switches';
+import { READY_LANGUAGES } from '@/config/locales';
 
 describe('seo', () => {
   it('points the canonical at the page in its own language', () => {

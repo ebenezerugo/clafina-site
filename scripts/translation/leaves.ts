@@ -17,7 +17,7 @@ export function leaves(node: unknown): Leaf[] {
 
 /** Keys whose values are identifiers, switches or references, never copy. */
 export const FIXED_KEYS: ReadonlySet<string> = new Set(
-  ('kind claim prelaunch sources id slug screen surface href icon tone initials currency routes module article anchor related picture trouble lastChecked for phone story scene route modules surfaces industries frame type pill dir payIcons paper blink fx done key covers code codes img brand widths reference page avatar').split(' '),
+  ('kind sources id slug screen surface href icon tone initials currency routes module article anchor related picture trouble lastChecked for phone story scene route modules surfaces industries frame type pill dir payIcons paper blink fx done key covers code codes img brand widths reference page avatar').split(' '),
 );
 
 /**

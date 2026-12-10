@@ -20,10 +20,10 @@ describe('navigation', () => {
   });
   it('drops pages, groups and menus that are not available', () => {
     const some = ROUTES.map((r) => ({ ...r, built: r.group === 'product' || r.group === 'industry' || r.id === 'pricing' }));
-    const visible = visibleNavFor(some, 'preview');
+    const visible = visibleNavFor(some);
     expect(visible.menus.map((m) => m.id)).toEqual(['product', 'industries']);
     expect(visible.links).toEqual(['pricing']);
-    const full = visibleNavFor(allBuilt, 'preview');
+    const full = visibleNavFor(allBuilt);
     expect(full.menus.map((m) => m.id)).toEqual(['product', 'industries', 'solutions', 'resources']);
     expect(full.links).toEqual(['pricing']);
   });

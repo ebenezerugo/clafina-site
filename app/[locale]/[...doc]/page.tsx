@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { routeById } from '@/config/routes';
 import { SITE, fact } from '@/config/site';
-import { localeEnabled, mentionable, pageAvailable } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
+import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { DocContent, DocWords } from '@/content/pages';
 import { docRoutes } from '@/lib/docs';
@@ -96,7 +97,7 @@ export default async function DocPage({ params }: Props) {
             {c.contact.email && <p className="mt-3">{email ? <a href={`mailto:${email}`} className="font-semibold hover:underline">{email}</a> : <span className="text-muted">{w.emailPending}</span>}</p>}
             {c.contact.routes.length > 0 && (
               <ul className="mt-4 flex flex-wrap gap-3">
-                {c.contact.routes.filter((id) => mentionable(id) && pageAvailable(id)).map((id) => <li key={id}><a href={localePath(locale, routeById(id)!.path)} className="inline-flex min-h-11 items-center rounded-control border border-line bg-raised px-4 font-semibold hover:border-ink">{t(`routes.${id}` as never)}</a></li>)}
+                {c.contact.routes.filter((id) => pageAvailable(id)).map((id) => <li key={id}><a href={localePath(locale, routeById(id)!.path)} className="inline-flex min-h-11 items-center rounded-control border border-line bg-raised px-4 font-semibold hover:border-ink">{t(`routes.${id}` as never)}</a></li>)}
               </ul>
             )}
           </section>

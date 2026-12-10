@@ -13,7 +13,6 @@ const Moment = z.strictObject({
   screen: z.string().optional(),
   /** The illustrated frame for this moment, from the industry's drawn story. */
   scene: z.string().regex(/^[a-z-]+$/).optional(),
-  prelaunch: z.string().optional(),
   /** What the product shows at this moment, drawn as a small window over the scene's picture. Names and money are tokens. */
   card: z.strictObject({
     app: z.string().min(1), kicker: z.string().min(1), title: z.string().min(1).optional(),
@@ -52,7 +51,7 @@ export const IndustryStory = z
     modulesTitle: z.string(),
     modules: z.array(z.string()).min(1),
     faqTitle: z.string(),
-    faq: z.array(z.strictObject({ q: z.string(), a: z.string(), prelaunch: z.string().optional() })).min(1),
+    faq: z.array(z.strictObject({ q: z.string(), a: z.string() })).min(1),
     relatedTitle: z.string(),
     related: z.array(z.string()),
     cta: z.strictObject({ title: z.string(), body: z.string() }),

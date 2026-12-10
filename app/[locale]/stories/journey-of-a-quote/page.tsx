@@ -3,7 +3,7 @@ import { preload } from 'react-dom';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, type Locale } from '@/config/locales';
 import { routeById } from '@/config/routes';
-import { pageAvailable } from '@/config/switches';
+import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { StoryContent } from '@/content/schema';
 import { signupUrl } from '@/lib/links';

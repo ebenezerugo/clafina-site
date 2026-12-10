@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale, type Locale } from '@/config/locales';
 import { NAV, navItemIds } from '@/config/nav';
 import { routeById } from '@/config/routes';
-import { mentionable, pageAvailable } from '@/config/switches';
+import { pageAvailable } from '@/config/routes';
 import { HomeContent, StoryContent } from '@/content/schema';
 import { loadContent } from '@/content/load';
 import { signupUrl } from '@/lib/links';
@@ -181,7 +181,7 @@ export default async function Home({ params }: Props) {
       <Section id="modules" eyebrow={c.modules.eyebrow} title={c.modules.title} intro={c.modules.intro} align="center">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {product.groups.map((g, i) => {
-            const items = g.items.filter((id) => mentionable(id));
+            const items = g.items;
             const wide = i === product.groups.length - 1 && product.groups.length % 3 === 2;
             return (
               <div key={g.id} className={`lift min-w-0 rounded-2xl p-7 ${BENTO_TINTS[i % BENTO_TINTS.length]} ${wide ? 'md:col-span-2' : ''}`}>

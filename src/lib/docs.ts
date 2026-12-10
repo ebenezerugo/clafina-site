@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROUTES, type RouteDef } from '@/config/routes';
-import { pageAvailable } from '@/config/switches';
+import { pageAvailable } from '@/config/routes';
 
 /** Pages that are applications, not documents: they use the lead form. */
 export const FORM_ROUTES = ['partners-apply', 'developers-signup'];

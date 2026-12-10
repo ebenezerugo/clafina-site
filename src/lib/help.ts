@@ -1,13 +1,11 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locale } from '@/config/locales';
-import { isOn } from '@/config/switches';
 import { loadContent } from '@/content/load';
 import { HelpCatalogue, HelpModuleGuide, type HelpArticle, type HelpModuleEntry } from '@/content/help';
 import { UseCaseFile } from '@/content/use-cases';
 import { ManualErrors, ManualFile, type ManualPage } from '@/content/manual';
-import { appUrl, openInAppUrl } from '@/lib/links';
-import { visible } from '@/lib/visible';
+import { openInAppUrl } from '@/lib/links';
 
 export const helpCatalogue = (locale: Locale) => loadContent(locale, 'help/catalogue', HelpCatalogue);
 
@@ -21,11 +19,11 @@ export function helpGuide(locale: Locale, module: string): HelpModuleGuide | nul
   return loadContent(locale, `help/guides/${module}`, HelpModuleGuide);
 }
 
-/** A guide's how-tos that may show: a pre-launch one only while its switch is on. */
-export const helpArticles = (guide: HelpModuleGuide | null): HelpArticle[] => (guide ? guide.articles.filter(visible) : []);
+/** A guide's how-tos. */
+export const helpArticles = (guide: HelpModuleGuide | null): HelpArticle[] => (guide ? guide.articles : []);
 
 /** Where "Open in Clafina" goes: the phone app when deep links are on, else the web app. */
-export const openPage = (path: string) => (isOn('features.deepLinks') ? openInAppUrl(path) : appUrl(path));
+export const openPage = (path: string) => openInAppUrl(path);
 
 export const helpModulePath = (module: string) => `/help/${module}/`;
 export const helpArticlePath = (module: string, article: string) => `/help/${module}/${article}/`;

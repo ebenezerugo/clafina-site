@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
-import { localeEnabled } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
 import { loadContent } from '@/content/load';
 import { HelpHome } from '@/content/help';
 import { helpArticles, helpCatalogue, helpGuide, helpModulePath, manualPages } from '@/lib/help';

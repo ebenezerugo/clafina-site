@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { ROUTES, routeById } from '@/config/routes';
-import { localeEnabled, mentionable, pageAvailable } from '@/config/switches';
-import { visible } from '@/lib/visible';
+import { localeEnabled } from '@/config/locales';
+import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { ProductContent } from '@/content/product';
 import { signupUrl } from '@/lib/links';
@@ -83,12 +83,12 @@ export default async function ProductPage({ params }: Props) {
       <Section id="features" title={c.featuresTitle}>
         <div className="grid gap-10 md:grid-cols-2">
           {c.features.map((group) => {
-            const items = group.items.filter(visible);
+            const items = group.items;
             return items.length ? (
               <div key={group.title}>
                 <h3 className="text-[13px] font-semibold text-muted">{group.title}</h3>
                 <ul className="mt-4 grid gap-3">
-                  {items.map((item) => <li key={item.text} className="flex gap-3 border-t border-line pt-3" data-prelaunch={item.prelaunch}><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0 text-good"><path d="M20 6 9 17l-5-5" /></svg><>{item.text}</></li>)}
+                  {items.map((item) => <li key={item.text} className="flex gap-3 border-t border-line pt-3"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0 text-good"><path d="M20 6 9 17l-5-5" /></svg><>{item.text}</></li>)}
                 </ul>
               </div>
             ) : null;
@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: Props) {
 
       <Section id="connects" title={c.connectsTitle} tone="surface">
         <ul className="grid gap-4 md:grid-cols-2">
-          {c.connects.filter((x) => mentionable(x.route)).map((x) => {
+          {c.connects.map((x) => {
             const href = link(x.route);
             const name = t(`routes.${x.route}` as never);
             return <li key={x.route} className="lift shadow-sm rounded-xl border border-line bg-raised p-5">{href ? <a href={href} className="font-bold hover:underline">{name}</a> : <span className="font-bold">{name}</span>}<p className="mt-1 text-muted">{x.text}</p></li>;
@@ -112,7 +112,7 @@ export default async function ProductPage({ params }: Props) {
 
       <Section id="industries" title={c.industriesTitle} tone="surface">
         <ul className="flex flex-wrap gap-3">
-          {c.industries.filter((id) => mentionable(id)).map((id) => {
+          {c.industries.map((id) => {
             const href = link(id);
             const name = t(`routes.${id}` as never);
             return <li key={id}>{href ? <a href={href} className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 font-medium hover:bg-surface">{name}</a> : <span className="inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 font-medium">{name}</span>}</li>;

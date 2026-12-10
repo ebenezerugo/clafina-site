@@ -1,9 +1,8 @@
 import { z } from 'zod';
 
-/** A sentence that may depend on a pre-launch feature. */
+/** A sentence of copy. */
 export const Claim = z.object({
   text: z.string().min(1),
-  prelaunch: z.string().optional(),
 });
 
 /** The made-up business in an industry story: always labelled as illustrative. */

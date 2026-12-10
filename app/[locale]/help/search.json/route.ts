@@ -1,5 +1,5 @@
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
-import { localeEnabled } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
 import type { HelpIndexEntry } from '@/components/help/HelpSearch';
 import { helpArticlePath, helpArticles, helpCatalogue, helpGuide, helpManual, helpModulePath } from '@/lib/help';
 import { HELP_LOCALES, localePath } from '@/lib/paths';

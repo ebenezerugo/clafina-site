@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LOCALES, isLocale, type Locale } from '@/config/locales';
 import { ROUTES, routeById } from '@/config/routes';
-import { localeEnabled, mentionable, pageAvailable } from '@/config/switches';
+import { localeEnabled } from '@/config/locales';
+import { pageAvailable } from '@/config/routes';
 import { LazyScene } from '@/components/stories/LazyScene';
 import { SceneCard, ScenePhoto } from '@/components/stories/ScenePhoto';
 import { frameUrl } from '@/illustrations/frames';
@@ -14,7 +15,6 @@ import { IndustryStory } from '@/content/industry';
 import { signupUrl } from '@/lib/links';
 import { localePath } from '@/lib/paths';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
-import { visible } from '@/lib/visible';
 import { Screen, isPhoneScreen } from '@/screens/Screen';
 import { CtaBand, CtaButtons, Eyebrow, HeroAura, Section } from '@/components/sections/ui';
 
@@ -52,8 +52,8 @@ export default async function IndustryPage({ params }: Props) {
   const link = (id: string) => (pageAvailable(id) ? localePath(locale, routeById(id)!.path) : null);
   const name = (id: string) => t(`routes.${id}` as never);
   const demo = link('demo');
-  const moments = c.moments.filter(visible);
-  const faq = c.faq.filter(visible);
+  const moments = c.moments;
+  const faq = c.faq;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   const chip = 'inline-flex min-h-11 items-center rounded-full border border-line bg-raised px-4 font-medium';
 
@@ -79,7 +79,7 @@ export default async function IndustryPage({ params }: Props) {
             /* A moment with a picture: the picture takes a little over half the width and the words stand beside it, with
                the product's card under them. The picture changes side from one moment to the next, so the day reads as a
                rhythm and not as a stack. Nothing lies on the picture. On a narrow page: heading, picture, words, card. */
-            <li key={m.time} data-prelaunch={m.prelaunch} className="grid gap-6 lg:grid-cols-12 lg:content-center lg:gap-x-14 lg:gap-y-5">
+            <li key={m.time} className="grid gap-6 lg:grid-cols-12 lg:content-center lg:gap-x-14 lg:gap-y-5">
               <div className={`min-w-0 lg:col-span-5 lg:row-start-1 lg:self-end ${i % 2 ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
                 <p className="flex flex-wrap items-center gap-3">
                   <time className="text-2xl font-extrabold tabular-nums">{m.time}</time>
@@ -109,7 +109,7 @@ export default async function IndustryPage({ params }: Props) {
               <SceneCard card={m.card} className={`lg:col-span-5 lg:row-start-3 lg:self-start ${i % 2 ? 'lg:col-start-1' : 'lg:col-start-8'}`} />
             </li>
           ) : (
-            <li key={m.time} data-prelaunch={m.prelaunch} className={`grid gap-6 border-s-2 border-line ps-6 ${m.scene && c.story ? 'lg:grid-cols-[1fr_1.4fr]' : m.screen ? (isPhoneScreen(m.screen) ? 'lg:grid-cols-[1fr_300px]' : 'lg:grid-cols-[1fr_1.4fr]') : ''} lg:gap-10`}>
+            <li key={m.time} className={`grid gap-6 border-s-2 border-line ps-6 ${m.scene && c.story ? 'lg:grid-cols-[1fr_1.4fr]' : m.screen ? (isPhoneScreen(m.screen) ? 'lg:grid-cols-[1fr_300px]' : 'lg:grid-cols-[1fr_1.4fr]') : ''} lg:gap-10`}>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-3">
                   <time className="text-2xl font-extrabold tabular-nums">{m.time}</time>
@@ -145,13 +145,13 @@ export default async function IndustryPage({ params }: Props) {
 
       <Section id="switches" title={c.switchesTitle} tone="surface">
         <ul className="grid gap-3 md:grid-cols-2">
-          {c.switchesOn.filter(visible).map((item) => <li key={item.text} data-prelaunch={item.prelaunch} className="flex gap-3 border-t border-line pt-3"><Tick /><>{item.text}</></li>)}
+          {c.switchesOn.map((item) => <li key={item.text} className="flex gap-3 border-t border-line pt-3"><Tick /><>{item.text}</></li>)}
         </ul>
       </Section>
 
       <Section id="shares" title={c.sharesTitle}>
         <ul className="grid gap-4 md:grid-cols-2">
-          {c.shares.filter((x) => mentionable(x.route)).map((x) => {
+          {c.shares.map((x) => {
             const href = link(x.route);
             return <li key={x.route} className="lift shadow-sm rounded-xl border border-line bg-raised p-5">{href ? <a href={href} className="font-bold hover:underline">{name(x.route)}</a> : <span className="font-bold">{name(x.route)}</span>}<p className="mt-1 text-muted">{x.text}</p></li>;
           })}
@@ -160,7 +160,7 @@ export default async function IndustryPage({ params }: Props) {
 
       <Section id="modules" title={c.modulesTitle} tone="surface">
         <ul className="flex flex-wrap gap-3">
-          {c.modules.filter((id) => mentionable(id)).map((id) => { const href = link(id); return <li key={id}>{href ? <a href={href} className={`${chip} hover:bg-surface`}>{name(id)}</a> : <span className={chip}>{name(id)}</span>}</li>; })}
+          {c.modules.map((id) => { const href = link(id); return <li key={id}>{href ? <a href={href} className={`${chip} hover:bg-surface`}>{name(id)}</a> : <span className={chip}>{name(id)}</span>}</li>; })}
         </ul>
       </Section>
 
@@ -168,7 +168,7 @@ export default async function IndustryPage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
           <h2 id="faq-title" className="text-3xl font-extrabold tracking-tight">{c.faqTitle}</h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
-            {faq.map((f) => <details key={f.q} className="group py-4" data-prelaunch={f.prelaunch}><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted">{f.a}</p></details>)}
+            {faq.map((f) => <details key={f.q} className="group py-4"><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span></summary><p className="mt-2 text-muted">{f.a}</p></details>)}
           </div>
         </div>
       </section>
@@ -176,7 +176,7 @@ export default async function IndustryPage({ params }: Props) {
       {c.related.length > 0 && (
         <Section id="related" title={c.relatedTitle} tone="surface">
           <ul className="flex flex-wrap gap-3">
-            {c.related.filter((id) => mentionable(id)).map((id) => { const href = link(id); return <li key={id}>{href ? <a href={href} className={`${chip} hover:bg-surface`}>{name(id)}</a> : <span className={chip}>{name(id)}</span>}</li>; })}
+            {c.related.map((id) => { const href = link(id); return <li key={id}>{href ? <a href={href} className={`${chip} hover:bg-surface`}>{name(id)}</a> : <span className={chip}>{name(id)}</span>}</li>; })}
           </ul>
         </Section>
       )}
