@@ -1,8 +1,9 @@
 import type { Locale } from '../config/locales';
 import { PREVIEW_APP_URL, PREVIEW_SIGNUP_URL, SITE, fact } from '../config/site';
 import { CAMPAIGN_KEYS, type Campaign } from './campaign';
+import type { LocationCode } from '../console/data';
 
-export type Country = 'global' | 'ng';
+export type Country = LocationCode;
 
 const MARKETING_ORIGIN = 'https://clafina.com';
 

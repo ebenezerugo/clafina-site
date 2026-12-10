@@ -52,9 +52,27 @@ CI runs all of them on every pull request (`.github/workflows/ci.yml`).
 | `src/brand/Logo.tsx` | The only place the logo is drawn |
 | `src/lib/links.ts` | The one builder for sign-up, app and open-in-app links |
 
+## Console data
+
+The console app manages the languages on offer, the locations the site sells in, each location's currency and
+prices, and its payment gateways. The site builds from the last copy in `data/console/`:
+
+| File | Endpoint | Shape (`src/console/schema.ts`) |
+|---|---|---|
+| `data/console/languages.json` | `GET {CONSOLE_API_URL}/site/languages` | `LanguagesData`: `{ "languages": ["en", …] }`, English first |
+| `data/console/locations.json` | `GET {CONSOLE_API_URL}/site/locations` | `LocationsData`: `{ "default": "global", "locations": [{ "code", "currency", "prices": { "free", "growth", "business", "enterprise" }, "gateways": [] }] }` |
+
+A price is a whole monthly amount in the location's currency: `0` is free, `null` is "talk to us".
+
+`npm run build` first runs `npm run console:pull`, which replaces both files from the console when
+`CONSOLE_API_URL` is set (`CONSOLE_API_TOKEN`, if set, goes as a bearer token), then `npm run check:console`,
+which fails the build if a file breaks its shape, a language offered is not translated, or a location has no name in
+`messages/en.json` (`switcher.countries`) or no note in `content/en/pricing.json` (`editionNote`).
+
+The site is built ahead of time, so a change in the console shows after the next build.
+
 ## Settings
 
-Prices, languages, prices by location and payment gateways will come from the console app through its endpoints.
 A production build (`npm run build:production`) refuses to run while a required fact in `src/config/site.ts` is still
 a placeholder.
 

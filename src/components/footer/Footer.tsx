@@ -11,6 +11,7 @@ import { LanguageSwitcher } from '@/components/switchers/LanguageSwitcher';
 import { footerModel, type FooterColumnId } from './footer-model';
 import { FooterFold } from './FooterFold';
 import { FooterSection } from './FooterSection';
+import { LOCATIONS } from '@/console/data';
 
 /**
  * The footer's link area, laid out by weight: Product (in its groups) and Industries take wide columns of their own,
@@ -22,7 +23,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
   const model = footerModel();
   const languages = LOCALES.filter((l) => localeEnabled(l.code)).map((l) => ({ code: l.code, endonym: l.endonym, hreflang: l.hreflang, dir: l.dir }));
-  const countries = (['global', 'ng'] as const).map((code) => ({ code, name: t(`switcher.countries.${code}`) }));
+  const countries = LOCATIONS.map(({ code }) => ({ code, name: t(`switcher.countries.${code}` as never) }));
   const badges = Object.entries(model.top.appBadges) as [('appStore' | 'googlePlay'), string][];
   const column = (id: FooterColumnId) => model.columns.find((c) => c.id === id);
   const href = (id: string) => localePath(locale, routeById(id)!.path);
