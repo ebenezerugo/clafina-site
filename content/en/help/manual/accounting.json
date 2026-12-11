@@ -413,6 +413,16 @@
             "link-chain index",
             "LIFO layer"
           ]
+        },
+        {
+          "key": "clafina-books-where",
+          "question": "Where Clafina's own billing posts",
+          "answer": "In Clafina's own organisation, Clafina's books under Finance, Accounting sets which account each line of Clafina's billing posts to, and shows subscriber receivables per currency against the Console. A line with no account of its own uses the posting account on this page.",
+          "words": [
+            "clafina books",
+            "clafina billing",
+            "subscriber receivables"
+          ]
         }
       ],
       "troubles": [
@@ -524,6 +534,105 @@
         {
           "word": "LIFO reserve",
           "meaning": "How far the pool's LIFO value is below what its stock cost. Its change is posted at each run between cost of sales and the LIFO reserve account."
+        }
+      ]
+    },
+    {
+      "page": "/finance/clafina-books",
+      "purpose": "Where Clafina's billing posts in Clafina's own books, and what subscribers owe there against the Console.",
+      "lastChecked": "2026-12-11",
+      "questions": [
+        {
+          "key": "clafina-books-lines",
+          "question": "What each line on Clafina's books means",
+          "answer": "Each line is one kind of amount Clafina's billing posts. Revenue, plan fees is what plans earn; Revenue, usage is metered use; Revenue, domains is domains sold; Revenue, features, terms billed in advance and plan changes are the other kinds of invoice line. Tax, NG VAT is the VAT charged on invoices. Payments held at a gateway is money a payment gateway holds for Clafina until it pays out, and Fees charged by a gateway is what it keeps. Money recorded by hand is a payment entered without a gateway. Subscriber receivables is what subscribers owe. Held money is a payment that found no invoice, owed back or applied later. Deferred revenue is a term billed in advance and not yet earned. Bad debts written off is what was written off. Domain costs is what a partner charged for a domain, and Reseller balance is the money held with that partner. A line with no account of its own says which posting account it uses.",
+          "words": [
+            "clafina books",
+            "subscriber receivables",
+            "held money",
+            "gateway clearing",
+            "reseller balance",
+            "deferred revenue",
+            "clafina billing"
+          ]
+        },
+        {
+          "key": "clafina-books-map",
+          "question": "Send a line of Clafina's billing to its own account",
+          "answer": "On Clafina's books under Finance, choose the account beside the line. To send it back, choose Uses the … account.",
+          "steps": [
+            {
+              "lead": "Open Clafina's books",
+              "rest": " under Finance, Accounting. It shows only in Clafina's own organisation, to people who manage the books."
+            },
+            {
+              "lead": "Choose the account",
+              "rest": " beside the line. Only accounts of the kind the line takes, and that take postings, are offered. It is saved at once and kept in the finance audit trail."
+            },
+            {
+              "lead": "To send it back",
+              "rest": ", choose Uses the … account at the top of the list. The line posts to its posting account again."
+            },
+            {
+              "lead": "For a gateway or a partner",
+              "rest": ", use Another line: choose the kind, enter its id and the account, and press Add the line."
+            }
+          ],
+          "words": [
+            "map clafina account",
+            "clafina books account",
+            "posting key",
+            "clear mapping"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "clafina-books-differs",
+          "symptom": "Subscriber receivables differ from the Console",
+          "cause": "The books and the Console should agree in every currency. A difference is usually a refund made in a gateway's own dashboard still waiting for its credit note, a billing fact the books have not posted yet (for example one waiting in the posting backlog), or a line sent to the wrong account.",
+          "steps": [
+            {
+              "lead": "Open the posting backlog",
+              "rest": " on Books and posting and retry anything refused there.",
+              "see": "The backlog empties and the difference shrinks."
+            },
+            {
+              "lead": "Check Subscriber receivables",
+              "rest": " on Clafina's books: it should use the account the check reads.",
+              "see": "The line shows the subscriber receivables account."
+            },
+            {
+              "lead": "Look for a refund outside the Console",
+              "rest": "and issue its credit note in the Console.",
+              "see": "The difference closes once the credit note posts."
+            },
+            {
+              "lead": "Read the figures again",
+              "rest": "a few minutes later; waiting facts post every five minutes.",
+              "see": "Each currency shows Matches."
+            }
+          ],
+          "words": [
+            "clafina check differs",
+            "receivables do not match console",
+            "monthly check"
+          ]
+        },
+        {
+          "key": "clafina-books-console-unread",
+          "symptom": "The Console's figure couldn't be read",
+          "cause": "The ERP could not ask the Console what subscribers owe, so only the books' side is shown.",
+          "steps": [
+            {
+              "lead": "Open the page again later",
+              "rest": "",
+              "see": "The Console's figure and the difference show beside the books."
+            }
+          ],
+          "words": [
+            "console figure unavailable"
+          ]
         }
       ]
     },

@@ -7,9 +7,10 @@
   "pages": [
     {
       "page": "/billing",
-      "purpose": "Votre formule Clafina, ce que coûte ce mois-ci à ce jour et ce qu'il devrait coûter à son terme, ce que vous devez, ce que vous avez utilisé par rapport à ce qui est inclus, et vos factures.",
+      "purpose": "Votre formule Clafina, ce que coûte ce mois-ci à ce jour et ce qu'il devrait coûter à son terme, ce que vous devez, ce que vous avez utilisé par rapport à ce qui est inclus, vos crédits de l'Assistant, et vos factures.",
       "covers": [
         "billing/invoices/:id",
+        "billing/return",
         "signup/return"
       ],
       "words": [
@@ -20,6 +21,46 @@
         {
           "word": "Dépassement",
           "meaning": "Plus d'usage que ce que la formule inclut. Seule la part en trop est facturée."
+        },
+        {
+          "word": "Payer maintenant",
+          "meaning": "Ouvre dans un nouvel onglet la page de paiement de ce qu'une facture doit encore. Il apparaît pour le propriétaire et pour les personnes qui s'occupent de la facturation."
+        },
+        {
+          "word": "Page de paiement",
+          "meaning": "La page où vous payez une facture Clafina ou un domaine. Quand vous avez fini, elle vous ramène à Clafina, qui indique où en est le paiement."
+        },
+        {
+          "word": "Confirmer votre carte",
+          "meaning": "Quand Clafina déplace votre pays vers un autre prestataire de paiement, votre carte enregistrée y est confirmée par un petit prélèvement rendu aussitôt. Jusque-là, les renouvellements continuent de débiter votre carte enregistrée."
+        },
+        {
+          "word": "Remboursement échoué",
+          "meaning": "Un remboursement que Clafina a lancé sur une facture et que le prestataire de paiement n'a pas pu effectuer. L'équipe de Clafina le retente ; vous n'avez rien à faire."
+        },
+        {
+          "word": "Crédits de l'Assistant",
+          "meaning": "L'unité unique dans laquelle l'usage de l'Assistant est compté, quel que soit le travail : une question, la lecture d'un document ou une note vocale. Chaque formule en inclut un certain nombre chaque mois, et l'Assistant est présent dans toutes les formules."
+        },
+        {
+          "word": "Quota inclus",
+          "meaning": "Les crédits que votre formule inclut chaque mois civil. Ce qui n'est pas utilisé n'est pas reporté."
+        },
+        {
+          "word": "Pack",
+          "meaning": "Un nombre de crédits acheté en une fois, au prix affiché pour votre pays, taxes comprises. Les crédits achetés n'expirent jamais et sont utilisés après le quota inclus du mois."
+        },
+        {
+          "word": "Solde",
+          "meaning": "Les crédits achetés qui ne sont pas encore utilisés."
+        },
+        {
+          "word": "Plafond de dépenses",
+          "meaning": "Dans une formule payante, le maximum que le propriétaire autorise pour les crédits supplémentaires en un mois, au-delà du quota inclus et du solde. Il démarre à 0 : rien au-delà de votre formule n'est facturé tant que le propriétaire ne l'a pas relevé."
+        },
+        {
+          "word": "Quota épuisé",
+          "meaning": "La réponse de l'Assistant quand les crédits de ce mois sont utilisés : la réponse en cours se termine, et la suivante attend que vous achetiez des crédits, que le propriétaire relève le plafond de dépenses ou que le mois se termine."
         }
       ],
       "numbers": [
@@ -30,6 +71,14 @@
         {
           "name": "Prévision",
           "how": "Les compteurs progressent avec les jours à leur rythme, les niveaux comme les personnes qui peuvent se connecter restent où ils sont, et la TVA est ajoutée de nouveau."
+        },
+        {
+          "name": "Crédits de l'Assistant ce mois-ci",
+          "how": "Les crédits utilisés depuis le 1er du mois (UTC) par rapport au quota inclus, sur une seule barre. Quand les chiffres de l'Assistant ne peuvent pas être lus pour le moment, les chiffres s'affichent sans la barre."
+        },
+        {
+          "name": "Reste ce mois-ci",
+          "how": "Le quota inclus, le solde et ce que permet le plafond de dépenses, moins ce qui est utilisé ce mois-ci."
         }
       ],
       "questions": [
@@ -136,7 +185,7 @@
         {
           "key": "plan-change-upgrade",
           "question": "Passer à une formule plus grande",
-          "answer": "Seul un propriétaire change de formule. Appuyez sur Changer de formule dans Facturation et choisissez la formule. Avant toute confirmation, la page calcule ce que cela coûte. Pendant une période payée, la formule plus grande commence tout de suite, et seuls les jours restants de la période sont facturés maintenant, taxes comprises : l'aperçu indique le total, les jours couverts, la taxe et le mode de paiement, par exemple débité sur la carte se terminant par 4242. Si le paiement échoue, la formule a quand même changé et le paiement est retenté pendant les 14 jours suivants. Sans période payée, vous choisissez aussi À quelle fréquence vous payez : la première période est payée d'abord, et la formule change une fois le paiement passé. Si votre organisation demande une deuxième étape pour les paiements, vous la confirmez d'abord.",
+          "answer": "Seul un propriétaire change de formule. Appuyez sur Changer de formule dans Facturation et choisissez la formule. Avant toute confirmation, la page calcule ce que cela coûte. Pendant une période payée, la formule plus grande commence tout de suite, et seuls les jours restants de la période sont facturés maintenant, taxes comprises : l'aperçu indique le total, les jours couverts, la taxe et le mode de paiement, par exemple débité sur la carte se terminant par 4242. Si le paiement échoue, la formule a quand même changé et le paiement est retenté pendant les 14 jours suivants. Sans période payée, vous choisissez aussi À quelle fréquence vous payez : la première période est payée d'abord, et la formule change une fois le paiement passé. Si votre organisation demande une deuxième étape pour les paiements, vous la confirmez d'abord. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "steps": [
             {
               "lead": "Appuyez sur Changer de formule",
@@ -168,7 +217,7 @@
         {
           "key": "plan-change-downgrade",
           "question": "Passer à une formule plus petite, ou à Gratuit",
-          "answer": "Appuyez sur Changer de formule dans Facturation et choisissez la formule plus petite ou Gratuit. L'aperçu indique la formule et le jour où elle commence, par exemple Starter à partir du 1er avril. Rien n'est remboursé : le changement attend la fin de votre période payée, et vous gardez votre formule jusque-là. Les fonctionnalités que la formule plus petite n'a pas sont listées comme désactivées. Appuyez sur Changer de formule pour confirmer. Facturation affiche alors le changement en attente, par exemple Passe à Starter le 1er avril, et vous pouvez l'annuler jusqu'à ce jour.",
+          "answer": "Appuyez sur Changer de formule dans Facturation et choisissez la formule plus petite ou Gratuit. L'aperçu indique la formule et le jour où elle commence, par exemple Starter à partir du 1er avril. Rien n'est remboursé : le changement attend la fin de votre période payée, et vous gardez votre formule jusque-là. Les fonctionnalités que la formule plus petite n'a pas sont listées comme désactivées. Appuyez sur Changer de formule pour confirmer. Facturation affiche alors le changement en attente, par exemple Passe à Starter le 1er avril, et vous pouvez l'annuler jusqu'à ce jour. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "words": [
             "passer à une formule inférieure",
             "formule plus petite",
@@ -183,7 +232,7 @@
         {
           "key": "plan-change-cancel",
           "question": "Annuler un changement de formule en attente",
-          "answer": "Le passage à une formule plus petite ou à Gratuit attend la fin de votre période payée, et Facturation l'affiche, par exemple Passe à Starter le 1er avril. Un propriétaire appuie sur Annuler ce changement juste en dessous. Votre formule continue alors telle quelle, et rien n'est facturé.",
+          "answer": "Le passage à une formule plus petite ou à Gratuit attend la fin de votre période payée, et Facturation l'affiche, par exemple Passe à Starter le 1er avril. Un propriétaire appuie sur Annuler ce changement juste en dessous. Votre formule continue alors telle quelle, et rien n'est facturé. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "words": [
             "annuler le changement",
             "annuler la rétrogradation",
@@ -211,7 +260,7 @@
         {
           "key": "trial-how-it-works",
           "question": "Comment fonctionne un essai et comment il se termine",
-          "answer": "Pendant un essai, la vignette de la formule dans Facturation affiche L'essai se termine et la date, avec Payer maintenant pour un propriétaire. Les propriétaires et les personnes qui s'occupent de la facturation reçoivent un rappel 7 jours et 2 jours avant la fin, dans l'application et par e-mail, avec Payer maintenant. Si la formule n'est pas payée à la date de fin, l'entreprise passe à Gratuit ce jour-là et garde toutes ses données, et vous êtes prévenu : Votre essai est terminé : l'entreprise est en Gratuit. Choisir une autre formule payante pendant l'essai y transfère l'essai, qui se termine le même jour, sans frais. Choisir Gratuit met fin à l'essai, sans frais.",
+          "answer": "Pendant un essai, la vignette de la formule dans Facturation affiche L'essai se termine et la date, avec Payer maintenant pour un propriétaire. Les propriétaires et les personnes qui s'occupent de la facturation reçoivent un rappel 7 jours et 2 jours avant la fin, dans l'application et par e-mail, avec Payer maintenant. Si la formule n'est pas payée à la date de fin, l'entreprise passe à Gratuit ce jour-là et garde toutes ses données, et vous êtes prévenu : Votre essai est terminé : l'entreprise est en Gratuit. Choisir une autre formule payante pendant l'essai y transfère l'essai, qui se termine le même jour, sans frais. Choisir Gratuit met fin à l'essai, sans frais. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "words": [
             "essai",
             "essai gratuit",
@@ -226,7 +275,7 @@
         {
           "key": "trial-pay-now",
           "question": "Payer votre formule pendant un essai",
-          "answer": "Appuyez sur Payer maintenant à côté de L'essai se termine dans Facturation, ou dans le rappel. Payer votre formule s'ouvre avec la formule de l'essai : choisissez À quelle fréquence vous payez et lisez le total taxes comprises. Appuyez sur Payer et le total, ou sur Aller au paiement. Une fois le paiement reçu, votre période payée commence, aucun jour d'essai n'est facturé, et vous êtes prévenu : Votre formule est payée. Pas maintenant ferme la fenêtre sans payer.",
+          "answer": "Appuyez sur Payer maintenant à côté de L'essai se termine dans Facturation, ou dans le rappel. Payer votre formule s'ouvre avec la formule de l'essai : choisissez À quelle fréquence vous payez et lisez le total taxes comprises. Appuyez sur Payer et le total, ou sur Aller au paiement. Une fois le paiement reçu, votre période payée commence, aucun jour d'essai n'est facturé, et vous êtes prévenu : Votre formule est payée. Pas maintenant ferme la fenêtre sans payer. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "words": [
             "payer maintenant",
             "payer l'essai",
@@ -241,7 +290,7 @@
         {
           "key": "signup-finish-plan",
           "question": "Terminer la mise en place de votre formule après l'inscription",
-          "answer": "Si vous êtes entré dans votre entreprise avant que votre formule payante soit en place, par exemple parce que la facturation était injoignable pendant l'inscription, l'entreprise fonctionne avec Gratuit et rien n'est perdu. Un propriétaire voit Terminer la mise en place avec le nom de la formule dans Facturation, et une fois sur Accueil, où la carte peut être masquée. Appuyez sur son bouton pour démarrer l'essai de la formule ou pour payer, comme à l'étape Payer de l'inscription. Appuyer de nouveau ne facture jamais deux fois et ne démarre pas de second essai.",
+          "answer": "Si vous êtes entré dans votre entreprise avant que votre formule payante soit en place, par exemple parce que la facturation était injoignable pendant l'inscription, l'entreprise fonctionne avec Gratuit et rien n'est perdu. Un propriétaire voit Terminer la mise en place avec le nom de la formule dans Facturation, et une fois sur Accueil, où la carte peut être masquée. Appuyez sur son bouton pour démarrer l'essai de la formule ou pour payer, comme à l'étape Payer de l'inscription. Appuyer de nouveau ne facture jamais deux fois et ne démarre pas de second essai. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "words": [
             "terminer la mise en place",
             "formule pas en place",
@@ -250,6 +299,192 @@
             "finir la formule",
             "terminer l'inscription",
             "formule payante manquante"
+          ]
+        },
+        {
+          "key": "billing-pay-now",
+          "question": "Payer une facture Clafina maintenant",
+          "answer": "Appuyez sur Payer maintenant à côté de la facture dans Facturation, ou sur la facture elle-même. La page de paiement s'ouvre dans un nouvel onglet ; payez-y et vous revenez à Clafina. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
+          "words": [
+            "payer maintenant",
+            "payer la facture",
+            "payer en ligne",
+            "carte",
+            "page de paiement",
+            "régler la facture"
+          ],
+          "steps": [
+            {
+              "lead": "Appuyez sur Payer maintenant",
+              "rest": "à côté d'une facture ouverte dans Facturation, ou sous Payer cette facture sur la facture."
+            },
+            {
+              "lead": "Payez sur la page de paiement",
+              "rest": "qui s'ouvre dans un nouvel onglet. Si votre navigateur bloque l'onglet, appuyez sur Ouvrir la page de paiement."
+            },
+            {
+              "lead": "Revenez à Clafina.",
+              "rest": "La page indique Paiement reçu, En attente de la confirmation du paiement ou Le paiement n'a pas abouti, et Facturation relit la facture."
+            }
+          ]
+        },
+        {
+          "key": "billing-payment-return",
+          "question": "Voir si un paiement a abouti",
+          "answer": "Après la page de paiement, Clafina indique où en est le paiement, lu depuis votre compte : Paiement reçu, En attente de la confirmation du paiement ou Le paiement n'a pas abouti avec le motif du prestataire. Quand il n'a pas abouti, appuyez sur Payer maintenant pour réessayer, ou sur Retour à Facturation ou Retour au domaine pour continuer. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
+          "words": [
+            "état du paiement",
+            "mon paiement est-il passé",
+            "paiement confirmé",
+            "paiement en attente",
+            "paiement échoué",
+            "paiement refusé",
+            "réessayer le paiement"
+          ]
+        },
+        {
+          "key": "billing-confirm-card",
+          "question": "Confirmer votre carte",
+          "answer": "Quand Facturation, un avis ou un reçu vous demande de confirmer votre carte, appuyez sur Confirmer votre carte. La page de la carte s'ouvre dans un nouvel onglet ; confirmez-y la carte et vous revenez à Clafina. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
+          "words": [
+            "confirmer la carte",
+            "confirmation de carte",
+            "renouvellements",
+            "nouveau prestataire de paiement",
+            "carte enregistrée",
+            "mettre à jour la carte"
+          ],
+          "steps": [
+            {
+              "lead": "Ouvrez Facturation",
+              "rest": "ou appuyez sur Confirmer votre carte dans l'avis ou dans l'e-mail du reçu."
+            },
+            {
+              "lead": "Appuyez sur Confirmer votre carte",
+              "rest": "et la page de la carte s'ouvre dans un nouvel onglet."
+            },
+            {
+              "lead": "Confirmez-y la carte",
+              "rest": "et revenez à Clafina, qui indique que votre carte est en cours de confirmation."
+            }
+          ]
+        },
+        {
+          "key": "billing-refund-failed",
+          "question": "Un remboursement sur votre facture Clafina indique Remboursement échoué",
+          "answer": "Le prestataire de paiement n'a pas pu effectuer ce remboursement. L'équipe de Clafina le retente ; il n'y a rien sur quoi appuyer. Interrogez Clafina sur cette facture si vous avez une question.",
+          "words": [
+            "remboursement échoué",
+            "remboursement non reçu",
+            "remboursement annulé",
+            "où est mon remboursement"
+          ]
+        },
+        {
+          "key": "billing-assistant-credits",
+          "question": "Voir combien de l'Assistant vous avez utilisé",
+          "answer": "Ouvrez Facturation et allez à Crédits de l'Assistant : les crédits de ce mois-ci par rapport au quota inclus, votre solde et, dans une formule payante, le plafond de dépenses. L'application du téléphone affiche aussi ces chiffres, en lecture seule ; acheter des crédits et fixer le plafond de dépenses se font sur Clafina, sur le web.",
+          "words": [
+            "crédits de l'assistant",
+            "crédits IA",
+            "usage de l'assistant",
+            "quota inclus",
+            "limite de l'assistant",
+            "crédits restants",
+            "solde"
+          ],
+          "steps": [
+            {
+              "lead": "Ouvrez Facturation",
+              "rest": "et allez à Crédits de l'Assistant, ou appuyez sur Acheter des crédits dans le message Quota épuisé de l'Assistant."
+            },
+            {
+              "lead": "Lisez la barre :",
+              "rest": "les crédits de ce mois-ci par rapport au quota inclus. En pause s'affiche quand la prochaine question serait refusée."
+            },
+            {
+              "lead": "Lisez Solde et Reste ce mois-ci :",
+              "rest": "les crédits achetés pas encore utilisés, et ce qui reste ce mois-ci."
+            }
+          ]
+        },
+        {
+          "key": "billing-buy-credits",
+          "question": "Acheter des crédits de l'Assistant",
+          "answer": "Dans Facturation, sous Crédits de l'Assistant, appuyez sur Acheter des crédits, choisissez un pack, lisez le total taxes comprises et appuyez sur Acheter. Le propriétaire et les personnes qui s'occupent de la facturation peuvent acheter. Acheter des crédits et fixer le plafond de dépenses se font sur Clafina, sur le web.",
+          "words": [
+            "acheter des crédits",
+            "pack de crédits",
+            "recharger",
+            "plus d'assistant",
+            "assistant en pause",
+            "quota épuisé"
+          ],
+          "steps": [
+            {
+              "lead": "Appuyez sur Acheter des crédits",
+              "rest": "sous Crédits de l'Assistant dans Facturation."
+            },
+            {
+              "lead": "Choisissez un pack",
+              "rest": "et lisez son prix taxes comprises. Si le total a changé depuis que vous l'avez vu, le nouveau total s'affiche ; appuyez de nouveau sur Acheter pour l'accepter."
+            },
+            {
+              "lead": "Appuyez sur Acheter.",
+              "rest": "Avec une carte enregistrée, les crédits sont ajoutés aussitôt. Sinon, la page de paiement s'ouvre dans un nouvel onglet ; payez-y et vous revenez à Facturation, qui affiche le nouveau solde."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-limit",
+          "question": "Fixer le plafond de dépenses de l'Assistant",
+          "answer": "Seul le propriétaire le fixe, dans une formule payante, et il confirme toujours que c'est lui par une seconde étape. Dans Facturation, sous Crédits de l'Assistant, appuyez sur Modifier à côté de Plafond de dépenses. Acheter des crédits et fixer le plafond de dépenses se font sur Clafina, sur le web.",
+          "words": [
+            "plafond de dépenses",
+            "relever la limite",
+            "limite de l'assistant",
+            "crédits supplémentaires",
+            "dépassement",
+            "plafond"
+          ],
+          "steps": [
+            {
+              "lead": "Appuyez sur Modifier",
+              "rest": "à côté de Plafond de dépenses sous Crédits de l'Assistant."
+            },
+            {
+              "lead": "Saisissez le maximum que peuvent coûter les crédits supplémentaires en un mois,",
+              "rest": "de 0 jusqu'au maximum que permet votre formule. 0 arrête l'Assistant au quota inclus et à votre solde."
+            },
+            {
+              "lead": "Appuyez sur Enregistrer et confirmez que c'est vous",
+              "rest": "avec votre seconde étape. Le nouveau plafond s'affiche, et l'Assistant continue jusqu'à celui-ci."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-notices",
+          "question": "Pourquoi on vous a dit que 80 % ou 100 % du quota inclus de l'Assistant est utilisé",
+          "answer": "Le propriétaire et les personnes qui s'occupent de la facturation sont prévenus dans l'application et par e-mail quand 80 % et 100 % du quota inclus du mois sont utilisés, et quand le plafond de dépenses est atteint, une fois chacun par mois. L'avis ouvre Crédits de l'Assistant dans Facturation. Acheter des crédits et fixer le plafond de dépenses se font sur Clafina, sur le web.",
+          "words": [
+            "80%",
+            "100%",
+            "avis de quota",
+            "avis de l'assistant",
+            "e-mail de crédits",
+            "limite atteinte"
+          ]
+        },
+        {
+          "key": "billing-on-the-web",
+          "question": "Où payer et changer de formule",
+          "answer": "Les changements de formule, le paiement, Payer maintenant, la confirmation de votre carte, l'achat de crédits de l'Assistant et le plafond de dépenses se font sur Clafina, sur le web. L'application du téléphone affiche votre formule, le quota inclus de l'Assistant et ce que vous avez utilisé, la date de renouvellement et l'état, en lecture seule.",
+          "words": [
+            "payer depuis le téléphone",
+            "changer de formule depuis le téléphone",
+            "facturation dans l'application",
+            "uniquement sur le web",
+            "acheter des crédits depuis le téléphone"
           ]
         }
       ],
@@ -359,7 +594,7 @@
         {
           "key": "plan-limit-lock",
           "symptom": "Impossible d'ajouter une personne ou un emplacement : Votre formule permet… Retirez-en ou montez en gamme.",
-          "cause": "Votre entreprise a plus de personnes qui peuvent se connecter, ou plus d'emplacements, que sa formule n'en permet, souvent après un passage à une formule plus petite ou la fin d'un essai. Rien n'a été retiré et personne n'a été déconnecté, mais l'ajout de personnes (une invitation, un lot d'invitations ou un nouveau compte) ou d'emplacements attend que l'entreprise soit dans les limites. Seul le chiffre dépassé est bloqué. Accueil, Facturation et les écrans pour inviter des personnes et ajouter un emplacement affichent la même ligne.",
+          "cause": "Votre entreprise a plus de personnes qui peuvent se connecter, ou plus d'emplacements, que sa formule n'en permet, souvent après un passage à une formule plus petite ou la fin d'un essai. Rien n'a été retiré et personne n'a été déconnecté, mais l'ajout de personnes (une invitation, un lot d'invitations ou un nouveau compte) ou d'emplacements attend que l'entreprise soit dans les limites. Seul le chiffre dépassé est bloqué. Accueil, Facturation et les écrans pour inviter des personnes et ajouter un emplacement affichent la même ligne. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "steps": [
             {
               "lead": "Lisez la ligne",
@@ -394,7 +629,7 @@
         {
           "key": "plan-finish-unavailable",
           "symptom": "L'inscription indique Nous n'avons pas pu terminer votre formule. Réessayez",
-          "cause": "La facturation était injoignable à ce moment-là. Votre entreprise est déjà créée et fonctionne avec Gratuit. Cette tentative n'a rien facturé et n'a démarré aucun essai.",
+          "cause": "La facturation était injoignable à ce moment-là. Votre entreprise est déjà créée et fonctionne avec Gratuit. Cette tentative n'a rien facturé et n'a démarré aucun essai. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "steps": [
             {
               "lead": "Appuyez sur Réessayer",
@@ -421,7 +656,7 @@
         {
           "key": "trial-pay-no-trial",
           "symptom": "Payer maintenant indique Il n'y a pas d'essai à payer",
-          "cause": "L'essai est déjà terminé ou payé, donc Payer maintenant n'a rien à payer. La vignette de la formule dans Facturation affiche la formule sur laquelle vous êtes maintenant.",
+          "cause": "L'essai est déjà terminé ou payé, donc Payer maintenant n'a rien à payer. La vignette de la formule dans Facturation affiche la formule sur laquelle vous êtes maintenant. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
           "steps": [
             {
               "lead": "Rouvrez Facturation",
@@ -442,6 +677,92 @@
             "essai déjà terminé",
             "payer maintenant ne marche pas",
             "essai payé"
+          ]
+        },
+        {
+          "key": "billing-payment-failed",
+          "symptom": "Facturation indique qu'un paiement a échoué ou qu'une facture est en retard",
+          "cause": "Un paiement n'a pas abouti, ou une facture a passé son jour d'échéance avec un reste dû. Le bandeau en haut de Facturation indique lequel. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Payer maintenant",
+              "rest": "dans le bandeau, ou à côté de la facture.",
+              "see": "La page de paiement s'ouvre dans un nouvel onglet."
+            },
+            {
+              "lead": "Payez sur la page de paiement",
+              "rest": "et revenez à Clafina.",
+              "see": "La facture apparaît comme payée une fois le paiement confirmé, et le bandeau disparaît."
+            }
+          ],
+          "words": [
+            "paiement échoué",
+            "carte refusée",
+            "en retard",
+            "le paiement n'est pas passé"
+          ]
+        },
+        {
+          "key": "billing-payment-page-blocked",
+          "symptom": "Payer maintenant n'a pas ouvert la page de paiement",
+          "cause": "Votre navigateur a empêché le nouvel onglet de s'ouvrir tout seul. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Ouvrir la page de paiement",
+              "rest": "à côté de Payer maintenant.",
+              "see": "La page de paiement s'ouvre dans un nouvel onglet."
+            }
+          ],
+          "words": [
+            "fenêtre bloquée",
+            "la page de paiement ne s'est pas ouverte",
+            "rien ne s'est passé"
+          ]
+        },
+        {
+          "key": "billing-pay-now-too-many",
+          "symptom": "Payer maintenant indique trop d'essais",
+          "cause": "On ne peut appuyer sur Payer maintenant que quelques fois par minute, pour que personne n'ouvre des pages de paiement en masse. Changer de formule, la payer et confirmer votre carte se font sur Clafina, sur le web.",
+          "steps": [
+            {
+              "lead": "Attendez le temps indiqué,",
+              "rest": "puis appuyez de nouveau sur Payer maintenant.",
+              "see": "La page de paiement s'ouvre."
+            }
+          ],
+          "words": [
+            "trop d'essais",
+            "réessayez plus tard"
+          ]
+        },
+        {
+          "key": "billing-allowance-used",
+          "symptom": "L'Assistant indique Quota épuisé : achetez des crédits ou relevez votre plafond",
+          "cause": "Les crédits de l'Assistant de ce mois sont utilisés : le quota inclus, les crédits achetés et, dans une formule payante, ce que permet le plafond de dépenses. La réponse en cours s'est terminée ; la suivante attend. Il s'agit du quota inclus, jamais de la formule. Acheter des crédits et fixer le plafond de dépenses se font sur Clafina, sur le web.",
+          "steps": [
+            {
+              "lead": "Appuyez sur Acheter des crédits",
+              "rest": "dans le message, ou ouvrez Facturation et allez à Crédits de l'Assistant.",
+              "see": "Crédits de l'Assistant affiche En pause et les chiffres du mois."
+            },
+            {
+              "lead": "Achetez un pack",
+              "rest": "ou, en tant que propriétaire dans une formule payante, relevez le plafond de dépenses.",
+              "see": "En pause disparaît, et l'Assistant répond de nouveau."
+            },
+            {
+              "lead": "Si vous ne pouvez pas ouvrir Facturation,",
+              "rest": "demandez au propriétaire ou à la personne qui s'occupe de la facturation.",
+              "see": "L'Assistant répond de nouveau dès qu'ils l'ont fait."
+            }
+          ],
+          "words": [
+            "quota épuisé",
+            "assistant arrêté",
+            "assistant en pause",
+            "acheter des crédits",
+            "relevez votre plafond",
+            "l'assistant ne répond pas"
           ]
         }
       ]

@@ -7,9 +7,10 @@
   "pages": [
     {
       "page": "/billing",
-      "purpose": "Your plan with Clafina, what this month costs so far and is likely to cost by its end, what you owe, what you have used against what is included, and your invoices.",
+      "purpose": "Your plan with Clafina, what this month costs so far and is likely to cost by its end, what you owe, what you have used against what is included, your Assistant credits, and your invoices.",
       "covers": [
         "billing/invoices/:id",
+        "billing/return",
         "signup/return"
       ],
       "words": [
@@ -20,6 +21,46 @@
         {
           "word": "Over",
           "meaning": "More used than the plan includes. Only the part over is charged."
+        },
+        {
+          "word": "Pay now",
+          "meaning": "Opens the payment page for what an invoice still owes, in a new tab. It shows to the owner and the people who look after billing."
+        },
+        {
+          "word": "Payment page",
+          "meaning": "The page where you pay a Clafina invoice or a domain. When you finish there, it brings you back to Clafina, which says where the payment stands."
+        },
+        {
+          "word": "Confirm your card",
+          "meaning": "When Clafina moves your country to another payment provider, your saved card is confirmed there with a small charge that is given back at once. Renewals keep charging your saved card until then."
+        },
+        {
+          "word": "Refund failed",
+          "meaning": "A refund Clafina started on an invoice that the payment provider could not make. Clafina's staff try it again; you do not need to do anything."
+        },
+        {
+          "word": "Assistant credits",
+          "meaning": "The one unit the Assistant's use is counted in, whatever the work: a question, reading a document or a voice note. Every plan includes some each month, and the Assistant is on every plan."
+        },
+        {
+          "word": "Allowance",
+          "meaning": "The credits your plan includes each calendar month. What is not used does not carry over."
+        },
+        {
+          "word": "Pack",
+          "meaning": "A number of credits bought once, at the price shown for your country, with tax. Bought credits never expire and are used after the month's allowance."
+        },
+        {
+          "word": "Balance",
+          "meaning": "Bought credits not used yet."
+        },
+        {
+          "word": "Spending limit",
+          "meaning": "On a paid plan, the most the owner allows extra credits to cost in a month, past the allowance and the balance. It starts at 0, so nothing beyond your plan is charged until the owner raises it."
+        },
+        {
+          "word": "Allowance used",
+          "meaning": "The Assistant's answer once this month's credits are used: the answer in progress finishes, and the next waits until you buy credits, the owner raises the spending limit, or the month ends."
         }
       ],
       "numbers": [
@@ -30,6 +71,14 @@
         {
           "name": "Projected",
           "how": "Counters grow with the days at their pace, levels such as people who can sign in stay where they are, and VAT is added again."
+        },
+        {
+          "name": "Assistant credits this month",
+          "how": "Credits used since the 1st of the month (UTC) against the allowance, on one bar. When the Assistant's figures cannot be read just now, the figures show without the bar."
+        },
+        {
+          "name": "Left this month",
+          "how": "The allowance, the balance and what the spending limit allows, less what is used this month."
         }
       ],
       "questions": [
@@ -136,7 +185,7 @@
         {
           "key": "plan-change-upgrade",
           "question": "Move to a bigger plan",
-          "answer": "Only an owner changes the plan. Press Change plan on Billing and choose the plan. Before anything is confirmed, the page works out what it costs. In a paid term the bigger plan starts at once, and only the days left in the term are charged now, with tax: the preview says the total, the days it covers, the tax and how it is paid, such as charged to the card ending 4242. If the payment fails, the plan has still changed and the payment is tried again over the next 14 days. With no paid term yet, you also choose How often you pay: the first term is paid first, and the plan changes once the payment goes through. If your organisation asks for a second step on payments, you confirm it first.",
+          "answer": "Only an owner changes the plan. Press Change plan on Billing and choose the plan. Before anything is confirmed, the page works out what it costs. In a paid term the bigger plan starts at once, and only the days left in the term are charged now, with tax: the preview says the total, the days it covers, the tax and how it is paid, such as charged to the card ending 4242. If the payment fails, the plan has still changed and the payment is tried again over the next 14 days. With no paid term yet, you also choose How often you pay: the first term is paid first, and the plan changes once the payment goes through. If your organisation asks for a second step on payments, you confirm it first. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "steps": [
             {
               "lead": "Press Change plan",
@@ -168,7 +217,7 @@
         {
           "key": "plan-change-downgrade",
           "question": "Move to a smaller plan, or to Free",
-          "answer": "Press Change plan on Billing and choose the smaller plan or Free. The preview says the plan and the day it starts, such as Starter from 1 April. Nothing is refunded: the change waits for the end of your paid term, and you keep your plan until then. Features the smaller plan does not have are listed as switched off. Press Change plan to confirm. Billing then shows the change waiting, such as Moves to Starter on 1 April, and you can cancel it until that day.",
+          "answer": "Press Change plan on Billing and choose the smaller plan or Free. The preview says the plan and the day it starts, such as Starter from 1 April. Nothing is refunded: the change waits for the end of your paid term, and you keep your plan until then. Features the smaller plan does not have are listed as switched off. Press Change plan to confirm. Billing then shows the change waiting, such as Moves to Starter on 1 April, and you can cancel it until that day. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "words": [
             "downgrade",
             "smaller plan",
@@ -183,7 +232,7 @@
         {
           "key": "plan-change-cancel",
           "question": "Cancel a change of plan that is waiting",
-          "answer": "A move to a smaller plan or to Free waits for the end of your paid term, and Billing shows it, such as Moves to Starter on 1 April. An owner presses Cancel this change under it. Your plan then carries on as it is, and nothing is charged.",
+          "answer": "A move to a smaller plan or to Free waits for the end of your paid term, and Billing shows it, such as Moves to Starter on 1 April. An owner presses Cancel this change under it. Your plan then carries on as it is, and nothing is charged. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "words": [
             "cancel change",
             "undo downgrade",
@@ -211,7 +260,7 @@
         {
           "key": "trial-how-it-works",
           "question": "How a trial works and how it ends",
-          "answer": "During a trial the plan tile on Billing shows Trial ends and the date, with Pay now for an owner. Owners and the people who look after billing are reminded 7 days and 2 days before the end, in the app and by email, with Pay now. If the plan is not paid by the end date, the business moves to Free that day and keeps all its data, and you are told Your trial has ended: the business is on Free. Choosing another paid plan during the trial moves the trial to it, ending on the same day, with nothing charged. Choosing Free ends the trial, with nothing charged.",
+          "answer": "During a trial the plan tile on Billing shows Trial ends and the date, with Pay now for an owner. Owners and the people who look after billing are reminded 7 days and 2 days before the end, in the app and by email, with Pay now. If the plan is not paid by the end date, the business moves to Free that day and keeps all its data, and you are told Your trial has ended: the business is on Free. Choosing another paid plan during the trial moves the trial to it, ending on the same day, with nothing charged. Choosing Free ends the trial, with nothing charged. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "words": [
             "trial",
             "free trial",
@@ -226,7 +275,7 @@
         {
           "key": "trial-pay-now",
           "question": "Pay for your plan during a trial",
-          "answer": "Press Pay now beside Trial ends on Billing, or in the reminder. Pay for your plan opens with the trial's plan: choose How often you pay and read the total with tax. Press Pay and the total, or Go to payment. Once the payment is received your paid term starts, no trial day is charged, and you are told Your plan is paid. Not now closes it without paying.",
+          "answer": "Press Pay now beside Trial ends on Billing, or in the reminder. Pay for your plan opens with the trial's plan: choose How often you pay and read the total with tax. Press Pay and the total, or Go to payment. Once the payment is received your paid term starts, no trial day is charged, and you are told Your plan is paid. Not now closes it without paying. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "words": [
             "pay now",
             "pay trial",
@@ -241,7 +290,7 @@
         {
           "key": "signup-finish-plan",
           "question": "Finish setting up your plan after sign-up",
-          "answer": "If you went into your business before your paid plan was set up, for example because billing could not be reached during sign-up, the business works on Free and nothing is lost. An owner sees Finish setting up and the plan's name on Billing, and once on Home, where the card can be dismissed. Press the button on it to start the plan's trial or to pay, as on the sign-up's Pay step. Pressing it again never charges twice or starts a second trial.",
+          "answer": "If you went into your business before your paid plan was set up, for example because billing could not be reached during sign-up, the business works on Free and nothing is lost. An owner sees Finish setting up and the plan's name on Billing, and once on Home, where the card can be dismissed. Press the button on it to start the plan's trial or to pay, as on the sign-up's Pay step. Pressing it again never charges twice or starts a second trial. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "words": [
             "finish setting up",
             "plan not set up",
@@ -250,6 +299,192 @@
             "finish plan",
             "complete sign-up",
             "paid plan missing"
+          ]
+        },
+        {
+          "key": "billing-pay-now",
+          "question": "Pay a Clafina invoice now",
+          "answer": "Press Pay now beside the invoice in Billing, or on the invoice itself. The payment page opens in a new tab; pay there and you come back to Clafina. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
+          "words": [
+            "pay now",
+            "pay invoice",
+            "pay online",
+            "card",
+            "payment page",
+            "settle bill"
+          ],
+          "steps": [
+            {
+              "lead": "Press Pay now",
+              "rest": "beside an open invoice in Billing, or under Paying this invoice on the invoice."
+            },
+            {
+              "lead": "Pay on the payment page",
+              "rest": "that opens in a new tab. If your browser stops the tab, press Open the payment page."
+            },
+            {
+              "lead": "Come back to Clafina.",
+              "rest": "The page says Payment received, Waiting for the payment to be confirmed, or The payment did not complete, and Billing reads the invoice again."
+            }
+          ]
+        },
+        {
+          "key": "billing-payment-return",
+          "question": "See whether a payment went through",
+          "answer": "After the payment page, Clafina shows where the payment stands, read from your account: Payment received, Waiting for the payment to be confirmed, or The payment did not complete with the provider's reason. When it did not complete, press Pay now to try again, or Back to Billing or Back to the domain to carry on. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
+          "words": [
+            "payment status",
+            "did my payment go through",
+            "payment confirmed",
+            "payment pending",
+            "payment failed",
+            "payment declined",
+            "try the payment again"
+          ]
+        },
+        {
+          "key": "billing-confirm-card",
+          "question": "Confirm your card",
+          "answer": "When Billing, a notice or a receipt asks you to confirm your card, press Confirm your card. The card page opens in a new tab; confirm the card there and you come back to Clafina. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
+          "words": [
+            "confirm card",
+            "card confirmation",
+            "renewals",
+            "new payment provider",
+            "saved card",
+            "update card"
+          ],
+          "steps": [
+            {
+              "lead": "Open Billing",
+              "rest": "or press Confirm your card in the notice or the receipt email."
+            },
+            {
+              "lead": "Press Confirm your card",
+              "rest": "and the card page opens in a new tab."
+            },
+            {
+              "lead": "Confirm the card there",
+              "rest": "and come back to Clafina, which says your card is being confirmed."
+            }
+          ]
+        },
+        {
+          "key": "billing-refund-failed",
+          "question": "A refund on your Clafina invoice says Refund failed",
+          "answer": "The payment provider could not make that refund. Clafina's staff try it again; there is nothing for you to press. Ask Clafina about this invoice if you have a question.",
+          "words": [
+            "refund failed",
+            "refund not received",
+            "refund reversed",
+            "where is my refund"
+          ]
+        },
+        {
+          "key": "billing-assistant-credits",
+          "question": "See how much of the Assistant you have used",
+          "answer": "Open Billing and go to Assistant credits: this month's credits against the allowance, your balance, and the spending limit on a paid plan. The phone app shows these figures too, read-only; buying credits and setting the spending limit are done on Clafina on the web.",
+          "words": [
+            "assistant credits",
+            "ai credits",
+            "assistant usage",
+            "allowance",
+            "assistant limit",
+            "credits left",
+            "balance"
+          ],
+          "steps": [
+            {
+              "lead": "Open Billing",
+              "rest": "and go to Assistant credits, or press Buy credits on the Assistant's Allowance used message."
+            },
+            {
+              "lead": "Read the bar:",
+              "rest": "this month's credits against the allowance. Paused shows when the next question would be refused."
+            },
+            {
+              "lead": "Read Balance and Left this month:",
+              "rest": "the bought credits not used yet, and what is left this month."
+            }
+          ]
+        },
+        {
+          "key": "billing-buy-credits",
+          "question": "Buy Assistant credits",
+          "answer": "In Billing, under Assistant credits, press Buy credits, choose a pack, read the total with tax, and press Buy. The owner and the people who look after billing can buy. Buying credits and setting the spending limit are done on Clafina on the web.",
+          "words": [
+            "buy credits",
+            "credit pack",
+            "top up",
+            "more assistant",
+            "assistant paused",
+            "allowance used"
+          ],
+          "steps": [
+            {
+              "lead": "Press Buy credits",
+              "rest": "under Assistant credits in Billing."
+            },
+            {
+              "lead": "Choose a pack",
+              "rest": "and read its price with tax. If the total changed since you looked, the new total shows; press Buy again to accept it."
+            },
+            {
+              "lead": "Press Buy.",
+              "rest": "With a saved card the credits are added at once. Otherwise the payment page opens in a new tab; pay there and you come back to Billing, which shows the new balance."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-limit",
+          "question": "Set the Assistant spending limit",
+          "answer": "Only the owner sets it, on a paid plan, and always confirms it is them with a second step. In Billing, under Assistant credits, press Change beside Spending limit. Buying credits and setting the spending limit are done on Clafina on the web.",
+          "words": [
+            "spending limit",
+            "raise limit",
+            "assistant limit",
+            "extra credits",
+            "overage",
+            "cap"
+          ],
+          "steps": [
+            {
+              "lead": "Press Change",
+              "rest": "beside Spending limit under Assistant credits."
+            },
+            {
+              "lead": "Enter the most extra credits may cost in a month,",
+              "rest": "from 0 up to the most your plan allows. 0 stops the Assistant at the allowance and your balance."
+            },
+            {
+              "lead": "Press Save and confirm it is you",
+              "rest": "with your second step. The new limit shows, and the Assistant carries on up to it."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-notices",
+          "question": "Why you were told 80% or 100% of the Assistant allowance is used",
+          "answer": "The owner and the people who look after billing are told in the app and by email when 80% and 100% of the month's allowance is used, and when the spending limit is reached, once each a month. The notice opens Assistant credits in Billing. Buying credits and setting the spending limit are done on Clafina on the web.",
+          "words": [
+            "80%",
+            "100%",
+            "allowance notice",
+            "assistant notice",
+            "credits email",
+            "limit reached"
+          ]
+        },
+        {
+          "key": "billing-on-the-web",
+          "question": "Where you pay and change your plan",
+          "answer": "Plan changes, payment, Pay now, confirming your card, buying Assistant credits and the spending limit are done on Clafina on the web. The phone app shows your plan, the Assistant allowance and how much you have used, the renewal date and the status, read-only.",
+          "words": [
+            "pay on the phone",
+            "change plan on the phone",
+            "phone app billing",
+            "web only",
+            "buy credits on the phone"
           ]
         }
       ],
@@ -359,7 +594,7 @@
         {
           "key": "plan-limit-lock",
           "symptom": "Adding a person or a place is refused: Your plan allows… Remove some or upgrade.",
-          "cause": "Your business has more people who can sign in, or more places, than its plan allows, often after a move to a smaller plan or the end of a trial. Nothing was removed and nobody was signed out, but adding people (an invitation, a batch of invitations or a new account) or adding places waits until the business fits. Only the count that is over is locked. Home, Billing and the screens for inviting people and adding a place show the same line.",
+          "cause": "Your business has more people who can sign in, or more places, than its plan allows, often after a move to a smaller plan or the end of a trial. Nothing was removed and nobody was signed out, but adding people (an invitation, a batch of invitations or a new account) or adding places waits until the business fits. Only the count that is over is locked. Home, Billing and the screens for inviting people and adding a place show the same line. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "steps": [
             {
               "lead": "Read the line",
@@ -394,7 +629,7 @@
         {
           "key": "plan-finish-unavailable",
           "symptom": "Sign-up says We couldn't finish your plan. Try again",
-          "cause": "Billing could not be reached just now. Your business is already made and works on Free. This attempt charged nothing and started no trial.",
+          "cause": "Billing could not be reached just now. Your business is already made and works on Free. This attempt charged nothing and started no trial. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "steps": [
             {
               "lead": "Press Try again",
@@ -421,7 +656,7 @@
         {
           "key": "trial-pay-no-trial",
           "symptom": "Pay now says There is no trial to pay for",
-          "cause": "The trial has already ended or been paid, so there is nothing for Pay now to pay. The plan tile on Billing shows the plan you are on now.",
+          "cause": "The trial has already ended or been paid, so there is nothing for Pay now to pay. The plan tile on Billing shows the plan you are on now. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
           "steps": [
             {
               "lead": "Open Billing again",
@@ -442,6 +677,92 @@
             "trial already ended",
             "pay now not working",
             "trial paid"
+          ]
+        },
+        {
+          "key": "billing-payment-failed",
+          "symptom": "Billing says a payment failed or an invoice is overdue",
+          "cause": "A payment did not complete, or an invoice passed its due day with something still owed. The banner at the top of Billing says which. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
+          "steps": [
+            {
+              "lead": "Press Pay now",
+              "rest": "in the banner, or beside the invoice.",
+              "see": "The payment page opens in a new tab."
+            },
+            {
+              "lead": "Pay on the payment page",
+              "rest": "and come back to Clafina.",
+              "see": "The invoice shows as paid once the payment is confirmed, and the banner goes."
+            }
+          ],
+          "words": [
+            "payment failed",
+            "card declined",
+            "overdue",
+            "payment did not go through"
+          ]
+        },
+        {
+          "key": "billing-payment-page-blocked",
+          "symptom": "Pay now did not open the payment page",
+          "cause": "Your browser stopped the new tab from opening by itself. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
+          "steps": [
+            {
+              "lead": "Press Open the payment page",
+              "rest": "beside Pay now.",
+              "see": "The payment page opens in a new tab."
+            }
+          ],
+          "words": [
+            "popup blocked",
+            "payment page did not open",
+            "nothing happened"
+          ]
+        },
+        {
+          "key": "billing-pay-now-too-many",
+          "symptom": "Pay now says too many tries",
+          "cause": "Pay now can be pressed a few times a minute, so that no one opens payment pages in bulk. Changing your plan, paying for it and confirming your card are done on Clafina on the web.",
+          "steps": [
+            {
+              "lead": "Wait the time it says,",
+              "rest": "then press Pay now again.",
+              "see": "The payment page opens."
+            }
+          ],
+          "words": [
+            "too many tries",
+            "try again later"
+          ]
+        },
+        {
+          "key": "billing-allowance-used",
+          "symptom": "The Assistant says Allowance used: buy credits or raise your limit",
+          "cause": "This month's Assistant credits are used: the allowance, any bought credits and, on a paid plan, what the spending limit allows. The answer in progress finished; the next waits. It is about the allowance, never the plan. Buying credits and setting the spending limit are done on Clafina on the web.",
+          "steps": [
+            {
+              "lead": "Press Buy credits",
+              "rest": "on the message, or open Billing and go to Assistant credits.",
+              "see": "Assistant credits shows Paused and the month's figures."
+            },
+            {
+              "lead": "Buy a pack,",
+              "rest": "or, as the owner on a paid plan, raise the spending limit.",
+              "see": "Paused goes, and the Assistant answers again."
+            },
+            {
+              "lead": "If you may not open Billing,",
+              "rest": "ask the owner or the person who looks after billing.",
+              "see": "The Assistant answers again once they have."
+            }
+          ],
+          "words": [
+            "allowance used",
+            "assistant stopped",
+            "assistant paused",
+            "buy credits",
+            "raise your limit",
+            "assistant not answering"
           ]
         }
       ]

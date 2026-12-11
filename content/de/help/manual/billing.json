@@ -7,9 +7,10 @@
   "pages": [
     {
       "page": "/billing",
-      "purpose": "Ihr Tarif bei Clafina, was dieser Monat bisher kostet und bis zu seinem Ende voraussichtlich kosten wird, was Sie schulden, was Sie im Vergleich zum Enthaltenen genutzt haben, und Ihre Rechnungen.",
+      "purpose": "Ihr Tarif bei Clafina, was dieser Monat bisher kostet und bis zu seinem Ende voraussichtlich kosten wird, was Sie schulden, was Sie im Vergleich zum Enthaltenen genutzt haben, Ihre Assistent-Credits und Ihre Rechnungen.",
       "covers": [
         "billing/invoices/:id",
+        "billing/return",
         "signup/return"
       ],
       "words": [
@@ -20,6 +21,46 @@
         {
           "word": "Überschritten",
           "meaning": "Mehr genutzt, als der Tarif enthält. Berechnet wird nur der Teil darüber."
+        },
+        {
+          "word": "Jetzt bezahlen",
+          "meaning": "Öffnet in einem neuen Tab die Zahlungsseite für das, was eine Rechnung noch offen hat. Es erscheint beim Inhaber und bei den Personen, die sich um die Abrechnung kümmern."
+        },
+        {
+          "word": "Zahlungsseite",
+          "meaning": "Die Seite, auf der Sie eine Clafina-Rechnung oder eine Domain bezahlen. Wenn Sie dort fertig sind, kehren Sie zu Clafina zurück, und Clafina sagt Ihnen, wie es um die Zahlung steht."
+        },
+        {
+          "word": "Karte bestätigen",
+          "meaning": "Wenn Clafina Ihr Land zu einem anderen Zahlungsanbieter verschiebt, wird Ihre gespeicherte Karte dort mit einer kleinen Abbuchung bestätigt, die sofort zurückgegeben wird. Bis dahin werden Verlängerungen weiter von Ihrer gespeicherten Karte abgebucht."
+        },
+        {
+          "word": "Rückerstattung fehlgeschlagen",
+          "meaning": "Eine Rückerstattung, die Clafina für eine Rechnung veranlasst hat und die der Zahlungsanbieter nicht ausführen konnte. Die Mitarbeitenden von Clafina versuchen sie erneut; Sie müssen nichts tun."
+        },
+        {
+          "word": "Assistent-Credits",
+          "meaning": "Die eine Einheit, in der die Nutzung des Assistenten gezählt wird, egal um welche Arbeit es geht: eine Frage, das Lesen eines Dokuments oder eine Sprachnachricht. Jeder Tarif enthält jeden Monat einige, und der Assistent ist in jedem Tarif dabei."
+        },
+        {
+          "word": "Kontingent",
+          "meaning": "Die Credits, die Ihr Tarif in jedem Kalendermonat enthält. Was nicht genutzt wird, wird nicht in den nächsten Monat übertragen."
+        },
+        {
+          "word": "Paket",
+          "meaning": "Eine Anzahl Credits, die einmal gekauft wird, zum Preis für Ihr Land, mit Steuer. Gekaufte Credits verfallen nie und werden nach dem Kontingent des Monats verbraucht."
+        },
+        {
+          "word": "Guthaben",
+          "meaning": "Gekaufte Credits, die noch nicht verbraucht sind."
+        },
+        {
+          "word": "Ausgabenlimit",
+          "meaning": "In einem bezahlten Tarif der Höchstbetrag, den der Inhaber für zusätzliche Credits pro Monat erlaubt, über das Kontingent und das Guthaben hinaus. Es beginnt bei 0, sodass nichts über Ihren Tarif hinaus berechnet wird, bis der Inhaber es erhöht."
+        },
+        {
+          "word": "Kontingent aufgebraucht",
+          "meaning": "Die Antwort des Assistenten, wenn die Credits dieses Monats verbraucht sind: Die laufende Antwort wird zu Ende geführt, und die nächste wartet, bis Sie Credits kaufen, der Inhaber das Ausgabenlimit erhöht oder der Monat endet."
         }
       ],
       "numbers": [
@@ -30,6 +71,14 @@
         {
           "name": "Hochgerechnet",
           "how": "Zähler wachsen im bisherigen Tempo mit den Tagen, Bestandswerte wie die Zahl der Personen, die sich anmelden können, bleiben, wie sie sind, und die MwSt. wird wieder hinzugerechnet."
+        },
+        {
+          "name": "Assistent-Credits diesen Monat",
+          "how": "Seit dem 1. des Monats (UTC) genutzte Credits im Vergleich zum Kontingent, auf einem Balken. Wenn die Zahlen des Assistenten gerade nicht gelesen werden können, erscheinen sie ohne den Balken."
+        },
+        {
+          "name": "Diesen Monat noch übrig",
+          "how": "Das Kontingent, das Guthaben und das, was das Ausgabenlimit erlaubt, abzüglich dessen, was in diesem Monat genutzt wurde."
         }
       ],
       "questions": [
@@ -136,7 +185,7 @@
         {
           "key": "plan-change-upgrade",
           "question": "In einen größeren Tarif wechseln",
-          "answer": "Nur ein Inhaber ändert den Tarif. Klicken Sie unter Abrechnung auf Tarif ändern und wählen Sie den Tarif. Bevor etwas bestätigt wird, berechnet die Seite, was es kostet. In einer bezahlten Laufzeit beginnt der größere Tarif sofort, und nur die restlichen Tage der Laufzeit werden jetzt berechnet, mit Steuer: Die Vorschau nennt den Gesamtbetrag, die abgedeckten Tage, die Steuer und wie bezahlt wird, etwa von der Karte mit der Endung 4242 abgebucht. Schlägt die Zahlung fehl, ist der Tarif trotzdem geändert, und die Zahlung wird in den nächsten 14 Tagen erneut versucht. Ohne bezahlte Laufzeit wählen Sie auch Wie oft Sie zahlen: Die erste Laufzeit wird zuerst bezahlt, und der Tarif ändert sich, sobald die Zahlung durch ist. Verlangt Ihre Organisation einen zweiten Schritt bei Zahlungen, bestätigen Sie diesen zuerst.",
+          "answer": "Nur ein Inhaber ändert den Tarif. Klicken Sie unter Abrechnung auf Tarif ändern und wählen Sie den Tarif. Bevor etwas bestätigt wird, berechnet die Seite, was es kostet. In einer bezahlten Laufzeit beginnt der größere Tarif sofort, und nur die restlichen Tage der Laufzeit werden jetzt berechnet, mit Steuer: Die Vorschau nennt den Gesamtbetrag, die abgedeckten Tage, die Steuer und wie bezahlt wird, etwa von der Karte mit der Endung 4242 abgebucht. Schlägt die Zahlung fehl, ist der Tarif trotzdem geändert, und die Zahlung wird in den nächsten 14 Tagen erneut versucht. Ohne bezahlte Laufzeit wählen Sie auch Wie oft Sie zahlen: Die erste Laufzeit wird zuerst bezahlt, und der Tarif ändert sich, sobald die Zahlung durch ist. Verlangt Ihre Organisation einen zweiten Schritt bei Zahlungen, bestätigen Sie diesen zuerst. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "steps": [
             {
               "lead": "Klicken Sie auf Tarif ändern",
@@ -168,7 +217,7 @@
         {
           "key": "plan-change-downgrade",
           "question": "In einen kleineren Tarif oder zu Kostenlos wechseln",
-          "answer": "Klicken Sie unter Abrechnung auf Tarif ändern und wählen Sie den kleineren Tarif oder Kostenlos. Die Vorschau nennt den Tarif und den Tag, an dem er beginnt, etwa Starter ab 1. April. Nichts wird erstattet: Die Änderung wartet auf das Ende Ihrer bezahlten Laufzeit, und bis dahin behalten Sie Ihren Tarif. Funktionen, die der kleinere Tarif nicht hat, werden als abgeschaltet aufgeführt. Klicken Sie zur Bestätigung auf Tarif ändern. Die Abrechnung zeigt dann die wartende Änderung, etwa Wechselt am 1. April zu Starter, und Sie können sie bis zu diesem Tag abbrechen.",
+          "answer": "Klicken Sie unter Abrechnung auf Tarif ändern und wählen Sie den kleineren Tarif oder Kostenlos. Die Vorschau nennt den Tarif und den Tag, an dem er beginnt, etwa Starter ab 1. April. Nichts wird erstattet: Die Änderung wartet auf das Ende Ihrer bezahlten Laufzeit, und bis dahin behalten Sie Ihren Tarif. Funktionen, die der kleinere Tarif nicht hat, werden als abgeschaltet aufgeführt. Klicken Sie zur Bestätigung auf Tarif ändern. Die Abrechnung zeigt dann die wartende Änderung, etwa Wechselt am 1. April zu Starter, und Sie können sie bis zu diesem Tag abbrechen. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "words": [
             "Downgrade",
             "kleinerer Tarif",
@@ -183,7 +232,7 @@
         {
           "key": "plan-change-cancel",
           "question": "Eine wartende Tarifänderung abbrechen",
-          "answer": "Ein Wechsel in einen kleineren Tarif oder zu Kostenlos wartet auf das Ende Ihrer bezahlten Laufzeit, und die Abrechnung zeigt ihn an, etwa Wechselt am 1. April zu Starter. Ein Inhaber klickt darunter auf Diese Änderung abbrechen. Ihr Tarif läuft dann weiter wie bisher, und nichts wird berechnet.",
+          "answer": "Ein Wechsel in einen kleineren Tarif oder zu Kostenlos wartet auf das Ende Ihrer bezahlten Laufzeit, und die Abrechnung zeigt ihn an, etwa Wechselt am 1. April zu Starter. Ein Inhaber klickt darunter auf Diese Änderung abbrechen. Ihr Tarif läuft dann weiter wie bisher, und nichts wird berechnet. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "words": [
             "Änderung abbrechen",
             "Downgrade rückgängig",
@@ -211,7 +260,7 @@
         {
           "key": "trial-how-it-works",
           "question": "Wie eine Testphase funktioniert und wie sie endet",
-          "answer": "Während einer Testphase zeigt die Tarifkachel unter Abrechnung Testphase endet mit dem Datum, für einen Inhaber mit Jetzt bezahlen. Inhaber und die Personen, die sich um die Abrechnung kümmern, werden 7 Tage und 2 Tage vor dem Ende erinnert, in der App und per E-Mail, mit Jetzt bezahlen. Ist der Tarif bis zum Enddatum nicht bezahlt, wechselt das Unternehmen an diesem Tag zu Kostenlos und behält alle seine Daten, und Sie erhalten die Nachricht Ihre Testphase ist beendet: Das Unternehmen ist bei Kostenlos. Wählen Sie während der Testphase einen anderen bezahlten Tarif, geht die Testphase auf ihn über und endet am selben Tag, und nichts wird berechnet. Wählen Sie Kostenlos, endet die Testphase, und nichts wird berechnet.",
+          "answer": "Während einer Testphase zeigt die Tarifkachel unter Abrechnung Testphase endet mit dem Datum, für einen Inhaber mit Jetzt bezahlen. Inhaber und die Personen, die sich um die Abrechnung kümmern, werden 7 Tage und 2 Tage vor dem Ende erinnert, in der App und per E-Mail, mit Jetzt bezahlen. Ist der Tarif bis zum Enddatum nicht bezahlt, wechselt das Unternehmen an diesem Tag zu Kostenlos und behält alle seine Daten, und Sie erhalten die Nachricht Ihre Testphase ist beendet: Das Unternehmen ist bei Kostenlos. Wählen Sie während der Testphase einen anderen bezahlten Tarif, geht die Testphase auf ihn über und endet am selben Tag, und nichts wird berechnet. Wählen Sie Kostenlos, endet die Testphase, und nichts wird berechnet. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "words": [
             "Testphase",
             "kostenlose Testphase",
@@ -226,7 +275,7 @@
         {
           "key": "trial-pay-now",
           "question": "Ihren Tarif während einer Testphase bezahlen",
-          "answer": "Klicken Sie unter Abrechnung neben Testphase endet auf Jetzt bezahlen, oder in der Erinnerung. Bezahlen Sie Ihren Tarif öffnet sich mit dem Tarif der Testphase: Wählen Sie, wie oft Sie zahlen, und lesen Sie den Gesamtbetrag mit Steuer. Klicken Sie auf Bezahlen mit dem Betrag oder auf Zur Zahlung. Sobald die Zahlung eingegangen ist, beginnt Ihre bezahlte Laufzeit, kein Tag der Testphase wird berechnet, und Sie erhalten die Nachricht Ihr Tarif ist bezahlt. Nicht jetzt schließt das Fenster, ohne zu bezahlen.",
+          "answer": "Klicken Sie unter Abrechnung neben Testphase endet auf Jetzt bezahlen, oder in der Erinnerung. Bezahlen Sie Ihren Tarif öffnet sich mit dem Tarif der Testphase: Wählen Sie, wie oft Sie zahlen, und lesen Sie den Gesamtbetrag mit Steuer. Klicken Sie auf Bezahlen mit dem Betrag oder auf Zur Zahlung. Sobald die Zahlung eingegangen ist, beginnt Ihre bezahlte Laufzeit, kein Tag der Testphase wird berechnet, und Sie erhalten die Nachricht Ihr Tarif ist bezahlt. Nicht jetzt schließt das Fenster, ohne zu bezahlen. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "words": [
             "jetzt bezahlen",
             "Testphase bezahlen",
@@ -241,7 +290,7 @@
         {
           "key": "signup-finish-plan",
           "question": "Ihren Tarif nach der Registrierung fertig einrichten",
-          "answer": "Sind Sie in Ihr Unternehmen gegangen, bevor Ihr bezahlter Tarif eingerichtet war, etwa weil die Abrechnung bei der Registrierung nicht erreichbar war, arbeitet das Unternehmen mit Kostenlos, und nichts geht verloren. Ein Inhaber sieht Einrichtung abschließen mit dem Namen des Tarifs unter Abrechnung und einmal auf der Startseite, wo sich die Karte ausblenden lässt. Klicken Sie auf die Schaltfläche darin, um die Testphase des Tarifs zu starten oder zu bezahlen, wie im Schritt Bezahlen der Registrierung. Ein erneuter Klick berechnet nie doppelt und startet keine zweite Testphase.",
+          "answer": "Sind Sie in Ihr Unternehmen gegangen, bevor Ihr bezahlter Tarif eingerichtet war, etwa weil die Abrechnung bei der Registrierung nicht erreichbar war, arbeitet das Unternehmen mit Kostenlos, und nichts geht verloren. Ein Inhaber sieht Einrichtung abschließen mit dem Namen des Tarifs unter Abrechnung und einmal auf der Startseite, wo sich die Karte ausblenden lässt. Klicken Sie auf die Schaltfläche darin, um die Testphase des Tarifs zu starten oder zu bezahlen, wie im Schritt Bezahlen der Registrierung. Ein erneuter Klick berechnet nie doppelt und startet keine zweite Testphase. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "words": [
             "Einrichtung abschließen",
             "Tarif nicht eingerichtet",
@@ -250,6 +299,192 @@
             "Tarif abschließen",
             "Registrierung abschließen",
             "bezahlter Tarif fehlt"
+          ]
+        },
+        {
+          "key": "billing-pay-now",
+          "question": "Eine Clafina-Rechnung jetzt bezahlen",
+          "answer": "Klicken Sie unter Abrechnung neben der Rechnung oder auf der Rechnung selbst auf Jetzt bezahlen. Die Zahlungsseite öffnet sich in einem neuen Tab; bezahlen Sie dort, und Sie kehren zu Clafina zurück. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
+          "words": [
+            "jetzt bezahlen",
+            "Rechnung bezahlen",
+            "online bezahlen",
+            "Karte",
+            "Zahlungsseite",
+            "Rechnung begleichen"
+          ],
+          "steps": [
+            {
+              "lead": "Klicken Sie auf Jetzt bezahlen",
+              "rest": "neben einer offenen Rechnung unter Abrechnung oder auf der Rechnung unter Diese Rechnung bezahlen."
+            },
+            {
+              "lead": "Bezahlen Sie auf der Zahlungsseite,",
+              "rest": "die sich in einem neuen Tab öffnet. Wenn Ihr Browser den Tab blockiert, klicken Sie auf Zahlungsseite öffnen."
+            },
+            {
+              "lead": "Kehren Sie zu Clafina zurück.",
+              "rest": "Die Seite zeigt Zahlung eingegangen, Warten auf die Bestätigung der Zahlung oder Die Zahlung wurde nicht abgeschlossen, und die Abrechnung liest die Rechnung neu."
+            }
+          ]
+        },
+        {
+          "key": "billing-payment-return",
+          "question": "Sehen, ob eine Zahlung durchgegangen ist",
+          "answer": "Nach der Zahlungsseite zeigt Clafina, wie es um die Zahlung steht, gelesen aus Ihrem Konto: Zahlung eingegangen, Warten auf die Bestätigung der Zahlung oder Die Zahlung wurde nicht abgeschlossen mit dem Grund des Anbieters. Wenn sie nicht abgeschlossen wurde, klicken Sie auf Jetzt bezahlen, um es erneut zu versuchen, oder auf Zurück zur Abrechnung bzw. Zurück zur Domain, um weiterzumachen. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
+          "words": [
+            "Zahlungsstatus",
+            "ist meine Zahlung durchgegangen",
+            "Zahlung bestätigt",
+            "Zahlung ausstehend",
+            "Zahlung fehlgeschlagen",
+            "Zahlung abgelehnt",
+            "Zahlung erneut versuchen"
+          ]
+        },
+        {
+          "key": "billing-confirm-card",
+          "question": "Ihre Karte bestätigen",
+          "answer": "Wenn die Abrechnung, ein Hinweis oder ein Beleg Sie bittet, Ihre Karte zu bestätigen, klicken Sie auf Karte bestätigen. Die Kartenseite öffnet sich in einem neuen Tab; bestätigen Sie dort die Karte, und Sie kehren zu Clafina zurück. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
+          "words": [
+            "Karte bestätigen",
+            "Kartenbestätigung",
+            "Verlängerungen",
+            "neuer Zahlungsanbieter",
+            "gespeicherte Karte",
+            "Karte aktualisieren"
+          ],
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Abrechnung",
+              "rest": "oder klicken Sie im Hinweis oder in der Beleg-E-Mail auf Karte bestätigen."
+            },
+            {
+              "lead": "Klicken Sie auf Karte bestätigen,",
+              "rest": "und die Kartenseite öffnet sich in einem neuen Tab."
+            },
+            {
+              "lead": "Bestätigen Sie dort die Karte",
+              "rest": "und kehren Sie zu Clafina zurück, das sagt, dass Ihre Karte bestätigt wird."
+            }
+          ]
+        },
+        {
+          "key": "billing-refund-failed",
+          "question": "Eine Rückerstattung auf Ihrer Clafina-Rechnung zeigt Rückerstattung fehlgeschlagen",
+          "answer": "Der Zahlungsanbieter konnte diese Rückerstattung nicht ausführen. Die Mitarbeitenden von Clafina versuchen sie erneut; Sie müssen nichts anklicken. Fragen Sie Clafina nach dieser Rechnung, wenn Sie eine Frage haben.",
+          "words": [
+            "Rückerstattung fehlgeschlagen",
+            "Rückerstattung nicht erhalten",
+            "Rückerstattung zurückgebucht",
+            "wo ist meine Rückerstattung"
+          ]
+        },
+        {
+          "key": "billing-assistant-credits",
+          "question": "Sehen, wie viel vom Assistenten Sie genutzt haben",
+          "answer": "Öffnen Sie die Abrechnung und gehen Sie zu Assistent-Credits: die Credits dieses Monats im Vergleich zum Kontingent, Ihr Guthaben und in einem bezahlten Tarif das Ausgabenlimit. Die Handy-App zeigt diese Zahlen auch, nur zum Lesen; Credits kaufen und das Ausgabenlimit festlegen Sie bei Clafina im Web.",
+          "words": [
+            "Assistent-Credits",
+            "KI-Credits",
+            "Assistent-Nutzung",
+            "Kontingent",
+            "Assistent-Limit",
+            "verbleibende Credits",
+            "Guthaben"
+          ],
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Abrechnung",
+              "rest": "und gehen Sie zu Assistent-Credits, oder klicken Sie in der Meldung Kontingent aufgebraucht des Assistenten auf Credits kaufen."
+            },
+            {
+              "lead": "Lesen Sie den Balken:",
+              "rest": "die Credits dieses Monats im Vergleich zum Kontingent. Pausiert erscheint, wenn die nächste Frage abgelehnt würde."
+            },
+            {
+              "lead": "Lesen Sie Guthaben und Diesen Monat noch übrig:",
+              "rest": "die gekauften Credits, die noch nicht verbraucht sind, und was in diesem Monat übrig ist."
+            }
+          ]
+        },
+        {
+          "key": "billing-buy-credits",
+          "question": "Assistent-Credits kaufen",
+          "answer": "Klicken Sie unter Abrechnung bei Assistent-Credits auf Credits kaufen, wählen Sie ein Paket, lesen Sie den Gesamtbetrag mit Steuer und klicken Sie auf Kaufen. Der Inhaber und die Personen, die sich um die Abrechnung kümmern, können kaufen. Credits kaufen und das Ausgabenlimit festlegen Sie bei Clafina im Web.",
+          "words": [
+            "Credits kaufen",
+            "Credit-Paket",
+            "aufladen",
+            "mehr Assistent",
+            "Assistent pausiert",
+            "Kontingent aufgebraucht"
+          ],
+          "steps": [
+            {
+              "lead": "Klicken Sie auf Credits kaufen",
+              "rest": "bei Assistent-Credits unter Abrechnung."
+            },
+            {
+              "lead": "Wählen Sie ein Paket",
+              "rest": "und lesen Sie seinen Preis mit Steuer. Hat sich der Gesamtbetrag seit Ihrem Blick geändert, erscheint der neue Betrag; klicken Sie erneut auf Kaufen, um ihn anzunehmen."
+            },
+            {
+              "lead": "Klicken Sie auf Kaufen.",
+              "rest": "Mit einer gespeicherten Karte werden die Credits sofort gutgeschrieben. Sonst öffnet sich die Zahlungsseite in einem neuen Tab; bezahlen Sie dort, und Sie kehren zur Abrechnung zurück, die das neue Guthaben zeigt."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-limit",
+          "question": "Das Ausgabenlimit des Assistenten festlegen",
+          "answer": "Nur der Inhaber legt es fest, in einem bezahlten Tarif, und bestätigt immer mit einem zweiten Schritt, dass er es ist. Klicken Sie unter Abrechnung bei Assistent-Credits neben Ausgabenlimit auf Ändern. Credits kaufen und das Ausgabenlimit festlegen Sie bei Clafina im Web.",
+          "words": [
+            "Ausgabenlimit",
+            "Limit erhöhen",
+            "Assistent-Limit",
+            "zusätzliche Credits",
+            "Mehrverbrauch",
+            "Obergrenze"
+          ],
+          "steps": [
+            {
+              "lead": "Klicken Sie auf Ändern",
+              "rest": "neben Ausgabenlimit bei Assistent-Credits."
+            },
+            {
+              "lead": "Geben Sie ein, wie viel zusätzliche Credits pro Monat höchstens kosten dürfen,",
+              "rest": "von 0 bis zum Höchstwert, den Ihr Tarif erlaubt. Bei 0 hält der Assistent beim Kontingent und Ihrem Guthaben an."
+            },
+            {
+              "lead": "Klicken Sie auf Speichern und bestätigen Sie, dass Sie es sind,",
+              "rest": "mit Ihrem zweiten Schritt. Das neue Limit erscheint, und der Assistent macht bis dahin weiter."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-notices",
+          "question": "Warum Ihnen gesagt wurde, dass 80 % oder 100 % des Assistent-Kontingents verbraucht sind",
+          "answer": "Der Inhaber und die Personen, die sich um die Abrechnung kümmern, werden in der App und per E-Mail informiert, wenn 80 % und 100 % des Monatskontingents verbraucht sind und wenn das Ausgabenlimit erreicht ist, jeweils einmal im Monat. Der Hinweis öffnet Assistent-Credits unter Abrechnung. Credits kaufen und das Ausgabenlimit festlegen Sie bei Clafina im Web.",
+          "words": [
+            "80%",
+            "100%",
+            "Kontingent-Hinweis",
+            "Assistent-Hinweis",
+            "Credits-E-Mail",
+            "Limit erreicht"
+          ]
+        },
+        {
+          "key": "billing-on-the-web",
+          "question": "Wo Sie bezahlen und Ihren Tarif ändern",
+          "answer": "Tarifwechsel, Bezahlen, Jetzt bezahlen, die Bestätigung Ihrer Karte, der Kauf von Assistent-Credits und das Ausgabenlimit erledigen Sie bei Clafina im Web. Die Handy-App zeigt Ihren Tarif, das Kontingent des Assistenten und wie viel Sie genutzt haben, das Verlängerungsdatum und den Status, nur zum Lesen.",
+          "words": [
+            "auf dem Handy bezahlen",
+            "Tarif auf dem Handy ändern",
+            "Handy-App Abrechnung",
+            "nur im Web",
+            "Credits auf dem Handy kaufen"
           ]
         }
       ],
@@ -359,7 +594,7 @@
         {
           "key": "plan-limit-lock",
           "symptom": "Eine Person oder ein Standort lässt sich nicht hinzufügen: Ihr Tarif erlaubt… Entfernen Sie welche oder upgraden Sie.",
-          "cause": "Ihr Unternehmen hat mehr Personen, die sich anmelden können, oder mehr Standorte, als sein Tarif erlaubt, oft nach einem Wechsel in einen kleineren Tarif oder dem Ende einer Testphase. Nichts wurde entfernt und niemand abgemeldet, aber das Hinzufügen von Personen (eine Einladung, mehrere Einladungen auf einmal oder ein neues Konto) oder von Standorten wartet, bis das Unternehmen hineinpasst. Gesperrt ist nur die Zahl, die überschritten ist. Die Startseite, die Abrechnung und die Seiten zum Einladen von Personen und zum Anlegen eines Standorts zeigen dieselbe Zeile.",
+          "cause": "Ihr Unternehmen hat mehr Personen, die sich anmelden können, oder mehr Standorte, als sein Tarif erlaubt, oft nach einem Wechsel in einen kleineren Tarif oder dem Ende einer Testphase. Nichts wurde entfernt und niemand abgemeldet, aber das Hinzufügen von Personen (eine Einladung, mehrere Einladungen auf einmal oder ein neues Konto) oder von Standorten wartet, bis das Unternehmen hineinpasst. Gesperrt ist nur die Zahl, die überschritten ist. Die Startseite, die Abrechnung und die Seiten zum Einladen von Personen und zum Anlegen eines Standorts zeigen dieselbe Zeile. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "steps": [
             {
               "lead": "Lesen Sie die Zeile",
@@ -394,7 +629,7 @@
         {
           "key": "plan-finish-unavailable",
           "symptom": "Die Registrierung zeigt Wir konnten Ihren Tarif nicht abschließen. Versuchen Sie es erneut",
-          "cause": "Die Abrechnung war gerade nicht erreichbar. Ihr Unternehmen ist schon angelegt und arbeitet mit Kostenlos. Dieser Versuch hat nichts berechnet und keine Testphase gestartet.",
+          "cause": "Die Abrechnung war gerade nicht erreichbar. Ihr Unternehmen ist schon angelegt und arbeitet mit Kostenlos. Dieser Versuch hat nichts berechnet und keine Testphase gestartet. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "steps": [
             {
               "lead": "Klicken Sie auf Erneut versuchen",
@@ -421,7 +656,7 @@
         {
           "key": "trial-pay-no-trial",
           "symptom": "Jetzt bezahlen zeigt Es gibt keine Testphase zu bezahlen",
-          "cause": "Die Testphase ist schon beendet oder bezahlt, daher gibt es für Jetzt bezahlen nichts zu bezahlen. Die Tarifkachel unter Abrechnung zeigt Ihren aktuellen Tarif.",
+          "cause": "Die Testphase ist schon beendet oder bezahlt, daher gibt es für Jetzt bezahlen nichts zu bezahlen. Die Tarifkachel unter Abrechnung zeigt Ihren aktuellen Tarif. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
           "steps": [
             {
               "lead": "Öffnen Sie die Abrechnung erneut",
@@ -442,6 +677,92 @@
             "Testphase schon beendet",
             "Jetzt bezahlen geht nicht",
             "Testphase bezahlt"
+          ]
+        },
+        {
+          "key": "billing-payment-failed",
+          "symptom": "Die Abrechnung meldet eine fehlgeschlagene Zahlung oder eine überfällige Rechnung",
+          "cause": "Eine Zahlung wurde nicht abgeschlossen, oder eine Rechnung hat ihren Fälligkeitstag überschritten, und es ist noch etwas offen. Das Banner oben in der Abrechnung sagt, was zutrifft. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf Jetzt bezahlen",
+              "rest": "im Banner oder neben der Rechnung.",
+              "see": "Die Zahlungsseite öffnet sich in einem neuen Tab."
+            },
+            {
+              "lead": "Bezahlen Sie auf der Zahlungsseite",
+              "rest": "und kehren Sie zu Clafina zurück.",
+              "see": "Die Rechnung erscheint als bezahlt, sobald die Zahlung bestätigt ist, und das Banner verschwindet."
+            }
+          ],
+          "words": [
+            "Zahlung fehlgeschlagen",
+            "Karte abgelehnt",
+            "überfällig",
+            "Zahlung ist nicht durchgegangen"
+          ]
+        },
+        {
+          "key": "billing-payment-page-blocked",
+          "symptom": "Jetzt bezahlen hat die Zahlungsseite nicht geöffnet",
+          "cause": "Ihr Browser hat verhindert, dass sich der neue Tab von selbst öffnet. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf Zahlungsseite öffnen",
+              "rest": "neben Jetzt bezahlen.",
+              "see": "Die Zahlungsseite öffnet sich in einem neuen Tab."
+            }
+          ],
+          "words": [
+            "Popup blockiert",
+            "Zahlungsseite hat sich nicht geöffnet",
+            "nichts passiert"
+          ]
+        },
+        {
+          "key": "billing-pay-now-too-many",
+          "symptom": "Jetzt bezahlen meldet zu viele Versuche",
+          "cause": "Jetzt bezahlen kann nur einige Male pro Minute angeklickt werden, damit niemand Zahlungsseiten in Massen öffnet. Den Tarif ändern, ihn bezahlen und Ihre Karte bestätigen Sie bei Clafina im Web.",
+          "steps": [
+            {
+              "lead": "Warten Sie die angegebene Zeit",
+              "rest": "und klicken Sie dann erneut auf Jetzt bezahlen.",
+              "see": "Die Zahlungsseite öffnet sich."
+            }
+          ],
+          "words": [
+            "zu viele Versuche",
+            "später erneut versuchen"
+          ]
+        },
+        {
+          "key": "billing-allowance-used",
+          "symptom": "Der Assistent meldet Kontingent aufgebraucht: Credits kaufen oder Limit erhöhen",
+          "cause": "Die Assistent-Credits dieses Monats sind verbraucht: das Kontingent, gekaufte Credits und in einem bezahlten Tarif das, was das Ausgabenlimit erlaubt. Die laufende Antwort wurde zu Ende geführt; die nächste wartet. Es geht um das Kontingent, nie um den Tarif. Credits kaufen und das Ausgabenlimit festlegen Sie bei Clafina im Web.",
+          "steps": [
+            {
+              "lead": "Klicken Sie auf Credits kaufen",
+              "rest": "in der Meldung, oder öffnen Sie die Abrechnung und gehen Sie zu Assistent-Credits.",
+              "see": "Assistent-Credits zeigt Pausiert und die Zahlen des Monats."
+            },
+            {
+              "lead": "Kaufen Sie ein Paket",
+              "rest": "oder erhöhen Sie als Inhaber in einem bezahlten Tarif das Ausgabenlimit.",
+              "see": "Pausiert verschwindet, und der Assistent antwortet wieder."
+            },
+            {
+              "lead": "Wenn Sie die Abrechnung nicht öffnen dürfen,",
+              "rest": "fragen Sie den Inhaber oder die Person, die sich um die Abrechnung kümmert.",
+              "see": "Der Assistent antwortet wieder, sobald diese gehandelt haben."
+            }
+          ],
+          "words": [
+            "Kontingent aufgebraucht",
+            "Assistent gestoppt",
+            "Assistent pausiert",
+            "Credits kaufen",
+            "Limit erhöhen",
+            "Assistent antwortet nicht"
           ]
         }
       ]

@@ -7,9 +7,10 @@
   "pages": [
     {
       "page": "/billing",
-      "purpose": "Seu plano no Clafina, quanto este mês custa até agora e deve custar até o fim, o que você deve, o que você usou do que está incluído e as suas faturas.",
+      "purpose": "Seu plano no Clafina, quanto este mês custa até agora e deve custar até o fim, o que você deve, o que você usou do que está incluído, seus créditos do Assistente e as suas faturas.",
       "covers": [
         "billing/invoices/:id",
+        "billing/return",
         "signup/return"
       ],
       "words": [
@@ -20,6 +21,46 @@
         {
           "word": "Excedido",
           "meaning": "Mais uso do que o plano inclui. Só a parte excedida é cobrada."
+        },
+        {
+          "word": "Pagar agora",
+          "meaning": "Abre, em uma nova aba, a página de pagamento do que uma fatura ainda deve. Aparece para o proprietário e para as pessoas que cuidam da cobrança."
+        },
+        {
+          "word": "Página de pagamento",
+          "meaning": "A página em que você paga uma fatura do Clafina ou um domínio. Quando você termina lá, ela traz você de volta ao Clafina, que diz em que pé está o pagamento."
+        },
+        {
+          "word": "Confirmar seu cartão",
+          "meaning": "Quando o Clafina muda o seu país para outro provedor de pagamento, seu cartão salvo é confirmado lá com uma cobrança pequena, devolvida na hora. Até lá, as renovações continuam cobrando o seu cartão salvo."
+        },
+        {
+          "word": "Reembolso falhou",
+          "meaning": "Um reembolso que o Clafina iniciou em uma fatura e que o provedor de pagamento não conseguiu fazer. A equipe do Clafina tenta de novo; você não precisa fazer nada."
+        },
+        {
+          "word": "Créditos do Assistente",
+          "meaning": "A única unidade em que o uso do Assistente é contado, seja qual for o trabalho: uma pergunta, a leitura de um documento ou uma nota de voz. Todo plano inclui alguns por mês, e o Assistente está em todos os planos."
+        },
+        {
+          "word": "Franquia",
+          "meaning": "Os créditos que o seu plano inclui a cada mês do calendário. O que não é usado não passa para o mês seguinte."
+        },
+        {
+          "word": "Pacote",
+          "meaning": "Um número de créditos comprado uma vez, pelo preço mostrado para o seu país, com impostos. Os créditos comprados nunca expiram e são usados depois da franquia do mês."
+        },
+        {
+          "word": "Saldo",
+          "meaning": "Os créditos comprados que ainda não foram usados."
+        },
+        {
+          "word": "Limite de gastos",
+          "meaning": "Em um plano pago, o máximo que o proprietário permite que os créditos extras custem em um mês, além da franquia e do saldo. Começa em 0, então nada além do seu plano é cobrado até o proprietário aumentá-lo."
+        },
+        {
+          "word": "Franquia esgotada",
+          "meaning": "A resposta do Assistente quando os créditos deste mês acabaram: a resposta em andamento termina, e a próxima espera até você comprar créditos, o proprietário aumentar o limite de gastos ou o mês acabar."
         }
       ],
       "numbers": [
@@ -30,6 +71,14 @@
         {
           "name": "Projeção",
           "how": "Os contadores crescem com os dias, no ritmo deles, os níveis como as pessoas que podem entrar continuam como estão, e o IVA é somado de novo."
+        },
+        {
+          "name": "Créditos do Assistente neste mês",
+          "how": "Os créditos usados desde o dia 1 do mês (UTC) em comparação com a franquia, em uma só barra. Quando os números do Assistente não podem ser lidos agora, os números aparecem sem a barra."
+        },
+        {
+          "name": "Restante neste mês",
+          "how": "A franquia, o saldo e o que o limite de gastos permite, menos o que foi usado neste mês."
         }
       ],
       "questions": [
@@ -136,7 +185,7 @@
         {
           "key": "plan-change-upgrade",
           "question": "Mudar para um plano maior",
-          "answer": "Só um proprietário muda o plano. Clique em Mudar plano em Cobrança e escolha o plano. Antes de confirmar qualquer coisa, a página calcula quanto custa. Em um período pago, o plano maior começa na hora, e só os dias que faltam no período são cobrados agora, com impostos: a prévia mostra o total, os dias que ele cobre, o imposto e como é pago, por exemplo cobrado no cartão final 4242. Se o pagamento falhar, o plano já mudou e o pagamento é tentado de novo nos 14 dias seguintes. Sem um período pago, você também escolhe Com que frequência você paga: o primeiro período é pago primeiro, e o plano muda quando o pagamento é aprovado. Se a sua organização pede uma segunda etapa nos pagamentos, você a confirma antes.",
+          "answer": "Só um proprietário muda o plano. Clique em Mudar plano em Cobrança e escolha o plano. Antes de confirmar qualquer coisa, a página calcula quanto custa. Em um período pago, o plano maior começa na hora, e só os dias que faltam no período são cobrados agora, com impostos: a prévia mostra o total, os dias que ele cobre, o imposto e como é pago, por exemplo cobrado no cartão final 4242. Se o pagamento falhar, o plano já mudou e o pagamento é tentado de novo nos 14 dias seguintes. Sem um período pago, você também escolhe Com que frequência você paga: o primeiro período é pago primeiro, e o plano muda quando o pagamento é aprovado. Se a sua organização pede uma segunda etapa nos pagamentos, você a confirma antes. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "steps": [
             {
               "lead": "Clique em Mudar plano",
@@ -168,7 +217,7 @@
         {
           "key": "plan-change-downgrade",
           "question": "Mudar para um plano menor, ou para o Grátis",
-          "answer": "Clique em Mudar plano em Cobrança e escolha o plano menor ou o Grátis. A prévia mostra o plano e o dia em que ele começa, por exemplo Starter a partir de 1º de abril. Nada é reembolsado: a mudança espera o fim do seu período pago, e você mantém seu plano até lá. Os recursos que o plano menor não tem aparecem como desligados. Clique em Mudar plano para confirmar. A Cobrança então mostra a mudança pendente, por exemplo Muda para Starter em 1º de abril, e você pode cancelá-la até esse dia.",
+          "answer": "Clique em Mudar plano em Cobrança e escolha o plano menor ou o Grátis. A prévia mostra o plano e o dia em que ele começa, por exemplo Starter a partir de 1º de abril. Nada é reembolsado: a mudança espera o fim do seu período pago, e você mantém seu plano até lá. Os recursos que o plano menor não tem aparecem como desligados. Clique em Mudar plano para confirmar. A Cobrança então mostra a mudança pendente, por exemplo Muda para Starter em 1º de abril, e você pode cancelá-la até esse dia. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "words": [
             "downgrade",
             "plano menor",
@@ -183,7 +232,7 @@
         {
           "key": "plan-change-cancel",
           "question": "Cancelar uma mudança de plano pendente",
-          "answer": "A mudança para um plano menor ou para o Grátis espera o fim do seu período pago, e a Cobrança a mostra, por exemplo Muda para Starter em 1º de abril. Um proprietário clica em Cancelar esta mudança logo abaixo. Seu plano continua como está, e nada é cobrado.",
+          "answer": "A mudança para um plano menor ou para o Grátis espera o fim do seu período pago, e a Cobrança a mostra, por exemplo Muda para Starter em 1º de abril. Um proprietário clica em Cancelar esta mudança logo abaixo. Seu plano continua como está, e nada é cobrado. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "words": [
             "cancelar mudança",
             "desfazer downgrade",
@@ -211,7 +260,7 @@
         {
           "key": "trial-how-it-works",
           "question": "Como funciona um teste e como ele termina",
-          "answer": "Durante um teste, o quadro do plano em Cobrança mostra O teste termina com a data, com Pagar agora para um proprietário. Os proprietários e as pessoas que cuidam da cobrança recebem um lembrete 7 dias e 2 dias antes do fim, no app e por e-mail, com Pagar agora. Se o plano não for pago até a data final, a empresa passa para o Grátis nesse dia e mantém todos os seus dados, e você é avisado: Seu teste terminou: a empresa está no Grátis. Escolher outro plano pago durante o teste passa o teste para ele, terminando no mesmo dia, sem cobrança. Escolher o Grátis encerra o teste, sem cobrança.",
+          "answer": "Durante um teste, o quadro do plano em Cobrança mostra O teste termina com a data, com Pagar agora para um proprietário. Os proprietários e as pessoas que cuidam da cobrança recebem um lembrete 7 dias e 2 dias antes do fim, no app e por e-mail, com Pagar agora. Se o plano não for pago até a data final, a empresa passa para o Grátis nesse dia e mantém todos os seus dados, e você é avisado: Seu teste terminou: a empresa está no Grátis. Escolher outro plano pago durante o teste passa o teste para ele, terminando no mesmo dia, sem cobrança. Escolher o Grátis encerra o teste, sem cobrança. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "words": [
             "teste",
             "teste grátis",
@@ -226,7 +275,7 @@
         {
           "key": "trial-pay-now",
           "question": "Pagar seu plano durante um teste",
-          "answer": "Clique em Pagar agora ao lado de O teste termina em Cobrança, ou no lembrete. Pague seu plano abre com o plano do teste: escolha Com que frequência você paga e confira o total com impostos. Clique em Pagar com o total, ou em Ir para o pagamento. Quando o pagamento é recebido, seu período pago começa, nenhum dia do teste é cobrado, e você é avisado: Seu plano está pago. Agora não fecha a janela sem pagar.",
+          "answer": "Clique em Pagar agora ao lado de O teste termina em Cobrança, ou no lembrete. Pague seu plano abre com o plano do teste: escolha Com que frequência você paga e confira o total com impostos. Clique em Pagar com o total, ou em Ir para o pagamento. Quando o pagamento é recebido, seu período pago começa, nenhum dia do teste é cobrado, e você é avisado: Seu plano está pago. Agora não fecha a janela sem pagar. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "words": [
             "pagar agora",
             "pagar o teste",
@@ -241,7 +290,7 @@
         {
           "key": "signup-finish-plan",
           "question": "Concluir a configuração do seu plano depois do cadastro",
-          "answer": "Se você entrou na sua empresa antes de o plano pago ficar pronto, por exemplo porque a cobrança não respondeu durante o cadastro, a empresa funciona no Grátis e nada se perde. Um proprietário vê Concluir a configuração com o nome do plano em Cobrança, e uma vez no Início, onde o cartão pode ser dispensado. Clique no botão dele para começar o teste do plano ou para pagar, como na etapa Pagar do cadastro. Clicar de novo nunca cobra duas vezes nem começa um segundo teste.",
+          "answer": "Se você entrou na sua empresa antes de o plano pago ficar pronto, por exemplo porque a cobrança não respondeu durante o cadastro, a empresa funciona no Grátis e nada se perde. Um proprietário vê Concluir a configuração com o nome do plano em Cobrança, e uma vez no Início, onde o cartão pode ser dispensado. Clique no botão dele para começar o teste do plano ou para pagar, como na etapa Pagar do cadastro. Clicar de novo nunca cobra duas vezes nem começa um segundo teste. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "words": [
             "concluir a configuração",
             "plano não configurado",
@@ -250,6 +299,192 @@
             "concluir plano",
             "terminar cadastro",
             "plano pago faltando"
+          ]
+        },
+        {
+          "key": "billing-pay-now",
+          "question": "Pagar uma fatura do Clafina agora",
+          "answer": "Clique em Pagar agora ao lado da fatura em Cobrança, ou na própria fatura. A página de pagamento abre em uma nova aba; pague lá e você volta ao Clafina. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
+          "words": [
+            "pagar agora",
+            "pagar fatura",
+            "pagar online",
+            "cartão",
+            "página de pagamento",
+            "quitar conta"
+          ],
+          "steps": [
+            {
+              "lead": "Clique em Pagar agora",
+              "rest": "ao lado de uma fatura em aberto em Cobrança, ou em Pagar esta fatura na própria fatura."
+            },
+            {
+              "lead": "Pague na página de pagamento",
+              "rest": "que abre em uma nova aba. Se o seu navegador bloquear a aba, clique em Abrir a página de pagamento."
+            },
+            {
+              "lead": "Volte ao Clafina.",
+              "rest": "A página diz Pagamento recebido, Aguardando a confirmação do pagamento ou O pagamento não foi concluído, e Cobrança lê a fatura de novo."
+            }
+          ]
+        },
+        {
+          "key": "billing-payment-return",
+          "question": "Ver se um pagamento foi concluído",
+          "answer": "Depois da página de pagamento, o Clafina mostra em que pé está o pagamento, lido da sua conta: Pagamento recebido, Aguardando a confirmação do pagamento ou O pagamento não foi concluído com o motivo do provedor. Quando não foi concluído, clique em Pagar agora para tentar de novo, ou em Voltar para Cobrança ou Voltar para o domínio para continuar. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
+          "words": [
+            "status do pagamento",
+            "meu pagamento foi concluído",
+            "pagamento confirmado",
+            "pagamento pendente",
+            "pagamento falhou",
+            "pagamento recusado",
+            "tentar o pagamento de novo"
+          ]
+        },
+        {
+          "key": "billing-confirm-card",
+          "question": "Confirmar seu cartão",
+          "answer": "Quando Cobrança, um aviso ou um recibo pedir que você confirme o seu cartão, clique em Confirmar seu cartão. A página do cartão abre em uma nova aba; confirme o cartão lá e você volta ao Clafina. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
+          "words": [
+            "confirmar cartão",
+            "confirmação do cartão",
+            "renovações",
+            "novo provedor de pagamento",
+            "cartão salvo",
+            "atualizar cartão"
+          ],
+          "steps": [
+            {
+              "lead": "Abra Cobrança",
+              "rest": "ou clique em Confirmar seu cartão no aviso ou no e-mail do recibo."
+            },
+            {
+              "lead": "Clique em Confirmar seu cartão",
+              "rest": "e a página do cartão abre em uma nova aba."
+            },
+            {
+              "lead": "Confirme o cartão lá",
+              "rest": "e volte ao Clafina, que diz que o seu cartão está sendo confirmado."
+            }
+          ]
+        },
+        {
+          "key": "billing-refund-failed",
+          "question": "Um reembolso na sua fatura do Clafina diz Reembolso falhou",
+          "answer": "O provedor de pagamento não conseguiu fazer esse reembolso. A equipe do Clafina tenta de novo; não há nada para você clicar. Pergunte ao Clafina sobre essa fatura se tiver alguma dúvida.",
+          "words": [
+            "reembolso falhou",
+            "reembolso não recebido",
+            "reembolso estornado",
+            "onde está meu reembolso"
+          ]
+        },
+        {
+          "key": "billing-assistant-credits",
+          "question": "Ver quanto do Assistente você usou",
+          "answer": "Abra Cobrança e vá a Créditos do Assistente: os créditos deste mês em comparação com a franquia, o seu saldo e, em um plano pago, o limite de gastos. O app do celular também mostra esses números, só para leitura; comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
+          "words": [
+            "créditos do assistente",
+            "créditos de IA",
+            "uso do assistente",
+            "franquia",
+            "limite do assistente",
+            "créditos restantes",
+            "saldo"
+          ],
+          "steps": [
+            {
+              "lead": "Abra Cobrança",
+              "rest": "e vá a Créditos do Assistente, ou clique em Comprar créditos na mensagem Franquia esgotada do Assistente."
+            },
+            {
+              "lead": "Leia a barra:",
+              "rest": "os créditos deste mês em comparação com a franquia. Pausado aparece quando a próxima pergunta seria recusada."
+            },
+            {
+              "lead": "Leia Saldo e Restante neste mês:",
+              "rest": "os créditos comprados que ainda não foram usados e o que sobra neste mês."
+            }
+          ]
+        },
+        {
+          "key": "billing-buy-credits",
+          "question": "Comprar créditos do Assistente",
+          "answer": "Em Cobrança, em Créditos do Assistente, clique em Comprar créditos, escolha um pacote, leia o total com impostos e clique em Comprar. O proprietário e as pessoas que cuidam da cobrança podem comprar. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
+          "words": [
+            "comprar créditos",
+            "pacote de créditos",
+            "recarregar",
+            "mais assistente",
+            "assistente pausado",
+            "franquia esgotada"
+          ],
+          "steps": [
+            {
+              "lead": "Clique em Comprar créditos",
+              "rest": "em Créditos do Assistente, em Cobrança."
+            },
+            {
+              "lead": "Escolha um pacote",
+              "rest": "e leia o preço com impostos. Se o total mudou desde que você olhou, o novo total aparece; clique em Comprar de novo para aceitá-lo."
+            },
+            {
+              "lead": "Clique em Comprar.",
+              "rest": "Com um cartão salvo, os créditos são adicionados na hora. Caso contrário, a página de pagamento abre em uma nova aba; pague lá e você volta a Cobrança, que mostra o novo saldo."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-limit",
+          "question": "Definir o limite de gastos do Assistente",
+          "answer": "Só o proprietário define, em um plano pago, e sempre confirma que é ele com uma segunda etapa. Em Cobrança, em Créditos do Assistente, clique em Alterar ao lado de Limite de gastos. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
+          "words": [
+            "limite de gastos",
+            "aumentar o limite",
+            "limite do assistente",
+            "créditos extras",
+            "excedente",
+            "teto"
+          ],
+          "steps": [
+            {
+              "lead": "Clique em Alterar",
+              "rest": "ao lado de Limite de gastos em Créditos do Assistente."
+            },
+            {
+              "lead": "Digite o máximo que os créditos extras podem custar em um mês,",
+              "rest": "de 0 até o máximo que o seu plano permite. 0 para o Assistente na franquia e no seu saldo."
+            },
+            {
+              "lead": "Clique em Salvar e confirme que é você",
+              "rest": "com a sua segunda etapa. O novo limite aparece, e o Assistente continua até ele."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-notices",
+          "question": "Por que avisaram que 80% ou 100% da franquia do Assistente foi usada",
+          "answer": "O proprietário e as pessoas que cuidam da cobrança são avisados no app e por e-mail quando 80% e 100% da franquia do mês são usados, e quando o limite de gastos é atingido, uma vez cada por mês. O aviso abre Créditos do Assistente em Cobrança. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
+          "words": [
+            "80%",
+            "100%",
+            "aviso de franquia",
+            "aviso do assistente",
+            "e-mail de créditos",
+            "limite atingido"
+          ]
+        },
+        {
+          "key": "billing-on-the-web",
+          "question": "Onde pagar e mudar o seu plano",
+          "answer": "As mudanças de plano, o pagamento, Pagar agora, a confirmação do seu cartão, a compra de créditos do Assistente e o limite de gastos são feitos no Clafina, na web. O app do celular mostra o seu plano, a franquia do Assistente e quanto você usou, a data de renovação e o status, só para leitura.",
+          "words": [
+            "pagar pelo celular",
+            "mudar o plano pelo celular",
+            "cobrança no app",
+            "só na web",
+            "comprar créditos pelo celular"
           ]
         }
       ],
@@ -359,7 +594,7 @@
         {
           "key": "plan-limit-lock",
           "symptom": "Não é possível adicionar uma pessoa ou um local: Seu plano permite… Remova alguns ou faça upgrade.",
-          "cause": "Sua empresa tem mais pessoas que podem entrar no sistema, ou mais locais, do que o plano permite, muitas vezes depois de mudar para um plano menor ou do fim de um teste. Nada foi removido e ninguém foi desconectado, mas adicionar pessoas (um convite, um lote de convites ou uma conta nova) ou locais fica esperando até a empresa caber no plano. Só o número que passou do limite fica bloqueado. O Início, a Cobrança e as telas de convidar pessoas e de adicionar um local mostram a mesma linha.",
+          "cause": "Sua empresa tem mais pessoas que podem entrar no sistema, ou mais locais, do que o plano permite, muitas vezes depois de mudar para um plano menor ou do fim de um teste. Nada foi removido e ninguém foi desconectado, mas adicionar pessoas (um convite, um lote de convites ou uma conta nova) ou locais fica esperando até a empresa caber no plano. Só o número que passou do limite fica bloqueado. O Início, a Cobrança e as telas de convidar pessoas e de adicionar um local mostram a mesma linha. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "steps": [
             {
               "lead": "Leia a linha",
@@ -394,7 +629,7 @@
         {
           "key": "plan-finish-unavailable",
           "symptom": "O cadastro diz Não conseguimos concluir seu plano. Tente de novo",
-          "cause": "A cobrança não respondeu naquele momento. Sua empresa já foi criada e funciona no Grátis. Esta tentativa não cobrou nada e não começou nenhum teste.",
+          "cause": "A cobrança não respondeu naquele momento. Sua empresa já foi criada e funciona no Grátis. Esta tentativa não cobrou nada e não começou nenhum teste. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "steps": [
             {
               "lead": "Clique em Tentar de novo",
@@ -421,7 +656,7 @@
         {
           "key": "trial-pay-no-trial",
           "symptom": "Pagar agora diz Não há teste para pagar",
-          "cause": "O teste já terminou ou já foi pago, então Pagar agora não tem nada a pagar. O quadro do plano em Cobrança mostra o plano em que você está agora.",
+          "cause": "O teste já terminou ou já foi pago, então Pagar agora não tem nada a pagar. O quadro do plano em Cobrança mostra o plano em que você está agora. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
           "steps": [
             {
               "lead": "Abra a Cobrança de novo",
@@ -442,6 +677,92 @@
             "teste já terminou",
             "pagar agora não funciona",
             "teste pago"
+          ]
+        },
+        {
+          "key": "billing-payment-failed",
+          "symptom": "Cobrança diz que um pagamento falhou ou que uma fatura está vencida",
+          "cause": "Um pagamento não foi concluído, ou uma fatura passou do dia de vencimento com algo ainda em aberto. O aviso no alto de Cobrança diz qual dos dois. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
+          "steps": [
+            {
+              "lead": "Clique em Pagar agora",
+              "rest": "no aviso, ou ao lado da fatura.",
+              "see": "A página de pagamento abre em uma nova aba."
+            },
+            {
+              "lead": "Pague na página de pagamento",
+              "rest": "e volte ao Clafina.",
+              "see": "A fatura aparece como paga quando o pagamento é confirmado, e o aviso some."
+            }
+          ],
+          "words": [
+            "pagamento falhou",
+            "cartão recusado",
+            "vencida",
+            "o pagamento não passou"
+          ]
+        },
+        {
+          "key": "billing-payment-page-blocked",
+          "symptom": "Pagar agora não abriu a página de pagamento",
+          "cause": "Seu navegador impediu que a nova aba abrisse sozinha. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
+          "steps": [
+            {
+              "lead": "Clique em Abrir a página de pagamento",
+              "rest": "ao lado de Pagar agora.",
+              "see": "A página de pagamento abre em uma nova aba."
+            }
+          ],
+          "words": [
+            "pop-up bloqueado",
+            "a página de pagamento não abriu",
+            "nada aconteceu"
+          ]
+        },
+        {
+          "key": "billing-pay-now-too-many",
+          "symptom": "Pagar agora diz tentativas demais",
+          "cause": "Pagar agora pode ser clicado algumas vezes por minuto, para que ninguém abra páginas de pagamento em massa. Mudar o plano, pagá-lo e confirmar o seu cartão é feito no Clafina, na web.",
+          "steps": [
+            {
+              "lead": "Espere o tempo indicado",
+              "rest": "e clique em Pagar agora de novo.",
+              "see": "A página de pagamento abre."
+            }
+          ],
+          "words": [
+            "tentativas demais",
+            "tente de novo mais tarde"
+          ]
+        },
+        {
+          "key": "billing-allowance-used",
+          "symptom": "O Assistente diz Franquia esgotada: compre créditos ou aumente o seu limite",
+          "cause": "Os créditos do Assistente deste mês acabaram: a franquia, os créditos comprados e, em um plano pago, o que o limite de gastos permite. A resposta em andamento terminou; a próxima espera. Trata-se da franquia, nunca do plano. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
+          "steps": [
+            {
+              "lead": "Clique em Comprar créditos",
+              "rest": "na mensagem, ou abra Cobrança e vá a Créditos do Assistente.",
+              "see": "Créditos do Assistente mostra Pausado e os números do mês."
+            },
+            {
+              "lead": "Compre um pacote",
+              "rest": "ou, como proprietário em um plano pago, aumente o limite de gastos.",
+              "see": "Pausado some, e o Assistente volta a responder."
+            },
+            {
+              "lead": "Se você não pode abrir Cobrança,",
+              "rest": "peça ao proprietário ou à pessoa que cuida da cobrança.",
+              "see": "O Assistente volta a responder quando eles tiverem feito isso."
+            }
+          ],
+          "words": [
+            "franquia esgotada",
+            "assistente parou",
+            "assistente pausado",
+            "comprar créditos",
+            "aumente o seu limite",
+            "assistente não responde"
           ]
         }
       ]
