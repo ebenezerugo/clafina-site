@@ -135,7 +135,7 @@
         {
           "key": "run-raise-payment",
           "question": "Reverser ce qu'un cycle doit",
-          "answer": "À l'étape Obligatoires du cycle, appuyez sur Créer le paiement sur une ligne, vérifiez le compte bancaire qui paie et confirmez. Cela crée une demande de paiement au destinataire de la ligne pour le montant entier, approuvée et payée dans Finances › Demandes de paiement comme toute autre. La ligne affiche alors la demande et l'état Paiement créé. Une ligne payée par un prestataire de paiement ou sur le portail de l'autorité n'a pas Créer le paiement. Pour les autres retenues, comme les cotisations syndicales ou les remboursements de prêt, le compte est d'abord celui du groupe de paie, sinon celui depuis lequel le net a été payé.",
+          "answer": "Les paiements obligatoires (PAYE, retraite, NHF, NSITF et ITF) ne se paient pas depuis l'application. À l'étape Obligatoires du cycle, appuyez sur Créer le fichier sur une ligne, déposez le fichier sur la page du prestataire ou sur le portail de l'autorité et payez là-bas, puis appuyez sur Enregistrer le paiement avec la référence et la preuve. Pour les autres retenues, comme les cotisations syndicales ou les remboursements de prêt, appuyez sur Créer le paiement sur la ligne, vérifiez le compte bancaire qui paie et confirmez : cela crée une demande de paiement au bénéficiaire indiqué sur l'élément de salaire, approuvée et payée dans Finances › Demandes de paiement. Le compte est d'abord celui du groupe de paie, sinon celui depuis lequel le net a été payé.",
           "words": [
             "créer le paiement",
             "reverser le PAYE",
@@ -239,7 +239,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "run-exists",
@@ -712,21 +712,21 @@
         {
           "key": "raise-payment-not-offered",
           "symptom": "Créer le paiement n'est pas proposé sur une ligne",
-          "cause": "Une ligne se paie par une demande de paiement seulement si son régime est payé par virement, que rien n'est encore en cours pour elle, qu'il reste quelque chose à payer et que son bénéficiaire a un compte bancaire approuvé dans la devise du cycle.",
+          "cause": "Créer le paiement ne sert qu'aux autres retenues, comme les cotisations syndicales ou les remboursements de prêt. Les paiements obligatoires se paient sur la page du prestataire ou sur le portail de l'autorité et s'enregistrent avec Enregistrer le paiement. Une autre retenue a besoin de son bénéficiaire indiqué sur l'élément de salaire, avec un compte bancaire approuvé dans la devise du cycle.",
           "steps": [
             {
-              "lead": "Vérifiez le canal du régime",
-              "rest": "dans Paramètres › Paie › Régimes obligatoires.",
-              "see": "Il indique Virement bancaire."
-            },
-            {
-              "lead": "Configurez le destinataire",
-              "rest": "et ajoutez son compte bancaire dans Finances › Payer › Bénéficiaires.",
-              "see": "La ligne affiche le bénéficiaire."
+              "lead": "Pour une ligne obligatoire,",
+              "rest": "appuyez sur Créer le fichier, payez hors de l'application, puis appuyez sur Enregistrer le paiement.",
+              "see": "La ligne affiche Payé."
             },
             {
               "lead": "Pour une autre retenue,",
               "rest": "indiquez le bénéficiaire sur son élément de salaire.",
+              "see": "La ligne affiche le bénéficiaire."
+            },
+            {
+              "lead": "Ajoutez le compte bancaire du bénéficiaire",
+              "rest": "dans Finances › Payer › Bénéficiaires.",
               "see": "La ligne propose Créer le paiement."
             }
           ],
@@ -738,11 +738,11 @@
         {
           "key": "record-payment-not-offered",
           "symptom": "Enregistrer le paiement n'est pas proposé sur une ligne",
-          "cause": "Une ligne n'est enregistrée comme payée que s'il reste quelque chose à payer, qu'elle n'est pas déjà payée, que toute demande de paiement pour elle est approuvée et que vous pouvez enregistrer les paiements obligatoires. Une ligne payée par virement bancaire doit d'abord avoir son paiement créé.",
+          "cause": "Une ligne n'est enregistrée comme payée que s'il reste quelque chose à payer, qu'elle n'est pas déjà payée, que toute demande de paiement créée auparavant pour elle est approuvée et que vous pouvez enregistrer les paiements obligatoires.",
           "steps": [
             {
-              "lead": "Créez le paiement",
-              "rest": "d'une ligne payée par virement et faites-le approuver dans Finances › Demandes de paiement.",
+              "lead": "Faites approuver sa demande de paiement",
+              "rest": "dans Finances › Demandes de paiement, si la ligne en affiche une.",
               "see": "La ligne propose Enregistrer le paiement."
             },
             {
@@ -1527,7 +1527,7 @@
         {
           "key": "owed-to-authorities",
           "question": "Voir ce qui est dû aux autorités",
-          "answer": "Personnel › Paie › Obligatoires liste chaque paiement que vos cycles payés doivent encore aux autorités : les retards d'abord, puis par échéance. Filtrez par régime ou par état. Ouvrez le cycle d'une ligne pour le reverser.",
+          "answer": "Personnel › Paie › Obligatoires liste chaque paiement que vos cycles payés doivent encore aux autorités : les retards d'abord, puis par échéance. Filtrez par régime ou par état. Créez le fichier d'une ligne, payez sur la page du prestataire ou sur le portail de l'autorité, puis enregistrez le paiement. L'accueil de la paie montre combien sont en retard et combien arrivent bientôt à échéance.",
           "words": [
             "dû aux autorités",
             "reversements en retard",
@@ -1570,29 +1570,71 @@
             "changer de compte",
             "mauvais compte"
           ]
+        },
+        {
+          "key": "owed-reminders",
+          "question": "Rappels d'un paiement à échéance",
+          "answer": "Les personnes qui peuvent enregistrer les paiements obligatoires reçoivent un rappel dans l'application, par e-mail et sur leur téléphone : trois jours avant l'échéance, le jour même, puis chaque semaine tant qu'il est en retard, jusqu'à ce qu'il soit enregistré comme payé. Le rappel ouvre le paiement dans Personnel › Paie › Obligatoires. Le PAYE est dû le 10 du mois suivant ; la pénalité légale commence après le 21, payez donc avant le 10.",
+          "words": [
+            "rappels",
+            "rappel d'échéance",
+            "rappel de retard",
+            "pénalité PAYE"
+          ]
+        },
+        {
+          "key": "owed-home-card",
+          "question": "Dû aux autorités sur l'accueil",
+          "answer": "Quand un paiement obligatoire est en retard ou arrive à échéance dans les trois jours, l'accueil affiche la carte Dû aux autorités avec le nombre en retard et le nombre bientôt dus. Appuyez dessus pour ouvrir Personnel › Paie › Obligatoires. Seules les personnes qui peuvent voir la paie reçoivent la carte, et elle disparaît quand plus rien n'est en retard ni bientôt dû.",
+          "words": [
+            "carte d'accueil",
+            "dû aux autorités",
+            "bientôt dû"
+          ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "owed-row-still-listed",
           "symptom": "Un paiement que j'ai fait est encore listé",
-          "cause": "Une ligne reste dans la liste jusqu'à ce que son paiement soit enregistré comme payé. Une demande de paiement payée cesse de la montrer en retard.",
+          "cause": "Une ligne reste dans la liste jusqu'à ce que son paiement soit enregistré comme payé dans l'application. Payer sur la page du prestataire ou sur le portail de l'autorité ne le dit pas à l'application.",
           "steps": [
             {
-              "lead": "Ouvrez le cycle de la ligne",
-              "rest": "et regardez sa demande de paiement.",
-              "see": "Elle affiche l'état de la demande."
+              "lead": "Appuyez sur Enregistrer le paiement",
+              "rest": "sur la ligne, avec la référence et la preuve.",
+              "see": "La ligne quitte la liste."
             },
             {
-              "lead": "Terminez la demande",
-              "rest": "dans Finances › Demandes de paiement.",
-              "see": "La ligne ne s'affiche plus en retard."
+              "lead": "Si la ligne affiche une demande de paiement,",
+              "rest": "terminez-la dans Finances › Demandes de paiement.",
+              "see": "La ligne n'apparaît plus en retard."
             }
           ],
           "words": [
             "encore dû",
             "payé mais listé"
+          ]
+        },
+        {
+          "key": "owed-no-reminder",
+          "symptom": "Je ne reçois aucun rappel de paiement à échéance",
+          "cause": "Les rappels ne vont qu'aux personnes qui peuvent enregistrer les paiements obligatoires, et leur parviennent selon leurs réglages de notification.",
+          "steps": [
+            {
+              "lead": "Demandez à un administrateur",
+              "rest": "le droit d'enregistrer les paiements obligatoires.",
+              "see": "Le prochain rappel vous parvient."
+            },
+            {
+              "lead": "Ouvrez vos réglages de notification",
+              "rest": "et activez l'e-mail et le téléphone.",
+              "see": "Le prochain rappel vous y parvient."
+            }
+          ],
+          "words": [
+            "pas de rappel",
+            "aucun rappel"
           ]
         }
       ]

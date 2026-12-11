@@ -135,7 +135,7 @@
         {
           "key": "run-raise-payment",
           "question": "Repassar o que uma folha deve",
-          "answer": "Na etapa Obrigatórios da folha, clique em Gerar pagamento em uma linha, confira a conta bancária de onde sai o pagamento e confirme. Isso cria um pedido de pagamento ao destinatário da linha pelo valor total, aprovado e pago em Finanças › Pedidos de pagamento como qualquer outro. A linha passa a mostrar o pedido e o estado Pagamento gerado. Uma linha paga por um provedor de pagamento ou no portal da autoridade não tem Gerar pagamento. Para outros descontos, como contribuição sindical ou pagamento de empréstimo, a conta começa como a do grupo de pagamento ou, senão, a conta de onde o líquido foi pago.",
+          "answer": "Os pagamentos obrigatórios (PAYE, previdência, NHF, NSITF e ITF) não são pagos pelo aplicativo. Na etapa Obrigatórios da folha, clique em Criar arquivo em uma linha, envie o arquivo na página do provedor ou no portal da autoridade e pague lá; depois clique em Registrar pagamento com a referência e o comprovante. Para outros descontos, como contribuição sindical ou pagamento de empréstimo, clique em Gerar pagamento na linha, confira a conta bancária de onde sai o pagamento e confirme: isso cria um pedido de pagamento ao beneficiário indicado no componente salarial, aprovado e pago em Finanças › Pedidos de pagamento. A conta começa como a do grupo de pagamento ou, senão, a conta de onde o líquido foi pago.",
           "words": [
             "gerar pagamento",
             "repassar PAYE",
@@ -239,7 +239,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "run-exists",
@@ -712,21 +712,21 @@
         {
           "key": "raise-payment-not-offered",
           "symptom": "Gerar pagamento não aparece em uma linha",
-          "cause": "Uma linha é paga com um pedido de pagamento só quando o regime é pago por transferência, nada está em andamento para ela, ainda resta algo a pagar e o beneficiário tem uma conta bancária aprovada na moeda da folha.",
+          "cause": "Gerar pagamento é só para outros descontos, como contribuição sindical ou pagamento de empréstimo. Os pagamentos obrigatórios são pagos na página do provedor ou no portal da autoridade e registrados com Registrar pagamento. Outro desconto precisa do beneficiário indicado no componente salarial, com uma conta bancária aprovada na moeda da folha.",
           "steps": [
             {
-              "lead": "Confira o canal do regime",
-              "rest": "em Configurações › Folha de pagamento › Regimes obrigatórios.",
-              "see": "Mostra Transferência bancária."
-            },
-            {
-              "lead": "Configure o destinatário",
-              "rest": "e adicione a conta bancária em Finanças › Pagar › Beneficiários.",
-              "see": "A linha mostra o beneficiário."
+              "lead": "Em uma linha obrigatória,",
+              "rest": "clique em Criar arquivo, pague fora do aplicativo e depois clique em Registrar pagamento.",
+              "see": "A linha mostra Pago."
             },
             {
               "lead": "Para outro desconto,",
               "rest": "indique o beneficiário no componente salarial.",
+              "see": "A linha mostra o beneficiário."
+            },
+            {
+              "lead": "Adicione a conta bancária do beneficiário",
+              "rest": "em Finanças › Pagar › Beneficiários.",
               "see": "A linha oferece Gerar pagamento."
             }
           ],
@@ -738,11 +738,11 @@
         {
           "key": "record-payment-not-offered",
           "symptom": "Registrar pagamento não aparece em uma linha",
-          "cause": "Uma linha só é registrada como paga enquanto ainda há algo a pagar, ela não está paga, qualquer pedido de pagamento dela está aprovado e você pode registrar pagamentos obrigatórios. Uma linha paga por transferência bancária precisa antes ter o pagamento gerado.",
+          "cause": "Uma linha só é registrada como paga enquanto ainda há algo a pagar, ela não está paga, qualquer pedido de pagamento criado antes para ela está aprovado e você pode registrar pagamentos obrigatórios.",
           "steps": [
             {
-              "lead": "Gere o pagamento",
-              "rest": "de uma linha por transferência bancária e faça com que seja aprovado em Finanças › Pedidos de pagamento.",
+              "lead": "Faça aprovar o pedido de pagamento",
+              "rest": "em Finanças › Pedidos de pagamento, se a linha mostrar um.",
               "see": "A linha oferece Registrar pagamento."
             },
             {
@@ -1527,7 +1527,7 @@
         {
           "key": "owed-to-authorities",
           "question": "Ver o que se deve às autoridades",
-          "answer": "Pessoas › Folha de pagamento › Obrigatórios lista cada pagamento que suas folhas pagas ainda devem às autoridades: os vencidos primeiro, depois por vencimento. Filtre por regime ou estado. Abra a folha de uma linha para repassar.",
+          "answer": "Pessoas › Folha de pagamento › Obrigatórios lista cada pagamento que suas folhas pagas ainda devem às autoridades: os vencidos primeiro, depois por vencimento. Filtre por regime ou estado. Crie o arquivo de uma linha, pague na página do provedor ou no portal da autoridade e depois registre o pagamento. O início da Folha de pagamento mostra quantos estão vencidos e quantos vencem em breve.",
           "words": [
             "devido às autoridades",
             "repasses vencidos",
@@ -1570,29 +1570,71 @@
             "alterar conta",
             "conta errada"
           ]
+        },
+        {
+          "key": "owed-reminders",
+          "question": "Lembretes de um pagamento a vencer",
+          "answer": "Quem pode registrar pagamentos obrigatórios recebe lembretes no aplicativo, por e-mail e no celular: três dias antes do vencimento, no próprio dia e toda semana enquanto estiver vencido, até ser registrado como pago. O lembrete abre o pagamento em Pessoas › Folha de pagamento › Obrigatórios. O PAYE vence no dia 10 do mês seguinte; a multa legal começa depois do dia 21, então pague até o dia 10.",
+          "words": [
+            "lembretes",
+            "lembrete de vencimento",
+            "lembrete de atraso",
+            "multa PAYE"
+          ]
+        },
+        {
+          "key": "owed-home-card",
+          "question": "Devido às autoridades no Início",
+          "answer": "Quando um pagamento obrigatório está vencido ou vence nos próximos três dias, o Início mostra o cartão Devido às autoridades com quantos estão vencidos e quantos vencem em breve. Clique nele para abrir Pessoas › Folha de pagamento › Obrigatórios. Só quem pode ver a folha de pagamento recebe o cartão, e ele some quando nada está vencido nem vence em breve.",
+          "words": [
+            "cartão do início",
+            "devido às autoridades",
+            "vence em breve"
+          ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "owed-row-still-listed",
           "symptom": "Um pagamento que fiz ainda aparece na lista",
-          "cause": "Uma linha fica na lista até o pagamento ser registrado como pago. Um pedido de pagamento pago faz com que deixe de aparecer como vencido.",
+          "cause": "Uma linha fica na lista até o pagamento ser registrado como pago no aplicativo. Pagar na página do provedor ou no portal da autoridade não avisa o aplicativo.",
           "steps": [
             {
-              "lead": "Abra a folha da linha",
-              "rest": "e veja o pedido de pagamento.",
-              "see": "Ele mostra o estado do pedido."
+              "lead": "Clique em Registrar pagamento",
+              "rest": "na linha, com a referência e o comprovante.",
+              "see": "A linha sai da lista."
             },
             {
-              "lead": "Conclua o pedido",
-              "rest": "em Finanças › Pedidos de pagamento.",
+              "lead": "Se a linha mostrar um pedido de pagamento,",
+              "rest": "conclua-o em Finanças › Pedidos de pagamento.",
               "see": "A linha deixa de aparecer como vencida."
             }
           ],
           "words": [
             "ainda devido",
             "pago mas na lista"
+          ]
+        },
+        {
+          "key": "owed-no-reminder",
+          "symptom": "Não recebo lembretes de pagamentos a vencer",
+          "cause": "Os lembretes vão só para quem pode registrar pagamentos obrigatórios, e chegam conforme as configurações de notificação de cada pessoa.",
+          "steps": [
+            {
+              "lead": "Peça a um administrador",
+              "rest": "a permissão para registrar pagamentos obrigatórios.",
+              "see": "O próximo lembrete chega a você."
+            },
+            {
+              "lead": "Abra suas configurações de notificação",
+              "rest": "e ative o e-mail e o celular.",
+              "see": "O próximo lembrete chega a você ali."
+            }
+          ],
+          "words": [
+            "sem lembrete",
+            "não sou lembrado"
           ]
         }
       ]

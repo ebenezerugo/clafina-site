@@ -135,7 +135,7 @@
         {
           "key": "run-raise-payment",
           "question": "Pay over what a run owes",
-          "answer": "On the run's Statutory step, press Raise payment on a row, check the bank account it is paid from, and confirm. It makes a payment request to that row's recipient for the whole amount, approved and paid in Finance › Payment requests like any other. The row then shows the request and reads Payment raised. A row paid through a payment provider or on the authority's portal has no Raise payment. For other deductions, such as union dues or loan repayments, the account starts as the pay group's, or else the account net pay was paid from.",
+          "answer": "Statutory payments (PAYE, pension, NHF, NSITF and ITF) are not paid from the app. On the run's Statutory step, press Make file on a row, upload the file on the provider's page or the authority's portal and pay there, then press Record payment with the reference and proof. For other deductions, such as union dues or loan repayments, press Raise payment on the row, check the bank account it is paid from, and confirm: it makes a payment request to the payee named on the salary component, approved and paid in Finance › Payment requests. The account starts as the pay group's, or else the account net pay was paid from.",
           "words": [
             "raise payment",
             "pay over PAYE",
@@ -239,7 +239,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "run-exists",
@@ -712,21 +712,21 @@
         {
           "key": "raise-payment-not-offered",
           "symptom": "Raise payment is not offered on a row",
-          "cause": "A row is paid with a payment request only when its scheme is paid by bank transfer, nothing is on its way for it yet, something is left to pay, and its payee has an approved bank account in the run's currency.",
+          "cause": "Raise payment is only for other deductions, such as union dues or loan repayments. Statutory payments are paid on the provider's page or the authority's portal and recorded with Record payment. Another deduction needs its payee named on its salary component, with an approved bank account in the run's currency.",
           "steps": [
             {
-              "lead": "Check the scheme's channel",
-              "rest": "in Settings › Payroll › Statutory schemes.",
-              "see": "It reads Bank transfer."
-            },
-            {
-              "lead": "Set up the recipient",
-              "rest": "and add its bank account in Finance › Payees.",
-              "see": "The row shows the payee."
+              "lead": "For a statutory row,",
+              "rest": "press Make file, pay outside the app, then press Record payment.",
+              "see": "The row reads Paid."
             },
             {
               "lead": "For another deduction,",
               "rest": "name the payee on its salary component.",
+              "see": "The row shows the payee."
+            },
+            {
+              "lead": "Add the payee's bank account",
+              "rest": "in Finance › Payees.",
               "see": "The row offers Raise payment."
             }
           ],
@@ -738,11 +738,11 @@
         {
           "key": "record-payment-not-offered",
           "symptom": "Record payment is not offered on a row",
-          "cause": "A row is recorded as paid only while something is left to pay on it, it is not paid already, any payment request for it is approved, and you may record statutory payments. A row paid by bank transfer needs its payment raised first.",
+          "cause": "A row is recorded as paid only while something is left to pay on it, it is not paid already, any payment request made for it earlier is approved, and you may record statutory payments.",
           "steps": [
             {
-              "lead": "Raise the payment",
-              "rest": "for a bank transfer row, and have it approved in Finance › Payment requests.",
+              "lead": "Have its payment request approved",
+              "rest": "in Finance › Payment requests, if the row shows one.",
               "see": "The row offers Record payment."
             },
             {
@@ -1527,7 +1527,7 @@
         {
           "key": "owed-to-authorities",
           "question": "See what is owed to the authorities",
-          "answer": "People › Payroll › Statutory lists every payment your paid runs still owe the authorities: overdue ones first, then by due date. Filter by scheme or status. Open a row's run to pay it over.",
+          "answer": "People › Payroll › Statutory lists every payment your paid runs still owe the authorities: overdue ones first, then by due date. Filter by scheme or status. Make a row's file, pay on the provider's page or the authority's portal, then record the payment. Payroll's home shows how many are overdue and due soon.",
           "words": [
             "owed to authorities",
             "overdue remittances",
@@ -1570,29 +1570,71 @@
             "change account",
             "wrong account"
           ]
+        },
+        {
+          "key": "owed-reminders",
+          "question": "Reminders of a payment due",
+          "answer": "People who may record statutory payments are reminded in the app, by email and on their phone: three days before a payment is due, on the day, and every week while it is overdue, until it is recorded as paid. The reminder opens the payment in People › Payroll › Statutory. PAYE is due on the 10th of the following month; the law's penalty starts after the 21st, so pay by the 10th.",
+          "words": [
+            "reminders",
+            "due date reminder",
+            "overdue reminder",
+            "PAYE penalty"
+          ]
+        },
+        {
+          "key": "owed-home-card",
+          "question": "Owed to authorities on Home",
+          "answer": "When a statutory payment is overdue or due within three days, Home shows an Owed to authorities card with how many are overdue and how many are due soon. Press it to open People › Payroll › Statutory. Only people who may see payroll get the card, and it goes once nothing is overdue or due soon.",
+          "words": [
+            "home card",
+            "owed to authorities card",
+            "due soon"
+          ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "owed-row-still-listed",
           "symptom": "A payment I made is still listed",
-          "cause": "A row stays on the list until its payment is recorded as paid. A payment request that is paid stops it showing as overdue.",
+          "cause": "A row stays on the list until its payment is recorded as paid in the app. Paying on the provider's page or the authority's portal does not tell the app.",
           "steps": [
             {
-              "lead": "Open the row's run",
-              "rest": "and look at its payment request.",
-              "see": "It shows the request's status."
+              "lead": "Press Record payment",
+              "rest": "on the row, with the reference and the proof.",
+              "see": "The row leaves the list."
             },
             {
-              "lead": "Finish the request",
-              "rest": "in Finance › Payment requests.",
+              "lead": "If the row shows a payment request,",
+              "rest": "finish it in Finance › Payment requests.",
               "see": "The row no longer shows as overdue."
             }
           ],
           "words": [
             "still owed",
             "paid but listed"
+          ]
+        },
+        {
+          "key": "owed-no-reminder",
+          "symptom": "I get no reminders of payments due",
+          "cause": "Reminders go only to people who may record statutory payments, and reach them as their notification settings allow.",
+          "steps": [
+            {
+              "lead": "Ask an administrator",
+              "rest": "for the right to record statutory payments.",
+              "see": "The next reminder reaches you."
+            },
+            {
+              "lead": "Open your notification settings",
+              "rest": "and turn on email and the phone.",
+              "see": "The next reminder reaches you there."
+            }
+          ],
+          "words": [
+            "no reminder",
+            "not reminded"
           ]
         }
       ]
