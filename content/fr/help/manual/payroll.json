@@ -107,7 +107,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "run-exists",
@@ -193,22 +193,22 @@
         {
           "key": "person-missing-from-run",
           "symptom": "Une personne manque dans le cycle",
-          "cause": "Un cycle paie les personnes de son groupe de paie qui ont une structure salariale en vigueur. Une personne sans structure, dans un autre groupe, ou partie avant le début de la période n'est pas payée.",
+          "cause": "Un cycle paie les personnes de son groupe de paie qui ont une structure salariale en vigueur. Une personne sans structure, sans groupe de paie ou sans rien à toucher pour la période n'a pas de ligne ; le cycle la liste sous Hors de ce cycle.",
           "steps": [
             {
-              "lead": "Ouvrez Structures salariales",
-              "rest": "",
-              "see": "Le groupe de paie et le salaire actuel de chaque personne s'affichent, ainsi que ceux qui ne sont pas prévus pour être payés."
-            },
-            {
-              "lead": "Donnez une structure salariale à la personne",
-              "rest": "ou le bon groupe de paie.",
-              "see": "Elle apparaît avec un salaire et un groupe."
-            },
-            {
               "lead": "Ouvrez le cycle",
-              "rest": "et appuyez sur Recalculer.",
-              "see": "La ligne de la personne apparaît."
+              "rest": "et lisez Hors de ce cycle.",
+              "see": "Chaque personne écartée par le dernier calcul est listée avec la raison : pas de structure salariale, rien à payer ou pas de groupe de paie."
+            },
+            {
+              "lead": "Appuyez sur le lien à côté de la personne",
+              "rest": "pour corriger : Ajouter une structure salariale, Structures salariales ou Attribuer un groupe de paie.",
+              "see": "Sa structure salariale ou sa fiche employé s'ouvre."
+            },
+            {
+              "lead": "Rouvrez le cycle",
+              "rest": "et appuyez sur Calculer.",
+              "see": "La personne a une ligne, et Hors de ce cycle ne la liste plus."
             }
           ],
           "words": [
@@ -264,6 +264,62 @@
             "reverser l'impôt",
             "reverser la retraite",
             "pas de bénéficiaire"
+          ]
+        },
+        {
+          "key": "no-paye-table",
+          "symptom": "Un cycle liste des personnes sous Sans barème PAYE",
+          "cause": "Ces personnes avaient une paie imposable, mais aucun barème PAYE n'était en vigueur à la date de paiement du cycle, donc leur PAYE est resté à zéro.",
+          "steps": [
+            {
+              "lead": "Ouvrez Barèmes fiscaux",
+              "rest": "depuis le lien à côté de Sans barème PAYE.",
+              "see": "Les barèmes et les dates où chacun est en vigueur s'affichent."
+            },
+            {
+              "lead": "Ajoutez un barème, ou réglez ses dates,",
+              "rest": "pour qu'un barème soit en vigueur à la date de paiement.",
+              "see": "Le barème apparaît en vigueur à cette date."
+            },
+            {
+              "lead": "Ouvrez le cycle",
+              "rest": "et appuyez sur Recalculer.",
+              "see": "Leur PAYE apparaît, et Sans barème PAYE ne les liste plus."
+            }
+          ],
+          "words": [
+            "pas de paye",
+            "paye à zéro",
+            "barème fiscal manquant",
+            "pas de barème fiscal"
+          ]
+        },
+        {
+          "key": "run-not-in-books",
+          "symptom": "Un cycle payé indique Pas encore en comptabilité",
+          "cause": "Le cycle est payé et ses bulletins de paie sont faits, mais la comptabilité a refusé son écriture, pour la raison affichée, par exemple un compte non défini pour la PAYE à payer. L'écriture attend sous Hors du grand livre jusqu'à sa comptabilisation.",
+          "steps": [
+            {
+              "lead": "Lisez la raison",
+              "rest": "à côté de Pas encore en comptabilité.",
+              "see": "Elle indique ce qui manque à la comptabilité."
+            },
+            {
+              "lead": "Corrigez-la dans Finance,",
+              "rest": "par exemple en définissant le compte indiqué.",
+              "see": "Le compte s'affiche en face de son rôle."
+            },
+            {
+              "lead": "Appuyez sur Hors du grand livre",
+              "rest": "puis sur Tout réessayer.",
+              "see": "Le cycle quitte la liste, et la page du cycle affiche En comptabilité avec son numéro d'écriture."
+            }
+          ],
+          "words": [
+            "paie non comptabilisée",
+            "paie pas en comptabilité",
+            "écriture de paie manquante",
+            "paie en attente de comptabilisation"
           ]
         }
       ]
