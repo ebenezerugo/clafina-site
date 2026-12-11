@@ -413,6 +413,16 @@
             "indice en chaîne",
             "strate LIFO"
           ]
+        },
+        {
+          "key": "clafina-books-where",
+          "question": "Où la facturation propre de Clafina est comptabilisée",
+          "answer": "Dans l'organisation propre de Clafina, Livres de Clafina, sous Finances, Comptabilité, fixe le compte où chaque ligne de la facturation de Clafina est comptabilisée, et affiche les créances des abonnés par devise face à la Console. Une ligne sans compte propre utilise le compte de comptabilisation de cette page.",
+          "words": [
+            "livres de clafina",
+            "facturation de clafina",
+            "créances des abonnés"
+          ]
         }
       ],
       "troubles": [
@@ -524,6 +534,105 @@
         {
           "word": "Réserve LIFO",
           "meaning": "De combien la valeur LIFO du groupe est inférieure à ce que son stock a coûté. Sa variation est comptabilisée à chaque calcul entre le coût des ventes et le compte de réserve LIFO."
+        }
+      ]
+    },
+    {
+      "page": "/finance/clafina-books",
+      "purpose": "Où la facturation de Clafina est comptabilisée dans les livres propres de Clafina, et ce que les abonnés y doivent face à la Console.",
+      "lastChecked": "2026-12-11",
+      "questions": [
+        {
+          "key": "clafina-books-lines",
+          "question": "Ce que signifie chaque ligne des livres de Clafina",
+          "answer": "Chaque ligne est un type de montant que la facturation de Clafina comptabilise. Produits, frais de formule est ce que rapportent les formules ; Produits, usage est l'usage mesuré ; Produits, domaines sont les domaines vendus ; Produits, fonctionnalités, périodes facturées d'avance et changements de formule sont les autres types de ligne de facture. Taxe, TVA NG est la TVA facturée sur les factures. Paiements retenus chez un prestataire est l'argent qu'un prestataire de paiement garde pour Clafina jusqu'à son versement, et Frais prélevés par un prestataire est ce qu'il garde. Argent saisi à la main est un paiement saisi sans prestataire. Créances des abonnés est ce que doivent les abonnés. Argent en attente est un paiement qui n'a trouvé aucune facture, à rendre ou à affecter plus tard. Produits constatés d'avance est une période facturée d'avance et pas encore acquise. Créances irrécouvrables passées en perte est ce qui a été passé en perte. Coûts des domaines est ce qu'un partenaire a facturé pour un domaine, et Solde chez le revendeur est l'argent détenu chez ce partenaire. Une ligne sans compte propre indique quel compte de comptabilisation elle utilise.",
+          "words": [
+            "livres de clafina",
+            "créances des abonnés",
+            "argent en attente",
+            "compte de passage du prestataire",
+            "solde chez le revendeur",
+            "produits constatés d'avance",
+            "facturation de clafina"
+          ]
+        },
+        {
+          "key": "clafina-books-map",
+          "question": "Envoyer une ligne de la facturation de Clafina vers son propre compte",
+          "answer": "Dans Livres de Clafina, sous Finances, choisissez le compte à côté de la ligne. Pour la remettre comme avant, choisissez Utilise le compte ….",
+          "steps": [
+            {
+              "lead": "Ouvrez Livres de Clafina",
+              "rest": " sous Finances, Comptabilité. Il n'apparaît que dans l'organisation propre de Clafina, pour les personnes qui gèrent les livres."
+            },
+            {
+              "lead": "Choisissez le compte",
+              "rest": " à côté de la ligne. Seuls sont proposés les comptes du type que la ligne accepte et qui acceptent des écritures. C'est enregistré aussitôt et conservé dans la piste d'audit des finances."
+            },
+            {
+              "lead": "Pour la remettre comme avant",
+              "rest": ", choisissez Utilise le compte … en haut de la liste. La ligne est de nouveau comptabilisée sur son compte de comptabilisation."
+            },
+            {
+              "lead": "Pour un prestataire ou un partenaire",
+              "rest": ", utilisez Autre ligne : choisissez le type, saisissez son identifiant et le compte, puis appuyez sur Ajouter la ligne."
+            }
+          ],
+          "words": [
+            "affecter un compte clafina",
+            "compte des livres de clafina",
+            "clé de comptabilisation",
+            "effacer l'affectation"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "clafina-books-differs",
+          "symptom": "Les créances des abonnés diffèrent de la Console",
+          "cause": "Les livres et la Console devraient concorder dans chaque devise. Un écart vient en général d'un remboursement fait dans le tableau de bord d'un prestataire de paiement qui attend encore son avoir, d'un fait de facturation que les livres n'ont pas encore comptabilisé (par exemple un fait en attente dans la file de comptabilisation), ou d'une ligne envoyée au mauvais compte.",
+          "steps": [
+            {
+              "lead": "Ouvrez la file de comptabilisation",
+              "rest": " dans Comptabilisation et relancez ce qui y a été refusé.",
+              "see": "La file se vide et l'écart se réduit."
+            },
+            {
+              "lead": "Vérifiez Créances des abonnés",
+              "rest": " dans Livres de Clafina : elles doivent utiliser le compte que lit le contrôle.",
+              "see": "La ligne affiche le compte des créances des abonnés."
+            },
+            {
+              "lead": "Cherchez un remboursement hors de la Console",
+              "rest": "et émettez son avoir dans la Console.",
+              "see": "L'écart se referme une fois l'avoir comptabilisé."
+            },
+            {
+              "lead": "Relisez les chiffres",
+              "rest": "quelques minutes plus tard ; les faits en attente sont comptabilisés toutes les cinq minutes.",
+              "see": "Chaque devise affiche Concorde."
+            }
+          ],
+          "words": [
+            "le contrôle de clafina diffère",
+            "les créances ne concordent pas avec la console",
+            "contrôle mensuel"
+          ]
+        },
+        {
+          "key": "clafina-books-console-unread",
+          "symptom": "Le chiffre de la Console n'a pas pu être lu",
+          "cause": "L'ERP n'a pas pu demander à la Console ce que doivent les abonnés, donc seul le côté des livres est affiché.",
+          "steps": [
+            {
+              "lead": "Rouvrez la page plus tard",
+              "rest": "",
+              "see": "Le chiffre de la Console et l'écart s'affichent à côté des livres."
+            }
+          ],
+          "words": [
+            "chiffre de la console indisponible"
+          ]
         }
       ]
     },

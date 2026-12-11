@@ -413,6 +413,16 @@
             "kettenindex",
             "lifo-schicht"
           ]
+        },
+        {
+          "key": "clafina-books-where",
+          "question": "Wo die eigene Abrechnung von Clafina verbucht wird",
+          "answer": "In der eigenen Organisation von Clafina legt Clafina-Bücher unter Finanzen, Buchhaltung fest, auf welches Konto jede Zeile der Abrechnung von Clafina verbucht wird, und zeigt die Forderungen der Abonnenten je Währung im Vergleich zur Console. Eine Zeile ohne eigenes Konto nutzt das Verbuchungskonto dieser Seite.",
+          "words": [
+            "Clafina-Bücher",
+            "Clafina-Abrechnung",
+            "Forderungen der Abonnenten"
+          ]
         }
       ],
       "troubles": [
@@ -524,6 +534,105 @@
         {
           "word": "LIFO-Reserve",
           "meaning": "Wie weit der LIFO-Wert des Pools unter den Kosten seines Bestands liegt. Ihre Veränderung wird bei jedem Lauf zwischen Umsatzkosten und dem Konto für die LIFO-Reserve verbucht."
+        }
+      ]
+    },
+    {
+      "page": "/finance/clafina-books",
+      "purpose": "Wo die Abrechnung von Clafina in den eigenen Büchern von Clafina verbucht wird und was Abonnenten dort schulden, im Vergleich zur Console.",
+      "lastChecked": "2026-12-11",
+      "questions": [
+        {
+          "key": "clafina-books-lines",
+          "question": "Was jede Zeile in Clafina-Büchern bedeutet",
+          "answer": "Jede Zeile ist eine Art von Betrag, den die Abrechnung von Clafina verbucht. Erlöse, Tarifgebühren sind die Einnahmen aus Tarifen; Erlöse, Nutzung ist abgerechnete Nutzung; Erlöse, Domains sind verkaufte Domains; Erlöse, Funktionen, im Voraus berechnete Laufzeiten und Tarifwechsel sind die anderen Arten von Rechnungszeilen. Steuer, NG-MwSt. ist die MwSt., die auf Rechnungen berechnet wird. Zahlungen bei einem Zahlungsdienst gehalten ist Geld, das ein Zahlungsdienst für Clafina hält, bis er es auszahlt, und Vom Zahlungsdienst berechnete Gebühren ist das, was er einbehält. Von Hand erfasstes Geld ist eine Zahlung, die ohne Zahlungsdienst eingetragen wurde. Forderungen der Abonnenten ist das, was Abonnenten schulden. Gehaltenes Geld ist eine Zahlung, die keine Rechnung gefunden hat, zurückzuzahlen oder später zuzuordnen. Passive Rechnungsabgrenzung ist eine im Voraus berechnete Laufzeit, die noch nicht verdient ist. Abgeschriebene uneinbringliche Forderungen ist das, was abgeschrieben wurde. Domainkosten ist das, was ein Partner für eine Domain berechnet hat, und Guthaben beim Wiederverkäufer ist das Geld, das bei diesem Partner liegt. Eine Zeile ohne eigenes Konto sagt, welches Verbuchungskonto sie nutzt.",
+          "words": [
+            "Clafina-Bücher",
+            "Forderungen der Abonnenten",
+            "gehaltenes Geld",
+            "Zahlungsdienst-Verrechnung",
+            "Guthaben beim Wiederverkäufer",
+            "passive Rechnungsabgrenzung",
+            "Clafina-Abrechnung"
+          ]
+        },
+        {
+          "key": "clafina-books-map",
+          "question": "Eine Zeile der Abrechnung von Clafina auf ihr eigenes Konto leiten",
+          "answer": "Wählen Sie unter Finanzen bei Clafina-Bücher das Konto neben der Zeile. Um sie zurückzusetzen, wählen Sie Verwendet das … Konto.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie Clafina-Bücher",
+              "rest": " unter Finanzen, Buchhaltung. Sie erscheinen nur in der eigenen Organisation von Clafina, für Personen, die die Bücher verwalten."
+            },
+            {
+              "lead": "Wählen Sie das Konto",
+              "rest": " neben der Zeile. Angeboten werden nur Konten der Art, die die Zeile aufnimmt, und die Buchungen annehmen. Es wird sofort gespeichert und im Prüfpfad der Finanzen festgehalten."
+            },
+            {
+              "lead": "Um sie zurückzusetzen",
+              "rest": " wählen Sie ganz oben in der Liste Verwendet das … Konto. Die Zeile wird wieder auf ihr Verbuchungskonto verbucht."
+            },
+            {
+              "lead": "Für einen Zahlungsdienst oder einen Partner",
+              "rest": " nutzen Sie Weitere Zeile: Wählen Sie die Art, geben Sie ihre Kennung und das Konto ein und klicken Sie auf Zeile hinzufügen."
+            }
+          ],
+          "words": [
+            "Clafina-Konto zuordnen",
+            "Konto von Clafina-Büchern",
+            "Verbuchungsschlüssel",
+            "Zuordnung entfernen"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "clafina-books-differs",
+          "symptom": "Die Forderungen der Abonnenten weichen von der Console ab",
+          "cause": "Die Bücher und die Console sollten in jeder Währung übereinstimmen. Eine Abweichung kommt meist von einer Rückerstattung im eigenen Dashboard eines Zahlungsdienstes, die noch auf ihre Gutschrift wartet, von einer Abrechnungstatsache, die die Bücher noch nicht verbucht haben (etwa eine, die in der Verbuchungswarteschlange wartet), oder von einer Zeile auf dem falschen Konto.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Verbuchungswarteschlange",
+              "rest": " unter Verbuchung und wiederholen Sie alles, was dort abgelehnt wurde.",
+              "see": "Die Warteschlange leert sich, und die Abweichung schrumpft."
+            },
+            {
+              "lead": "Prüfen Sie Forderungen der Abonnenten",
+              "rest": " in Clafina-Büchern: Sie sollten das Konto nutzen, das die Prüfung liest.",
+              "see": "Die Zeile zeigt das Konto für Forderungen der Abonnenten."
+            },
+            {
+              "lead": "Suchen Sie eine Rückerstattung außerhalb der Console",
+              "rest": "und stellen Sie ihre Gutschrift in der Console aus.",
+              "see": "Die Abweichung schließt sich, sobald die Gutschrift verbucht ist."
+            },
+            {
+              "lead": "Lesen Sie die Zahlen erneut",
+              "rest": "einige Minuten später; wartende Tatsachen werden alle fünf Minuten verbucht.",
+              "see": "Jede Währung zeigt Stimmt überein."
+            }
+          ],
+          "words": [
+            "Clafina-Prüfung weicht ab",
+            "Forderungen stimmen nicht mit der Console überein",
+            "Monatsprüfung"
+          ]
+        },
+        {
+          "key": "clafina-books-console-unread",
+          "symptom": "Die Zahl der Console konnte nicht gelesen werden",
+          "cause": "Das ERP konnte die Console nicht fragen, was Abonnenten schulden, daher wird nur die Seite der Bücher gezeigt.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Seite später erneut",
+              "rest": "",
+              "see": "Die Zahl der Console und die Abweichung erscheinen neben den Büchern."
+            }
+          ],
+          "words": [
+            "Zahl der Console nicht verfügbar"
+          ]
         }
       ]
     },

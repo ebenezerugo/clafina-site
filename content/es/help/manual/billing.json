@@ -7,9 +7,10 @@
   "pages": [
     {
       "page": "/billing",
-      "purpose": "Su plan con Clafina, lo que cuesta este mes hasta hoy y lo que probablemente costará al terminar, lo que debe, lo que ha usado frente a lo incluido, y sus facturas.",
+      "purpose": "Su plan con Clafina, lo que cuesta este mes hasta hoy y lo que probablemente costará al terminar, lo que debe, lo que ha usado frente a lo incluido, sus créditos del Asistente y sus facturas.",
       "covers": [
         "billing/invoices/:id",
+        "billing/return",
         "signup/return"
       ],
       "words": [
@@ -20,6 +21,46 @@
         {
           "word": "Excedido",
           "meaning": "Se usó más de lo que incluye el plan. Solo se cobra la parte excedida."
+        },
+        {
+          "word": "Pagar ahora",
+          "meaning": "Abre en una pestaña nueva la página de pago de lo que una factura aún debe. Aparece para el propietario y para las personas que se ocupan de la facturación."
+        },
+        {
+          "word": "Página de pago",
+          "meaning": "La página donde paga una factura de Clafina o un dominio. Cuando termina allí, le devuelve a Clafina, que le dice cómo está el pago."
+        },
+        {
+          "word": "Confirmar su tarjeta",
+          "meaning": "Cuando Clafina traslada su país a otro proveedor de pagos, su tarjeta guardada se confirma allí con un cargo pequeño que se devuelve de inmediato. Hasta entonces, las renovaciones siguen cobrándose a su tarjeta guardada."
+        },
+        {
+          "word": "Reembolso fallido",
+          "meaning": "Un reembolso que Clafina inició sobre una factura y que el proveedor de pagos no pudo hacer. El personal de Clafina lo intenta de nuevo; usted no tiene que hacer nada."
+        },
+        {
+          "word": "Créditos del Asistente",
+          "meaning": "La unidad única en la que se cuenta el uso del Asistente, sea cual sea el trabajo: una pregunta, leer un documento o una nota de voz. Cada plan incluye algunos cada mes, y el Asistente está en todos los planes."
+        },
+        {
+          "word": "Asignación",
+          "meaning": "Los créditos que su plan incluye cada mes natural. Lo que no se usa no pasa al mes siguiente."
+        },
+        {
+          "word": "Paquete",
+          "meaning": "Un número de créditos que se compra una vez, al precio mostrado para su país, con impuestos. Los créditos comprados nunca caducan y se usan después de la asignación del mes."
+        },
+        {
+          "word": "Saldo",
+          "meaning": "Los créditos comprados que aún no se han usado."
+        },
+        {
+          "word": "Límite de gasto",
+          "meaning": "En un plan de pago, lo máximo que el propietario permite que cuesten los créditos adicionales en un mes, más allá de la asignación y del saldo. Empieza en 0, así que no se cobra nada más allá de su plan hasta que el propietario lo suba."
+        },
+        {
+          "word": "Asignación agotada",
+          "meaning": "La respuesta del Asistente cuando se han usado los créditos de este mes: la respuesta en curso termina, y la siguiente espera hasta que compre créditos, el propietario suba el límite de gasto o termine el mes."
         }
       ],
       "numbers": [
@@ -30,6 +71,14 @@
         {
           "name": "Proyectado",
           "how": "Los contadores crecen con los días a su ritmo, los niveles, como las personas que pueden iniciar sesión, se quedan como están, y el IVA se suma de nuevo."
+        },
+        {
+          "name": "Créditos del Asistente este mes",
+          "how": "Los créditos usados desde el día 1 del mes (UTC) frente a la asignación, en una sola barra. Cuando las cifras del Asistente no se pueden leer en este momento, las cifras se muestran sin la barra."
+        },
+        {
+          "name": "Queda este mes",
+          "how": "La asignación, el saldo y lo que permite el límite de gasto, menos lo que se ha usado este mes."
         }
       ],
       "questions": [
@@ -251,6 +300,180 @@
             "completar registro",
             "falta el plan de pago"
           ]
+        },
+        {
+          "key": "billing-pay-now",
+          "question": "Pagar una factura de Clafina ahora",
+          "answer": "Pulse Pagar ahora junto a la factura en Facturación, o en la propia factura. La página de pago se abre en una pestaña nueva; pague allí y volverá a Clafina.",
+          "words": [
+            "pagar ahora",
+            "pagar factura",
+            "pagar en línea",
+            "tarjeta",
+            "página de pago",
+            "saldar cuenta"
+          ],
+          "steps": [
+            {
+              "lead": "Pulse Pagar ahora",
+              "rest": "junto a una factura abierta en Facturación, o bajo Pagar esta factura en la factura."
+            },
+            {
+              "lead": "Pague en la página de pago",
+              "rest": "que se abre en una pestaña nueva. Si su navegador bloquea la pestaña, pulse Abrir la página de pago."
+            },
+            {
+              "lead": "Vuelva a Clafina.",
+              "rest": "La página dice Pago recibido, Esperando a que se confirme el pago o El pago no se completó, y Facturación vuelve a leer la factura."
+            }
+          ]
+        },
+        {
+          "key": "billing-payment-return",
+          "question": "Ver si un pago se realizó",
+          "answer": "Después de la página de pago, Clafina muestra cómo está el pago, leído de su cuenta: Pago recibido, Esperando a que se confirme el pago o El pago no se completó con el motivo del proveedor. Cuando no se completó, pulse Pagar ahora para intentarlo de nuevo, o Volver a Facturación o Volver al dominio para continuar.",
+          "words": [
+            "estado del pago",
+            "se realizó mi pago",
+            "pago confirmado",
+            "pago pendiente",
+            "pago fallido",
+            "pago rechazado",
+            "intentar el pago de nuevo"
+          ]
+        },
+        {
+          "key": "billing-confirm-card",
+          "question": "Confirmar su tarjeta",
+          "answer": "Cuando Facturación, un aviso o un recibo le pida confirmar su tarjeta, pulse Confirmar su tarjeta. La página de la tarjeta se abre en una pestaña nueva; confirme allí la tarjeta y volverá a Clafina.",
+          "words": [
+            "confirmar tarjeta",
+            "confirmación de tarjeta",
+            "renovaciones",
+            "nuevo proveedor de pagos",
+            "tarjeta guardada",
+            "actualizar tarjeta"
+          ],
+          "steps": [
+            {
+              "lead": "Abra Facturación",
+              "rest": "o pulse Confirmar su tarjeta en el aviso o en el correo del recibo."
+            },
+            {
+              "lead": "Pulse Confirmar su tarjeta",
+              "rest": "y la página de la tarjeta se abre en una pestaña nueva."
+            },
+            {
+              "lead": "Confirme allí la tarjeta",
+              "rest": "y vuelva a Clafina, que dice que su tarjeta se está confirmando."
+            }
+          ]
+        },
+        {
+          "key": "billing-refund-failed",
+          "question": "Un reembolso en su factura de Clafina dice Reembolso fallido",
+          "answer": "El proveedor de pagos no pudo hacer ese reembolso. El personal de Clafina lo intenta de nuevo; usted no tiene nada que pulsar. Pregunte a Clafina por esta factura si tiene una duda.",
+          "words": [
+            "reembolso fallido",
+            "reembolso no recibido",
+            "reembolso revertido",
+            "dónde está mi reembolso"
+          ]
+        },
+        {
+          "key": "billing-assistant-credits",
+          "question": "Ver cuánto del Asistente ha usado",
+          "answer": "Abra Facturación y vaya a Créditos del Asistente: los créditos de este mes frente a la asignación, su saldo y, en un plan de pago, el límite de gasto.",
+          "words": [
+            "créditos del asistente",
+            "créditos de IA",
+            "uso del asistente",
+            "asignación",
+            "límite del asistente",
+            "créditos restantes",
+            "saldo"
+          ],
+          "steps": [
+            {
+              "lead": "Abra Facturación",
+              "rest": "y vaya a Créditos del Asistente, o pulse Comprar créditos en el mensaje Asignación agotada del Asistente."
+            },
+            {
+              "lead": "Lea la barra:",
+              "rest": "los créditos de este mes frente a la asignación. En pausa aparece cuando se rechazaría la siguiente pregunta."
+            },
+            {
+              "lead": "Lea Saldo y Queda este mes:",
+              "rest": "los créditos comprados que aún no se han usado, y lo que queda este mes."
+            }
+          ]
+        },
+        {
+          "key": "billing-buy-credits",
+          "question": "Comprar créditos del Asistente",
+          "answer": "En Facturación, bajo Créditos del Asistente, pulse Comprar créditos, elija un paquete, lea el total con impuestos y pulse Comprar. Pueden comprar el propietario y las personas que se ocupan de la facturación.",
+          "words": [
+            "comprar créditos",
+            "paquete de créditos",
+            "recargar",
+            "más asistente",
+            "asistente en pausa",
+            "asignación agotada"
+          ],
+          "steps": [
+            {
+              "lead": "Pulse Comprar créditos",
+              "rest": "bajo Créditos del Asistente en Facturación."
+            },
+            {
+              "lead": "Elija un paquete",
+              "rest": "y lea su precio con impuestos. Si el total cambió desde que lo vio, se muestra el nuevo total; pulse Comprar de nuevo para aceptarlo."
+            },
+            {
+              "lead": "Pulse Comprar.",
+              "rest": "Con una tarjeta guardada, los créditos se añaden al instante. Si no, la página de pago se abre en una pestaña nueva; pague allí y volverá a Facturación, que muestra el nuevo saldo."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-limit",
+          "question": "Fijar el límite de gasto del Asistente",
+          "answer": "Solo lo fija el propietario, en un plan de pago, y siempre confirma que es él con un segundo paso. En Facturación, bajo Créditos del Asistente, pulse Cambiar junto a Límite de gasto.",
+          "words": [
+            "límite de gasto",
+            "subir el límite",
+            "límite del asistente",
+            "créditos adicionales",
+            "exceso",
+            "tope"
+          ],
+          "steps": [
+            {
+              "lead": "Pulse Cambiar",
+              "rest": "junto a Límite de gasto bajo Créditos del Asistente."
+            },
+            {
+              "lead": "Escriba lo máximo que pueden costar los créditos adicionales en un mes,",
+              "rest": "desde 0 hasta lo máximo que permite su plan. 0 detiene el Asistente en la asignación y su saldo."
+            },
+            {
+              "lead": "Pulse Guardar y confirme que es usted",
+              "rest": "con su segundo paso. Se muestra el nuevo límite, y el Asistente sigue hasta alcanzarlo."
+            }
+          ]
+        },
+        {
+          "key": "billing-credits-notices",
+          "question": "Por qué le avisaron de que se usó el 80 % o el 100 % de la asignación del Asistente",
+          "answer": "El propietario y las personas que se ocupan de la facturación reciben un aviso en la aplicación y por correo cuando se usa el 80 % y el 100 % de la asignación del mes, y cuando se alcanza el límite de gasto, una vez cada mes. El aviso abre Créditos del Asistente en Facturación.",
+          "words": [
+            "80%",
+            "100%",
+            "aviso de asignación",
+            "aviso del asistente",
+            "correo de créditos",
+            "límite alcanzado"
+          ]
         }
       ],
       "lastChecked": "2026-12-11",
@@ -442,6 +665,92 @@
             "la prueba ya terminó",
             "pagar ahora no funciona",
             "prueba pagada"
+          ]
+        },
+        {
+          "key": "billing-payment-failed",
+          "symptom": "Facturación dice que un pago falló o que una factura está vencida",
+          "cause": "Un pago no se completó, o una factura pasó su día de vencimiento con algo aún pendiente. El aviso en la parte superior de Facturación dice cuál de los dos es.",
+          "steps": [
+            {
+              "lead": "Pulse Pagar ahora",
+              "rest": "en el aviso, o junto a la factura.",
+              "see": "La página de pago se abre en una pestaña nueva."
+            },
+            {
+              "lead": "Pague en la página de pago",
+              "rest": "y vuelva a Clafina.",
+              "see": "La factura aparece como pagada cuando se confirma el pago, y el aviso desaparece."
+            }
+          ],
+          "words": [
+            "pago fallido",
+            "tarjeta rechazada",
+            "vencida",
+            "el pago no se realizó"
+          ]
+        },
+        {
+          "key": "billing-payment-page-blocked",
+          "symptom": "Pagar ahora no abrió la página de pago",
+          "cause": "Su navegador impidió que la pestaña nueva se abriera sola.",
+          "steps": [
+            {
+              "lead": "Pulse Abrir la página de pago",
+              "rest": "junto a Pagar ahora.",
+              "see": "La página de pago se abre en una pestaña nueva."
+            }
+          ],
+          "words": [
+            "ventana emergente bloqueada",
+            "la página de pago no se abrió",
+            "no pasó nada"
+          ]
+        },
+        {
+          "key": "billing-pay-now-too-many",
+          "symptom": "Pagar ahora dice demasiados intentos",
+          "cause": "Pagar ahora se puede pulsar unas pocas veces por minuto, para que nadie abra páginas de pago en masa.",
+          "steps": [
+            {
+              "lead": "Espere el tiempo que indica",
+              "rest": "y pulse Pagar ahora de nuevo.",
+              "see": "Se abre la página de pago."
+            }
+          ],
+          "words": [
+            "demasiados intentos",
+            "intente de nuevo más tarde"
+          ]
+        },
+        {
+          "key": "billing-allowance-used",
+          "symptom": "El Asistente dice Asignación agotada: compre créditos o suba su límite",
+          "cause": "Los créditos del Asistente de este mes se han usado: la asignación, los créditos comprados y, en un plan de pago, lo que permite el límite de gasto. La respuesta en curso terminó; la siguiente espera. Se trata de la asignación, nunca del plan.",
+          "steps": [
+            {
+              "lead": "Pulse Comprar créditos",
+              "rest": "en el mensaje, o abra Facturación y vaya a Créditos del Asistente.",
+              "see": "Créditos del Asistente muestra En pausa y las cifras del mes."
+            },
+            {
+              "lead": "Compre un paquete",
+              "rest": "o, como propietario en un plan de pago, suba el límite de gasto.",
+              "see": "En pausa desaparece, y el Asistente vuelve a responder."
+            },
+            {
+              "lead": "Si no puede abrir Facturación,",
+              "rest": "pida al propietario o a la persona que se ocupa de la facturación que lo haga.",
+              "see": "El Asistente vuelve a responder cuando lo hayan hecho."
+            }
+          ],
+          "words": [
+            "asignación agotada",
+            "asistente detenido",
+            "asistente en pausa",
+            "comprar créditos",
+            "suba su límite",
+            "el asistente no responde"
           ]
         }
       ]

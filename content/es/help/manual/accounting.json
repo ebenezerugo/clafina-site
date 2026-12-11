@@ -413,6 +413,16 @@
             "índice de cadena",
             "capa LIFO"
           ]
+        },
+        {
+          "key": "clafina-books-where",
+          "question": "Dónde se contabiliza la facturación propia de Clafina",
+          "answer": "En la organización propia de Clafina, Libros de Clafina, bajo Finanzas, Contabilidad, fija a qué cuenta se contabiliza cada línea de la facturación de Clafina, y muestra las cuentas por cobrar de los suscriptores por moneda frente a la Console. Una línea sin cuenta propia usa la cuenta de contabilización de esta página.",
+          "words": [
+            "libros de clafina",
+            "facturación de clafina",
+            "cuentas por cobrar de suscriptores"
+          ]
         }
       ],
       "troubles": [
@@ -524,6 +534,105 @@
         {
           "word": "Reserva LIFO",
           "meaning": "Cuánto queda el valor LIFO del grupo por debajo de lo que costó su inventario. Su cambio se contabiliza en cada ejecución entre el costo de ventas y la cuenta de reserva LIFO."
+        }
+      ]
+    },
+    {
+      "page": "/finance/clafina-books",
+      "purpose": "Dónde se contabiliza la facturación de Clafina en los libros propios de Clafina, y lo que los suscriptores deben allí frente a la Console.",
+      "lastChecked": "2026-12-11",
+      "questions": [
+        {
+          "key": "clafina-books-lines",
+          "question": "Qué significa cada línea de los libros de Clafina",
+          "answer": "Cada línea es un tipo de importe que contabiliza la facturación de Clafina. Ingresos, cuotas de planes es lo que ganan los planes; Ingresos, uso es el uso medido; Ingresos, dominios son los dominios vendidos; Ingresos, funciones, plazos facturados por adelantado y cambios de plan son los otros tipos de línea de factura. Impuesto, IVA NG es el IVA cobrado en las facturas. Pagos retenidos en una pasarela es dinero que una pasarela de pagos retiene para Clafina hasta que lo transfiere, y Comisiones cobradas por una pasarela es lo que se queda. Dinero registrado a mano es un pago introducido sin pasarela. Cuentas por cobrar de suscriptores es lo que deben los suscriptores. Dinero retenido es un pago que no encontró factura, que se devuelve o se aplica más tarde. Ingresos diferidos es un plazo facturado por adelantado y aún no devengado. Deudas incobrables dadas de baja es lo que se dio de baja. Costos de dominios es lo que cobró un socio por un dominio, y Saldo con el revendedor es el dinero que se mantiene con ese socio. Una línea sin cuenta propia dice qué cuenta de contabilización usa.",
+          "words": [
+            "libros de clafina",
+            "cuentas por cobrar de suscriptores",
+            "dinero retenido",
+            "compensación de pasarela",
+            "saldo con el revendedor",
+            "ingresos diferidos",
+            "facturación de clafina"
+          ]
+        },
+        {
+          "key": "clafina-books-map",
+          "question": "Enviar una línea de la facturación de Clafina a su propia cuenta",
+          "answer": "En Libros de Clafina, bajo Finanzas, elija la cuenta junto a la línea. Para devolverla, elija Usa la cuenta ….",
+          "steps": [
+            {
+              "lead": "Abra Libros de Clafina",
+              "rest": " bajo Finanzas, Contabilidad. Solo aparece en la organización propia de Clafina, para las personas que gestionan los libros."
+            },
+            {
+              "lead": "Elija la cuenta",
+              "rest": " junto a la línea. Solo se ofrecen cuentas del tipo que admite la línea y que admiten asientos. Se guarda al instante y queda en el registro de auditoría de finanzas."
+            },
+            {
+              "lead": "Para devolverla",
+              "rest": ", elija Usa la cuenta … al principio de la lista. La línea se contabiliza de nuevo en su cuenta de contabilización."
+            },
+            {
+              "lead": "Para una pasarela o un socio",
+              "rest": ", use Otra línea: elija el tipo, escriba su identificador y la cuenta, y pulse Agregar la línea."
+            }
+          ],
+          "words": [
+            "asignar cuenta de clafina",
+            "cuenta de libros de clafina",
+            "clave de contabilización",
+            "quitar asignación"
+          ]
+        }
+      ],
+      "troubles": [
+        {
+          "key": "clafina-books-differs",
+          "symptom": "Las cuentas por cobrar de suscriptores difieren de la Console",
+          "cause": "Los libros y la Console deben coincidir en cada moneda. Una diferencia suele ser un reembolso hecho en el panel propio de una pasarela que aún espera su nota de crédito, un hecho de facturación que los libros todavía no han contabilizado (por ejemplo, uno que espera en la cola de contabilización), o una línea enviada a la cuenta equivocada.",
+          "steps": [
+            {
+              "lead": "Abra la cola de contabilización",
+              "rest": " en Contabilización y reintente lo que se rechazó allí.",
+              "see": "La cola se vacía y la diferencia se reduce."
+            },
+            {
+              "lead": "Revise Cuentas por cobrar de suscriptores",
+              "rest": " en Libros de Clafina: debe usar la cuenta que lee la comprobación.",
+              "see": "La línea muestra la cuenta de cuentas por cobrar de suscriptores."
+            },
+            {
+              "lead": "Busque un reembolso fuera de la Console",
+              "rest": "y emita su nota de crédito en la Console.",
+              "see": "La diferencia se cierra cuando se contabiliza la nota de crédito."
+            },
+            {
+              "lead": "Lea las cifras de nuevo",
+              "rest": "unos minutos después; los hechos en espera se contabilizan cada cinco minutos.",
+              "see": "Cada moneda muestra Coincide."
+            }
+          ],
+          "words": [
+            "la comprobación de clafina difiere",
+            "las cuentas por cobrar no coinciden con la console",
+            "comprobación mensual"
+          ]
+        },
+        {
+          "key": "clafina-books-console-unread",
+          "symptom": "No se pudo leer la cifra de la Console",
+          "cause": "El ERP no pudo preguntar a la Console cuánto deben los suscriptores, así que solo se muestra el lado de los libros.",
+          "steps": [
+            {
+              "lead": "Abra la página de nuevo más tarde",
+              "rest": "",
+              "see": "La cifra de la Console y la diferencia aparecen junto a los libros."
+            }
+          ],
+          "words": [
+            "cifra de la console no disponible"
+          ]
         }
       ]
     },
