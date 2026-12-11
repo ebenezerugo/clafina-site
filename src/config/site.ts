@@ -48,6 +48,12 @@ export const SITE = {
   },
   appUrl: urlFromEnv('CLAFINA_APP_URL', 'Web app address, e.g. https://app.clafina.com/', { folder: true }),
   signupUrl: urlFromEnv('CLAFINA_SIGNUP_URL', 'Sign-up address, e.g. https://app.clafina.com/signup'),
+  /**
+   * The Console's public address, where the pricing page reads each country's published prices
+   * (`api/v1/public/prices/{CC}`) at build and in the visitor's browser. Public, no secret. Unset, the page shows
+   * the plans with "See prices in the app".
+   */
+  consoleUrl: urlFromEnv('CLAFINA_CONSOLE_URL', 'Console public address, e.g. https://console.clafina.com/', { folder: true }),
   stores: {
     appStore: todo<string>('App Store listing URL'),
     googlePlay: todo<string>('Google Play listing URL'),
@@ -87,6 +93,15 @@ function placeholders(prefix: string, node: unknown): string[] {
     return Object.entries(node).flatMap(([k, v]) => placeholders(`${prefix}.${k}`, v));
   }
   return [];
+}
+
+/**
+ * Settings a production build should have but ships without: each is a warning, not a stop, so an unset one never
+ * blocks the next deploy. Without the Console's address the pricing page builds with no prices, its paid plans say
+ * "See prices in the app", and neither the browser read nor its connect-src is added.
+ */
+export function settingsWarnings(): string[] {
+  return placeholders('SITE.consoleUrl', SITE.consoleUrl).map((p) => `${p}: the pricing page ships without prices`);
 }
 
 /** Placeholders a production build cannot ship with. */

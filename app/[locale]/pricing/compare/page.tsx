@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { isLocale, localeInfo, type Locale } from '@/config/locales';
 import { loadContent } from '@/content/load';
 import { CompareContent, PricingContent } from '@/content/pricing';
-import { ALL_FEATURES, PLANS } from '@/lib/pricing-page';
+import { ALL_FEATURES, PLANS, limitText } from '@/lib/pricing-page';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 
@@ -25,8 +25,8 @@ export default async function Compare({ params }: Props) {
   setRequestLocale(locale);
   const c = loadContent(locale, 'pricing-compare', CompareContent);
   const p = loadContent(locale, 'pricing', PricingContent);
-  const number = (n: number | null) => (n === null ? p.limits.unlimited : new Intl.NumberFormat(localeInfo(locale).hreflang).format(n));
-  const limitRows = (['users', 'locations', 'tills'] as const).map((k) => ({ label: p.limits[k], cells: PLANS.map((plan) => number(plan.limits[k])) }));
+  const number = (n: number) => new Intl.NumberFormat(localeInfo(locale).hreflang).format(n);
+  const limitRows = ([['users', 'people'], ['locations', 'places'], ['tills', 'tills']] as const).map(([label, k]) => ({ label: p.limits[label], cells: PLANS.map((plan) => limitText(plan.limits[k], p, number)) }));
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">

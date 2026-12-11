@@ -1,0 +1,183 @@
+/**
+ * The prices the pricing page shows, read from the Console's published price list for a country:
+ * `GET <console>/api/v1/public/prices/{CC}` (no sign-in, any origin, cached a minute). The page reads each country's
+ * list at build, and the visitor's browser reads their country's list again, so a price saved in the Console shows
+ * without a rebuild. Nothing here ever throws: a list that cannot be read is `null`, and the page falls back.
+ *
+ * This module runs in the browser too, so it has no dependencies.
+ */
+import type { PlanId } from '../config/plans';
+
+export const TERMS = ['month', 'quarter', 'year'] as const;
+export type Term = (typeof TERMS)[number];
+/** How many months each term covers. */
+export const TERM_MONTHS: Readonly<Record<Term, number>> = { month: 1, quarter: 3, year: 12 };
+export const isTerm = (v: unknown): v is Term => typeof v === 'string' && (TERMS as readonly string[]).includes(v);
+
+/** A plan's price per place for each term, in minor units of the list's currency, before tax. */
+export interface PerPlace { month: number; quarter?: number; year?: number }
+export interface ListedPlan { code: string; name: string; description: string; perPlace: PerPlace | null }
+export interface Tax { label: string; ratePercent: number; inclusive: boolean }
+export interface PriceList {
+  country: string;
+  currency: string;
+  /** Free first, unpriced (Enterprise) last, as the Console orders them. */
+  plans: ListedPlan[];
+  tax: Tax | null;
+  /** True when the country has no list of its own and this is the default list. */
+  fallback: boolean;
+  version: number;
+}
+
+/**
+ * What the site asks the Console for. A location that is a country asks for that country; one that is not
+ * (`global`) asks for ZZ, a code ISO keeps for private use that no country will ever have, so the Console answers
+ * with its default list (`fallback: true`).
+ */
+export const DEFAULT_LIST_ASK = 'ZZ';
+export const priceListAsk = (location: string): string => (/^[a-z]{2}$/i.test(location) ? location.toUpperCase() : DEFAULT_LIST_ASK);
+
+const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
+const isText = (v: unknown, max = 200): v is string => typeof v === 'string' && v.length <= max;
+
+function parsePerPlace(v: unknown): PerPlace | null | undefined {
+  if (v === null) return null;
+  if (!isObject(v) || !isAmount(v.month)) return undefined;
+  const out: PerPlace = { month: v.month };
+  for (const t of ['quarter', 'year'] as const) {
+    if (v[t] === undefined || v[t] === null) continue;
+    if (!isAmount(v[t])) return undefined;
+    out[t] = v[t];
+  }
+  return out;
+}
+
+function parseTax(v: unknown): Tax | null | undefined {
+  if (v === null || v === undefined) return null;
+  if (!isObject(v) || !isText(v.label, 40) || !v.label.trim() || typeof v.inclusive !== 'boolean') return undefined;
+  const rate = v.ratePercent;
+  if (typeof rate !== 'number' || !Number.isFinite(rate) || rate < 0 || rate > 100) return undefined;
+  return { label: v.label.trim(), ratePercent: rate, inclusive: v.inclusive };
+}
+
+/** The Console's answer checked field by field: the list, or null when anything in it is not as published. */
+export function parsePriceList(json: unknown): PriceList | null {
+  if (!isObject(json) || !isText(json.country, 16) || !isText(json.currency) || !/^[A-Z]{3}$/.test(json.currency)) return null;
+  if (!Array.isArray(json.plans) || typeof json.fallback !== 'boolean') return null;
+  const tax = parseTax(json.tax);
+  if (tax === undefined) return null;
+  const plans: ListedPlan[] = [];
+  for (const p of json.plans) {
+    if (!isObject(p) || !isText(p.code, 32) || !/^[a-z][a-z0-9-]{0,31}$/.test(p.code) || !isText(p.name)) return null;
+    const perPlace = parsePerPlace(p.perPlace);
+    if (perPlace === undefined) return null;
+    plans.push({ code: p.code, name: p.name, description: isText(p.description, 500) ? p.description : '', perPlace });
+  }
+  const version = typeof json.version === 'number' && Number.isSafeInteger(json.version) ? json.version : 0;
+  return { country: json.country, currency: json.currency, plans, tax, fallback: json.fallback, version };
+}
+
+/**
+ * Reads one country's list. `base` is the Console's public address (SITE.consoleUrl), ending in "/". Any failure
+ * (no address, a network error, a slow answer, a status other than 200, a body that is not a list) is null.
+ */
+export async function readPriceList(base: string | null | undefined, ask: string, timeoutMs = 5000): Promise<PriceList | null> {
+  if (!base || !/^[A-Z]{2}$/.test(ask)) return null;
+  const API_BASE = base.endsWith('/') ? base : `${base}/`;
+  try {
+    const res = await fetch(`${API_BASE}api/v1/public/prices/${ask}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok) return null;
+    return parsePriceList(await res.json());
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The list to show for a country. The newest read wins (a `fallback: true` answer is the Console's default list, shown
+ * as it is). When the read failed, the copy read at build for that country, else the default list read at build.
+ * Null only when there is no list at all, and the page then says "See prices in the app".
+ */
+export function chooseList(read: PriceList | null | undefined, built: PriceList | null | undefined, builtDefault: PriceList | null | undefined): PriceList | null {
+  return read ?? built ?? builtDefault ?? null;
+}
+
+/** The plan's entry in a list, if the list has it. */
+export const listedPlan = (list: PriceList | null, plan: PlanId): ListedPlan | undefined => list?.plans.find((p) => p.code === plan);
+
+/** True when a plan offers a term: it has a paid price for it. Month is the term every priced plan has. */
+export function offersTerm(perPlace: PerPlace | null | undefined, term: Term): boolean {
+  if (!perPlace || perPlace.month <= 0) return false;
+  return term === 'month' || perPlace[term] !== undefined;
+}
+
+/** The terms the switch offers: month whenever the list has a paid plan, quarter and year only where some plan is priced for them. */
+export function termsOffered(list: PriceList | null): Term[] {
+  if (!list) return [];
+  return TERMS.filter((t) => list.plans.some((p) => offersTerm(p.perPlace, t)));
+}
+
+/**
+ * The yearly saving per place against paying twelve months, in minor units: only when the list has both prices and the
+ * year really costs less. Never a fixed "two months free".
+ */
+export function yearlySaving(perPlace: PerPlace | null | undefined): number | null {
+  if (!perPlace || perPlace.year === undefined || perPlace.month <= 0) return null;
+  const saving = perPlace.month * 12 - perPlace.year;
+  return saving > 0 ? saving : null;
+}
+
+export type PlanPrice =
+  | { kind: 'sales' }
+  | { kind: 'free' }
+  | { kind: 'unknown' }
+  | { kind: 'priced'; term: Term; perMonth: number; total: number; saving: number | null; termMissing: boolean };
+
+/**
+ * What one plan card shows for the chosen term. Enterprise always talks to sales. A paid plan with no list, or one
+ * the list has no price for, shows "See prices in the app". A plan that does not offer the chosen term shows its monthly price.
+ */
+export function planPrice(plan: PlanId, list: PriceList | null, term: Term): PlanPrice {
+  if (plan === 'enterprise') return { kind: 'sales' };
+  const perPlace = listedPlan(list, plan)?.perPlace;
+  // Free is free by its name, even with no list to read.
+  if (plan === 'free' && (!perPlace || perPlace.month === 0)) return { kind: 'free' };
+  if (!perPlace) return { kind: 'unknown' };
+  if (perPlace.month === 0) return { kind: 'free' };
+  const shown: Term = offersTerm(perPlace, term) ? term : 'month';
+  const total = shown === 'month' ? perPlace.month : perPlace[shown]!;
+  return { kind: 'priced', term: shown, perMonth: total / TERM_MONTHS[shown], total, saving: shown === 'year' ? yearlySaving(perPlace) : null, termMissing: shown !== term };
+}
+
+/** The digits a currency's minor unit has (2 for NGN and USD, 0 for JPY). */
+export function minorDigits(currency: string): number {
+  try {
+    return new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
+  } catch {
+    return 2;
+  }
+}
+
+/** An amount in minor units as money: whole when it is whole (₦25,000), else to the minor unit (₦8,333.33). */
+export function formatMoney(minor: number, currency: string, lang: string): string {
+  const digits = minorDigits(currency);
+  const major = minor / 10 ** digits;
+  const whole = Math.abs(major - Math.round(major)) < 1e-9;
+  const fraction = whole ? 0 : digits;
+  try {
+    return new Intl.NumberFormat(lang, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: fraction, maximumFractionDigits: fraction }).format(major);
+  } catch {
+    return `${currency} ${major.toFixed(fraction)}`;
+  }
+}
+
+/**
+ * The tax line beside the prices ("+ VAT 7.5%"), or null when the country has no tax. `added` and `included` are the
+ * page's wording with `{label}` and `{rate}`.
+ */
+export function taxLine(tax: Tax | null | undefined, lang: string, words: { added: string; included: string }): string | null {
+  if (!tax) return null;
+  const rate = new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 2 }).format(tax.ratePercent / 100);
+  return (tax.inclusive ? words.included : words.added).replace('{label}', tax.label).replace('{rate}', rate);
+}

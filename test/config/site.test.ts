@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SITE, fact, settingsProblems } from '@/config/site';
+import { SITE, fact, settingsProblems, settingsWarnings } from '@/config/site';
 
 describe('site settings', () => {
   it('reads a set fact and leaves a placeholder empty', () => {
@@ -17,6 +17,10 @@ describe('site settings', () => {
   });
   it('asks for the CRM and Turnstile while a form is on', () => {
     expect(settingsProblems().some((p) => p.startsWith('SITE.crmEndpoint') || p.startsWith('SITE.turnstileSiteKey'))).toBe(true);
+  });
+  it('warns about an unset Console address but never blocks production on it', () => {
+    expect(settingsProblems().some((p) => p.startsWith('SITE.consoleUrl'))).toBe(false);
+    expect(settingsWarnings()).toContain('SITE.consoleUrl is a placeholder: the pricing page ships without prices');
   });
   it('starts every fact as a placeholder with a hint', () => {
     expect('placeholder' in SITE.legalName && SITE.legalName.placeholder.length).toBeGreaterThan(5);

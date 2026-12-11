@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { LOCALE_CODES } from '../config/locales';
-import { PLAN_IDS } from '../config/plans';
 
 /**
  * The shapes the console app sends. The site keeps the last copy in data/console/ and builds from it;
@@ -20,14 +19,10 @@ export const LanguagesData = z.strictObject({
 });
 export type LanguagesData = z.infer<typeof LanguagesData>;
 
-/** A plan's monthly price in a location: a whole amount in the location's currency, 0 for free, null for "talk to us". */
-const Amount = z.number().int().nonnegative().nullable();
-
-/** One location the site sells in: its currency, a price for every plan, and the payment gateways it takes. */
+/** One location the site sells in: its currency and the payment gateways it takes. Prices are not here: the Console publishes them per country (src/lib/prices.ts). */
 export const Location = z.strictObject({
   code: z.string().regex(/^[a-z]{2,12}$/, 'a lowercase code, such as ng or global'),
   currency: z.string().regex(/^[A-Z]{3}$/, 'an ISO 4217 code, such as USD or NGN'),
-  prices: z.strictObject(Object.fromEntries(PLAN_IDS.map((id) => [id, Amount])) as Record<(typeof PLAN_IDS)[number], typeof Amount>),
   gateways: z.array(z.string().regex(/^[a-z0-9-]+$/, 'a lowercase gateway id, such as paystack')),
 });
 export type Location = z.infer<typeof Location>;

@@ -3,9 +3,20 @@ import { campaignFrom } from '@/lib/campaign';
 import { appUrl, openInAppUrl, signupUrl, tourUrl } from '@/lib/links';
 
 describe('signupUrl', () => {
-  it('carries pack, plan, language, country and campaign in a fixed order, encoded', () => {
-    expect(signupUrl({ locale: 'yo', pack: 'restaurant', plan: 'growth', country: 'ng', campaign: { utm_source: 'x y', utm_campaign: 'a&b"c' } }))
-      .toBe('https://app.clafina.com/signup?pack=restaurant&plan=growth&lang=yo&country=ng&utm_source=x+y&utm_campaign=a%26b%22c');
+  it('carries pack, plan, term, language, country and campaign in a fixed order, encoded', () => {
+    expect(signupUrl({ locale: 'yo', pack: 'restaurant', plan: 'growth', term: 'year', country: 'ng', campaign: { utm_source: 'x y', utm_campaign: 'a&b"c' } }))
+      .toBe('https://app.clafina.com/signup?pack=restaurant&plan=growth&term=year&lang=yo&country=NG&utm_source=x+y&utm_campaign=a%26b%22c');
+  });
+  it('sends the term the visitor chose', () => {
+    expect(signupUrl({ locale: 'en', plan: 'starter', term: 'quarter' })).toBe('https://app.clafina.com/signup?plan=starter&term=quarter&lang=en');
+    expect(signupUrl({ locale: 'en', plan: 'growth', term: 'month' })).toBe('https://app.clafina.com/signup?plan=growth&term=month&lang=en');
+  });
+  it('sends the country as its ISO code, and none for a location that is not a country', () => {
+    expect(signupUrl({ locale: 'en', country: 'NG' })).toBe('https://app.clafina.com/signup?lang=en&country=NG');
+    expect(signupUrl({ locale: 'en', country: 'global' })).toBe('https://app.clafina.com/signup?lang=en');
+  });
+  it('never builds one for Enterprise', () => {
+    expect(() => signupUrl({ locale: 'en', plan: 'enterprise', term: 'year' })).toThrow();
   });
   it('needs only the language', () => {
     expect(signupUrl({ locale: 'en' })).toBe('https://app.clafina.com/signup?lang=en');

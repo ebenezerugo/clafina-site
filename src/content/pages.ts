@@ -18,7 +18,7 @@ export const SolutionContent = z.strictObject({
   modulesTitle: z.string(),
   modules: z.array(z.strictObject({ route: z.string(), why: z.string() })).min(3).max(8),
   planTitle: z.string(),
-  plan: z.strictObject({ id: z.enum(['free', 'growth', 'business', 'enterprise']), why: z.string() }),
+  plan: z.strictObject({ id: z.enum(['free', 'starter', 'growth', 'business', 'enterprise']), why: z.string() }),
   faqTitle: z.string(),
   faq: Faq.min(2),
   cta: Cta,
