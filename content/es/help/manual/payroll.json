@@ -135,13 +135,31 @@
         {
           "key": "run-raise-payment",
           "question": "Entregar lo que debe un proceso",
-          "answer": "En el paso Obligatorios del proceso, pulse Generar pago en una fila, revise la cuenta bancaria desde la que se paga y confirme. Crea una solicitud de pago al destinatario de esa fila por el importe completo, que se aprueba y se paga en Finanzas › Solicitudes de pago como cualquier otra. La fila muestra entonces la solicitud y el estado Pago generado. Una fila que se paga mediante un proveedor de pagos o en el portal de la autoridad no tiene Generar pago.",
+          "answer": "En el paso Obligatorios del proceso, pulse Generar pago en una fila, revise la cuenta bancaria desde la que se paga y confirme. Crea una solicitud de pago al destinatario de esa fila por el importe completo, que se aprueba y se paga en Finanzas › Solicitudes de pago como cualquier otra. La fila muestra entonces la solicitud y el estado Pago generado. Una fila que se paga mediante un proveedor de pagos o en el portal de la autoridad no tiene Generar pago. En otras deducciones, como cuotas sindicales o devoluciones de préstamo, la cuenta empieza siendo la del grupo de pago o, si no, la cuenta desde la que se pagó el neto.",
           "words": [
             "generar pago",
             "entregar PAYE",
             "pagar pensión",
             "cuota sindical",
             "devolución de préstamo"
+          ]
+        },
+        {
+          "key": "run-remittance-account",
+          "question": "¿Desde qué cuenta se paga un pago obligatorio?",
+          "answer": "Cuando Pagar lo crea, cada pago toma la cuenta de su régimen, si el régimen tiene una en Configuración › Nómina › Regímenes obligatorios; si no, la cuenta del grupo de pago; si no, la cuenta desde la que se pagó el neto. Se omite una cuenta dada de baja o en otra moneda distinta de la del proceso.",
+          "words": [
+            "cuenta del pago obligatorio",
+            "cuenta desde la que se paga"
+          ]
+        },
+        {
+          "key": "run-change-remittance-account",
+          "question": "Cambiar la cuenta desde la que se paga un pago obligatorio",
+          "answer": "En el paso Obligatorios del proceso, o en Personal › Nómina › Obligatorios, pulse Cambiar cuenta en una fila, elija una de sus cuentas bancarias activas en la misma moneda y guarde. Se ofrece hasta que haya empezado el pago, es decir, antes de enviarlo. Un pago traído del antiguo paso Entregar no tiene Cambiar cuenta.",
+          "words": [
+            "cambiar cuenta",
+            "cambiar cuenta de pago"
           ]
         },
         {
@@ -223,7 +241,7 @@
             },
             {
               "lead": "Pulse Aprobar este proceso,",
-              "rest": "luego, en Pagar desde, justo debajo de los pasos, elija desde dónde se paga y pulse Pagar.",
+              "rest": "luego, en Pagar desde, justo debajo de los pasos, revise desde dónde se paga (se sugiere la cuenta del grupo de pago; puede cambiarla) y pulse Pagar.",
               "see": "El proceso aparece como pagado y se genera un recibo de nómina para cada persona."
             }
           ],
@@ -789,6 +807,17 @@
     {
       "page": "/hr/payroll/groups",
       "purpose": "Grupos de personas que cobran en los mismos términos.",
+      "questions": [
+        {
+          "key": "pay-group-pay-from",
+          "question": "Elegir la cuenta desde la que paga un grupo de pago",
+          "answer": "Abra el grupo de pago y elija Pagar desde: la cuenta bancaria propia del negocio desde la que se pagan el neto del grupo y sus pagos obligatorios (PAYE, pensión, NHF, NSITF e ITF), salvo que se elija otra. Solo se ofrecen cuentas bancarias activas en la moneda del grupo, nunca la caja chica. Es opcional: bórrela para dejarla vacía.",
+          "words": [
+            "cuenta del grupo de pago",
+            "pagar desde"
+          ]
+        }
+      ],
       "lastChecked": "2026-12-02",
       "troubles": [
         {
@@ -1245,7 +1274,7 @@
             },
             {
               "lead": "Elija la cuenta desde la que se paga,",
-              "rest": "o déjela vacía para pagar desde la cuenta del grupo de pago.",
+              "rest": "o déjela vacía para pagar desde la cuenta del grupo de pago. No se puede elegir la caja chica.",
               "see": "El régimen muestra la cuenta."
             }
           ],
@@ -1426,6 +1455,15 @@
             "esperando recibo",
             "añadir recibo",
             "remesas pagadas"
+          ]
+        },
+        {
+          "key": "owed-change-account",
+          "question": "Cambiar la cuenta de un pago desde la lista",
+          "answer": "Pulse Cambiar cuenta en una fila de Personal › Nómina › Obligatorios, elija otra cuenta bancaria activa en la misma moneda y guarde. Se ofrece hasta que haya empezado el pago, y no para un pago traído del antiguo paso Entregar.",
+          "words": [
+            "cambiar cuenta",
+            "cuenta equivocada"
           ]
         }
       ],
