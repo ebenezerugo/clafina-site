@@ -145,6 +145,49 @@
           ]
         },
         {
+          "key": "run-make-file",
+          "question": "Créer le fichier d'une ligne",
+          "answer": "Appuyez sur Créer le fichier sur une ligne de l'étape Obligatoires de la paie. L'application écrit le bordereau de la ligne dans le format que son autorité ou son prestataire de paiement accepte, l'enregistre dans Drive avec les preuves de la ligne et le télécharge sur votre appareil. La ligne affiche Fichier créé. Vous avez ensuite changé un matricule ou un numéro d'employeur ? Appuyez de nouveau sur Créer le fichier : le fichier dans Drive est remplacé, et l'ancien reste dans son historique. Seules les personnes qui gèrent les paiements obligatoires peuvent créer ou ouvrir le fichier, et chaque ouverture est enregistrée.",
+          "words": [
+            "créer le fichier",
+            "bordereau",
+            "télécharger le bordereau",
+            "bordereau de cotisations"
+          ]
+        },
+        {
+          "key": "run-make-file-pension",
+          "question": "Créer le fichier des retraites",
+          "answer": "Quand la retraite est payée via le prestataire de paiement, Créer le fichier donne un seul fichier pour tous les gestionnaires de fonds de pension : une ligne par personne avec son matricule, son RSA PIN, son nom, ses cotisations et le code de son gestionnaire, sans ligne d'en-tête. Déposez-le sur la page du prestataire, qui vous donne le RRR pour payer. Quand la retraite est payée autrement, le fichier est le bordereau général des retraites, avec en-tête, pour le prestataire ou la banque que vous utilisez.",
+          "words": [
+            "fichier des retraites",
+            "bordereau des retraites",
+            "fichier RSA PIN",
+            "déposer les retraites"
+          ]
+        },
+        {
+          "key": "run-make-file-paye",
+          "question": "Créer le fichier du PAYE",
+          "answer": "Chaque ligne PAYE d'un État a son propre fichier. Pour le FCT, c'est le classeur PAYE du FCT Internal Revenue Service, avec les montants annuels de chaque personne calculés à partir du mois : remplissez l'abattement pour loyer, le NHIS et les tranches si le portail les demande. Pour tout autre État, c'est un bordereau PAYE avec en-tête : votre Tax ID, l'État, le mois et, par personne, le Tax ID, le numéro de contribuable de l'État, le brut, le salaire imposable et l'impôt.",
+          "words": [
+            "fichier PAYE",
+            "bordereau PAYE",
+            "PAYE du FCT",
+            "bordereau d'impôt"
+          ]
+        },
+        {
+          "key": "run-make-file-nhf",
+          "question": "Créer le fichier du NHF",
+          "answer": "Le fichier de la ligne NHF liste le numéro NHF et la cotisation de chaque personne pour le mois, sous votre numéro d'employeur NHF, avec en-tête. Déposez-le sur le portail du fonds du logement, ou auprès du prestataire de paiement. Le NSITF et l'ITF ne prennent pas de fichier : ils sont payés comme un montant.",
+          "words": [
+            "fichier NHF",
+            "bordereau NHF",
+            "bordereau du fonds du logement"
+          ]
+        },
+        {
           "key": "run-record-payment",
           "question": "Enregistrer un paiement fait à une autorité",
           "answer": "Quand une ligne est payée hors de l'application, sur la page du prestataire de paiement, sur le portail de l'autorité ou à la banque, appuyez sur Enregistrer le paiement sur cette ligne. Saisissez la référence que le paiement vous a donnée (pour la retraite, le NHF, le NSITF et l'ITF, le RRR), le jour du paiement et le compte bancaire débité, et joignez la preuve : un PDF, ou une photo prise avec l'appareil ou tirée de vos fichiers. Le montant est celui de la ligne et ne peut pas être modifié. Enregistrez : la ligne affiche Payé et l'écriture est passée. Quand la demande de paiement de la ligne est approuvée et en attente, Enregistrer le paiement paie cette demande à la place, avec votre référence et votre preuve, et la ligne affiche Payé dès qu'une seconde personne la confirme dans Finances › Demandes de paiement.",
@@ -693,6 +736,55 @@
           "words": [
             "pas d'enregistrer le paiement",
             "impossible d'enregistrer le paiement"
+          ]
+        },
+        {
+          "key": "make-file-refused",
+          "symptom": "Créer le fichier indique des numéros manquants",
+          "cause": "Un fichier que l'autorité refuserait n'est jamais créé. Le message nomme chaque personne, ou votre organisation, et ce qu'il faut corriger : un matricule, un RSA PIN, un Tax ID, un numéro NHF, un gestionnaire de fonds de pension ou l'un de vos numéros d'employeur. Les numéros de retraite, d'impôt et NHF d'une personne sont ceux enregistrés quand la paie a été payée.",
+          "steps": [
+            {
+              "lead": "Ajoutez le matricule",
+              "rest": "sur le profil de la personne, s'il manque ou est en double.",
+              "see": "Le matricule s'affiche sur le profil."
+            },
+            {
+              "lead": "Ouvrez Régimes obligatoires",
+              "rest": "pour votre numéro d'employeur ou votre code chez le prestataire de paiement.",
+              "see": "Le numéro s'affiche sous le régime."
+            },
+            {
+              "lead": "Appuyez de nouveau sur Créer le fichier",
+              "rest": "sur la ligne.",
+              "see": "Le fichier se télécharge et la ligne affiche Fichier créé."
+            }
+          ],
+          "words": [
+            "créer le fichier refusé",
+            "bordereau incomplet",
+            "matricule manquant",
+            "fichier non créé"
+          ]
+        },
+        {
+          "key": "make-file-not-offered",
+          "symptom": "Créer le fichier n'est pas proposé sur une ligne",
+          "cause": "Un fichier n'est créé que tant que la ligne est due et qu'une personne au moins n'y est pas retenue. Le NSITF et l'ITF ne prennent pas de fichier. Une ligne payée garde le fichier avec lequel elle a été payée. Créer un fichier demande le droit de gérer les paiements obligatoires.",
+          "steps": [
+            {
+              "lead": "Ouvrez le fichier dans Drive",
+              "rest": "pour une ligne payée : il est gardé avec les preuves de la ligne.",
+              "see": "Le fichier s'ouvre."
+            },
+            {
+              "lead": "Demandez à un administrateur",
+              "rest": "le droit de gérer les paiements obligatoires.",
+              "see": "La ligne propose Créer le fichier."
+            }
+          ],
+          "words": [
+            "pas de créer le fichier",
+            "impossible de créer le fichier"
           ]
         }
       ]
@@ -1396,6 +1488,10 @@
         {
           "word": "Reçu ajouté",
           "meaning": "Le reçu de l'autorité est ajouté."
+        },
+        {
+          "word": "Fichier créé",
+          "meaning": "Son bordereau est créé et enregistré dans Drive."
         }
       ],
       "questions": [
@@ -1407,6 +1503,15 @@
             "dû aux autorités",
             "reversements en retard",
             "paiements obligatoires à faire"
+          ]
+        },
+        {
+          "key": "owed-make-file",
+          "question": "Créer un fichier depuis la liste",
+          "answer": "Appuyez sur Créer le fichier sur une ligne de Personnel › Paie › Obligatoires. Le fichier se télécharge, est enregistré dans Drive avec la ligne, et la ligne affiche Fichier créé.",
+          "words": [
+            "créer le fichier",
+            "télécharger le bordereau"
           ]
         },
         {
