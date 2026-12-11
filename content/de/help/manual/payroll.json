@@ -120,6 +120,29 @@
             "lohn einer person",
             "alle mitarbeiter im lauf anzeigen"
           ]
+        },
+        {
+          "key": "run-statutory-step",
+          "question": "Was zeigt der Schritt Gesetzlich eines ausgezahlten Laufs?",
+          "answer": "Sobald ein Lauf ausgezahlt ist, listet sein vierter Schritt, Gesetzlich, was der Lauf den Behörden schuldet, nach Abgabe gruppiert: eine Zeile je Empfänger, mit den Personen darauf, dem Betrag, dem Fälligkeitsdatum und dem Stand. Zurückgehalten zählt die Personen, deren Anteil auf eine Korrektur wartet. Eine Abgabe mit mehreren Empfängern zeigt eine Summe. Darunter listet Weitere Abzüge Gewerkschaftsbeiträge, Darlehensrückzahlungen und andere Abzüge, jeweils an den Begünstigten, der auf ihrem Gehaltsbestandteil steht.",
+          "words": [
+            "Schritt Gesetzlich",
+            "was der Lauf schuldet",
+            "Abführungen",
+            "überfällig"
+          ]
+        },
+        {
+          "key": "run-raise-payment",
+          "question": "Abführen, was ein Lauf schuldet",
+          "answer": "Klicken Sie im Schritt Gesetzlich des Laufs bei einer Zeile auf Zahlung anlegen, prüfen Sie das Bankkonto, von dem gezahlt wird, und bestätigen Sie. Das erstellt eine Zahlungsanforderung an den Empfänger der Zeile über den ganzen Betrag, die unter Finanzen › Zahlungsanforderungen wie jede andere freigegeben und bezahlt wird. Die Zeile zeigt dann die Anforderung und den Stand Zahlung angelegt. Eine Zeile, die über einen Zahlungsanbieter oder das Portal der Behörde gezahlt wird, hat kein Zahlung anlegen.",
+          "words": [
+            "Zahlung anlegen",
+            "PAYE abführen",
+            "Rente zahlen",
+            "Gewerkschaftsbeitrag",
+            "Darlehensrückzahlung"
+          ]
         }
       ],
       "lastChecked": "2026-12-11",
@@ -590,6 +613,32 @@
             "freigeben und zurückhalten",
             "zurückgehaltene Zeilen",
             "gesetzliche Probleme"
+          ]
+        },
+        {
+          "key": "raise-payment-not-offered",
+          "symptom": "Zahlung anlegen wird bei einer Zeile nicht angeboten",
+          "cause": "Eine Zeile wird nur dann mit einer Zahlungsanforderung gezahlt, wenn ihre Abgabe per Überweisung gezahlt wird, noch nichts für sie unterwegs ist, noch etwas zu zahlen bleibt und ihr Begünstigter ein freigegebenes Bankkonto in der Währung des Laufs hat.",
+          "steps": [
+            {
+              "lead": "Prüfen Sie den Zahlweg der Abgabe",
+              "rest": "unter Einstellungen › Lohnabrechnung › Gesetzliche Abgaben.",
+              "see": "Er lautet Überweisung."
+            },
+            {
+              "lead": "Richten Sie den Empfänger ein",
+              "rest": "und hinterlegen Sie sein Bankkonto unter Finanzen › Bezahlen › Begünstigte.",
+              "see": "Die Zeile zeigt den Begünstigten."
+            },
+            {
+              "lead": "Bei einem anderen Abzug",
+              "rest": "tragen Sie den Begünstigten auf seinem Gehaltsbestandteil ein.",
+              "see": "Die Zeile bietet Zahlung anlegen an."
+            }
+          ],
+          "words": [
+            "kein Zahlung anlegen",
+            "kann nicht abführen"
           ]
         }
       ]
@@ -1270,6 +1319,56 @@
           "words": [
             "kein Bankkonto",
             "Konto der Steuerbehörde"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/hr/payroll/statutory",
+      "purpose": "Was Ihre ausgezahlten Läufe den Behörden noch schulden, über alle Läufe, Überfälliges zuerst.",
+      "words": [
+        {
+          "word": "Überfällig",
+          "meaning": "Nach dem Fälligkeitsdatum und noch nicht bezahlt."
+        },
+        {
+          "word": "Zahlung angelegt",
+          "meaning": "Eine Zahlungsanforderung ist dafür erstellt und durchläuft Freigabe und Zahlung."
+        }
+      ],
+      "questions": [
+        {
+          "key": "owed-to-authorities",
+          "question": "Sehen, was den Behörden geschuldet wird",
+          "answer": "Personal › Lohnabrechnung › Gesetzlich listet jede Zahlung, die Ihre ausgezahlten Läufe den Behörden noch schulden: Überfälliges zuerst, dann nach Fälligkeit. Filtern Sie nach Abgabe oder Stand. Öffnen Sie den Lauf einer Zeile, um sie abzuführen.",
+          "words": [
+            "den Behörden geschuldet",
+            "überfällige Abführungen",
+            "fällige gesetzliche Zahlungen"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-11",
+      "troubles": [
+        {
+          "key": "owed-row-still-listed",
+          "symptom": "Eine geleistete Zahlung steht noch in der Liste",
+          "cause": "Eine Zeile bleibt in der Liste, bis ihre Zahlung als bezahlt erfasst ist. Eine bezahlte Zahlungsanforderung beendet die Anzeige als überfällig.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie den Lauf der Zeile",
+              "rest": "und sehen Sie sich ihre Zahlungsanforderung an.",
+              "see": "Sie zeigt den Stand der Anforderung."
+            },
+            {
+              "lead": "Schließen Sie die Anforderung ab",
+              "rest": "unter Finanzen › Zahlungsanforderungen.",
+              "see": "Die Zeile erscheint nicht mehr als überfällig."
+            }
+          ],
+          "words": [
+            "noch geschuldet",
+            "bezahlt, aber gelistet"
           ]
         }
       ]
