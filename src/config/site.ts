@@ -95,6 +95,15 @@ function placeholders(prefix: string, node: unknown): string[] {
   return [];
 }
 
+/**
+ * Settings a production build should have but ships without: each is a warning, not a stop, so an unset one never
+ * blocks the next deploy. Without the Console's address the pricing page builds with no prices, its paid plans say
+ * "See prices in the app", and neither the browser read nor its connect-src is added.
+ */
+export function settingsWarnings(): string[] {
+  return placeholders('SITE.consoleUrl', SITE.consoleUrl).map((p) => `${p}: the pricing page ships without prices`);
+}
+
 /** Placeholders a production build cannot ship with. */
 export function settingsProblems(): string[] {
   const required: [string, unknown][] = [
@@ -103,7 +112,6 @@ export function settingsProblems(): string[] {
     ['SITE.emails', SITE.emails],
     ['SITE.appUrl', SITE.appUrl],
     ['SITE.signupUrl', SITE.signupUrl],
-    ['SITE.consoleUrl', SITE.consoleUrl],
   ];
   required.push(['SITE.stores', SITE.stores], ['SITE.ios', SITE.ios], ['SITE.android', SITE.android]);
   required.push(['SITE.crmEndpoint', SITE.crmEndpoint], ['SITE.turnstileSiteKey', SITE.turnstileSiteKey]);
