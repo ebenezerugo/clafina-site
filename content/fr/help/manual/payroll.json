@@ -109,12 +109,16 @@
         {
           "key": "run-see-a-person",
           "question": "Voir comment se compose la paie d'une personne dans un cycle",
-          "answer": "Le cycle liste les 10 premières personnes ; appuyez sur Tout afficher pour voir tout le monde. Appuyez sur le nom d'une personne, puis sur Voir plus : sa base, chaque ajout et retenue, l'impôt et le net s'ouvrent dans un tiroir à côté de la liste.",
+          "answer": "Chaque personne tient sur une ligne. Laissez le curseur sur son nom : une carte montre son numéro d'identifiant, sa date d'arrivée, son groupe de paie, le compte sur lequel sa paie est versée, comment son net a évolué depuis son dernier cycle payé, ce que ce cycle a signalé pour elle et chaque élément de sa paie. Appuyez sur le nom, puis sur Voir plus : comment sa paie se compose s'ouvre dans un tiroir à côté de la liste. Le cycle liste les 10 premières personnes ; appuyez sur Tout afficher pour voir tout le monde.",
           "words": [
+            "évolution depuis le dernier cycle",
+            "comment la paie se compose",
+            "versé sur le compte",
+            "éléments de paie",
             "détail du bulletin de paie",
+            "carte de la personne",
             "paie d'une personne",
-            "afficher tout le personnel du cycle",
-            "comment la paie se compose"
+            "afficher tout le personnel du cycle"
           ]
         }
       ],
@@ -454,8 +458,8 @@
     },
     {
       "page": "/hr/payroll/structures",
-      "purpose": "Comment la rémunération se compose du salaire, des indemnités et des retenues.",
-      "lastChecked": "2026-12-02",
+      "purpose": "La paie de chacun aujourd'hui, et comment la paie de chaque personne se compose.",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "own-structure",
@@ -465,7 +469,7 @@
             {
               "lead": "Demandez à une autre personne de la paie",
               "rest": "de la modifier.",
-              "see": "La nouvelle structure est listée à partir de sa date de début."
+              "see": "Son onglet Paie montre la nouvelle paie à partir de sa date de début."
             },
             {
               "lead": "Ou demandez aux RH",
@@ -476,6 +480,99 @@
           "words": [
             "modifier ma paie",
             "mon salaire"
+          ]
+        },
+        {
+          "key": "change-pay-already-run",
+          "symptom": "Modifier la paie indique que la paie est déjà traitée jusqu'à une date",
+          "cause": "Une paie déjà traitée n'est jamais modifiée, donc une nouvelle paie ne peut pas commencer le dernier jour déjà payé ni avant.",
+          "steps": [
+            {
+              "lead": "Appuyez de nouveau sur Modifier la paie",
+              "rest": "avec une date de début après la date que donne le message.",
+              "see": "Sa paie montre le changement à partir de ce jour."
+            }
+          ],
+          "words": [
+            "modification de paie rétroactive",
+            "date de début refusée"
+          ]
+        },
+        {
+          "key": "change-pay-changed-since",
+          "symptom": "Modifier la paie indique que sa paie a changé depuis",
+          "cause": "Quelqu'un d'autre a modifié la paie de cette personne pendant que vous la modifiiez, donc vous modifiiez une paie qui n'est plus la dernière.",
+          "steps": [
+            {
+              "lead": "Fermez puis rouvrez sa paie",
+              "rest": "depuis la liste ou son onglet Paie.",
+              "see": "Sa dernière paie s'affiche."
+            },
+            {
+              "lead": "Appuyez sur Modifier la paie",
+              "rest": "et refaites votre modification.",
+              "see": "Sa paie montre le changement."
+            }
+          ],
+          "words": [
+            "la paie a changé depuis",
+            "quelqu'un d'autre a modifié la paie"
+          ]
+        },
+        {
+          "key": "change-pay-starts-later",
+          "symptom": "Modifier la paie indique qu'elle a une paie qui commence plus tard",
+          "cause": "Elle a déjà une nouvelle paie qui commence après le jour que vous avez donné. Les paies ne peuvent pas se chevaucher.",
+          "steps": [
+            {
+              "lead": "Regardez sous Antérieures et sa paie actuelle",
+              "rest": "sur son onglet Paie, pour trouver la paie qui commence plus tard.",
+              "see": "Sa date de début s'affiche."
+            },
+            {
+              "lead": "Modifiez plutôt cette paie",
+              "rest": "ou donnez une date de début après elle.",
+              "see": "Sa paie montre le changement."
+            }
+          ],
+          "words": [
+            "paie future",
+            "les paies se chevauchent"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "key": "see-a-persons-pay",
+          "question": "Voir comment se compose la paie d'une personne",
+          "answer": "Laissez le curseur sur son nom pour voir sa base, son brut, son net et son groupe de paie. Appuyez sur le nom : un tiroir à côté de la liste montre sa base, chaque ajout et retenue, l'impôt, le net et ce que l'employeur paie en plus. Ouvrir en pleine page mène à son dossier.",
+          "words": [
+            "détail du salaire",
+            "paie nette",
+            "paie brute",
+            "détails de la structure"
+          ]
+        },
+        {
+          "key": "change-pay",
+          "question": "Modifier la paie de quelqu'un",
+          "answer": "Appuyez sur son nom, puis sur Modifier la paie (ou ouvrez son dossier, Paie, Modifier la paie). Changez la base, ajoutez, modifiez ou retirez une ligne, donnez la date de début et un motif, puis enregistrez. Le jour où sa paie actuelle a commencé, elle est modifiée telle quelle ; à partir d'un jour ultérieur, la nouvelle paie commence alors, et la paie antérieure est conservée sous Antérieures sur son onglet Paie.",
+          "words": [
+            "modifier la structure salariale",
+            "augmentation",
+            "hausse de salaire",
+            "modifier une indemnité",
+            "nouvelle structure"
+          ]
+        },
+        {
+          "key": "set-pay",
+          "question": "Définir la paie de quelqu'un qui n'en a pas",
+          "answer": "Une personne sans structure salariale affiche Aucune structure. Appuyez sur Définir la paie sur sa ligne (ou sur son onglet Paie), donnez la base, la devise, la fréquence, les lignes et la date de début, puis enregistrez. Un cycle de paie ne paie personne sans structure.",
+          "words": [
+            "aucune structure",
+            "ajouter un salaire",
+            "premier salaire"
           ]
         }
       ]
