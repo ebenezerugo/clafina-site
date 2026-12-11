@@ -194,7 +194,10 @@ export function checkManual(root: string): string[] {
     const cat = HelpCatalogue.safeParse(parseFile(catFile));
     if (!cat.success) continue;
     const modules = new Map(cat.data.sections.flatMap((s) => s.modules).map((m) => [m.slug, new Set(m.groups.flatMap((g) => g.pages.map((p) => p.href)))]));
-    const screens = inventoryKeys(root, locale, 'screens');
+    const webScreens = inventoryKeys(root, locale, 'screens');
+    // A manual entry also covers the phone's own page keys (`people/members/former`): the phone has screens the web has not.
+    const phoneScreens = inventoryKeys(root, locale, 'phone-screens');
+    const screens = webScreens && new Set([...webScreens, ...(phoneScreens ?? [])]);
     const errorCodes = new Set<string>();
     const errFile = join(help, 'errors.json');
     if (existsSync(errFile)) {
