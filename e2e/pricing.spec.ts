@@ -1,17 +1,27 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('prices follow the chosen country', async ({ page }) => {
+// The e2e build has no Console address (CLAFINA_CONSOLE_URL), so it shows the plans without prices: the prices
+// themselves are covered by test/lib/prices.test.ts.
+test('with no prices to read, the plans show and say where to see prices', async ({ page }) => {
   await page.goto('/en/pricing/');
-  await expect(page.getByTestId('price-growth')).toHaveText(/\$29/);
-  await page.getByLabel('Prices for').selectOption('ng');
-  await expect(page.getByTestId('price-growth')).toContainText('₦');
+  await expect(page.getByTestId('price-free')).toHaveText('Free');
+  await expect(page.getByTestId('price-starter')).toHaveText('See prices in the app');
+  await expect(page.getByTestId('price-growth')).toHaveText('See prices in the app');
+  await expect(page.getByTestId('price-enterprise')).toHaveText('Talk to us');
 });
 
-test('the country chosen in the footer changes the prices too', async ({ page }) => {
+test('the chosen country travels into sign-up', async ({ page }) => {
+  await page.goto('/en/pricing/');
+  await expect(page.getByTestId('cta-growth')).not.toHaveAttribute('href', /country=/);
+  await page.getByLabel('Prices for').selectOption('ng');
+  await expect(page.getByTestId('cta-growth')).toHaveAttribute('href', /country=NG/);
+});
+
+test('the country chosen in the footer changes the links too', async ({ page }) => {
   await page.goto('/en/pricing/');
   await page.locator('footer').getByLabel('Country').selectOption('ng');
-  await expect(page.getByTestId('price-growth')).toContainText('₦');
+  await expect(page.getByTestId('cta-growth')).toHaveAttribute('href', /country=NG/);
 });
 
 test('pricing works with storage blocked', async ({ browser }) => {
@@ -19,15 +29,17 @@ test('pricing works with storage blocked', async ({ browser }) => {
   await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
   const page = await ctx.newPage();
   await page.goto('/en/pricing/');
-  await expect(page.getByTestId('price-growth')).toHaveText(/\$29/);
+  await expect(page.getByTestId('price-free')).toHaveText('Free');
   await page.getByLabel('Prices for').selectOption('ng');
-  await expect(page.getByTestId('price-growth')).toContainText('₦');
+  await expect(page.getByTestId('cta-growth')).toHaveAttribute('href', /country=NG/);
   await ctx.close();
 });
 
-test('Start on a plan carries the plan into sign-up', async ({ page }) => {
+test('Start on a plan carries the plan and term into sign-up; Enterprise talks to sales', async ({ page }) => {
   await page.goto('/en/pricing/');
-  await expect(page.getByTestId('cta-growth')).toHaveAttribute('href', /plan=growth/);
+  await expect(page.getByTestId('cta-growth')).toHaveAttribute('href', /plan=growth&term=month/);
+  await expect(page.getByTestId('cta-starter')).toHaveAttribute('href', /plan=starter&term=month/);
+  await expect(page.getByTestId('cta-enterprise')).not.toHaveAttribute('href', /signup/);
 });
 
 test('the compare table scrolls inside its box on phones', async ({ page }) => {

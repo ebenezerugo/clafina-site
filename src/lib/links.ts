@@ -1,20 +1,28 @@
 import type { Locale } from '../config/locales';
 import { PREVIEW_APP_URL, PREVIEW_SIGNUP_URL, SITE, fact } from '../config/site';
 import { CAMPAIGN_KEYS, type Campaign } from './campaign';
-import type { LocationCode } from '../console/data';
+import { isoCountry, type LocationCode } from '../console/data';
+import type { Term } from './prices';
 
 export type Country = LocationCode;
 
 const MARKETING_ORIGIN = 'https://clafina.com';
 
-/** The one place sign-up links are built, so every page sends the same context into the app. */
-export function signupUrl(o: { locale: Locale; pack?: string; plan?: string; country?: Country; campaign?: Campaign }): string {
+/**
+ * The one place sign-up links are built, so every page sends the same context into the app: `plan`, `term`, `lang`,
+ * `country` (an ISO code: the `ng` location is NG; `global` is no country and sends none), `pack` and the campaign
+ * keys. The app checks each against its own lists (design 3.2). Enterprise is never signed up: its button talks to sales.
+ */
+export function signupUrl(o: { locale: Locale; pack?: string; plan?: string; term?: Term; country?: Country; campaign?: Campaign }): string {
+  if (o.plan === 'enterprise') throw new Error('Enterprise has no sign-up link: its button goes to sales');
   const url = new URL(fact(SITE.signupUrl) ?? PREVIEW_SIGNUP_URL);
   const params = new URLSearchParams();
   if (o.pack) params.set('pack', o.pack);
   if (o.plan) params.set('plan', o.plan);
+  if (o.term) params.set('term', o.term);
   params.set('lang', o.locale);
-  if (o.country) params.set('country', o.country);
+  const country = o.country ? isoCountry(o.country.toLowerCase()) : undefined;
+  if (country) params.set('country', country);
   for (const key of CAMPAIGN_KEYS) {
     const value = o.campaign?.[key];
     if (value) params.set(key, value);

@@ -47,6 +47,10 @@ export default async function SolutionPage({ params }: Props) {
   const link = (id: string) => (pageAvailable(id) ? localePath(locale, routeById(id)!.path) : null);
   const demo = link('demo');
   const plan = pricing.plans[c.plan.id];
+  // Enterprise is never signed up: its own button goes to sales, and "Start free" starts on Free.
+  const enterprise = c.plan.id === 'enterprise';
+  const startFree = enterprise ? signupUrl({ locale }) : signupUrl({ locale, plan: c.plan.id, term: 'month' });
+  const planButton = enterprise ? link('contact-sales') ?? link('contact') : startFree;
   const faq = c.faq;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
@@ -59,7 +63,7 @@ export default async function SolutionPage({ params }: Props) {
             <Eyebrow>{c.hero.eyebrow}</Eyebrow>
             <h1 id="solution-title" className="mt-4 text-5xl font-extrabold leading-[1.04] tracking-tight">{c.hero.title}</h1>
             <p className="mt-6 text-xl text-muted">{c.hero.lede}</p>
-            <div className="mt-10"><CtaButtons primary={{ href: signupUrl({ locale, plan: c.plan.id }), label: t('nav.startFree') }} secondary={demo ? { href: demo, label: t('routes.demo') } : null} /></div>
+            <div className="mt-10"><CtaButtons primary={{ href: startFree, label: t('nav.startFree') }} secondary={demo ? { href: demo, label: t('routes.demo') } : null} /></div>
           </div>
           <div className={`min-w-0 ${isPhoneScreen(c.hero.screen) ? 'mx-auto w-full max-w-[320px]' : ''}`}>
             <div className="lit-frame relative bg-surface p-2 sm:p-3"><Screen id={c.hero.screen} locale={locale} /></div>
@@ -105,7 +109,7 @@ export default async function SolutionPage({ params }: Props) {
           <p className="mt-2 text-muted">{plan.tagline}</p>
           <p className="mt-5">{c.plan.why}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={signupUrl({ locale, plan: c.plan.id })} data-signup="" className="inline-flex min-h-12 items-center rounded-control bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover">{plan.cta}</a>
+            {planButton && <a href={planButton} data-signup={enterprise ? undefined : ''} className="inline-flex min-h-12 items-center rounded-control bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover">{plan.cta}</a>}
             {link('pricing') && <a href={link('pricing')!} className="inline-flex min-h-12 items-center rounded-control border border-line px-6 font-semibold hover:bg-surface">{t('routes.pricing')}</a>}
           </div>
         </div>
@@ -120,7 +124,7 @@ export default async function SolutionPage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBand title={c.cta.title} body={c.cta.body} primary={{ href: signupUrl({ locale, plan: c.plan.id }), label: t('nav.startFree') }} secondary={demo ? { href: demo, label: t('routes.demo') } : null} />
+      <CtaBand title={c.cta.title} body={c.cta.body} primary={{ href: startFree, label: t('nav.startFree') }} secondary={demo ? { href: demo, label: t('routes.demo') } : null} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     </main>
   );

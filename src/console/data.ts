@@ -1,5 +1,4 @@
 import type { Locale } from '../config/locales';
-import type { PlanId } from '../config/plans';
 import languagesFile from '../../data/console/languages.json' with { type: 'json' };
 import locationsFile from '../../data/console/locations.json' with { type: 'json' };
 
@@ -9,7 +8,8 @@ import locationsFile from '../../data/console/locations.json' with { type: 'json
  */
 
 export type LocationCode = string;
-export interface Location { code: LocationCode; currency: string; prices: Record<PlanId, number | null>; gateways: string[] }
+/** A location the site sells in: its currency and payment gateways. Its prices come from the Console's published list (src/lib/prices.ts). */
+export interface Location { code: LocationCode; currency: string; gateways: string[] }
 
 /** The languages the site offers, English first. */
 export const LANGUAGES: readonly Locale[] = languagesFile.languages as Locale[];
@@ -25,11 +25,8 @@ export function locationFor(code: LocationCode): Location {
   return found;
 }
 
-/** A plan's monthly price in a location: 0 is free, null is "talk to us". */
-export function priceFor(plan: PlanId, code: LocationCode): { amount: number | null; currency: string } {
-  const l = locationFor(code);
-  return { amount: l.prices[plan], currency: l.currency };
-}
-
 /** A location code read from storage or a link: a known code, else the default. */
 export const knownLocation = (v: string | null | undefined): LocationCode => (v && LOCATION_CODES.includes(v) ? v : DEFAULT_LOCATION);
+
+/** The ISO country a location stands for (`ng` is NG), or undefined for one that is not a country (`global`). */
+export const isoCountry = (code: LocationCode): string | undefined => (/^[a-z]{2}$/.test(code) ? code.toUpperCase() : undefined);

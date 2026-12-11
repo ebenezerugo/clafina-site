@@ -40,6 +40,7 @@ jobs:
       - run: npm run build
         env:
           CONSOLE_API_URL: ${{ vars.CONSOLE_API_URL }}
+          CLAFINA_CONSOLE_URL: ${{ vars.CLAFINA_CONSOLE_URL }}
       - name: Deploy the preview
         run: npx --yes wrangler@4.157.0 pages deploy out --project-name clafina-site --branch "$PREVIEW_BRANCH"
         env:
@@ -73,6 +74,7 @@ jobs:
           CLAFINA_APP_URL: ${{ vars.CLAFINA_APP_URL }}
           CLAFINA_SIGNUP_URL: ${{ vars.CLAFINA_SIGNUP_URL }}
           CONSOLE_API_URL: ${{ vars.CONSOLE_API_URL }}
+          CLAFINA_CONSOLE_URL: ${{ vars.CLAFINA_CONSOLE_URL }}
       - name: Keep staging out of search engines
         run: |
           printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> out/_headers
@@ -116,6 +118,7 @@ jobs:
           CLAFINA_APP_URL: ${{ vars.CLAFINA_APP_URL }}
           CLAFINA_SIGNUP_URL: ${{ vars.CLAFINA_SIGNUP_URL }}
           CONSOLE_API_URL: ${{ vars.CONSOLE_API_URL }}
+          CLAFINA_CONSOLE_URL: ${{ vars.CLAFINA_CONSOLE_URL }}
       - name: Deploy to production
         run: |
           if [ "$PRODUCTION_PROJECT" = "clafina-site" ]; then echo "clafina-site is staging; production needs its own project"; exit 1; fi

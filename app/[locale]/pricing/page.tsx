@@ -6,15 +6,24 @@ import { pageAvailable } from '@/config/routes';
 import { loadContent } from '@/content/load';
 import { PricingContent } from '@/content/pricing';
 import { PlanCards } from '@/components/pricing/PlanCards';
-import { signupUrl } from '@/lib/links';
+import { SITE, fact } from '@/config/site';
 import { localePath } from '@/lib/paths';
-import { PLANS, featureLines, limitLines, type PlanId } from '@/lib/pricing-page';
-import { DEFAULT_LOCATION, LOCATIONS, priceFor, type LocationCode } from '@/console/data';
+import { PLANS, featureLines, limitLines, planLinks, type PlanId } from '@/lib/pricing-page';
+import { listedPlan, priceListAsk, readPriceList, minorDigits, type PriceList } from '@/lib/prices';
+import { DEFAULT_LOCATION, LOCATIONS, type LocationCode } from '@/console/data';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { Eyebrow, HeroAura } from '@/components/sections/ui';
 
 type Props = { params: Promise<{ locale: string }> };
 const localeOf = async (p: Props['params']): Promise<Locale> => { const { locale } = await p; return isLocale(locale) ? locale : 'en'; };
+
+/**
+ * Each location's published list, read once per build from the Console (every language's page shares the reads).
+ * A location whose read fails is null; the cards then show the default list, or "See prices in the app".
+ */
+let builtLists: Promise<Record<LocationCode, PriceList | null>> | null = null;
+const readBuiltLists = () => (builtLists ??= Promise.all(LOCATIONS.map(async ({ code }) => [code, await readPriceList(fact(SITE.consoleUrl), priceListAsk(code))] as const))
+  .then((entries) => Object.fromEntries(entries)));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await localeOf(params);
@@ -30,24 +39,24 @@ export default async function Pricing({ params }: Props) {
   const c = loadContent(locale, 'pricing', PricingContent);
   const lang = localeInfo(locale).hreflang;
   const number = (n: number) => new Intl.NumberFormat(lang).format(n);
-  const contactSales = pageAvailable('contact-sales') ? localePath(locale, routeById('contact-sales')!.path) : null;
+  const sales = pageAvailable('contact-sales') ? localePath(locale, routeById('contact-sales')!.path) : pageAvailable('contact') ? localePath(locale, routeById('contact')!.path) : null;
   const compare = pageAvailable('pricing-compare') ? localePath(locale, routeById('pricing-compare')!.path) : null;
-  // Every plan's price for every country, written here once so the browser never formats currencies.
-  const prices = Object.fromEntries(PLANS.map((p) => [p.id, Object.fromEntries(LOCATIONS.map(({ code }) => {
-    const { amount, currency } = priceFor(p.id, code);
-    const text = amount === null ? c.talkToUs : amount === 0 ? c.free
-      : new Intl.NumberFormat(lang, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(amount);
-    return [code, { text, monthly: !!amount }];
-  }))])) as Record<PlanId, Record<LocationCode, { text: string; monthly: boolean }>>;
-  const countries = LOCATIONS.map(({ code }) => ({ code, name: t(`switcher.countries.${code}` as never) }));
+  const built = await readBuiltLists();
+  const countries = LOCATIONS.map(({ code, currency }) => ({ code, currency, name: t(`switcher.countries.${code}` as never) }));
+  const links = planLinks({ locale, countries: LOCATIONS.map((l) => l.code), sales });
   const text = Object.fromEntries(PLANS.map((p) => [p.id, {
     ...c.plans[p.id],
-    href: p.id === 'enterprise' ? (contactSales ?? signupUrl({ locale })) : signupUrl({ locale, plan: p.id }),
     features: featureLines(p, c),
     limits: limitLines(p, c, number),
-  }])) as Record<PlanId, { name: string; tagline: string; cta: string; href: string; features: string[]; limits: string[] }>;
+  }])) as Record<PlanId, { name: string; tagline: string; cta: string; features: string[]; limits: string[] }>;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-  const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers: PLANS.map((p) => ({ plan: p, ...priceFor(p.id, DEFAULT_LOCATION) })).filter((o) => o.amount !== null).map((o) => ({ '@type': 'Offer', name: c.plans[o.plan.id].name, price: o.amount, priceCurrency: o.currency })) };
+  // Offers from the default location's list as read at build, per place per month; none when there is no list.
+  const offerList = built[DEFAULT_LOCATION] ?? null;
+  const offers = offerList ? PLANS.flatMap((p) => {
+    const month = listedPlan(offerList, p.id)?.perPlace?.month;
+    return month === undefined ? [] : [{ '@type': 'Offer', name: c.plans[p.id].name, price: month / 10 ** minorDigits(offerList.currency), priceCurrency: offerList.currency }];
+  }) : [];
+  const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers };
 
   return (
     <main className="relative isolate">
@@ -59,7 +68,11 @@ export default async function Pricing({ params }: Props) {
       </section>
 
       <section aria-label={c.hero.eyebrow} className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-        <PlanCards plans={PLANS} text={text} prices={prices} countries={countries} labels={{ pricesFor: c.pricesFor, perMonth: c.perMonth, free: c.free, talkToUs: c.talkToUs, mostChosen: c.mostChosen, notes: c.editionNote }} />
+        <PlanCards
+          plans={PLANS} text={text} countries={countries} built={built} defaultCountry={DEFAULT_LOCATION}
+          consoleUrl={fact(SITE.consoleUrl) ?? null} lang={lang} links={links}
+          labels={{ pricesFor: c.pricesFor, perMonth: c.perMonth, free: c.free, talkToUs: c.talkToUs, noPrices: c.noPrices, mostChosen: c.mostChosen, notes: c.editionNote, terms: c.terms, billed: c.billed, yearlySaving: c.yearlySaving, tax: c.tax }}
+        />
         <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-muted">
           {compare && <a href={compare} className="font-semibold text-ink underline underline-offset-4">{c.compareLink}</a>}
         </div>

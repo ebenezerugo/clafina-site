@@ -45,5 +45,6 @@ Sign-up and app links come from GitHub environment variables, so staging can poi
 
 - `CLAFINA_APP_URL`: the web app address, e.g. `https://app.clafina.com/`
 - `CLAFINA_SIGNUP_URL`: the sign-up address, e.g. `https://app.clafina.com/signup`
+- `CLAFINA_CONSOLE_URL`: the Console's public address, e.g. `https://console.clafina.com/`. The pricing page reads each country's published prices from `api/v1/public/prices/{CC}` there, at build and again in the visitor's browser, and the build adds this address to the pages' `connect-src`. It is public and holds no secret. Unset, the page shows the plans with "See prices in the app".
 
 Set them under Settings → Environments → `staging` and → `production`. Production refuses to build without them. The Cloudflare token and account ID are repository secrets used by every deploy.
