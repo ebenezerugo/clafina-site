@@ -7,7 +7,7 @@
   "pages": [
     {
       "page": "/people/members",
-      "purpose": "Who fit sign in, wetin dem fit do, and who you don invite.",
+      "purpose": "Who fit sign in, wetin dem fit do, who dem don invite and who don comot.",
       "questions": [
         {
           "key": "invite-colleague",
@@ -21,9 +21,80 @@
             "member",
             "access"
           ]
+        },
+        {
+          "key": "end-someones-access",
+          "question": "End access of somebody to di business",
+          "answer": "End access go comot person from dis business and sign di person out for every device at once. E end only dia sign-in: dia work, pay and leave go stay as dem be, and everything wey dem do go still dey under dia name. Dia other businesses no go change. Dia API keys, dia till PIN and dia approved devices for here go end too. You need di right to end access. Na only owner fit end owner access, and no be di last owner. Your own access, you go end am by leaving di organisation yourself, from your account settings.",
+          "steps": [
+            {
+              "lead": "Open Pipo › Members",
+              "rest": " and press End access for di person row."
+            },
+            {
+              "lead": "Read wetin di drawer show:",
+              "rest": " wetin you must finish first, wetin dem go hand over, wetin go end and how many pipo you go get after."
+            },
+            {
+              "lead": "Choose who go take dia work",
+              "rest": " if dem get any, and talk why dia access dey end, for 3 to 500 characters."
+            },
+            {
+              "lead": "Confirm.",
+              "rest": " If your business dey ask for second step for security changes, dem go ask you for am."
+            }
+          ],
+          "words": [
+            "end access",
+            "remove user",
+            "remove pesin",
+            "sign out everywhere",
+            "offboard",
+            "former worker",
+            "revoke access",
+            "lock out"
+          ]
+        },
+        {
+          "key": "give-access-again",
+          "question": "Give somebody access again",
+          "answer": "Pipo › Members › Former list everybody wey dem don end dia access, with who end am, when and why. Give access again go put each role back for im place, except di place don close or di role don off; di ones wey no fit come back dem go list. Di person go sign in with dia own password, no need new invitation. Di API keys wey dem make still dey revoked, so make new ones. Till cashier entry go come back without PIN, and manager go set new one. Work wey dem hand to another pesin go stay with dat pesin. Di person go count again among di pipo for your plan, so e must get room for di plan.",
+          "steps": [
+            {
+              "lead": "Open Pipo › Members",
+              "rest": " and choose Former."
+            },
+            {
+              "lead": "Press Give access again",
+              "rest": " for dia row, talk why, and confirm."
+            }
+          ],
+          "words": [
+            "give access again",
+            "restore access",
+            "bring back",
+            "hire again",
+            "former",
+            "ended access",
+            "reinstate"
+          ]
+        },
+        {
+          "key": "what-happens-to-their-work",
+          "question": "Wetin happen to wetin somebody do and wetin dem dey work on",
+          "answer": "Everything wey dem make or sign go keep dia name: orders, invoices, journal lines and di activity trail. Requests wey dem raise go still dey open and show dia name with access ended. Open work wey dey wait for dem go go to di pesin wey you choose: approval steps, approval policies wey carry dia name, open tasks, leads, deals and di customers wey dem dey manage. Di pesin wey go take am must be member wey fit sign in, and no be pesin wey raise approval wey e go come decide. Dia staff record, pay and leave no change.",
+          "words": [
+            "hand over work",
+            "reassign",
+            "dia approvals",
+            "dia tasks",
+            "leaver",
+            "who take dia work",
+            "history dey stay"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "covers": [
         "people/person/:userId"
       ],
@@ -67,20 +138,117 @@
           ]
         },
         {
-          "key": "person-vanished",
-          "symptom": "I remove role and di pesin don comot from di list",
-          "cause": "If you remove di last role of one pesin, e go comot from di organisation. Dia account go still dey.",
+          "key": "cannot-end-access",
+          "symptom": "End access dem refuse am",
+          "cause": "Dem go refuse to end access if di pesin na you, if e go leave di business without owner, if di pesin na owner and you no be owner, if till shift dey open for dia name, or if dem get open work and nobody dey chosen to take am. Di drawer go show wetin dey block before you confirm.",
           "steps": [
             {
-              "lead": "Invite dem again",
-              "rest": "wit di role wey dem suppose get.",
+              "lead": "Yourself:",
+              "rest": " leave di organisation yourself from your account settings. End access na for oda pipo.",
+              "see": "You go leave and dem go sign you out of dis business."
+            },
+            {
+              "lead": "Di only owner:",
+              "rest": " make somebody else owner first, so di business go always get one.",
+              "see": "Dem accept End access."
+            },
+            {
+              "lead": "Owner access:",
+              "rest": " ask another owner make e end am.",
+              "see": "Dia access go end."
+            },
+            {
+              "lead": "Till shift dey open:",
+              "rest": " dem or supervisor go count and close am for di till, den try again. Di link for di drawer go carry you go di shift.",
+              "see": "Di drawer no go list am again."
+            },
+            {
+              "lead": "Work to hand over:",
+              "rest": " choose who go take am for Hand their work to. Di pesin must be member wey fit sign in, and no be pesin wey raise one of di approvals.",
+              "see": "Dem go offer Confirm."
+            }
+          ],
+          "codes": [
+            "ACCESS_NOT_YOURSELF",
+            "ACCESS_LAST_OWNER",
+            "ACCESS_END_BLOCKED",
+            "HAND_TO_NOT_ELIGIBLE"
+          ],
+          "words": [
+            "no fit end access",
+            "no fit remove user",
+            "only owner",
+            "open shift",
+            "hand over",
+            "end access refused"
+          ]
+        },
+        {
+          "key": "cannot-give-access-again",
+          "symptom": "Give access again dem refuse am",
+          "cause": "E need room for di plan for one more pesin, account wey still dey open, and at least one of di roles wey dem get before fit come back. Dem must don end di pesin access, and di pesin no fit get access already.",
+          "steps": [
+            {
+              "lead": "Di plan don full:",
+              "rest": " end somebody else access or close one place first. For more room, dem dey change plan for Clafina for web.",
+              "see": "Adding go work again once di business fit inside."
+            },
+            {
+              "lead": "Dia places don close or dia roles don off:",
+              "rest": " reopen di place or put di role on, or invite di pesin with di access wey e need now.",
+              "see": "Di role go come back for im place."
+            },
+            {
+              "lead": "Dia account don close:",
+              "rest": " dem no fit give am access again. Invite another account if di pesin get one.",
+              "see": "Di new account go show as invited."
+            },
+            {
+              "lead": "Dem get access already:",
+              "rest": " change dia roles for dia page.",
+              "see": "Dia roles go show."
+            }
+          ],
+          "codes": [
+            "PLAN_LIMIT_REACHED",
+            "ACCOUNT_CLOSED",
+            "ACCESS_NOT_ENDED"
+          ],
+          "words": [
+            "no fit restore access",
+            "no fit bring back",
+            "plan full",
+            "account closed",
+            "access no end"
+          ]
+        },
+        {
+          "key": "person-vanished",
+          "symptom": "I remove role and di pesin don comot from di list",
+          "cause": "If you remove di last role of one pesin, e go comot from di organisation, just like when dem end di access, but dem no go record anything and nobody go take dia work. Dia account go still dey, and wetin dem do go keep dia name.",
+          "steps": [
+            {
+              "lead": "Look under Former",
+              "rest": " for Pipo › Members.",
+              "see": "Pesin wey dem end access with End access go show there, with who end am, when and why."
+            },
+            {
+              "lead": "Press Give access again",
+              "rest": " there to bring dem back with di same roles.",
+              "see": "Dem don be member again."
+            },
+            {
+              "lead": "Or invite dem again",
+              "rest": " with di role wey dem suppose get.",
               "see": "Dem go show as invited until dem accept."
             }
           ],
           "words": [
             "removed user",
-            "user don disappear",
-            "remove access"
+            "user disappeared",
+            "remove access",
+            "former",
+            "ended access"
           ]
         }
       ]

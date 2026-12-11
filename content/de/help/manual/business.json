@@ -68,7 +68,7 @@
     },
     {
       "page": "/admin/locations",
-      "purpose": "Ihre Läden, Lager und Büros.",
+      "purpose": "Ihre Läden, Lager und Büros und die, die Sie geschlossen haben.",
       "covers": [
         "admin/locations/:locationId"
       ],
@@ -86,9 +86,60 @@
             "ort",
             "zweiter"
           ]
+        },
+        {
+          "key": "close-a-place",
+          "question": "Einen Standort schließen",
+          "answer": "Beim Schließen entsteht am Standort keine neue Arbeit mehr, sein Verlauf und seine Berichte bleiben erhalten. Der Standort verschwindet aus den Standortlisten und dem Standortwechsel, seine Kassen verkaufen nicht mehr, Rollen dort bewirken nichts, bis er wieder öffnet, und er zählt nicht mehr zu den Standorten Ihres Tarifs. Ihr Hauptstandort kann nicht geschlossen werden. Sie brauchen das Recht, Standorte zu schließen, und der angegebene Grund wird festgehalten.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie Organisation › Unternehmen › Standorte",
+              "rest": " und den Standort, dann klicken Sie auf „Standort schließen“."
+            },
+            {
+              "lead": "Erledigen Sie, was die Seitenleiste auflistet:",
+              "rest": " dort noch gehaltener Bestand, offene Umlagerungen, Aufträge und Buchungen, eine offene Kassenschicht, ein Kanal, der nur von dort verkauft. Jeder Punkt führt dorthin, wo er erledigt wird."
+            },
+            {
+              "lead": "Prüfen Sie, was sich ändert,",
+              "rest": " nennen Sie dann den Grund für das Schließen, in 3 bis 500 Zeichen, und bestätigen Sie. Verlangt Ihr Unternehmen bei Sicherheitsänderungen einen zweiten Schritt, werden Sie danach gefragt."
+            }
+          ],
+          "words": [
+            "Standort schließen",
+            "Laden schließen",
+            "Lager schließen",
+            "Filiale schließen",
+            "Standort stilllegen",
+            "Standort entfernen",
+            "Standort auflösen"
+          ]
+        },
+        {
+          "key": "reopen-a-place",
+          "question": "Einen geschlossenen Standort wieder öffnen",
+          "answer": "Organisation › Unternehmen › Standorte › „Geschlossen“ listet die Standorte auf, die Sie geschlossen haben. Klicken Sie auf „Wieder öffnen“, nennen Sie den Grund und bestätigen Sie. Rollen dort wirken wieder, die vom Schließen gestoppten Kassen können wieder verkaufen, und der Standort kehrt in die Kanäle zurück, die er verlassen hat. Er zählt wieder zu den Standorten Ihres Tarifs, im Tarif muss also Platz sein.",
+          "words": [
+            "Standort wieder öffnen",
+            "wieder eröffnen",
+            "geschlossener Standort",
+            "Standort zurückholen",
+            "Standort wiederherstellen"
+          ]
+        },
+        {
+          "key": "closed-place-history",
+          "question": "Was ein geschlossener Standort behält",
+          "answer": "Ein geschlossener Standort behält alles, was er getan hat. Berichte, Aktivitätsverlauf und frühere Belege enthalten ihn weiterhin, als geschlossen gekennzeichnet. Zahlungseingänge und Rückerstattungen zu seinen bestehenden Rechnungen lassen sich weiterhin erfassen. Neue Arbeit dort wird abgelehnt. Nichts wird gelöscht.",
+          "words": [
+            "Verlauf geschlossener Standort",
+            "alte Berichte",
+            "Berichte geschlossener Standorte",
+            "Verlauf eines geschlossenen Standorts"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "not-allowed-here",
@@ -113,6 +164,91 @@
             "falscher standort",
             "standortberechtigung",
             "standort nicht sichtbar"
+          ]
+        },
+        {
+          "key": "cannot-close-place",
+          "symptom": "„Standort schließen“ wird abgelehnt",
+          "cause": "Ein Standort schließt nur, wenn dort nichts mehr läuft. Die Seitenleiste listet jeden Punkt auf, und jeder führt dorthin, wo er erledigt wird.",
+          "steps": [
+            {
+              "lead": "Dort liegt noch Bestand:",
+              "rest": " verlagern Sie ihn mit einer Umlagerung oder buchen Sie ihn mit Begründung aus.",
+              "see": "Die Bestandszeile verschwindet aus der Liste."
+            },
+            {
+              "lead": "Eine Umlagerung ist offen:",
+              "rest": " nehmen Sie sie entgegen oder stornieren Sie sie.",
+              "see": "Die Umlagerung verschwindet aus der Liste."
+            },
+            {
+              "lead": "Ein Verkaufsauftrag ist offen:",
+              "rest": " schließen Sie ihn ab oder stornieren Sie ihn.",
+              "see": "Der Auftrag verschwindet aus der Liste."
+            },
+            {
+              "lead": "Eine Bestellung wird noch dorthin geliefert:",
+              "rest": " nehmen Sie sie entgegen oder stornieren Sie sie.",
+              "see": "Die Bestellung verschwindet aus der Liste."
+            },
+            {
+              "lead": "Eine Buchung steht noch aus:",
+              "rest": " schließen Sie sie ab, verschieben Sie sie oder stornieren Sie sie.",
+              "see": "Die Buchung verschwindet aus der Liste."
+            },
+            {
+              "lead": "An einer Kasse ist eine Schicht offen:",
+              "rest": " zählen und schließen Sie sie an der Kasse.",
+              "see": "Die Schicht verschwindet aus der Liste."
+            },
+            {
+              "lead": "Ein Kanal verkauft nur von diesem Standort:",
+              "rest": " fügen Sie ihm einen weiteren Standort hinzu oder pausieren Sie ihn.",
+              "see": "Der Kanal verschwindet aus der Liste."
+            },
+            {
+              "lead": "Es ist Ihr Hauptstandort:",
+              "rest": " machen Sie zuerst einen anderen Standort zum Hauptstandort. Der letzte offene Standort schließt nie.",
+              "see": "„Standort schließen“ wird angenommen."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSE_BLOCKED",
+            "PLACE_IS_DEFAULT"
+          ],
+          "words": [
+            "Standort nicht schließen",
+            "Standort kann nicht schließen",
+            "Hauptstandort",
+            "Bestand am Standort",
+            "offene Schicht"
+          ]
+        },
+        {
+          "key": "place-closed-refused",
+          "symptom": "Es heißt, der Standort sei geschlossen",
+          "cause": "Ein geschlossener Standort nimmt keine neue Arbeit an: neue Datensätze, Lagerbewegungen und Verkäufe, die ihn nennen, werden abgelehnt. Lesen, Berichte und der Aktivitätsverlauf enthalten ihn weiterhin, und Zahlungseingänge und Rückerstattungen zu seinen bestehenden Rechnungen funktionieren weiter.",
+          "steps": [
+            {
+              "lead": "Wählen Sie einen offenen Standort",
+              "rest": " im Standortwechsel oder im Formular.",
+              "see": "Der Datensatz wird gespeichert."
+            },
+            {
+              "lead": "Oder bitten Sie einen Administrator, ihn wieder zu öffnen,",
+              "rest": " unter Organisation › Unternehmen › Standorte › „Geschlossen“, falls er wieder arbeiten soll.",
+              "see": "Neue Arbeit dort wird angenommen."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSED",
+            "PLACE_NOT_CLOSED"
+          ],
+          "words": [
+            "Standort geschlossen",
+            "Standort ist geschlossen",
+            "Standort nicht nutzbar",
+            "geschlossener Standort"
           ]
         }
       ]

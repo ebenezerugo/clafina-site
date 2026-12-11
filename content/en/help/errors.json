@@ -106,6 +106,23 @@
       ]
     },
     {
+      "code": "ASSISTANT_TOOL_WEB_ONLY",
+      "reference": "AIA-003",
+      "title": "This is done in the Clafina web app, not here",
+      "why": "On the phone, the Assistant cannot buy, renew or change anything you pay Clafina for. Buying or renewing a domain, buying Assistant credits, paying Clafina and changing the plan are all done in the Clafina web app.",
+      "steps": [
+        {
+          "lead": "Open Clafina on the web",
+          "rest": " and do it there.",
+          "see": "It goes through."
+        },
+        {
+          "lead": "Carry on with the Assistant here",
+          "rest": " for everything else."
+        }
+      ]
+    },
+    {
       "code": "APPROVAL_NOT_FOUND",
       "reference": "APR-001",
       "title": "No approval request was found",
@@ -1004,6 +1021,76 @@
       "page": "/assets/places"
     },
     {
+      "code": "PLACE_IS_DEFAULT",
+      "reference": "LOC-003",
+      "title": "Your main place cannot be closed",
+      "why": "Every business keeps a main place, so the last open place can never close.",
+      "steps": [
+        {
+          "lead": "Make another place your main place,",
+          "rest": " then close this one.",
+          "see": "Close this place is accepted."
+        },
+        {
+          "lead": "Or leave it open.",
+          "rest": " Nothing else changes."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSE_BLOCKED",
+      "reference": "LOC-004",
+      "title": "Finish these first, then close the place",
+      "why": "Something is still going on there: stock, an open transfer, sales order, purchase order or booking, a till shift, or a channel that sells only from there. The drawer lists each one and links to where it is finished.",
+      "steps": [
+        {
+          "lead": "Open each item in the list",
+          "rest": " and finish it there.",
+          "see": "It leaves the list."
+        },
+        {
+          "lead": "Press Close this place again",
+          "rest": " once the list is empty.",
+          "see": "The place closes."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSED",
+      "reference": "LOC-005",
+      "title": "That place is closed",
+      "why": "A closed place takes no new work. It stays in reports and the activity trail, marked closed.",
+      "steps": [
+        {
+          "lead": "Choose an open place",
+          "rest": " in the place switcher or on the form.",
+          "see": "The record is saved."
+        },
+        {
+          "lead": "Ask your administrator",
+          "rest": " to reopen the place if it should be used.",
+          "see": "New work there is accepted."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_NOT_CLOSED",
+      "reference": "LOC-006",
+      "title": "That place is not closed",
+      "why": "Only a closed place can be reopened. It may have been reopened already.",
+      "steps": [
+        {
+          "lead": "Open Admin › Locations › Closed",
+          "rest": " to see which places are closed.",
+          "see": "The place is not in the list if it is open."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
       "code": "IDEMPOTENCY_KEY_REUSED",
       "reference": "ORG-001",
       "title": "This request was already used",
@@ -1573,6 +1660,108 @@
           "rest": ", or decline it if you approve pay changes."
         }
       ]
+    },
+    {
+      "code": "ACCESS_NOT_YOURSELF",
+      "reference": "PPL-032",
+      "title": "You cannot end your own access here",
+      "why": "End access is for other people. Your own access is ended by leaving the organisation.",
+      "steps": [
+        {
+          "lead": "Leave the organisation yourself",
+          "rest": " from your account settings, if that is what you want.",
+          "see": "You are signed out of this business."
+        },
+        {
+          "lead": "Or ask another person",
+          "rest": " who may end access to do it."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_LAST_OWNER",
+      "reference": "PPL-033",
+      "title": "They are the only owner",
+      "why": "A business always keeps at least one owner, so the only owner's access cannot be ended.",
+      "steps": [
+        {
+          "lead": "Make someone else an owner first",
+          "rest": ", on their page.",
+          "see": "The business has two owners."
+        },
+        {
+          "lead": "Then end their access",
+          "rest": " again.",
+          "see": "End access is accepted."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_END_BLOCKED",
+      "reference": "PPL-034",
+      "title": "Finish these first, then end their access",
+      "why": "A till shift is open in their name. It is counted and closed at the till, by them or a supervisor. The drawer links to it.",
+      "steps": [
+        {
+          "lead": "Count and close the shift",
+          "rest": " at the till.",
+          "see": "The shift leaves the list."
+        },
+        {
+          "lead": "Press End access again",
+          "rest": " once the shift is closed.",
+          "see": "Their access ends."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "HAND_TO_NOT_ELIGIBLE",
+      "reference": "PPL-035",
+      "title": "Choose who takes their work",
+      "why": "They have open work, and nobody was chosen to take it or the person chosen cannot. It must go to a member who can sign in, other than the person leaving, and not to someone who raised one of the approvals waiting, who would then decide it. Project tasks need a person with a staff record here.",
+      "steps": [
+        {
+          "lead": "Choose someone else",
+          "rest": " in Hand their work to.",
+          "see": "Confirm is offered."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_NOT_ENDED",
+      "reference": "PPL-036",
+      "title": "Their access has not been ended",
+      "why": "Give access again works only for someone whose access was ended here and who has no access now.",
+      "steps": [
+        {
+          "lead": "Open People › Members › Former",
+          "rest": " and check the person is listed.",
+          "see": "Someone whose access was ended shows there."
+        },
+        {
+          "lead": "If they have access already,",
+          "rest": " change their roles on their page."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCOUNT_CLOSED",
+      "reference": "PPL-037",
+      "title": "Their account is closed",
+      "why": "Their account is closed or blocked, so it cannot be given access again.",
+      "steps": [
+        {
+          "lead": "Invite a different account",
+          "rest": " if they have one.",
+          "see": "It shows as invited."
+        }
+      ],
+      "page": "/people/members"
     },
     {
       "code": "FIRST_PRICE_IS_SELLING",

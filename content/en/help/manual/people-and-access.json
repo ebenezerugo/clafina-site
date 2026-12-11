@@ -7,7 +7,7 @@
   "pages": [
     {
       "page": "/people/members",
-      "purpose": "Who can sign in, what they can do, and who has been invited.",
+      "purpose": "Who can sign in, what they can do, who has been invited, and who has left.",
       "questions": [
         {
           "key": "invite-colleague",
@@ -21,9 +21,80 @@
             "member",
             "access"
           ]
+        },
+        {
+          "key": "end-someones-access",
+          "question": "End someone's access to the business",
+          "answer": "End access takes a person out of this business and signs them out of it on every device at once. It ends their sign-in only: their employment, pay and leave stay as they are, and everything they did stays on record under their name. Their other businesses are not touched. Their API keys, their till PIN and their approved devices here end too. You need the right to end access. Only an owner can end an owner's access, and never the last owner's. Your own access is ended by leaving the organisation yourself, from your account settings.",
+          "steps": [
+            {
+              "lead": "Open People › Members",
+              "rest": " and press End access on their row."
+            },
+            {
+              "lead": "Read what the drawer shows:",
+              "rest": " what to finish first, what is handed over, what ends and how many people you will have afterwards."
+            },
+            {
+              "lead": "Choose who takes their work",
+              "rest": " if they have any, and say why their access is ending, in 3 to 500 characters."
+            },
+            {
+              "lead": "Confirm.",
+              "rest": " If your business asks for a second step on security changes, you are asked for it."
+            }
+          ],
+          "words": [
+            "end access",
+            "remove user",
+            "remove person",
+            "sign out everywhere",
+            "offboard",
+            "former employee",
+            "revoke access",
+            "lock out"
+          ]
+        },
+        {
+          "key": "give-access-again",
+          "question": "Give someone access again",
+          "answer": "People › Members › Former lists everyone whose access was ended, with who ended it, when and why. Give access again puts each role back at its place, unless the place is closed or the role is off; any that cannot come back are listed. They sign in with their own password, with no new invitation. The API keys they made stay revoked, so make new ones. A till cashier entry comes back without its PIN, so a manager sets a new one. Work handed to someone else stays with them. They count toward your plan's people again, so there must be room in the plan.",
+          "steps": [
+            {
+              "lead": "Open People › Members",
+              "rest": " and choose Former."
+            },
+            {
+              "lead": "Press Give access again",
+              "rest": " on their row, say why, and confirm."
+            }
+          ],
+          "words": [
+            "give access again",
+            "restore access",
+            "bring back",
+            "rehire",
+            "former",
+            "ended access",
+            "reinstate"
+          ]
+        },
+        {
+          "key": "what-happens-to-their-work",
+          "question": "What happens to what someone did and was working on",
+          "answer": "Everything they made or signed keeps their name: orders, invoices, journal lines and the activity trail. Requests they raised stay open and show their name with access ended. Open work waiting on them goes to the person you choose: approval steps, approval policies that name them, open tasks, leads, deals and the customers they manage. The person taking it must be a member who can sign in, and not someone who raised an approval they would then decide. Their staff record, pay and leave are not changed.",
+          "words": [
+            "hand over work",
+            "reassign",
+            "their approvals",
+            "their tasks",
+            "leaver",
+            "who takes their work",
+            "history stays"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "covers": [
         "people/person/:userId"
       ],
@@ -67,20 +138,117 @@
           ]
         },
         {
-          "key": "person-vanished",
-          "symptom": "I removed a role and the person is gone from the list",
-          "cause": "Removing a person's last role takes them out of the organisation. Their account stays.",
+          "key": "cannot-end-access",
+          "symptom": "End access is refused",
+          "cause": "Ending access is refused when the person is you, when it would leave the business without an owner, when the person is an owner and you are not, when a till shift is open in their name, or when they have open work and nobody is chosen to take it. The drawer lists what is in the way before you confirm.",
           "steps": [
             {
-              "lead": "Invite them again",
-              "rest": "with the role they should hold.",
+              "lead": "Yourself:",
+              "rest": " leave the organisation yourself from your account settings. End access is for other people.",
+              "see": "You leave and are signed out of this business."
+            },
+            {
+              "lead": "The only owner:",
+              "rest": " make someone else an owner first, so the business always has one.",
+              "see": "End access is accepted."
+            },
+            {
+              "lead": "An owner's access:",
+              "rest": " ask another owner to end it.",
+              "see": "Their access ends."
+            },
+            {
+              "lead": "A till shift is open:",
+              "rest": " they or a supervisor count and close it at the till, then try again. The link in the drawer goes to the shift.",
+              "see": "The drawer no longer lists it."
+            },
+            {
+              "lead": "Work to hand over:",
+              "rest": " choose who takes it in Hand their work to. It must be a member who can sign in, and not someone who raised one of the approvals.",
+              "see": "Confirm is offered."
+            }
+          ],
+          "codes": [
+            "ACCESS_NOT_YOURSELF",
+            "ACCESS_LAST_OWNER",
+            "ACCESS_END_BLOCKED",
+            "HAND_TO_NOT_ELIGIBLE"
+          ],
+          "words": [
+            "cannot end access",
+            "cannot remove user",
+            "only owner",
+            "open shift",
+            "hand over",
+            "end access refused"
+          ]
+        },
+        {
+          "key": "cannot-give-access-again",
+          "symptom": "Give access again is refused",
+          "cause": "It needs room in the plan for one more person, an account that is still open, and at least one of the roles they held to be possible again. The person must also have had their access ended, and not have access already.",
+          "steps": [
+            {
+              "lead": "The plan is full:",
+              "rest": " end someone else's access or close a place first. For more room, plan changes are done on Clafina on the web.",
+              "see": "Adding works again once the business fits."
+            },
+            {
+              "lead": "Their places are closed or their roles are off:",
+              "rest": " reopen the place or switch the role on, or invite them with the access they need now.",
+              "see": "The role comes back at its place."
+            },
+            {
+              "lead": "Their account is closed:",
+              "rest": " it cannot be given access again. Invite a different account if they have one.",
+              "see": "The new account shows as invited."
+            },
+            {
+              "lead": "They have access already:",
+              "rest": " change their roles on their page.",
+              "see": "Their roles show."
+            }
+          ],
+          "codes": [
+            "PLAN_LIMIT_REACHED",
+            "ACCOUNT_CLOSED",
+            "ACCESS_NOT_ENDED"
+          ],
+          "words": [
+            "cannot restore access",
+            "cannot bring back",
+            "plan full",
+            "account closed",
+            "access not ended"
+          ]
+        },
+        {
+          "key": "person-vanished",
+          "symptom": "I removed a role and the person is gone from the list",
+          "cause": "Removing a person's last role takes them out of the organisation, the same as ending their access, but nothing is recorded and nobody is asked to take their work. Their account stays, and what they did keeps their name.",
+          "steps": [
+            {
+              "lead": "Look under Former",
+              "rest": " on People › Members.",
+              "see": "Someone whose access was ended with End access shows there, with who ended it, when and why."
+            },
+            {
+              "lead": "Press Give access again",
+              "rest": " there to bring them back with the same roles.",
+              "see": "They are a member again."
+            },
+            {
+              "lead": "Or invite them again",
+              "rest": " with the role they should hold.",
               "see": "They show as invited until they accept."
             }
           ],
           "words": [
             "removed user",
             "user disappeared",
-            "remove access"
+            "remove access",
+            "former",
+            "ended access"
           ]
         }
       ]

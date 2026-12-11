@@ -7,7 +7,7 @@
   "pages": [
     {
       "page": "/people/members",
-      "purpose": "Wer sich anmelden kann, was er tun darf und wer eingeladen wurde.",
+      "purpose": "Wer sich anmelden kann, was die Person tun darf, wer eingeladen wurde und wer ausgeschieden ist.",
       "questions": [
         {
           "key": "invite-colleague",
@@ -21,9 +21,80 @@
             "mitglied",
             "zugriff"
           ]
+        },
+        {
+          "key": "end-someones-access",
+          "question": "Jemandem den Zugriff auf das Unternehmen entziehen",
+          "answer": "„Zugriff beenden“ nimmt eine Person aus diesem Unternehmen heraus und meldet sie auf allen Geräten gleichzeitig ab. Es beendet nur ihre Anmeldung: Beschäftigung, Gehalt und Urlaub bleiben, wie sie sind, und alles, was die Person getan hat, bleibt unter ihrem Namen erhalten. Ihre anderen Unternehmen sind nicht betroffen. Auch ihre API-Schlüssel, ihre Kassen-PIN und ihre freigegebenen Geräte hier enden. Sie brauchen das Recht, Zugriff zu beenden. Nur ein Inhaber kann den Zugriff eines Inhabers beenden, und nie den des letzten Inhabers. Ihren eigenen Zugriff beenden Sie, indem Sie die Organisation selbst verlassen, in Ihren Kontoeinstellungen.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie Benutzer und Zugriff › Benutzer",
+              "rest": " und klicken Sie in der Zeile der Person auf „Zugriff beenden“."
+            },
+            {
+              "lead": "Lesen Sie, was die Seitenleiste zeigt:",
+              "rest": " was zuerst erledigt werden muss, was übergeben wird, was endet und wie viele Personen Sie danach haben."
+            },
+            {
+              "lead": "Wählen Sie, wer ihre Arbeit übernimmt,",
+              "rest": " falls sie welche hat, und geben Sie an, warum der Zugriff endet, in 3 bis 500 Zeichen."
+            },
+            {
+              "lead": "Bestätigen Sie.",
+              "rest": " Verlangt Ihr Unternehmen bei Sicherheitsänderungen einen zweiten Schritt, werden Sie danach gefragt."
+            }
+          ],
+          "words": [
+            "Zugriff beenden",
+            "Benutzer entfernen",
+            "Person entfernen",
+            "überall abmelden",
+            "Austritt",
+            "ehemaliger Mitarbeiter",
+            "Zugriff entziehen",
+            "aussperren"
+          ]
+        },
+        {
+          "key": "give-access-again",
+          "question": "Jemandem den Zugriff erneut gewähren",
+          "answer": "Benutzer und Zugriff › Benutzer › „Ehemalige“ listet alle auf, deren Zugriff beendet wurde, mit Angabe, wer ihn wann und warum beendet hat. „Zugriff erneut gewähren“ gibt jede Rolle an ihrem Standort zurück, außer der Standort ist geschlossen oder die Rolle ist ausgeschaltet; was nicht zurückkommen kann, wird aufgelistet. Die Person meldet sich mit ihrem eigenen Passwort an, eine neue Einladung ist nicht nötig. Die von ihr erstellten API-Schlüssel bleiben widerrufen, erstellen Sie also neue. Ein Kassierer-Eintrag kommt ohne PIN zurück, die ein Manager neu vergibt. Übergebene Arbeit bleibt bei der neuen Person. Sie zählt wieder zu den Personen Ihres Tarifs, im Tarif muss also Platz sein.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie Benutzer und Zugriff › Benutzer",
+              "rest": " und wählen Sie „Ehemalige“."
+            },
+            {
+              "lead": "Klicken Sie in der Zeile auf „Zugriff erneut gewähren“,",
+              "rest": " nennen Sie den Grund und bestätigen Sie."
+            }
+          ],
+          "words": [
+            "Zugriff erneut gewähren",
+            "Zugriff wiederherstellen",
+            "zurückholen",
+            "wieder einstellen",
+            "ehemalige",
+            "Zugriff beendet",
+            "wieder zulassen"
+          ]
+        },
+        {
+          "key": "what-happens-to-their-work",
+          "question": "Was mit dem passiert, was jemand getan hat und bearbeitet hat",
+          "answer": "Alles, was die Person erstellt oder unterschrieben hat, behält ihren Namen: Aufträge, Rechnungen, Buchungszeilen und der Aktivitätsverlauf. Von ihr gestellte Anfragen bleiben offen und zeigen ihren Namen mit dem Hinweis, dass der Zugriff beendet ist. Offene Arbeit, die auf sie wartet, geht an die Person, die Sie wählen: Genehmigungsschritte, Genehmigungsrichtlinien, in denen sie genannt ist, offene Aufgaben, Leads, Geschäfte und die Kunden, die sie betreut. Wer sie übernimmt, muss ein Mitglied sein, das sich anmelden kann, und nicht jemand, der eine Genehmigung gestellt hat, über die er dann selbst entscheiden würde. Ihr Mitarbeitereintrag, Gehalt und Urlaub bleiben unverändert.",
+          "words": [
+            "Arbeit übergeben",
+            "neu zuweisen",
+            "ihre Genehmigungen",
+            "ihre Aufgaben",
+            "Ausgeschiedene",
+            "wer übernimmt die Arbeit",
+            "Verlauf bleibt"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "covers": [
         "people/person/:userId"
       ],
@@ -67,20 +138,117 @@
           ]
         },
         {
-          "key": "person-vanished",
-          "symptom": "Ich habe eine Rolle entfernt, und die Person ist aus der Liste verschwunden",
-          "cause": "Wird die letzte Rolle einer Person entfernt, verlässt sie die Organisation. Ihr Konto bleibt bestehen.",
+          "key": "cannot-end-access",
+          "symptom": "„Zugriff beenden“ wird abgelehnt",
+          "cause": "Das Beenden wird abgelehnt, wenn die Person Sie selbst sind, wenn das Unternehmen dadurch keinen Inhaber mehr hätte, wenn die Person Inhaber ist und Sie nicht, wenn auf ihren Namen eine Kassenschicht offen ist oder wenn sie offene Arbeit hat und niemand zur Übernahme gewählt ist. Die Seitenleiste zeigt vor dem Bestätigen, was im Weg steht.",
           "steps": [
             {
-              "lead": "Laden Sie sie erneut ein,",
-              "rest": "mit der Rolle, die sie haben soll.",
+              "lead": "Sie selbst:",
+              "rest": " verlassen Sie die Organisation selbst, in Ihren Kontoeinstellungen. „Zugriff beenden“ ist für andere Personen.",
+              "see": "Sie verlassen sie und sind in diesem Unternehmen abgemeldet."
+            },
+            {
+              "lead": "Der einzige Inhaber:",
+              "rest": " machen Sie zuerst jemand anderen zum Inhaber, damit das Unternehmen immer einen hat.",
+              "see": "„Zugriff beenden“ wird angenommen."
+            },
+            {
+              "lead": "Der Zugriff eines Inhabers:",
+              "rest": " bitten Sie einen anderen Inhaber, ihn zu beenden.",
+              "see": "Der Zugriff endet."
+            },
+            {
+              "lead": "Eine Kassenschicht ist offen:",
+              "rest": " die Person oder ein Vorgesetzter zählt und schließt sie an der Kasse, dann versuchen Sie es erneut. Der Link in der Seitenleiste führt zur Schicht.",
+              "see": "Die Seitenleiste listet sie nicht mehr auf."
+            },
+            {
+              "lead": "Arbeit zu übergeben:",
+              "rest": " wählen Sie unter „Arbeit übergeben an“, wer sie übernimmt. Es muss ein Mitglied sein, das sich anmelden kann, und nicht jemand, der eine der Genehmigungen gestellt hat.",
+              "see": "„Bestätigen“ ist möglich."
+            }
+          ],
+          "codes": [
+            "ACCESS_NOT_YOURSELF",
+            "ACCESS_LAST_OWNER",
+            "ACCESS_END_BLOCKED",
+            "HAND_TO_NOT_ELIGIBLE"
+          ],
+          "words": [
+            "Zugriff beenden nicht möglich",
+            "Benutzer nicht entfernen",
+            "einziger Inhaber",
+            "offene Schicht",
+            "übergeben",
+            "Zugriff beenden abgelehnt"
+          ]
+        },
+        {
+          "key": "cannot-give-access-again",
+          "symptom": "„Zugriff erneut gewähren“ wird abgelehnt",
+          "cause": "Dafür braucht es Platz im Tarif für eine weitere Person, ein Konto, das noch offen ist, und mindestens eine der früheren Rollen, die wieder möglich ist. Außerdem muss der Zugriff der Person beendet worden sein, und sie darf nicht schon Zugriff haben.",
+          "steps": [
+            {
+              "lead": "Der Tarif ist voll:",
+              "rest": " beenden Sie zuerst den Zugriff einer anderen Person oder schließen Sie einen Standort. Für mehr Platz werden Tarifänderungen bei Clafina im Web vorgenommen.",
+              "see": "Hinzufügen funktioniert wieder, sobald das Unternehmen in den Tarif passt."
+            },
+            {
+              "lead": "Ihre Standorte sind geschlossen oder ihre Rollen ausgeschaltet:",
+              "rest": " öffnen Sie den Standort wieder oder schalten Sie die Rolle ein, oder laden Sie die Person mit dem Zugriff ein, den sie jetzt braucht.",
+              "see": "Die Rolle kommt an ihrem Standort zurück."
+            },
+            {
+              "lead": "Ihr Konto ist geschlossen:",
+              "rest": " ihm kann kein Zugriff mehr gewährt werden. Laden Sie ein anderes Konto ein, falls die Person eines hat.",
+              "see": "Das neue Konto erscheint als eingeladen."
+            },
+            {
+              "lead": "Die Person hat schon Zugriff:",
+              "rest": " ändern Sie ihre Rollen auf ihrer Seite.",
+              "see": "Ihre Rollen werden angezeigt."
+            }
+          ],
+          "codes": [
+            "PLAN_LIMIT_REACHED",
+            "ACCOUNT_CLOSED",
+            "ACCESS_NOT_ENDED"
+          ],
+          "words": [
+            "Zugriff nicht wiederherstellen",
+            "nicht zurückholen",
+            "Tarif voll",
+            "Konto geschlossen",
+            "Zugriff nicht beendet"
+          ]
+        },
+        {
+          "key": "person-vanished",
+          "symptom": "Ich habe eine Rolle entfernt, und die Person ist aus der Liste verschwunden",
+          "cause": "Wird die letzte Rolle einer Person entfernt, verlässt sie die Organisation, genau wie beim Beenden des Zugriffs, nur wird nichts festgehalten und niemand soll ihre Arbeit übernehmen. Ihr Konto bleibt bestehen, und was sie getan hat, behält ihren Namen.",
+          "steps": [
+            {
+              "lead": "Sehen Sie unter „Ehemalige“ nach,",
+              "rest": " bei Benutzer und Zugriff › Benutzer.",
+              "see": "Wessen Zugriff mit „Zugriff beenden“ beendet wurde, steht dort, mit Angabe, wer ihn wann und warum beendet hat."
+            },
+            {
+              "lead": "Klicken Sie dort auf „Zugriff erneut gewähren“,",
+              "rest": " um die Person mit denselben Rollen zurückzuholen.",
+              "see": "Sie ist wieder Mitglied."
+            },
+            {
+              "lead": "Oder laden Sie sie erneut ein,",
+              "rest": " mit der Rolle, die sie haben soll.",
               "see": "Sie erscheint als eingeladen, bis sie annimmt."
             }
           ],
           "words": [
-            "benutzer entfernt",
-            "benutzer verschwunden",
-            "zugriff entziehen"
+            "entfernter Benutzer",
+            "Benutzer verschwunden",
+            "Zugriff entfernen",
+            "ehemalige",
+            "Zugriff beendet"
           ]
         }
       ]

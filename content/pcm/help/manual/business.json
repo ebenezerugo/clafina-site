@@ -68,7 +68,7 @@
     },
     {
       "page": "/admin/locations",
-      "purpose": "Di shops, warehouses and offices wey you get.",
+      "purpose": "Di shops, warehouses and offices wey you get, and di ones wey you don close.",
       "covers": [
         "admin/locations/:locationId"
       ],
@@ -86,9 +86,60 @@
             "place",
             "second"
           ]
+        },
+        {
+          "key": "close-a-place",
+          "question": "Close one place",
+          "answer": "To close go stop new work for one place and keep im history and reports. Di place go comot from di place pickers and di place switcher, im tills go stop to sell, roles wey dem get for there no go do anything until e reopen, and e no go count again among di places for your plan. Dem no fit close your main place. You need di right to close places, and di reason wey you give go dey kept.",
+          "steps": [
+            {
+              "lead": "Open Admin › Locations",
+              "rest": " and di place, den press Close this place."
+            },
+            {
+              "lead": "Finish wetin di drawer list:",
+              "rest": " stock wey still dey there, open transfers, orders and bookings, till shift wey dey open, channel wey dey sell from there only. Each item link go where dem dey finish am."
+            },
+            {
+              "lead": "Check wetin go change,",
+              "rest": " den talk why di place dey close, for 3 to 500 characters, and confirm. If your business dey ask for second step for security changes, dem go ask you for am."
+            }
+          ],
+          "words": [
+            "close place",
+            "close shop",
+            "close warehouse",
+            "close branch",
+            "shut down location",
+            "retire place",
+            "remove location"
+          ]
+        },
+        {
+          "key": "reopen-a-place",
+          "question": "Reopen place wey dem don close",
+          "answer": "Admin › Locations › Closed list di places wey you don close. Press Reopen, talk why, and confirm. Roles wey dem get for there go work again, di tills wey di close stop fit sell again, and di place go join back di channels wey e leave. E go count again among di places for your plan, so e must get room for di plan.",
+          "words": [
+            "reopen place",
+            "open again",
+            "closed place",
+            "bring back place",
+            "restore location"
+          ]
+        },
+        {
+          "key": "closed-place-history",
+          "question": "Wetin closed place dey keep",
+          "answer": "Closed place dey keep everything wey e do. Reports, di activity trail and old documents still dey include am, marked as closed. Dem fit still record receipts and refunds against im invoices wey dey already. Dem go refuse new work for there. Dem no delete anything.",
+          "words": [
+            "closed place history",
+            "old reports",
+            "closed location reports",
+            "history of closed place"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "not-allowed-here",
@@ -113,6 +164,91 @@
             "wrong location",
             "location permission",
             "cannot see place"
+          ]
+        },
+        {
+          "key": "cannot-close-place",
+          "symptom": "Close this place dem refuse am",
+          "cause": "Place go close only when nothing dey happen there again. Di drawer go list each thing, and each one link go where dem dey finish am.",
+          "steps": [
+            {
+              "lead": "Stock still dey there:",
+              "rest": " move am with transfer, or count am out with reason.",
+              "see": "Di stock line go comot from di list."
+            },
+            {
+              "lead": "Transfer dey open:",
+              "rest": " receive am or cancel am.",
+              "see": "Di transfer go comot from di list."
+            },
+            {
+              "lead": "Sales order dey open:",
+              "rest": " finish am or cancel am.",
+              "see": "Di order go comot from di list."
+            },
+            {
+              "lead": "Purchase order still dey deliver there:",
+              "rest": " receive am or cancel am.",
+              "see": "Di order go comot from di list."
+            },
+            {
+              "lead": "Booking still dey come:",
+              "rest": " finish am, move am or cancel am.",
+              "see": "Di booking go comot from di list."
+            },
+            {
+              "lead": "Till get shift wey dey open:",
+              "rest": " count and close am for di till.",
+              "see": "Di shift go comot from di list."
+            },
+            {
+              "lead": "Channel dey sell from dis place only:",
+              "rest": " add another place to am, or pause am.",
+              "see": "Di channel go comot from di list."
+            },
+            {
+              "lead": "Na your main place:",
+              "rest": " make another place your main place first. Di last open place no dey ever close.",
+              "see": "Dem accept Close this place."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSE_BLOCKED",
+            "PLACE_IS_DEFAULT"
+          ],
+          "words": [
+            "no fit close place",
+            "no fit close location",
+            "main place",
+            "stock for place",
+            "open shift"
+          ]
+        },
+        {
+          "key": "place-closed-refused",
+          "symptom": "E talk say di place don close",
+          "cause": "Closed place no dey take new work: new records, stock moves and sales wey carry im name dem go refuse. Reading, reports and di activity trail still dey include am, and receipts and refunds against im invoices wey dey already still dey work.",
+          "steps": [
+            {
+              "lead": "Choose open place",
+              "rest": " for di place switcher or for di form.",
+              "see": "Dem save di record."
+            },
+            {
+              "lead": "Or ask administrator make e reopen am",
+              "rest": " under Admin › Locations › Closed, if e suppose work again.",
+              "see": "Dem go accept new work there."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSED",
+            "PLACE_NOT_CLOSED"
+          ],
+          "words": [
+            "place closed",
+            "location closed",
+            "no fit use place",
+            "closed location"
           ]
         }
       ]

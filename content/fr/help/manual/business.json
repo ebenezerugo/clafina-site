@@ -68,7 +68,7 @@
     },
     {
       "page": "/admin/locations",
-      "purpose": "Vos boutiques, vos entrepôts et vos bureaux.",
+      "purpose": "Vos boutiques, vos entrepôts et vos bureaux, et ceux que vous avez fermés.",
       "covers": [
         "admin/locations/:locationId"
       ],
@@ -86,9 +86,60 @@
             "emplacement",
             "deuxième"
           ]
+        },
+        {
+          "key": "close-a-place",
+          "question": "Fermer un site",
+          "answer": "Fermer arrête le travail nouveau sur un site et garde son historique et ses rapports. Le site quitte les sélecteurs de site et le changement de site, ses caisses cessent de vendre, les rôles tenus là ne font rien tant qu'il n'est pas rouvert, et il ne compte plus parmi les sites de votre formule. Votre site principal ne peut pas être fermé. Il vous faut le droit de fermer des sites, et le motif que vous donnez est conservé.",
+          "steps": [
+            {
+              "lead": "Ouvrez Organisation › Entreprise › Sites",
+              "rest": " puis le site, et appuyez sur Fermer ce site."
+            },
+            {
+              "lead": "Terminez ce que liste le panneau :",
+              "rest": " stock encore détenu là, transferts, commandes et réservations ouverts, une session de caisse ouverte, un canal qui ne vend que depuis ce site. Chaque point renvoie là où il se termine."
+            },
+            {
+              "lead": "Vérifiez ce qui change,",
+              "rest": " puis dites pourquoi le site ferme, en 3 à 500 caractères, et confirmez. Si votre entreprise demande une seconde étape pour les changements de sécurité, elle vous est demandée."
+            }
+          ],
+          "words": [
+            "fermer un site",
+            "fermer une boutique",
+            "fermer un entrepôt",
+            "fermer une succursale",
+            "arrêter un site",
+            "retirer un site",
+            "supprimer un site"
+          ]
+        },
+        {
+          "key": "reopen-a-place",
+          "question": "Rouvrir un site fermé",
+          "answer": "Organisation › Entreprise › Sites › Fermés liste les sites que vous avez fermés. Appuyez sur Rouvrir, dites pourquoi et confirmez. Les rôles tenus là refonctionnent, les caisses que la fermeture a arrêtées peuvent revendre et le site retrouve les canaux qu'il avait quittés. Il compte de nouveau parmi les sites de votre formule, il faut donc de la place dans la formule.",
+          "words": [
+            "rouvrir un site",
+            "rouvrir",
+            "site fermé",
+            "faire revenir un site",
+            "rétablir un site"
+          ]
+        },
+        {
+          "key": "closed-place-history",
+          "question": "Ce que garde un site fermé",
+          "answer": "Un site fermé garde tout ce qu'il a fait. Les rapports, le journal d'activité et les anciens documents l'incluent toujours, marqué comme fermé. Les encaissements et remboursements sur ses factures existantes peuvent encore être enregistrés. Tout travail nouveau y est refusé. Rien n'est supprimé.",
+          "words": [
+            "historique d'un site fermé",
+            "anciens rapports",
+            "rapports d'un site fermé",
+            "historique du site fermé"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "not-allowed-here",
@@ -113,6 +164,91 @@
             "mauvais emplacement",
             "autorisation d'emplacement",
             "emplacement invisible"
+          ]
+        },
+        {
+          "key": "cannot-close-place",
+          "symptom": "Fermer ce site est refusé",
+          "cause": "Un site ne ferme que lorsque plus rien n'y est en cours. Le panneau liste chaque point, et chacun renvoie là où il se termine.",
+          "steps": [
+            {
+              "lead": "Il reste du stock :",
+              "rest": " déplacez-le par un transfert, ou sortez-le du stock avec un motif.",
+              "see": "La ligne de stock quitte la liste."
+            },
+            {
+              "lead": "Un transfert est ouvert :",
+              "rest": " réceptionnez-le ou annulez-le.",
+              "see": "Le transfert quitte la liste."
+            },
+            {
+              "lead": "Une commande client est ouverte :",
+              "rest": " terminez-la ou annulez-la.",
+              "see": "La commande quitte la liste."
+            },
+            {
+              "lead": "Une commande fournisseur est encore livrée là :",
+              "rest": " réceptionnez-la ou annulez-la.",
+              "see": "La commande quitte la liste."
+            },
+            {
+              "lead": "Une réservation reste à venir :",
+              "rest": " terminez-la, déplacez-la ou annulez-la.",
+              "see": "La réservation quitte la liste."
+            },
+            {
+              "lead": "Une caisse a une session ouverte :",
+              "rest": " comptez-la et clôturez-la à la caisse.",
+              "see": "La session quitte la liste."
+            },
+            {
+              "lead": "Un canal ne vend que depuis ce site :",
+              "rest": " ajoutez-lui un autre site, ou mettez-le en pause.",
+              "see": "Le canal quitte la liste."
+            },
+            {
+              "lead": "C'est votre site principal :",
+              "rest": " faites d'abord d'un autre site votre site principal. Le dernier site ouvert ne ferme jamais.",
+              "see": "Fermer ce site est accepté."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSE_BLOCKED",
+            "PLACE_IS_DEFAULT"
+          ],
+          "words": [
+            "impossible de fermer le site",
+            "le site ne ferme pas",
+            "site principal",
+            "stock du site",
+            "session ouverte"
+          ]
+        },
+        {
+          "key": "place-closed-refused",
+          "symptom": "Il est dit que le site est fermé",
+          "cause": "Un site fermé n'accepte aucun travail nouveau : les nouveaux enregistrements, mouvements de stock et ventes qui le nomment sont refusés. La consultation, les rapports et le journal d'activité l'incluent toujours, et les encaissements et remboursements sur ses factures existantes fonctionnent encore.",
+          "steps": [
+            {
+              "lead": "Choisissez un site ouvert",
+              "rest": " dans le changement de site ou dans le formulaire.",
+              "see": "L'enregistrement est sauvegardé."
+            },
+            {
+              "lead": "Ou demandez à un administrateur de le rouvrir",
+              "rest": " sous Organisation › Entreprise › Sites › Fermés, s'il doit refonctionner.",
+              "see": "Le travail nouveau y est accepté."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSED",
+            "PLACE_NOT_CLOSED"
+          ],
+          "words": [
+            "site fermé",
+            "le site est fermé",
+            "impossible d'utiliser le site",
+            "site fermé définitivement"
           ]
         }
       ]

@@ -68,7 +68,7 @@
     },
     {
       "page": "/admin/locations",
-      "purpose": "Your shops, warehouses and offices.",
+      "purpose": "Your shops, warehouses and offices, and the ones you have closed.",
       "covers": [
         "admin/locations/:locationId"
       ],
@@ -86,9 +86,60 @@
             "place",
             "second"
           ]
+        },
+        {
+          "key": "close-a-place",
+          "question": "Close a place",
+          "answer": "Closing stops new work at a place and keeps its history and reports. The place leaves the place pickers and the place switcher, its tills stop selling, roles held there do nothing until it reopens, and it no longer counts toward your plan's places. Your main place cannot be closed. You need the right to close places, and the reason you give is kept.",
+          "steps": [
+            {
+              "lead": "Open Admin › Locations",
+              "rest": " and the place, then press Close this place."
+            },
+            {
+              "lead": "Finish what the drawer lists:",
+              "rest": " stock still held there, open transfers, orders and bookings, an open till shift, a channel that sells only from there. Each item links to where it is finished."
+            },
+            {
+              "lead": "Check what changes,",
+              "rest": " then say why the place is closing, in 3 to 500 characters, and confirm. If your business asks for a second step on security changes, you are asked for it."
+            }
+          ],
+          "words": [
+            "close place",
+            "close shop",
+            "close warehouse",
+            "close branch",
+            "shut down location",
+            "retire place",
+            "remove location"
+          ]
+        },
+        {
+          "key": "reopen-a-place",
+          "question": "Reopen a closed place",
+          "answer": "Admin › Locations › Closed lists the places you have closed. Press Reopen, say why, and confirm. Roles held there work again, the tills the close stopped can sell again, and the place rejoins the channels it left. It counts toward your plan's places again, so there must be room in the plan.",
+          "words": [
+            "reopen place",
+            "open again",
+            "closed place",
+            "bring back place",
+            "restore location"
+          ]
+        },
+        {
+          "key": "closed-place-history",
+          "question": "What a closed place keeps",
+          "answer": "A closed place keeps everything it did. Reports, the activity trail and past documents still include it, marked closed. Receipts and refunds against its existing invoices can still be recorded. New work there is refused. Nothing is deleted.",
+          "words": [
+            "closed place history",
+            "old reports",
+            "closed location reports",
+            "history of closed place"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "not-allowed-here",
@@ -113,6 +164,91 @@
             "wrong location",
             "location permission",
             "cannot see place"
+          ]
+        },
+        {
+          "key": "cannot-close-place",
+          "symptom": "Close this place is refused",
+          "cause": "A place closes only when nothing is still going on there. The drawer lists each thing, and each links to where it is finished.",
+          "steps": [
+            {
+              "lead": "Stock is still there:",
+              "rest": " move it with a transfer, or count it out with a reason.",
+              "see": "The stock line leaves the list."
+            },
+            {
+              "lead": "A transfer is open:",
+              "rest": " receive it or cancel it.",
+              "see": "The transfer leaves the list."
+            },
+            {
+              "lead": "A sales order is open:",
+              "rest": " finish it or cancel it.",
+              "see": "The order leaves the list."
+            },
+            {
+              "lead": "A purchase order still delivers there:",
+              "rest": " receive it or cancel it.",
+              "see": "The order leaves the list."
+            },
+            {
+              "lead": "A booking is still to come:",
+              "rest": " finish it, move it or cancel it.",
+              "see": "The booking leaves the list."
+            },
+            {
+              "lead": "A till has a shift open:",
+              "rest": " count and close it at the till.",
+              "see": "The shift leaves the list."
+            },
+            {
+              "lead": "A channel sells only from this place:",
+              "rest": " add another place to it, or pause it.",
+              "see": "The channel leaves the list."
+            },
+            {
+              "lead": "It is your main place:",
+              "rest": " make another place your main place first. The last open place never closes.",
+              "see": "Close this place is accepted."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSE_BLOCKED",
+            "PLACE_IS_DEFAULT"
+          ],
+          "words": [
+            "cannot close place",
+            "cannot close location",
+            "main place",
+            "stock at place",
+            "open shift"
+          ]
+        },
+        {
+          "key": "place-closed-refused",
+          "symptom": "It says the place is closed",
+          "cause": "A closed place takes no new work: new records, stock moves and sales naming it are refused. Reading, reports and the activity trail still include it, and receipts and refunds against its existing invoices still work.",
+          "steps": [
+            {
+              "lead": "Choose an open place",
+              "rest": " in the place switcher or on the form.",
+              "see": "The record is saved."
+            },
+            {
+              "lead": "Or ask an administrator to reopen it",
+              "rest": " under Admin › Locations › Closed, if it should work again.",
+              "see": "New work there is accepted."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSED",
+            "PLACE_NOT_CLOSED"
+          ],
+          "words": [
+            "place closed",
+            "location closed",
+            "cannot use place",
+            "closed location"
           ]
         }
       ]

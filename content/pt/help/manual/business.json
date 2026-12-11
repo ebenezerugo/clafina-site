@@ -68,7 +68,7 @@
     },
     {
       "page": "/admin/locations",
-      "purpose": "Suas lojas, depósitos e escritórios.",
+      "purpose": "Suas lojas, depósitos e escritórios, e os que você fechou.",
       "covers": [
         "admin/locations/:locationId"
       ],
@@ -86,9 +86,60 @@
             "local",
             "segundo"
           ]
+        },
+        {
+          "key": "close-a-place",
+          "question": "Fechar um local",
+          "answer": "Fechar interrompe o trabalho novo em um local e mantém o histórico e os relatórios dele. O local sai dos seletores de local e da troca de local, os caixas dele param de vender, as funções exercidas ali não fazem nada até ele reabrir, e ele deixa de contar entre os locais do seu plano. O seu local principal não pode ser fechado. Você precisa do direito de fechar locais, e o motivo que você der fica registrado.",
+          "steps": [
+            {
+              "lead": "Abra Organização › Empresa › Locais",
+              "rest": " e o local, e toque em Fechar este local."
+            },
+            {
+              "lead": "Termine o que o painel lista:",
+              "rest": " estoque ainda mantido ali, transferências, pedidos e reservas abertos, um turno de caixa aberto, um canal que vende só dali. Cada item leva ao lugar onde é resolvido."
+            },
+            {
+              "lead": "Confira o que muda,",
+              "rest": " depois diga por que o local está fechando, em 3 a 500 caracteres, e confirme. Se o seu negócio pede uma segunda etapa nas mudanças de segurança, ela será pedida."
+            }
+          ],
+          "words": [
+            "fechar local",
+            "fechar loja",
+            "fechar depósito",
+            "fechar filial",
+            "desativar local",
+            "aposentar local",
+            "remover local"
+          ]
+        },
+        {
+          "key": "reopen-a-place",
+          "question": "Reabrir um local fechado",
+          "answer": "Organização › Empresa › Locais › Fechados lista os locais que você fechou. Toque em Reabrir, diga o motivo e confirme. As funções exercidas ali voltam a valer, os caixas que o fechamento parou podem vender de novo e o local volta aos canais que deixou. Ele volta a contar entre os locais do seu plano, então é preciso haver espaço no plano.",
+          "words": [
+            "reabrir local",
+            "abrir de novo",
+            "local fechado",
+            "trazer local de volta",
+            "restaurar local"
+          ]
+        },
+        {
+          "key": "closed-place-history",
+          "question": "O que um local fechado mantém",
+          "answer": "Um local fechado mantém tudo o que fez. Os relatórios, o histórico de atividade e os documentos antigos continuam a incluí-lo, marcado como fechado. Recebimentos e reembolsos de faturas já existentes dele ainda podem ser registrados. O trabalho novo ali é recusado. Nada é apagado.",
+          "words": [
+            "histórico de local fechado",
+            "relatórios antigos",
+            "relatórios de local fechado",
+            "histórico do local fechado"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "not-allowed-here",
@@ -113,6 +164,91 @@
             "local errado",
             "permissão de local",
             "não vejo o local"
+          ]
+        },
+        {
+          "key": "cannot-close-place",
+          "symptom": "Fechar este local é recusado",
+          "cause": "Um local só fecha quando nada mais está em andamento ali. O painel lista cada coisa, e cada uma leva ao lugar onde é resolvida.",
+          "steps": [
+            {
+              "lead": "Ainda há estoque:",
+              "rest": " mova-o com uma transferência ou dê baixa com um motivo.",
+              "see": "A linha de estoque sai da lista."
+            },
+            {
+              "lead": "Há uma transferência aberta:",
+              "rest": " receba-a ou cancele-a.",
+              "see": "A transferência sai da lista."
+            },
+            {
+              "lead": "Há um pedido de venda aberto:",
+              "rest": " conclua-o ou cancele-o.",
+              "see": "O pedido sai da lista."
+            },
+            {
+              "lead": "Um pedido de compra ainda entrega ali:",
+              "rest": " receba-o ou cancele-o.",
+              "see": "O pedido sai da lista."
+            },
+            {
+              "lead": "Ainda há uma reserva por vir:",
+              "rest": " conclua-a, mude-a ou cancele-a.",
+              "see": "A reserva sai da lista."
+            },
+            {
+              "lead": "Um caixa tem um turno aberto:",
+              "rest": " conte e feche no caixa.",
+              "see": "O turno sai da lista."
+            },
+            {
+              "lead": "Um canal vende só deste local:",
+              "rest": " acrescente outro local a ele ou pause-o.",
+              "see": "O canal sai da lista."
+            },
+            {
+              "lead": "É o seu local principal:",
+              "rest": " torne outro local o principal antes. O último local aberto nunca fecha.",
+              "see": "Fechar este local é aceito."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSE_BLOCKED",
+            "PLACE_IS_DEFAULT"
+          ],
+          "words": [
+            "não consigo fechar local",
+            "o local não fecha",
+            "local principal",
+            "estoque no local",
+            "turno aberto"
+          ]
+        },
+        {
+          "key": "place-closed-refused",
+          "symptom": "Diz que o local está fechado",
+          "cause": "Um local fechado não aceita trabalho novo: registros novos, movimentos de estoque e vendas que o citam são recusados. A consulta, os relatórios e o histórico de atividade continuam a incluí-lo, e recebimentos e reembolsos de faturas já existentes dele ainda funcionam.",
+          "steps": [
+            {
+              "lead": "Escolha um local aberto",
+              "rest": " na troca de local ou no formulário.",
+              "see": "O registro é salvo."
+            },
+            {
+              "lead": "Ou peça a um administrador que o reabra",
+              "rest": " em Organização › Empresa › Locais › Fechados, se ele deve voltar a funcionar.",
+              "see": "O trabalho novo ali é aceito."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSED",
+            "PLACE_NOT_CLOSED"
+          ],
+          "words": [
+            "local fechado",
+            "o local está fechado",
+            "não consigo usar o local",
+            "filial fechada"
           ]
         }
       ]

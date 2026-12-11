@@ -106,6 +106,23 @@
       ]
     },
     {
+      "code": "ASSISTANT_TOOL_WEB_ONLY",
+      "reference": "AIA-003",
+      "title": "Cela se fait dans l'application web de Clafina, pas ici",
+      "why": "Sur le téléphone, l'Assistant ne peut rien acheter, renouveler ni modifier de ce que vous payez à Clafina. Acheter ou renouveler un domaine, acheter des crédits de l'Assistant, payer Clafina et changer de formule se font tous dans l'application web de Clafina.",
+      "steps": [
+        {
+          "lead": "Ouvrez Clafina sur le web",
+          "rest": " et faites-le là.",
+          "see": "C'est pris en compte."
+        },
+        {
+          "lead": "Continuez avec l'Assistant ici",
+          "rest": " pour tout le reste."
+        }
+      ]
+    },
+    {
       "code": "APPROVAL_NOT_FOUND",
       "reference": "APR-001",
       "title": "Aucune demande d'approbation trouvée",
@@ -1004,6 +1021,76 @@
       "page": "/assets/places"
     },
     {
+      "code": "PLACE_IS_DEFAULT",
+      "reference": "LOC-003",
+      "title": "Votre site principal ne peut pas être fermé",
+      "why": "Chaque entreprise garde un site principal, le dernier site ouvert ne ferme donc jamais.",
+      "steps": [
+        {
+          "lead": "Faites d'un autre site votre site principal,",
+          "rest": " puis fermez celui-ci.",
+          "see": "Fermer ce site est accepté."
+        },
+        {
+          "lead": "Ou laissez-le ouvert.",
+          "rest": " Rien d'autre ne change."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSE_BLOCKED",
+      "reference": "LOC-004",
+      "title": "Terminez ceci d'abord, puis fermez le site",
+      "why": "Quelque chose y est encore en cours : du stock, un transfert ouvert, une commande client, une commande fournisseur ou une réservation, une session de caisse, ou un canal qui ne vend que depuis ce site. Le panneau liste chaque point et renvoie là où il se termine.",
+      "steps": [
+        {
+          "lead": "Ouvrez chaque point de la liste",
+          "rest": " et terminez-le là.",
+          "see": "Il quitte la liste."
+        },
+        {
+          "lead": "Appuyez de nouveau sur Fermer ce site",
+          "rest": " quand la liste est vide.",
+          "see": "Le site ferme."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSED",
+      "reference": "LOC-005",
+      "title": "Ce site est fermé",
+      "why": "Un site fermé n'accepte aucun travail nouveau. Il reste dans les rapports et le journal d'activité, marqué comme fermé.",
+      "steps": [
+        {
+          "lead": "Choisissez un site ouvert",
+          "rest": " dans le changement de site ou dans le formulaire.",
+          "see": "L'enregistrement est sauvegardé."
+        },
+        {
+          "lead": "Demandez à votre administrateur",
+          "rest": " de rouvrir le site s'il doit être utilisé.",
+          "see": "Le travail nouveau y est accepté."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_NOT_CLOSED",
+      "reference": "LOC-006",
+      "title": "Ce site n'est pas fermé",
+      "why": "Seul un site fermé peut être rouvert. Il a peut-être déjà été rouvert.",
+      "steps": [
+        {
+          "lead": "Ouvrez Organisation › Entreprise › Sites › Fermés",
+          "rest": " pour voir quels sites sont fermés.",
+          "see": "Un site ouvert n'est pas dans la liste."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
       "code": "IDEMPOTENCY_KEY_REUSED",
       "reference": "ORG-001",
       "title": "Cette requête a déjà été utilisée",
@@ -1573,6 +1660,108 @@
           "rest": ", ou refusez-la si vous approuvez les changements de rémunération."
         }
       ]
+    },
+    {
+      "code": "ACCESS_NOT_YOURSELF",
+      "reference": "PPL-032",
+      "title": "Vous ne pouvez pas mettre fin ici à votre propre accès",
+      "why": "Mettre fin à l'accès concerne les autres personnes. Votre propre accès se termine en quittant l'organisation.",
+      "steps": [
+        {
+          "lead": "Quittez vous-même l'organisation",
+          "rest": " depuis les paramètres de votre compte, si c'est ce que vous voulez.",
+          "see": "Vous êtes déconnecté de cette entreprise."
+        },
+        {
+          "lead": "Ou demandez à une autre personne",
+          "rest": " qui peut mettre fin à un accès de le faire."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_LAST_OWNER",
+      "reference": "PPL-033",
+      "title": "La personne est le seul propriétaire",
+      "why": "Une entreprise garde toujours au moins un propriétaire, on ne peut donc pas mettre fin à l'accès du seul propriétaire.",
+      "steps": [
+        {
+          "lead": "Nommez d'abord quelqu'un d'autre propriétaire,",
+          "rest": " sur sa page.",
+          "see": "L'entreprise a deux propriétaires."
+        },
+        {
+          "lead": "Mettez ensuite fin à son accès",
+          "rest": " de nouveau.",
+          "see": "Mettre fin à l'accès est accepté."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_END_BLOCKED",
+      "reference": "PPL-034",
+      "title": "Terminez ceci d'abord, puis mettez fin à l'accès",
+      "why": "Une session de caisse est ouverte au nom de la personne. Elle se compte et se clôture à la caisse, par elle ou par un superviseur. Le panneau y renvoie.",
+      "steps": [
+        {
+          "lead": "Comptez et clôturez la session",
+          "rest": " à la caisse.",
+          "see": "La session quitte la liste."
+        },
+        {
+          "lead": "Appuyez de nouveau sur Mettre fin à l'accès",
+          "rest": " une fois la session clôturée.",
+          "see": "Son accès prend fin."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "HAND_TO_NOT_ELIGIBLE",
+      "reference": "PPL-035",
+      "title": "Choisissez qui reprend son travail",
+      "why": "La personne a du travail ouvert, et personne n'a été choisi pour le reprendre, ou la personne choisie ne peut pas le faire. Il doit aller à un membre qui peut se connecter, autre que la personne qui part, et non à quelqu'un qui a fait l'une des demandes d'approbation en attente et la déciderait ensuite. Les tâches de projet demandent une personne avec une fiche de personnel ici.",
+      "steps": [
+        {
+          "lead": "Choisissez quelqu'un d'autre",
+          "rest": " dans Confier son travail à.",
+          "see": "Confirmer est proposé."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_NOT_ENDED",
+      "reference": "PPL-036",
+      "title": "Son accès n'a pas pris fin",
+      "why": "Redonner l'accès ne fonctionne que pour quelqu'un dont l'accès a pris fin ici et qui n'a plus d'accès maintenant.",
+      "steps": [
+        {
+          "lead": "Ouvrez Organisation › Utilisateurs et accès › Utilisateurs › Anciens",
+          "rest": " et vérifiez que la personne y figure.",
+          "see": "Quelqu'un dont l'accès a pris fin y figure."
+        },
+        {
+          "lead": "Si elle a déjà un accès,",
+          "rest": " changez ses rôles sur sa page."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCOUNT_CLOSED",
+      "reference": "PPL-037",
+      "title": "Son compte est fermé",
+      "why": "Son compte est fermé ou bloqué, on ne peut donc pas lui redonner l'accès.",
+      "steps": [
+        {
+          "lead": "Invitez un autre compte",
+          "rest": " si la personne en a un.",
+          "see": "Il apparaît comme invité."
+        }
+      ],
+      "page": "/people/members"
     },
     {
       "code": "FIRST_PRICE_IS_SELLING",
