@@ -1538,6 +1538,76 @@
             "totalmente usado",
             "resgates"
           ]
+        },
+        {
+          "key": "shop-domain-move",
+          "question": "Transferir para o Clafina um domínio que você já tem",
+          "answer": "Abra Canais de venda, abra o canal da loja, depois Domínios, e toque em Transferir um domínio para o Clafina. Digite o domínio e toque em Calcular o preço da transferência: uma transferência custa um ano, que o registro soma ao domínio, então nada do que já foi pago se perde. Depois digite o código de transferência, confira em nome de quem o domínio está registrado, escolha se ele deve apontar para a loja quando chegar, marque a caixa e confirme o total. O dinheiro é cobrado nesse momento. O registro costuma levar até cinco dias; o domínio continua funcionando durante a transferência, e o provedor atual pode enviar um e-mail ao titular para aprová-la. Se a transferência for recusada ou nada acontecer em dez dias, ela é interrompida e o dinheiro volta. Você precisa da permissão para comprar domínios.",
+          "words": [
+            "transferir domínio",
+            "mover domínio",
+            "transferência de entrada",
+            "trazer meu domínio",
+            "domínio de outro provedor",
+            "trocar de registrador",
+            "preço da transferência de domínio"
+          ]
+        },
+        {
+          "key": "shop-domain-transfer-code",
+          "question": "Obter o código de transferência de um domínio",
+          "answer": "O código de transferência (também chamado de código EPP ou de autorização) é uma senha do domínio que prova que você pode transferi-lo. Entre onde o domínio está registrado agora, desbloqueie o domínio e peça o código de transferência dele; a maioria dos provedores o mostra na página do domínio ou o envia por e-mail ao titular. Digite-o exatamente como foi dado. O Clafina o oculta enquanto você digita, o envia uma única vez para iniciar a transferência e não guarda nenhuma cópia que você ou outra pessoa possa ler depois. Um domínio registrado ou transferido nos últimos 60 dias normalmente ainda não pode ser transferido.",
+          "words": [
+            "código de transferência",
+            "código de autorização",
+            "código de autenticação",
+            "código EPP",
+            "desbloquear domínio",
+            "senha do domínio",
+            "chave de transferência"
+          ]
+        },
+        {
+          "key": "shop-domain-point-at-shop",
+          "question": "Manter funcionando um domínio transferido, ou apontá-lo para a loja",
+          "answer": "Antes da transferência, o Clafina lê para onde o domínio aponta hoje: os servidores de nomes e os registros de e-mail e de texto. O domínio chega ainda apontando para lá, então o site e o e-mail dele continuam funcionando. Apontar para minha loja quando chegar fica desativado, a menos que você marque. Marcado, a loja passa a responder no domínio assim que ele chega, e os registros de e-mail (MX) e de texto (TXT), incluindo o DMARC, são copiados para que o e-mail continue chegando. Deixando desmarcado, nada muda; abra o domínio depois e toque em Usar nesta loja quando estiver pronto. Um registro não pode ser copiado: o DKIM, que assina o seu e-mail enviado. Se você o usa, adicione-o de novo nas configurações do seu provedor de e-mail depois de apontar o domínio para a loja.",
+          "words": [
+            "apontar domínio para a loja",
+            "usar nesta loja",
+            "manter o e-mail funcionando",
+            "registros MX",
+            "DKIM",
+            "DMARC",
+            "e-mail parou depois da transferência",
+            "site no meu domínio"
+          ]
+        },
+        {
+          "key": "shop-domain-nameservers",
+          "question": "Alterar os servidores de nomes de um domínio",
+          "answer": "Os servidores de nomes decidem quem responde pelo domínio na internet. Abra Canais de venda, o canal da loja, depois Domínios, abra o domínio e escolha Alterar servidores de nomes. Informe de dois a cinco, como ns1.example.net, e salve. Os registros da loja ficam nos servidores de nomes do Clafina, então, se você apontar o domínio para outro lugar, adicione lá os registros que o Clafina mostra para cada endereço. Uma alteração pode levar até um dia para chegar a todos. Funciona para um domínio comprado no Clafina ou transferido para o Clafina, e exige a permissão para gerenciar domínios.",
+          "words": [
+            "servidores de nomes",
+            "nameservers",
+            "servidores DNS",
+            "alterar DNS",
+            "registros NS",
+            "apontar domínio para outro lugar"
+          ]
+        },
+        {
+          "key": "shop-domain-contact",
+          "question": "Alterar em nome de quem um domínio está registrado",
+          "answer": "Abra Canais de venda, o canal da loja, depois Domínios, abra o domínio e escolha Alterar dados de contato. O Clafina lê os dados que o registro mantém; corrija-os e salve. Alterar o nome, a organização ou o e-mail do titular pode fazer o registro bloquear o domínio por 60 dias contra a transferência para outro provedor, então faça a alteração depois de qualquer transferência que você tenha planejado. São dados pessoais: só quem tem permissão para gerenciar domínios pode vê-los ou alterá-los.",
+          "words": [
+            "contato do domínio",
+            "titular",
+            "dono do domínio",
+            "dados whois",
+            "alterar dono do domínio",
+            "bloqueio de 60 dias",
+            "bloqueio de transferência"
+          ]
         }
       ],
       "troubles": [
@@ -1723,9 +1793,38 @@
               "see": "Pedir envia e mostra o número do pedido."
             }
           ]
+        },
+        {
+          "key": "shop-domain-move-stopped",
+          "symptom": "A transferência do meu domínio parou",
+          "cause": "O provedor atual recusou a transferência, geralmente porque o código de transferência estava errado ou o domínio ainda estava bloqueado lá, ou então nada aconteceu em dez dias. O dinheiro da transferência é devolvido.",
+          "steps": [
+            {
+              "lead": "Entre onde o domínio está registrado agora",
+              "rest": "e confira se o domínio está desbloqueado e fora dos primeiros 60 dias.",
+              "see": "O domínio aparece como desbloqueado, ou o provedor diz quando ele pode ser transferido."
+            },
+            {
+              "lead": "Peça um novo código de transferência",
+              "rest": "e aprove a transferência se o provedor enviar um e-mail ao titular.",
+              "see": "Um código novo."
+            },
+            {
+              "lead": "Toque de novo em Transferir um domínio para o Clafina",
+              "rest": "e digite o código novo.",
+              "see": "A transferência mostra O registro está transferindo, e depois o domínio chega."
+            }
+          ],
+          "words": [
+            "falha na transferência de domínio",
+            "transferência recusada",
+            "código de transferência errado",
+            "domínio bloqueado",
+            "transferência devolvida"
+          ]
         }
       ],
-      "lastChecked": "2026-12-04"
+      "lastChecked": "2026-12-10"
     },
     {
       "page": "/pricing",
