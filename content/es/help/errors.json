@@ -106,6 +106,23 @@
       ]
     },
     {
+      "code": "ASSISTANT_TOOL_WEB_ONLY",
+      "reference": "AIA-003",
+      "title": "Esto se hace en la aplicación web de Clafina, no aquí",
+      "why": "En el teléfono, el Asistente no puede comprar, renovar ni cambiar nada que usted pague a Clafina. Comprar o renovar un dominio, comprar créditos del Asistente, pagar a Clafina y cambiar el plan se hacen todos en la aplicación web de Clafina.",
+      "steps": [
+        {
+          "lead": "Abra Clafina en la web",
+          "rest": " y hágalo allí.",
+          "see": "Se realiza."
+        },
+        {
+          "lead": "Siga con el Asistente aquí",
+          "rest": " para todo lo demás."
+        }
+      ]
+    },
+    {
       "code": "APPROVAL_NOT_FOUND",
       "reference": "APR-001",
       "title": "No se encontró ninguna solicitud de aprobación",
@@ -1004,6 +1021,76 @@
       "page": "/assets/places"
     },
     {
+      "code": "PLACE_IS_DEFAULT",
+      "reference": "LOC-003",
+      "title": "Su ubicación principal no se puede cerrar",
+      "why": "Todo negocio conserva una ubicación principal, así que la última ubicación abierta nunca se cierra.",
+      "steps": [
+        {
+          "lead": "Haga principal a otra ubicación,",
+          "rest": " y cierre después esta.",
+          "see": "Cerrar esta ubicación se acepta."
+        },
+        {
+          "lead": "O déjela abierta.",
+          "rest": " Nada más cambia."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSE_BLOCKED",
+      "reference": "LOC-004",
+      "title": "Termine esto primero y cierre después la ubicación",
+      "why": "Aún hay algo en curso allí: existencias, una transferencia abierta, un pedido de venta, un pedido de compra o una reserva, un turno de caja, o un canal que solo vende desde allí. El panel enumera cada uno y enlaza con donde se termina.",
+      "steps": [
+        {
+          "lead": "Abra cada elemento de la lista",
+          "rest": " y termínelo allí.",
+          "see": "Sale de la lista."
+        },
+        {
+          "lead": "Pulse de nuevo Cerrar esta ubicación",
+          "rest": " cuando la lista esté vacía.",
+          "see": "La ubicación se cierra."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSED",
+      "reference": "LOC-005",
+      "title": "Esa ubicación está cerrada",
+      "why": "Una ubicación cerrada no admite trabajo nuevo. Sigue en los informes y en el registro de actividad, marcada como cerrada.",
+      "steps": [
+        {
+          "lead": "Elija una ubicación abierta",
+          "rest": " en el cambio de ubicación o en el formulario.",
+          "see": "El registro se guarda."
+        },
+        {
+          "lead": "Pida a su administrador",
+          "rest": " que reabra la ubicación si debe usarse.",
+          "see": "El trabajo nuevo allí se acepta."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_NOT_CLOSED",
+      "reference": "LOC-006",
+      "title": "Esa ubicación no está cerrada",
+      "why": "Solo se puede reabrir una ubicación cerrada. Puede que ya se haya reabierto.",
+      "steps": [
+        {
+          "lead": "Abra Organización › Empresa › Ubicaciones › Cerradas",
+          "rest": " para ver qué ubicaciones están cerradas.",
+          "see": "Una ubicación abierta no está en la lista."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
       "code": "IDEMPOTENCY_KEY_REUSED",
       "reference": "ORG-001",
       "title": "Esta solicitud ya se usó",
@@ -1573,6 +1660,108 @@
           "rest": ", o recházela si usted aprueba cambios de pago."
         }
       ]
+    },
+    {
+      "code": "ACCESS_NOT_YOURSELF",
+      "reference": "PPL-032",
+      "title": "No puede terminar aquí su propio acceso",
+      "why": "Terminar acceso es para otras personas. Su propio acceso se termina saliendo de la organización.",
+      "steps": [
+        {
+          "lead": "Salga usted de la organización",
+          "rest": " desde los ajustes de su cuenta, si eso es lo que quiere.",
+          "see": "Se cierra su sesión en este negocio."
+        },
+        {
+          "lead": "O pida a otra persona",
+          "rest": " que pueda terminar accesos que lo haga."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_LAST_OWNER",
+      "reference": "PPL-033",
+      "title": "La persona es el único propietario",
+      "why": "Un negocio siempre conserva al menos un propietario, así que no se puede terminar el acceso del único propietario.",
+      "steps": [
+        {
+          "lead": "Haga primero propietaria a otra persona,",
+          "rest": " en su página.",
+          "see": "El negocio tiene dos propietarios."
+        },
+        {
+          "lead": "Después termine su acceso",
+          "rest": " de nuevo.",
+          "see": "Terminar acceso se acepta."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_END_BLOCKED",
+      "reference": "PPL-034",
+      "title": "Termine esto primero y termine después el acceso",
+      "why": "Hay un turno de caja abierto a nombre de la persona. Se cuenta y se cierra en la caja, por ella o por un supervisor. El panel enlaza con él.",
+      "steps": [
+        {
+          "lead": "Cuente y cierre el turno",
+          "rest": " en la caja.",
+          "see": "El turno sale de la lista."
+        },
+        {
+          "lead": "Pulse de nuevo Terminar acceso",
+          "rest": " cuando el turno esté cerrado.",
+          "see": "Su acceso termina."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "HAND_TO_NOT_ELIGIBLE",
+      "reference": "PPL-035",
+      "title": "Elija quién se encarga de su trabajo",
+      "why": "La persona tiene trabajo abierto y no se eligió a nadie que lo reciba, o la persona elegida no puede recibirlo. Debe ir a un miembro que pueda iniciar sesión, distinto de quien se va, y no a alguien que presentó una de las aprobaciones en espera y luego la decidiría. Las tareas de proyecto necesitan una persona con ficha de personal aquí.",
+      "steps": [
+        {
+          "lead": "Elija a otra persona",
+          "rest": " en Traspasar su trabajo a.",
+          "see": "Se ofrece Confirmar."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_NOT_ENDED",
+      "reference": "PPL-036",
+      "title": "Su acceso no se ha terminado",
+      "why": "Dar acceso otra vez solo funciona con alguien cuyo acceso se terminó aquí y que ahora no tiene acceso.",
+      "steps": [
+        {
+          "lead": "Abra Usuarios y accesos › Usuarios › Anteriores",
+          "rest": " y compruebe que la persona aparece.",
+          "see": "A quien se le terminó el acceso aparece allí."
+        },
+        {
+          "lead": "Si ya tiene acceso,",
+          "rest": " cambie sus roles en su página."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCOUNT_CLOSED",
+      "reference": "PPL-037",
+      "title": "Su cuenta está cerrada",
+      "why": "Su cuenta está cerrada o bloqueada, así que no se le puede dar acceso otra vez.",
+      "steps": [
+        {
+          "lead": "Invite a otra cuenta",
+          "rest": " si la persona tiene una.",
+          "see": "Aparece como invitada."
+        }
+      ],
+      "page": "/people/members"
     },
     {
       "code": "FIRST_PRICE_IS_SELLING",

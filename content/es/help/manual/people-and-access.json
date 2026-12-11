@@ -7,7 +7,7 @@
   "pages": [
     {
       "page": "/people/members",
-      "purpose": "Quién puede iniciar sesión, qué puede hacer y a quién se ha invitado.",
+      "purpose": "Quién puede iniciar sesión, qué puede hacer, quién ha sido invitado y quién se ha ido.",
       "questions": [
         {
           "key": "invite-colleague",
@@ -21,9 +21,80 @@
             "miembro",
             "acceso"
           ]
+        },
+        {
+          "key": "end-someones-access",
+          "question": "Terminar el acceso de alguien al negocio",
+          "answer": "Terminar acceso saca a una persona de este negocio y cierra su sesión en todos los dispositivos a la vez. Termina solo su inicio de sesión: su empleo, su pago y sus permisos siguen como están, y todo lo que hizo queda registrado a su nombre. Sus otros negocios no se tocan. También terminan aquí sus claves de API, su PIN de caja y sus dispositivos aprobados. Necesita el derecho a terminar accesos. Solo un propietario puede terminar el acceso de un propietario, y nunca el del último. Su propio acceso se termina saliendo usted mismo de la organización, desde los ajustes de su cuenta.",
+          "steps": [
+            {
+              "lead": "Abra Usuarios y accesos › Usuarios",
+              "rest": " y pulse Terminar acceso en la fila de la persona."
+            },
+            {
+              "lead": "Lea lo que muestra el panel:",
+              "rest": " qué terminar primero, qué se traspasa, qué termina y cuántas personas tendrá después."
+            },
+            {
+              "lead": "Elija quién se encarga de su trabajo",
+              "rest": " si tiene alguno, e indique por qué termina su acceso, en 3 a 500 caracteres."
+            },
+            {
+              "lead": "Confirme.",
+              "rest": " Si su negocio pide un segundo paso en los cambios de seguridad, se lo pedirán."
+            }
+          ],
+          "words": [
+            "terminar acceso",
+            "quitar usuario",
+            "quitar persona",
+            "cerrar sesión en todas partes",
+            "baja",
+            "exempleado",
+            "revocar acceso",
+            "bloquear"
+          ]
+        },
+        {
+          "key": "give-access-again",
+          "question": "Dar acceso otra vez a alguien",
+          "answer": "Usuarios y accesos › Usuarios › Anteriores muestra a todos cuyo acceso terminó, con quién lo terminó, cuándo y por qué. Dar acceso otra vez devuelve cada rol en su ubicación, salvo que la ubicación esté cerrada o el rol desactivado; los que no pueden volver se enumeran. La persona inicia sesión con su propia contraseña, sin nueva invitación. Las claves de API que creó siguen revocadas, así que haga otras nuevas. Una entrada de cajero vuelve sin su PIN, y un responsable define uno nuevo. El trabajo traspasado a otra persona se queda con ella. Vuelve a contar entre las personas de su plan, así que debe haber espacio en el plan.",
+          "steps": [
+            {
+              "lead": "Abra Usuarios y accesos › Usuarios",
+              "rest": " y elija Anteriores."
+            },
+            {
+              "lead": "Pulse Dar acceso otra vez",
+              "rest": " en su fila, indique el motivo y confirme."
+            }
+          ],
+          "words": [
+            "dar acceso otra vez",
+            "restaurar acceso",
+            "recuperar",
+            "recontratar",
+            "anteriores",
+            "acceso terminado",
+            "reactivar"
+          ]
+        },
+        {
+          "key": "what-happens-to-their-work",
+          "question": "Qué pasa con lo que alguien hizo y con lo que tenía a su cargo",
+          "answer": "Todo lo que hizo o firmó conserva su nombre: pedidos, facturas, líneas de asiento y el registro de actividad. Las solicitudes que presentó siguen abiertas y muestran su nombre con el acceso terminado. El trabajo abierto que espera en ella pasa a la persona que elija: pasos de aprobación, políticas de aprobación que la nombran, tareas abiertas, oportunidades, negocios y los clientes que gestiona. Quien lo reciba debe ser un miembro que pueda iniciar sesión, y no alguien que presentó una aprobación que luego decidiría. Su ficha de personal, su pago y sus permisos no cambian.",
+          "words": [
+            "traspasar trabajo",
+            "reasignar",
+            "sus aprobaciones",
+            "sus tareas",
+            "salida",
+            "quién se encarga de su trabajo",
+            "el historial se conserva"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "covers": [
         "people/person/:userId"
       ],
@@ -67,20 +138,117 @@
           ]
         },
         {
-          "key": "person-vanished",
-          "symptom": "Quité un rol y la persona desapareció de la lista",
-          "cause": "Quitar el último rol de una persona la saca de la organización. Su cuenta permanece.",
+          "key": "cannot-end-access",
+          "symptom": "Terminar acceso se rechaza",
+          "cause": "Terminar el acceso se rechaza cuando la persona es usted, cuando el negocio se quedaría sin propietario, cuando la persona es propietaria y usted no, cuando hay un turno de caja abierto a su nombre o cuando tiene trabajo abierto y no se eligió a nadie que lo reciba. El panel muestra lo que lo impide antes de confirmar.",
           "steps": [
             {
-              "lead": "Invítela otra vez",
-              "rest": "con el rol que debe tener.",
+              "lead": "Usted mismo:",
+              "rest": " salga usted de la organización desde los ajustes de su cuenta. Terminar acceso es para otras personas.",
+              "see": "Sale y se cierra su sesión en este negocio."
+            },
+            {
+              "lead": "El único propietario:",
+              "rest": " haga primero propietaria a otra persona, para que el negocio siempre tenga uno.",
+              "see": "Terminar acceso se acepta."
+            },
+            {
+              "lead": "El acceso de un propietario:",
+              "rest": " pida a otro propietario que lo termine.",
+              "see": "Su acceso termina."
+            },
+            {
+              "lead": "Hay un turno de caja abierto:",
+              "rest": " la persona o un supervisor lo cuenta y lo cierra en la caja, y vuelva a intentarlo. El enlace del panel lleva al turno.",
+              "see": "El panel ya no lo enumera."
+            },
+            {
+              "lead": "Hay trabajo que traspasar:",
+              "rest": " elija quién lo recibe en Traspasar su trabajo a. Debe ser un miembro que pueda iniciar sesión, y no alguien que presentó una de las aprobaciones.",
+              "see": "Se ofrece Confirmar."
+            }
+          ],
+          "codes": [
+            "ACCESS_NOT_YOURSELF",
+            "ACCESS_LAST_OWNER",
+            "ACCESS_END_BLOCKED",
+            "HAND_TO_NOT_ELIGIBLE"
+          ],
+          "words": [
+            "no puedo terminar acceso",
+            "no puedo quitar usuario",
+            "único propietario",
+            "turno abierto",
+            "traspasar",
+            "terminar acceso rechazado"
+          ]
+        },
+        {
+          "key": "cannot-give-access-again",
+          "symptom": "Dar acceso otra vez se rechaza",
+          "cause": "Necesita espacio en el plan para una persona más, una cuenta que siga abierta y que al menos uno de los roles que tenía pueda volver. Además, a la persona se le debe haber terminado el acceso, y no tener ya acceso.",
+          "steps": [
+            {
+              "lead": "El plan está lleno:",
+              "rest": " termine primero el acceso de otra persona o cierre una ubicación. Para tener más espacio, los cambios de plan se hacen en Clafina en la web.",
+              "see": "Añadir vuelve a funcionar cuando el negocio cabe."
+            },
+            {
+              "lead": "Sus ubicaciones están cerradas o sus roles desactivados:",
+              "rest": " reabra la ubicación o active el rol, o invítela con el acceso que necesita ahora.",
+              "see": "El rol vuelve en su ubicación."
+            },
+            {
+              "lead": "Su cuenta está cerrada:",
+              "rest": " no se le puede dar acceso otra vez. Invite a otra cuenta si la persona tiene una.",
+              "see": "La cuenta nueva aparece como invitada."
+            },
+            {
+              "lead": "Ya tiene acceso:",
+              "rest": " cambie sus roles en su página.",
+              "see": "Se muestran sus roles."
+            }
+          ],
+          "codes": [
+            "PLAN_LIMIT_REACHED",
+            "ACCOUNT_CLOSED",
+            "ACCESS_NOT_ENDED"
+          ],
+          "words": [
+            "no puedo restaurar acceso",
+            "no puedo recuperar",
+            "plan lleno",
+            "cuenta cerrada",
+            "acceso no terminado"
+          ]
+        },
+        {
+          "key": "person-vanished",
+          "symptom": "Quité un rol y la persona desapareció de la lista",
+          "cause": "Quitar el último rol de una persona la saca de la organización, igual que terminar su acceso, pero no queda registro y nadie recibe su trabajo. Su cuenta permanece, y lo que hizo conserva su nombre.",
+          "steps": [
+            {
+              "lead": "Mire en Anteriores",
+              "rest": " en Usuarios y accesos › Usuarios.",
+              "see": "A quien se le terminó el acceso con Terminar acceso aparece allí, con quién lo terminó, cuándo y por qué."
+            },
+            {
+              "lead": "Pulse Dar acceso otra vez",
+              "rest": " allí para recuperarla con los mismos roles.",
+              "see": "Vuelve a ser miembro."
+            },
+            {
+              "lead": "O invítela de nuevo",
+              "rest": " con el rol que debe tener.",
               "see": "Aparece como invitada hasta que acepte."
             }
           ],
           "words": [
-            "usuario eliminado",
-            "el usuario desapareció",
-            "quitar acceso"
+            "usuario quitado",
+            "usuario desapareció",
+            "quitar acceso",
+            "anteriores",
+            "acceso terminado"
           ]
         }
       ]

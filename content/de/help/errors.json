@@ -106,6 +106,23 @@
       ]
     },
     {
+      "code": "ASSISTANT_TOOL_WEB_ONLY",
+      "reference": "AIA-003",
+      "title": "Das geschieht in der Clafina-Web-App, nicht hier",
+      "why": "Auf dem Telefon kann der Assistent nichts kaufen, verlängern oder ändern, wofür Sie Clafina bezahlen. Eine Domain zu kaufen oder zu verlängern, Assistent-Guthaben zu kaufen, Clafina zu bezahlen und den Tarif zu ändern geschieht alles in der Clafina-Web-App.",
+      "steps": [
+        {
+          "lead": "Öffnen Sie Clafina im Web",
+          "rest": " und erledigen Sie es dort.",
+          "see": "Es wird ausgeführt."
+        },
+        {
+          "lead": "Machen Sie hier mit dem Assistenten weiter",
+          "rest": " bei allem anderen."
+        }
+      ]
+    },
+    {
       "code": "APPROVAL_NOT_FOUND",
       "reference": "APR-001",
       "title": "Keine Freigabeanfrage gefunden",
@@ -1004,6 +1021,76 @@
       "page": "/assets/places"
     },
     {
+      "code": "PLACE_IS_DEFAULT",
+      "reference": "LOC-003",
+      "title": "Ihr Hauptstandort kann nicht geschlossen werden",
+      "why": "Jedes Unternehmen behält einen Hauptstandort, der letzte offene Standort schließt also nie.",
+      "steps": [
+        {
+          "lead": "Machen Sie einen anderen Standort zum Hauptstandort,",
+          "rest": " schließen Sie dann diesen.",
+          "see": "„Standort schließen“ wird angenommen."
+        },
+        {
+          "lead": "Oder lassen Sie ihn offen.",
+          "rest": " Sonst ändert sich nichts."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSE_BLOCKED",
+      "reference": "LOC-004",
+      "title": "Erledigen Sie zuerst dies, schließen Sie dann den Standort",
+      "why": "Dort läuft noch etwas: Bestand, eine offene Umlagerung, ein Verkaufsauftrag, eine Bestellung oder eine Buchung, eine Kassenschicht oder ein Kanal, der nur von dort verkauft. Die Seitenleiste listet jeden Punkt auf und führt dorthin, wo er erledigt wird.",
+      "steps": [
+        {
+          "lead": "Öffnen Sie jeden Punkt in der Liste",
+          "rest": " und erledigen Sie ihn dort.",
+          "see": "Er verschwindet aus der Liste."
+        },
+        {
+          "lead": "Klicken Sie erneut auf „Standort schließen“,",
+          "rest": " sobald die Liste leer ist.",
+          "see": "Der Standort wird geschlossen."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_CLOSED",
+      "reference": "LOC-005",
+      "title": "Dieser Standort ist geschlossen",
+      "why": "Ein geschlossener Standort nimmt keine neue Arbeit an. Er bleibt in Berichten und im Aktivitätsverlauf, als geschlossen gekennzeichnet.",
+      "steps": [
+        {
+          "lead": "Wählen Sie einen offenen Standort",
+          "rest": " im Standortwechsel oder im Formular.",
+          "see": "Der Datensatz wird gespeichert."
+        },
+        {
+          "lead": "Bitten Sie Ihren Administrator,",
+          "rest": " den Standort wieder zu öffnen, falls er genutzt werden soll.",
+          "see": "Neue Arbeit dort wird angenommen."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
+      "code": "PLACE_NOT_CLOSED",
+      "reference": "LOC-006",
+      "title": "Dieser Standort ist nicht geschlossen",
+      "why": "Nur ein geschlossener Standort kann wieder geöffnet werden. Er wurde möglicherweise schon wieder geöffnet.",
+      "steps": [
+        {
+          "lead": "Öffnen Sie Organisation › Unternehmen › Standorte › „Geschlossen“,",
+          "rest": " um zu sehen, welche Standorte geschlossen sind.",
+          "see": "Ein offener Standort steht nicht in der Liste."
+        }
+      ],
+      "page": "/admin/locations"
+    },
+    {
       "code": "IDEMPOTENCY_KEY_REUSED",
       "reference": "ORG-001",
       "title": "Diese Anfrage wurde bereits verwendet",
@@ -1573,6 +1660,108 @@
           "rest": ", oder lehnen Sie ihn ab, wenn Sie Gehaltsänderungen freigeben."
         }
       ]
+    },
+    {
+      "code": "ACCESS_NOT_YOURSELF",
+      "reference": "PPL-032",
+      "title": "Sie können Ihren eigenen Zugriff hier nicht beenden",
+      "why": "„Zugriff beenden“ ist für andere Personen. Ihren eigenen Zugriff beenden Sie, indem Sie die Organisation verlassen.",
+      "steps": [
+        {
+          "lead": "Verlassen Sie die Organisation selbst,",
+          "rest": " in Ihren Kontoeinstellungen, wenn Sie das möchten.",
+          "see": "Sie sind in diesem Unternehmen abgemeldet."
+        },
+        {
+          "lead": "Oder bitten Sie eine andere Person,",
+          "rest": " die Zugriff beenden darf, es zu tun."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_LAST_OWNER",
+      "reference": "PPL-033",
+      "title": "Die Person ist der einzige Inhaber",
+      "why": "Ein Unternehmen behält immer mindestens einen Inhaber, der Zugriff des einzigen Inhabers kann also nicht beendet werden.",
+      "steps": [
+        {
+          "lead": "Machen Sie zuerst jemand anderen zum Inhaber,",
+          "rest": " auf seiner Seite.",
+          "see": "Das Unternehmen hat zwei Inhaber."
+        },
+        {
+          "lead": "Beenden Sie dann ihren Zugriff",
+          "rest": " erneut.",
+          "see": "„Zugriff beenden“ wird angenommen."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_END_BLOCKED",
+      "reference": "PPL-034",
+      "title": "Erledigen Sie zuerst dies, beenden Sie dann den Zugriff",
+      "why": "Auf den Namen der Person ist eine Kassenschicht offen. Sie wird an der Kasse gezählt und geschlossen, von der Person oder einem Vorgesetzten. Die Seitenleiste verweist darauf.",
+      "steps": [
+        {
+          "lead": "Zählen und schließen Sie die Schicht",
+          "rest": " an der Kasse.",
+          "see": "Die Schicht verschwindet aus der Liste."
+        },
+        {
+          "lead": "Klicken Sie erneut auf „Zugriff beenden“,",
+          "rest": " sobald die Schicht geschlossen ist.",
+          "see": "Der Zugriff endet."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "HAND_TO_NOT_ELIGIBLE",
+      "reference": "PPL-035",
+      "title": "Wählen Sie, wer ihre Arbeit übernimmt",
+      "why": "Die Person hat offene Arbeit, und niemand wurde zur Übernahme gewählt, oder die gewählte Person kann sie nicht übernehmen. Sie muss an ein Mitglied gehen, das sich anmelden kann, nicht an die ausscheidende Person und nicht an jemanden, der eine der wartenden Genehmigungen gestellt hat und dann selbst darüber entscheiden würde. Projektaufgaben brauchen eine Person mit einem Mitarbeitereintrag hier.",
+      "steps": [
+        {
+          "lead": "Wählen Sie jemand anderen",
+          "rest": " unter „Arbeit übergeben an“.",
+          "see": "„Bestätigen“ ist möglich."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCESS_NOT_ENDED",
+      "reference": "PPL-036",
+      "title": "Der Zugriff der Person wurde nicht beendet",
+      "why": "„Zugriff erneut gewähren“ funktioniert nur bei jemandem, dessen Zugriff hier beendet wurde und der jetzt keinen Zugriff hat.",
+      "steps": [
+        {
+          "lead": "Öffnen Sie Benutzer und Zugriff › Benutzer › „Ehemalige“",
+          "rest": " und prüfen Sie, ob die Person aufgeführt ist.",
+          "see": "Wessen Zugriff beendet wurde, steht dort."
+        },
+        {
+          "lead": "Hat die Person schon Zugriff,",
+          "rest": " ändern Sie ihre Rollen auf ihrer Seite."
+        }
+      ],
+      "page": "/people/members"
+    },
+    {
+      "code": "ACCOUNT_CLOSED",
+      "reference": "PPL-037",
+      "title": "Das Konto der Person ist geschlossen",
+      "why": "Das Konto ist geschlossen oder gesperrt, ihm kann also kein Zugriff mehr gewährt werden.",
+      "steps": [
+        {
+          "lead": "Laden Sie ein anderes Konto ein,",
+          "rest": " falls die Person eines hat.",
+          "see": "Es erscheint als eingeladen."
+        }
+      ],
+      "page": "/people/members"
     },
     {
       "code": "FIRST_PRICE_IS_SELLING",

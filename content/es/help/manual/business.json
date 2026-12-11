@@ -68,7 +68,7 @@
     },
     {
       "page": "/admin/locations",
-      "purpose": "Sus tiendas, almacenes y oficinas.",
+      "purpose": "Sus tiendas, almacenes y oficinas, y las que ha cerrado.",
       "covers": [
         "admin/locations/:locationId"
       ],
@@ -86,9 +86,60 @@
             "lugar",
             "segunda"
           ]
+        },
+        {
+          "key": "close-a-place",
+          "question": "Cerrar una ubicación",
+          "answer": "Cerrar detiene el trabajo nuevo en una ubicación y conserva su historial y sus informes. La ubicación sale de los selectores y del cambio de ubicación, sus cajas dejan de vender, los roles que se tienen allí no hacen nada hasta que reabra, y deja de contar entre las ubicaciones de su plan. Su ubicación principal no se puede cerrar. Necesita el derecho a cerrar ubicaciones, y el motivo que indique queda registrado.",
+          "steps": [
+            {
+              "lead": "Abra Organización › Empresa › Ubicaciones",
+              "rest": " y la ubicación, y pulse Cerrar esta ubicación."
+            },
+            {
+              "lead": "Termine lo que enumera el panel:",
+              "rest": " existencias que aún hay allí, transferencias, pedidos y reservas abiertos, un turno de caja abierto, un canal que solo vende desde allí. Cada elemento enlaza con donde se termina."
+            },
+            {
+              "lead": "Revise qué cambia,",
+              "rest": " indique después por qué se cierra la ubicación, en 3 a 500 caracteres, y confirme. Si su negocio pide un segundo paso en los cambios de seguridad, se lo pedirán."
+            }
+          ],
+          "words": [
+            "cerrar ubicación",
+            "cerrar tienda",
+            "cerrar almacén",
+            "cerrar sucursal",
+            "dar de baja ubicación",
+            "retirar ubicación",
+            "quitar ubicación"
+          ]
+        },
+        {
+          "key": "reopen-a-place",
+          "question": "Reabrir una ubicación cerrada",
+          "answer": "Organización › Empresa › Ubicaciones › Cerradas enumera las ubicaciones que ha cerrado. Pulse Reabrir, indique el motivo y confirme. Los roles que se tienen allí vuelven a funcionar, las cajas que detuvo el cierre pueden vender otra vez y la ubicación vuelve a los canales que dejó. Vuelve a contar entre las ubicaciones de su plan, así que debe haber espacio en el plan.",
+          "words": [
+            "reabrir ubicación",
+            "abrir de nuevo",
+            "ubicación cerrada",
+            "recuperar ubicación",
+            "restaurar ubicación"
+          ]
+        },
+        {
+          "key": "closed-place-history",
+          "question": "Qué conserva una ubicación cerrada",
+          "answer": "Una ubicación cerrada conserva todo lo que hizo. Los informes, el registro de actividad y los documentos anteriores la siguen incluyendo, marcada como cerrada. Los cobros y reembolsos de sus facturas existentes se pueden seguir registrando. El trabajo nuevo allí se rechaza. No se borra nada.",
+          "words": [
+            "historial de ubicación cerrada",
+            "informes antiguos",
+            "informes de ubicación cerrada",
+            "historia de una ubicación cerrada"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "not-allowed-here",
@@ -113,6 +164,91 @@
             "ubicación equivocada",
             "permiso de ubicación",
             "no veo la ubicación"
+          ]
+        },
+        {
+          "key": "cannot-close-place",
+          "symptom": "Cerrar esta ubicación se rechaza",
+          "cause": "Una ubicación solo se cierra cuando ya no hay nada en curso allí. El panel enumera cada cosa, y cada una enlaza con donde se termina.",
+          "steps": [
+            {
+              "lead": "Aún hay existencias:",
+              "rest": " muévalas con una transferencia o deles de baja con un motivo.",
+              "see": "La línea de existencias sale de la lista."
+            },
+            {
+              "lead": "Hay una transferencia abierta:",
+              "rest": " recíbala o cancélela.",
+              "see": "La transferencia sale de la lista."
+            },
+            {
+              "lead": "Hay un pedido de venta abierto:",
+              "rest": " termínelo o cancélelo.",
+              "see": "El pedido sale de la lista."
+            },
+            {
+              "lead": "Un pedido de compra aún se entrega allí:",
+              "rest": " recíbalo o cancélelo.",
+              "see": "El pedido sale de la lista."
+            },
+            {
+              "lead": "Queda una reserva por venir:",
+              "rest": " termínela, muévala o cancélela.",
+              "see": "La reserva sale de la lista."
+            },
+            {
+              "lead": "Una caja tiene un turno abierto:",
+              "rest": " cuéntelo y ciérrelo en la caja.",
+              "see": "El turno sale de la lista."
+            },
+            {
+              "lead": "Un canal vende solo desde esta ubicación:",
+              "rest": " añádale otra ubicación o páuselo.",
+              "see": "El canal sale de la lista."
+            },
+            {
+              "lead": "Es su ubicación principal:",
+              "rest": " haga primero principal a otra ubicación. La última ubicación abierta nunca se cierra.",
+              "see": "Cerrar esta ubicación se acepta."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSE_BLOCKED",
+            "PLACE_IS_DEFAULT"
+          ],
+          "words": [
+            "no puedo cerrar ubicación",
+            "no se cierra la ubicación",
+            "ubicación principal",
+            "existencias en la ubicación",
+            "turno abierto"
+          ]
+        },
+        {
+          "key": "place-closed-refused",
+          "symptom": "Dice que la ubicación está cerrada",
+          "cause": "Una ubicación cerrada no admite trabajo nuevo: los registros, movimientos de existencias y ventas nuevos que la nombran se rechazan. La consulta, los informes y el registro de actividad la siguen incluyendo, y los cobros y reembolsos de sus facturas existentes siguen funcionando.",
+          "steps": [
+            {
+              "lead": "Elija una ubicación abierta",
+              "rest": " en el cambio de ubicación o en el formulario.",
+              "see": "El registro se guarda."
+            },
+            {
+              "lead": "O pida a un administrador que la reabra",
+              "rest": " en Organización › Empresa › Ubicaciones › Cerradas, si debe volver a funcionar.",
+              "see": "El trabajo nuevo allí se acepta."
+            }
+          ],
+          "codes": [
+            "PLACE_CLOSED",
+            "PLACE_NOT_CLOSED"
+          ],
+          "words": [
+            "ubicación cerrada",
+            "ubicación está cerrada",
+            "no puedo usar ubicación",
+            "sucursal cerrada"
           ]
         }
       ]

@@ -7,7 +7,7 @@
   "pages": [
     {
       "page": "/people/members",
-      "purpose": "Quem pode entrar, o que pode fazer e quem foi convidado.",
+      "purpose": "Quem pode entrar, o que pode fazer, quem foi convidado e quem saiu.",
       "questions": [
         {
           "key": "invite-colleague",
@@ -21,9 +21,80 @@
             "membro",
             "acesso"
           ]
+        },
+        {
+          "key": "end-someones-access",
+          "question": "Encerrar o acesso de alguém ao negócio",
+          "answer": "Encerrar acesso tira uma pessoa deste negócio e a desconecta de todos os aparelhos ao mesmo tempo. Isso encerra só o login dela: o vínculo de trabalho, o pagamento e as folgas continuam como estão, e tudo o que ela fez fica registrado em nome dela. Os outros negócios dela não são afetados. As chaves de API, o PIN do caixa e os aparelhos aprovados dela aqui também terminam. Você precisa do direito de encerrar acessos. Só um proprietário pode encerrar o acesso de um proprietário, e nunca o do último. O seu próprio acesso é encerrado saindo você mesmo da organização, nas configurações da sua conta.",
+          "steps": [
+            {
+              "lead": "Abra Usuários e acessos › Pessoas",
+              "rest": " e toque em Encerrar acesso na linha da pessoa."
+            },
+            {
+              "lead": "Leia o que o painel mostra:",
+              "rest": " o que terminar antes, o que é passado a outra pessoa, o que termina e quantas pessoas você terá depois."
+            },
+            {
+              "lead": "Escolha quem assume o trabalho dela",
+              "rest": " se houver, e diga por que o acesso está terminando, em 3 a 500 caracteres."
+            },
+            {
+              "lead": "Confirme.",
+              "rest": " Se o seu negócio pede uma segunda etapa nas mudanças de segurança, ela será pedida."
+            }
+          ],
+          "words": [
+            "encerrar acesso",
+            "remover usuário",
+            "remover pessoa",
+            "desconectar de tudo",
+            "desligamento",
+            "ex-funcionário",
+            "revogar acesso",
+            "bloquear"
+          ]
+        },
+        {
+          "key": "give-access-again",
+          "question": "Dar acesso de novo a alguém",
+          "answer": "Usuários e acessos › Pessoas › Ex-membros lista quem teve o acesso encerrado, com quem o encerrou, quando e por quê. Dar acesso de novo devolve cada função ao seu local, a menos que o local esteja fechado ou a função desativada; as que não podem voltar são listadas. A pessoa entra com a própria senha, sem novo convite. As chaves de API que ela criou continuam revogadas, então crie novas. Um cadastro de operador de caixa volta sem o PIN, e um gerente define um novo. O trabalho passado a outra pessoa fica com ela. Ela volta a contar entre as pessoas do seu plano, então é preciso haver espaço no plano.",
+          "steps": [
+            {
+              "lead": "Abra Usuários e acessos › Pessoas",
+              "rest": " e escolha Ex-membros."
+            },
+            {
+              "lead": "Toque em Dar acesso de novo",
+              "rest": " na linha dela, diga o motivo e confirme."
+            }
+          ],
+          "words": [
+            "dar acesso de novo",
+            "restaurar acesso",
+            "trazer de volta",
+            "recontratar",
+            "ex-membros",
+            "acesso encerrado",
+            "reativar"
+          ]
+        },
+        {
+          "key": "what-happens-to-their-work",
+          "question": "O que acontece com o que alguém fez e com o que estava sob a responsabilidade dela",
+          "answer": "Tudo o que ela fez ou assinou mantém o nome dela: pedidos, faturas, lançamentos e o histórico de atividade. Os pedidos que ela fez continuam abertos e mostram o nome dela com acesso encerrado. O trabalho aberto que espera por ela vai para a pessoa que você escolher: etapas de aprovação, políticas de aprovação que a citam, tarefas abertas, leads, negócios e os clientes que ela gerencia. Quem assume precisa ser um membro que consegue entrar, e não alguém que fez uma aprovação que depois decidiria. O cadastro de funcionário, o pagamento e as folgas dela não mudam.",
+          "words": [
+            "passar o trabalho",
+            "reatribuir",
+            "aprovações dela",
+            "tarefas dela",
+            "desligado",
+            "quem assume o trabalho",
+            "o histórico fica"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "covers": [
         "people/person/:userId"
       ],
@@ -67,20 +138,117 @@
           ]
         },
         {
-          "key": "person-vanished",
-          "symptom": "Removi uma função e a pessoa sumiu da lista",
-          "cause": "Remover a última função de uma pessoa a tira da organização. A conta dela continua.",
+          "key": "cannot-end-access",
+          "symptom": "Encerrar acesso é recusado",
+          "cause": "Encerrar o acesso é recusado quando a pessoa é você, quando o negócio ficaria sem proprietário, quando a pessoa é proprietária e você não, quando há um turno de caixa aberto em nome dela, ou quando ela tem trabalho aberto e ninguém foi escolhido para assumir. O painel mostra o que está no caminho antes de você confirmar.",
           "steps": [
             {
-              "lead": "Convide a pessoa de novo",
-              "rest": "com a função que ela deve ter.",
+              "lead": "Você mesmo:",
+              "rest": " saia você da organização, nas configurações da sua conta. Encerrar acesso é para outras pessoas.",
+              "see": "Você sai e é desconectado deste negócio."
+            },
+            {
+              "lead": "O único proprietário:",
+              "rest": " torne outra pessoa proprietária antes, para o negócio ter sempre um.",
+              "see": "Encerrar acesso é aceito."
+            },
+            {
+              "lead": "O acesso de um proprietário:",
+              "rest": " peça a outro proprietário que o encerre.",
+              "see": "O acesso termina."
+            },
+            {
+              "lead": "Há um turno de caixa aberto:",
+              "rest": " a pessoa ou um supervisor o conta e o fecha no caixa, e depois tente de novo. O link do painel leva ao turno.",
+              "see": "O painel não o lista mais."
+            },
+            {
+              "lead": "Há trabalho para passar:",
+              "rest": " escolha quem assume em Passar o trabalho para. Precisa ser um membro que consegue entrar, e não alguém que fez uma das aprovações.",
+              "see": "Confirmar é oferecido."
+            }
+          ],
+          "codes": [
+            "ACCESS_NOT_YOURSELF",
+            "ACCESS_LAST_OWNER",
+            "ACCESS_END_BLOCKED",
+            "HAND_TO_NOT_ELIGIBLE"
+          ],
+          "words": [
+            "não consigo encerrar acesso",
+            "não consigo remover usuário",
+            "único proprietário",
+            "turno aberto",
+            "passar",
+            "encerrar acesso recusado"
+          ]
+        },
+        {
+          "key": "cannot-give-access-again",
+          "symptom": "Dar acesso de novo é recusado",
+          "cause": "É preciso haver espaço no plano para mais uma pessoa, uma conta ainda aberta e pelo menos uma das funções que ela tinha que possa voltar. Além disso, o acesso da pessoa precisa ter sido encerrado, e ela não pode já ter acesso.",
+          "steps": [
+            {
+              "lead": "O plano está cheio:",
+              "rest": " encerre antes o acesso de outra pessoa ou feche um local. Para ter mais espaço, as mudanças de plano são feitas no Clafina, na web.",
+              "see": "Adicionar volta a funcionar quando o negócio cabe."
+            },
+            {
+              "lead": "Os locais dela estão fechados ou as funções desativadas:",
+              "rest": " reabra o local ou ative a função, ou convide a pessoa com o acesso de que precisa agora.",
+              "see": "A função volta ao seu local."
+            },
+            {
+              "lead": "A conta dela está fechada:",
+              "rest": " não é possível dar acesso de novo. Convide outra conta, se ela tiver uma.",
+              "see": "A conta nova aparece como convidada."
+            },
+            {
+              "lead": "Ela já tem acesso:",
+              "rest": " mude as funções dela na página dela.",
+              "see": "As funções dela aparecem."
+            }
+          ],
+          "codes": [
+            "PLAN_LIMIT_REACHED",
+            "ACCOUNT_CLOSED",
+            "ACCESS_NOT_ENDED"
+          ],
+          "words": [
+            "não consigo restaurar acesso",
+            "não consigo trazer de volta",
+            "plano cheio",
+            "conta fechada",
+            "acesso não encerrado"
+          ]
+        },
+        {
+          "key": "person-vanished",
+          "symptom": "Removi uma função e a pessoa sumiu da lista",
+          "cause": "Remover a última função de uma pessoa a tira da organização, como encerrar o acesso, mas nada é registrado e ninguém assume o trabalho dela. A conta dela continua, e o que ela fez mantém o nome dela.",
+          "steps": [
+            {
+              "lead": "Veja em Ex-membros",
+              "rest": " em Usuários e acessos › Pessoas.",
+              "see": "Quem teve o acesso encerrado com Encerrar acesso aparece ali, com quem o encerrou, quando e por quê."
+            },
+            {
+              "lead": "Toque em Dar acesso de novo",
+              "rest": " ali para trazê-la de volta com as mesmas funções.",
+              "see": "Ela volta a ser membro."
+            },
+            {
+              "lead": "Ou convide a pessoa de novo",
+              "rest": " com a função que ela deve ter.",
               "see": "Ela aparece como convidada até aceitar."
             }
           ],
           "words": [
             "usuário removido",
-            "usuário desapareceu",
-            "remover acesso"
+            "usuário sumiu",
+            "remover acesso",
+            "ex-membros",
+            "acesso encerrado"
           ]
         }
       ]

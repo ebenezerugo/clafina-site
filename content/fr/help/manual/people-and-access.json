@@ -7,7 +7,7 @@
   "pages": [
     {
       "page": "/people/members",
-      "purpose": "Qui peut se connecter, ce que chacun peut faire, et qui a été invité.",
+      "purpose": "Qui peut se connecter, ce qu'il peut faire, qui a été invité et qui est parti.",
       "questions": [
         {
           "key": "invite-colleague",
@@ -21,9 +21,80 @@
             "membre",
             "accès"
           ]
+        },
+        {
+          "key": "end-someones-access",
+          "question": "Mettre fin à l'accès de quelqu'un à l'entreprise",
+          "answer": "Mettre fin à l'accès sort une personne de cette entreprise et la déconnecte sur tous ses appareils à la fois. Cela met fin à sa connexion seulement : son emploi, sa paie et ses congés restent comme ils sont, et tout ce qu'elle a fait reste enregistré à son nom. Ses autres entreprises ne sont pas touchées. Ses clés d'API, son code PIN de caisse et ses appareils approuvés ici prennent fin eux aussi. Il vous faut le droit de mettre fin à un accès. Seul un propriétaire peut mettre fin à l'accès d'un propriétaire, et jamais à celui du dernier. Votre propre accès se termine en quittant vous-même l'organisation, depuis les paramètres de votre compte.",
+          "steps": [
+            {
+              "lead": "Ouvrez Organisation › Utilisateurs et accès › Utilisateurs",
+              "rest": " et appuyez sur Mettre fin à l'accès sur la ligne de la personne."
+            },
+            {
+              "lead": "Lisez ce que montre le panneau :",
+              "rest": " ce qu'il faut terminer d'abord, ce qui est confié, ce qui prend fin et combien de personnes vous aurez ensuite."
+            },
+            {
+              "lead": "Choisissez qui reprend son travail",
+              "rest": " s'il y en a, et dites pourquoi son accès prend fin, en 3 à 500 caractères."
+            },
+            {
+              "lead": "Confirmez.",
+              "rest": " Si votre entreprise demande une seconde étape pour les changements de sécurité, elle vous est demandée."
+            }
+          ],
+          "words": [
+            "mettre fin à l'accès",
+            "retirer un utilisateur",
+            "retirer une personne",
+            "déconnecter partout",
+            "départ",
+            "ancien employé",
+            "révoquer l'accès",
+            "bloquer"
+          ]
+        },
+        {
+          "key": "give-access-again",
+          "question": "Redonner l'accès à quelqu'un",
+          "answer": "Organisation › Utilisateurs et accès › Utilisateurs › Anciens liste toutes les personnes dont l'accès a pris fin, avec qui y a mis fin, quand et pourquoi. Redonner l'accès remet chaque rôle sur son site, sauf si le site est fermé ou le rôle désactivé ; ceux qui ne peuvent pas revenir sont listés. La personne se connecte avec son propre mot de passe, sans nouvelle invitation. Les clés d'API qu'elle avait créées restent révoquées : créez-en de nouvelles. Une entrée de caissier revient sans son code PIN, qu'un responsable redéfinit. Le travail confié à quelqu'un d'autre lui reste. Elle compte de nouveau parmi les personnes de votre formule, il faut donc de la place dans la formule.",
+          "steps": [
+            {
+              "lead": "Ouvrez Organisation › Utilisateurs et accès › Utilisateurs",
+              "rest": " et choisissez Anciens."
+            },
+            {
+              "lead": "Appuyez sur Redonner l'accès",
+              "rest": " sur sa ligne, dites pourquoi et confirmez."
+            }
+          ],
+          "words": [
+            "redonner l'accès",
+            "rétablir l'accès",
+            "faire revenir",
+            "réembaucher",
+            "anciens",
+            "accès terminé",
+            "réactiver"
+          ]
+        },
+        {
+          "key": "what-happens-to-their-work",
+          "question": "Ce que deviennent ce que quelqu'un a fait et ce dont il s'occupait",
+          "answer": "Tout ce qu'elle a fait ou signé garde son nom : commandes, factures, lignes d'écriture et journal d'activité. Les demandes qu'elle a faites restent ouvertes et affichent son nom avec l'accès terminé. Le travail ouvert qui l'attend va à la personne que vous choisissez : étapes d'approbation, politiques d'approbation qui la citent, tâches, pistes, affaires ouvertes et clients qu'elle gère. Celui qui le reprend doit être un membre qui peut se connecter, et non quelqu'un qui a fait une demande d'approbation qu'il déciderait ensuite. Sa fiche de personnel, sa paie et ses congés ne changent pas.",
+          "words": [
+            "confier le travail",
+            "réaffecter",
+            "ses approbations",
+            "ses tâches",
+            "départ d'un collaborateur",
+            "qui reprend son travail",
+            "l'historique reste"
+          ]
         }
       ],
-      "lastChecked": "2026-12-02",
+      "lastChecked": "2026-12-11",
       "covers": [
         "people/person/:userId"
       ],
@@ -67,20 +138,117 @@
           ]
         },
         {
-          "key": "person-vanished",
-          "symptom": "J'ai retiré un rôle et la personne a disparu de la liste",
-          "cause": "Retirer le dernier rôle d'une personne la sort de l'organisation. Son compte reste.",
+          "key": "cannot-end-access",
+          "symptom": "Mettre fin à l'accès est refusé",
+          "cause": "La fin d'accès est refusée quand la personne, c'est vous-même, quand l'entreprise n'aurait plus de propriétaire, quand la personne est propriétaire et pas vous, quand une session de caisse est ouverte à son nom, ou quand elle a du travail ouvert et que personne n'est choisi pour le reprendre. Le panneau montre ce qui bloque avant que vous confirmiez.",
           "steps": [
             {
-              "lead": "Invitez-la de nouveau",
-              "rest": "avec le rôle qu'elle doit détenir.",
+              "lead": "Vous-même :",
+              "rest": " quittez vous-même l'organisation depuis les paramètres de votre compte. Mettre fin à l'accès concerne les autres personnes.",
+              "see": "Vous partez et êtes déconnecté de cette entreprise."
+            },
+            {
+              "lead": "Le seul propriétaire :",
+              "rest": " nommez d'abord quelqu'un d'autre propriétaire, pour que l'entreprise en ait toujours un.",
+              "see": "Mettre fin à l'accès est accepté."
+            },
+            {
+              "lead": "L'accès d'un propriétaire :",
+              "rest": " demandez à un autre propriétaire d'y mettre fin.",
+              "see": "Son accès prend fin."
+            },
+            {
+              "lead": "Une session de caisse est ouverte :",
+              "rest": " la personne ou un superviseur la compte et la clôture à la caisse, puis réessayez. Le lien du panneau mène à la session.",
+              "see": "Le panneau ne la liste plus."
+            },
+            {
+              "lead": "Du travail à confier :",
+              "rest": " choisissez qui le reprend dans Confier son travail à. Ce doit être un membre qui peut se connecter, et non quelqu'un qui a fait l'une des demandes d'approbation.",
+              "see": "Confirmer est proposé."
+            }
+          ],
+          "codes": [
+            "ACCESS_NOT_YOURSELF",
+            "ACCESS_LAST_OWNER",
+            "ACCESS_END_BLOCKED",
+            "HAND_TO_NOT_ELIGIBLE"
+          ],
+          "words": [
+            "impossible de mettre fin à l'accès",
+            "impossible de retirer l'utilisateur",
+            "seul propriétaire",
+            "session ouverte",
+            "confier",
+            "fin d'accès refusée"
+          ]
+        },
+        {
+          "key": "cannot-give-access-again",
+          "symptom": "Redonner l'accès est refusé",
+          "cause": "Il faut de la place dans la formule pour une personne de plus, un compte encore ouvert et au moins un des rôles qu'elle avait qui puisse revenir. La personne doit aussi avoir vu son accès terminé, et ne pas en avoir déjà un.",
+          "steps": [
+            {
+              "lead": "La formule est pleine :",
+              "rest": " mettez d'abord fin à l'accès de quelqu'un d'autre ou fermez un site. Pour plus de place, les changements de formule se font sur Clafina sur le web.",
+              "see": "L'ajout refonctionne dès que l'entreprise rentre dans la formule."
+            },
+            {
+              "lead": "Ses sites sont fermés ou ses rôles désactivés :",
+              "rest": " rouvrez le site ou activez le rôle, ou invitez la personne avec l'accès dont elle a besoin maintenant.",
+              "see": "Le rôle revient sur son site."
+            },
+            {
+              "lead": "Son compte est fermé :",
+              "rest": " on ne peut pas lui redonner l'accès. Invitez un autre compte si la personne en a un.",
+              "see": "Le nouveau compte apparaît comme invité."
+            },
+            {
+              "lead": "Elle a déjà un accès :",
+              "rest": " changez ses rôles sur sa page.",
+              "see": "Ses rôles s'affichent."
+            }
+          ],
+          "codes": [
+            "PLAN_LIMIT_REACHED",
+            "ACCOUNT_CLOSED",
+            "ACCESS_NOT_ENDED"
+          ],
+          "words": [
+            "impossible de rétablir l'accès",
+            "impossible de faire revenir",
+            "formule pleine",
+            "compte fermé",
+            "accès non terminé"
+          ]
+        },
+        {
+          "key": "person-vanished",
+          "symptom": "J'ai retiré un rôle et la personne a disparu de la liste",
+          "cause": "Retirer le dernier rôle d'une personne la sort de l'organisation, comme mettre fin à son accès, mais rien n'est enregistré et personne ne reprend son travail. Son compte reste, et ce qu'elle a fait garde son nom.",
+          "steps": [
+            {
+              "lead": "Regardez sous Anciens",
+              "rest": " dans Organisation › Utilisateurs et accès › Utilisateurs.",
+              "see": "Quelqu'un dont l'accès a pris fin avec Mettre fin à l'accès y figure, avec qui y a mis fin, quand et pourquoi."
+            },
+            {
+              "lead": "Appuyez sur Redonner l'accès",
+              "rest": " là pour la faire revenir avec les mêmes rôles.",
+              "see": "Elle est de nouveau membre."
+            },
+            {
+              "lead": "Ou invitez-la de nouveau",
+              "rest": " avec le rôle qu'elle doit avoir.",
               "see": "Elle apparaît comme invitée jusqu'à ce qu'elle accepte."
             }
           ],
           "words": [
             "utilisateur retiré",
             "utilisateur disparu",
-            "retirer l'accès"
+            "retirer l'accès",
+            "anciens",
+            "accès terminé"
           ]
         }
       ]
