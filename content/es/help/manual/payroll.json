@@ -135,7 +135,7 @@
         {
           "key": "run-raise-payment",
           "question": "Entregar lo que debe un proceso",
-          "answer": "En el paso Obligatorios del proceso, pulse Generar pago en una fila, revise la cuenta bancaria desde la que se paga y confirme. Crea una solicitud de pago al destinatario de esa fila por el importe completo, que se aprueba y se paga en Finanzas › Solicitudes de pago como cualquier otra. La fila muestra entonces la solicitud y el estado Pago generado. Una fila que se paga mediante un proveedor de pagos o en el portal de la autoridad no tiene Generar pago. En otras deducciones, como cuotas sindicales o devoluciones de préstamo, la cuenta empieza siendo la del grupo de pago o, si no, la cuenta desde la que se pagó el neto.",
+          "answer": "Los pagos obligatorios (PAYE, pensión, NHF, NSITF e ITF) no se pagan desde la aplicación. En el paso Obligatorios del proceso, pulse Crear archivo en una fila, suba el archivo en la página del proveedor o en el portal de la autoridad y pague allí; después pulse Registrar pago con la referencia y el comprobante. En otras deducciones, como cuotas sindicales o devoluciones de préstamo, pulse Generar pago en la fila, revise la cuenta bancaria desde la que se paga y confirme: crea una solicitud de pago al beneficiario indicado en el componente salarial, que se aprueba y se paga en Finanzas › Solicitudes de pago. La cuenta empieza siendo la del grupo de pago o, si no, la cuenta desde la que se pagó el neto.",
           "words": [
             "generar pago",
             "entregar PAYE",
@@ -239,7 +239,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "run-exists",
@@ -712,21 +712,21 @@
         {
           "key": "raise-payment-not-offered",
           "symptom": "Generar pago no aparece en una fila",
-          "cause": "Una fila se paga con una solicitud de pago solo cuando su régimen se paga por transferencia, aún no hay nada en curso para ella, queda algo por pagar y su beneficiario tiene una cuenta bancaria aprobada en la moneda del proceso.",
+          "cause": "Generar pago es solo para otras deducciones, como cuotas sindicales o devoluciones de préstamo. Los pagos obligatorios se pagan en la página del proveedor o en el portal de la autoridad y se registran con Registrar pago. Otra deducción necesita su beneficiario indicado en el componente salarial, con una cuenta bancaria aprobada en la moneda del proceso.",
           "steps": [
             {
-              "lead": "Revise el canal del régimen",
-              "rest": "en Configuración › Nómina › Regímenes obligatorios.",
-              "see": "Indica Transferencia bancaria."
-            },
-            {
-              "lead": "Configure el destinatario",
-              "rest": "y añada su cuenta bancaria en Finanzas › Pagar › Beneficiarios.",
-              "see": "La fila muestra el beneficiario."
+              "lead": "En una fila obligatoria,",
+              "rest": "pulse Crear archivo, pague fuera de la aplicación y luego pulse Registrar pago.",
+              "see": "La fila muestra Pagado."
             },
             {
               "lead": "Para otra deducción,",
               "rest": "indique el beneficiario en su componente salarial.",
+              "see": "La fila muestra el beneficiario."
+            },
+            {
+              "lead": "Añada la cuenta bancaria del beneficiario",
+              "rest": "en Finanzas › Pagar › Beneficiarios.",
               "see": "La fila ofrece Generar pago."
             }
           ],
@@ -738,11 +738,11 @@
         {
           "key": "record-payment-not-offered",
           "symptom": "Registrar pago no aparece en una fila",
-          "cause": "Una fila se registra como pagada solo mientras queda algo por pagar, no está pagada ya, cualquier solicitud de pago para ella está aprobada y usted puede registrar pagos obligatorios. Una fila pagada por transferencia bancaria necesita antes que se genere su pago.",
+          "cause": "Una fila se registra como pagada solo mientras queda algo por pagar, no está pagada ya, cualquier solicitud de pago creada antes para ella está aprobada y usted puede registrar pagos obligatorios.",
           "steps": [
             {
-              "lead": "Genere el pago",
-              "rest": "de una fila por transferencia bancaria y haga que se apruebe en Finanzas › Solicitudes de pago.",
+              "lead": "Haga aprobar su solicitud de pago",
+              "rest": "en Finanzas › Solicitudes de pago, si la fila muestra una.",
               "see": "La fila ofrece Registrar pago."
             },
             {
@@ -1527,7 +1527,7 @@
         {
           "key": "owed-to-authorities",
           "question": "Ver lo que se debe a las autoridades",
-          "answer": "Personal › Nómina › Obligatorios lista cada pago que sus procesos pagados aún deben a las autoridades: primero lo vencido, luego por fecha de vencimiento. Filtre por régimen o estado. Abra el proceso de una fila para entregarlo.",
+          "answer": "Personal › Nómina › Obligatorios lista cada pago que sus procesos pagados aún deben a las autoridades: primero lo vencido, luego por fecha de vencimiento. Filtre por régimen o estado. Cree el archivo de una fila, pague en la página del proveedor o en el portal de la autoridad y luego registre el pago. El inicio de Nómina muestra cuántos están vencidos y cuántos vencen pronto.",
           "words": [
             "debido a las autoridades",
             "remesas vencidas",
@@ -1570,29 +1570,71 @@
             "cambiar cuenta",
             "cuenta equivocada"
           ]
+        },
+        {
+          "key": "owed-reminders",
+          "question": "Recordatorios de un pago que vence",
+          "answer": "Quienes pueden registrar pagos obligatorios reciben recordatorios en la aplicación, por correo electrónico y en el teléfono: tres días antes del vencimiento, el mismo día y cada semana mientras esté vencido, hasta que se registre como pagado. El recordatorio abre el pago en Personal › Nómina › Obligatorios. El PAYE vence el día 10 del mes siguiente; la sanción legal empieza después del 21, así que pague antes del 10.",
+          "words": [
+            "recordatorios",
+            "recordatorio de vencimiento",
+            "recordatorio de vencido",
+            "sanción PAYE"
+          ]
+        },
+        {
+          "key": "owed-home-card",
+          "question": "Debido a las autoridades en Inicio",
+          "answer": "Cuando un pago obligatorio está vencido o vence en los próximos tres días, Inicio muestra la tarjeta Debido a las autoridades con cuántos están vencidos y cuántos vencen pronto. Púlsela para abrir Personal › Nómina › Obligatorios. Solo quienes pueden ver la nómina reciben la tarjeta, y desaparece cuando nada está vencido ni vence pronto.",
+          "words": [
+            "tarjeta de inicio",
+            "debido a las autoridades",
+            "vence pronto"
+          ]
         }
       ],
-      "lastChecked": "2026-12-11",
+      "lastChecked": "2026-12-12",
       "troubles": [
         {
           "key": "owed-row-still-listed",
           "symptom": "Un pago que hice sigue en la lista",
-          "cause": "Una fila sigue en la lista hasta que su pago se registra como pagado. Una solicitud de pago pagada hace que deje de mostrarse como vencida.",
+          "cause": "Una fila sigue en la lista hasta que su pago se registra como pagado en la aplicación. Pagar en la página del proveedor o en el portal de la autoridad no se lo indica a la aplicación.",
           "steps": [
             {
-              "lead": "Abra el proceso de la fila",
-              "rest": "y mire su solicitud de pago.",
-              "see": "Muestra el estado de la solicitud."
+              "lead": "Pulse Registrar pago",
+              "rest": "en la fila, con la referencia y el comprobante.",
+              "see": "La fila sale de la lista."
             },
             {
-              "lead": "Termine la solicitud",
-              "rest": "en Finanzas › Solicitudes de pago.",
+              "lead": "Si la fila muestra una solicitud de pago,",
+              "rest": "termínela en Finanzas › Solicitudes de pago.",
               "see": "La fila deja de mostrarse como vencida."
             }
           ],
           "words": [
             "aún debido",
             "pagado pero en la lista"
+          ]
+        },
+        {
+          "key": "owed-no-reminder",
+          "symptom": "No recibo recordatorios de pagos que vencen",
+          "cause": "Los recordatorios solo llegan a quienes pueden registrar pagos obligatorios, y les llegan según lo permitan sus ajustes de notificaciones.",
+          "steps": [
+            {
+              "lead": "Pida a un administrador",
+              "rest": "el permiso para registrar pagos obligatorios.",
+              "see": "El próximo recordatorio le llega."
+            },
+            {
+              "lead": "Abra sus ajustes de notificaciones",
+              "rest": "y active el correo electrónico y el teléfono.",
+              "see": "El próximo recordatorio le llega allí."
+            }
+          ],
+          "words": [
+            "sin recordatorio",
+            "no me avisan"
           ]
         }
       ]
