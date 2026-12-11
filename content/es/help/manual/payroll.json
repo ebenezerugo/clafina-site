@@ -145,6 +145,49 @@
           ]
         },
         {
+          "key": "run-make-file",
+          "question": "Crear el archivo de una fila",
+          "answer": "Pulse Crear archivo en una fila del paso Obligatorios de la nómina para descargar el archivo de la fila, en el formato que acepta su proveedor de pagos o autoridad tributaria. Súbalo en la página del proveedor o en el portal de la autoridad y pague allí; después pulse Registrar pago en la fila. El archivo también se guarda en Drive con los comprobantes de la fila, y la fila muestra Archivo creado. ¿Cambió después un número de empleado o un número de empleador? Pulse de nuevo Crear archivo: el archivo de Drive se reemplaza y el anterior queda en su historial. Solo quienes gestionan los pagos obligatorios pueden crear o abrir el archivo, y cada apertura queda registrada.",
+          "words": [
+            "crear archivo",
+            "archivo de relación",
+            "descargar relación",
+            "relación de aportes"
+          ]
+        },
+        {
+          "key": "run-make-file-pension",
+          "question": "Crear el archivo de pensiones",
+          "answer": "Cuando la pensión se paga con el proveedor de pagos, Crear archivo da un solo archivo para todas las administradoras de fondos de pensiones: una línea por persona con su número de empleado, RSA PIN, nombre, aportes y el código de su administradora, sin fila de encabezado. Súbalo en la página del proveedor y pague allí con el RRR que le da; después registre el pago aquí. Cuando la pensión se paga de otra forma, el archivo es la relación general de pensiones, con encabezado, para el proveedor o banco que use.",
+          "words": [
+            "archivo de pensiones",
+            "relación de pensiones",
+            "archivo RSA PIN",
+            "subir pensiones"
+          ]
+        },
+        {
+          "key": "run-make-file-paye",
+          "question": "Crear el archivo del PAYE",
+          "answer": "Cada fila de PAYE de un estado tiene su propio archivo. Para el FCT es el libro de PAYE del FCT Internal Revenue Service, con las cifras anuales de cada persona calculadas a partir del mes: complete la desgravación por alquiler, el NHIS y los tramos si el portal los pide. Para cualquier otro estado es una relación de PAYE con encabezado: su Tax ID, el estado, el mes y, por persona, Tax ID, número de contribuyente del estado, salario bruto, salario gravable e impuesto. Súbalo en el portal de la autoridad tributaria del estado y pague allí; después registre el pago aquí.",
+          "words": [
+            "archivo PAYE",
+            "relación PAYE",
+            "PAYE del FCT",
+            "relación de impuestos"
+          ]
+        },
+        {
+          "key": "run-make-file-nhf",
+          "question": "Crear el archivo del NHF",
+          "answer": "El archivo de la fila del NHF lista el número NHF y el aporte de cada persona en el mes, bajo su número de empleador NHF, con encabezado. Súbalo en el portal del fondo de vivienda o en la página del proveedor de pagos y pague allí; después registre el pago aquí. El NSITF y el ITF no llevan archivo: pague el importe allí y regístrelo aquí.",
+          "words": [
+            "archivo NHF",
+            "relación NHF",
+            "relación del fondo de vivienda"
+          ]
+        },
+        {
           "key": "run-remittance-account",
           "question": "¿Desde qué cuenta se paga un pago obligatorio?",
           "answer": "Cuando Pagar lo crea, cada pago toma la cuenta de su régimen, si el régimen tiene una en Configuración › Nómina › Regímenes obligatorios; si no, la cuenta del grupo de pago; si no, la cuenta desde la que se pagó el neto. Se omite una cuenta dada de baja o en otra moneda distinta de la del proceso.",
@@ -711,6 +754,55 @@
           "words": [
             "sin registrar pago",
             "no puedo registrar el pago"
+          ]
+        },
+        {
+          "key": "make-file-refused",
+          "symptom": "Crear archivo dice que faltan números",
+          "cause": "Nunca se crea un archivo que la autoridad rechazaría. El mensaje nombra a cada persona, o a su organización, y lo que hay que corregir: un número de empleado, un RSA PIN, un Tax ID, un número NHF, una administradora de pensiones o uno de sus números de empleador. Los números de pensión, impuestos y NHF de una persona son los que constaban cuando se pagó la nómina.",
+          "steps": [
+            {
+              "lead": "Añada el número de empleado",
+              "rest": "en el perfil de la persona, si falta o se repite.",
+              "see": "El número aparece en el perfil."
+            },
+            {
+              "lead": "Abra Regímenes obligatorios",
+              "rest": "para su número de empleador o su código en el proveedor de pagos.",
+              "see": "El número aparece en el régimen."
+            },
+            {
+              "lead": "Pulse de nuevo Crear archivo",
+              "rest": "en la fila.",
+              "see": "El archivo se descarga y la fila muestra Archivo creado."
+            }
+          ],
+          "words": [
+            "crear archivo rechazado",
+            "relación incompleta",
+            "falta número de empleado",
+            "archivo no creado"
+          ]
+        },
+        {
+          "key": "make-file-not-offered",
+          "symptom": "Crear archivo no aparece en una fila",
+          "cause": "Un archivo solo se crea mientras la fila se debe y alguien en ella no está retenido. El NSITF y el ITF no llevan archivo. Una fila pagada conserva el archivo con el que se pagó. Crear un archivo requiere el derecho de gestionar los pagos obligatorios.",
+          "steps": [
+            {
+              "lead": "Abra el archivo en Drive",
+              "rest": "en una fila pagada: está con los comprobantes de la fila.",
+              "see": "El archivo se abre."
+            },
+            {
+              "lead": "Pida a un administrador",
+              "rest": "el derecho de gestionar los pagos obligatorios.",
+              "see": "La fila ofrece Crear archivo."
+            }
+          ],
+          "words": [
+            "sin crear archivo",
+            "no puedo crear archivo"
           ]
         }
       ]
@@ -1425,6 +1517,10 @@
         {
           "word": "Con recibo",
           "meaning": "El recibo de la autoridad está añadido."
+        },
+        {
+          "word": "Archivo creado",
+          "meaning": "Su relación está creada y guardada en Drive."
         }
       ],
       "questions": [
@@ -1436,6 +1532,15 @@
             "debido a las autoridades",
             "remesas vencidas",
             "pagos obligatorios pendientes"
+          ]
+        },
+        {
+          "key": "owed-make-file",
+          "question": "Crear un archivo desde la lista",
+          "answer": "Pulse Crear archivo en una fila de Personal › Nómina › Obligatorios para descargar su archivo. Súbalo en la página del proveedor o en el portal de la autoridad y pague allí; después registre el pago aquí. El archivo también se guarda en Drive con la fila, y la fila muestra Archivo creado.",
+          "words": [
+            "crear archivo",
+            "descargar relación"
           ]
         },
         {

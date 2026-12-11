@@ -145,6 +145,49 @@
           ]
         },
         {
+          "key": "run-make-file",
+          "question": "Criar o arquivo de uma linha",
+          "answer": "Clique em Criar arquivo em uma linha da etapa Obrigatórios da folha para baixar o arquivo da linha, no formato que o provedor de pagamentos ou a autoridade tributária aceita. Envie o arquivo na página do provedor ou no portal da autoridade e pague lá; depois clique em Registrar pagamento na linha. O arquivo também é salvo no Drive com os comprovantes da linha, e a linha mostra Arquivo criado. Mudou depois uma matrícula ou um número de empregador? Clique de novo em Criar arquivo: o arquivo no Drive é substituído, e o anterior fica no histórico dele. Só quem gerencia os pagamentos obrigatórios pode criar ou abrir o arquivo, e cada abertura fica registrada.",
+          "words": [
+            "criar arquivo",
+            "arquivo da relação",
+            "baixar relação",
+            "relação de contribuições"
+          ]
+        },
+        {
+          "key": "run-make-file-pension",
+          "question": "Criar o arquivo da previdência",
+          "answer": "Quando a previdência é paga pelo provedor de pagamentos, Criar arquivo gera um único arquivo para todas as administradoras de fundos de pensão: uma linha por pessoa com matrícula, RSA PIN, nome, contribuições e o código da administradora, sem linha de cabeçalho. Envie-o na página do provedor e pague lá com o RRR que ela lhe dá; depois registre o pagamento aqui. Quando a previdência é paga de outra forma, o arquivo é a relação geral de previdência, com cabeçalho, para o provedor ou banco que você usa.",
+          "words": [
+            "arquivo da previdência",
+            "relação da previdência",
+            "arquivo RSA PIN",
+            "enviar previdência"
+          ]
+        },
+        {
+          "key": "run-make-file-paye",
+          "question": "Criar o arquivo do PAYE",
+          "answer": "Cada linha de PAYE de um estado tem seu próprio arquivo. Para o FCT é a planilha de PAYE do FCT Internal Revenue Service, com os valores anuais de cada pessoa calculados a partir do mês: preencha a dedução de aluguel, o NHIS e as faixas se o portal pedir. Para qualquer outro estado é uma relação de PAYE com cabeçalho: seu Tax ID, o estado, o mês e, por pessoa, Tax ID, número de contribuinte do estado, salário bruto, salário tributável e imposto. Envie-o no portal da autoridade tributária do estado e pague lá; depois registre o pagamento aqui.",
+          "words": [
+            "arquivo PAYE",
+            "relação PAYE",
+            "PAYE do FCT",
+            "relação de impostos"
+          ]
+        },
+        {
+          "key": "run-make-file-nhf",
+          "question": "Criar o arquivo do NHF",
+          "answer": "O arquivo da linha do NHF lista o número NHF e a contribuição de cada pessoa no mês, sob o seu número de empregador NHF, com cabeçalho. Envie-o no portal do fundo de habitação ou na página do provedor de pagamentos e pague lá; depois registre o pagamento aqui. NSITF e ITF não levam arquivo: pague o valor lá e registre-o aqui.",
+          "words": [
+            "arquivo NHF",
+            "relação NHF",
+            "relação do fundo de habitação"
+          ]
+        },
+        {
           "key": "run-remittance-account",
           "question": "De qual conta sai um pagamento obrigatório?",
           "answer": "Quando Pagar o cria, cada pagamento usa a conta do seu regime, se o regime tiver uma em Configurações › Folha de pagamento › Regimes obrigatórios; senão, a conta do grupo de pagamento; senão, a conta de onde o líquido foi pago. Uma conta encerrada ou em moeda diferente da folha é ignorada.",
@@ -711,6 +754,55 @@
           "words": [
             "sem registrar pagamento",
             "não consigo registrar o pagamento"
+          ]
+        },
+        {
+          "key": "make-file-refused",
+          "symptom": "Criar arquivo diz que faltam números",
+          "cause": "Um arquivo que a autoridade recusaria nunca é criado. A mensagem nomeia cada pessoa, ou a sua organização, e o que corrigir: uma matrícula, um RSA PIN, um Tax ID, um número NHF, uma administradora de pensão ou um dos seus números de empregador. Os números de previdência, imposto e NHF de uma pessoa são os que constavam quando a folha foi paga.",
+          "steps": [
+            {
+              "lead": "Adicione a matrícula",
+              "rest": "no perfil da pessoa, se faltar ou estiver repetida.",
+              "see": "A matrícula aparece no perfil."
+            },
+            {
+              "lead": "Abra Regimes obrigatórios",
+              "rest": "para o seu número de empregador ou o seu código no provedor de pagamentos.",
+              "see": "O número aparece no regime."
+            },
+            {
+              "lead": "Clique de novo em Criar arquivo",
+              "rest": "na linha.",
+              "see": "O arquivo é baixado e a linha mostra Arquivo criado."
+            }
+          ],
+          "words": [
+            "criar arquivo recusado",
+            "relação incompleta",
+            "falta matrícula",
+            "arquivo não criado"
+          ]
+        },
+        {
+          "key": "make-file-not-offered",
+          "symptom": "Criar arquivo não aparece em uma linha",
+          "cause": "Um arquivo só é criado enquanto a linha ainda é devida e alguém nela não está retido. NSITF e ITF não levam arquivo. Uma linha paga mantém o arquivo com que foi paga. Criar um arquivo exige o direito de gerenciar os pagamentos obrigatórios.",
+          "steps": [
+            {
+              "lead": "Abra o arquivo no Drive",
+              "rest": "para uma linha paga: ele fica com os comprovantes da linha.",
+              "see": "O arquivo abre."
+            },
+            {
+              "lead": "Peça a um administrador",
+              "rest": "o direito de gerenciar os pagamentos obrigatórios.",
+              "see": "A linha oferece Criar arquivo."
+            }
+          ],
+          "words": [
+            "sem criar arquivo",
+            "não consigo criar arquivo"
           ]
         }
       ]
@@ -1425,6 +1517,10 @@
         {
           "word": "Com recibo",
           "meaning": "O recibo da autoridade foi adicionado."
+        },
+        {
+          "word": "Arquivo criado",
+          "meaning": "A relação foi criada e salva no Drive."
         }
       ],
       "questions": [
@@ -1436,6 +1532,15 @@
             "devido às autoridades",
             "repasses vencidos",
             "pagamentos obrigatórios a fazer"
+          ]
+        },
+        {
+          "key": "owed-make-file",
+          "question": "Criar um arquivo pela lista",
+          "answer": "Clique em Criar arquivo em uma linha de Pessoas › Folha de pagamento › Obrigatórios para baixar o arquivo. Envie-o na página do provedor ou no portal da autoridade e pague lá; depois registre o pagamento aqui. O arquivo também é salvo no Drive com a linha, e a linha mostra Arquivo criado.",
+          "words": [
+            "criar arquivo",
+            "baixar relação"
           ]
         },
         {

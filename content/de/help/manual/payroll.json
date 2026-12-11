@@ -145,6 +145,49 @@
           ]
         },
         {
+          "key": "run-make-file",
+          "question": "Die Datei für eine Zeile erstellen",
+          "answer": "Klicken Sie bei einer Zeile im Schritt Gesetzlich des Laufs auf Datei erstellen, um die Datei der Zeile herunterzuladen, in dem Format, das ihr Zahlungsanbieter oder ihre Steuerbehörde annimmt. Laden Sie die Datei auf der Seite des Anbieters oder im Portal der Behörde hoch und zahlen Sie dort; klicken Sie dann bei der Zeile auf Zahlung erfassen. Die Datei wird außerdem mit den Nachweisen der Zeile in Drive gespeichert, und die Zeile zeigt Datei erstellt. Haben Sie danach eine Personalnummer oder eine Arbeitgebernummer geändert? Klicken Sie erneut auf Datei erstellen: Die Datei in Drive wird ersetzt, die frühere bleibt in ihrem Verlauf. Nur wer gesetzliche Zahlungen verwaltet, kann die Datei erstellen oder öffnen, und jedes Öffnen wird festgehalten.",
+          "words": [
+            "Datei erstellen",
+            "Aufstellung",
+            "Aufstellung herunterladen",
+            "Beitragsaufstellung"
+          ]
+        },
+        {
+          "key": "run-make-file-pension",
+          "question": "Die Rentendatei erstellen",
+          "answer": "Wird die Rente über den Zahlungsanbieter gezahlt, ergibt Datei erstellen eine Datei für alle Rentenfondsverwalter: eine Zeile je Person mit Personalnummer, RSA PIN, Name, Beiträgen und dem Code ihres Verwalters, ohne Kopfzeile. Laden Sie sie auf der Seite des Anbieters hoch und zahlen Sie dort mit der RRR, die Sie erhalten; erfassen Sie die Zahlung dann hier. Wird die Rente anders gezahlt, ist die Datei die allgemeine Rentenaufstellung mit Kopfzeile, für den Anbieter oder die Bank, die Sie nutzen.",
+          "words": [
+            "Rentendatei",
+            "Rentenaufstellung",
+            "RSA PIN Datei",
+            "Rente hochladen"
+          ]
+        },
+        {
+          "key": "run-make-file-paye",
+          "question": "Die PAYE-Datei erstellen",
+          "answer": "Jede PAYE-Zeile eines Bundesstaats hat ihre eigene Datei. Für das FCT ist es die PAYE-Arbeitsmappe des FCT Internal Revenue Service, mit den Jahreszahlen jeder Person aus dem Monat errechnet: Tragen Sie Mietentlastung, NHIS und die Steuerstufen ein, wenn das Portal danach fragt. Für jeden anderen Bundesstaat ist es eine PAYE-Aufstellung mit Kopfzeile: Ihre Tax ID, der Bundesstaat, der Monat und für jede Person Tax ID, Steuernummer des Bundesstaats, Bruttolohn, steuerpflichtiger Lohn und Steuer. Laden Sie sie im Portal der Steuerbehörde des Bundesstaats hoch und zahlen Sie dort; erfassen Sie die Zahlung dann hier.",
+          "words": [
+            "PAYE-Datei",
+            "PAYE-Aufstellung",
+            "FCT PAYE",
+            "Steueraufstellung"
+          ]
+        },
+        {
+          "key": "run-make-file-nhf",
+          "question": "Die NHF-Datei erstellen",
+          "answer": "Die Datei der NHF-Zeile listet die NHF-Nummer und den Beitrag jeder Person für den Monat unter Ihrer NHF-Arbeitgebernummer, mit Kopfzeile. Laden Sie sie im Portal des Wohnungsbaufonds oder auf der Seite des Zahlungsanbieters hoch und zahlen Sie dort; erfassen Sie die Zahlung dann hier. NSITF und ITF nehmen keine Datei an: Zahlen Sie dort den Betrag und erfassen Sie ihn hier.",
+          "words": [
+            "NHF-Datei",
+            "NHF-Aufstellung",
+            "Aufstellung Wohnungsbaufonds"
+          ]
+        },
+        {
           "key": "run-remittance-account",
           "question": "Von welchem Konto wird eine gesetzliche Zahlung bezahlt?",
           "answer": "Wenn „Bezahlen“ sie anlegt, nimmt jede Zahlung das Konto ihrer Abgabe, falls die Abgabe unter Einstellungen › Lohnabrechnung › Gesetzliche Abgaben eines hat; sonst das Konto der Abrechnungsgruppe; sonst das Konto, von dem das Nettogehalt gezahlt wurde. Ein Konto, das stillgelegt ist oder eine andere Währung als der Lauf hat, wird übersprungen.",
@@ -711,6 +754,55 @@
           "words": [
             "kein Zahlung erfassen",
             "Zahlung lässt sich nicht erfassen"
+          ]
+        },
+        {
+          "key": "make-file-refused",
+          "symptom": "Datei erstellen meldet fehlende Nummern",
+          "cause": "Eine Datei, die die Behörde ablehnen würde, wird nie erstellt. Die Meldung nennt jede Person oder Ihre Organisation und was zu korrigieren ist: eine Personalnummer, eine RSA PIN, eine Tax ID, eine NHF-Nummer, einen Rentenfondsverwalter oder eine Ihrer Arbeitgebernummern. Renten-, Steuer- und NHF-Nummern einer Person sind die, die bei der Zahlung des Laufs hinterlegt waren.",
+          "steps": [
+            {
+              "lead": "Tragen Sie die Personalnummer ein",
+              "rest": "im Profil der Person, wenn sie fehlt oder doppelt ist.",
+              "see": "Die Personalnummer steht im Profil."
+            },
+            {
+              "lead": "Öffnen Sie Gesetzliche Abgaben",
+              "rest": "für Ihre Arbeitgebernummer oder Ihren Code beim Zahlungsanbieter.",
+              "see": "Die Nummer steht beim Programm."
+            },
+            {
+              "lead": "Klicken Sie erneut auf Datei erstellen",
+              "rest": "bei der Zeile.",
+              "see": "Die Datei wird heruntergeladen und die Zeile zeigt Datei erstellt."
+            }
+          ],
+          "words": [
+            "Datei erstellen abgelehnt",
+            "Aufstellung unvollständig",
+            "Personalnummer fehlt",
+            "Datei nicht erstellt"
+          ]
+        },
+        {
+          "key": "make-file-not-offered",
+          "symptom": "Datei erstellen wird bei einer Zeile nicht angeboten",
+          "cause": "Eine Datei wird nur erstellt, solange die Zeile noch geschuldet ist und jemand darauf nicht zurückgehalten wird. NSITF und ITF nehmen keine Datei an. Eine bezahlte Zeile behält die Datei, mit der sie bezahlt wurde. Zum Erstellen braucht man das Recht, gesetzliche Zahlungen zu verwalten.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie die Datei in Drive",
+              "rest": "bei einer bezahlten Zeile: Sie liegt bei den Nachweisen der Zeile.",
+              "see": "Die Datei öffnet sich."
+            },
+            {
+              "lead": "Bitten Sie einen Administrator",
+              "rest": "um das Recht, gesetzliche Zahlungen zu verwalten.",
+              "see": "Die Zeile bietet Datei erstellen an."
+            }
+          ],
+          "words": [
+            "kein Datei erstellen",
+            "Datei kann nicht erstellt werden"
           ]
         }
       ]
@@ -1425,6 +1517,10 @@
         {
           "word": "Quittiert",
           "meaning": "Der Beleg der Behörde ist hinzugefügt."
+        },
+        {
+          "word": "Datei erstellt",
+          "meaning": "Die Aufstellung ist erstellt und in Drive gespeichert."
         }
       ],
       "questions": [
@@ -1436,6 +1532,15 @@
             "den Behörden geschuldet",
             "überfällige Abführungen",
             "fällige gesetzliche Zahlungen"
+          ]
+        },
+        {
+          "key": "owed-make-file",
+          "question": "Eine Datei aus der Liste erstellen",
+          "answer": "Klicken Sie bei einer Zeile unter Personal › Lohnabrechnung › Gesetzlich auf Datei erstellen, um ihre Datei herunterzuladen. Laden Sie sie auf der Seite des Anbieters oder im Portal der Behörde hoch und zahlen Sie dort; erfassen Sie die Zahlung dann hier. Die Datei wird außerdem mit der Zeile in Drive gespeichert, und die Zeile zeigt Datei erstellt.",
+          "words": [
+            "Datei erstellen",
+            "Aufstellung herunterladen"
           ]
         },
         {
