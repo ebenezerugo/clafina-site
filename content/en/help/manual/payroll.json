@@ -135,7 +135,7 @@
         {
           "key": "run-raise-payment",
           "question": "Pay over what a run owes",
-          "answer": "On the run's Statutory step, press Raise payment on a row, check the bank account it is paid from, and confirm. It makes a payment request to that row's recipient for the whole amount, approved and paid in Finance › Payment requests like any other. The row then shows the request and reads Payment raised. A row paid through a payment provider or on the authority's portal has no Raise payment.",
+          "answer": "On the run's Statutory step, press Raise payment on a row, check the bank account it is paid from, and confirm. It makes a payment request to that row's recipient for the whole amount, approved and paid in Finance › Payment requests like any other. The row then shows the request and reads Payment raised. A row paid through a payment provider or on the authority's portal has no Raise payment. For other deductions, such as union dues or loan repayments, the account starts as the pay group's, or else the account net pay was paid from.",
           "words": [
             "raise payment",
             "pay over PAYE",
@@ -147,7 +147,7 @@
         {
           "key": "run-make-file",
           "question": "Make the schedule file for a row",
-          "answer": "Press Make file on a row of the run's Statutory step. The app writes the row's schedule in the format its authority or payment provider takes, saves it to Drive with the row's proofs, and downloads it to your device. The row reads File made. Changed a staff number or an employer number afterwards? Press Make file again: the file in Drive is replaced, and the earlier one stays in its history. Only people who manage statutory payments can make or open the file, and each opening is recorded.",
+          "answer": "Press Make file on a row of the run's Statutory step to download the row's file, in the format its payment provider or tax authority takes. Upload the file on the provider's page or the authority's portal and pay there, then press Record payment on the row. The file is also saved to Drive with the row's proofs, and the row reads File made. Changed a staff number or an employer number afterwards? Press Make file again: the file in Drive is replaced, and the earlier one stays in its history. Only people who manage statutory payments can make or open the file, and each opening is recorded.",
           "words": [
             "make file",
             "schedule file",
@@ -158,7 +158,7 @@
         {
           "key": "run-make-file-pension",
           "question": "Make the pension file",
-          "answer": "When pension is paid through the payment provider, Make file gives one file for every pension fund administrator: one line per person with their staff ID, RSA PIN, name, contributions and their administrator's code, and no header row. Upload it on the provider's page, which gives you the RRR to pay with. When pension is paid another way, the file is the general pension schedule, with a header row, for the provider or bank you use.",
+          "answer": "When pension is paid through the payment provider, Make file gives one file for every pension fund administrator: one line per person with their staff ID, RSA PIN, name, contributions and their administrator's code, and no header row. Upload it on the provider's page and pay there with the RRR it gives you, then record the payment here. When pension is paid another way, the file is the general pension schedule, with a header row, for the provider or bank you use.",
           "words": [
             "pension file",
             "pension schedule",
@@ -169,7 +169,7 @@
         {
           "key": "run-make-file-paye",
           "question": "Make the PAYE file",
-          "answer": "Each state's PAYE row has its own file. For the FCT it is the FCT Internal Revenue Service's PAYE workbook, with each person's yearly figures worked out from the month: fill in rent relief, NHIS and the tax bands if the portal asks for them. For every other state it is a PAYE schedule with a header row: your Tax ID, the state, the month, and each person's Tax ID, state taxpayer ID, gross pay, taxable pay and tax.",
+          "answer": "Each state's PAYE row has its own file. For the FCT it is the FCT Internal Revenue Service's PAYE workbook, with each person's yearly figures worked out from the month: fill in rent relief, NHIS and the tax bands if the portal asks for them. For every other state it is a PAYE schedule with a header row: your Tax ID, the state, the month, and each person's Tax ID, state taxpayer ID, gross pay, taxable pay and tax. Upload it on the state tax authority's portal and pay there, then record the payment here.",
           "words": [
             "PAYE file",
             "PAYE schedule",
@@ -180,11 +180,29 @@
         {
           "key": "run-make-file-nhf",
           "question": "Make the NHF file",
-          "answer": "The NHF row's file lists each person's NHF number and contribution for the month, under your NHF employer number, with a header row. Upload it on the housing fund's portal, or with the payment provider. NSITF and ITF take no file: they are paid as an amount.",
+          "answer": "The NHF row's file lists each person's NHF number and contribution for the month, under your NHF employer number, with a header row. Upload it on the housing fund's portal or the payment provider's page and pay there, then record the payment here. NSITF and ITF take no file: pay the amount there and record it here.",
           "words": [
             "NHF file",
             "NHF schedule",
             "housing fund schedule"
+          ]
+        },
+        {
+          "key": "run-remittance-account",
+          "question": "Which account is a statutory payment paid from?",
+          "answer": "When Pay creates it, each payment takes the account of its scheme, if the scheme has one in Settings › Payroll › Statutory schemes; otherwise the pay group's account; otherwise the account net pay was paid from. An account that is retired or in another currency than the run is skipped.",
+          "words": [
+            "statutory payment account",
+            "paid from account"
+          ]
+        },
+        {
+          "key": "run-change-remittance-account",
+          "question": "Change the account a statutory payment is paid from",
+          "answer": "On the run's Statutory step, or in People › Payroll › Statutory, press Change account on a row, choose one of your live bank accounts in the same currency and save. It is offered until paying it has started, that is, before it is submitted. A payment brought over from the old Remit step has no Change account.",
+          "words": [
+            "change account",
+            "change pay from account"
           ]
         },
         {
@@ -266,7 +284,7 @@
             },
             {
               "lead": "Press Approve this run,",
-              "rest": "then, in Pay from under the steps, choose where it is paid from and press Pay.",
+              "rest": "then, in Pay from under the steps, check where it is paid from (the pay group's account is suggested; you may change it) and press Pay.",
               "see": "The run shows as paid and a payslip is made for each person."
             }
           ],
@@ -881,6 +899,17 @@
     {
       "page": "/hr/payroll/groups",
       "purpose": "Groups of people paid on the same terms.",
+      "questions": [
+        {
+          "key": "pay-group-pay-from",
+          "question": "Choose the account a pay group pays from",
+          "answer": "Open the pay group and choose Pay from: the business's own bank account that the group's net pay, and its statutory payments (PAYE, pension, NHF, NSITF and ITF), are paid from unless another is chosen. Only live bank accounts in the group's currency are offered, never petty cash. It is optional: clear it to leave it empty.",
+          "words": [
+            "pay group account",
+            "pay from"
+          ]
+        }
+      ],
       "lastChecked": "2026-12-02",
       "troubles": [
         {
@@ -1337,7 +1366,7 @@
             },
             {
               "lead": "Choose the account it is paid from,",
-              "rest": "or leave it empty to pay from the pay group's account.",
+              "rest": "or leave it empty to pay from the pay group's account. Petty cash cannot be chosen.",
               "see": "The scheme shows the account."
             }
           ],
@@ -1508,7 +1537,7 @@
         {
           "key": "owed-make-file",
           "question": "Make a file from the list",
-          "answer": "Press Make file on a row of People › Payroll › Statutory. The file downloads, is saved to Drive with the row, and the row reads File made.",
+          "answer": "Press Make file on a row of People › Payroll › Statutory to download its file. Upload it on the provider's page or the authority's portal and pay there, then record the payment here. The file is also saved to Drive with the row, and the row reads File made.",
           "words": [
             "make file",
             "download schedule"
@@ -1531,6 +1560,15 @@
             "waiting for receipt",
             "add receipt",
             "paid remittances"
+          ]
+        },
+        {
+          "key": "owed-change-account",
+          "question": "Change the account of a payment from the list",
+          "answer": "Press Change account on a row of People › Payroll › Statutory, choose another live bank account in the same currency and save. It is offered until paying it has started, and not for a payment brought over from the old Remit step.",
+          "words": [
+            "change account",
+            "wrong account"
           ]
         }
       ],
