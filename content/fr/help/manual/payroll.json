@@ -135,13 +135,31 @@
         {
           "key": "run-raise-payment",
           "question": "Reverser ce qu'un cycle doit",
-          "answer": "À l'étape Obligatoires du cycle, appuyez sur Créer le paiement sur une ligne, vérifiez le compte bancaire qui paie et confirmez. Cela crée une demande de paiement au destinataire de la ligne pour le montant entier, approuvée et payée dans Finances › Demandes de paiement comme toute autre. La ligne affiche alors la demande et l'état Paiement créé. Une ligne payée par un prestataire de paiement ou sur le portail de l'autorité n'a pas Créer le paiement.",
+          "answer": "À l'étape Obligatoires du cycle, appuyez sur Créer le paiement sur une ligne, vérifiez le compte bancaire qui paie et confirmez. Cela crée une demande de paiement au destinataire de la ligne pour le montant entier, approuvée et payée dans Finances › Demandes de paiement comme toute autre. La ligne affiche alors la demande et l'état Paiement créé. Une ligne payée par un prestataire de paiement ou sur le portail de l'autorité n'a pas Créer le paiement. Pour les autres retenues, comme les cotisations syndicales ou les remboursements de prêt, le compte est d'abord celui du groupe de paie, sinon celui depuis lequel le net a été payé.",
           "words": [
             "créer le paiement",
             "reverser le PAYE",
             "payer la retraite",
             "cotisation syndicale",
             "remboursement de prêt"
+          ]
+        },
+        {
+          "key": "run-remittance-account",
+          "question": "Depuis quel compte un paiement obligatoire est-il payé ?",
+          "answer": "Quand Payer le crée, chaque paiement prend le compte de son régime, si le régime en a un dans Paramètres › Paie › Régimes obligatoires ; sinon le compte du groupe de paie ; sinon le compte depuis lequel le net a été payé. Un compte clos ou dans une autre devise que celle du cycle est ignoré.",
+          "words": [
+            "compte du paiement obligatoire",
+            "compte payeur"
+          ]
+        },
+        {
+          "key": "run-change-remittance-account",
+          "question": "Changer le compte depuis lequel un paiement obligatoire est payé",
+          "answer": "À l'étape Obligatoires du cycle, ou dans Personnel › Paie › Obligatoires, appuyez sur Changer de compte sur une ligne, choisissez un de vos comptes bancaires actifs dans la même devise et enregistrez. C'est proposé tant que le paiement n'a pas commencé, c'est-à-dire avant son envoi. Un paiement repris de l'ancienne étape Reverser n'a pas Changer de compte.",
+          "words": [
+            "changer de compte",
+            "changer le compte payeur"
           ]
         },
         {
@@ -223,7 +241,7 @@
             },
             {
               "lead": "Appuyez sur Approuver ce cycle,",
-              "rest": "puis, dans Payer depuis, juste sous les étapes, choisissez d'où il est payé et appuyez sur Payer.",
+              "rest": "puis, dans Payer depuis, juste sous les étapes, vérifiez d'où il est payé (le compte du groupe de paie est proposé ; vous pouvez le changer) et appuyez sur Payer.",
               "see": "Le cycle apparaît comme payé et un bulletin de paie est créé pour chaque personne."
             }
           ],
@@ -789,6 +807,17 @@
     {
       "page": "/hr/payroll/groups",
       "purpose": "Des groupes de personnes payées aux mêmes conditions.",
+      "questions": [
+        {
+          "key": "pay-group-pay-from",
+          "question": "Choisir le compte depuis lequel un groupe de paie paie",
+          "answer": "Ouvrez le groupe de paie et choisissez Payer depuis : le compte bancaire propre à l'entreprise depuis lequel sont payés le net du groupe et ses paiements obligatoires (PAYE, retraite, NHF, NSITF et ITF), sauf si un autre est choisi. Seuls les comptes bancaires actifs dans la devise du groupe sont proposés, jamais la petite caisse. C'est facultatif : effacez-le pour le laisser vide.",
+          "words": [
+            "compte du groupe de paie",
+            "payer depuis"
+          ]
+        }
+      ],
       "lastChecked": "2026-12-02",
       "troubles": [
         {
@@ -1245,7 +1274,7 @@
             },
             {
               "lead": "Choisissez le compte qui paie,",
-              "rest": "ou laissez vide pour payer depuis le compte du groupe de paie.",
+              "rest": "ou laissez vide pour payer depuis le compte du groupe de paie. La petite caisse ne peut pas être choisie.",
               "see": "Le régime affiche le compte."
             }
           ],
@@ -1426,6 +1455,15 @@
             "en attente de reçu",
             "ajouter le reçu",
             "reversements payés"
+          ]
+        },
+        {
+          "key": "owed-change-account",
+          "question": "Changer le compte d'un paiement depuis la liste",
+          "answer": "Appuyez sur Changer de compte sur une ligne de Personnel › Paie › Obligatoires, choisissez un autre compte bancaire actif dans la même devise et enregistrez. C'est proposé tant que le paiement n'a pas commencé, et pas pour un paiement repris de l'ancienne étape Reverser.",
+          "words": [
+            "changer de compte",
+            "mauvais compte"
           ]
         }
       ],

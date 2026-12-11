@@ -135,13 +135,31 @@
         {
           "key": "run-raise-payment",
           "question": "Abführen, was ein Lauf schuldet",
-          "answer": "Klicken Sie im Schritt Gesetzlich des Laufs bei einer Zeile auf Zahlung anlegen, prüfen Sie das Bankkonto, von dem gezahlt wird, und bestätigen Sie. Das erstellt eine Zahlungsanforderung an den Empfänger der Zeile über den ganzen Betrag, die unter Finanzen › Zahlungsanforderungen wie jede andere freigegeben und bezahlt wird. Die Zeile zeigt dann die Anforderung und den Stand Zahlung angelegt. Eine Zeile, die über einen Zahlungsanbieter oder das Portal der Behörde gezahlt wird, hat kein Zahlung anlegen.",
+          "answer": "Klicken Sie im Schritt Gesetzlich des Laufs bei einer Zeile auf Zahlung anlegen, prüfen Sie das Bankkonto, von dem gezahlt wird, und bestätigen Sie. Das erstellt eine Zahlungsanforderung an den Empfänger der Zeile über den ganzen Betrag, die unter Finanzen › Zahlungsanforderungen wie jede andere freigegeben und bezahlt wird. Die Zeile zeigt dann die Anforderung und den Stand Zahlung angelegt. Eine Zeile, die über einen Zahlungsanbieter oder das Portal der Behörde gezahlt wird, hat kein Zahlung anlegen. Bei anderen Abzügen, etwa Gewerkschaftsbeiträgen oder Darlehensrückzahlungen, ist zunächst das Konto der Abrechnungsgruppe eingetragen, sonst das Konto, von dem das Nettogehalt gezahlt wurde.",
           "words": [
             "Zahlung anlegen",
             "PAYE abführen",
             "Rente zahlen",
             "Gewerkschaftsbeitrag",
             "Darlehensrückzahlung"
+          ]
+        },
+        {
+          "key": "run-remittance-account",
+          "question": "Von welchem Konto wird eine gesetzliche Zahlung bezahlt?",
+          "answer": "Wenn „Bezahlen“ sie anlegt, nimmt jede Zahlung das Konto ihrer Abgabe, falls die Abgabe unter Einstellungen › Lohnabrechnung › Gesetzliche Abgaben eines hat; sonst das Konto der Abrechnungsgruppe; sonst das Konto, von dem das Nettogehalt gezahlt wurde. Ein Konto, das stillgelegt ist oder eine andere Währung als der Lauf hat, wird übersprungen.",
+          "words": [
+            "Konto der gesetzlichen Zahlung",
+            "Zahlen-von-Konto"
+          ]
+        },
+        {
+          "key": "run-change-remittance-account",
+          "question": "Das Konto ändern, von dem eine gesetzliche Zahlung bezahlt wird",
+          "answer": "Klicken Sie im Schritt Gesetzlich des Laufs oder unter Personal › Lohnabrechnung › Gesetzlich bei einer Zeile auf Konto ändern, wählen Sie eines Ihrer aktiven Bankkonten in derselben Währung und speichern Sie. Das geht, bis das Bezahlen begonnen hat, also bevor die Zahlung eingereicht ist. Eine aus dem alten Schritt Abführen übernommene Zahlung hat kein Konto ändern.",
+          "words": [
+            "Konto ändern",
+            "Zahlen-von-Konto ändern"
           ]
         },
         {
@@ -223,7 +241,7 @@
             },
             {
               "lead": "Klicken Sie auf „Lauf freigeben“,",
-              "rest": "wählen Sie dann unter „Zahlen von“ direkt unter den Schritten, wovon gezahlt wird, und klicken Sie auf „Bezahlen“.",
+              "rest": "prüfen Sie dann unter „Zahlen von“ direkt unter den Schritten, wovon gezahlt wird (vorgeschlagen wird das Konto der Abrechnungsgruppe; Sie können es ändern), und klicken Sie auf „Bezahlen“.",
               "see": "Der Lauf erscheint als bezahlt, und für jede Person wird ein Lohnzettel erstellt."
             }
           ],
@@ -789,6 +807,17 @@
     {
       "page": "/hr/payroll/groups",
       "purpose": "Gruppen von Mitarbeitern, die zu denselben Bedingungen bezahlt werden.",
+      "questions": [
+        {
+          "key": "pay-group-pay-from",
+          "question": "Das Konto wählen, von dem eine Abrechnungsgruppe zahlt",
+          "answer": "Öffnen Sie die Abrechnungsgruppe und wählen Sie Zahlen von: das eigene Bankkonto des Unternehmens, von dem das Nettogehalt der Gruppe und ihre gesetzlichen Zahlungen (PAYE, Rente, NHF, NSITF und ITF) gezahlt werden, solange kein anderes gewählt ist. Angeboten werden nur aktive Bankkonten in der Währung der Gruppe, nie die Handkasse. Die Angabe ist freiwillig: Leeren Sie das Feld, um es leer zu lassen.",
+          "words": [
+            "Konto der Abrechnungsgruppe",
+            "Zahlen von"
+          ]
+        }
+      ],
       "lastChecked": "2026-12-02",
       "troubles": [
         {
@@ -1245,7 +1274,7 @@
             },
             {
               "lead": "Wählen Sie das Konto, von dem bezahlt wird,",
-              "rest": "oder lassen Sie es leer, um vom Konto der Abrechnungsgruppe zu zahlen.",
+              "rest": "oder lassen Sie es leer, um vom Konto der Abrechnungsgruppe zu zahlen. Die Handkasse kann nicht gewählt werden.",
               "see": "Die Abgabe zeigt das Konto."
             }
           ],
@@ -1426,6 +1455,15 @@
             "wartet auf Beleg",
             "Beleg hinzufügen",
             "bezahlte Abführungen"
+          ]
+        },
+        {
+          "key": "owed-change-account",
+          "question": "Das Konto einer Zahlung aus der Liste ändern",
+          "answer": "Klicken Sie bei einer Zeile unter Personal › Lohnabrechnung › Gesetzlich auf Konto ändern, wählen Sie ein anderes aktives Bankkonto in derselben Währung und speichern Sie. Das geht, bis das Bezahlen begonnen hat, und nicht bei einer aus dem alten Schritt Abführen übernommenen Zahlung.",
+          "words": [
+            "Konto ändern",
+            "falsches Konto"
           ]
         }
       ],
