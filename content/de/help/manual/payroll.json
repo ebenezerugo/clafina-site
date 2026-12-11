@@ -107,7 +107,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "run-exists",
@@ -193,22 +193,22 @@
         {
           "key": "person-missing-from-run",
           "symptom": "Eine Person fehlt im Lauf",
-          "cause": "Ein Lauf bezahlt die Personen seiner Abrechnungsgruppe, die eine gültige Gehaltsstruktur haben. Wer keine Struktur hat, in einer anderen Gruppe ist oder vor Beginn der Periode ausgeschieden ist, wird nicht bezahlt.",
+          "cause": "Ein Lauf bezahlt die Personen seiner Abrechnungsgruppe, die eine gültige Gehaltsstruktur haben. Wer keine Struktur, keine Abrechnungsgruppe oder in der Periode nichts zu bekommen hat, erhält keine Zeile; der Lauf führt sie unter „Nicht in diesem Lauf“ auf.",
           "steps": [
             {
-              "lead": "Öffnen Sie die Seite Gehaltsstrukturen",
-              "rest": "",
-              "see": "Die Abrechnungsgruppe und das heutige Gehalt jeder Person erscheinen, und wer nicht zur Bezahlung eingerichtet ist."
-            },
-            {
-              "lead": "Geben Sie der Person eine Gehaltsstruktur",
-              "rest": "oder die richtige Abrechnungsgruppe.",
-              "see": "Sie erscheint mit Gehalt und Gruppe."
-            },
-            {
               "lead": "Öffnen Sie den Lauf",
-              "rest": "und klicken Sie auf „Neu berechnen“.",
-              "see": "Die Zeile der Person erscheint."
+              "rest": "und lesen Sie „Nicht in diesem Lauf“.",
+              "see": "Jede Person, die die letzte Berechnung ausgelassen hat, wird mit dem Grund aufgeführt: keine Gehaltsstruktur, nichts zu bezahlen oder keine Abrechnungsgruppe."
+            },
+            {
+              "lead": "Klicken Sie auf den Link neben der Person,",
+              "rest": "um es zu beheben: „Gehaltsstruktur hinzufügen“, „Gehaltsstrukturen“ oder „Abrechnungsgruppe zuweisen“.",
+              "see": "Ihre Gehaltsstruktur oder ihre Personalakte öffnet sich."
+            },
+            {
+              "lead": "Öffnen Sie den Lauf erneut",
+              "rest": "und klicken Sie auf „Berechnen“.",
+              "see": "Die Person hat eine Zeile, und „Nicht in diesem Lauf“ führt sie nicht mehr auf."
             }
           ],
           "words": [
@@ -264,6 +264,62 @@
             "steuer abführen",
             "rente abführen",
             "kein zahlungsempfänger"
+          ]
+        },
+        {
+          "key": "no-paye-table",
+          "symptom": "Ein Lauf führt Personen unter „Keine PAYE-Tabelle“ auf",
+          "cause": "Diese Personen hatten steuerpflichtiges Entgelt, aber am Zahltag des Laufs galt keine PAYE-Tabelle, daher kam ihre PAYE auf null.",
+          "steps": [
+            {
+              "lead": "Öffnen Sie Steuertabellen",
+              "rest": "über den Link neben „Keine PAYE-Tabelle“.",
+              "see": "Die Tabellen und die Zeiträume, in denen sie jeweils gelten, werden angezeigt."
+            },
+            {
+              "lead": "Fügen Sie eine Tabelle hinzu oder legen Sie ihre Daten fest,",
+              "rest": "sodass am Zahltag eine gilt.",
+              "see": "Die Tabelle wird für dieses Datum als gültig angezeigt."
+            },
+            {
+              "lead": "Öffnen Sie den Lauf",
+              "rest": "und klicken Sie auf „Neu berechnen“.",
+              "see": "Ihre PAYE erscheint, und „Keine PAYE-Tabelle“ führt sie nicht mehr auf."
+            }
+          ],
+          "words": [
+            "keine paye",
+            "paye null",
+            "steuertabelle fehlt",
+            "keine steuertabelle"
+          ]
+        },
+        {
+          "key": "run-not-in-books",
+          "symptom": "Ein bezahlter Lauf meldet „Noch nicht in der Buchhaltung“",
+          "cause": "Der Lauf ist bezahlt und seine Lohnzettel sind erstellt, aber die Buchhaltung hat seine Buchung abgelehnt, aus dem angezeigten Grund, etwa weil kein Konto für PAYE-Verbindlichkeiten festgelegt ist. Die Buchung wartet unter „Nicht im Hauptbuch“, bis sie gebucht wird.",
+          "steps": [
+            {
+              "lead": "Lesen Sie den Grund",
+              "rest": "neben „Noch nicht in der Buchhaltung“.",
+              "see": "Er nennt, was der Buchhaltung fehlt."
+            },
+            {
+              "lead": "Beheben Sie es in der Finanzbuchhaltung,",
+              "rest": "zum Beispiel indem Sie das genannte Konto festlegen.",
+              "see": "Das Konto wird bei seiner Rolle angezeigt."
+            },
+            {
+              "lead": "Klicken Sie auf „Nicht im Hauptbuch“",
+              "rest": "und dann auf „Alle erneut versuchen“.",
+              "see": "Der Lauf verschwindet aus der Liste, und die Laufseite zeigt „In der Buchhaltung“ mit der Buchungsnummer."
+            }
+          ],
+          "words": [
+            "lohnabrechnung nicht gebucht",
+            "lohn nicht in buchhaltung",
+            "lohnbuchung fehlt",
+            "buchungsstau lohn"
           ]
         }
       ]

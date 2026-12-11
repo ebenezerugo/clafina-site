@@ -107,7 +107,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "run-exists",
@@ -193,22 +193,22 @@
         {
           "key": "person-missing-from-run",
           "symptom": "Falta una persona en el proceso",
-          "cause": "Un proceso paga a las personas de su grupo de pago que tienen una estructura salarial vigente. Quien no tiene estructura, está en otro grupo o se fue antes de que empezara el periodo no cobra.",
+          "cause": "Un proceso paga a las personas de su grupo de pago que tienen una estructura salarial vigente. Quien no tiene estructura, ni grupo de pago, o nada que cobrar en el periodo, no recibe línea; el proceso lo enumera en Fuera de este proceso.",
           "steps": [
             {
-              "lead": "Abra Estructuras salariales",
-              "rest": "",
-              "see": "Se muestran el grupo de pago y el sueldo actual de cada persona, y quién no tiene pago asignado."
-            },
-            {
-              "lead": "Dé a la persona una estructura salarial",
-              "rest": "o el grupo de pago correcto.",
-              "see": "Aparece con un sueldo y un grupo."
-            },
-            {
               "lead": "Abra el proceso",
-              "rest": "y pulse Calcular de nuevo.",
-              "see": "Aparece la línea de la persona."
+              "rest": "y lea Fuera de este proceso.",
+              "see": "Cada persona que dejó fuera el último cálculo aparece con el motivo: sin estructura salarial, nada que pagar o sin grupo de pago."
+            },
+            {
+              "lead": "Pulse el enlace junto a la persona",
+              "rest": "para corregirlo: Agregar una estructura salarial, Estructuras salariales o Asignar un grupo de pago.",
+              "see": "Se abre su estructura salarial o su ficha de personal."
+            },
+            {
+              "lead": "Abra el proceso de nuevo",
+              "rest": "y pulse Calcular.",
+              "see": "La persona tiene una línea, y Fuera de este proceso ya no la enumera."
             }
           ],
           "words": [
@@ -264,6 +264,62 @@
             "remitir impuestos",
             "pagar la pensión",
             "sin beneficiario"
+          ]
+        },
+        {
+          "key": "no-paye-table",
+          "symptom": "Un proceso enumera personas en Sin tabla de PAYE",
+          "cause": "Esas personas tenían pago sujeto a impuestos, pero no había ninguna tabla de PAYE vigente en la fecha de pago del proceso, así que su PAYE quedó en cero.",
+          "steps": [
+            {
+              "lead": "Abra Tablas de impuestos",
+              "rest": "desde el enlace junto a Sin tabla de PAYE.",
+              "see": "Se muestran las tablas y las fechas en que cada una está vigente."
+            },
+            {
+              "lead": "Agregue una tabla o fije sus fechas",
+              "rest": "para que haya una vigente en la fecha de pago.",
+              "see": "La tabla aparece como vigente en esa fecha."
+            },
+            {
+              "lead": "Abra el proceso",
+              "rest": "y pulse Calcular de nuevo.",
+              "see": "Aparece su PAYE, y Sin tabla de PAYE ya no los enumera."
+            }
+          ],
+          "words": [
+            "sin paye",
+            "paye en cero",
+            "falta tabla de impuestos",
+            "sin tabla de impuestos"
+          ]
+        },
+        {
+          "key": "run-not-in-books",
+          "symptom": "Un proceso pagado dice Aún no está en los libros",
+          "cause": "El proceso está pagado y sus recibos de nómina están hechos, pero los libros rechazaron su asiento, por el motivo que se muestra, por ejemplo una cuenta sin definir para el PAYE por pagar. El asiento espera en Fuera del libro mayor hasta que se registre.",
+          "steps": [
+            {
+              "lead": "Lea el motivo",
+              "rest": "junto a Aún no está en los libros.",
+              "see": "Indica qué le falta a los libros."
+            },
+            {
+              "lead": "Corríjalo en Finanzas,",
+              "rest": "por ejemplo definiendo la cuenta que nombra.",
+              "see": "La cuenta aparece junto a su función."
+            },
+            {
+              "lead": "Pulse Fuera del libro mayor",
+              "rest": "y luego Volver a intentar todos.",
+              "see": "El proceso sale de la lista, y la página del proceso muestra En los libros con su número de asiento."
+            }
+          ],
+          "words": [
+            "nómina no registrada",
+            "nómina no está en los libros",
+            "falta asiento de nómina",
+            "asientos de nómina pendientes"
           ]
         }
       ]

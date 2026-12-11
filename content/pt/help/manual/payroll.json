@@ -107,7 +107,7 @@
           ]
         }
       ],
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "run-exists",
@@ -193,22 +193,22 @@
         {
           "key": "person-missing-from-run",
           "symptom": "Uma pessoa está faltando na folha",
-          "cause": "Uma folha paga as pessoas do seu grupo de pagamento que têm uma estrutura salarial em vigor. Quem não tem estrutura, está em outro grupo ou saiu antes de o período começar não é pago.",
+          "cause": "Uma folha paga as pessoas do seu grupo de pagamento que têm uma estrutura salarial em vigor. Quem não tem estrutura, não tem grupo de pagamento ou não tem nada a receber no período fica sem linha; a folha lista essas pessoas em Fora desta folha.",
           "steps": [
             {
-              "lead": "Abra Estruturas salariais",
-              "rest": "",
-              "see": "O grupo de pagamento e o salário atual de cada pessoa aparecem, e quem não está configurado para receber."
-            },
-            {
-              "lead": "Dê à pessoa uma estrutura salarial",
-              "rest": "ou o grupo de pagamento certo.",
-              "see": "Ela aparece com um salário e um grupo."
-            },
-            {
               "lead": "Abra a folha",
-              "rest": "e clique em Calcular de novo.",
-              "see": "A linha da pessoa aparece."
+              "rest": "e leia Fora desta folha.",
+              "see": "Cada pessoa que o último cálculo deixou de fora aparece com o motivo: sem estrutura salarial, nada a pagar ou sem grupo de pagamento."
+            },
+            {
+              "lead": "Clique no link ao lado da pessoa",
+              "rest": "para corrigir: Adicionar uma estrutura salarial, Estruturas salariais ou Atribuir um grupo de pagamento.",
+              "see": "A estrutura salarial ou o cadastro dela é aberto."
+            },
+            {
+              "lead": "Abra a folha de novo",
+              "rest": "e clique em Calcular.",
+              "see": "A pessoa tem uma linha, e Fora desta folha não a lista mais."
             }
           ],
           "words": [
@@ -264,6 +264,62 @@
             "repassar imposto",
             "repassar previdência",
             "sem beneficiário"
+          ]
+        },
+        {
+          "key": "no-paye-table",
+          "symptom": "Uma folha lista pessoas em Sem tabela de PAYE",
+          "cause": "Essas pessoas tinham pagamento tributável, mas nenhuma tabela de PAYE estava em vigor na data de pagamento da folha, então o PAYE delas ficou em zero.",
+          "steps": [
+            {
+              "lead": "Abra Tabelas de imposto",
+              "rest": "pelo link ao lado de Sem tabela de PAYE.",
+              "see": "As tabelas e as datas em que cada uma está em vigor aparecem."
+            },
+            {
+              "lead": "Adicione uma tabela ou defina as datas dela,",
+              "rest": "para que uma esteja em vigor na data de pagamento.",
+              "see": "A tabela aparece em vigor nessa data."
+            },
+            {
+              "lead": "Abra a folha",
+              "rest": "e clique em Calcular de novo.",
+              "see": "O PAYE delas aparece, e Sem tabela de PAYE não as lista mais."
+            }
+          ],
+          "words": [
+            "sem paye",
+            "paye zerado",
+            "falta tabela de imposto",
+            "sem tabela de imposto"
+          ]
+        },
+        {
+          "key": "run-not-in-books",
+          "symptom": "Uma folha paga diz Ainda fora dos livros",
+          "cause": "A folha está paga e os holerites foram gerados, mas os livros recusaram o lançamento dela, pelo motivo mostrado, como uma conta não definida para o PAYE a pagar. O lançamento espera em Fora do razão até ser contabilizado.",
+          "steps": [
+            {
+              "lead": "Leia o motivo",
+              "rest": "ao lado de Ainda fora dos livros.",
+              "see": "Ele diz o que falta nos livros."
+            },
+            {
+              "lead": "Corrija em Finanças,",
+              "rest": "por exemplo definindo a conta que ele cita.",
+              "see": "A conta aparece junto da função dela."
+            },
+            {
+              "lead": "Clique em Fora do razão",
+              "rest": "e depois em Tentar todos de novo.",
+              "see": "A folha sai da lista, e a página da folha mostra Nos livros com o número do lançamento."
+            }
+          ],
+          "words": [
+            "folha não contabilizada",
+            "folha fora dos livros",
+            "lançamento da folha faltando",
+            "fila de lançamentos da folha"
           ]
         }
       ]
