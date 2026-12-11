@@ -336,20 +336,55 @@
     {
       "page": "/products/categories",
       "purpose": "Grupos que mantienen ordenados sus productos.",
-      "lastChecked": "2026-12-02",
+      "questions": [
+        {
+          "key": "category-add-subcategory",
+          "question": "Poner una categoría dentro de otra categoría",
+          "answer": "Productos › Categorías muestra sus categorías como un árbol. Para agregar una dentro de otra, abra el menú de la fila de la categoría superior y elija Agregar subcategoría, o elija Agregar categoría y escoja la Categoría superior. Para mover una, abra su menú, elija Mover… y escoja la nueva categoría superior, o Sin categoría superior (nivel principal). Para cambiarle el nombre, elija Cambiar nombre. El árbol puede tener hasta 6 niveles de profundidad, por ejemplo Bebidas › Refrescos › Jugos. Un producto pertenece a una sola categoría, normalmente la más interna. Dos categorías pueden tener el mismo nombre si están bajo categorías superiores distintas. Cada fila muestra cuántos productos hay en la propia categoría y cuántos en total, contando sus subcategorías.",
+          "words": [
+            "subcategoría",
+            "categoría anidada",
+            "árbol de categorías",
+            "categoría superior",
+            "mover categoría",
+            "cambiar nombre de categoría",
+            "categoría hija",
+            "agregar subcategoría"
+          ]
+        },
+        {
+          "key": "category-includes-subcategories",
+          "question": "Elegir una categoría e incluir todo lo que hay debajo",
+          "answer": "Dondequiera que elija una categoría, todo lo que está debajo entra también. Elegir Bebidas incluye además los productos de Refrescos y de Jugos. Esto vale para el filtro de la lista de productos, las reglas de las listas de precios y de los descuentos, las autorizaciones de caja, el surtido de los canales y las asignaciones de categorías de los mercados en línea. Una subcategoría sin asignación propia usa la de su categoría superior más cercana. Una regla sobre una categoría sin subcategorías cubre lo mismo que antes; llega más lejos solo si le agrega subcategorías a esa categoría.",
+          "words": [
+            "incluir subcategorías",
+            "filtro por categoría",
+            "regla por categoría",
+            "todo lo que hay bajo una categoría",
+            "descuento por categoría",
+            "regla de precio por categoría"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "category-cannot-delete",
           "symptom": "No puedo eliminar una categoría",
-          "cause": "Todavía hay productos o subcategorías en ella. Una categoría que tiene algo adentro no se puede eliminar hasta que se pasen a otra.",
+          "cause": "Todavía hay productos o subcategorías en ella. Una categoría no se puede eliminar mientras tenga alguno de los dos. Si tiene subcategorías, Eliminar no está disponible en su menú y el mensaje dice: Primero pase o elimine sus subcategorías. Cuando elimina varias categorías a la vez, las que tienen subcategorías se omiten, el mensaje dice por qué y las demás se eliminan.",
           "steps": [
             {
               "lead": "Abra la categoría",
-              "rest": "y vea qué productos y subcategorías tiene.",
+              "rest": "y vea qué subcategorías y productos tiene.",
               "see": "La lista que menciona el mensaje."
             },
             {
-              "lead": "Páselos",
+              "lead": "Primero pase o elimine sus subcategorías,",
+              "rest": "empezando por la más interna.",
+              "see": "La categoría ya no tiene subcategorías."
+            },
+            {
+              "lead": "Pase sus productos",
               "rest": "a otra categoría.",
               "see": "La categoría está vacía."
             },
@@ -362,13 +397,15 @@
           "words": [
             "quitar categoría",
             "categoría en uso",
-            "la categoría no se elimina"
+            "la categoría no se elimina",
+            "subcategorías primero",
+            "omitida al eliminar"
           ]
         },
         {
           "key": "category-cannot-move",
           "symptom": "Una categoría no se mueve adonde quiero",
-          "cause": "Una categoría no puede quedar dentro de sí misma ni dentro de una de sus propias subcategorías, y el árbol tiene un límite de cuántos niveles de profundidad admite.",
+          "cause": "Una categoría no puede quedar dentro de sí misma ni dentro de una de sus propias subcategorías, por eso la lista de Mover… las deja fuera. El árbol tiene como máximo 6 niveles de profundidad, y las subcategorías que se mueven con ella también cuentan. Además, la nueva categoría superior no puede tener ya una categoría con el mismo nombre.",
           "steps": [
             {
               "lead": "Elija otra categoría superior",
@@ -376,15 +413,22 @@
               "see": "La categoría superior se acepta."
             },
             {
-              "lead": "Aplane el árbol",
-              "rest": "si ya llegó a la profundidad máxima permitida.",
+              "lead": "Cuente los niveles",
+              "rest": "de la rama que está moviendo. Si el resultado pasara de 6 niveles, elija una categoría superior más arriba.",
               "see": "La categoría queda en un nivel permitido."
+            },
+            {
+              "lead": "Cámbiele el nombre",
+              "rest": "si la nueva categoría superior ya tiene una categoría con ese nombre.",
+              "see": "La categoría se mueve."
             }
           ],
           "words": [
             "categoría superior",
             "subcategoría no permitida",
-            "demasiados niveles"
+            "demasiados niveles",
+            "nombre ya usado",
+            "mismo nombre bajo la categoría superior"
           ]
         }
       ]

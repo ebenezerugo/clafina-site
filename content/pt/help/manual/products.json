@@ -336,20 +336,55 @@
     {
       "page": "/products/categories",
       "purpose": "Grupos que mantêm seus produtos organizados.",
-      "lastChecked": "2026-12-02",
+      "questions": [
+        {
+          "key": "category-add-subcategory",
+          "question": "Colocar uma categoria dentro de outra categoria",
+          "answer": "Produtos › Categorias mostra suas categorias como uma árvore. Para adicionar uma dentro de outra, abra o menu da linha da categoria superior e escolha Adicionar subcategoria, ou escolha Adicionar categoria e selecione a Categoria superior. Para mover uma, abra o menu dela, escolha Mover… e selecione a nova categoria superior, ou Sem categoria superior (nível principal). Para renomear, escolha Renomear. A árvore pode ter até 6 níveis de profundidade, por exemplo Bebidas › Refrigerantes › Suco. Um produto pertence a uma só categoria, em geral a mais interna. Duas categorias podem ter o mesmo nome se estiverem sob categorias superiores diferentes. Cada linha mostra quantos produtos há na própria categoria e quantos no total, contando suas subcategorias.",
+          "words": [
+            "subcategoria",
+            "categoria aninhada",
+            "árvore de categorias",
+            "categoria superior",
+            "mover categoria",
+            "renomear categoria",
+            "categoria filha",
+            "adicionar subcategoria"
+          ]
+        },
+        {
+          "key": "category-includes-subcategories",
+          "question": "Escolher uma categoria e incluir tudo o que há abaixo dela",
+          "answer": "Onde quer que você escolha uma categoria, tudo o que está abaixo dela entra junto. Escolher Bebidas inclui também os produtos de Refrigerantes e de Suco. Isso vale para o filtro da lista de produtos, as regras das tabelas de preços e dos descontos, as permissões do caixa, o sortimento dos canais e os mapas de categorias dos marketplaces. Uma subcategoria sem mapa próprio usa o da categoria superior mais próxima. Uma regra sobre uma categoria sem subcategorias cobre o mesmo que antes; ela só alcança mais coisas quando você adiciona subcategorias a essa categoria.",
+          "words": [
+            "incluir subcategorias",
+            "filtro por categoria",
+            "regra por categoria",
+            "tudo abaixo de uma categoria",
+            "desconto por categoria",
+            "regra de preço por categoria"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "category-cannot-delete",
           "symptom": "Não consigo excluir uma categoria",
-          "cause": "Ainda há produtos ou subcategorias nela. Uma categoria com qualquer coisa dentro não pode ser excluída até que eles sejam movidos para outra.",
+          "cause": "Ainda há produtos ou subcategorias nela. Uma categoria não pode ser excluída enquanto tiver algum dos dois. Se tiver subcategorias, Excluir fica indisponível no menu dela e a mensagem diz: Mova ou exclua primeiro as subcategorias dela. Quando você exclui várias categorias de uma vez, as que têm subcategorias são puladas, a mensagem diz o motivo e as outras são excluídas.",
           "steps": [
             {
               "lead": "Abra a categoria",
-              "rest": "e veja quais produtos e subcategorias há nela.",
+              "rest": "e veja quais subcategorias e produtos há nela.",
               "see": "A lista que a mensagem menciona."
             },
             {
-              "lead": "Mova-os",
+              "lead": "Mova ou exclua primeiro as subcategorias dela,",
+              "rest": "começando pela mais interna.",
+              "see": "A categoria não tem mais subcategorias."
+            },
+            {
+              "lead": "Mova os produtos dela",
               "rest": "para outra categoria.",
               "see": "A categoria está vazia."
             },
@@ -362,13 +397,15 @@
           "words": [
             "remover categoria",
             "categoria em uso",
-            "categoria não exclui"
+            "categoria não exclui",
+            "subcategorias primeiro",
+            "pulada ao excluir"
           ]
         },
         {
           "key": "category-cannot-move",
           "symptom": "Uma categoria não vai para onde eu quero",
-          "cause": "Uma categoria não pode ficar dentro de si mesma nem de uma das próprias subcategorias, e a árvore tem um limite de quantos níveis de profundidade ela pode ter.",
+          "cause": "Uma categoria não pode ficar dentro de si mesma nem de uma das próprias subcategorias, por isso a lista de Mover… deixa essas de fora. A árvore tem no máximo 6 níveis de profundidade, e as subcategorias que vão junto também contam. A nova categoria superior também não pode já ter uma categoria com o mesmo nome.",
           "steps": [
             {
               "lead": "Escolha outra categoria superior",
@@ -376,15 +413,22 @@
               "see": "A categoria superior é aceita."
             },
             {
-              "lead": "Simplifique a árvore",
-              "rest": "se ela já estiver tão funda quanto pode.",
+              "lead": "Conte os níveis",
+              "rest": "do ramo que você está movendo. Se o resultado passar de 6 níveis, escolha uma categoria superior mais acima.",
               "see": "A categoria fica em um nível permitido."
+            },
+            {
+              "lead": "Renomeie-a",
+              "rest": "se a nova categoria superior já tiver uma categoria com esse nome.",
+              "see": "A categoria é movida."
             }
           ],
           "words": [
             "categoria superior",
             "subcategoria não permitida",
-            "níveis demais"
+            "níveis demais",
+            "nome já usado",
+            "mesmo nome sob a categoria superior"
           ]
         }
       ]

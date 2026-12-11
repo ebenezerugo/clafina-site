@@ -336,20 +336,55 @@
     {
       "page": "/products/categories",
       "purpose": "Des groupes pour garder vos produits en ordre.",
-      "lastChecked": "2026-12-02",
+      "questions": [
+        {
+          "key": "category-add-subcategory",
+          "question": "Mettre une catégorie dans une autre catégorie",
+          "answer": "Produits › Catégories montre vos catégories sous forme d'arborescence. Pour en ajouter une dans une autre, ouvrez le menu de la ligne du parent et choisissez Ajouter une sous-catégorie, ou choisissez Ajouter une catégorie et indiquez le Parent. Pour en déplacer une, ouvrez son menu, choisissez Déplacer…, puis indiquez le nouveau parent, ou Aucun parent (niveau supérieur). Pour la renommer, choisissez Renommer. L'arborescence peut descendre jusqu'à 6 niveaux, par exemple Boissons › Boissons sans alcool › Jus. Un produit appartient à une seule catégorie, en général la plus profonde. Deux catégories peuvent porter le même nom si elles sont sous des parents différents. Chaque ligne indique combien de produits sont dans la catégorie elle-même et combien en tout, sous-catégories comprises.",
+          "words": [
+            "sous-catégorie",
+            "catégorie imbriquée",
+            "arborescence des catégories",
+            "catégorie parente",
+            "déplacer une catégorie",
+            "renommer une catégorie",
+            "catégorie enfant",
+            "ajouter une sous-catégorie"
+          ]
+        },
+        {
+          "key": "category-includes-subcategories",
+          "question": "Choisir une catégorie en incluant tout ce qu'elle contient",
+          "answer": "Partout où vous choisissez une catégorie, tout ce qui se trouve dessous est inclus aussi. Choisir Boissons fait aussi entrer les produits de Boissons sans alcool et de Jus. Cela s'applique au filtre de la liste des produits, aux règles des grilles tarifaires et des remises, aux autorisations de caisse, à l'assortiment des canaux et aux correspondances de catégories des places de marché. Une sous-catégorie sans correspondance propre utilise celle de son parent le plus proche. Une règle sur une catégorie sans sous-catégorie couvre exactement ce qu'elle couvrait avant ; elle va plus loin seulement si vous ajoutez des sous-catégories à cette catégorie.",
+          "words": [
+            "inclure les sous-catégories",
+            "filtre par catégorie",
+            "règle par catégorie",
+            "tout ce qui est sous une catégorie",
+            "remise par catégorie",
+            "règle de prix par catégorie"
+          ]
+        }
+      ],
+      "lastChecked": "2026-12-11",
       "troubles": [
         {
           "key": "category-cannot-delete",
           "symptom": "Je ne peux pas supprimer une catégorie",
-          "cause": "Des produits ou des sous-catégories y sont encore. Une catégorie qui contient quoi que ce soit ne peut pas être supprimée tant qu'ils ne sont pas déplacés vers une autre.",
+          "cause": "Des produits ou des sous-catégories y sont encore. Une catégorie ne peut pas être supprimée tant qu'elle en contient. Si elle a des sous-catégories, Supprimer est indisponible dans son menu et le message dit : Déplacez ou supprimez d'abord ses sous-catégories. Quand vous supprimez plusieurs catégories à la fois, celles qui ont des sous-catégories sont ignorées, le message dit pourquoi, et les autres sont supprimées.",
           "steps": [
             {
               "lead": "Ouvrez la catégorie",
-              "rest": "et voyez quels produits et sous-catégories elle contient.",
+              "rest": "et voyez quelles sous-catégories et quels produits elle contient.",
               "see": "La liste que le message mentionne."
             },
             {
-              "lead": "Déplacez-les",
+              "lead": "Déplacez ou supprimez d'abord ses sous-catégories,",
+              "rest": "en commençant par la plus profonde.",
+              "see": "La catégorie n'a plus de sous-catégorie."
+            },
+            {
+              "lead": "Déplacez ses produits",
               "rest": "vers une autre catégorie.",
               "see": "La catégorie est vide."
             },
@@ -362,13 +397,15 @@
           "words": [
             "enlever une catégorie",
             "catégorie utilisée",
-            "la catégorie ne se supprime pas"
+            "la catégorie ne se supprime pas",
+            "sous-catégories d'abord",
+            "ignorée à la suppression"
           ]
         },
         {
           "key": "category-cannot-move",
           "symptom": "Une catégorie ne va pas là où je veux la mettre",
-          "cause": "Une catégorie ne peut pas se placer dans elle-même ni dans une de ses propres sous-catégories, et l'arborescence a une limite au nombre de niveaux.",
+          "cause": "Une catégorie ne peut pas se placer dans elle-même ni dans une de ses propres sous-catégories : la liste Déplacer… les laisse de côté. L'arborescence va au plus à 6 niveaux, et les sous-catégories que vous déplacez avec elle comptent aussi. Le nouveau parent ne peut pas non plus avoir déjà une catégorie du même nom.",
           "steps": [
             {
               "lead": "Choisissez un autre parent",
@@ -376,15 +413,22 @@
               "see": "Le parent est accepté."
             },
             {
-              "lead": "Aplatissez l'arborescence",
-              "rest": "si elle est déjà aussi profonde que possible.",
+              "lead": "Comptez les niveaux",
+              "rest": "de la branche que vous déplacez. Si le résultat dépasse 6 niveaux, choisissez un parent plus haut.",
               "see": "La catégorie se place à un niveau autorisé."
+            },
+            {
+              "lead": "Renommez-la",
+              "rest": "si le nouveau parent a déjà une catégorie de ce nom.",
+              "see": "La catégorie est déplacée."
             }
           ],
           "words": [
             "parent de la catégorie",
             "sous-catégorie non autorisée",
-            "trop de niveaux"
+            "trop de niveaux",
+            "nom déjà utilisé",
+            "même nom sous un parent"
           ]
         }
       ]
