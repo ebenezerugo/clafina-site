@@ -19,7 +19,7 @@
         {
           "key": "wallets",
           "question": "Consulter un portefeuille et déplacer de l'argent entre portefeuilles",
-          "answer": "Finances › Portefeuilles : l'argent que le service de portefeuilles détient pour vous, portefeuille par portefeuille, avec ce que chacun peut dépenser (son solde moins ce qui est retenu pour des paiements en cours). Déplacez de l'argent entre vos propres portefeuilles ; au-dessus du seuil d'un portefeuille, le transfert attend une approbation, l'argent restant retenu. Sur le téléphone, cela ne marche qu'en ligne, et une autre devise ouvre le web.",
+          "answer": "Finances › Portefeuilles : l'argent que le service de portefeuilles détient pour vous, portefeuille par portefeuille, avec ce que chacun peut dépenser (son solde moins ce qui est retenu pour des paiements en cours). Déplacez de l'argent entre vos propres portefeuilles. Si une règle d’approbation couvre un paiement, il attend dans Approbations et part une fois approuvé ; aucun argent n’est bloqué pendant l’attente. Sur le téléphone, cela ne marche qu'en ligne, et une autre devise ouvre le web.",
           "words": [
             "portefeuille",
             "portefeuilles",
@@ -46,12 +46,12 @@
         {
           "key": "a-second-person-confirms-on-their-phone",
           "question": "Pourquoi chaque approbateur confirme sur son téléphone",
-          "answer": "Quand les paiements sont approuvés sur un téléphone lié, chaque approbateur demandé par votre circuit d’approbation confirme aussi le paiement du portefeuille sur son propre téléphone, qui montre ce qui est payé, quel que soit leur nombre. Le paiement attend que tous aient confirmé.",
+          "answer": "Quand les paiements sont approuvés sur un téléphone lié, chaque approbateur demandé par votre circuit d’approbation confirme un paiement du portefeuille sur son propre téléphone au moment de l’approuver, et le téléphone montre ce qui est payé. Il part quand tous l’ont fait.",
           "words": [
             "deuxième approbation",
             "deux personnes",
             "approbateur",
-            "seuil"
+            "règle d’approbation"
           ]
         }
       ],
@@ -111,33 +111,30 @@
         },
         {
           "key": "wallet-needs-another-approver",
-          "symptom": "L'argent ne peut pas sortir du portefeuille tant que quelqu'un d'autre ne l'a pas approuvé",
-          "cause": "L'argent qui sort d'un portefeuille demande une approbation, et la personne qui l'a demandée ne peut pas l'approuver. Une approbation déjà décidée ne peut pas être annulée, et une modification est refusée tant que des éléments attendent une approbation.",
+          "symptom": "Un paiement du portefeuille attend et n’est pas parti",
+          "cause": "Une règle d’approbation le couvre : il ne part qu’une fois approuvé, et la personne qui l’a demandé ne peut pas l’approuver. Aucun argent n’est bloqué pendant l’attente. Si l’on vous dit qu’il a peut-être été payé, vérifiez le portefeuille avant de le recommencer.",
           "steps": [
             {
               "lead": "Ouvrez Approbations",
-              "rest": "et trouvez l'élément.",
-              "see": "L'élément du portefeuille, en attente."
+              "rest": "et trouvez le paiement.",
+              "see": "Le paiement, en attente."
             },
             {
               "lead": "Demandez à un autre approbateur",
-              "rest": "de l'approuver.",
-              "see": "L'élément s'affiche comme approuvé."
+              "rest": "de l’approuver.",
+              "see": "Il est approuvé et envoyé."
             },
             {
-              "lead": "Approuvez ou annulez les éléments en attente",
-              "rest": "avant une modification que le message refuse.",
-              "see": "Aucun élément du portefeuille n'attend."
+              "lead": "S’il a échoué,",
+              "rest": "lisez le motif qui vous a été envoyé, puis recommencez le paiement.",
+              "see": "Le nouveau paiement part, ou attend une approbation."
             }
           ],
           "codes": [
             "WALLET_SELF_APPROVAL",
-            "APPROVALS_OPEN",
-            "WALLET_APPROVAL_DECIDED",
-            "WALLET_APPROVAL_NOT_FOUND",
-            "WALLET_APPROVAL_NOT_RAISED",
-            "WALLET_APPROVAL_NOT_RETRYABLE",
-            "APPROVAL_AUTHORITY"
+            "WALLET_ORDER_NOT_PLACED",
+            "WALLET_ORDER_NOT_FOUND",
+            "WALLET_ORDER_GRANT_MISMATCH"
           ],
           "words": [
             "approbation de portefeuille",
