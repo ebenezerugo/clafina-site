@@ -39,10 +39,12 @@ export const HomeContent = z.object({
     slides: z.array(z.object({ screen: z.string().min(1), phone: z.string().endsWith('-phone'), a: HeroMoment, b: HeroMoment, c: HeroTask, d: HeroTrend })).length(6),
   }),
   oneRecord: z.object({ ...Section, intro: z.string(), currency: z.enum(['NGN', 'USD']), story: z.object({ link: z.string().min(1), watch: z.string().min(1), length: z.string().min(1), poster: z.string().min(1) }), steps: z.array(Item.extend({ visual: z.array(z.object({ label: z.string(), value: z.string() })) })).length(4) }),
+  /** The film of things being made: a scene for each trade (public/stories/made/<id>-640.avif and -1280.avif, with -b and -c frames). */
+  made: z.object({ ...Section, intro: z.string().min(1), cta: z.string().min(1), pause: z.string().min(1), play: z.string().min(1), scenes: z.array(Item).min(2) }),
   surfaces: z.object({
     ...Section, intro: z.string(),
-    /** Each screen, with one small moment from it shown as a live card. */
-    items: z.array(Item.extend({ moment: z.string().min(1) })).min(1),
+    /** Each screen, with one small moment from it shown as a notification: two short lines and, for money, an amount. */
+    items: z.array(Item.extend({ moment: z.object({ title: z.string().min(1), detail: z.string().min(1), amount: z.number().int().positive().optional() }) })).min(1),
     /** The receipt the till's printer is printing: the same order as on the till screen. Amounts in minor-less units. */
     receipt: z.object({ title: z.string().min(1), lines: z.array(z.object({ label: z.string().min(1), amount: z.number().int().nonnegative() })).min(1), total: z.object({ label: z.string().min(1), amount: z.number().int().positive() }), footer: z.string().min(1) }),
     /** A moment floating over the till. */

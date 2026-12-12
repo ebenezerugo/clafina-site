@@ -12,17 +12,31 @@ import { localePath } from '@/lib/paths';
 import { alternates, organizationJsonLd, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { formatMoney } from '@/screens/kit/money';
 import { Screen } from '@/screens/Screen';
-import { TillShowcase } from '@/components/till/TillShowcase';
+import { TillShowcase, firstBusiness } from '@/components/till/TillShowcase';
 import { PhotoScene } from '@/components/stories/PhotoScene';
 import { Tk } from '@/profiles/Tk';
 import { resolveText } from '@/profiles/tokens';
 import { AskBand } from '@/components/sections/AskBand';
-import { FloatingCards } from '@/components/sections/FloatingCards';
+import { MakingReel } from '@/components/sections/MakingReel';
+import { FloatingCards, Mark } from '@/components/sections/FloatingCards';
 import { PhoneDevice } from '@/components/devices/Devices';
 import { CtaBand, CtaButtons, Eyebrow, Section } from '@/components/sections/ui';
 import { IconTile, MODULE_ICONS, POINT_ICONS, SiteIcon, isSiteIcon } from '@/components/icons/SiteIcon';
 
 type Props = { params: Promise<{ locale: string }> };
+
+/** The colour of each screen's notification mark, as on the hero's cards. */
+const NOTICE_TONES: Record<string, string> = {
+  web: 'bg-[#dcfce7] text-[#15803d]', till: 'bg-[#dcfce7] text-[#15803d]', shop: 'bg-[#ede9fe] text-[#6d28d9]',
+  phone: 'bg-[#fef3c7] text-[#b45309]', assistant: 'bg-[#ede9fe] text-[#6d28d9]', meet: 'bg-tint-sky text-primary',
+};
+
+/** What each surface's card shows: the product screen drawn on it, whether that is a phone, and the card's tint. */
+const SURFACE_LOOKS: Record<string, { screen: string; phone?: boolean; tint: string }> = {
+  web: { screen: 'sales-home', tint: 'bg-tint-sky' }, till: { screen: 'till-sell', tint: 'bg-tint-mint' },
+  shop: { screen: 'shop-phone', phone: true, tint: 'bg-tint-lilac' }, phone: { screen: 'phone-home', phone: true, tint: 'bg-tint-sand' },
+  assistant: { screen: 'assistant-chat', tint: 'bg-tint-lilac' }, meet: { screen: 'communication-meet', tint: 'bg-tint-sky' },
+};
 
 /** The soft panels of the product grid, one family each. */
 const BENTO_TINTS = ['bg-tint-sky', 'bg-tint-mint', 'bg-tint-lilac', 'bg-tint-sand', 'bg-tint-sky'];
@@ -66,6 +80,9 @@ export default async function Home({ params }: Props) {
   const start = { href: signupUrl({ locale }), label: c.hero.primaryCta };
   const demoCta = demo ? { href: demo, label: c.hero.secondaryCta } : null;
   const storyHref = link(locale, 'story-quo-0221');
+  const makingHref = link(locale, 'industry-manufacturing');
+  // The till and the online shop on the surface cards are one business's, with its pictures: the first in the till showcase.
+  const business = firstBusiness(locale);
   const product = NAV.menus.find((m) => m.id === 'product')!;
   const industries = navItemIds(NAV.menus.find((m) => m.id === 'industries')!).filter((id) => id !== 'industries');
 
@@ -159,24 +176,48 @@ export default async function Home({ params }: Props) {
       <Section id="surfaces" eyebrow={c.surfaces.eyebrow} title={c.surfaces.title} intro={c.surfaces.intro} tone="band">
         <TillShowcase locale={locale} />
       </Section>
-      {/* The six screens, on the light page under the band: what each is for, and one live moment from it. */}
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {c.surfaces.items.map((s) => (
-              <li key={s.id} className="lift group flex min-w-0 flex-col rounded-2xl border border-line bg-raised p-6 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-tint-sky text-primary"><SiteIcon name={POINT_ICONS[s.id] ?? 'check'} size={20} /></span>
-                  <h3 className="text-lg font-bold">{s.title}</h3>
-                </div>
-                <p className="mt-4 flex-1 text-muted">{s.body}</p>
-                <p className="mt-6 flex items-center gap-2.5 rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink">
-                  <span aria-hidden="true" className="relative flex size-2 shrink-0"><span className="absolute inset-0 rounded-full bg-[#22c55e] opacity-60 motion-safe:animate-ping" /><span className="relative size-2 rounded-full bg-[#22c55e]" /></span>
-                  <span className="min-w-0">{s.moment}</span>
-                </p>
-              </li>
-            ))}
+      {/* The six screens, on the light page under the band. Each card opens on the real product screen for that
+          surface, running off the card's edge, with one moment from it floating over it as the product's own
+          notification (the hero's cards), then says what the surface is for. */}
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {c.surfaces.items.map((s) => {
+              const look = SURFACE_LOOKS[s.id];
+              return (
+                <li key={s.id} className="lift group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-line bg-raised shadow-sm">
+                  <div className={`surface-stage relative h-[19rem] overflow-hidden ${look?.tint ?? 'bg-tint-sky'}`}>
+                    {look && (
+                      <div aria-hidden="true" className={look.phone ? 'surface-shot absolute inset-x-0 top-6 mx-auto w-[14rem]' : 'surface-shot absolute start-6 top-6 w-[46rem] rounded-[1.25rem] bg-white/65 p-2 shadow-[0_0_0_1px_rgb(11_16_32/0.07),0_30px_60px_-30px_rgb(11_16_32/0.5)]'}>
+                        {look.phone ? <PhoneDevice>{s.id === 'shop' ? business.phone : <Screen id={look.screen} locale={locale} phoneHeight={806} />}</PhoneDevice> : s.id === 'till' ? business.till : <Screen id={look.screen} locale={locale} />}
+                      </div>
+                    )}
+                    <div className="absolute inset-x-5 bottom-5 flex items-center gap-3 rounded-2xl bg-raised/95 p-3.5 text-ink shadow-[0_24px_48px_-20px_rgb(11_16_32/0.45)] ring-1 ring-black/5 backdrop-blur">
+                      <Mark icon={POINT_ICONS[s.id] ?? 'check'} tone={NOTICE_TONES[s.id] ?? 'bg-tint-sky text-primary'} />
+                      <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{s.moment.title}</p><p className="truncate text-xs text-muted">{s.moment.detail}</p></div>
+                      {s.moment.amount && <p className="text-sm font-bold tabular">{formatMoney(s.moment.amount, c.oneRecord.currency, locale)}</p>}
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-xl font-bold tracking-tight">{s.title}</h3>
+                    <p className="mt-2 text-muted">{s.body}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
       </div>
+
+      <Section id="made" eyebrow={c.made.eyebrow} title={c.made.title} intro={c.made.intro} tone="night">
+        <MakingReel set="made" scenes={c.made.scenes.map((sc) => ({ id: sc.id, title: resolveText(sc.title), body: resolveText(sc.body) }))} pause={c.made.pause} play={c.made.play} />
+        {makingHref && (
+          <p className="mt-10">
+            <a href={makingHref} className="group inline-flex min-h-12 items-center gap-2 rounded-control bg-white px-6 font-semibold text-[#0b1020] shadow-[0_10px_30px_-10px_rgb(0_0_0/0.45)] transition-transform duration-200 hover:-translate-y-px">
+              {c.made.cta}
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100"><SiteIcon name="arrow" size={18} /></span>
+            </a>
+          </p>
+        )}
+      </Section>
 
       <Section id="modules" eyebrow={c.modules.eyebrow} title={c.modules.title} intro={c.modules.intro} align="center">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
