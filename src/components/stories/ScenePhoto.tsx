@@ -43,6 +43,10 @@ const DIRECT: Record<string, { at: [number, number]; fx?: 'sun' | 'rain' | 'ligh
   caps: { at: [50, 40], more: ['b', 'c'] },
   release: { at: [45, 45], more: ['b', 'c'] },
   costs: { at: [45, 42], more: ['b', 'c'] },
+  workshop: { at: [66, 70], more: ['b', 'c'] },
+  juice: { at: [62, 42], more: ['b', 'c'] },
+  garments: { at: [66, 62], more: ['b', 'c'] },
+  furniture: { at: [70, 60], more: ['b', 'c'] },
 };
 
 /**
