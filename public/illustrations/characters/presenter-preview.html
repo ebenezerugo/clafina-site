@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clafina · Animated presenter</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#f5f5fa;color:#20273b;font:16px/1.5 system-ui,sans-serif}
+  main{max-width:1060px;margin:auto;padding:32px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  h1{font-size:22px;margin:0}p{margin:6px 0;color:#656c7e}button,a{font:inherit}button{cursor:pointer;border:1px solid #d3d6e2;border-radius:10px;background:white;padding:10px 20px;color:inherit}
+  button:focus-visible,a:focus-visible{outline:3px solid #6754cf;outline-offset:4px}
+  .stage{margin:24px auto;background:white;border:1px solid #e0e3ee;border-radius:24px;overflow:hidden;max-width:850px}
+  object{display:block;width:100%;height:auto;aspect-ratio:1360/1235;pointer-events:none}
+  footer{text-align:center;font-size:14px}a{color:#5140ac}@media(max-width:560px){main{padding:20px 12px}header{align-items:flex-start}h1{font-size:18px}p{font-size:14px}}
+</style>
+<main>
+  <header><div><h1>Animated presenter</h1><p>Your artwork, with subtle motion. Entirely SVG.</p></div><button id="toggle" type="button" aria-pressed="false">Pause</button></header>
+  <div class="stage"><object id="art" type="image/svg+xml" data="presenter-animated.svg" aria-label="Animated professional presenting a laptop"></object></div>
+  <footer><p>Breathing · head nod · presenting gesture · blinking</p><a href="presenter-animated.svg" download>Download animated SVG</a></footer>
+</main>
+<script>
+  const art=document.getElementById('art'),button=document.getElementById('toggle');let paused=false;
+  function sync(){const svg=art.contentDocument?.documentElement;if(svg)svg.dataset.paused=String(paused||document.hidden);button.textContent=paused?'Play':'Pause';button.setAttribute('aria-pressed',String(paused));}
+  button.addEventListener('click',()=>{paused=!paused;sync()});art.addEventListener('load',sync);document.addEventListener('visibilitychange',sync);
+</script>
+</html>
