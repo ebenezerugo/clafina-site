@@ -438,18 +438,47 @@
           ]
         },
         {
-          "key": "lost-or-replaced-phone",
-          "question": "Téléphone perdu ou remplacé",
-          "answer": "Touchez Téléphone perdu sur l’écran Téléphone de paiement, depuis l’app sur un autre téléphone où vous êtes connecté. Cela met fin à la liaison partout, et l’ancien téléphone ne peut plus rien approuver. Liez ensuite votre nouveau téléphone : pendant ses premières heures, les paiements plus importants attendent.",
+          "key": "move-to-a-new-phone",
+          "question": "Passer à un nouveau téléphone de paiement",
+          "answer": "Sur le nouveau téléphone, ouvrez Moi, puis Téléphone de paiement, et touchez Passer depuis mon ancien téléphone. Un numéro s’affiche. Sur l’ancien téléphone, touchez ce numéro et approuvez. Le nouveau téléphone fait ensuite la vérification du visage et devient votre téléphone de paiement. Pendant ses premières heures, les paiements plus importants attendent.",
           "steps": [
             {
-              "lead": "Ouvrez Moi, puis Téléphone de paiement,",
-              "rest": " et touchez Téléphone perdu.",
-              "see": "L’ancien téléphone n’est plus votre téléphone de paiement."
+              "lead": "Ouvrez Moi, puis Téléphone de paiement, sur le nouveau téléphone",
+              "rest": " et touchez Passer depuis mon ancien téléphone.",
+              "see": "Un numéro s’affiche."
             },
             {
-              "lead": "Liez votre nouveau téléphone",
-              "rest": " depuis le même écran, sur celui-ci."
+              "lead": "Sur l’ancien téléphone, touchez ce numéro,",
+              "rest": " puis Approuver et confirmez avec votre visage, votre empreinte ou votre code."
+            },
+            {
+              "lead": "Terminez sur le nouveau téléphone :",
+              "rest": " faites la vérification du visage quand on vous la demande.",
+              "see": "Le nouveau téléphone apparaît comme votre téléphone de paiement."
+            }
+          ],
+          "words": [
+            "changer de téléphone",
+            "nouveau téléphone",
+            "ancien téléphone",
+            "transférer le téléphone de paiement",
+            "téléphone différent"
+          ]
+        },
+        {
+          "key": "lost-or-replaced-phone",
+          "question": "Téléphone perdu ou remplacé",
+          "answer": "Si vous avez encore l’ancien téléphone, passez depuis celui-ci : ouvrez Téléphone de paiement sur le nouveau et touchez Passer depuis mon ancien téléphone. Sinon, touchez Je ne l’ai plus sur le nouveau et faites la vérification du visage. Un propriétaire devra peut-être l’approuver sur son téléphone, ou il commence après 24 heures. Pour que l’ancien ne puisse plus rien approuver, touchez Téléphone perdu, ou J’ai perdu ce téléphone dans les paramètres du compte sur le web.",
+          "steps": [
+            {
+              "lead": "Sur votre nouveau téléphone, ouvrez Moi, puis Téléphone de paiement,",
+              "rest": " et touchez Je ne l’ai plus.",
+              "see": "La vérification du visage commence."
+            },
+            {
+              "lead": "S’il attend un propriétaire,",
+              "rest": " donnez-lui le numéro affiché.",
+              "see": "Il devient votre téléphone de paiement dès qu’il approuve."
             }
           ],
           "words": [
@@ -686,6 +715,113 @@
             "lier à nouveau",
             "nouvelle empreinte",
             "liaison perdue"
+          ]
+        },
+        {
+          "key": "new-phone-waiting",
+          "symptom": "Nouveau téléphone de paiement en attente",
+          "cause": "Un téléphone lié sans l’ancien peut devoir être approuvé par un propriétaire, ou attendre 24 heures. L’écran montre le numéro ou l’heure.",
+          "steps": [
+            {
+              "lead": "Si un numéro s’affiche,",
+              "rest": " demandez à un propriétaire de l’organisation d’approuver sur son téléphone et de toucher ce numéro."
+            },
+            {
+              "lead": "Si une heure s’affiche,",
+              "rest": " attendez jusque-là.",
+              "see": "Le téléphone devient votre téléphone de paiement."
+            },
+            {
+              "lead": "Si ce n’est pas vous qui l’avez demandé,",
+              "rest": " touchez Téléphone perdu, ou J’ai perdu ce téléphone dans les paramètres du compte sur le web.",
+              "see": "Le nouveau téléphone est arrêté."
+            }
+          ],
+          "words": [
+            "en attente du propriétaire",
+            "téléphone de paiement en attente",
+            "24 heures",
+            "accord du propriétaire"
+          ]
+        },
+        {
+          "key": "phone-proof-failed",
+          "symptom": "Votre téléphone n’a pas pu prouver que c’est le vôtre",
+          "cause": "La demande de votre téléphone de paiement est arrivée sans sa preuve, ou le téléphone n’a pas pu la signer. Rien n’a été fait.",
+          "steps": [
+            {
+              "lead": "Mettez à jour l’app Clafina",
+              "rest": " et réessayez."
+            },
+            {
+              "lead": "Si cela échoue encore,",
+              "rest": " liez de nouveau ce téléphone : Moi, puis Téléphone de paiement.",
+              "see": "Ce téléphone apparaît comme votre téléphone de paiement."
+            }
+          ],
+          "codes": [
+            "DEVICE_PROOF_REQUIRED",
+            "DEVICE_PROOF_NONCE",
+            "DEVICE_PROOF_UNAVAILABLE"
+          ],
+          "words": [
+            "votre téléphone n’a pas pu prouver que c’est le vôtre"
+          ]
+        },
+        {
+          "key": "sign-in-used-elsewhere",
+          "symptom": "Votre connexion a été utilisée depuis un autre appareil",
+          "cause": "Une connexion de votre téléphone de paiement a été utilisée sans la clé de ce téléphone, elle a donc été fermée.",
+          "steps": [
+            {
+              "lead": "Reconnectez-vous",
+              "rest": " sur votre téléphone de paiement."
+            },
+            {
+              "lead": "Changez votre mot de passe",
+              "rest": " si ce n’était pas vous."
+            }
+          ],
+          "codes": [
+            "DEVICE_PROOF_INVALID"
+          ],
+          "words": [
+            "votre connexion a été utilisée depuis un autre appareil"
+          ]
+        },
+        {
+          "key": "move-not-valid",
+          "symptom": "Ce transfert n’est pas valide",
+          "cause": "L’approbation de l’ancien téléphone a été refusée, a expiré, ou concernait un autre téléphone. Rien n’a changé.",
+          "steps": [
+            {
+              "lead": "Sur le nouveau téléphone, touchez de nouveau Passer depuis mon ancien téléphone",
+              "rest": " et touchez le nouveau numéro sur l’ancien dans les cinq minutes.",
+              "see": "Le nouveau téléphone devient votre téléphone de paiement."
+            }
+          ],
+          "codes": [
+            "HANDOVER_INVALID"
+          ],
+          "words": [
+            "ce transfert n’est pas valide"
+          ]
+        },
+        {
+          "key": "move-same-phone",
+          "symptom": "Ce téléphone est déjà votre téléphone de paiement",
+          "cause": "Vous avez demandé à passer au téléphone qui l’est déjà. Rien n’a changé.",
+          "steps": [
+            {
+              "lead": "Faites le transfert sur l’autre téléphone,",
+              "rest": " celui avec lequel vous voulez approuver."
+            }
+          ],
+          "codes": [
+            "HANDOVER_SAME_PHONE"
+          ],
+          "words": [
+            "ce téléphone est déjà votre téléphone de paiement"
           ]
         }
       ]
