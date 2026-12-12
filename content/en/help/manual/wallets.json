@@ -20,7 +20,7 @@
         {
           "key": "wallets",
           "question": "Check a wallet and move money between wallets",
-          "answer": "Money › Wallets: the money the wallet service holds for you, wallet by wallet, with what each can spend (its balance less what is held for payments on their way). Move money between your own wallets; above a wallet’s threshold it waits for approval, with the money held. On the phone this works only online, and another currency opens the web.",
+          "answer": "Money › Wallets: the money the wallet service holds for you, wallet by wallet, with what each can spend (its balance less what is held for payments on their way). Move money between your own wallets. If an approval policy covers a payment, it waits in Approvals and is sent once approved; no money is held while it waits. On the phone this works only online, and another currency opens the web.",
           "words": [
             "wallet",
             "wallets",
@@ -121,7 +121,7 @@
         {
           "key": "pay-a-pay-run-from-a-wallet",
           "question": "Pay a pay run from a wallet",
-          "answer": "First ask to pay the approved pay run from its Payment section and get that payment run approved. Then open it under Money › Pay › Payment batches, press Pay from a wallet, choose the wallet and send. Every person is paid in one bulk payout, and each line is marked paid or failed when the bank says so. In the phone app: People, then Payroll runs, open the paid run, and under Payment press Pay from a wallet. If the wallet asks for approval, an approver presses Approve; cancelling or rejecting needs a reason, and the run can then be paid again. You need permission to move money from wallets, and the wallet must be in the books.",
+          "answer": "First ask to pay the approved pay run from its Payment section and get that payment run approved. Then open it under Money › Pay › Payment batches, press Pay from a wallet, choose the wallet and send. Every person is paid in one bulk payout, and each line is marked paid or failed when the bank says so. In the phone app: People, then Payroll runs, open the paid run, and under Payment press Pay from a wallet. Approving the payment run is its approval: the wallet asks for no other. You need permission to move money from wallets, and the wallet must be in the books.",
           "words": [
             "pay salaries",
             "salary from wallet",
@@ -145,12 +145,12 @@
         {
           "key": "a-second-person-confirms-on-their-phone",
           "question": "Why every approver confirms on their phone",
-          "answer": "When payments are approved on a bound phone, each approver your approval flow asks for also confirms a wallet payment on their own phone, which shows what is paid, however many approvers there are. The payment waits until all of them have.",
+          "answer": "When payments are approved on a bound phone, each approver your approval flow asks for confirms a wallet payment on their own phone as they approve it, and the phone shows what is paid. It is sent once all of them have.",
           "words": [
             "second approval",
             "two people",
             "approver",
-            "threshold",
+            "approval policy",
             "phone"
           ]
         }
@@ -211,33 +211,30 @@
         },
         {
           "key": "wallet-needs-another-approver",
-          "symptom": "Money cannot leave the wallet until someone else approves it",
-          "cause": "Wallet money that leaves needs an approval, and the person who asked cannot approve it. An approval that was already decided cannot be cancelled, and a change is refused while items wait for approval.",
+          "symptom": "A wallet payment is waiting and has not gone out",
+          "cause": "An approval policy covers it, so it is sent only once approved, and the person who asked cannot approve it. No money is held while it waits. If you are told it may or may not have been paid, check the wallet before you start it again.",
           "steps": [
             {
               "lead": "Open Approvals",
-              "rest": "and find the item.",
-              "see": "The wallet item, waiting."
+              "rest": "and find the payment.",
+              "see": "The payment, waiting."
             },
             {
               "lead": "Ask another approver",
               "rest": "to approve it.",
-              "see": "The item shows as approved."
+              "see": "It is approved and sent."
             },
             {
-              "lead": "Approve or cancel the waiting items",
-              "rest": "before a change the message refuses.",
-              "see": "No wallet item is waiting."
+              "lead": "If it failed,",
+              "rest": "read the reason you were sent, then start the payment again.",
+              "see": "The new payment is sent, or waits for approval."
             }
           ],
           "codes": [
             "WALLET_SELF_APPROVAL",
-            "APPROVALS_OPEN",
-            "WALLET_APPROVAL_DECIDED",
-            "WALLET_APPROVAL_NOT_FOUND",
-            "WALLET_APPROVAL_NOT_RAISED",
-            "WALLET_APPROVAL_NOT_RETRYABLE",
-            "APPROVAL_AUTHORITY"
+            "WALLET_ORDER_NOT_PLACED",
+            "WALLET_ORDER_NOT_FOUND",
+            "WALLET_ORDER_GRANT_MISMATCH"
           ],
           "words": [
             "wallet approval",

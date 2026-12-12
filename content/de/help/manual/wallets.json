@@ -19,7 +19,7 @@
         {
           "key": "wallets",
           "question": "Ein Wallet prüfen und Geld zwischen Wallets bewegen",
-          "answer": "Finanzen › Wallets: das Geld, das der Wallet-Dienst für Sie hält, Wallet für Wallet, mit dem, was jedes ausgeben kann (sein Saldo abzüglich dessen, was für laufende Zahlungen reserviert ist). Bewegen Sie Geld zwischen Ihren eigenen Wallets; über dem Schwellenwert eines Wallets wartet die Umbuchung auf Freigabe, und das Geld bleibt reserviert. Auf dem Smartphone geht das nur online, und eine andere Währung öffnet die Webversion.",
+          "answer": "Finanzen › Wallets: das Geld, das der Wallet-Dienst für Sie hält, Wallet für Wallet, mit dem, was jedes ausgeben kann (sein Saldo abzüglich dessen, was für laufende Zahlungen reserviert ist). Bewegen Sie Geld zwischen Ihren eigenen Wallets. Fällt eine Zahlung unter eine Genehmigungsrichtlinie, wartet sie unter Genehmigungen und wird erst nach der Genehmigung gesendet; solange sie wartet, wird kein Geld zurückgehalten. Auf dem Smartphone geht das nur online, und eine andere Währung öffnet die Webversion.",
           "words": [
             "wallet",
             "wallets",
@@ -46,11 +46,11 @@
         {
           "key": "a-second-person-confirms-on-their-phone",
           "question": "Warum jede freigebende Person auf ihrem Telefon bestätigt",
-          "answer": "Werden Zahlungen auf einem gekoppelten Telefon freigegeben, bestätigt jede Person, die Ihr Freigabeablauf verlangt, eine Wallet-Zahlung auch auf dem eigenen Telefon, das zeigt, was bezahlt wird, egal wie viele es sind. Die Zahlung wartet, bis alle bestätigt haben.",
+          "answer": "Werden Zahlungen auf einem gekoppelten Telefon genehmigt, bestätigt jede Person, die Ihr Genehmigungsablauf verlangt, eine Wallet-Zahlung beim Genehmigen auf dem eigenen Telefon, und das Telefon zeigt, was bezahlt wird. Gesendet wird, wenn alle bestätigt haben.",
           "words": [
             "zweite Freigabe",
             "zwei Personen",
-            "Schwelle"
+            "Genehmigungsrichtlinie"
           ]
         }
       ],
@@ -110,33 +110,30 @@
         },
         {
           "key": "wallet-needs-another-approver",
-          "symptom": "Geld kann das Wallet erst verlassen, wenn jemand anderes es freigibt",
-          "cause": "Geld, das ein Wallet verlässt, braucht eine Freigabe, und wer es angefordert hat, kann es nicht selbst freigeben. Eine bereits entschiedene Freigabe lässt sich nicht abbrechen, und eine Änderung wird abgelehnt, solange Vorgänge auf Freigabe warten.",
+          "symptom": "Eine Wallet-Zahlung wartet und ist nicht hinausgegangen",
+          "cause": "Eine Genehmigungsrichtlinie erfasst sie, daher wird sie erst nach der Genehmigung gesendet, und wer sie angefordert hat, kann sie nicht genehmigen. Solange sie wartet, wird kein Geld zurückgehalten. Wenn Sie erfahren, dass sie vielleicht bezahlt wurde oder auch nicht, prüfen Sie die Wallet, bevor Sie sie neu beginnen.",
           "steps": [
             {
-              "lead": "Öffnen Sie „Freigaben“",
-              "rest": "und suchen Sie den Vorgang.",
-              "see": "Der Wallet-Vorgang, wartend."
+              "lead": "Öffnen Sie Genehmigungen",
+              "rest": "und suchen Sie die Zahlung.",
+              "see": "Die Zahlung, wartend."
             },
             {
-              "lead": "Bitten Sie eine andere freigebende Person,",
-              "rest": "ihn freizugeben.",
-              "see": "Der Vorgang erscheint als freigegeben."
+              "lead": "Bitten Sie eine andere genehmigende Person,",
+              "rest": "sie zu genehmigen.",
+              "see": "Sie ist genehmigt und gesendet."
             },
             {
-              "lead": "Geben Sie die wartenden Vorgänge frei oder brechen Sie sie ab,",
-              "rest": "bevor Sie die abgelehnte Änderung erneut versuchen.",
-              "see": "Kein Wallet-Vorgang wartet."
+              "lead": "Wenn sie fehlgeschlagen ist,",
+              "rest": "lesen Sie den Grund, den Sie erhalten haben, und beginnen Sie die Zahlung neu.",
+              "see": "Die neue Zahlung wird gesendet oder wartet auf Genehmigung."
             }
           ],
           "codes": [
             "WALLET_SELF_APPROVAL",
-            "APPROVALS_OPEN",
-            "WALLET_APPROVAL_DECIDED",
-            "WALLET_APPROVAL_NOT_FOUND",
-            "WALLET_APPROVAL_NOT_RAISED",
-            "WALLET_APPROVAL_NOT_RETRYABLE",
-            "APPROVAL_AUTHORITY"
+            "WALLET_ORDER_NOT_PLACED",
+            "WALLET_ORDER_NOT_FOUND",
+            "WALLET_ORDER_GRANT_MISMATCH"
           ],
           "words": [
             "wallet freigabe",

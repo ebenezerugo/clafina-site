@@ -19,7 +19,7 @@
         {
           "key": "wallets",
           "question": "Conferir uma carteira e mover dinheiro entre carteiras",
-          "answer": "Finanças › Carteiras: o dinheiro que o serviço de carteiras guarda para você, carteira por carteira, com o que cada uma pode gastar (o saldo menos o que está retido para pagamentos a caminho). Mova dinheiro entre as suas carteiras; acima do limite de uma carteira, a operação espera aprovação, com o dinheiro retido. No celular isso só funciona online, e outra moeda abre a versão web.",
+          "answer": "Finanças › Carteiras: o dinheiro que o serviço de carteiras guarda para você, carteira por carteira, com o que cada uma pode gastar (o saldo menos o que está retido para pagamentos a caminho). Mova dinheiro entre as suas carteiras. Se uma política de aprovação abranger um pagamento, ele aguarda em Aprovações e é enviado depois de aprovado; nenhum dinheiro fica retido enquanto aguarda. No celular isso só funciona online, e outra moeda abre a versão web.",
           "words": [
             "carteira",
             "carteiras",
@@ -46,12 +46,12 @@
         {
           "key": "a-second-person-confirms-on-their-phone",
           "question": "Porque cada aprovador confirma no telefone dele",
-          "answer": "Quando os pagamentos são aprovados num telefone vinculado, cada aprovador pedido pelo seu fluxo de aprovação confirma também o pagamento da carteira no próprio telefone, que mostra o que é pago, sejam quantos forem. O pagamento espera até todos confirmarem.",
+          "answer": "Quando os pagamentos são aprovados num telefone vinculado, cada aprovador pedido pelo seu fluxo de aprovação confirma um pagamento da carteira no próprio telefone ao aprová-lo, e o telefone mostra o que é pago. É enviado quando todos o fizerem.",
           "words": [
             "segunda aprovação",
             "duas pessoas",
             "aprovador",
-            "limite"
+            "política de aprovação"
           ]
         }
       ],
@@ -111,33 +111,30 @@
         },
         {
           "key": "wallet-needs-another-approver",
-          "symptom": "O dinheiro não sai da carteira até outra pessoa aprovar",
-          "cause": "O dinheiro que sai de uma carteira precisa de aprovação, e quem pediu não pode aprová-lo. Uma aprovação já decidida não pode ser cancelada, e uma mudança é recusada enquanto há itens aguardando aprovação.",
+          "symptom": "Um pagamento da carteira está à espera e não saiu",
+          "cause": "Uma política de aprovação abrange-o, por isso só é enviado depois de aprovado, e quem o pediu não pode aprová-lo. Nenhum dinheiro fica retido enquanto aguarda. Se lhe disserem que pode ter sido pago ou não, verifique a carteira antes de o recomeçar.",
           "steps": [
             {
               "lead": "Abra Aprovações",
-              "rest": "e encontre o item.",
-              "see": "O item da carteira, aguardando."
+              "rest": "e encontre o pagamento.",
+              "see": "O pagamento, à espera."
             },
             {
               "lead": "Peça a outro aprovador",
               "rest": "que o aprove.",
-              "see": "O item aparece como aprovado."
+              "see": "Fica aprovado e enviado."
             },
             {
-              "lead": "Aprove ou cancele os itens em espera",
-              "rest": "antes de uma mudança que a mensagem recusa.",
-              "see": "Nenhum item da carteira está aguardando."
+              "lead": "Se falhou,",
+              "rest": "leia o motivo que lhe foi enviado e recomece o pagamento.",
+              "see": "O novo pagamento é enviado, ou aguarda aprovação."
             }
           ],
           "codes": [
             "WALLET_SELF_APPROVAL",
-            "APPROVALS_OPEN",
-            "WALLET_APPROVAL_DECIDED",
-            "WALLET_APPROVAL_NOT_FOUND",
-            "WALLET_APPROVAL_NOT_RAISED",
-            "WALLET_APPROVAL_NOT_RETRYABLE",
-            "APPROVAL_AUTHORITY"
+            "WALLET_ORDER_NOT_PLACED",
+            "WALLET_ORDER_NOT_FOUND",
+            "WALLET_ORDER_GRANT_MISMATCH"
           ],
           "words": [
             "aprovação da carteira",

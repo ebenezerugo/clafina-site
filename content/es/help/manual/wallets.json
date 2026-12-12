@@ -19,7 +19,7 @@
         {
           "key": "wallets",
           "question": "Revisar una billetera y mover dinero entre billeteras",
-          "answer": "Finanzas › Billeteras: el dinero que el servicio de billeteras guarda para usted, billetera por billetera, con lo que cada una puede gastar (su saldo menos lo retenido para pagos en camino). Mueva dinero entre sus propias billeteras; por encima del umbral de una billetera queda esperando aprobación, con el dinero retenido. En el celular esto funciona solo con conexión, y otra moneda abre la web.",
+          "answer": "Finanzas › Billeteras: el dinero que el servicio de billeteras guarda para usted, billetera por billetera, con lo que cada una puede gastar (su saldo menos lo retenido para pagos en camino). Mueva dinero entre sus propias billeteras. Si una política de aprobación cubre un pago, espera en Aprobaciones y se envía una vez aprobado; no se retiene dinero mientras espera. En el celular esto funciona solo con conexión, y otra moneda abre la web.",
           "words": [
             "billetera",
             "billeteras",
@@ -46,12 +46,12 @@
         {
           "key": "a-second-person-confirms-on-their-phone",
           "question": "Por qué cada aprobador confirma en su teléfono",
-          "answer": "Cuando los pagos se aprueban en un teléfono vinculado, cada aprobador que pide su flujo de aprobación confirma también el pago de la billetera en su propio teléfono, que muestra lo que se paga, sean cuantos sean. El pago espera hasta que confirmen todos.",
+          "answer": "Cuando los pagos se aprueban en un teléfono vinculado, cada aprobador que pide su flujo de aprobación confirma un pago de la billetera en su propio teléfono al aprobarlo, y el teléfono muestra qué se paga. Se envía cuando todos lo han hecho.",
           "words": [
             "segunda aprobación",
             "dos personas",
             "aprobador",
-            "umbral"
+            "política de aprobación"
           ]
         }
       ],
@@ -111,33 +111,30 @@
         },
         {
           "key": "wallet-needs-another-approver",
-          "symptom": "El dinero no puede salir de la billetera hasta que otra persona lo apruebe",
-          "cause": "El dinero que sale de una billetera necesita una aprobación, y quien lo pidió no puede aprobarlo. Una aprobación ya decidida no se puede cancelar, y se rechaza un cambio mientras haya elementos esperando aprobación.",
+          "symptom": "Un pago de la billetera está esperando y no ha salido",
+          "cause": "Una política de aprobación lo cubre, así que solo se envía una vez aprobado, y quien lo pidió no puede aprobarlo. No se retiene dinero mientras espera. Si le dicen que puede haberse pagado o no, revise la billetera antes de empezarlo de nuevo.",
           "steps": [
             {
               "lead": "Abra Aprobaciones",
-              "rest": "y busque el elemento.",
-              "see": "El elemento de la billetera, en espera."
+              "rest": "y busque el pago.",
+              "see": "El pago, en espera."
             },
             {
               "lead": "Pida a otro aprobador",
               "rest": "que lo apruebe.",
-              "see": "El elemento aparece como aprobado."
+              "see": "Queda aprobado y enviado."
             },
             {
-              "lead": "Apruebe o cancele los elementos en espera",
-              "rest": "antes de un cambio que el mensaje rechaza.",
-              "see": "Ningún elemento de billetera está en espera."
+              "lead": "Si falló,",
+              "rest": "lea el motivo que le enviaron y empiece el pago de nuevo.",
+              "see": "El nuevo pago se envía o espera aprobación."
             }
           ],
           "codes": [
             "WALLET_SELF_APPROVAL",
-            "APPROVALS_OPEN",
-            "WALLET_APPROVAL_DECIDED",
-            "WALLET_APPROVAL_NOT_FOUND",
-            "WALLET_APPROVAL_NOT_RAISED",
-            "WALLET_APPROVAL_NOT_RETRYABLE",
-            "APPROVAL_AUTHORITY"
+            "WALLET_ORDER_NOT_PLACED",
+            "WALLET_ORDER_NOT_FOUND",
+            "WALLET_ORDER_GRANT_MISMATCH"
           ],
           "words": [
             "aprobación de billetera",
