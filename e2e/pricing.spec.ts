@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// The e2e build has no Console address (CLAFINA_CONSOLE_URL), so it shows the plans without prices: the prices
+// The e2e build has no API address (CLAFINA_API_URL), so it shows the plans without prices: the prices
 // themselves are covered by test/lib/prices.test.ts.
 test('with no prices to read, the plans show and say where to see prices', async ({ page }) => {
   await page.goto('/en/pricing/');

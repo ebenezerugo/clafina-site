@@ -18,11 +18,11 @@ type Props = { params: Promise<{ locale: string }> };
 const localeOf = async (p: Props['params']): Promise<Locale> => { const { locale } = await p; return isLocale(locale) ? locale : 'en'; };
 
 /**
- * Each location's published list, read once per build from the Console (every language's page shares the reads).
+ * Each location's published list, read once per build from the API (every language's page shares the reads).
  * A location whose read fails is null; the cards then show the default list, or "See prices in the app".
  */
 let builtLists: Promise<Record<LocationCode, PriceList | null>> | null = null;
-const readBuiltLists = () => (builtLists ??= Promise.all(LOCATIONS.map(async ({ code }) => [code, await readPriceList(fact(SITE.consoleUrl), priceListAsk(code))] as const))
+const readBuiltLists = () => (builtLists ??= Promise.all(LOCATIONS.map(async ({ code }) => [code, await readPriceList(fact(SITE.apiUrl), priceListAsk(code))] as const))
   .then((entries) => Object.fromEntries(entries)));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -70,7 +70,7 @@ export default async function Pricing({ params }: Props) {
       <section aria-label={c.hero.eyebrow} className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <PlanCards
           plans={PLANS} text={text} countries={countries} built={built} defaultCountry={DEFAULT_LOCATION}
-          consoleUrl={fact(SITE.consoleUrl) ?? null} lang={lang} links={links}
+          apiUrl={fact(SITE.apiUrl) ?? null} lang={lang} links={links}
           labels={{ pricesFor: c.pricesFor, perMonth: c.perMonth, free: c.free, talkToUs: c.talkToUs, noPrices: c.noPrices, mostChosen: c.mostChosen, notes: c.editionNote, terms: c.terms, billed: c.billed, yearlySaving: c.yearlySaving, tax: c.tax }}
         />
         <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-muted">

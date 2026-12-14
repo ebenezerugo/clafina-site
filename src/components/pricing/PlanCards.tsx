@@ -23,14 +23,14 @@ export interface PlanCardLabels {
  * the Console shows without a rebuild. A failed read keeps the built copy; no list at all shows "See prices in the app".
  * Buttons are written on the server for every country and term (`links`), so the browser only picks one.
  */
-export function PlanCards({ plans, text, labels, countries, built, defaultCountry, consoleUrl, lang, links }: {
+export function PlanCards({ plans, text, labels, countries, built, defaultCountry, apiUrl, lang, links }: {
   plans: Plan[];
   text: Record<PlanId, PlanCardText>;
   labels: PlanCardLabels;
   countries: { code: CountryCode; name: string; currency: string }[];
   built: Record<CountryCode, PriceList | null>;
   defaultCountry: CountryCode;
-  consoleUrl: string | null;
+  apiUrl: string | null;
   lang: string;
   links: Record<PlanId, PlanLink>;
 }) {
@@ -40,13 +40,13 @@ export function PlanCards({ plans, text, labels, countries, built, defaultCountr
   const [chosenTerm, setTerm] = useState<Term>('month');
 
   useEffect(() => {
-    if (!consoleUrl) return;
+    if (!apiUrl) return;
     let live = true;
-    void readPriceList(consoleUrl, priceListAsk(country)).then((list) => {
+    void readPriceList(apiUrl, priceListAsk(country)).then((list) => {
       if (live) setRead((r) => ({ ...r, [country]: list }));
     });
     return () => { live = false; };
-  }, [consoleUrl, country]);
+  }, [apiUrl, country]);
 
   const list = chooseList(read[country], built[country], built[defaultCountry]);
   const offered = termsOffered(list);

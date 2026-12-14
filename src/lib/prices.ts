@@ -1,6 +1,7 @@
 /**
- * The prices the pricing page shows, read from the Console's published price list for a country:
- * `GET <console>/api/v1/public/prices/{CC}` (no sign-in, any origin, cached a minute). The page reads each country's
+ * The prices the pricing page shows, read from the Console's published price list for a country, as the API serves
+ * its copy: `GET <api>/api/v1/reference/countries/{CC}/prices` (no sign-in, this site's origin allowed, cached a minute; the
+ * Console itself is never on the internet). The page reads each country's
  * list at build, and the visitor's browser reads their country's list again, so a price saved in the Console shows
  * without a rebuild. Nothing here ever throws: a list that cannot be read is `null`, and the page falls back.
  *
@@ -79,14 +80,14 @@ export function parsePriceList(json: unknown): PriceList | null {
 }
 
 /**
- * Reads one country's list. `base` is the Console's public address (SITE.consoleUrl), ending in "/". Any failure
+ * Reads one country's list. `base` is the API's public address (SITE.apiUrl), ending in "/". Any failure
  * (no address, a network error, a slow answer, a status other than 200, a body that is not a list) is null.
  */
 export async function readPriceList(base: string | null | undefined, ask: string, timeoutMs = 5000): Promise<PriceList | null> {
   if (!base || !/^[A-Z]{2}$/.test(ask)) return null;
   const API_BASE = base.endsWith('/') ? base : `${base}/`;
   try {
-    const res = await fetch(`${API_BASE}api/v1/public/prices/${ask}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
+    const res = await fetch(`${API_BASE}api/v1/reference/countries/${ask}/prices`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return null;
     return parsePriceList(await res.json());
   } catch {
