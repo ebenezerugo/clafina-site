@@ -32,8 +32,8 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((l) => `  <sitemap><loc>${SITE_ORIGIN}/sitemap-${l}.xml</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`,
 );
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
-// The pricing page reads the Console's published prices in the browser: let it connect to the Console's address.
+// The pricing page reads the published prices from the API in the browser: let it connect to the API's address.
 const headersFile = join(OUT, '_headers');
-writeFileSync(headersFile, allowConnectTo(readFileSync(headersFile, 'utf8'), fact(SITE.consoleUrl)));
+writeFileSync(headersFile, allowConnectTo(readFileSync(headersFile, 'utf8'), fact(SITE.apiUrl)));
 
 console.log(`Post-build: ${enabled.length} language 404 pages, ${indexed.length} sitemap(s).`);

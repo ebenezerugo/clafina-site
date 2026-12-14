@@ -2,7 +2,7 @@ import { LOCALES, reviewedProblems } from '../src/config/locales';
 import { settingsProblems, settingsWarnings } from '../src/config/site';
 import { legalDrafts } from '../src/lib/docs';
 
-for (const w of settingsWarnings()) console.warn(`\n!!! WARNING: ${w}. Set CLAFINA_CONSOLE_URL in GitHub Settings → Environments (owner step). !!!\n`);
+for (const w of settingsWarnings()) console.warn(`\n!!! WARNING: ${w}. Set CLAFINA_API_URL in GitHub Settings → Environments (owner step). !!!\n`);
 
 const problems = [...reviewedProblems(LOCALES), ...settingsProblems(), ...legalDrafts()];
 if (problems.length) {

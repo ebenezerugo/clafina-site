@@ -29,35 +29,35 @@ describe('reading a price list', () => {
   it('asks the Console for the country, with a time limit', async () => {
     const fetch = vi.fn(async () => new Response(JSON.stringify(ng), { status: 200 }));
     vi.stubGlobal('fetch', fetch);
-    const got = await readPriceList('https://console.example/', 'NG');
+    const got = await readPriceList('https://api.example/', 'NG');
     expect(got?.currency).toBe('NGN');
     expect(got?.plans.map((p) => p.code)).toEqual(['free', 'starter', 'growth', 'business', 'enterprise']);
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toBe('https://console.example/api/v1/public/prices/NG');
+    expect(url).toBe('https://api.example/api/v1/public/prices/NG');
     expect(init.signal).toBeInstanceOf(AbortSignal);
   });
   it('adds the missing slash to the address', async () => {
     const fetch = vi.fn(async () => new Response(JSON.stringify(ng)));
     vi.stubGlobal('fetch', fetch);
-    await readPriceList('https://console.example', 'NG');
-    expect((fetch.mock.calls[0] as unknown as [string])[0]).toBe('https://console.example/api/v1/public/prices/NG');
+    await readPriceList('https://api.example', 'NG');
+    expect((fetch.mock.calls[0] as unknown as [string])[0]).toBe('https://api.example/api/v1/public/prices/NG');
   });
   it('is null on a failed read, a bad status or a body that is not a list, and never throws', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('network'); }));
-    expect(await readPriceList('https://console.example/', 'NG')).toBeNull();
+    expect(await readPriceList('https://api.example/', 'NG')).toBeNull();
     vi.stubGlobal('fetch', vi.fn(async () => new Response('busy', { status: 503 })));
-    expect(await readPriceList('https://console.example/', 'NG')).toBeNull();
+    expect(await readPriceList('https://api.example/', 'NG')).toBeNull();
     vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>')));
-    expect(await readPriceList('https://console.example/', 'NG')).toBeNull();
+    expect(await readPriceList('https://api.example/', 'NG')).toBeNull();
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ...ng, currency: 'naira' }))));
-    expect(await readPriceList('https://console.example/', 'NG')).toBeNull();
+    expect(await readPriceList('https://api.example/', 'NG')).toBeNull();
   });
   it('asks nothing without an address or with a code that is not two capital letters', async () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
     expect(await readPriceList(null, 'NG')).toBeNull();
-    expect(await readPriceList('https://console.example/', 'ng')).toBeNull();
-    expect(await readPriceList('https://console.example/', '../x')).toBeNull();
+    expect(await readPriceList('https://api.example/', 'ng')).toBeNull();
+    expect(await readPriceList('https://api.example/', '../x')).toBeNull();
     expect(fetch).not.toHaveBeenCalled();
   });
   it('asks for the country of a country location, and ZZ (the default list) for global', () => {
