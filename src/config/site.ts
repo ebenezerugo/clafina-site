@@ -50,7 +50,7 @@ export const SITE = {
   signupUrl: urlFromEnv('CLAFINA_SIGNUP_URL', 'Sign-up address, e.g. https://app.clafina.com/signup'),
   /**
    * The API's public address, where the pricing page reads each country's published prices
-   * (`api/v1/public/prices/{CC}`, the API's copy of the Console's lists; the Console is never on the internet) at build
+   * (`api/v1/reference/countries/{CC}/prices`, the API's copy of the Console's lists; the Console is never on the internet) at build
    * and in the visitor's browser. Public, no secret. Unset, the page shows the plans with "See prices in the app".
    */
   apiUrl: urlFromEnv('CLAFINA_API_URL', 'API public address, e.g. https://api.clafina.com/', { folder: true }),

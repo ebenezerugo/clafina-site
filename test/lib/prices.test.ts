@@ -4,7 +4,7 @@ import {
   type PriceList,
 } from '@/lib/prices';
 
-/** A list as the Console publishes it (GET /api/v1/public/prices/NG), amounts in kobo. */
+/** A list as the API serves it (GET /api/v1/reference/countries/NG/prices), amounts in kobo. */
 const ng = {
   country: 'NG',
   currency: 'NGN',
@@ -33,14 +33,14 @@ describe('reading a price list', () => {
     expect(got?.currency).toBe('NGN');
     expect(got?.plans.map((p) => p.code)).toEqual(['free', 'starter', 'growth', 'business', 'enterprise']);
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toBe('https://api.example/api/v1/public/prices/NG');
+    expect(url).toBe('https://api.example/api/v1/reference/countries/NG/prices');
     expect(init.signal).toBeInstanceOf(AbortSignal);
   });
   it('adds the missing slash to the address', async () => {
     const fetch = vi.fn(async () => new Response(JSON.stringify(ng)));
     vi.stubGlobal('fetch', fetch);
     await readPriceList('https://api.example', 'NG');
-    expect((fetch.mock.calls[0] as unknown as [string])[0]).toBe('https://api.example/api/v1/public/prices/NG');
+    expect((fetch.mock.calls[0] as unknown as [string])[0]).toBe('https://api.example/api/v1/reference/countries/NG/prices');
   });
   it('is null on a failed read, a bad status or a body that is not a list, and never throws', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('network'); }));
