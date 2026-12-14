@@ -53,7 +53,7 @@ export const SITE = {
    * (`api/v1/public/prices/{CC}`, the API's copy of the Console's lists; the Console is never on the internet) at build
    * and in the visitor's browser. Public, no secret. Unset, the page shows the plans with "See prices in the app".
    */
-  apiUrl: urlFromEnv('CLAFINA_API_URL', 'API public address, e.g. https://app.clafina.com/', { folder: true }),
+  apiUrl: urlFromEnv('CLAFINA_API_URL', 'API public address, e.g. https://api.clafina.com/', { folder: true }),
   stores: {
     appStore: todo<string>('App Store listing URL'),
     googlePlay: todo<string>('Google Play listing URL'),
