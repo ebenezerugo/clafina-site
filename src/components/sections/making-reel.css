@@ -1,0 +1,27 @@
+/* The reel of things being made (MakingReel): one stage that the scenes share, and the trades listed beside it. */
+.reel-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 1.25rem; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .8), 0 0 0 1px rgb(255 255 255 / .1); }
+.reel-shot { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
+.reel-shot[data-on='true'] { opacity: 1; visibility: visible; transition: opacity .9s ease, visibility 0s; }
+/* On the stage a picture fills its frame and is already in place: the stage does the arriving. */
+.reel-shot .sp { height: 100%; border: 0; border-radius: 1.25rem; box-shadow: none; animation: none; }
+
+.reel-toggle { position: absolute; inset-block-end: .75rem; inset-inline-end: .75rem; z-index: 2; display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px;
+  color: #fff; background: rgb(11 16 32 / .62); border: 1px solid rgb(255 255 255 / .28); backdrop-filter: blur(6px); transition: background-color .2s; }
+.reel-toggle:hover { background: rgb(11 16 32 / .82); }
+
+.reel-pick { position: relative; display: grid; gap: .3rem; width: 100%; padding: 1rem 1.1rem 1rem 1.35rem; text-align: start; border-radius: 1rem; border: 1px solid transparent; transition: background-color .25s, border-color .25s; }
+.reel-pick:hover { background: rgb(255 255 255 / .05); }
+.reel-pick[aria-current='true'] { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .14); }
+.reel-name { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.reel-line { font-size: .95rem; line-height: 1.45; color: var(--c-on-night-muted); }
+/* The mark down the leading edge of a trade: it fills while that trade's scene holds the stage. */
+.reel-bar { position: absolute; inset-block: 1rem; inset-inline-start: .55rem; width: 3px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / .14); }
+.reel-bar i { display: block; width: 100%; height: 100%; background: #fff; transform-origin: top; transform: scaleY(0); }
+.reel-pick[aria-current='true'] .reel-bar i { transform: scaleY(1); }
+@keyframes reel-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .reel[data-running='true'] .reel-pick[aria-current='true'] .reel-bar i { animation: reel-fill 9s linear both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-shot, .reel-shot[data-on='true'] { transition: none; }
+}

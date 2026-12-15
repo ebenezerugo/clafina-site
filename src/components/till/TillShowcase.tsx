@@ -14,10 +14,11 @@ const NOTICE_TONE = 'bg-[#dcfce7] text-[#15803d]';
 export type SlideParts = { notice: React.ReactNode; till: React.ReactNode; printer: React.ReactNode; phone: React.ReactNode };
 
 /** The four parts one business shows: the notice, the till, its receipt and its online shop. */
-export function industryParts(locale: Locale, id: string): SlideParts {
+export function industryParts(locale: Locale, id: string, worldFirst = false): SlideParts {
   const c = loadContent(locale, 'screens/till-industries', TillIndustriesScreen);
-  const ind = c.industries.find((x) => x.id === id);
-  if (!ind) throw new Error(`No till content for ${id}`);
+  const found = c.industries.find((x) => x.id === id);
+  if (!found) throw new Error(`No till content for ${id}`);
+  const ind = worldFirst ? { ...found, items: worldDishesFirst(found.items), phone: { ...found.phone, dishes: worldDishesFirst(found.phone.dishes) } } : found;
   const money = (n: number) => formatMoney(n, c.currency, locale);
   const label = c.label.replace('{industry}', ind.headline);
   return {
@@ -46,6 +47,20 @@ export function industryParts(locale: Locale, id: string): SlideParts {
       }} />
     ),
   };
+}
+
+/** Pictures of dishes known in one region. A small card shows only the first few things on a menu, and those should be dishes any country knows. */
+const REGIONAL = ['/products/restaurant/jollof.webp', '/products/restaurant/moi-moi.webp'];
+/** The same menu with its regional dishes moved to the end, in their own order. */
+function worldDishesFirst<T extends { img?: string }>(list: T[]): T[] {
+  const regional = (x: T) => !!x.img && REGIONAL.includes(x.img);
+  return [...list.filter((x) => !regional(x)), ...list.filter(regional)];
+}
+
+/** The first business's till and online shop, with their pictures, for cards that show one screen without the rest of the showcase. */
+export function firstBusiness(locale: Locale): Pick<SlideParts, 'till' | 'phone'> {
+  const { till, phone } = industryParts(locale, loadContent(locale, 'screens/till-industries', TillIndustriesScreen).industries[0]!.id, true);
+  return { till, phone };
 }
 
 /**

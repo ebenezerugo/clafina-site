@@ -100,6 +100,11 @@
 /* Cards lift a little under the pointer. */
 .lift { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
 .lift:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: color-mix(in srgb, var(--c-river-2) 35%, var(--c-line)); }
+/* A surface card's stage: a soft light from above on its tint, and the screen on it rises a little when the card is pointed at. */
+.surface-stage { background-image: radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / 0.75), transparent 62%); }
+.surface-shot { transition: transform var(--dur-slow, 500ms) var(--ease-out); }
+.group:hover .surface-shot { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .surface-shot, .group:hover .surface-shot { transition: none; transform: none; } }
 
 /* The hero's product changes by itself: six slides share one 36-second turn, six seconds each. The screen, the phone
    and each card take their turns a little apart (--o, set where each is drawn), the way a real day's news arrives, so
