@@ -10,10 +10,13 @@ import { UseCaseFile, pageBase } from '../src/content/use-cases';
 import { Inventory, ManualErrors, ManualFile, ManualHints, ManualPermissions, ManualSynonyms, fixBase } from '../src/content/manual';
 import { DocContent, ExplainerContent, GuidesContent, SolutionContent } from '../src/content/pages';
 import { LOCALE_CODES, isLocale, type LocaleInfo } from '../src/config/locales';
-import { localeIndexed } from '../src/config/locales';
+import { localeEnabled, localeIndexed } from '../src/config/locales';
 import { buildMode, type BuildMode } from '../src/lib/build-mode';
 import { reviewedGaps, translationProblems, translationReport } from './check-translations';
 import { sourceFiles } from './translation/lock';
+
+/** Languages the site offers (data/console/languages.json). The others have no pages, so their files are not checked. */
+const offered = (d: string): boolean => isLocale(d) && localeEnabled(d);
 
 const BANNED = ['leverage', 'seamless', 'world-class', 'revolutionary', 'synergy', 'cutting-edge', 'best-in-class'];
 const TAGLINES = ['business operating system', 'clarity in every operation'];
@@ -81,7 +84,7 @@ export function translationGaps(root: string, english = sourceFiles(root)): stri
 /** The help centre: the synced catalogue, and each module guide against it. */
 export function checkHelp(root: string): string[] {
   const problems: string[] = [];
-  for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
+  for (const locale of readdirSync(root).filter(offered)) {
     const file = join(root, locale, 'help', 'catalogue.json');
     if (!existsSync(file)) continue;
     const cat = HelpCatalogue.safeParse(parseFile(file));
@@ -121,7 +124,7 @@ export function checkHelp(root: string): string[] {
  */
 export function checkUseCases(root: string): string[] {
   const problems: string[] = [];
-  for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
+  for (const locale of readdirSync(root).filter(offered)) {
     const file = join(root, locale, 'help', 'catalogue.json');
     const dir = join(root, locale, 'help', 'use-cases');
     if (!existsSync(file) || !existsSync(dir)) continue;
@@ -186,7 +189,7 @@ const shownText = (data: Json) => JSON.stringify(data, (k, v) => (k === 'sources
  */
 export function checkManual(root: string): string[] {
   const problems: string[] = [];
-  for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
+  for (const locale of readdirSync(root).filter(offered)) {
     const help = join(root, locale, 'help');
     const catFile = join(help, 'catalogue.json');
     const dir = join(help, 'manual');
@@ -308,7 +311,7 @@ export function checkManual(root: string): string[] {
 /** Reading paths on Guides must point at how-tos that exist in the help centre. */
 export function checkGuides(root: string): string[] {
   const problems: string[] = [];
-  for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
+  for (const locale of readdirSync(root).filter(offered)) {
     const file = join(root, locale, 'guides.json');
     if (!existsSync(file)) continue;
     const g = GuidesContent.safeParse(parseFile(file));
@@ -359,7 +362,7 @@ export function checkPictures(root: string, pictures = join(root, '..', 'public'
 export function checkContent(root: string, mode: BuildMode = buildMode(),
   opts: { messagesRoot?: string; lockDir?: string; locales?: readonly Pick<LocaleInfo, 'code' | 'status'>[] } = {}): string[] {
   const problems: string[] = [];
-  for (const locale of readdirSync(root).filter((d) => isLocale(d)).sort((a, b) => LOCALE_CODES.indexOf(a as never) - LOCALE_CODES.indexOf(b as never))) {
+  for (const locale of readdirSync(root).filter(offered).sort((a, b) => LOCALE_CODES.indexOf(a as never) - LOCALE_CODES.indexOf(b as never))) {
     for (const file of files(root, locale)) {
       const where = `${locale}/${file}`;
       const data = read(join(root, locale, file), where, problems);
@@ -375,7 +378,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode(),
   }
   // Pages with one file each: products in content/<locale>/product/, stories in content/<locale>/industries/.
   for (const [folder, schema] of [['product', ProductContent], ['industries', IndustryStory], ['solutions', SolutionContent], ['why', ExplainerContent], ['docs', DocContent]] as const) {
-    for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
+    for (const locale of readdirSync(root).filter(offered)) {
       const dir = join(root, locale, folder);
       if (!existsSync(dir)) continue;
       for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
@@ -389,7 +392,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode(),
     }
   }
   // Product screens: every file must say it is illustrative.
-  for (const locale of readdirSync(root).filter((d) => isLocale(d))) {
+  for (const locale of readdirSync(root).filter(offered)) {
     const dir = join(root, locale, 'screens');
     if (!existsSync(dir)) continue;
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
@@ -404,7 +407,7 @@ export function checkContent(root: string, mode: BuildMode = buildMode(),
   problems.push(...checkHelp(root), ...checkGuides(root), ...checkUseCases(root), ...checkManual(root), ...checkPictures(root));
   const sources = sourceFiles(root);
   // The gate reads only errors and stale lines, so the term warnings are not worked out.
-  const report = translationReport({ contentRoot: root, sources, termWarnings: false, messagesRoot: opts.messagesRoot ?? join(root, '..', 'messages'), lockDir: opts.lockDir ?? join(root, '..', 'translations') });
+  const report = translationReport({ contentRoot: root, sources, termWarnings: false, locales: LOCALE_CODES.filter((c) => c !== 'en' && localeEnabled(c)), messagesRoot: opts.messagesRoot ?? join(root, '..', 'messages'), lockDir: opts.lockDir ?? join(root, '..', 'translations') });
   problems.push(...translationProblems(report));
   if (mode === 'production') {
     problems.push(...translationGaps(root, sources).filter((g) => isLocale(g.split('/')[0] ?? '') && localeIndexed(g.split('/')[0] as never)));
