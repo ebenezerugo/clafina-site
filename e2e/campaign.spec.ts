@@ -11,7 +11,6 @@ test('campaign tags survive moving to another page', async ({ page }) => {
   await page.goto('/en/?utm_source=news');
   // Wait until this page has saved the tags (its link is rewritten) before leaving it.
   await expect(page.locator('#hero').getByRole('link', { name: 'Start free' })).toHaveAttribute('href', /utm_source=news/);
-  // Nigerian Pidgin says "Start free" too, so the same button can be found by name.
-  await page.goto('/pcm/');
-  await expect(page.locator('#hero').getByRole('link', { name: 'Start free' })).toHaveAttribute('href', 'https://app.clafina.com/signup?lang=pcm&utm_source=news');
+  await page.goto('/fr/');
+  await expect(page.locator('#hero').getByRole('link', { name: 'Commencer gratuitement' })).toHaveAttribute('href', 'https://app.clafina.com/signup?lang=fr&utm_source=news');
 });

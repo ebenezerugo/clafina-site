@@ -8,9 +8,8 @@ test('home renders in English', async ({ page }) => {
 });
 
 test('Start free carries the language into sign-up', async ({ page }) => {
-  // Nigerian Pidgin says "Start free" too, so the button is found by the same name.
-  await page.goto('/pcm/');
-  await expect(page.locator('#hero').getByRole('link', { name: 'Start free' })).toHaveAttribute('href', 'https://app.clafina.com/signup?lang=pcm');
+  await page.goto('/fr/');
+  await expect(page.locator('#hero').getByRole('link', { name: 'Commencer gratuitement' })).toHaveAttribute('href', 'https://app.clafina.com/signup?lang=fr');
 });
 
 test('the language switcher keeps the page', async ({ page }) => {
@@ -25,9 +24,9 @@ test('Escape closes the language list and returns focus', async ({ page }) => {
   await page.goto('/en/');
   const button = page.getByRole('button', { name: /Language/ });
   await button.click();
-  await expect(page.getByRole('link', { name: 'Deutsch' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Français' })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('link', { name: 'Deutsch' })).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Français' })).toBeHidden();
   await expect(button).toBeFocused();
 });
 
@@ -36,7 +35,7 @@ test('draft languages are kept out of search, English is indexed', async ({ page
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await page.goto('/en/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index/);
-  await expect(page.locator('link[rel="alternate"][hreflang="de"]')).toHaveAttribute('href', 'https://clafina.com/de/');
+  await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute('href', 'https://clafina.com/fr/');
   // A language still being translated is not offered to search engines.
   await expect(page.locator('link[rel="alternate"][hreflang="zh-Hans"]')).toHaveCount(0);
 });

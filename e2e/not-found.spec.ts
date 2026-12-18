@@ -7,10 +7,10 @@ test('an unknown language shows the 404 page', async ({ page }) => {
 });
 
 test('a missing page in a language shows that language’s 404 page', async ({ page }) => {
-  const response = await page.goto('/pcm/does-not-exist/');
+  const response = await page.goto('/fr/does-not-exist/');
   expect(response?.status()).toBe(404);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'pcm');
-  await expect(page.getByRole('link', { name: 'Go di home page' })).toHaveAttribute('href', '/pcm/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.getByRole('link', { name: "Aller à la page d'accueil" })).toHaveAttribute('href', '/fr/');
 });
 
 test('a language still being translated has no pages and is not offered', async ({ page }) => {
@@ -18,6 +18,6 @@ test('a language still being translated has no pages and is not offered', async 
   expect((await page.goto('/sw/'))?.status()).toBe(404);
   await page.goto('/en/');
   await page.getByRole('button', { name: /Language/ }).click();
-  await expect(page.getByRole('link', { name: 'Deutsch' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Français' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Kiswahili' })).toHaveCount(0);
 });
