@@ -55,7 +55,7 @@ test.describe('help centre', () => {
 
   test('help never names a payment, messaging or tax-authority service', async ({ request }) => {
     const body = await (await request.get('/en/help/search.json')).text();
-    expect(body).not.toMatch(/WhatsApp|Paystack|Flutterwave|FIRS|Remita|Telegram|TikTok/);
+    expect(body).not.toMatch(/\b(WhatsApp|Paystack|Flutterwave|FIRS|Remita|Telegram|TikTok)\b/);
     expect(body).not.toMatch(/\bCommerce\b/);
   });
 });

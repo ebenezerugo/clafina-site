@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 const PAGES = ['', 'pricing/', 'platform/', 'product/finance/', 'industries/accommodation/', 'help/', 'help/sales/', 'help/sales/send-an-invoice/'];
-const LANGUAGES: Record<string, string> = { fr: 'Français', es: 'Español', pt: 'Português', pcm: 'Naijá', ha: 'Hausa', yo: 'Yorùbá', ig: 'Igbo', de: 'Deutsch' };
+const ENDONYMS: Record<string, string> = { fr: 'Français', es: 'Español', pt: 'Português', pcm: 'Naijá', ha: 'Hausa', yo: 'Yorùbá', ig: 'Igbo', de: 'Deutsch' };
+/** Only the languages the site offers have pages (data/console/languages.json). */
+const OFFERED: string[] = JSON.parse(readFileSync('data/console/languages.json', 'utf8')).languages;
+const LANGUAGES = Object.fromEntries(Object.entries(ENDONYMS).filter(([l]) => OFFERED.includes(l)));
 
 for (const l of Object.keys(LANGUAGES)) {
   test(`${l}: the page says its language and is a draft, the help centre too`, async ({ page }) => {
