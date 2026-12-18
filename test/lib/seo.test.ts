@@ -9,7 +9,7 @@ describe('seo', () => {
   it('lists every enabled language and an English default', () => {
     const langs = alternates('en', '/').languages;
     expect(langs['x-default']).toBe('https://clafina.com/en/');
-    expect(langs['de']).toBe('https://clafina.com/de/');
+    expect(langs['fr']).toBe('https://clafina.com/fr/');
     expect(langs['zh-Hans']).toBeUndefined();
     expect(Object.keys(langs)).toHaveLength(READY_LANGUAGES.length + 1);
   });
