@@ -27,9 +27,11 @@ describe('the help centre language', () => {
   });
   it('lists only the published help languages as alternates', async () => {
     const { alternates } = await import('../../src/lib/seo');
-    expect(Object.keys(alternates('fr', '/help/').languages).sort()).toEqual(['de', 'en', 'es', 'fr', 'ha', 'ig', 'pcm', 'pt', 'x-default', 'yo']);
-    // Other pages list every language on offer; today each of those also has its own guide.
+    // Help pages list the languages on offer that have their own guide; other pages list every language on offer.
     const { READY_LANGUAGES } = await import('../../src/config/locales');
+    const { HELP_LOCALES } = await import('../../src/lib/paths');
+    const help = READY_LANGUAGES.filter((l) => HELP_LOCALES.includes(l));
+    expect(Object.keys(alternates('fr', '/help/').languages).sort()).toEqual([...help, 'x-default'].sort());
     expect(Object.keys(alternates('fr', '/pricing/').languages).length).toBe(READY_LANGUAGES.length + 1);
   });
 });
