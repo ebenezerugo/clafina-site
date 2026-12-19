@@ -4,7 +4,7 @@ The website is a static site on Cloudflare Pages. It talks to three APIs:
 
 | API | Direction | When | Code |
 |---|---|---|---|
-| [Console data](#console-data) | the site reads from the console app | at build time | `scripts/console-pull.ts`, `src/console/` |
+| [Languages and locations](#console-data) | committed files the build reads | at build time | `data/console/`, `src/console/` |
 | [Forms: `POST /api/lead`](#forms-post-apilead) | the visitor's browser posts to the site, the site forwards to the CRM | when a form is sent | `functions/api/lead.ts`, `src/lib/lead.ts` |
 | [Visitor's country: `GET /api/where`](#visitors-country-get-apiwhere) | the visitor's browser reads from the site | on page load | `functions/api/where.ts` |
 
@@ -15,32 +15,19 @@ separate server.
 
 ## Console data
 
-The console app manages the languages on offer, the locations the site sells in, each location's currency and prices,
-and its payment gateways. The site builds from the last copy, kept in `data/console/`. Because the site is built ahead
-of time, a change in the console shows after the next build.
-
-### Settings
-
-| Name | Where it is set | What it is |
-|---|---|---|
-| `CONSOLE_API_URL` | build environment (GitHub variable `vars.CONSOLE_API_URL` in the deploy workflow) | The console's base address. Unset or empty: the build uses the files in `data/console/` as they are. |
-| `CONSOLE_API_TOKEN` | local environment only | Sent as `Authorization: Bearer <token>` when set. The deploy workflow does not pass a secret into the build (security rule 6.1), so endpoints the deploy reads must answer without a token. |
+The languages on offer and the locations the site sells in, with each location's currency and payment gateways, are
+committed files in `data/console/`, changed by a pull request. The build never calls the Console (it is never on the
+internet; item 3.9). Prices come from the API's published list (`GET /api/v1/reference/countries/{iso2}/prices`,
+`src/lib/prices.ts`). The folder keeps its name so its history stays in one place.
 
 ### How a build uses it
 
-`npm run build` runs these first, in order:
+`npm run build` first runs `npm run check:console`: it checks both files (below). Any problem stops the build and is
+listed by file and field.
 
-1. `npm run console:pull`: with `CONSOLE_API_URL` set, fetches both endpoints, checks each response against its
-   shape, and only then writes `data/console/languages.json` and `data/console/locations.json`. A failed request or
-   a response that breaks its shape stops the build and leaves the files as they were.
-2. `npm run check:console`: checks both files (below). Any problem stops the build and is listed by file and field.
+### `data/console/languages.json`
 
-Both requests send `Accept: application/json` and expect `200` with a JSON body. Anything else stops the build with
-the address and status.
-
-### `GET {CONSOLE_API_URL}/site/languages`
-
-The languages the site offers. Written to `data/console/languages.json`. Shape: `LanguagesData` in
+The languages the site offers. Shape: `LanguagesData` in
 `src/console/schema.ts`.
 
 ```json
@@ -57,10 +44,10 @@ The languages the site offers. Written to `data/console/languages.json`. Shape: 
 `translations/<code>.lock.json`). A language that is not listed has no pages, is not in the language menu and is not
 in the sitemaps.
 
-### `GET {CONSOLE_API_URL}/site/locations`
+### `data/console/locations.json`
 
-The locations the site sells in, their prices and payment gateways, and the one a visitor starts in. Written to
-`data/console/locations.json`. Shape: `LocationsData` in `src/console/schema.ts`.
+The locations the site sells in, their currencies and payment gateways, and the one a visitor starts in. Prices are not
+here: they come from the API's published list. Shape: `LocationsData` in `src/console/schema.ts`.
 
 ```json
 {
@@ -69,13 +56,11 @@ The locations the site sells in, their prices and payment gateways, and the one 
     {
       "code": "global",
       "currency": "USD",
-      "prices": { "free": 0, "growth": 29, "business": 99, "enterprise": null },
       "gateways": []
     },
     {
       "code": "ng",
       "currency": "NGN",
-      "prices": { "free": 0, "growth": 25000, "business": 75000, "enterprise": null },
       "gateways": []
     }
   ]
@@ -84,18 +69,17 @@ The locations the site sells in, their prices and payment gateways, and the one 
 
 | Field | Type | Rules |
 |---|---|---|
-| `default` | string | The code of one of the `locations`. Visitors start here until they choose, or until `/api/where` places them in a location the console sells in. |
+| `default` | string | The code of one of the `locations`. Visitors start here until they choose, or until `/api/where` places them in a location the site sells in. |
 | `locations` | array | At least one. No `code` twice. |
 | `locations[].code` | string | 2 to 12 lowercase letters, such as `ng` or `global`. |
 | `locations[].currency` | string | An ISO 4217 code in capitals, such as `USD` or `NGN`. |
-| `locations[].prices` | object | One entry for each plan, no others: `free`, `growth`, `business`, `enterprise`. Each is a whole monthly amount in the location's currency (`0` shows as free), or `null` for "talk to us". |
 | `locations[].gateways` | array of strings | The payment gateways the location takes, as lowercase ids such as `paystack`. May be empty. |
 
 `check:console` also fails when a location has no name in `messages/en.json` (`switcher.countries.<code>`) or no note
 beside its prices in `content/en/pricing.json` (`editionNote.<code>`). Other languages fall back to English for a
 missing name or note.
 
-A location saved in a visitor's browser that the console no longer sends reads as `default`.
+A location saved in a visitor's browser that the file no longer lists reads as `default`.
 
 ---
 

@@ -2,11 +2,11 @@ import { z } from 'zod';
 import { LOCALE_CODES } from '../config/locales';
 
 /**
- * The shapes the console app sends. The site keeps the last copy in data/console/ and builds from it;
- * `npm run console:pull` refreshes it from the console's endpoints.
+ * The shapes of the committed files in data/console/ (the languages on offer and the locations sold in). The build
+ * never calls the Console; `npm run check:console` checks the files against these shapes.
  */
 
-/** GET {CONSOLE_API_URL}/site/languages: the languages the site offers, English first. */
+/** data/console/languages.json: the languages the site offers, English first. */
 export const LanguagesData = z.strictObject({
   languages: z.array(z.enum(LOCALE_CODES)).min(1),
 }).superRefine((d, ctx) => {
@@ -27,7 +27,7 @@ export const Location = z.strictObject({
 });
 export type Location = z.infer<typeof Location>;
 
-/** GET {CONSOLE_API_URL}/site/locations: every location, and the one a visitor starts in. */
+/** data/console/locations.json: every location, and the one a visitor starts in. */
 export const LocationsData = z.strictObject({
   default: z.string(),
   locations: z.array(Location).min(1),

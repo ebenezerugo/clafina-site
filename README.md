@@ -57,22 +57,18 @@ CI runs all of them on every pull request (`.github/workflows/ci.yml`).
 The full description of every API the site uses (console data, the form endpoint `POST /api/lead` and
 `GET /api/where`), with requests, responses, errors and settings, is in [docs/api.md](docs/api.md).
 
-The console app manages the languages on offer, the locations the site sells in, each location's currency and
-prices, and its payment gateways. The site builds from the last copy in `data/console/`:
+The languages on offer and the locations the site sells in (each with its currency and payment gateways) are
+committed files, changed by a pull request like any content. The build never calls the Console: the Console is never
+on the internet. Prices come from the API's published list (`src/lib/prices.ts`).
 
-| File | Endpoint | Shape (`src/console/schema.ts`) |
-|---|---|---|
-| `data/console/languages.json` | `GET {CONSOLE_API_URL}/site/languages` | `LanguagesData`: `{ "languages": ["en", …] }`, English first |
-| `data/console/locations.json` | `GET {CONSOLE_API_URL}/site/locations` | `LocationsData`: `{ "default": "global", "locations": [{ "code", "currency", "prices": { "free", "growth", "business", "enterprise" }, "gateways": [] }] }` |
+| File | Shape (`src/console/schema.ts`) |
+|---|---|
+| `data/console/languages.json` | `LanguagesData`: `{ "languages": ["en", …] }`, English first |
+| `data/console/locations.json` | `LocationsData`: `{ "default": "global", "locations": [{ "code", "currency", "gateways": [] }] }` |
 
-A price is a whole monthly amount in the location's currency: `0` is free, `null` is "talk to us".
-
-`npm run build` first runs `npm run console:pull`, which replaces both files from the console when
-`CONSOLE_API_URL` is set (`CONSOLE_API_TOKEN`, if set, goes as a bearer token), then `npm run check:console`,
-which fails the build if a file breaks its shape, a language offered is not translated, or a location has no name in
-`messages/en.json` (`switcher.countries`) or no note in `content/en/pricing.json` (`editionNote`).
-
-The site is built ahead of time, so a change in the console shows after the next build.
+`npm run build` first runs `npm run check:console`, which fails the build if a file breaks its shape, a language
+offered is not translated, or a location has no name in `messages/en.json` (`switcher.countries`) or no note in
+`content/en/pricing.json` (`editionNote`).
 
 ## Settings
 
