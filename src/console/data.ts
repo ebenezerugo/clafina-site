@@ -3,7 +3,7 @@ import languagesFile from '../../data/console/languages.json' with { type: 'json
 import locationsFile from '../../data/console/locations.json' with { type: 'json' };
 
 /**
- * What the console app sent, as last pulled into data/console/. The shapes are in ./schema.ts; `npm run check:console`
+ * The committed files in data/console/. The shapes are in ./schema.ts; `npm run check:console`
  * (run by the build) checks these files against them, so this module stays small enough for the browser.
  */
 
