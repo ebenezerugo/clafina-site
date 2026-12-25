@@ -6,12 +6,12 @@ new gap, and the lists below are the gaps still to write.
 
 | What | Has its entry | Of | Share |
 | --- | ---: | ---: | ---: |
-| Screens of the web app | 815 | 815 | 100 in 100 |
-| Menu pages, listed | 481 | 481 | 100 in 100 |
-| Menu pages, complete | 287 | 481 | 59.7 in 100 |
-| Permissions | 859 | 859 | 100 in 100 |
-| Refusals | 0 | 0 | 0 in 100 |
-| Phone screens | 25 | 91 | 27.5 in 100 |
+| Screens of the web app | 835 | 835 | 100 in 100 |
+| Menu pages, listed | 490 | 490 | 100 in 100 |
+| Menu pages, complete | 295 | 490 | 60.2 in 100 |
+| Permissions | 871 | 875 | 99.5 in 100 |
+| Refusals | 191 | 195 | 97.9 in 100 |
+| Phone screens | 46 | 150 | 30.7 in 100 |
 
 A page is complete when it says what it is for, has a how-to, a problem by what you see, and a use case.
 
@@ -21,10 +21,34 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Phone screens with no entry
 
+- `assets/asset/`
+- `assets/maintenance/schedules/active`
+- `assets/maintenance/schedules/due`
+- `assets/maintenance/schedules/ended`
+- `assets/maintenance/schedules/paused`
+- `assets/register/assigned`
+- `assets/register/available`
+- `assets/register/in_service`
+- `assets/register/missing`
+- `assets/register/more`
+- `assets/register/under_maintenance`
+- `assets/scan/`
+- `assets/work-orders/`
+- `bookings`
+- `bookings/blocks/`
+- `bookings/reservations/`
+- `buying/orders`
+- `buying/orders/`
+- `buying/receipts`
+- `buying/receipts/`
+- `buying/suppliers`
+- `buying/suppliers/`
 - `calendar/event/new`
 - `calendar/event/new/invite`
 - `calendar/hours`
 - `calendar/room`
+- `capture/new`
+- `catalogue/categories`
 - `catalogue/products`
 - `catalogue/products/new`
 - `catalogue/services`
@@ -36,14 +60,21 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `files`
 - `help/ask`
 - `help/support-access`
+- `hiring/candidates`
+- `hiring/openings`
 - `links/mine`
 - `mail/setup`
+- `me/account`
 - `me/appearance`
+- `me/checklists`
 - `me/devices`
 - `me/leave`
+- `me/menus`
 - `me/notifications`
 - `me/payslips`
+- `me/security/transfer-pin`
 - `money/bills`
+- `money/bills/`
 - `money/cash`
 - `money/chart`
 - `money/expenses`
@@ -51,10 +82,19 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `money/gift-cards`
 - `money/gift-cards/check`
 - `money/match`
+- `money/payment-links`
 - `money/receiving`
+- `money/standing-approvals`
+- `money/supplier-payments`
+- `money/supplier-payments/`
 - `money/vat`
 - `money/wallets`
 - `people`
+- `people/payroll`
+- `people/payroll/`
+- `people/payroll/owed`
+- `people/payroll/returns`
+- `people/staff`
 - `sales/configurations`
 - `sales/quick/new`
 - `settings/business`
@@ -64,10 +104,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `settings/documents/setup`
 - `settings/features`
 - `settings/integrations/voice`
-- `settings/locations`
-- `settings/locations/new`
 - `settings/payments`
-- `settings/usage-sharing`
 - `settings/verification`
 - `shop`
 - `shop/new`
@@ -76,6 +113,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `stock/adjustments`
 - `stock/count`
 - `stock/counts`
+- `stock/lots`
 - `stock/planning`
 - `stock/receive`
 - `stock/scan`
@@ -109,6 +147,8 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/payables/overview`: how-to, problems
 - `/products/categories`: how-to
 - `/products/brands`: how-to
+- `/inventory/lots`: how-to
+- `/inventory/value`: how-to
 - `/inventory/types`: how-to
 - `/projects`: how-to
 - `/projects/all`: problems
@@ -205,7 +245,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/bookings/setup/resources`: problems
 - `/events`: how-to
 - `/finance/overview`: how-to, problems
-- `/finance/wallets`: how-to
 - `/finance/schedules`: how-to, problems
 - `/finance/receive/receipts`: how-to
 - `/finance/receive/virtual-accounts`: how-to
@@ -217,7 +256,6 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/finance/transactions`: how-to, problems
 - `/finance/obligations`: how-to, problems
 - `/finance/accounts`: how-to
-- `/finance/books`: how-to
 - `/finance/dimensions`: how-to, problems
 - `/finance/currencies`: how-to, problems
 - `/finance/tax`: how-to
@@ -246,6 +284,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/hr/payroll/components`: how-to
 - `/hr/payroll/grades`: how-to, problems
 - `/hr/payroll/tax-tables`: how-to, problems
+- `/hr/payroll/statutory`: how-to
 - `/hr/overview`: how-to, problems
 - `/hr/analytics`: how-to, problems
 - `/email`: how-to
@@ -276,7 +315,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 - `/network/reports`: how-to, problems
 - `/people/groups`: how-to
 - `/studio`: how-to
-- `/admin/security`: how-to
+- `/admin/security/places`: problems
 - `/admin/notifications`: how-to, problems
 - `/admin/integrations`: how-to
 - `/admin/payments`: how-to
@@ -287,8 +326,11 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Permissions with no line
 
-0 of 859.
+4 of 875.
 
 ## Refusals with no fix
 
-- none
+- `FORBIDDEN`
+- `NOT_CONFIGURED`
+- `ORGANIZATION_ON_LEGAL_HOLD`
+- `UNAUTHORIZED`
