@@ -17,8 +17,6 @@ export const SolutionContent = z.strictObject({
   story: z.strictObject({ business: z.strictObject({ name: z.string(), place: z.string(), label: z.literal(true) }), before: z.string(), after: z.string(), screen: z.string().optional() }),
   modulesTitle: z.string(),
   modules: z.array(z.strictObject({ route: z.string(), why: z.string() })).min(3).max(8),
-  planTitle: z.string(),
-  plan: z.strictObject({ id: z.enum(['free', 'starter', 'growth', 'business', 'enterprise']), why: z.string() }),
   faqTitle: z.string(),
   faq: Faq.min(2),
   cta: Cta,

@@ -15,9 +15,6 @@ describe('signupUrl', () => {
     expect(signupUrl({ locale: 'en', country: 'NG' })).toBe('https://app.clafina.com/signup?lang=en&country=NG');
     expect(signupUrl({ locale: 'en', country: 'global' })).toBe('https://app.clafina.com/signup?lang=en');
   });
-  it('never builds one for Enterprise', () => {
-    expect(() => signupUrl({ locale: 'en', plan: 'enterprise', term: 'year' })).toThrow();
-  });
   it('needs only the language', () => {
     expect(signupUrl({ locale: 'en' })).toBe('https://app.clafina.com/signup?lang=en');
   });

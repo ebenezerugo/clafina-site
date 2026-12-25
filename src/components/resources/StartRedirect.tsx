@@ -2,14 +2,14 @@
 
 import { useEffect } from 'react';
 import type { Locale } from '@/config/locales';
-import { isPlanId } from '@/config/plans';
+import { isPlanCode } from '@/config/plans';
 import { campaignFrom } from '@/lib/campaign';
 import { signupUrl } from '@/lib/links';
 import { isTerm } from '@/lib/prices';
 
 /**
  * /start/?plan=growth&term=year&pack=restaurant&utm_source=… goes straight on to sign-up with what it was given,
- * nothing else. Enterprise is never signed up, so `plan=enterprise` starts without a plan (Free).
+ * nothing else. The app takes the plan only if the Console offers it.
  */
 export function StartRedirect({ locale, packs }: { locale: Locale; packs: string[] }) {
   useEffect(() => {
@@ -19,7 +19,7 @@ export function StartRedirect({ locale, packs }: { locale: Locale; packs: string
     const pack = q.get('pack') ?? undefined;
     window.location.replace(signupUrl({
       locale,
-      plan: isPlanId(plan) && plan !== 'enterprise' ? plan : undefined,
+      plan: isPlanCode(plan) ? plan : undefined,
       term: isTerm(term) ? term : undefined,
       pack: pack && packs.includes(pack) ? pack : undefined,
       campaign: campaignFrom(window.location.search),

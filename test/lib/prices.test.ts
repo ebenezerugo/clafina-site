@@ -21,6 +21,7 @@ const ng = {
   fallback: false,
 };
 const list = (over: object = {}): PriceList => parsePriceList({ ...ng, ...over })!;
+const plan = (code: string) => list().plans.find((p) => p.code === code)!;
 const fallbackList = list({ country: 'default', currency: 'USD', tax: null, fallback: true });
 
 describe('reading a price list', () => {
@@ -86,14 +87,31 @@ describe('the fallback', () => {
     expect(chooseList(null, built, fallbackList)).toBe(built);
     expect(chooseList(undefined, null, fallbackList)).toBe(fallbackList);
   });
-  it('is null with no list at all, and the paid plans then say "See prices in the app"', () => {
+  it('is null with no list at all: the page then names no plan', () => {
     expect(chooseList(null, null, null)).toBeNull();
-    expect(planPrice('growth', null, 'month')).toEqual({ kind: 'unknown' });
-    expect(planPrice('free', null, 'month')).toEqual({ kind: 'free' });
-    expect(planPrice('enterprise', null, 'month')).toEqual({ kind: 'sales' });
   });
-  it('says "See prices in the app" for a plan the list has no price for', () => {
-    expect(planPrice('starter', list({ plans: ng.plans.filter((p) => p.code !== 'starter') }), 'month')).toEqual({ kind: 'unknown' });
+});
+
+describe('the plans as the Console set them up', () => {
+  const custom = list({
+    plans: [
+      { code: 'group', name: 'Group', perPlace: null },
+      { code: 'team-10', name: 'Team of ten', perPlace: { month: 100 }, trialDays: 14, limits: { peoplePerPlace: 10, places: 0, signIns: 2 }, controls: ['sso', 'approvals', 'unknown'] },
+      { code: 'solo', name: 'Solo', description: 'To begin', perPlace: null, default: true, controls: [] },
+    ],
+  });
+  it('puts the default plan first and those with no price here last, whatever they are called', () => {
+    expect(custom.plans.map((p) => p.code)).toEqual(['solo', 'team-10', 'group']);
+  });
+  it('reads the trial, limits (0 is none) and included controls', () => {
+    expect(custom.plans[1]!).toMatchObject({ trialDays: 14, limits: { peoplePerPlace: 10, places: null, signIns: 2 }, controls: ['approvals', 'sso'] });
+    expect(custom.plans[0]!.controls).toEqual([]);
+  });
+  it('reads a list from before plans carried conditions as limiting nothing', () => {
+    expect(plan('growth')).toMatchObject({ default: false, trialDays: 0, limits: { peoplePerPlace: null, places: null, signIns: null }, controls: ['approvals', 'api', 'sso', 'multi-company'] });
+  });
+  it('is free on the default plan, through sales on another with no price', () => {
+    expect(custom.plans.map((p) => planPrice(p, 'month').kind)).toEqual(['free', 'priced', 'sales']);
   });
 });
 
@@ -111,12 +129,12 @@ describe('the terms offered', () => {
     expect(offersTerm(null, 'month')).toBe(false);
   });
   it('shows a plan that lacks the chosen term at its monthly price, and says so', () => {
-    const p = planPrice('starter', list(), 'year');
+    const p = planPrice(plan('starter'), 'year');
     expect(p).toMatchObject({ kind: 'priced', term: 'month', total: 1_000_000, termMissing: true });
   });
   it('shows a term price per month, with the term total', () => {
-    expect(planPrice('growth', list(), 'quarter')).toMatchObject({ kind: 'priced', term: 'quarter', total: 7_000_000, termMissing: false });
-    expect((planPrice('growth', list(), 'quarter') as { perMonth: number }).perMonth).toBeCloseTo(7_000_000 / 3);
+    expect(planPrice(plan('growth'), 'quarter')).toMatchObject({ kind: 'priced', term: 'quarter', total: 7_000_000, termMissing: false });
+    expect((planPrice(plan('growth'), 'quarter') as { perMonth: number }).perMonth).toBeCloseTo(7_000_000 / 3);
   });
 });
 
@@ -129,9 +147,9 @@ describe('the yearly saving', () => {
     expect(yearlySaving({ month: 0, year: 0 })).toBeNull();
   });
   it('shows on the yearly price only', () => {
-    expect(planPrice('growth', list(), 'year')).toMatchObject({ saving: 5_000_000 });
-    expect(planPrice('growth', list(), 'month')).toMatchObject({ saving: null });
-    expect(planPrice('business', list(), 'year')).toMatchObject({ saving: null });
+    expect(planPrice(plan('growth'), 'year')).toMatchObject({ saving: 5_000_000 });
+    expect(planPrice(plan('growth'), 'month')).toMatchObject({ saving: null });
+    expect(planPrice(plan('business'), 'year')).toMatchObject({ saving: null });
   });
 });
 

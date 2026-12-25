@@ -17,8 +17,13 @@ separate server.
 
 The languages on offer and the locations the site sells in, with each location's currency and payment gateways, are
 committed files in `data/console/`, changed by a pull request. The build never calls the Console (it is never on the
-internet; item 3.9). Prices come from the API's published list (`GET /api/v1/reference/countries/{iso2}/prices`,
-`src/lib/prices.ts`). The folder keeps its name so its history stays in one place.
+internet; item 3.9). **The plans come from the API's published list** (`GET /api/v1/reference/countries/{iso2}/prices`,
+`src/lib/prices.ts`), which is the Console's: which plans there are, their names, descriptions, prices, trial
+(`trialDays`), what each allows (`limits{peoplePerPlace, places, signIns}`, 0 for no limit) and includes (`controls[]`:
+`approvals`, `api`, `sso`, `multi-company`). No plan is named in the site's code or words. The one marked `default` is
+shown first and is free with no price; another with `perPlace: null` goes to Talk to sales. The pages read each
+location's list at build and again in the visitor's browser, so a change in the Console shows without a rebuild; with no
+list at all they name no plan and say "See prices in the app". The folder keeps its name so its history stays in one place.
 
 ### How a build uses it
 

@@ -59,7 +59,9 @@ The full description of every API the site uses (console data, the form endpoint
 
 The languages on offer and the locations the site sells in (each with its currency and payment gateways) are
 committed files, changed by a pull request like any content. The build never calls the Console: the Console is never
-on the internet. Prices come from the API's published list (`src/lib/prices.ts`).
+on the internet. The plans, with their prices, limits and included controls, come from the API's published list, which
+is the Console's (`src/lib/prices.ts`): no plan is named in this repository. `scripts/serve-prices.mjs` serves a made-up
+list to build and test the pricing pages with.
 
 | File | Shape (`src/console/schema.ts`) |
 |---|---|

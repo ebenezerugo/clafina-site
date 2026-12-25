@@ -1,13 +1,13 @@
 /**
- * The prices the pricing page shows, read from the Console's published price list for a country, as the API serves
+ * The plans the site shows, with their prices and conditions, read from the Console's published price list for a country, as the API serves
  * its copy: `GET <api>/api/v1/reference/countries/{CC}/prices` (no sign-in, this site's origin allowed, cached a minute; the
  * Console itself is never on the internet). The page reads each country's
  * list at build, and the visitor's browser reads their country's list again, so a price saved in the Console shows
  * without a rebuild. Nothing here ever throws: a list that cannot be read is `null`, and the page falls back.
  *
- * This module runs in the browser too, so it has no dependencies.
+ * This module runs in the browser too, so it depends on nothing but src/config/plans.ts.
  */
-import type { PlanId } from '../config/plans';
+import { CONTROLS, isPlanCode, type PlanControl } from '../config/plans';
 
 export const TERMS = ['month', 'quarter', 'year'] as const;
 export type Term = (typeof TERMS)[number];
@@ -17,12 +17,22 @@ export const isTerm = (v: unknown): v is Term => typeof v === 'string' && (TERMS
 
 /** A plan's price per place for each term, in minor units of the list's currency, before tax. */
 export interface PerPlace { month: number; quarter?: number; year?: number }
-export interface ListedPlan { code: string; name: string; description: string; perPlace: PerPlace | null }
+/** What a plan allows; `null` is no limit. */
+export interface PlanLimits { peoplePerPlace: number | null; places: number | null; signIns: number | null }
+export interface ListedPlan {
+  code: string; name: string; description: string; perPlace: PerPlace | null;
+  /** The plan every business starts on. */
+  default: boolean;
+  /** Days of free trial the plan starts with; 0 is none. */
+  trialDays: number;
+  limits: PlanLimits;
+  controls: PlanControl[];
+}
 export interface Tax { label: string; ratePercent: number; inclusive: boolean }
 export interface PriceList {
   country: string;
   currency: string;
-  /** Free first, unpriced (Enterprise) last, as the Console orders them. */
+  /** The default plan first, then the priced ones in the Console's order, then those with no price here. */
   plans: ListedPlan[];
   tax: Tax | null;
   /** True when the country has no list of its own and this is the default list. */
@@ -62,6 +72,23 @@ function parseTax(v: unknown): Tax | null | undefined {
   return { label: v.label.trim(), ratePercent: rate, inclusive: v.inclusive };
 }
 
+const countOrNone = (v: unknown): number => (typeof v === 'number' && Number.isSafeInteger(v) && v > 0 ? v : 0);
+
+/** A plan's conditions. What a list does not say (one published before plans carried them) limits nothing. */
+function parseConditions(p: Record<string, unknown>): Pick<ListedPlan, 'default' | 'trialDays' | 'limits' | 'controls'> {
+  const limits = isObject(p.limits) ? p.limits : {};
+  const limit = (v: unknown) => countOrNone(v) || null;
+  const included = p.controls;
+  return {
+    default: p.default === true,
+    trialDays: countOrNone(p.trialDays),
+    limits: { peoplePerPlace: limit(limits.peoplePerPlace), places: limit(limits.places), signIns: limit(limits.signIns) },
+    controls: Array.isArray(included) ? CONTROLS.filter((c) => included.includes(c)) : [...CONTROLS],
+  };
+}
+
+const rank = (p: ListedPlan) => (p.default ? 0 : p.perPlace ? 1 : 2);
+
 /** The Console's answer checked field by field: the list, or null when anything in it is not as published. */
 export function parsePriceList(json: unknown): PriceList | null {
   if (!isObject(json) || !isText(json.country, 16) || !isText(json.currency) || !/^[A-Z]{3}$/.test(json.currency)) return null;
@@ -70,11 +97,12 @@ export function parsePriceList(json: unknown): PriceList | null {
   if (tax === undefined) return null;
   const plans: ListedPlan[] = [];
   for (const p of json.plans) {
-    if (!isObject(p) || !isText(p.code, 32) || !/^[a-z][a-z0-9-]{0,31}$/.test(p.code) || !isText(p.name)) return null;
+    if (!isObject(p) || !isText(p.code, 32) || !isPlanCode(p.code) || !isText(p.name)) return null;
     const perPlace = parsePerPlace(p.perPlace);
     if (perPlace === undefined) return null;
-    plans.push({ code: p.code, name: p.name, description: isText(p.description, 500) ? p.description : '', perPlace });
+    plans.push({ code: p.code, name: p.name, description: isText(p.description, 500) ? p.description : '', perPlace, ...parseConditions(p) });
   }
+  plans.sort((a, b) => rank(a) - rank(b));
   const version = typeof json.version === 'number' && Number.isSafeInteger(json.version) ? json.version : 0;
   return { country: json.country, currency: json.currency, plans, tax, fallback: json.fallback, version };
 }
@@ -98,14 +126,11 @@ export async function readPriceList(base: string | null | undefined, ask: string
 /**
  * The list to show for a country. The newest read wins (a `fallback: true` answer is the Console's default list, shown
  * as it is). When the read failed, the copy read at build for that country, else the default list read at build.
- * Null only when there is no list at all, and the page then says "See prices in the app".
+ * Null only when there is no list at all: the page then names no plan and says "See prices in the app".
  */
 export function chooseList(read: PriceList | null | undefined, built: PriceList | null | undefined, builtDefault: PriceList | null | undefined): PriceList | null {
   return read ?? built ?? builtDefault ?? null;
 }
-
-/** The plan's entry in a list, if the list has it. */
-export const listedPlan = (list: PriceList | null, plan: PlanId): ListedPlan | undefined => list?.plans.find((p) => p.code === plan);
 
 /** True when a plan offers a term: it has a paid price for it. Month is the term every priced plan has. */
 export function offersTerm(perPlace: PerPlace | null | undefined, term: Term): boolean {
@@ -132,19 +157,15 @@ export function yearlySaving(perPlace: PerPlace | null | undefined): number | nu
 export type PlanPrice =
   | { kind: 'sales' }
   | { kind: 'free' }
-  | { kind: 'unknown' }
   | { kind: 'priced'; term: Term; perMonth: number; total: number; saving: number | null; termMissing: boolean };
 
 /**
- * What one plan card shows for the chosen term. Enterprise always talks to sales. A paid plan with no list, or one
- * the list has no price for, shows "See prices in the app". A plan that does not offer the chosen term shows its monthly price.
+ * What one plan shows for the chosen term. The default plan needs no price: every business starts on it. Another plan
+ * with no price here is sold through sales. A plan that does not offer the chosen term shows its monthly price.
  */
-export function planPrice(plan: PlanId, list: PriceList | null, term: Term): PlanPrice {
-  if (plan === 'enterprise') return { kind: 'sales' };
-  const perPlace = listedPlan(list, plan)?.perPlace;
-  // Free is free by its name, even with no list to read.
-  if (plan === 'free' && (!perPlace || perPlace.month === 0)) return { kind: 'free' };
-  if (!perPlace) return { kind: 'unknown' };
+export function planPrice(plan: ListedPlan, term: Term): PlanPrice {
+  const { perPlace } = plan;
+  if (!perPlace) return { kind: plan.default ? 'free' : 'sales' };
   if (perPlace.month === 0) return { kind: 'free' };
   const shown: Term = offersTerm(perPlace, term) ? term : 'month';
   const total = shown === 'month' ? perPlace.month : perPlace[shown]!;
