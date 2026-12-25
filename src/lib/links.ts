@@ -11,10 +11,9 @@ const MARKETING_ORIGIN = 'https://clafina.com';
 /**
  * The one place sign-up links are built, so every page sends the same context into the app: `plan`, `term`, `lang`,
  * `country` (an ISO code: the `ng` location is NG; `global` is no country and sends none), `pack` and the campaign
- * keys. The app checks each against its own lists (design 3.2). Enterprise is never signed up: its button talks to sales.
+ * keys. The app checks each: a plan is taken only if the Console offers it in that country.
  */
 export function signupUrl(o: { locale: Locale; pack?: string; plan?: string; term?: Term; country?: Country; campaign?: Campaign }): string {
-  if (o.plan === 'enterprise') throw new Error('Enterprise has no sign-up link: its button goes to sales');
   const url = new URL(fact(SITE.signupUrl) ?? PREVIEW_SIGNUP_URL);
   const params = new URLSearchParams();
   if (o.pack) params.set('pack', o.pack);

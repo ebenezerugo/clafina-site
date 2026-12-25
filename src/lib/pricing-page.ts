@@ -1,39 +1,34 @@
-import { ALL_FEATURES, PLANS, type Limit, type Plan, type PlanId } from '../config/plans';
+import { CONTROLS, EVERY_PLAN } from '../config/plans';
 import type { Locale } from '../config/locales';
 import type { PricingContent } from '../content/pricing';
 import { signupUrl, type Country } from './links';
-import { TERMS, type Term } from './prices';
+import type { ListedPlan, PlanPrice, Term } from './prices';
 
-/** A limit as the page writes it: a number, "No limit", or "By agreement". */
-export function limitText(v: Limit, c: PricingContent, number: (n: number) => string): string {
-  return v === null ? c.limits.unlimited : v === 'agreement' ? c.limits.byAgreement : number(v);
+/** The page's own words for a plan's conditions and button. The plan's name and description are the Console's. */
+export type PlanWords = Pick<PricingContent, 'limits' | 'features' | 'trial' | 'cta'>;
+
+/** A limit as the page writes it: a number, or "No limit". */
+export const limitText = (v: number | null, c: PlanWords, number: (n: number) => string): string => (v === null ? c.limits.unlimited : number(v));
+
+/** Each limit a plan can have, with its words and its value; tills are never limited. */
+export const LIMIT_ROWS: { key: keyof PricingContent['limits']; of: (p: ListedPlan) => number | null }[] = [
+  { key: 'users', of: (p) => p.limits.peoplePerPlace },
+  { key: 'locations', of: (p) => p.limits.places },
+  { key: 'signIns', of: (p) => p.limits.signIns },
+  { key: 'tills', of: () => null },
+];
+
+export const limitLines = (plan: ListedPlan, c: PlanWords, number: (n: number) => string): string[] => LIMIT_ROWS.map((r) => `${c.limits[r.key]}: ${limitText(r.of(plan), c, number)}`);
+
+export const featureLines = (plan: ListedPlan, c: PlanWords): string[] => [...EVERY_PLAN, ...CONTROLS.filter((f) => plan.controls.includes(f))].map((f) => c.features[f]);
+
+/** The plan's button: its words, and where it goes. A plan with no price here goes to sales, never to sign-up. */
+export function planButton(plan: ListedPlan, price: PlanPrice, c: PlanWords, o: { locale: Locale; country: Country; sales: string | null }): { label: string; href: string | null; signup: boolean } {
+  if (price.kind === 'sales') return { label: c.cta.sales, href: o.sales, signup: false };
+  const term: Term = price.kind === 'priced' ? price.term : 'month';
+  return {
+    label: plan.default && price.kind === 'free' ? c.cta.free : c.cta.start.replace('{plan}', plan.name),
+    href: signupUrl({ locale: o.locale, plan: plan.code, term, country: o.country }),
+    signup: true,
+  };
 }
-
-export function limitLines(plan: Plan, c: PricingContent, number: (n: number) => string): string[] {
-  const one = (label: string, v: Limit) => `${label}: ${limitText(v, c, number)}`;
-  return [one(c.limits.users, plan.limits.people), one(c.limits.locations, plan.limits.places), one(c.limits.tills, plan.limits.tills)];
-}
-
-export function featureLines(plan: Plan, c: PricingContent): string[] {
-  return ALL_FEATURES.filter((f) => plan.features.includes(f)).map((f) => c.features[f] ?? f);
-}
-
-/** Where a plan's button goes: the sales page for Enterprise (never a sign-up link), else sign-up with plan, term and country. */
-export type PlanLink = { sales: string | null } | { start: Record<Country, Record<Term, string>> };
-
-/**
- * Every plan's button for every country and term, written once on the server so the browser only picks one.
- * `sales` is the sales page, or null when no sales page is built (the Enterprise card then has no button).
- */
-export function planLinks(o: { locale: Locale; countries: readonly Country[]; sales: string | null }): Record<PlanId, PlanLink> {
-  return Object.fromEntries(PLANS.map((p) => [p.id, p.id === 'enterprise'
-    ? { sales: o.sales }
-    : { start: Object.fromEntries(o.countries.map((country) => [country, Object.fromEntries(TERMS.map((term) => [term, signupUrl({ locale: o.locale, plan: p.id, term, country })]))])) }])) as Record<PlanId, PlanLink>;
-}
-
-/** The link a plan's button takes for a country and term, or null when it has none. */
-export function planHref(link: PlanLink, country: Country, term: Term): string | null {
-  return 'sales' in link ? link.sales : link.start[country]?.[term] ?? null;
-}
-
-export { PLANS, ALL_FEATURES, type PlanId };

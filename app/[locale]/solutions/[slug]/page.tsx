@@ -46,11 +46,8 @@ export default async function SolutionPage({ params }: Props) {
   const pricing = loadContent(locale, 'pricing', PricingContent);
   const link = (id: string) => (pageAvailable(id) ? localePath(locale, routeById(id)!.path) : null);
   const demo = link('demo');
-  const plan = pricing.plans[c.plan.id];
-  // Enterprise is never signed up: its own button goes to sales, and "Start free" starts on Free.
-  const enterprise = c.plan.id === 'enterprise';
-  const startFree = enterprise ? signupUrl({ locale }) : signupUrl({ locale, plan: c.plan.id, term: 'month' });
-  const planButton = enterprise ? link('contact-sales') ?? link('contact') : startFree;
+  // No plan is named: the plans are the Console's, and the pricing page and the sign-up show them.
+  const startFree = signupUrl({ locale });
   const faq = c.faq;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
@@ -103,15 +100,11 @@ export default async function SolutionPage({ params }: Props) {
         </ul>
       </Section>
 
-      <Section id="plan" title={c.planTitle} tone="surface">
-        <div className="max-w-2xl rounded-2xl border border-line bg-raised p-8">
-          <p className="text-3xl font-extrabold">{plan.name}</p>
-          <p className="mt-2 text-muted">{plan.tagline}</p>
-          <p className="mt-5">{c.plan.why}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {planButton && <a href={planButton} data-signup={enterprise ? undefined : ''} className="inline-flex min-h-12 items-center rounded-control bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover">{plan.cta}</a>}
-            {link('pricing') && <a href={link('pricing')!} className="inline-flex min-h-12 items-center rounded-control border border-line px-6 font-semibold hover:bg-surface">{t('routes.pricing')}</a>}
-          </div>
+      <Section id="plan" title={pricing.hero.title} tone="surface">
+        <p className="max-w-2xl text-lg text-muted">{pricing.hero.lede}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={startFree} data-signup="" className="inline-flex min-h-12 items-center rounded-control bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover">{t('nav.startFree')}</a>
+          {link('pricing') && <a href={link('pricing')!} className="inline-flex min-h-12 items-center rounded-control border border-line px-6 font-semibold hover:bg-surface">{t('routes.pricing')}</a>}
         </div>
       </Section>
 
