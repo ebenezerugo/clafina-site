@@ -40,23 +40,34 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('price-solo')).toHaveText('Free');
     await expect(page.getByTestId('price-group')).toHaveText('Talk to us');
     await expect(page.getByTestId('cta-group')).not.toHaveAttribute('href', /signup/);
-    await expect(page.getByTestId('price-team-10')).toHaveText('$15');
+    await expect(page.getByTestId('price-team-10')).toHaveText('$16.50');
   });
   test('shows the visitor’s own country’s money, and never another’s first', async ({ page }) => {
     await page.route('**/api/where', async (r) => { await new Promise((ok) => setTimeout(ok, 600)); await r.fulfill({ json: { country: 'NG' } }); });
     await page.goto('/en/pricing/');
     await expect(page.getByTestId('price-team-10').locator('.pp-money')).toBeHidden();
-    await expect(page.getByTestId('price-team-10')).toHaveText('₦12,000');
+    await expect(page.getByTestId('price-team-10')).toHaveText('₦13,200');
     await expect(page.getByTestId('price-team-10').locator('.pp-money')).toBeVisible();
     await expect(page.getByTestId('cta-team-10')).toHaveText('Try free for 14 days');
     await expect(page.getByTestId('cta-team-10')).toHaveAttribute('href', /plan=team-10&term=month&lang=en&country=NG/);
     await page.getByTestId('term-year').check();
-    await expect(page.getByTestId('price-team-10')).toHaveText('₦10,000');
-    await expect(page.getByTestId('plan-team-10')).toContainText('₦120,000');
+    await expect(page.getByTestId('price-team-10')).toHaveText('₦11,000');
+    await expect(page.getByTestId('plan-team-10')).toContainText('₦132,000');
+  });
+  test('lists what each plan charges by the names in the list, and who the price shown is for', async ({ page }) => {
+    await page.goto('/en/pricing/');
+    await expect(page.getByTestId('plan-team-10')).toContainText('a month for 1 place and 1 person');
+    await expect(page.getByTestId('costs-team-10').getByRole('listitem')).toHaveText([
+      'Fixed fee$15 a month',
+      'Each place$3 a monthThe first is included$1.50 each above 11',
+      'Each person who signs in$1.50 a month',
+      'Leaving fee$13.50Only if you cancel in the first 6 months',
+    ]);
+    await expect(page.getByTestId('costs-solo')).toHaveCount(0);
   });
   test('says which plan holds a business of a size, and what it costs', async ({ page }) => {
     await page.goto('/en/pricing/');
-    await expect(page.getByTestId('fits')).toHaveText('Team of ten fits you. That is $45 a month for 3 places.');
+    await expect(page.getByTestId('fits')).toHaveText('Team of ten fits you. That is $48 a month.');
     for (const less of ['One place fewer', 'One place fewer']) await page.getByRole('button', { name: less }).click();
     await page.getByRole('spinbutton', { name: 'People who sign in, in total' }).fill('2');
     await expect(page.getByTestId('fits')).toHaveText('Solo fits you. It costs nothing.');

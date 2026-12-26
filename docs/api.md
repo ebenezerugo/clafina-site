@@ -18,13 +18,16 @@ separate server.
 The languages on offer and the locations the site sells in, with each location's currency and payment gateways, are
 committed files in `data/console/`, changed by a pull request. The build never calls the Console (it is never on the
 internet; item 3.9). **The plans come from the API's published list** (`GET /api/v1/reference/countries/{iso2}/prices`,
-`src/lib/prices.ts`), which is the Console's: which plans there are, their names, descriptions, prices, trial
+`src/lib/prices.ts`), which is the Console's: which plans there are, their names, descriptions, what they charge (`fixed{month, quarter?, year?}` for the whole
+business, and `charges[]`: any number of them, each with its own name, what it counts, when it is charged and its prices), trial
 (`trialDays`), what each allows (`limits{peoplePerPlace, places, signIns}`, 0 for no limit), and the comparison of them all
 (`table[]`: areas of rows, each saying what every plan includes: `no`, `any`, or `some` with an `amount`, how often it starts
 again and what more costs). A list from before there was a `table` shows the limits and its `controls[]`. No plan is named
 in the site's code or words, and there may be any number of them. A row or area shows under its translated name
 (`rows` and `areas` in `pricing.json`, by the Console's key), else under the Console's own. The plan marked `default` is
-shown first and is free with no price; another with `perPlace: null` goes to Talk to sales. **The visitor never chooses a
+shown first and is free with no price; another with `fixed: null` goes to Talk to sales. A card's amount is
+for the smallest business (1 place, 1 person) and lists every charge under it; the size picker works out the visitor's own
+(`src/lib/plan-charges.ts`). A list from before there were charges sends its one price as `perPlace`, read as `fixed`. **The visitor never chooses a
 country**: `src/lib/visitor-country.ts` asks `/api/where` once per page and the browser reads that country's list, so a change in
 the Console shows without a rebuild; `?country=XX` previews another. Prices stay blank until the country is known, so one
 currency never flashes before another. The build reads the lists of `locations.json` as the copy to fall back on; with no

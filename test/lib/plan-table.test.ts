@@ -9,7 +9,7 @@ const en: Writing = { words: words('en'), lang: 'en', currency: 'USD' }, fr: Wri
 const any = { included: 'any' }, no = { included: 'no' };
 const some = (amount: number, more: object = {}) => ({ included: 'some', amount, ...more });
 const base = { country: 'default', currency: 'USD', fallback: true, tax: null, version: 1 };
-const plan = (code: string, limits: object, more: object = {}) => ({ code, name: code.toUpperCase(), perPlace: { month: 100 }, limits, controls: [], ...more });
+const plan = (code: string, limits: object, more: object = {}) => ({ code, name: code.toUpperCase(), fixed: { month: 100 }, limits, controls: [], ...more });
 const row = (key: string, name: string, a: object, b: object, more: object = {}) => ({ key, name, kind: 'feature', held: false, plans: { a, b }, ...more });
 const listOf = (table: unknown) => parsePriceList({ ...base, plans: [plan('a', { peoplePerPlace: 2, places: 1 }, { default: true }), plan('b', { peoplePerPlace: 10, places: 0 })], table })!;
 const only = (r: Partial<PlanRow> = {}): PlanRow => ({ key: 'invoices', name: 'Quotations and invoices', kind: 'feature', held: false, unit: 'invoices', plans: {}, ...r });

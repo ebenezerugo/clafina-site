@@ -5,22 +5,24 @@
  * list at build, and the visitor's browser reads their country's list again, so a price saved in the Console shows
  * without a rebuild. Nothing here ever throws: a list that cannot be read is `null`, and the page falls back.
  *
- * This module runs in the browser too, so it depends on nothing but src/config/plans.ts.
+ * This module runs in the browser too, so it depends on nothing but src/config/plans.ts and src/lib/plan-charges.ts.
  */
 import { CONTROLS, isPlanCode, type PlanControl } from '../config/plans';
+import { parseCharges, SMALLEST, TERMS, termCost, type FixedFee, type PlanCharge, type Size, type Term } from './plan-charges';
 
-export const TERMS = ['month', 'quarter', 'year'] as const;
-export type Term = (typeof TERMS)[number];
+export { TERMS, type Term };
 /** How many months each term covers. */
 export const TERM_MONTHS: Readonly<Record<Term, number>> = { month: 1, quarter: 3, year: 12 };
 export const isTerm = (v: unknown): v is Term => typeof v === 'string' && (TERMS as readonly string[]).includes(v);
 
-/** A plan's price per place for each term, in minor units of the list's currency, before tax. */
-export interface PerPlace { month: number; quarter?: number; year?: number }
 /** What a plan allows; `null` is no limit. */
 export interface PlanLimits { peoplePerPlace: number | null; places: number | null; signIns: number | null }
 export interface ListedPlan {
-  code: string; name: string; description: string; perPlace: PerPlace | null;
+  code: string; name: string; description: string; 
+  /** The fixed fee for the whole business; null when the plan has no price here. */
+  fixed: FixedFee | null;
+  /** What it charges beside that. */
+  charges: PlanCharge[];
   /** The plan every business starts on. */
   default: boolean;
   /** Days of free trial the plan starts with; 0 is none. */
@@ -64,10 +66,10 @@ const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v =
 const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
 const isText = (v: unknown, max = 200): v is string => typeof v === 'string' && v.length <= max;
 
-function parsePerPlace(v: unknown): PerPlace | null | undefined {
+function parseFixed(v: unknown): FixedFee | null | undefined {
   if (v === null) return null;
   if (!isObject(v) || !isAmount(v.month)) return undefined;
-  const out: PerPlace = { month: v.month };
+  const out: FixedFee = { month: v.month };
   for (const t of ['quarter', 'year'] as const) {
     if (v[t] === undefined || v[t] === null) continue;
     if (!isAmount(v[t])) return undefined;
@@ -127,7 +129,7 @@ function parseTable(v: unknown): PlanArea[] {
   });
 }
 
-const rank = (p: ListedPlan) => (p.default ? 0 : p.perPlace ? 1 : 2);
+const rank = (p: ListedPlan) => (p.default ? 0 : p.fixed ? 1 : 2);
 
 /** The Console's answer checked field by field: the list, or null when anything in it is not as published. */
 export function parsePriceList(json: unknown): PriceList | null {
@@ -138,9 +140,10 @@ export function parsePriceList(json: unknown): PriceList | null {
   const plans: ListedPlan[] = [];
   for (const p of json.plans) {
     if (!isObject(p) || !isText(p.code, 32) || !isPlanCode(p.code) || !isText(p.name)) return null;
-    const perPlace = parsePerPlace(p.perPlace);
-    if (perPlace === undefined) return null;
-    plans.push({ code: p.code, name: p.name, description: isText(p.description, 500) ? p.description : '', perPlace, ...parseConditions(p) });
+    // An API from before plans had charges sends its one price as `perPlace`.
+    const fixed = parseFixed(p.fixed === undefined ? p.perPlace : p.fixed), charges = parseCharges(p.charges);
+    if (fixed === undefined || !charges) return null;
+    plans.push({ code: p.code, name: p.name, description: isText(p.description, 500) ? p.description : '', fixed, charges, ...parseConditions(p) });
   }
   plans.sort((a, b) => rank(a) - rank(b));
   const version = typeof json.version === 'number' && Number.isSafeInteger(json.version) ? json.version : 0;
@@ -172,26 +175,15 @@ export function chooseList(read: PriceList | null | undefined, built: PriceList 
   return read ?? built ?? builtDefault ?? null;
 }
 
-/** True when a plan offers a term: it has a paid price for it. Month is the term every priced plan has. */
-export function offersTerm(perPlace: PerPlace | null | undefined, term: Term): boolean {
-  if (!perPlace || perPlace.month <= 0) return false;
-  return term === 'month' || perPlace[term] !== undefined;
+/** True when a plan offers a term: it is sold for it, and something is paid. Month is the term every priced plan has. */
+export function offersTerm(plan: Pick<ListedPlan, 'fixed' | 'charges'>, term: Term): boolean {
+  return plan.fixed?.[term] !== undefined && (plan.fixed.month > 0 || plan.charges.some((c) => c.when === 'term'));
 }
 
 /** The terms the switch offers: month whenever the list has a paid plan, quarter and year only where some plan is priced for them. */
 export function termsOffered(list: PriceList | null): Term[] {
   if (!list) return [];
-  return TERMS.filter((t) => list.plans.some((p) => offersTerm(p.perPlace, t)));
-}
-
-/**
- * The yearly saving per place against paying twelve months, in minor units: only when the list has both prices and the
- * year really costs less. Never a fixed "two months free".
- */
-export function yearlySaving(perPlace: PerPlace | null | undefined): number | null {
-  if (!perPlace || perPlace.year === undefined || perPlace.month <= 0) return null;
-  const saving = perPlace.month * 12 - perPlace.year;
-  return saving > 0 ? saving : null;
+  return TERMS.filter((t) => list.plans.some((p) => offersTerm(p, t)));
 }
 
 export type PlanPrice =
@@ -200,16 +192,19 @@ export type PlanPrice =
   | { kind: 'priced'; term: Term; perMonth: number; total: number; saving: number | null; termMissing: boolean };
 
 /**
- * What one plan shows for the chosen term. The default plan needs no price: every business starts on it. Another plan
- * with no price here is sold through sales. A plan that does not offer the chosen term shows its monthly price.
+ * What one plan costs a business of a size for the chosen term; the smallest business when none is given. The default plan
+ * needs no price: every business starts on it. Another plan with no price here is sold through sales. A plan that does not
+ * offer the chosen term shows its monthly price. `saving` is what a year costs less than twelve months, only when it does:
+ * never a fixed "two months free".
  */
-export function planPrice(plan: ListedPlan, term: Term): PlanPrice {
-  const { perPlace } = plan;
-  if (!perPlace) return { kind: plan.default ? 'free' : 'sales' };
-  if (perPlace.month === 0) return { kind: 'free' };
-  const shown: Term = offersTerm(perPlace, term) ? term : 'month';
-  const total = shown === 'month' ? perPlace.month : perPlace[shown]!;
-  return { kind: 'priced', term: shown, perMonth: total / TERM_MONTHS[shown], total, saving: shown === 'year' ? yearlySaving(perPlace) : null, termMissing: shown !== term };
+export function planPrice(plan: ListedPlan, term: Term, size: Size = SMALLEST): PlanPrice {
+  const month = termCost(plan, 'month', size);
+  if (month === null) return { kind: plan.default ? 'free' : 'sales' };
+  const shown: Term = offersTerm(plan, term) ? term : 'month';
+  const total = termCost(plan, shown, size)!;
+  if (total === 0 && !plan.charges.some((c) => c.when === 'start')) return { kind: 'free' };
+  const saving = shown === 'year' && month * 12 > total ? month * 12 - total : null;
+  return { kind: 'priced', term: shown, perMonth: total / TERM_MONTHS[shown], total, saving, termMissing: shown !== term };
 }
 
 /** The digits a currency's minor unit has (2 for NGN and USD, 0 for JPY). */

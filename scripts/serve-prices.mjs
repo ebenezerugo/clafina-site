@@ -7,10 +7,16 @@
 import { createServer } from 'node:http';
 
 const port = Number(process.env.PORT ?? 4390);
+const each = (code, name, per, minor, more = {}) => ({ code, name, per, when: 'term', included: 0, bands: [{ upTo: 0, prices: { month: minor, year: minor * 10 } }], withinMonths: 0, ...more });
+const charges = (minor) => [
+  each('each_place', 'Each place', 'places', minor * 2, { included: 1, bands: [{ upTo: 10, prices: { month: minor * 2, year: minor * 20 } }, { upTo: 0, prices: { month: minor, year: minor * 10 } }] }),
+  each('each_person', 'Each person who signs in', 'seats', minor),
+  each('leaving_fee', 'Leaving fee', '', 0, { when: 'leave', withinMonths: 6, bands: [{ upTo: 0, prices: { once: minor * 9 } }] }),
+];
 const plans = (month) => [
-  { code: 'solo', name: 'Solo', description: 'To begin with.', perPlace: null, default: true, trialDays: 0, limits: { peoplePerPlace: 2, places: 1, signIns: 1 }, controls: [] },
-  { code: 'team-10', name: 'Team of ten', description: 'For a team.', perPlace: { month, year: month * 10 }, default: false, trialDays: 14, limits: { peoplePerPlace: 10, places: 0, signIns: 2 }, controls: ['approvals'] },
-  { code: 'group', name: 'Group', description: 'For many companies.', perPlace: null, default: false, trialDays: 0, limits: { peoplePerPlace: 0, places: 0, signIns: 0 }, controls: ['approvals', 'api', 'sso', 'multi-company'] },
+  { code: 'solo', name: 'Solo', description: 'To begin with.', fixed: null, charges: [], default: true, trialDays: 0, limits: { peoplePerPlace: 2, places: 1, signIns: 1 }, controls: [] },
+  { code: 'team-10', name: 'Team of ten', description: 'For a team.', fixed: { month, year: month * 10 }, charges: charges(month / 10), default: false, trialDays: 14, limits: { peoplePerPlace: 10, places: 0, signIns: 2 }, controls: ['approvals'] },
+  { code: 'group', name: 'Group', description: 'For many companies.', fixed: null, charges: [], default: false, trialDays: 0, limits: { peoplePerPlace: 0, places: 0, signIns: 0 }, controls: ['approvals', 'api', 'sso', 'multi-company'] },
 ];
 
 const no = { included: 'no' }, any = { included: 'any' }, some = (amount, more = {}) => ({ included: 'some', amount, ...more });

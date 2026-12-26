@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  DEFAULT_LIST_ASK, chooseList, formatMoney, offersTerm, parsePriceList, planPrice, priceListAsk, readPriceList, taxLine, termsOffered, yearlySaving,
+  DEFAULT_LIST_ASK, chooseList, formatMoney, offersTerm, parsePriceList, planPrice, priceListAsk, readPriceList, taxLine, termsOffered,
   type PriceList,
 } from '@/lib/prices';
 
@@ -9,11 +9,11 @@ const ng = {
   country: 'NG',
   currency: 'NGN',
   plans: [
-    { code: 'free', name: 'Free', description: '', perPlace: { month: 0 } },
-    { code: 'starter', name: 'Starter', description: '', perPlace: { month: 1_000_000 } },
-    { code: 'growth', name: 'Growth', description: '', perPlace: { month: 2_500_000, quarter: 7_000_000, year: 25_000_000 } },
-    { code: 'business', name: 'Business', description: '', perPlace: { month: 6_000_000, year: 72_000_000 } },
-    { code: 'enterprise', name: 'Enterprise', description: '', perPlace: null },
+    { code: 'free', name: 'Free', description: '', fixed: { month: 0 } },
+    { code: 'starter', name: 'Starter', description: '', fixed: { month: 1_000_000 } },
+    { code: 'growth', name: 'Growth', description: '', fixed: { month: 2_500_000, quarter: 7_000_000, year: 25_000_000 } },
+    { code: 'business', name: 'Business', description: '', fixed: { month: 6_000_000, year: 72_000_000 } },
+    { code: 'enterprise', name: 'Enterprise', description: '', fixed: null },
   ],
   tax: { label: 'VAT', ratePercent: 7.5, inclusive: false },
   publishedAt: '2026-12-11T10:00:00Z',
@@ -66,10 +66,18 @@ describe('reading a price list', () => {
     expect(priceListAsk('global')).toBe(DEFAULT_LIST_ASK);
     expect(DEFAULT_LIST_ASK).toBe('ZZ');
   });
+  it('reads a list from before plans had charges, and refuses one with a charge that does not read', () => {
+    const old = parsePriceList({ ...ng, plans: [{ code: 'growth', name: 'G', perPlace: { month: 5 } }] })!;
+    expect(old.plans[0]).toMatchObject({ fixed: { month: 5 }, charges: [] });
+    const withCharge = (charge: object) => parsePriceList({ ...ng, plans: [{ code: 'growth', name: 'G', fixed: { month: 5 }, charges: [charge] }] });
+    const good = { code: 'x', name: 'X', when: 'term', bands: [{ upTo: 0, prices: { month: 1 } }] };
+    expect(withCharge(good)?.plans[0]!.charges).toHaveLength(1);
+    for (const bad of [{ when: 'sometimes' }, { bands: [] }, { name: '' }, { bands: [{ upTo: 0, prices: { month: -1 } }] }]) expect(withCharge({ ...good, ...bad })).toBeNull();
+  });
   it('refuses a list with a malformed plan, amount or tax', () => {
-    expect(parsePriceList({ ...ng, plans: [{ code: 'Growth', name: 'G', perPlace: { month: 1 } }] })).toBeNull();
-    expect(parsePriceList({ ...ng, plans: [{ code: 'growth', name: 'G', perPlace: { month: -1 } }] })).toBeNull();
-    expect(parsePriceList({ ...ng, plans: [{ code: 'growth', name: 'G', perPlace: { month: 1, year: 1.5 } }] })).toBeNull();
+    expect(parsePriceList({ ...ng, plans: [{ code: 'Growth', name: 'G', fixed: { month: 1 } }] })).toBeNull();
+    expect(parsePriceList({ ...ng, plans: [{ code: 'growth', name: 'G', fixed: { month: -1 } }] })).toBeNull();
+    expect(parsePriceList({ ...ng, plans: [{ code: 'growth', name: 'G', fixed: { month: 1, year: 1.5 } }] })).toBeNull();
     expect(parsePriceList({ ...ng, tax: { label: 'VAT', ratePercent: '7.5', inclusive: false } })).toBeNull();
     expect(parsePriceList({ ...ng, fallback: 'no' })).toBeNull();
     expect(parsePriceList(null)).toBeNull();
@@ -95,9 +103,9 @@ describe('the fallback', () => {
 describe('the plans as the Console set them up', () => {
   const custom = list({
     plans: [
-      { code: 'group', name: 'Group', perPlace: null },
-      { code: 'team-10', name: 'Team of ten', perPlace: { month: 100 }, trialDays: 14, limits: { peoplePerPlace: 10, places: 0, signIns: 2 }, controls: ['sso', 'approvals', 'unknown'] },
-      { code: 'solo', name: 'Solo', description: 'To begin', perPlace: null, default: true, controls: [] },
+      { code: 'group', name: 'Group', fixed: null },
+      { code: 'team-10', name: 'Team of ten', fixed: { month: 100 }, trialDays: 14, limits: { peoplePerPlace: 10, places: 0, signIns: 2 }, controls: ['sso', 'approvals', 'unknown'] },
+      { code: 'solo', name: 'Solo', description: 'To begin', fixed: null, default: true, controls: [] },
     ],
   });
   it('puts the default plan first and those with no price here last, whatever they are called', () => {
@@ -118,15 +126,15 @@ describe('the plans as the Console set them up', () => {
 describe('the terms offered', () => {
   it('offers a term only where a plan has a price for it', () => {
     expect(termsOffered(list())).toEqual(['month', 'quarter', 'year']);
-    const monthOnly = list({ plans: ng.plans.map((p) => (p.perPlace ? { ...p, perPlace: { month: p.perPlace.month } } : p)) });
+    const monthOnly = list({ plans: ng.plans.map((p) => (p.fixed ? { ...p, fixed: { month: p.fixed.month } } : p)) });
     expect(termsOffered(monthOnly)).toEqual(['month']);
     const noQuarter = list({ plans: ng.plans.filter((p) => p.code !== 'growth') });
     expect(termsOffered(noQuarter)).toEqual(['month', 'year']);
     expect(termsOffered(null)).toEqual([]);
   });
   it('never offers a term on Free or an unpriced plan', () => {
-    expect(offersTerm({ month: 0, year: 0 }, 'year')).toBe(false);
-    expect(offersTerm(null, 'month')).toBe(false);
+    expect(offersTerm({ fixed: { month: 0, year: 0 }, charges: [] }, 'year')).toBe(false);
+    expect(offersTerm({ fixed: null, charges: [] }, 'month')).toBe(false);
   });
   it('shows a plan that lacks the chosen term at its monthly price, and says so', () => {
     const p = planPrice(plan('starter'), 'year');
@@ -139,13 +147,6 @@ describe('the terms offered', () => {
 });
 
 describe('the yearly saving', () => {
-  it('is twelve months less the year, only when the year costs less', () => {
-    expect(yearlySaving({ month: 2_500_000, year: 25_000_000 })).toBe(5_000_000);
-    expect(yearlySaving({ month: 6_000_000, year: 72_000_000 })).toBeNull();
-    expect(yearlySaving({ month: 6_000_000, year: 80_000_000 })).toBeNull();
-    expect(yearlySaving({ month: 2_500_000 })).toBeNull();
-    expect(yearlySaving({ month: 0, year: 0 })).toBeNull();
-  });
   it('shows on the yearly price only', () => {
     expect(planPrice(plan('growth'), 'year')).toMatchObject({ saving: 5_000_000 });
     expect(planPrice(plan('growth'), 'month')).toMatchObject({ saving: null });
