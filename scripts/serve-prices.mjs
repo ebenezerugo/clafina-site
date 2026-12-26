@@ -8,9 +8,22 @@ import { createServer } from 'node:http';
 
 const port = Number(process.env.PORT ?? 4390);
 const plans = (month) => [
-  { code: 'solo', name: 'Solo', description: 'To begin with.', perPlace: null, default: true, trialDays: 0, limits: { peoplePerPlace: 2, places: 1, signIns: 1 }, controls: ['approvals', 'api', 'sso', 'multi-company'] },
-  { code: 'team-10', name: 'Team of ten', description: 'For a team.', perPlace: { month, year: month * 10 }, default: false, trialDays: 14, limits: { peoplePerPlace: 10, places: 0, signIns: 2 }, controls: ['approvals', 'sso'] },
+  { code: 'solo', name: 'Solo', description: 'To begin with.', perPlace: null, default: true, trialDays: 0, limits: { peoplePerPlace: 2, places: 1, signIns: 1 }, controls: [] },
+  { code: 'team-10', name: 'Team of ten', description: 'For a team.', perPlace: { month, year: month * 10 }, default: false, trialDays: 14, limits: { peoplePerPlace: 10, places: 0, signIns: 2 }, controls: ['approvals'] },
   { code: 'group', name: 'Group', description: 'For many companies.', perPlace: null, default: false, trialDays: 0, limits: { peoplePerPlace: 0, places: 0, signIns: 0 }, controls: ['approvals', 'api', 'sso', 'multi-company'] },
+];
+
+const no = { included: 'no' }, any = { included: 'any' }, some = (amount, more = {}) => ({ included: 'some', amount, ...more });
+const row = (key, name, kind, [solo, team, group], more = {}) => ({ key, name, kind, held: false, plans: { solo, 'team-10': team, group }, ...more });
+const table = (each) => [
+  { key: 'size', name: 'Business size', rows: [row('people', 'People in each place', 'limit', [some(2), some(10), any], { unit: 'people' }), row('places', 'Places', 'limit', [some(1), any, any], { unit: 'places' })] },
+  { key: 'money', name: 'Money', rows: [row('books', 'Books and accounts', 'feature', [any, any, any]), row('payments', 'Payments and payment links', 'feature', [any, any, any])] },
+  { key: 'customers', name: 'Customers and sales', rows: [
+    row('invoices', 'Quotations and invoices', 'feature', [some(20, { every: 'month', then: 'remind' }), some(500, { every: 'month', then: 'charge', price: { minor: each, per: 100 } }), any], { unit: 'invoices' }),
+    row('online-shop', 'Online shop', 'feature', [no, some(3, { then: 'stop' }), any], { unit: 'shops', held: true })] },
+  { key: 'tools', name: 'Tools and control', rows: [
+    row('assistant', 'Assistant', 'credits', [some(100, { every: 'month' }), some(1000, { every: 'month' }), some(5000, { every: 'month' })], { unit: 'credits' }),
+    row('approvals', 'Approvals', 'feature', [no, any, any]), row('api', 'API and webhooks', 'feature', [no, no, any]), row('devices', 'Devices for each person', 'limit', [some(1), some(2), any], { unit: 'devices' })] },
 ];
 
 createServer((req, res) => {
@@ -19,5 +32,5 @@ createServer((req, res) => {
   if (!cc) return res.writeHead(404).end();
   const ng = cc === 'NG';
   res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify({ country: ng ? 'NG' : 'default', currency: ng ? 'NGN' : 'USD', plans: plans(ng ? 1_200_000 : 1500), tax: ng ? { label: 'VAT', ratePercent: 7.5, inclusive: false } : null, publishedAt: '2026-12-25T00:00:00Z', version: 1, fallback: !ng }));
+  res.end(JSON.stringify({ country: ng ? 'NG' : 'default', currency: ng ? 'NGN' : 'USD', plans: plans(ng ? 1_200_000 : 1500), tax: ng ? { label: 'VAT', ratePercent: 7.5, inclusive: false } : null, publishedAt: '2026-12-25T00:00:00Z', table: table(ng ? 50_000 : 100), version: 1, fallback: !ng }));
 }).listen(port, '127.0.0.1');

@@ -1,50 +1,84 @@
 'use client';
 
-import { CONTROLS, EVERY_PLAN } from '@/config/plans';
+import { useId, useState } from 'react';
 import type { Locale } from '@/config/locales';
 import { signupUrl } from '@/lib/links';
-import { LIMIT_ROWS, limitText, type PlanWords } from '@/lib/pricing-page';
+import { areaName, boxOf, boxText, counted, rowName, sameOnAll, tableOf, type TableWords, type Writing } from '@/lib/plan-table';
+import type { PriceList } from '@/lib/prices';
 import { usePriceList, type PriceSource } from './usePriceList';
+import './pricing.css';
 
-const Yes = ({ label }: { label: string }) => <><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-good"><path d="M20 6 9 17l-5-5" /></svg><span className="sr-only">{label}</span></>;
-const No = ({ label }: { label: string }) => <><span aria-hidden="true" className="text-muted">—</span><span className="sr-only">{label}</span></>;
+/** More plans than this do not fit side by side in readable columns: the table then scrolls sideways in its own box. */
+const FIT_COLUMNS = 6;
+const Tick = () => <svg aria-hidden="true" viewBox="0 0 24 24" className="pp-tick"><path d="M20 6 9 17l-5-5" /></svg>;
 
-export interface CompareLabels extends PlanWords { title: string; limitsGroup: string; featuresGroup: string; included: string; notIncluded: string; feature: string; noPrices: string }
-
-/** The Console's plans for the visitor's country side by side: what each allows and includes. */
-export function CompareTable({ labels: c, source, lang, locale }: { labels: CompareLabels; source: PriceSource; lang: string; locale: Locale }) {
-  const { country, list } = usePriceList(source);
-  const plans = list?.plans ?? [];
-  const number = (n: number) => new Intl.NumberFormat(lang).format(n);
-  if (!plans.length) return <p className="mt-10 text-lg font-semibold"><a data-testid="no-plans" href={signupUrl({ locale, country })} data-signup="" className="underline underline-offset-4">{c.noPrices}</a></p>;
-  const group = (label: string) => <tr><th colSpan={plans.length + 1} scope="colgroup" className="bg-surface px-4 py-2 text-start text-[13px] font-semibold text-muted">{label}</th></tr>;
-  return (
-    <div className="relative mt-10 max-h-[80vh] overflow-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label={c.title}>
-      <table className="w-full min-w-[720px] border-collapse text-sm">
-        <caption className="sr-only">{c.title}</caption>
-        <thead className="sticky top-0 z-10 bg-raised">
-          <tr>
-            <th scope="col" className="p-4 text-start font-semibold">{c.feature}</th>
-            {plans.map((p) => <th key={p.code} scope="col" className="p-4 text-center text-base font-bold">{p.name}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {group(c.limitsGroup)}
-          {LIMIT_ROWS.map((row) => (
-            <tr key={row.key} className="border-t border-line">
-              <th scope="row" className="p-4 text-start font-medium">{c.limits[row.key]}</th>
-              {plans.map((p) => <td key={p.code} className="p-4 text-center tabular">{limitText(row.of(p), c, number)}</td>)}
-            </tr>
-          ))}
-          {group(c.featuresGroup)}
-          {[...EVERY_PLAN, ...CONTROLS].map((f) => (
-            <tr key={f} className="border-t border-line">
-              <th scope="row" className="p-4 text-start font-medium">{c.features[f]}</th>
-              {plans.map((p) => <td key={p.code} className="p-4 text-center">{(EVERY_PLAN as readonly string[]).includes(f) || (p.controls as string[]).includes(f) ? <Yes label={c.included} /> : <No label={c.notIncluded} />}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+/**
+ * Every plan side by side, in areas that open and close: which rows there are and what each plan has of them are the
+ * Console's. On a narrow page one plan shows at a time and the visitor picks which. `mark` is the plan that fits.
+ */
+export function PlanTable({ list, words, lang, mark }: { list: PriceList; words: TableWords; lang: string; mark: number }) {
+  const id = useId();
+  const [picked, setPicked] = useState<string | null>(null);
+  const { plans } = list;
+  const c = words.compare;
+  const on = Math.max(0, picked === null ? mark : plans.findIndex((p) => p.code === picked));
+  const w: Writing = { words, lang, currency: list.currency };
+  const at = (i: number) => (i === on ? 'on' : undefined);
+  const heads = plans.map((p, i) => <th key={p.code} scope="col" className={at(i)}>{p.name}</th>);
+  // The names and each area are tables of their own, so they share their column widths here.
+  const columns = <colgroup><col />{plans.map((p) => <col key={p.code} />)}</colgroup>;
+  const table = (
+    <div className="pp-table" style={{ '--n': plans.length, '--first': `${Math.round(140 / (1.4 + plans.length))}%` } as React.CSSProperties}>
+      <table aria-hidden="true" className="pp-heads">{columns}<thead><tr><td />{heads}</tr></thead></table>
+      {tableOf(list).map((area, k) => {
+        const name = areaName(area, w);
+        const limits = area.rows.every((r) => r.kind === 'limit');
+        return (
+          <details key={area.key} open={k < 2} className="pp-area" data-testid={`area-${area.key}`}>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+              <b>{name}</b>
+              <span>{counted(limits ? c.limits : c.features, area.rows.length, lang)}{plans.length > 1 && ` · ${sameOnAll(area, plans) ? c.same : c.differs}`}</span>
+            </summary>
+            <table>
+              <caption className="sr-only">{name}</caption>
+              {columns}
+              <thead className="sr-only"><tr><th scope="col">{c.feature}</th>{heads}</tr></thead>
+              <tbody>
+                {area.rows.map((r) => (
+                  <tr key={r.key}>
+                    <th scope="row">{rowName(r, w)}</th>
+                    {plans.map((p, i) => {
+                      const box = boxOf(r, p.code);
+                      const { text, more } = boxText(r, box, w);
+                      const yes = r.kind === 'feature' && box.included === 'any';
+                      return <td key={p.code} className={`${at(i) ?? ''}${box.included === 'no' ? ' pp-no' : ''}`}>{yes && <Tick />}{text}{more && <small className="pp-money">{more}</small>}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        );
+      })}
     </div>
   );
+  return (
+    <>
+      {plans.length > 1 && (
+        <fieldset className="pp-pick">
+          <legend className="sr-only">{c.pick}</legend>
+          {plans.map((p, i) => <label key={p.code}><input type="radio" name={id} checked={i === on} onChange={() => setPicked(p.code)} /><span>{p.name}</span></label>)}
+        </fieldset>
+      )}
+      {plans.length > FIT_COLUMNS ? <div className="pp-wide" role="region" aria-label={c.title} tabIndex={0}>{table}</div> : table}
+    </>
+  );
+}
+
+/** The comparison on a page of its own. */
+export function CompareTable({ words, noPrices, source, lang, locale }: { words: TableWords; noPrices: string; source: PriceSource; lang: string; locale: Locale }) {
+  const { country, list, settled } = usePriceList(source);
+  if (!list?.plans.length) return <p className="mt-10 text-lg font-semibold"><a data-testid="no-plans" href={signupUrl({ locale, country })} data-signup="" className="underline underline-offset-4">{noPrices}</a></p>;
+  return <div className="pp mt-10" data-settled={settled}><PlanTable list={list} words={words} lang={lang} mark={0} /></div>;
 }

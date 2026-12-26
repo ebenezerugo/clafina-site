@@ -1,6 +1,6 @@
 /**
- * Checks the console app's data in data/console/ before a build: each file has its shape, every language offered
- * is translated, and every location has a name in the switchers and a note beside its prices.
+ * Checks the console app's data in data/console/ before a build: each file has its shape, and every language
+ * offered is translated.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,14 +26,6 @@ export function checkConsole(dataDir = join('data', 'console'), root = '.'): str
 
   const locations = LocationsData.safeParse(readJson(locationsFile));
   if (!locations.success) problems.push(...describe(locationsFile, locations.error.issues));
-  else {
-    const names = (JSON.parse(readFileSync(join(root, 'messages', 'en.json'), 'utf8')) as { switcher?: { countries?: Record<string, string> } }).switcher?.countries ?? {};
-    const notes = (JSON.parse(readFileSync(join(root, 'content', 'en', 'pricing.json'), 'utf8')) as { editionNote?: Record<string, string> }).editionNote ?? {};
-    for (const { code } of locations.data.locations) {
-      if (!names[code]) problems.push(`${locationsFile}: ${code} has no name in messages/en.json switcher.countries`);
-      if (!notes[code]) problems.push(`${locationsFile}: ${code} has no note in content/en/pricing.json editionNote`);
-    }
-  }
   return problems;
 }
 

@@ -68,9 +68,8 @@ list to build and test the pricing pages with.
 | `data/console/languages.json` | `LanguagesData`: `{ "languages": ["en", …] }`, English first |
 | `data/console/locations.json` | `LocationsData`: `{ "default": "global", "locations": [{ "code", "currency", "gateways": [] }] }` |
 
-`npm run build` first runs `npm run check:console`, which fails the build if a file breaks its shape, a language
-offered is not translated, or a location has no name in `messages/en.json` (`switcher.countries`) or no note in
-`content/en/pricing.json` (`editionNote`).
+`npm run build` first runs `npm run check:console`, which fails the build if a file breaks its shape, or a
+language offered is not translated.
 
 ## Settings
 
