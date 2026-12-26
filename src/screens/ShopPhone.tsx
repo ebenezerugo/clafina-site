@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import { localeInfo, type Locale } from '@/config/locales';
 import { loadContent } from '@/content/load';
 import { ShopPhoneScreen } from '@/content/screens';
+import { Initials } from '@/profiles/Initials';
 import { Icon } from './kit/Icon';
 import { formatMoney } from './kit/money';
 import { ScaledScreen } from './kit/ScaledScreen';
@@ -28,7 +29,7 @@ export function ShopPhoneView({ c, locale, brand, height = 844 }: { c: z.infer<t
       <div style={{ ...theme, display: 'flex', flexDirection: 'column', height: '100%', background: '#fff', color: 'var(--s-ink)' }}>
         <div className="s-row" style={{ height: 60, alignItems: 'center', justifyContent: 'space-between', paddingInline: 16, borderBottom: '1px solid var(--s-line)' }}>
           <span className="s-row" style={{ alignItems: 'center', gap: 10 }}>
-            <span style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--s-brand)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: head, fontWeight: 700, fontSize: 16 }}>{c.shop.initials}</span>
+            <span style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--s-brand)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: head, fontWeight: 700, fontSize: 16 }}><Initials of={c.shop.name} text={c.shop.initials} /></span>
             <span style={{ fontFamily: head, fontWeight: 700, fontSize: 19 }}>{c.shop.name}</span>
           </span>
           <Icon name="search" size={20} />

@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import { localeInfo, type Locale } from '@/config/locales';
 import { loadContent } from '@/content/load';
 import { TillSellScreen } from '@/content/screens';
+import { Initials } from '@/profiles/Initials';
 import { Icon } from './kit/Icon';
 import { TillFrame } from './kit/frames';
 import { formatMoney } from './kit/money';
@@ -32,7 +33,7 @@ export function TillSellView({ c, locale }: { c: z.infer<typeof TillSellScreen>;
           {c.business && c.nav && (
             <nav style={{ ...till, width: 196, flexShrink: 0, background: '#fff', borderInlineEnd: '1px solid var(--s-line)', display: 'flex', flexDirection: 'column', padding: '16px 12px', gap: 4 }}>
               <span className="s-row" style={{ alignItems: 'center', gap: 10, padding: '2px 6px 16px' }}>
-                <span style={{ width: 36, height: 36, borderRadius: 10, background: c.business.brand, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: fs(14), flexShrink: 0 }}>{c.business.initials}</span>
+                <span style={{ width: 36, height: 36, borderRadius: 10, background: c.business.brand, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: fs(14), flexShrink: 0 }}><Initials of={c.business.name} text={c.business.initials} /></span>
                 <b style={{ fontSize: fs(15), lineHeight: 1.2, flex: 1, minWidth: 0 }}>{c.business.name}</b>
                 <span style={{ color: 'var(--s-muted)', transform: 'rotate(90deg)', display: 'flex' }}><Icon name="chevron" size={14} /></span>
               </span>
