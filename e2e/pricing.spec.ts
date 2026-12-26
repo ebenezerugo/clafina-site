@@ -57,9 +57,38 @@ test.describe('with the Console’s price list', () => {
   test('says which plan holds a business of a size, and what it costs', async ({ page }) => {
     await page.goto('/en/pricing/');
     await expect(page.getByTestId('fits')).toHaveText('Team of ten fits you. That is $45 a month for 3 places.');
-    for (const less of ['One place fewer', 'One place fewer', 'One person fewer', 'One person fewer', 'One person fewer', 'One person fewer']) await page.getByRole('button', { name: less }).click();
+    for (const less of ['One place fewer', 'One place fewer']) await page.getByRole('button', { name: less }).click();
+    await page.getByRole('spinbutton', { name: 'People who sign in, in total' }).fill('2');
     await expect(page.getByTestId('fits')).toHaveText('Solo fits you. It costs nothing.');
     await expect(page.getByTestId('plan-solo')).toContainText('Fits your business');
+  });
+  test('stands the plans in the middle, and slides when there are more than fit', async ({ page }) => {
+    let many = 1;
+    await page.route('**/api/v1/reference/countries/*/prices', async (r) => {
+      const list = await (await r.fetch()).json();
+      const plans = Array.from({ length: many }, (_, i) => ({ ...list.plans[1], code: `made-up-${i + 1}`, name: `Made up ${i + 1}`, limits: { peoplePerPlace: i + 1, places: 0, signIns: 0 } }));
+      await r.fulfill({ json: { ...list, plans, table: [] } });
+    });
+    for (const [width, n] of [[1280, 1], [1280, 2], [1920, 1], [1920, 3], [1920, 4], [1920, 10], [390, 1], [390, 10]] as const) {
+      many = n;
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/en/pricing/');
+      const cards = page.locator('.pp-card');
+      await expect(cards).toHaveCount(n);
+      const [first, last] = [(await cards.first().boundingBox())!, (await cards.last().boundingBox())!];
+      const slides = await page.locator('.pp-dots').count();
+      expect(slides, `${n} plans at ${width}`).toBe(n === 10 ? 1 : 0);
+      const wide = await page.evaluate(() => document.documentElement.clientWidth);
+      if (!slides) expect(Math.abs(first.x - (wide - last.x - last.width)), `${n} plans at ${width}`).toBeLessThanOrEqual(2);
+      else {
+        // The plan that fits 18 people in 3 places is the sixth: it opens in the middle, and both ends can be reached.
+        await expect.poll(async () => { const fit = (await cards.nth(5).boundingBox())!; return Math.abs(fit.x + fit.width / 2 - wide / 2); }).toBeLessThanOrEqual(2);
+        await page.locator('.pp-dots button').first().click();
+        await expect.poll(async () => (await cards.first().boundingBox())!.x).toBeGreaterThanOrEqual(0);
+        await page.locator('.pp-dots button').last().click();
+        await expect.poll(async () => { const b = (await cards.last().boundingBox())!; return b.x + b.width; }).toBeLessThanOrEqual(wide);
+      }
+    }
   });
   test('compares what each plan allows and includes, in areas that open and close', async ({ page }) => {
     for (const path of ['/en/pricing/', '/en/pricing/compare/']) {
