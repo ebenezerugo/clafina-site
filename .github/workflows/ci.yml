@@ -31,10 +31,15 @@ jobs:
       - run: npm test
       - run: npm run check:css
       - run: npm run check:content
+      # Not the address the site falls back to, so a link that loses the setting in the browser fails its test.
       - run: npm run build
+        env:
+          CLAFINA_SIGNUP_URL: https://app.ci.clafina.com/signup
       - run: npm run check:output
       - run: npm run check:links
       - run: npx playwright test
+        env:
+          CLAFINA_SIGNUP_URL: https://app.ci.clafina.com/signup
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         # Reports are kept only when something failed, and only for a few days: artifact storage is limited.
         if: failure()

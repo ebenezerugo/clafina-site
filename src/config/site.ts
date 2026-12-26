@@ -7,9 +7,17 @@ export function fact<T>(f: Fact<T>): T | undefined {
 }
 
 const todo = <T>(placeholder: string): Fact<T> => ({ placeholder });
+/**
+ * The addresses the browser needs too. Each is read by its full name, which is what the build replaces with the value
+ * (`env` in next.config.ts); `process.env[name]` is always empty in the browser.
+ */
+const IN_BROWSER: Record<string, string | undefined> = {
+  CLAFINA_APP_URL: process.env.CLAFINA_APP_URL,
+  CLAFINA_SIGNUP_URL: process.env.CLAFINA_SIGNUP_URL,
+};
 /** A fact set per environment at build time (GitHub environment variables), else still to fill in. */
 const fromEnv = (name: string, placeholder: string): Fact<string> => {
-  const value = process.env[name]?.trim();
+  const value = (process.env[name] ?? IN_BROWSER[name])?.trim();
   return value ? { value } : { placeholder: `${placeholder} (or set ${name} for the environment)` };
 };
 /**
