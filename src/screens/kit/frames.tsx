@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
+import { Initials } from '@/profiles/Initials';
 import { Icon } from './Icon';
 import type { NavGroup, Org, Tab } from './types';
 
 function OrgBlock({ org }: { org: Org }) {
   return (
     <div className="s-org">
-      <span className="s-org-mark">{org.initials}</span>
+      <span className="s-org-mark"><Initials of={org.name} text={org.initials} /></span>
       <span className="s-org-text"><span className="s-org-name">{org.name}</span><span className="s-org-place">{org.place}</span></span>
     </div>
   );

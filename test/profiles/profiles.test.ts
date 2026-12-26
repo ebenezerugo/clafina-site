@@ -44,6 +44,12 @@ describe('screens follow the visitor', () => {
     expect(localiseText('₦842,000 at Greenvale', 'ng')).toBe('₦842,000 at Zaria');
     expect(localiseText('Samuelson paid ₦100', 'global')).toBe('Samuelson paid $0.10');
   });
+  it('swaps a name in capitals, and the letters on its badge, with the name', async () => {
+    const { localiseText } = await import('../../src/profiles/tokens');
+    expect(localiseText('JUNIPER KITCHEN', 'ng')).toBe('RED TILE KITCHEN');
+    expect(localiseText('Juniper Kitchen', 'ng')).toBe('Red Tile Kitchen');
+    expect([resolveText('⟦i:restaurant⟧'), resolveText('⟦i:restaurant⟧', 'ng')]).toEqual(['JK', 'RT']);
+  });
   it('reads a word after an amount as a word, whatever its letters (Spanish "más" is not "m" for million)', async () => {
     const { convertNaira } = await import('../../src/profiles/tokens');
     expect(convertNaira('₦380,000 más que en septiembre', 'global')).toBe('$380.00 más que en septiembre');

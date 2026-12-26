@@ -50,6 +50,20 @@ export const HomeContent = z.object({
     /** A moment floating over the till. */
     moment: z.object({ title: z.string().min(1), detail: z.string().min(1) }),
   }),
+  /** A day's work in four panels, each with a small piece of the product drawn on it. Amounts are ⟦x:…⟧ tokens. */
+  day: z.object({
+    title: z.string().min(1), intro: z.string().min(1),
+    sell: z.object({ title: z.string().min(1), body: z.string().min(1), rows: z.array(z.object({ name: z.string().min(1), detail: z.string().min(1), state: z.string().min(1), amount: z.string().includes('⟦x:') })).length(3) }),
+    stock: z.object({ title: z.string().min(1), body: z.string().min(1), enough: z.object({ name: z.string().min(1), left: z.string().min(1) }), short: z.object({ name: z.string().min(1), action: z.string().min(1) }) }),
+    books: z.object({ title: z.string().min(1), body: z.string().min(1), sales: z.string().min(1), costs: z.string().min(1), profit: z.string().min(1) }),
+    control: z.object({ title: z.string().min(1), body: z.string().min(1), request: z.string().min(1), by: z.string().min(1), waiting: z.string().min(1), approve: z.string().min(1), decline: z.string().min(1) }),
+  }),
+  /** The farm section: one picture (public/home/farm-*.avif) with the farm page's figures drawn over it as text. */
+  farm: z.object({
+    title: z.string().min(1), intro: z.string().min(1), cta: z.string().min(1), alt: z.string().min(1), label: z.string().min(1),
+    weather: z.string().min(1), land: z.string().min(1), cost: z.string().min(1), costNote: z.string().min(1), harvest: z.string().min(1), eggs: z.string().min(1),
+    attention: z.string().min(1), alerts: z.array(z.object({ title: z.string().min(1), detail: z.string().min(1), action: z.string().min(1) })).length(3),
+  }),
   modules: z.object({ ...Section, intro: z.string(), items: z.record(z.string(), z.string()) }),
   industries: z.object({ ...Section, intro: z.string() }),
   works: z.object({ ...Section, items: z.array(Item).min(1) }),

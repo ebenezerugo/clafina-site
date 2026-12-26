@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { isLocale, type Locale } from '@/config/locales';
+import { isLocale, localeInfo, type Locale } from '@/config/locales';
 import { NAV, navItemIds } from '@/config/nav';
 import { routeById } from '@/config/routes';
 import { pageAvailable } from '@/config/routes';
@@ -16,6 +16,8 @@ import { TillShowcase, firstBusiness } from '@/components/till/TillShowcase';
 import { PhotoScene } from '@/components/stories/PhotoScene';
 import { Tk } from '@/profiles/Tk';
 import { resolveText } from '@/profiles/tokens';
+import { DayPanels } from '@/components/home/DayPanels';
+import { FarmSection } from '@/components/home/FarmSection';
 import { AskBand } from '@/components/sections/AskBand';
 import { MakingReel } from '@/components/sections/MakingReel';
 import { FloatingCards, Mark } from '@/components/sections/FloatingCards';
@@ -218,6 +220,9 @@ export default async function Home({ params }: Props) {
           </p>
         )}
       </Section>
+
+      <DayPanels c={c.day} />
+      <FarmSection c={c.farm} href={link(locale, 'industry-farm')} number={(n, digits = 0) => new Intl.NumberFormat(localeInfo(locale).hreflang, { minimumFractionDigits: digits }).format(n)} />
 
       <Section id="modules" eyebrow={c.modules.eyebrow} title={c.modules.title} intro={c.modules.intro} align="center">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
