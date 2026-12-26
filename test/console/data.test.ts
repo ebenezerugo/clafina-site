@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCATION, LANGUAGES, LOCATION_CODES, isoCountry, knownLocation } from '@/console/data';
+import { DEFAULT_LOCATION, LANGUAGES, LOCATION_CODES } from '@/console/data';
 import { LanguagesData, LocationsData } from '@/console/schema';
 import { checkConsole } from '../../scripts/check-console';
 
@@ -12,16 +12,9 @@ describe('console data', () => {
   it('holds no prices: the Console publishes them per country', () => {
     expect(LocationsData.safeParse({ default: 'global', locations: [location('global', { prices: { free: 0 } })] }).success).toBe(false);
   });
-  it('names the ISO country of a country location, and none for global', () => {
-    expect(isoCountry('ng')).toBe('NG');
-    expect(isoCountry('global')).toBeUndefined();
-  });
   it('reads an unknown stored location as the default', () => {
     expect(DEFAULT_LOCATION).toBe('global');
     expect(LOCATION_CODES).toContain('ng');
-    expect(knownLocation('ng')).toBe('ng');
-    expect(knownLocation('latam')).toBe('global');
-    expect(knownLocation(null)).toBe('global');
   });
   it('offers English first', () => {
     expect(LANGUAGES[0]).toBe('en');

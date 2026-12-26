@@ -1,0 +1,144 @@
+'use client';
+
+import { useId, useState, type ReactNode } from 'react';
+import type { Locale } from '@/config/locales';
+import type { PricingContent } from '@/content/pricing';
+import { signupUrl } from '@/lib/links';
+import { cardText, counted, fittingPlan, tableOf } from '@/lib/plan-table';
+import { planButton } from '@/lib/pricing-page';
+import { formatMoney, planPrice, taxLine, termsOffered, type ListedPlan, type Term } from '@/lib/prices';
+import { PlanTable } from './CompareTable';
+import { PlanSlider } from './PlanSlider';
+import { usePriceList, type PriceSource } from './usePriceList';
+import './pricing.css';
+
+export type ChooserWords = Omit<PricingContent, 'meta' | 'faq' | 'faqTitle' | 'end'>;
+const MOST_PLACES = 200, MOST_PEOPLE = 500;
+
+/** A sentence with its `{plan}`, `{amount}` and `{places}` filled in. */
+const fill = (text: string, parts: Record<string, ReactNode>) =>
+  text.split(/(\{\w+\})/).map((s, i) => { const key = /^\{(\w+)\}$/.exec(s)?.[1]; return key && key in parts ? <span key={i}>{parts[key]}</span> : s; });
+
+function Stepper({ label, value, most, fewer, more, onChange }: { label: string; value: number; most: number; fewer: string; more: string; onChange: (n: number) => void }) {
+  return (
+    <div className="pp-step">
+      <span>{label}</span>
+      <span>
+        <button type="button" aria-label={fewer} disabled={value <= 1} onClick={() => onChange(value - 1)}>−</button>
+        <output aria-label={label}>{value}</output>
+        <button type="button" aria-label={more} disabled={value >= most} onClick={() => onChange(value + 1)}>+</button>
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The pricing page from its first words to the comparison. Everything about a plan is the Console's published list for
+ * the country the visitor is in: there may be any number of plans, and with none the page names none and says "See prices
+ * in the app". Giving the size of a business shows which plan holds it and what that costs.
+ */
+export function PlanChooser({ words: c, source, lang, locale, sales }: {
+  words: ChooserWords; source: PriceSource; lang: string; locale: Locale;
+  /** The sales page, or null when none is built. */
+  sales: string | null;
+}) {
+  const id = useId();
+  const { country, list, settled } = usePriceList(source);
+  const [chosenTerm, setTerm] = useState<Term>('month');
+  const [places, setPlaces] = useState(3);
+  const [people, setPeople] = useState(6);
+
+  const plans = list?.plans ?? [];
+  const offered = termsOffered(list);
+  const term: Term = offered.includes(chosenTerm) ? chosenTerm : 'month';
+  const money = (minor: number) => <span className="pp-money">{formatMoney(minor, list?.currency ?? 'USD', lang)}</span>;
+  const tax = taxLine(list?.tax, lang, c.tax);
+  const fits = fittingPlan(plans, places, people);
+
+  const answer = () => {
+    const plan = plans[fits];
+    if (!plan) return c.fit.none;
+    const price = planPrice(plan, term), name = <b>{plan.name}</b>;
+    if (price.kind === 'priced') return fill(c.fit.priced, { plan: name, amount: <b>{money(price.perMonth * places)}</b>, places: counted(c.fit.placeCount, places, lang) });
+    return fill(price.kind === 'free' ? c.fit.free : c.fit.sales, { plan: name });
+  };
+
+  const card = (p: ListedPlan, before: ListedPlan | undefined, isFit: boolean) => {
+    const price = planPrice(p, term);
+    const button = planButton(p, price, c, { locale, lang, country, sales });
+    const text = cardText(tableOf(list!), p, before, { words: c, lang, currency: list!.currency });
+    const limit = (n: number | null) => (n === null ? c.compare.noLimit : new Intl.NumberFormat(lang).format(n));
+    return (
+      <li key={p.code} className={`pp-card ${isFit ? 'pp-fit' : ''}`} data-testid={`plan-${p.code}`}>
+        {isFit && <span className="pp-tag">{c.cards.fits}</span>}
+        <h3>{p.name}</h3>
+        <p className="pp-about">{p.description}</p>
+        <p data-testid={`price-${p.code}`} className={`pp-price ${price.kind === 'priced' ? '' : 'pp-word'}`}>{price.kind === 'sales' ? c.talkToUs : price.kind === 'free' ? c.free : money(price.perMonth)}</p>
+        <div className="pp-per">
+          <p>{price.kind === 'sales' ? c.salesNote : price.kind === 'free' ? c.freeNote : c.perMonth}</p>
+          {price.kind === 'priced' && (price.term !== 'month' || price.termMissing) && <p>{fill(c.billed[price.term].replace('{total}', '{amount}'), { amount: money(price.total) })}</p>}
+          {price.kind === 'priced' && price.saving !== null && <p data-testid={`saving-${p.code}`} className="text-good">{fill(c.yearlySaving, { amount: money(price.saving) })}</p>}
+        </div>
+        {button.href && <a data-testid={`cta-${p.code}`} href={button.href} data-signup={button.signup ? '' : undefined} className="pp-button">{button.label}</a>}
+        <dl>
+          <div><dt>{c.rows.people}</dt><dd>{limit(p.limits.peoplePerPlace)}</dd></div>
+          <div><dt>{c.rows.places}</dt><dd>{limit(p.limits.places)}</dd></div>
+        </dl>
+        {(text.lines.length > 0 || text.head === 'moreRoom') && (
+          <>
+            <p className="pp-head">{c.cards[text.head].replace('{plan}', before?.name ?? '')}</p>
+            <ul>{text.lines.map((l) => <li key={l}><svg aria-hidden="true" viewBox="0 0 24 24" className="pp-tick"><path d="M20 6 9 17l-5-5" /></svg>{l}</li>)}</ul>
+          </>
+        )}
+      </li>
+    );
+  };
+
+  return (
+    <div className="pp" data-settled={settled}>
+      <section aria-labelledby="pricing-title" className="band">
+        <div className={`pp-hero mx-auto max-w-7xl px-4 sm:px-6 ${plans.length ? '' : 'pp-alone'}`}>
+          <div>
+            <h1 id="pricing-title">{c.hero.title}</h1>
+            <p className="band-muted">{c.hero.lede}</p>
+          </div>
+          {plans.length > 0 && (
+            <div className="pp-size">
+              <h2>{c.fit.title}</h2>
+              <Stepper label={c.fit.places} value={places} most={MOST_PLACES} fewer={c.fit.fewerPlaces} more={c.fit.morePlaces} onChange={setPlaces} />
+              <Stepper label={c.fit.people} value={people} most={MOST_PEOPLE} fewer={c.fit.fewerPeople} more={c.fit.morePeople} onChange={setPeople} />
+              <p aria-live="polite" data-testid="fits">{answer()}</p>
+            </div>
+          )}
+        </div>
+      </section>
+      {!list || plans.length === 0 ? (
+        <p className="mx-auto max-w-7xl px-4 py-16 text-lg font-semibold sm:px-6">
+          <a data-testid="no-plans" href={signupUrl({ locale, country })} data-signup="" className="underline underline-offset-4">{c.noPrices}</a>
+        </p>
+      ) : (
+        <>
+          <h2 className="sr-only">{c.cards.label}</h2>
+          <PlanSlider start={Math.max(0, fits)} label={c.cards.label} earlier={c.cards.earlier} more={c.cards.more} names={plans.map((p) => c.cards.show.replace('{plan}', p.name))}>
+            {plans.map((p, i) => card(p, plans[i - 1], i === fits && plans.length > 1))}
+          </PlanSlider>
+          {(offered.length > 1 || tax) && (
+            <div className="pp-under mx-auto max-w-7xl px-4 sm:px-6">
+              {offered.length > 1 && (
+                <fieldset className="pp-terms">
+                  <legend className="sr-only">{c.terms.label}</legend>
+                  {offered.map((t) => <label key={t}><input type="radio" name={`${id}-term`} checked={t === term} onChange={() => setTerm(t)} data-testid={`term-${t}`} /><span>{c.terms[t]}</span></label>)}
+                </fieldset>
+              )}
+              {tax && <span data-testid="tax-line" className="pp-money">{tax}</span>}
+            </div>
+          )}
+          <section aria-labelledby="compare-title" className="pp-compare mx-auto max-w-7xl px-4 sm:px-6">
+            <h2 id="compare-title">{c.compare.title}</h2>
+            <PlanTable list={list} words={c} lang={lang} mark={Math.max(0, fits)} />
+          </section>
+        </>
+      )}
+    </div>
+  );
+}

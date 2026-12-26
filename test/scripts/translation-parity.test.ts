@@ -26,7 +26,7 @@ describe('leaves', () => {
     }
   });
   it('reads a visible label under an identifier key as copy, at the paths COPY_PATHS names', () => {
-    expect(COPY_PATHS).toEqual(['useCases.kind', 'useCases.general.currency']);
+    expect(COPY_PATHS).toEqual(['useCases.kind', 'useCases.general.currency', 'areas.industries', 'rows.brand']);
     // help.json: the column heading of the use-cases table.
     expect(isFixed({ path: 'useCases.kind', key: 'kind', value: 'Kind of business' })).toBe(false);
     expect(isFixed({ path: 'kind', key: 'kind', value: 'product' })).toBe(true);

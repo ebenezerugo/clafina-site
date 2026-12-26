@@ -6,7 +6,7 @@ describe('/api/where', () => {
     const request = Object.assign(new Request('https://clafina.example/api/where'), { cf: { country: 'GB' } });
     const res = onRequestGet({ request });
     expect(await res.json()).toEqual({ country: 'GB' });
-    expect(res.headers.get('Cache-Control')).toContain('no-store');
+    expect(res.headers.get('Cache-Control')).toBe('private, max-age=3600');
   });
   it('answers null where the edge does not know', async () => {
     expect(await onRequestGet({ request: new Request('https://clafina.example/api/where') }).json()).toEqual({ country: null });

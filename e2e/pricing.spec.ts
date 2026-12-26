@@ -16,17 +16,10 @@ test.describe('with no price list', () => {
       await expect(page.locator('[data-testid^="price-"]')).toHaveCount(0);
     }
   });
-  test('the chosen country travels into sign-up, from the page or the footer, with storage blocked', async ({ browser }) => {
-    const ctx = await browser.newContext();
-    await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
-    const page = await ctx.newPage();
-    await page.goto('/en/pricing/');
-    await page.getByLabel('Prices for').selectOption('ng');
+  test('the visitor’s country travels into sign-up, with nothing to choose', async ({ page }) => {
+    await page.goto('/en/pricing/?country=NG');
     await expect(page.getByTestId('no-plans')).toHaveAttribute('href', /country=NG/);
-    await page.goto('/en/pricing/');
-    await page.locator('footer').getByLabel('Country').selectOption('ng');
-    await expect(page.getByTestId('no-plans')).toHaveAttribute('href', /country=NG/);
-    await ctx.close();
+    await expect(page.locator('main select, footer select[id*="country" i]')).toHaveCount(0);
   });
 });
 
@@ -34,36 +27,57 @@ test.describe('with the Console’s price list', () => {
   test.skip(!priced, 'the build has no price list');
   test('shows exactly its plans, with their conditions, and starts sign-up on the one chosen', async ({ page }) => {
     await page.goto('/en/pricing/');
-    await expect(page.locator('main h2')).toHaveText(['Solo', 'Team of ten', 'Group', 'Questions about pricing']);
+    await expect(page.locator('main h3')).toHaveText(['Solo', 'Team of ten', 'Group']);
     await expect(page.getByTestId('price-solo')).toHaveText('Free');
     await expect(page.getByTestId('price-group')).toHaveText('Talk to us');
     await expect(page.getByTestId('cta-group')).not.toHaveAttribute('href', /signup/);
-    await page.getByLabel('Prices for').selectOption('ng');
+    await expect(page.getByTestId('price-team-10')).toHaveText('$15');
+  });
+  test('shows the visitor’s own country’s money, and never another’s first', async ({ page }) => {
+    await page.route('**/api/where', async (r) => { await new Promise((ok) => setTimeout(ok, 600)); await r.fulfill({ json: { country: 'NG' } }); });
+    await page.goto('/en/pricing/');
+    await expect(page.getByTestId('price-team-10').locator('.pp-money')).toBeHidden();
     await expect(page.getByTestId('price-team-10')).toHaveText('₦12,000');
-    await expect(page.getByTestId('trial-team-10')).toHaveText('14-day free trial');
+    await expect(page.getByTestId('price-team-10').locator('.pp-money')).toBeVisible();
+    await expect(page.getByTestId('cta-team-10')).toHaveText('Try free for 14 days');
     await expect(page.getByTestId('cta-team-10')).toHaveAttribute('href', /plan=team-10&term=month&lang=en&country=NG/);
-    await expect(page.getByText('People per place: 10')).toBeVisible();
+    await page.getByTestId('term-year').check();
+    await expect(page.getByTestId('price-team-10')).toHaveText('₦10,000');
+    await expect(page.getByTestId('plan-team-10')).toContainText('₦120,000');
   });
-  test('compares what each plan allows and includes', async ({ page }) => {
-    await page.goto('/en/pricing/compare/');
-    await expect(page.getByRole('columnheader', { name: 'Team of ten' })).toBeVisible();
-    await expect(page.getByRole('row', { name: /^API and webhooks/ })).toHaveText(/Included.*Not included.*Included/);
-    await expect(page.getByRole('row', { name: /^Sign-ins at once/ })).toContainText('No limit');
+  test('says which plan holds a business of a size, and what it costs', async ({ page }) => {
+    await page.goto('/en/pricing/');
+    await expect(page.getByTestId('fits')).toHaveText('Team of ten fits you. That is $45 a month for 3 places.');
+    for (const less of ['One place fewer', 'One place fewer', 'One person fewer', 'One person fewer', 'One person fewer', 'One person fewer']) await page.getByRole('button', { name: less }).click();
+    await expect(page.getByTestId('fits')).toHaveText('Solo fits you. It costs nothing.');
+    await expect(page.getByTestId('plan-solo')).toContainText('Fits your business');
   });
-});
-
-test('the compare table scrolls inside its box on phones', async ({ page }) => {
-  test.skip(!priced, 'no plans to compare');
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/en/pricing/compare/');
-  await expect(page.getByRole('table')).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  test('compares what each plan allows and includes, in areas that open and close', async ({ page }) => {
+    for (const path of ['/en/pricing/', '/en/pricing/compare/']) {
+      await page.goto(path);
+      await expect(page.getByTestId('area-money').locator('summary')).toHaveText('Money2 features · On every plan');
+      const sales = page.getByTestId('area-customers');
+      await sales.locator('summary').click();
+      await expect(sales.getByRole('row', { name: /^Quotations and invoices/ })).toHaveText(/20 invoices a month500 invoices a monththen \$1 for each 100 moreYes/);
+      await expect(sales.getByRole('row', { name: /^Online shop/ })).toHaveText(/NoUp to 3 shopsYes/);
+    }
+  });
+  test('on a phone the cards swipe and one plan is compared at a time', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/en/pricing/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    const row = page.getByTestId('area-size').getByRole('row', { name: /^People in each place/ });
+    await expect(row.locator('td:visible')).toHaveText(['10']);
+    await page.getByRole('radio', { name: 'Solo' }).check();
+    await expect(row.locator('td:visible')).toHaveText(['2']);
+  });
 });
 
 test('pricing pages have no accessibility violations', async ({ page }) => {
-  for (const path of ['/en/pricing/', '/en/pricing/compare/']) {
+  for (const colorScheme of ['light', 'dark'] as const) for (const path of ['/en/pricing/', '/en/pricing/compare/']) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     await page.goto(path);
-    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
   }
 });
 

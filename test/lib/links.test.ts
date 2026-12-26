@@ -11,7 +11,7 @@ describe('signupUrl', () => {
     expect(signupUrl({ locale: 'en', plan: 'starter', term: 'quarter' })).toBe('https://app.clafina.com/signup?plan=starter&term=quarter&lang=en');
     expect(signupUrl({ locale: 'en', plan: 'growth', term: 'month' })).toBe('https://app.clafina.com/signup?plan=growth&term=month&lang=en');
   });
-  it('sends the country as its ISO code, and none for a location that is not a country', () => {
+  it('sends the country as its ISO code, and none when it is not known', () => {
     expect(signupUrl({ locale: 'en', country: 'NG' })).toBe('https://app.clafina.com/signup?lang=en&country=NG');
     expect(signupUrl({ locale: 'en', country: 'global' })).toBe('https://app.clafina.com/signup?lang=en');
   });

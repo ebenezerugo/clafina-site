@@ -22,9 +22,9 @@ export const FIXED_KEYS: ReadonlySet<string> = new Set(
 
 /**
  * Leaf paths whose key is in FIXED_KEYS but whose value is copy readers see (help.json: the use-cases column heading,
- * and the words a use case's {currency} reads as).
+ * and the words a use case's {currency} reads as; pricing.json: the names of an area and a row of the plans' comparison).
  */
-export const COPY_PATHS: readonly string[] = ['useCases.kind', 'useCases.general.currency'];
+export const COPY_PATHS: readonly string[] = ['useCases.kind', 'useCases.general.currency', 'areas.industries', 'rows.brand'];
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CLOCK = /^\d{1,2}:\d{2}$/;

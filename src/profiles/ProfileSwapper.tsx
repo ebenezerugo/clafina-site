@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { COUNTRY_STORAGE_KEY, setCountry } from '@/components/switchers/CountrySwitcher';
+import { visitorCountry } from '@/lib/visitor-country';
 import type { ProfileId } from './profiles';
 
 /* The names, money and patterns for every country load only once a visitor's country is known, after the page
@@ -11,29 +11,10 @@ let kit: Promise<Kit> | null = null;
 let K: Kit | null = null;
 const loadKit = () => (kit ??= Promise.all([import('./profiles'), import('./tokens')]).then(([a, b]) => (K = { ...a, ...b })));
 
-const KEY = 'clafina.profile';
-const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } } };
-
-/** Which profile this visitor sees: ?country=XX first (for previews), then what we found before, then the edge. */
+/** Which profile this visitor sees, or null when nothing says where they are: the page then stays as it was built. */
 async function findProfile(): Promise<ProfileId | null> {
-  const asked = new URLSearchParams(location.search).get('country');
-  if (asked) return (await loadKit()).profileFor(asked);
-  const saved = store.get(KEY);
-  if (saved) { const { PROFILES } = await loadKit(); if (saved in PROFILES) return saved as ProfileId; }
-  try {
-    const r = await fetch('/api/where', { cache: 'no-store' });
-    // No answer (offline, or a host without the edge function): leave the page exactly as it was built.
-    if (!r.ok) return null;
-    const { country } = (await r.json()) as { country?: string | null };
-    const { profileFor, pricingCountryFor } = await loadKit();
-    const id = profileFor(country);
-    store.set(KEY, id);
-    // Prices follow the visitor's country too, unless they chose one in the footer.
-    if (store.get(COUNTRY_STORAGE_KEY) === null) setCountry(pricingCountryFor(id));
-    return id;
-  } catch {
-    return null;
-  }
+  const { answered, country } = await visitorCountry();
+  return answered ? (await loadKit()).profileFor(country) : null;
 }
 
 function swap(root: ParentNode, id: ProfileId) {

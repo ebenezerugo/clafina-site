@@ -28,10 +28,7 @@ export default async function Compare({ params }: Props) {
     <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
       <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{c.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{c.lede}</p>
-      <CompareTable
-        source={await priceSource()} lang={localeInfo(locale).hreflang} locale={locale}
-        labels={{ ...c, noPrices: p.noPrices, limits: p.limits, features: p.features, trial: p.trial, cta: p.cta }}
-      />
+      <CompareTable source={await priceSource()} lang={localeInfo(locale).hreflang} locale={locale} noPrices={p.noPrices} words={{ compare: p.compare, areas: p.areas, rows: p.rows, units: p.units }} />
     </main>
   );
 }

@@ -19,11 +19,16 @@ The languages on offer and the locations the site sells in, with each location's
 committed files in `data/console/`, changed by a pull request. The build never calls the Console (it is never on the
 internet; item 3.9). **The plans come from the API's published list** (`GET /api/v1/reference/countries/{iso2}/prices`,
 `src/lib/prices.ts`), which is the Console's: which plans there are, their names, descriptions, prices, trial
-(`trialDays`), what each allows (`limits{peoplePerPlace, places, signIns}`, 0 for no limit) and includes (`controls[]`:
-`approvals`, `api`, `sso`, `multi-company`). No plan is named in the site's code or words. The one marked `default` is
-shown first and is free with no price; another with `perPlace: null` goes to Talk to sales. The pages read each
-location's list at build and again in the visitor's browser, so a change in the Console shows without a rebuild; with no
-list at all they name no plan and say "See prices in the app". The folder keeps its name so its history stays in one place.
+(`trialDays`), what each allows (`limits{peoplePerPlace, places, signIns}`, 0 for no limit), and the comparison of them all
+(`table[]`: areas of rows, each saying what every plan includes: `no`, `any`, or `some` with an `amount`, how often it starts
+again and what more costs). A list from before there was a `table` shows the limits and its `controls[]`. No plan is named
+in the site's code or words, and there may be any number of them. A row or area shows under its translated name
+(`rows` and `areas` in `pricing.json`, by the Console's key), else under the Console's own. The plan marked `default` is
+shown first and is free with no price; another with `perPlace: null` goes to Talk to sales. **The visitor never chooses a
+country**: `src/lib/visitor-country.ts` asks `/api/where` once per page and the browser reads that country's list, so a change in
+the Console shows without a rebuild; `?country=XX` previews another. Prices stay blank until the country is known, so one
+currency never flashes before another. The build reads the lists of `locations.json` as the copy to fall back on; with no
+list at all the pages name no plan and say "See prices in the app". The folder keeps its name so its history stays in one place.
 
 ### How a build uses it
 
@@ -51,7 +56,8 @@ in the sitemaps.
 
 ### `data/console/locations.json`
 
-The locations the site sells in, their currencies and payment gateways, and the one a visitor starts in. Prices are not
+The locations whose price lists the build reads, their currencies and payment gateways, and the one whose list stands for
+every country with none of its own. Prices are not
 here: they come from the API's published list. Shape: `LocationsData` in `src/console/schema.ts`.
 
 ```json
@@ -74,17 +80,11 @@ here: they come from the API's published list. Shape: `LocationsData` in `src/co
 
 | Field | Type | Rules |
 |---|---|---|
-| `default` | string | The code of one of the `locations`. Visitors start here until they choose, or until `/api/where` places them in a location the site sells in. |
+| `default` | string | The code of one of the `locations`. |
 | `locations` | array | At least one. No `code` twice. |
 | `locations[].code` | string | 2 to 12 lowercase letters, such as `ng` or `global`. |
 | `locations[].currency` | string | An ISO 4217 code in capitals, such as `USD` or `NGN`. |
 | `locations[].gateways` | array of strings | The payment gateways the location takes, as lowercase ids such as `paystack`. May be empty. |
-
-`check:console` also fails when a location has no name in `messages/en.json` (`switcher.countries.<code>`) or no note
-beside its prices in `content/en/pricing.json` (`editionNote.<code>`). Other languages fall back to English for a
-missing name or note.
-
-A location saved in a visitor's browser that the file no longer lists reads as `default`.
 
 ---
 
@@ -195,8 +195,8 @@ Any `2xx` from the CRM counts as accepted; anything else makes the visitor's req
 ## Visitor's country: `GET /api/where`
 
 The visitor's country, from Cloudflare's view of their connection. The site uses it to make its illustrated stories
-local (names, city, currency, tax) and to start the prices in the visitor's location when the console sells there,
-unless they already chose one. Nothing is stored or logged by the function.
+local (names, city, currency, tax) and to show prices for where the visitor is. Nothing is stored or logged by the function;
+the visitor's own browser may keep the answer for an hour.
 
 ### Request
 
@@ -204,7 +204,7 @@ unless they already chose one. Nothing is stored or logged by the function.
 
 ### Response
 
-`200`, `Content-Type: application/json`, `Cache-Control: private, no-store`.
+`200`, `Content-Type: application/json`, `Cache-Control: private, max-age=3600`.
 
 ```json
 { "country": "NG" }

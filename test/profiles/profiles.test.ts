@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROFILES, profileFor, pricingCountryFor, type ProfileId } from '../../src/profiles/profiles';
+import { PROFILES, profileFor, type ProfileId } from '../../src/profiles/profiles';
 import { resolve, resolveText, tokenMarkup } from '../../src/profiles/tokens';
 
 const ids = Object.keys(PROFILES) as ProfileId[];
@@ -12,8 +12,6 @@ describe('country profiles', () => {
     expect(profileFor('gb')).toBe('gb');
     expect(profileFor('CH')).toBe('global'); // no profile in Swiss francs, so never a neighbour's money
     expect(profileFor(null)).toBe('global');
-    expect(pricingCountryFor('ng')).toBe('ng');
-    expect(pricingCountryFor('mx')).toBe('global');
   });
 
   it('keeps every story total equal to its lines in every currency', () => {

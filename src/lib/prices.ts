@@ -29,21 +29,33 @@ export interface ListedPlan {
   controls: PlanControl[];
 }
 export interface Tax { label: string; ratePercent: number; inclusive: boolean }
+export type Every = 'day' | 'week' | 'month' | 'quarter' | 'year';
+/** What a plan includes of one row: nothing, all of it, or an amount (which may start again every so often). */
+export interface PlanBox {
+  included: 'no' | 'any' | 'some'; amount?: number; every?: Every;
+  /** Past the amount: a reminder, a charge (`price`, for each `per` more), or adding more waits. */
+  then?: 'remind' | 'charge' | 'stop'; price?: { minor: number; per: number };
+}
+/** One row of the comparison. `unit` is the word for many of what it counts; `held` is a thing a business has at once. */
+export interface PlanRow { key: string; name: string; kind: 'limit' | 'feature' | 'credits'; unit?: string; held: boolean; plans: Record<string, PlanBox> }
+export interface PlanArea { key: string; name: string; rows: PlanRow[] }
 export interface PriceList {
   country: string;
   currency: string;
   /** The default plan first, then the priced ones in the Console's order, then those with no price here. */
   plans: ListedPlan[];
   tax: Tax | null;
+  /** The plans compared, as staff laid it out in the Console; empty in a list from before there was one. */
+  table: PlanArea[];
   /** True when the country has no list of its own and this is the default list. */
   fallback: boolean;
   version: number;
 }
 
 /**
- * What the site asks the Console for. A location that is a country asks for that country; one that is not
- * (`global`) asks for ZZ, a code ISO keeps for private use that no country will ever have, so the Console answers
- * with its default list (`fallback: true`).
+ * What the site asks the Console for: a country's own list, or for anything that is no country (`global`, or a
+ * visitor whose country is not known) ZZ, a code ISO keeps for private use that no country will ever have, so the Console
+ * answers with its default list (`fallback: true`).
  */
 export const DEFAULT_LIST_ASK = 'ZZ';
 export const priceListAsk = (location: string): string => (/^[a-z]{2}$/i.test(location) ? location.toUpperCase() : DEFAULT_LIST_ASK);
@@ -87,6 +99,34 @@ function parseConditions(p: Record<string, unknown>): Pick<ListedPlan, 'default'
   };
 }
 
+const oneOf = <T extends string>(v: unknown, of: readonly T[]): T | undefined => of.find((x) => x === v);
+function parseBox(v: unknown): PlanBox | null {
+  if (!isObject(v)) return null;
+  const included = oneOf(v.included, ['no', 'any', 'some']);
+  if (!included) return null;
+  if (included !== 'some') return { included };
+  if (!isAmount(v.amount) || v.amount < 1) return null;
+  const every = oneOf(v.every, ['day', 'week', 'month', 'quarter', 'year']), then = oneOf(v.then, ['remind', 'charge', 'stop']);
+  const price = isObject(v.price) && isAmount(v.price.minor) && isAmount(v.price.per) && v.price.per > 0 ? { minor: v.price.minor, per: v.price.per } : undefined;
+  return { included, amount: v.amount, ...(every && { every }), ...(then && { then }), ...(price && { price }) };
+}
+
+/** The comparison table. A row that does not read is left out, and never costs the page its prices. */
+function parseTable(v: unknown): PlanArea[] {
+  const isKey = (k: unknown): k is string => typeof k === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(k);
+  return (Array.isArray(v) ? v : []).flatMap((a: unknown) => {
+    if (!isObject(a) || !isKey(a.key) || !isText(a.name) || !Array.isArray(a.rows)) return [];
+    const rows = a.rows.flatMap((r: unknown): PlanRow[] => {
+      if (!isObject(r) || !isKey(r.key) || !isText(r.name) || !isObject(r.plans)) return [];
+      const kind = oneOf(r.kind, ['limit', 'feature', 'credits']);
+      if (!kind) return [];
+      const plans = Object.entries(r.plans).flatMap(([code, said]) => { const box = isPlanCode(code) ? parseBox(said) : null; return box ? [[code, box] as const] : []; });
+      return [{ key: r.key, name: r.name, kind, ...(isText(r.unit, 40) && r.unit && { unit: r.unit }), held: r.held === true, plans: Object.fromEntries(plans) }];
+    });
+    return rows.length ? [{ key: a.key, name: a.name, rows }] : [];
+  });
+}
+
 const rank = (p: ListedPlan) => (p.default ? 0 : p.perPlace ? 1 : 2);
 
 /** The Console's answer checked field by field: the list, or null when anything in it is not as published. */
@@ -104,7 +144,7 @@ export function parsePriceList(json: unknown): PriceList | null {
   }
   plans.sort((a, b) => rank(a) - rank(b));
   const version = typeof json.version === 'number' && Number.isSafeInteger(json.version) ? json.version : 0;
-  return { country: json.country, currency: json.currency, plans, tax, fallback: json.fallback, version };
+  return { country: json.country, currency: json.currency, plans, tax, table: parseTable(json.table), fallback: json.fallback, version };
 }
 
 /**
