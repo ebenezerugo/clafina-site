@@ -6,6 +6,15 @@ import { expect, test } from '@playwright/test';
 // made up, so whatever shows came from the list.
 const priced = process.env.E2E_PRICES === '1';
 
+test('sign-up links keep the address this site was built with once the browser draws them', async ({ page, request }) => {
+  const built = (await (await request.get('/en/pricing/')).text()).match(/href="(https:\/\/[^"?]*)\?[^"]*"[^>]*data-signup/)?.[1];
+  expect(built).toBeTruthy();
+  await page.goto('/en/pricing/?country=NG');
+  const links = page.locator('main a[data-signup]');
+  await expect(links.first()).toHaveAttribute('href', /country=NG/);
+  for (const link of await links.all()) expect((await link.getAttribute('href'))?.split('?')[0]).toBe(built);
+});
+
 test.describe('with no price list', () => {
   test.skip(priced, 'the build has a price list');
   test('names no plan and leads to the app', async ({ page }) => {

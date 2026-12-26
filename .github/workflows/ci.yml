@@ -31,7 +31,10 @@ jobs:
       - run: npm test
       - run: npm run check:css
       - run: npm run check:content
+      # Not the address the site falls back to, so a link that loses the setting in the browser fails its test.
       - run: npm run build
+        env:
+          CLAFINA_SIGNUP_URL: https://app.ci.clafina.com/signup
       - run: npm run check:output
       - run: npm run check:links
       - run: npx playwright test
