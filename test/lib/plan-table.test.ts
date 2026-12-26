@@ -88,7 +88,8 @@ it('is the same on every plan only when all have it on the same terms', () => {
 it('finds the first plan that holds a business, whatever the number of plans', () => {
   const { plans } = listOf([]);
   expect(fittingPlan(plans, 1, 2)).toBe(0);
-  expect(fittingPlan(plans, 3, 6)).toBe(1);
+  expect(fittingPlan(plans, 3, 30)).toBe(1);
+  expect(fittingPlan(plans, 3, 31)).toBe(-1);
   expect(fittingPlan(plans, 1, 11)).toBe(-1);
   expect(fittingPlan([], 1, 1)).toBe(-1);
 });

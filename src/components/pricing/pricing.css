@@ -17,14 +17,18 @@
 .pp-step button { width: 44px; height: 44px; border-radius: 10px; background: rgb(255 255 255 / .16); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
 .pp-step button:hover:enabled { background: rgb(255 255 255 / .28); }
 .pp-step button:disabled { opacity: .45; cursor: default; }
-.pp-step output { min-width: 48px; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pp-step input { width: 64px; height: 44px; border-radius: 10px; background: none; color: inherit; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pp-step input::-webkit-inner-spin-button, .pp-step input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.pp-step input { appearance: textfield; }
+.pp-step input:hover { background: rgb(255 255 255 / .1); }
 .pp .band :focus-visible { outline-color: #fff; }
 
 .pp-slider { position: relative; margin-top: -236px; }
 .pp-track { --edge: max(24px, calc((100vw - 80rem) / 2 + 24px)); display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 22px var(--edge) 56px; scroll-padding-inline: var(--edge); }
 .pp-track::-webkit-scrollbar { display: none; }
-/* Few cards stand in the middle; more than fit start at the edge and slide. */
-.pp-track::before, .pp-track::after { content: ""; flex: 1 0 0; margin-inline: -10px; }
+/* The cards stand in the middle and spread to both sides; more than the page holds slide. */
+.pp-card:first-child { margin-inline-start: auto; }
+.pp-card:last-child { margin-inline-end: auto; }
 .pp-card { position: relative; flex: 0 0 384px; display: flex; flex-direction: column; min-width: 0; scroll-snap-align: center; border-radius: 24px; padding: 36px 34px 34px; background: var(--c-raised); box-shadow: 0 22px 48px -22px rgb(17 21 80 / .34), 0 0 0 1px var(--c-line); }
 .pp-fit { box-shadow: 0 26px 56px -20px rgb(17 21 80 / .42), 0 0 0 3px var(--c-primary); }
 .pp-tag { position: absolute; inset-block-start: -15px; inset-inline-start: 34px; border-radius: 99px; padding: 4px 14px; background: #ffd84d; color: #3a2d00; font-size: 14px; font-weight: 650; line-height: 22px; }
@@ -99,8 +103,7 @@
 /* A very wide page shows five plans at once: the cards narrow a little before they slide. */
 @media (min-width: 1700px) {
   .pp-track { --edge: 44px; }
-  .pp-track::before, .pp-track::after { flex-grow: .0001; }
-  .pp-card { flex: 1 1 320px; min-width: 320px; max-width: 384px; padding-inline: 30px; }
+  .pp-card { flex: 0 1 384px; min-width: 320px; padding-inline: 30px; }
 }
 @media (max-width: 900px) {
   .pp-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 48px 270px; }

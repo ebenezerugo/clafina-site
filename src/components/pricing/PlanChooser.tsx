@@ -13,19 +13,22 @@ import { usePriceList, type PriceSource } from './usePriceList';
 import './pricing.css';
 
 export type ChooserWords = Omit<PricingContent, 'meta' | 'faq' | 'faqTitle' | 'end'>;
-const MOST_PLACES = 200, MOST_PEOPLE = 500;
+const MOST_PLACES = 1000, MOST_PEOPLE = 10_000;
 
 /** A sentence with its `{plan}`, `{amount}` and `{places}` filled in. */
 const fill = (text: string, parts: Record<string, ReactNode>) =>
   text.split(/(\{\w+\})/).map((s, i) => { const key = /^\{(\w+)\}$/.exec(s)?.[1]; return key && key in parts ? <span key={i}>{parts[key]}</span> : s; });
 
 function Stepper({ label, value, most, fewer, more, onChange }: { label: string; value: number; most: number; fewer: string; more: string; onChange: (n: number) => void }) {
+  // What is being typed stands as typed (it may be empty for a moment); the figure used is always a whole one from 1 up.
+  const [typed, setTyped] = useState<string | null>(null);
   return (
     <div className="pp-step">
       <span>{label}</span>
       <span>
         <button type="button" aria-label={fewer} disabled={value <= 1} onClick={() => onChange(value - 1)}>−</button>
-        <output aria-label={label}>{value}</output>
+        <input type="number" inputMode="numeric" min={1} max={most} aria-label={label} value={typed ?? value} onBlur={() => setTyped(null)}
+          onChange={(e) => { setTyped(e.target.value); const n = Math.trunc(Number(e.target.value)); if (n >= 1) onChange(Math.min(n, most)); }} />
         <button type="button" aria-label={more} disabled={value >= most} onClick={() => onChange(value + 1)}>+</button>
       </span>
     </div>
@@ -46,7 +49,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   const { country, list, settled } = usePriceList(source);
   const [chosenTerm, setTerm] = useState<Term>('month');
   const [places, setPlaces] = useState(3);
-  const [people, setPeople] = useState(6);
+  const [people, setPeople] = useState(18);
 
   const plans = list?.plans ?? [];
   const offered = termsOffered(list);
@@ -54,6 +57,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   const money = (minor: number) => <span className="pp-money">{formatMoney(minor, list?.currency ?? 'USD', lang)}</span>;
   const tax = taxLine(list?.tax, lang, c.tax);
   const fits = fittingPlan(plans, places, people);
+  const described = plans.some((p) => p.description);
 
   const answer = () => {
     const plan = plans[fits];
@@ -72,7 +76,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
       <li key={p.code} className={`pp-card ${isFit ? 'pp-fit' : ''}`} data-testid={`plan-${p.code}`}>
         {isFit && <span className="pp-tag">{c.cards.fits}</span>}
         <h3>{p.name}</h3>
-        <p className="pp-about">{p.description}</p>
+        {described && <p className="pp-about">{p.description}</p>}
         <p data-testid={`price-${p.code}`} className={`pp-price ${price.kind === 'priced' ? '' : 'pp-word'}`}>{price.kind === 'sales' ? c.talkToUs : price.kind === 'free' ? c.free : money(price.perMonth)}</p>
         <div className="pp-per">
           <p>{price.kind === 'sales' ? c.salesNote : price.kind === 'free' ? c.freeNote : c.perMonth}</p>

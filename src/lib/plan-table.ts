@@ -84,6 +84,6 @@ export function cardText(table: PlanArea[], plan: ListedPlan, before: ListedPlan
   return { head: lines.length ? 'adds' : 'moreRoom', lines };
 }
 
-/** The first plan that holds so many places with so many people in each, or -1 when none does. */
+/** The first plan that holds a business of so many places and so many people in all (its places share their room), or -1 when none does. */
 export const fittingPlan = (plans: ListedPlan[], places: number, people: number): number =>
-  plans.findIndex((p) => (p.limits.places === null || p.limits.places >= places) && (p.limits.peoplePerPlace === null || p.limits.peoplePerPlace >= people));
+  plans.findIndex(({ limits: l }) => (l.places === null || l.places >= places) && (l.peoplePerPlace === null || l.peoplePerPlace * places >= people));
