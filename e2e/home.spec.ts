@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { SIGNUP } from './signup';
 import { READY_LANGUAGES } from '../src/config/locales';
 
 test('home renders in English', async ({ page }) => {
@@ -9,7 +10,7 @@ test('home renders in English', async ({ page }) => {
 
 test('Start free carries the language into sign-up', async ({ page }) => {
   await page.goto('/fr/');
-  await expect(page.locator('#hero').getByRole('link', { name: 'Commencer gratuitement' })).toHaveAttribute('href', 'https://app.clafina.com/signup?lang=fr');
+  await expect(page.locator('#hero').getByRole('link', { name: 'Commencer gratuitement' })).toHaveAttribute('href', `${SIGNUP}?lang=fr`);
 });
 
 test('the language switcher keeps the page', async ({ page }) => {

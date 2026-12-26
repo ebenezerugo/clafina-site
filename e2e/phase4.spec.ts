@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { SIGNUP } from './signup';
 
 const SOLUTIONS = ['small-business', 'growing-business', 'enterprise', 'multi-branch', 'owners', 'finance-teams', 'operations', 'sales-teams', 'hr-and-people'];
 const WHY = ['one-record', 'switching', 'offline', 'languages-and-currencies'];
@@ -70,9 +71,9 @@ test('the templates print one document at a time', async ({ page }) => {
 });
 
 test('start hands the visitor on to sign-up with what it was given', async ({ page }) => {
-  await page.route('https://app.clafina.com/**', (r) => r.fulfill({ status: 200, body: 'signup' }));
+  await page.route(`${new URL(SIGNUP).origin}/**`, (r) => r.fulfill({ status: 200, body: 'signup' }));
   await page.goto('/en/start/?plan=growth&pack=restaurant&utm_source=flyer&evil=1');
-  await page.waitForURL(/app\.clafina\.com/);
+  await page.waitForURL((u) => u.href.startsWith(SIGNUP));
   const u = new URL(page.url());
   expect(u.searchParams.get('plan')).toBe('growth');
   expect(u.searchParams.get('pack')).toBe('restaurant');

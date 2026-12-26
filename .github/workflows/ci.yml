@@ -12,6 +12,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Not the address the site falls back to, so a link that loses the setting in the browser fails its test.
+      CLAFINA_SIGNUP_URL: https://app.ci.clafina.com/signup
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -31,10 +34,7 @@ jobs:
       - run: npm test
       - run: npm run check:css
       - run: npm run check:content
-      # Not the address the site falls back to, so a link that loses the setting in the browser fails its test.
       - run: npm run build
-        env:
-          CLAFINA_SIGNUP_URL: https://app.ci.clafina.com/signup
       - run: npm run check:output
       - run: npm run check:links
       - run: npx playwright test
