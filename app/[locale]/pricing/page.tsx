@@ -7,7 +7,7 @@ import { PricingContent } from '@/content/pricing';
 import { PlanChooser } from '@/components/pricing/PlanChooser';
 import { localePath } from '@/lib/paths';
 import { priceSource } from '@/lib/built-prices';
-import { minorDigits } from '@/lib/prices';
+import { minorDigits, planPrice, type ListedPlan } from '@/lib/prices';
 import { alternates, robotsFor, SITE_ORIGIN } from '@/lib/seo';
 import { CtaBand } from '@/components/sections/ui';
 import { signupUrl } from '@/lib/links';
@@ -32,9 +32,10 @@ export default async function Pricing({ params }: Props) {
   const demo = pageAvailable('demo') ? { href: localePath(locale, routeById('demo')!.path), label: t('routes.demo') } : null;
   const source = await priceSource();
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-  // Offers from the default location's list as read at build, per place per month; none when there is no list.
+  // Offers from the default location's list as read at build, a month for the smallest business; none when there is no list.
+  const monthly = (p: ListedPlan) => { const price = planPrice(p, 'month'); return price.kind === 'priced' ? price.perMonth : 0; };
   const offerList = source.built[source.defaultCountry] ?? null;
-  const offers = (offerList?.plans ?? []).flatMap((p) => (p.perPlace ? [{ '@type': 'Offer', name: p.name, price: p.perPlace.month / 10 ** minorDigits(offerList!.currency), priceCurrency: offerList!.currency }] : []));
+  const offers = (offerList?.plans ?? []).flatMap((p) => (p.fixed ? [{ '@type': 'Offer', name: p.name, price: monthly(p) / 10 ** minorDigits(offerList!.currency), priceCurrency: offerList!.currency }] : []));
   const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers };
 
   return (

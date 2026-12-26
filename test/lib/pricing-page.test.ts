@@ -8,9 +8,9 @@ const c = PricingContent.parse(JSON.parse(readFileSync('content/en/pricing.json'
 const [solo, team, group] = parsePriceList({
   country: 'NG', currency: 'NGN', fallback: false, tax: null, version: 1,
   plans: [
-    { code: 'solo', name: 'Solo', perPlace: null, default: true, limits: { peoplePerPlace: 2, places: 1, signIns: 1 }, controls: [] },
-    { code: 'team-10', name: 'Team of ten', perPlace: { month: 100, year: 1000 }, controls: ['sso'] },
-    { code: 'group', name: 'Group', perPlace: null },
+    { code: 'solo', name: 'Solo', fixed: null, default: true, limits: { peoplePerPlace: 2, places: 1, signIns: 1 }, controls: [] },
+    { code: 'team-10', name: 'Team of ten', fixed: { month: 100, year: 1000 }, controls: ['sso'] },
+    { code: 'group', name: 'Group', fixed: null },
   ],
 })!.plans as [ListedPlan, ListedPlan, ListedPlan];
 

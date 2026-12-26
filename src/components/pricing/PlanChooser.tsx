@@ -6,6 +6,7 @@ import type { PricingContent } from '@/content/pricing';
 import { signupUrl } from '@/lib/links';
 import { cardText, counted, fittingPlan, tableOf } from '@/lib/plan-table';
 import { planButton } from '@/lib/pricing-page';
+import { priceLines, sizedBy } from '@/lib/plan-charges';
 import { formatMoney, planPrice, taxLine, termsOffered, type ListedPlan, type Term } from '@/lib/prices';
 import { PlanTable } from './CompareTable';
 import { PlanSlider } from './PlanSlider';
@@ -15,7 +16,7 @@ import './pricing.css';
 export type ChooserWords = Omit<PricingContent, 'meta' | 'faq' | 'faqTitle' | 'end'>;
 const MOST_PLACES = 1000, MOST_PEOPLE = 10_000;
 
-/** A sentence with its `{plan}`, `{amount}` and `{places}` filled in. */
+/** A sentence with its `{plan}` and `{amount}` filled in. */
 const fill = (text: string, parts: Record<string, ReactNode>) =>
   text.split(/(\{\w+\})/).map((s, i) => { const key = /^\{(\w+)\}$/.exec(s)?.[1]; return key && key in parts ? <span key={i}>{parts[key]}</span> : s; });
 
@@ -62,8 +63,8 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   const answer = () => {
     const plan = plans[fits];
     if (!plan) return c.fit.none;
-    const price = planPrice(plan, term), name = <b>{plan.name}</b>;
-    if (price.kind === 'priced') return fill(c.fit.priced, { plan: name, amount: <b>{money(price.perMonth * places)}</b>, places: counted(c.fit.placeCount, places, lang) });
+    const price = planPrice(plan, term, { places, people }), name = <b>{plan.name}</b>;
+    if (price.kind === 'priced') return fill(c.fit.priced, { plan: name, amount: <b>{money(price.perMonth)}</b> });
     return fill(price.kind === 'free' ? c.fit.free : c.fit.sales, { plan: name });
   };
 
@@ -71,6 +72,8 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
     const price = planPrice(p, term);
     const button = planButton(p, price, c, { locale, lang, country, sales });
     const text = cardText(tableOf(list!), p, before, { words: c, lang, currency: list!.currency });
+    const costs = priceLines(p, price.kind === 'priced' ? price.term : 'month', { words: c.charges, money: (n) => formatMoney(n, list!.currency, lang), counted: (w, n) => counted(w, n, lang) });
+    const by = sizedBy(p.charges), who = by && c.startsFor[by];
     const limit = (n: number | null) => (n === null ? c.compare.noLimit : new Intl.NumberFormat(lang).format(n));
     return (
       <li key={p.code} className={`pp-card ${isFit ? 'pp-fit' : ''}`} data-testid={`plan-${p.code}`}>
@@ -79,11 +82,16 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
         {described && <p className="pp-about">{p.description}</p>}
         <p data-testid={`price-${p.code}`} className={`pp-price ${price.kind === 'priced' ? '' : 'pp-word'}`}>{price.kind === 'sales' ? c.talkToUs : price.kind === 'free' ? c.free : money(price.perMonth)}</p>
         <div className="pp-per">
-          <p>{price.kind === 'sales' ? c.salesNote : price.kind === 'free' ? c.freeNote : c.perMonth}</p>
+          <p>{price.kind === 'sales' ? c.salesNote : price.kind === 'free' ? who || c.freeNote : [c.perMonth, who].filter(Boolean).join(' ')}</p>
           {price.kind === 'priced' && (price.term !== 'month' || price.termMissing) && <p>{fill(c.billed[price.term].replace('{total}', '{amount}'), { amount: money(price.total) })}</p>}
           {price.kind === 'priced' && price.saving !== null && <p data-testid={`saving-${p.code}`} className="text-good">{fill(c.yearlySaving, { amount: money(price.saving) })}</p>}
         </div>
         {button.href && <a data-testid={`cta-${p.code}`} href={button.href} data-signup={button.signup ? '' : undefined} className="pp-button">{button.label}</a>}
+        {costs.length > 0 && (
+          <ul className="pp-costs" aria-label={c.charges.label} data-testid={`costs-${p.code}`}>
+            {costs.map((l, i) => <li key={i}><span>{l.name}</span><b className="pp-money">{l.price}</b>{l.notes.map((n) => <small key={n} className="pp-money">{n}</small>)}</li>)}
+          </ul>
+        )}
         <dl>
           <div><dt>{c.rows.people}</dt><dd>{limit(p.limits.peoplePerPlace)}</dd></div>
           <div><dt>{c.rows.places}</dt><dd>{limit(p.limits.places)}</dd></div>

@@ -8,23 +8,32 @@ const withN = z.string().includes('{n}');
 export const PricingContent = z.object({
   meta: PageMeta,
   hero: z.object({ title: z.string(), lede: z.string() }),
-  /** The size a visitor gives, and which plan it fits. `{plan}`, `{amount}` and `{places}` are filled in. */
+  /** The size a visitor gives, and which plan it fits. `{plan}` and `{amount}` are filled in. */
   fit: z.object({
     title: z.string(), places: z.string(), people: z.string(),
     fewerPlaces: z.string(), morePlaces: z.string(), fewerPeople: z.string(), morePeople: z.string(),
-    free: z.string().includes('{plan}'), priced: z.string().includes('{plan}').includes('{amount}').includes('{places}'), sales: z.string().includes('{plan}'), none: z.string(),
-    placeCount: Counted,
+    free: z.string().includes('{plan}'), priced: z.string().includes('{plan}').includes('{amount}'), sales: z.string().includes('{plan}'), none: z.string(),
   }),
-  perMonth: z.string(), free: z.string(), freeNote: z.string(), talkToUs: z.string(), salesNote: z.string(),
+  /** Beside a price: a month, and who the starting price is for when places or people change it. */
+  perMonth: z.string(), startsFor: z.object({ places: z.string(), people: z.string(), both: z.string() }),
+  free: z.string(), freeNote: z.string(), talkToUs: z.string(), salesNote: z.string(),
   /** Shown in place of a price when the page could not read one from the Console. */
   noPrices: z.string(),
   /** A plan's button: one that costs nothing, one with a trial, another, one with no price here. */
   cta: z.object({ free: z.string(), trial: Counted, start: z.string().includes('{plan}'), sales: z.string() }),
-  /** The term switch, and the line under a price billed by quarter or year. `{total}` is the term's price per place. */
+  /** The term switch, and the line under a price billed by quarter or year. `{total}` is the term's price. */
   terms: z.object({ label: z.string(), month: z.string(), quarter: z.string(), year: z.string() }),
   billed: z.object({ month: z.string(), quarter: z.string(), year: z.string() }),
-  /** `{amount}`: the yearly saving per place against twelve months, only when the prices give one. */
+  /** `{amount}`: the yearly saving against twelve months, only when the prices give one. */
   yearlySaving: z.string(),
+  /** The lines a price is made of. The names of the charges are the Console's; `{amount}` and `{n}` are filled in. */
+  charges: z.object({
+    label: z.string(), fixed: z.string(),
+    each: z.object({ month: z.string().includes('{amount}'), quarter: z.string().includes('{amount}'), year: z.string().includes('{amount}') }),
+    once: z.string().includes('{amount}'),
+    included: Counted, above: z.object({ one: withN.includes('{amount}'), other: withN.includes('{amount}') }),
+    leaving: z.string(), leavingWithin: Counted,
+  }),
   /** The country's tax beside the prices: `{label}` (VAT) and `{rate}` (7.5%). */
   tax: z.object({ added: z.string(), included: z.string() }),
   cards: z.object({ label: z.string(), earlier: z.string(), more: z.string(), show: z.string().includes('{plan}'), fits: z.string(), includes: z.string(), adds: z.string().includes('{plan}'), moreRoom: z.string().includes('{plan}') }),
