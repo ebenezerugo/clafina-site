@@ -55,6 +55,9 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   // The box asks to be used until it is: then its glow stops, and each new answer moves instead.
   const [used, setUsed] = useState(false);
   const use = () => setUsed(true);
+  // What the visitor set goes with them into sign-up; the numbers the box opens with are not theirs.
+  const [given, setGiven] = useState(false);
+  const change = (set: (n: number) => void) => (n: number) => { setGiven(true); set(n); };
 
   const plans = list?.plans ?? [];
   const offered = termsOffered(list);
@@ -74,7 +77,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
 
   const card = (p: ListedPlan, before: ListedPlan | undefined, isFit: boolean) => {
     const price = planPrice(p, term);
-    const button = planButton(p, price, c, { locale, lang, country, sales });
+    const button = planButton(p, price, c, { locale, lang, country, sales, size: given ? { places, people } : null });
     const text = cardText(tableOf(list!), p, before, { words: c, lang, currency: list!.currency });
     const size = planSize(p, price.kind === 'priced' ? price.term : 'month', { words: c.charges, money: (n) => formatMoney(n, list!.currency, lang), counted: (w, n) => counted(w, n, lang) });
     return (
@@ -123,8 +126,8 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
           {plans.length > 0 && (
             <div className={`pp-size ${used ? 'pp-used' : ''}`} onPointerDown={use} onFocus={use}>
               <h2>{c.fit.title}</h2>
-              <Stepper label={c.fit.places} value={places} most={MOST_PLACES} fewer={c.fit.fewerPlaces} more={c.fit.morePlaces} onChange={setPlaces} />
-              <Stepper label={c.fit.people} value={people} most={MOST_PEOPLE} fewer={c.fit.fewerPeople} more={c.fit.morePeople} onChange={setPeople} />
+              <Stepper label={c.fit.places} value={places} most={MOST_PLACES} fewer={c.fit.fewerPlaces} more={c.fit.morePlaces} onChange={change(setPlaces)} />
+              <Stepper label={c.fit.people} value={people} most={MOST_PEOPLE} fewer={c.fit.fewerPeople} more={c.fit.morePeople} onChange={change(setPeople)} />
               <p aria-live="polite" data-testid="fits"><span key={`${places}-${people}`} className="pp-answer">{answer()}</span></p>
             </div>
           )}

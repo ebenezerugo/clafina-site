@@ -20,6 +20,9 @@ describe('plan buttons', () => {
     expect(planButton(solo, planPrice(solo, 'month'), c, at)).toEqual({ label: 'Start free', href: 'https://app.clafina.com/signup?plan=solo&term=month&lang=en&country=NG', signup: true });
     expect(planButton(team, planPrice(team, 'year'), c, at)).toEqual({ label: 'Start on Team of ten', href: 'https://app.clafina.com/signup?plan=team-10&term=year&lang=en&country=NG', signup: true });
   });
+  it('take the people and places the visitor set into sign-up', () => {
+    expect(planButton(team, planPrice(team, 'month'), c, { ...at, size: { people: 18, places: 3 } }).href).toBe('https://app.clafina.com/signup?plan=team-10&term=month&people=18&places=3&lang=en&country=NG');
+  });
   it('offer the trial the Console gave the plan, in days', () => {
     const trying = (trialDays: number) => planButton({ ...team, trialDays }, planPrice(team, 'month'), c, at).label;
     expect([trying(1), trying(5), trying(0)]).toEqual(['Try free for 1 day', 'Try free for 5 days', 'Start on Team of ten']);

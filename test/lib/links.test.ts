@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { campaignFrom } from '@/lib/campaign';
-import { appUrl, openInAppUrl, signupUrl, tourUrl } from '@/lib/links';
+import { appUrl, openInAppUrl, signupUrl, sizeFrom, tourUrl } from '@/lib/links';
 
 describe('signupUrl', () => {
   it('carries pack, plan, term, language, country and campaign in a fixed order, encoded', () => {
@@ -17,6 +17,17 @@ describe('signupUrl', () => {
   });
   it('needs only the language', () => {
     expect(signupUrl({ locale: 'en' })).toBe('https://app.clafina.com/signup?lang=en');
+  });
+});
+
+describe('sizeFrom', () => {
+  const of = (q: string) => sizeFrom(new URLSearchParams(q));
+  it('reads the people and places an address carries', () => {
+    expect(of('people=18&places=3')).toEqual({ people: 18, places: 3 });
+    expect(of('people=4')).toEqual({ people: 4, places: 1 });
+  });
+  it('leaves out anything that is not a number from 1', () => {
+    for (const q of ['', 'people=0', 'people=-2', 'people=1.5', 'people=abc&places=', 'people=9999999']) expect(of(q)).toBeNull();
   });
 });
 
