@@ -8,7 +8,7 @@
  * This module runs in the browser too, so it depends on nothing but src/config/plans.ts and src/lib/plan-charges.ts.
  */
 import { CONTROLS, isPlanCode, type PlanControl } from '../config/plans';
-import { parseCharges, SMALLEST, TERMS, termCost, type FixedFee, type PlanCharge, type Size, type Term } from './plan-charges';
+import { parseCharges, parseFull, SMALLEST, TERMS, termCost, type FixedFee, type PlanCharge, type Size, type Term } from './plan-charges';
 
 export { TERMS, type Term };
 /** How many months each term covers. */
@@ -75,7 +75,7 @@ function parseFixed(v: unknown): FixedFee | null | undefined {
     if (!isAmount(v[t])) return undefined;
     out[t] = v[t];
   }
-  return out;
+  return { ...out, ...parseFull(v.full, { month: out.month, quarter: out.quarter, year: out.year }) };
 }
 
 function parseTax(v: unknown): Tax | null | undefined {
@@ -186,7 +186,7 @@ export function termsOffered(list: PriceList | null): Term[] {
 export type PlanPrice =
   | { kind: 'sales' }
   | { kind: 'free' }
-  | { kind: 'priced'; term: Term; perMonth: number; total: number; saving: number | null; termMissing: boolean };
+  | { kind: 'priced'; term: Term; perMonth: number; total: number; /** A month before the discount, when there is one. */ full: number | null; saving: number | null; termMissing: boolean };
 
 /**
  * What one plan costs a business of a size for the chosen term; the smallest business when none is given. The default plan
@@ -201,7 +201,8 @@ export function planPrice(plan: ListedPlan, term: Term, size: Size = SMALLEST): 
   const total = termCost(plan, shown, size)!;
   if (total === 0 && !plan.charges.some((c) => c.when === 'start')) return { kind: 'free' };
   const saving = shown === 'year' && month * 12 > total ? month * 12 - total : null;
-  return { kind: 'priced', term: shown, perMonth: total / TERM_MONTHS[shown], total, saving, termMissing: shown !== term };
+  const full = termCost(plan, shown, size, true)!;
+  return { kind: 'priced', term: shown, perMonth: total / TERM_MONTHS[shown], total, full: full > total ? full / TERM_MONTHS[shown] : null, saving, termMissing: shown !== term };
 }
 
 /** The digits a currency's minor unit has (2 for NGN and USD, 0 for JPY). */

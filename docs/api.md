@@ -29,7 +29,7 @@ the order the list gives them, which staff set in the Console. The plan marked `
 `fixed: null` goes to Talk to sales. The size picker suggests the smallest plan that holds the business, priced or not, or one
 with more room when that costs less. A card's amount is
 for the smallest business (1 place, 1 person) and lists every charge under it; the size picker works out the visitor's own
-(`src/lib/plan-charges.ts`). A list from before there were charges sends its one price as `perPlace`, read as `fixed`. **The visitor never chooses a
+(`src/lib/plan-charges.ts`). A list from before there were charges sends its one price as `perPlace`, read as `fixed`. `full`, on the fee or a charge's price, is what it was before a discount: shown crossed out, never charged, and left out when it is not above the price. **The visitor never chooses a
 country**: `src/lib/visitor-country.ts` asks `/api/where` once per page and the browser reads that country's list, so a change in
 the Console shows without a rebuild; `?country=XX` previews another. Prices stay blank until the country is known, so one
 currency never flashes before another. The build reads the lists of `locations.json` as the copy to fall back on; with no

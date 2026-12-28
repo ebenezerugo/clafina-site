@@ -54,6 +54,29 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('price-team-10')).toHaveText('₦11,000');
     await expect(page.getByTestId('plan-team-10')).toContainText('₦132,000');
   });
+  test('crosses out the full price beside a discounted one, for the country that has the discount only', async ({ page }) => {
+    await page.route('**/api/where', (r) => r.fulfill({ json: { country: 'NG' } }));
+    await page.route('**/api/v1/reference/countries/NG/prices', async (r) => {
+      const list = await (await r.fetch()).json();
+      const team = list.plans[1];
+      const charges = [{ ...team.charges[1], included: 2, bands: [{ upTo: 0, prices: { month: 400_000 }, full: { month: 2_100_000 } }] }];
+      list.plans[1] = { ...team, fixed: { month: 1_500_000, full: { month: 7_000_000 } }, charges };
+      await r.fulfill({ json: list });
+    });
+    await page.goto('/en/pricing/');
+    await expect(page.getByTestId('price-team-10')).toHaveText('₦15,000');
+    await expect(page.getByTestId('full-team-10')).toContainText('₦70,000');
+    await expect(page.getByTestId('more-team-10')).toContainText('₦21,000');
+    await expect(page.getByTestId('more-team-10')).toContainText('₦4,000 a month for each extra person');
+    // An empty line keeps the prices of a row level.
+    await expect(page.getByTestId('full-solo')).toHaveText('');
+    if (process.env.SHOTS) await page.locator('.pp-card').nth(1).screenshot({ path: `${process.env.SHOTS}/site-discount.png` });
+    await page.unroute('**/api/where');
+    await page.route('**/api/where', (r) => r.fulfill({ json: { country: 'US' } }));
+    await page.goto('/en/pricing/');
+    await expect(page.getByTestId('price-team-10')).toHaveText('$16.50');
+    await expect(page.locator('[data-testid^="full-"]')).toHaveCount(0);
+  });
   test('says what each price holds, what one more costs, and any other charge by its own name', async ({ page }) => {
     await page.goto('/en/pricing/');
     await expect(page.getByTestId('covers-team-10')).toContainText('1 place');

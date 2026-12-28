@@ -19,6 +19,8 @@ export const PricingContent = z.object({
   }),
   /** Beside a price: a month, and who the starting price is for when places or people change it. */
   perMonth: z.string(),
+  /** Read out before a price that is shown crossed out, beside a discounted one. */
+  fullPrice: z.string(),
   free: z.string(), freeNote: z.string(), talkToUs: z.string(), salesNote: z.string(),
   /** Shown in place of a price when the page could not read one from the Console. */
   noPrices: z.string(),

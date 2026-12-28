@@ -63,9 +63,12 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   const offered = termsOffered(list);
   const term: Term = offered.includes(chosenTerm) ? chosenTerm : 'month';
   const money = (minor: number) => <span className="pp-money">{formatMoney(minor, list?.currency ?? 'USD', lang)}</span>;
+  const crossed = (amount: ReactNode) => <s className="pp-was"><span className="sr-only">{c.fullPrice} </span>{amount}</s>;
   const tax = taxLine(list?.tax, lang, c.tax);
   const fits = fittingPlan(plans, places, people);
   const described = plans.some((p) => p.description);
+  // One discounted plan gives every card the line, so the prices stay level with each other.
+  const discounted = plans.some((p) => { const price = planPrice(p, term); return price.kind === 'priced' && price.full !== null; });
 
   const answer = () => {
     const plan = plans[fits];
@@ -85,6 +88,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
         {isFit && <span className="pp-tag">{c.cards.fits}</span>}
         <h3>{p.name}</h3>
         {described && <p className="pp-about">{p.description}</p>}
+        {discounted && <p data-testid={`full-${p.code}`} className="pp-full">{price.kind === 'priced' && price.full !== null && crossed(money(price.full))}</p>}
         <p data-testid={`price-${p.code}`} className={`pp-price ${price.kind === 'priced' ? '' : 'pp-word'}`}>{price.kind === 'sales' ? c.talkToUs : price.kind === 'free' ? c.free : money(price.perMonth)}</p>
         <div className="pp-per">
           <p>{price.kind === 'sales' ? c.salesNote : price.kind === 'free' ? c.freeNote : c.perMonth}</p>
@@ -97,12 +101,12 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
         {size.more.length > 0 && (
           <div className="pp-more" data-testid={`more-${p.code}`}>
             <p className="pp-head">{c.charges.more}</p>
-            {size.more.map((l) => <p key={l.text} className="pp-money">{l.text}{l.note && <small>{l.note}</small>}</p>)}
+            {size.more.map((l) => <p key={l.text} className="pp-money">{l.full && <>{crossed(l.full)} </>}{l.text}{l.note && <small>{l.note}</small>}</p>)}
           </div>
         )}
         {size.other.length > 0 && (
           <ul className="pp-costs" aria-label={c.charges.label} data-testid={`costs-${p.code}`}>
-            {size.other.map((l, i) => <li key={i}><span>{l.name}</span><b className="pp-money">{l.price}</b>{l.notes.map((n) => <small key={n} className="pp-money">{n}</small>)}</li>)}
+            {size.other.map((l, i) => <li key={i}><span>{l.name}</span><b className="pp-money">{l.full && <>{crossed(l.full)} </>}{l.price}</b>{l.notes.map((n) => <small key={n} className="pp-money">{n}</small>)}</li>)}
           </ul>
         )}
         {(text.lines.length > 0 || text.head === 'moreRoom') && (
