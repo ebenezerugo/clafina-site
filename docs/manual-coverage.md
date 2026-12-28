@@ -6,18 +6,18 @@ new gap, and the lists below are the gaps still to write.
 
 | What | Has its entry | Of | Share |
 | --- | ---: | ---: | ---: |
-| Screens of the web app | 835 | 835 | 100 in 100 |
+| Screens of the web app | 835 | 836 | 99.9 in 100 |
 | Menu pages, listed | 490 | 490 | 100 in 100 |
 | Menu pages, complete | 295 | 490 | 60.2 in 100 |
-| Permissions | 871 | 875 | 99.5 in 100 |
-| Refusals | 191 | 195 | 97.9 in 100 |
+| Permissions | 869 | 873 | 99.5 in 100 |
+| Refusals | 199 | 203 | 98 in 100 |
 | Phone screens | 46 | 150 | 30.7 in 100 |
 
 A page is complete when it says what it is for, has a how-to, a problem by what you see, and a use case.
 
 ## Screens with no entry
 
-- none
+- `finance/wallets/payment-links`
 
 ## Phone screens with no entry
 
@@ -326,7 +326,7 @@ A page is complete when it says what it is for, has a how-to, a problem by what 
 
 ## Permissions with no line
 
-4 of 875.
+4 of 873.
 
 ## Refusals with no fix
 
