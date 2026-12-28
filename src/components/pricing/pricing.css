@@ -12,6 +12,18 @@
 .pp-size h2 { font-size: 19px; font-weight: 700; letter-spacing: -.015em; }
 .pp-size > p { margin-top: 16px; min-height: 3.2em; color: #dfe5ff; font-size: 15px; }
 .pp-size b { color: #fff; font-weight: 700; }
+/* The box draws the eye once: it glows and its plus buttons press, for under five seconds or until it is used. After that
+   each new answer, and the tag on the card it points to, pops. */
+@keyframes pp-glow { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / .6); } 70%, 100% { box-shadow: 0 0 0 20px rgb(255 255 255 / 0); } }
+@keyframes pp-press { 0%, 60%, 100% { transform: none; background: rgb(255 255 255 / .16); } 30% { transform: scale(1.16); background: rgb(255 255 255 / .42); } }
+@keyframes pp-pop { from { opacity: 0; transform: translateY(8px) scale(.94); } 60% { opacity: 1; transform: translateY(-2px) scale(1.03); } }
+.pp-answer { display: inline-block; transform-origin: 0 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pp-size:not(.pp-used) { animation: pp-glow 1.4s ease-out .7s 3; }
+  .pp-size:not(.pp-used) .pp-step button:last-child { animation: pp-press 1.4s ease-in-out .7s 3; }
+  .pp-size:not(.pp-used) .pp-step + .pp-step button:last-child { animation-delay: .95s; }
+  .pp-used .pp-answer, .pp:has(.pp-used) .pp-tag { animation: pp-pop .38s ease-out; }
+}
 .pp-step { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 16px; }
 .pp-step > span:last-child { display: flex; align-items: center; gap: 4px; }
 .pp-step button { width: 44px; height: 44px; border-radius: 10px; background: rgb(255 255 255 / .16); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
