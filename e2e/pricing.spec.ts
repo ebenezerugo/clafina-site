@@ -73,6 +73,18 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('fits')).toHaveText('Solo fits you. It costs nothing.');
     await expect(page.getByTestId('plan-solo')).toContainText('Fits your business');
   });
+  test('the buttons change the number shown, also after one was filled in without leaving the field', async ({ page }) => {
+    await page.goto('/en/pricing/');
+    const field = page.getByRole('spinbutton', { name: 'People who sign in, in total' });
+    await field.evaluate((i: HTMLInputElement) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(i, '1');
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect(field).toHaveValue('1');
+    for (const shown of ['2', '3']) { await page.getByRole('button', { name: 'One person more' }).click(); await expect(field).toHaveValue(shown); }
+    await page.getByRole('button', { name: 'One person fewer' }).click();
+    await expect(field).toHaveValue('2');
+  });
   test('suggests the smallest plan that holds the business, before its price is set and wherever it is listed', async ({ page }) => {
     await page.route('**/api/v1/reference/countries/*/prices', async (r) => {
       const list = await (await r.fetch()).json();
