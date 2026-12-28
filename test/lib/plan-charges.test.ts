@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PricingContent } from '@/content/pricing';
-import { planSize, SMALLEST, termCost, type PlanCharge } from '@/lib/plan-charges';
+import { parseCharges, planSize, SMALLEST, termCost, type PlanCharge } from '@/lib/plan-charges';
 import { counted } from '@/lib/plan-table';
 import { formatMoney, planPrice, type ListedPlan } from '@/lib/prices';
 
@@ -41,6 +41,16 @@ describe('what a plan charges', () => {
       included: [{ text: 'Up to 10 people in each place' }, { text: '3 places' }],
       more: [{ text: '$50 a month for each extra place', note: 'Up to 30 places in all' }], other: [],
     });
+  });
+  it('shows the full price beside a discounted one, and charges only the lower', () => {
+    const charges = parseCharges([{ ...flat('seats', 2, 400), bands: [{ upTo: 0, prices: { month: 400 }, full: { month: 2100 } }] }])!;
+    const cut = plan({ fixed: { month: 1500, full: { month: 7000 } }, charges, limits: limits(3, 5) });
+    expect(planPrice(cut, 'month')).toMatchObject({ total: 1500, full: 7000 });
+    expect(planPrice(cut, 'month', { places: 1, people: 4 })).toMatchObject({ total: 2300, full: 11_200 });
+    expect(planSize(cut, 'month', w).more).toMatchObject([{ text: '$4 a month for each extra person', full: '$21' }]);
+    expect(planPrice(plan({}), 'month')).toMatchObject({ full: null });
+    // One that is no discount, or does not read, is not shown, and the price stands.
+    for (const full of [{ month: 400 }, { year: 9000 }, { month: 'x' }, 'x']) expect(parseCharges([{ ...charges[0], bands: [{ upTo: 0, prices: { month: 400 }, full }] }])![0]!.bands).toEqual([{ upTo: 0, prices: { month: 400 } }]);
   });
   it('offers nothing more on a plan that cannot grow', () => {
     expect(planSize(plan({ charges: [], limits: limits(1, 1) }), 'month', w)).toEqual({ included: [{ text: '1 person who signs in' }, { text: '1 place' }], more: [], other: [] });
