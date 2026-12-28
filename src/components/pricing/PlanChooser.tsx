@@ -23,14 +23,15 @@ const fill = (text: string, parts: Record<string, ReactNode>) =>
 function Stepper({ label, value, most, fewer, more, onChange }: { label: string; value: number; most: number; fewer: string; more: string; onChange: (n: number) => void }) {
   // What is being typed stands as typed (it may be empty for a moment); the figure used is always a whole one from 1 up.
   const [typed, setTyped] = useState<string | null>(null);
+  const step = (n: number) => { setTyped(null); onChange(n); };
   return (
     <div className="pp-step">
       <span>{label}</span>
       <span>
-        <button type="button" aria-label={fewer} disabled={value <= 1} onClick={() => onChange(value - 1)}>−</button>
+        <button type="button" aria-label={fewer} disabled={value <= 1} onClick={() => step(value - 1)}>−</button>
         <input type="number" inputMode="numeric" min={1} max={most} aria-label={label} value={typed ?? value} onBlur={() => setTyped(null)}
           onChange={(e) => { setTyped(e.target.value); const n = Math.trunc(Number(e.target.value)); if (n >= 1) onChange(Math.min(n, most)); }} />
-        <button type="button" aria-label={more} disabled={value >= most} onClick={() => onChange(value + 1)}>+</button>
+        <button type="button" aria-label={more} disabled={value >= most} onClick={() => step(value + 1)}>+</button>
       </span>
     </div>
   );
