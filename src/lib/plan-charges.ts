@@ -70,33 +70,51 @@ export function termCost(p: { fixed: FixedFee | null; charges: PlanCharge[] }, t
   return fee === undefined ? null : p.charges.filter((c) => c.when === 'term').reduce((sum, c) => sum + chargeCost(c, term, size), fee);
 }
 
-/**
- * Which of places and people a starting price is only for one of: the words beside it say so ("for 1 place"). A charge
- * that includes more than one says nothing here, since the price covers them all and the list below says how many.
- */
-export function sizedBy(charges: PlanCharge[]): 'places' | 'people' | 'both' | null {
-  const by = (per: string) => charges.some((c) => c.when === 'term' && c.per === per && c.included <= 1);
-  return by('places') ? (by('seats') ? 'both' : 'places') : by('seats') ? 'people' : null;
-}
-
+/** One line of a card: its words, and a small note under it. */
+export interface SizeLine { text: string; note?: string }
+/** What a plan holds for its price, and what more costs. */
+export interface PlanSize { included: SizeLine[]; more: SizeLine[]; other: PriceLine[] }
 export interface PriceLine { name: string; price: string; notes: string[] }
+interface Limits { places: number | null; peoplePerPlace: number | null }
 /** How the page writes a line: its words, money, and a sentence that changes with a number. */
 interface Writing { words: PricingContent['charges']; money: (minor: number) => string; counted: (words: { one: string; other: string }, n: number) => string }
 
-/** A plan's whole price list for a term: the fixed fee, then each charge. Empty when there is only a fixed fee. */
-export function priceLines(p: { fixed: FixedFee | null; charges: PlanCharge[] }, term: Term, w: Writing): PriceLine[] {
-  if (!p.charges.length) return [];
+/** The price of the one after the first `held`: its own band's. */
+const bandAfter = (c: PlanCharge, held: number) => Math.max(0, c.bands.findIndex((b) => b.upTo === 0 || c.included + b.upTo > held));
+
+/**
+ * A plan's price in the words a buyer uses: what it already covers, then what each one more costs and how far that goes.
+ * The price shown is for the smallest business, so it always covers one place and one person, whether or not staff
+ * counted the first as included. Charges the site cannot ask about, and one-off fees, are listed by the name staff gave.
+ */
+export function planSize(p: { charges: PlanCharge[]; limits: Limits }, term: Term, w: Writing): PlanSize {
   const c = w.words;
-  const fee = p.fixed?.[term] ?? 0;
-  const line = (x: PlanCharge): PriceLine => {
-    const amount = (b: ChargeBand) => w.money(b.prices[x.when === 'term' ? term : 'once'] ?? 0);
-    const first = amount(x.bands[0]!);
-    const notes = [
-      ...(x.per && x.included ? [w.counted(c.included, x.included)] : []),
-      ...x.bands.slice(1).map((b, i) => w.counted(c.above, x.included + x.bands[i]!.upTo).replace('{amount}', amount(b))),
-      ...(x.when === 'leave' ? [x.withinMonths ? w.counted(c.leavingWithin, x.withinMonths) : c.leaving] : []),
-    ];
-    return { name: x.name, price: x.when === 'term' ? c.each[term].replace('{amount}', first) : x.when === 'start' ? c.once.replace('{amount}', first) : first, notes };
+  const each = (b: ChargeBand, when: PlanCharge['when'] = 'term') => {
+    const amount = w.money(b.prices[when === 'term' ? term : 'once'] ?? 0);
+    return when === 'term' ? c.each[term].replace('{amount}', amount) : when === 'start' ? c.once.replace('{amount}', amount) : amount;
   };
-  return [...(fee > 0 ? [{ name: c.fixed, price: c.each[term].replace('{amount}', w.money(fee)), notes: [] }] : []), ...p.charges.map(line)];
+  const above = (x: PlanCharge, from: number) => x.bands.slice(from + 1).map((b, i) => w.counted(c.above, x.included + x.bands[from + i]!.upTo).replace('{amount}', w.money(b.prices[x.when === 'term' ? term : 'once'] ?? 0)));
+  const included: SizeLine[] = [], more: SizeLine[] = [];
+  const kinds = [
+    { per: 'seats', most: p.limits.peoplePerPlace, all: p.limits.peoplePerPlace !== null && p.limits.places !== null ? p.limits.peoplePerPlace * p.limits.places : null, words: c.people },
+    { per: 'places', most: p.limits.places, all: p.limits.places, words: c.places },
+  ];
+  for (const { per, most, all, words } of kinds) {
+    const x = p.charges.find((y) => y.when === 'term' && y.per === per);
+    const held = x ? Math.max(1, x.included) : 0;
+    if (!x) { included.push({ text: most === null ? words.any : w.counted(words.upTo, most) }); continue; }
+    included.push({ text: w.counted(words.covered, all === null ? held : Math.min(held, all)) });
+    if (all !== null && all <= held) continue;
+    const from = bandAfter(x, held);
+    const notes = [...above(x, from), ...(most === null ? [] : [w.counted(words.limit, most)])];
+    more.push({ text: words.extra.replace('{price}', each(x.bands[from]!)), ...(notes.length ? { note: notes.join(' · ') } : {}) });
+  }
+  const other = p.charges.filter((x) => x.when !== 'term' || (x.per !== 'seats' && x.per !== 'places')).map((x): PriceLine => ({
+    name: x.name, price: each(x.bands[0]!, x.when),
+    notes: [
+      ...(x.per && x.included ? [w.counted(c.included, x.included)] : []), ...above(x, 0),
+      ...(x.when === 'leave' ? [x.withinMonths ? w.counted(c.leavingWithin, x.withinMonths) : c.leaving] : []),
+    ],
+  }));
+  return { included, more, other };
 }

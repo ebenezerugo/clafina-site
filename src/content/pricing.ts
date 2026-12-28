@@ -5,6 +5,9 @@ import { PageMeta } from './schema';
 const Counted = z.object({ one: z.string(), other: z.string().includes('{n}') });
 const withN = z.string().includes('{n}');
 
+/** `covered`: how many the price holds. `upTo`: when none is charged for. `any`: no limit. `extra`: `{price}` for one more, and `limit` how far that goes. */
+const SizeWords = z.object({ covered: Counted, upTo: Counted, any: z.string(), extra: z.string().includes('{price}'), limit: Counted });
+
 export const PricingContent = z.object({
   meta: PageMeta,
   hero: z.object({ title: z.string(), lede: z.string() }),
@@ -15,7 +18,7 @@ export const PricingContent = z.object({
     free: z.string().includes('{plan}'), priced: z.string().includes('{plan}').includes('{amount}'), sales: z.string().includes('{plan}'), none: z.string(),
   }),
   /** Beside a price: a month, and who the starting price is for when places or people change it. */
-  perMonth: z.string(), startsFor: z.object({ places: z.string(), people: z.string(), both: z.string() }),
+  perMonth: z.string(),
   free: z.string(), freeNote: z.string(), talkToUs: z.string(), salesNote: z.string(),
   /** Shown in place of a price when the page could not read one from the Console. */
   noPrices: z.string(),
@@ -28,7 +31,9 @@ export const PricingContent = z.object({
   yearlySaving: z.string(),
   /** The lines a price is made of. The names of the charges are the Console's; `{amount}` and `{n}` are filled in. */
   charges: z.object({
-    label: z.string(), fixed: z.string(),
+    label: z.string(),
+    /** Over what the price already holds, and over what one more costs. */
+    inPrice: z.string(), more: z.string(), people: SizeWords, places: SizeWords,
     each: z.object({ month: z.string().includes('{amount}'), quarter: z.string().includes('{amount}'), year: z.string().includes('{amount}') }),
     once: z.string().includes('{amount}'),
     included: Counted, above: z.object({ one: withN.includes('{amount}'), other: withN.includes('{amount}') }),

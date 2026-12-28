@@ -54,16 +54,14 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('price-team-10')).toHaveText('₦11,000');
     await expect(page.getByTestId('plan-team-10')).toContainText('₦132,000');
   });
-  test('lists what each plan charges by the names in the list, and who the price shown is for', async ({ page }) => {
+  test('says what each price holds, what one more costs, and any other charge by its own name', async ({ page }) => {
     await page.goto('/en/pricing/');
-    await expect(page.getByTestId('plan-team-10')).toContainText('a month for 1 place and 1 person');
-    await expect(page.getByTestId('costs-team-10').getByRole('listitem')).toHaveText([
-      'Fixed fee$15 a month',
-      'Each place$3 a monthThe first is included$1.50 each above 11',
-      'Each person who signs in$1.50 a month',
-      'Leaving fee$13.50Only if you cancel in the first 6 months',
-    ]);
-    await expect(page.getByTestId('costs-solo')).toHaveCount(0);
+    await expect(page.getByTestId('covers-team-10')).toContainText('1 place');
+    await expect(page.getByTestId('covers-team-10')).toContainText('1 person who signs in');
+    await expect(page.getByTestId('more-team-10')).toContainText('$3 a month for each extra place');
+    await expect(page.getByTestId('more-team-10')).toContainText('$1.50 a month for each extra person');
+    await expect(page.getByTestId('costs-team-10').getByRole('listitem')).toHaveText(['Leaving fee$13.50Only if you cancel in the first 6 months']);
+    await expect(page.getByTestId('more-solo')).toHaveCount(0);
   });
   test('says which plan holds a business of a size, and what it costs', async ({ page }) => {
     await page.goto('/en/pricing/');
