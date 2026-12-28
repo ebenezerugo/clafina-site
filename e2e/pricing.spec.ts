@@ -134,6 +134,18 @@ test.describe('with the Console’s price list', () => {
       await expect(sales.getByRole('row', { name: /^Online shop/ })).toHaveText(/NoUp to 3 shopsYes/);
     }
   });
+  test('ten plans fit a phone: the row of names scrolls, never the page', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route('**/reference/countries/*/prices*', async (r) => {
+      const answer = await r.fetch();
+      const body = JSON.parse(await answer.text(), (key, v) => (key === 'plans' && Array.isArray(v) && v.length
+        ? [...v, ...Array.from({ length: 10 - v.length }, (_, i) => ({ ...v[1], code: `more-${i}`, name: `Another plan ${i}`, default: false }))] : v)) as unknown;
+      await r.fulfill({ response: answer, json: body });
+    });
+    await page.goto('/en/pricing/');
+    await expect(page.locator('.pp-pick').getByRole('radio')).toHaveCount(10);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
   test('on a phone the cards swipe and one plan is compared at a time', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/en/pricing/');
