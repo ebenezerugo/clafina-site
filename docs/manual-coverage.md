@@ -6,7 +6,7 @@ new gap, and the lists below are the gaps still to write.
 
 | What | Has its entry | Of | Share |
 | --- | ---: | ---: | ---: |
-| Screens of the web app | 835 | 836 | 99.9 in 100 |
+| Screens of the web app | 836 | 837 | 99.9 in 100 |
 | Menu pages, listed | 490 | 490 | 100 in 100 |
 | Menu pages, complete | 295 | 490 | 60.2 in 100 |
 | Permissions | 869 | 873 | 99.5 in 100 |
