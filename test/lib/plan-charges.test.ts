@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PricingContent } from '@/content/pricing';
-import { priceLines, sizedBy, SMALLEST, termCost, type PlanCharge } from '@/lib/plan-charges';
+import { planSize, SMALLEST, termCost, type PlanCharge } from '@/lib/plan-charges';
 import { counted } from '@/lib/plan-table';
 import { formatMoney, planPrice, type ListedPlan } from '@/lib/prices';
 
@@ -28,21 +28,39 @@ describe('what a plan charges', () => {
     expect(planPrice(plan(free), 'month', { places: 2, people: 1 })).toMatchObject({ kind: 'priced', total: 500 });
     expect(planPrice(plan({ fixed: { month: 0 }, charges: [setUp] }), 'month').kind).toBe('priced');
   });
-  it('says who a starting price is for', () => {
-    expect([sizedBy([place, person]), sizedBy([place]), sizedBy([person]), sizedBy([setUp])]).toEqual(['both', 'places', 'people', null]);
+  const w = { words, money: (n: number) => formatMoney(n, 'USD', 'en'), counted: (c: { one: string; other: string }, n: number) => counted(c, n, 'en') };
+  const limits = (places: number | null, peoplePerPlace: number | null) => ({ places, peoplePerPlace, signIns: null });
+  const flat = (per: string, included: number, month: number) => charge({ per, included, bands: [{ upTo: 0, prices: { month } }] });
+
+  it('says what the price holds, then what one more costs and how far that goes', () => {
+    expect(planSize(plan({ charges: [flat('seats', 2, 1500)], limits: limits(3, 5) }), 'month', w)).toEqual({
+      included: [{ text: '2 people who sign in' }, { text: 'Up to 3 places' }],
+      more: [{ text: '$15 a month for each extra person', note: 'Up to 5 people in each place' }], other: [],
+    });
+    expect(planSize(plan({ charges: [flat('places', 3, 5000)], limits: limits(30, 10) }), 'month', w)).toEqual({
+      included: [{ text: 'Up to 10 people in each place' }, { text: '3 places' }],
+      more: [{ text: '$50 a month for each extra place', note: 'Up to 30 places in all' }], other: [],
+    });
   });
-  it('does not say a price is for one when it includes more', () => {
-    expect([sizedBy([charge({ per: 'seats', included: 2 })]), sizedBy([charge({ per: 'places', included: 3 }), person])]).toEqual([null, 'people']);
+  it('offers nothing more on a plan that cannot grow', () => {
+    expect(planSize(plan({ charges: [], limits: limits(1, 1) }), 'month', w)).toEqual({ included: [{ text: '1 person who signs in' }, { text: '1 place' }], more: [], other: [] });
+    expect(planSize(plan({ charges: [flat('places', 1, 500)], limits: limits(1, 3) }), 'month', w).more).toEqual([]);
+    expect(planSize(plan({ charges: [], limits: limits(null, null) }), 'month', w).included.map((l) => l.text)).toEqual(['Any number of people', 'Any number of places']);
   });
-  it('lists every charge by the name staff gave it', () => {
-    const w = { words, money: (n: number) => formatMoney(n, 'USD', 'en'), counted: (c: { one: string; other: string }, n: number) => counted(c, n, 'en') };
-    expect(priceLines(plan({}), 'month', w)).toEqual([
-      { name: 'Fixed fee', price: '$10 a month', notes: [] },
-      { name: 'Each place', price: '$5 a month', notes: ['The first is included', '$4 each above 11'] },
-      { name: 'Each person', price: '$2 a month', notes: [] },
+  it('counts the first one as held when staff charge for it, since the price shown has it in', () => {
+    const one = plan({ charges: [flat('seats', 0, 200)], limits: limits(null, null) });
+    expect(planPrice(one, 'month')).toMatchObject({ total: 1200 });
+    expect(planSize(one, 'month', w)).toMatchObject({ included: [{ text: '1 person who signs in' }, {}], more: [{ text: '$2 a month for each extra person' }] });
+  });
+  it('takes the price of one more from its own band, and names the bands after it', () => {
+    expect(planSize(plan({}), 'month', w).more).toEqual([{ text: '$2 a month for each extra person' }, { text: '$5 a month for each extra place', note: '$4 each above 11' }]);
+    const early = charge({ per: 'places', bands: [{ upTo: 1, prices: { month: 900 } }, { upTo: 0, prices: { month: 400 } }] });
+    expect(planSize(plan({ charges: [early] }), 'month', w).more).toEqual([{ text: '$4 a month for each extra place' }]);
+  });
+  it('lists every other charge by the name staff gave it', () => {
+    expect(planSize(plan({}), 'month', w).other).toEqual([
       { name: 'Set-up fee', price: '$30 once', notes: [] },
       { name: 'Leaving fee', price: '$90', notes: ['Only if you cancel in the first 6 months'] },
     ]);
-    expect(priceLines(plan({ charges: [] }), 'month', w)).toEqual([]);
   });
 });
