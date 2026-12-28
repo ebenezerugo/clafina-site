@@ -137,6 +137,43 @@ test.describe('with the Console’s price list', () => {
       }
     }
   });
+  for (const width of [1024, 1280, 1500, 1720, 1900, 1960]) test(`every arrow and dot moves the plans at ${width}`, async ({ page }) => {
+    await page.route('**/api/v1/reference/countries/*/prices', async (r) => {
+      const list = await (await r.fetch()).json();
+      const plans = Array.from({ length: 6 }, (_, i) => ({ ...list.plans[1], code: `made-up-${i + 1}`, name: `Made up ${i + 1}`, limits: { peoplePerPlace: i + 1, places: 0, signIns: 0 } }));
+      await r.fulfill({ json: { ...list, plans, table: [] } });
+    });
+    const track = page.locator('.pp-track'), back = page.locator('.pp-back'), on = page.locator('.pp-on'), dots = page.locator('.pp-dots button');
+    // Where the row rests once it has stopped moving.
+    const rest = () => track.evaluate((t) => new Promise<number>((ok) => {
+      let was = -1, same = 0;
+      const look = () => { same = t.scrollLeft === was ? same + 1 : 0; was = t.scrollLeft; if (same > 12) ok(was); else requestAnimationFrame(look); };
+      look();
+    }));
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/en/pricing/');
+    await expect(page.locator('.pp-card')).toHaveCount(6);
+    let x = await rest();
+    const room = await track.evaluate((t) => t.scrollWidth - t.clientWidth);
+    if (room <= 8) { await expect(dots).toHaveCount(0); return; }
+    for (const [arrow, way] of [[on, 1], [back, -1], [on, 1]] as const) {
+      for (let n = 0; await arrow.isVisible(); n++) {
+        expect(n, `${width}: the arrow ends`).toBeLessThan(6);
+        await arrow.click();
+        const now = await rest();
+        expect(way * (now - x), `${width}: click ${n + 1} moves`).toBeGreaterThan(8);
+        x = now;
+      }
+      expect(Math.abs(x - (way > 0 ? room : 0)), `${width}: reaches the end`).toBeLessThanOrEqual(2);
+    }
+    for (let i = 0; i < (await dots.count()); i++) {
+      await dots.nth(i).click();
+      const now = await rest();
+      expect(Math.abs(now - x), `${width}: dot ${i + 1} moves`).toBeGreaterThan(8);
+      await expect(dots.nth(i)).toHaveAttribute('aria-current', 'true');
+      x = now;
+    }
+  });
   test('compares what each plan allows and includes, in areas that open and close', async ({ page }) => {
     for (const path of ['/en/pricing/', '/en/pricing/compare/']) {
       await page.goto(path);
