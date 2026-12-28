@@ -31,6 +31,9 @@ describe('what a plan charges', () => {
   it('says who a starting price is for', () => {
     expect([sizedBy([place, person]), sizedBy([place]), sizedBy([person]), sizedBy([setUp])]).toEqual(['both', 'places', 'people', null]);
   });
+  it('does not say a price is for one when it includes more', () => {
+    expect([sizedBy([charge({ per: 'seats', included: 2 })]), sizedBy([charge({ per: 'places', included: 3 }), person])]).toEqual([null, 'people']);
+  });
   it('lists every charge by the name staff gave it', () => {
     const w = { words, money: (n: number) => formatMoney(n, 'USD', 'en'), counted: (c: { one: string; other: string }, n: number) => counted(c, n, 'en') };
     expect(priceLines(plan({}), 'month', w)).toEqual([

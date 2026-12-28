@@ -70,9 +70,12 @@ export function termCost(p: { fixed: FixedFee | null; charges: PlanCharge[] }, t
   return fee === undefined ? null : p.charges.filter((c) => c.when === 'term').reduce((sum, c) => sum + chargeCost(c, term, size), fee);
 }
 
-/** Which of places and people change what a term costs: the words beside a starting price say who it is for. */
+/**
+ * Which of places and people a starting price is only for one of: the words beside it say so ("for 1 place"). A charge
+ * that includes more than one says nothing here, since the price covers them all and the list below says how many.
+ */
 export function sizedBy(charges: PlanCharge[]): 'places' | 'people' | 'both' | null {
-  const by = (per: string) => charges.some((c) => c.when === 'term' && c.per === per);
+  const by = (per: string) => charges.some((c) => c.when === 'term' && c.per === per && c.included <= 1);
   return by('places') ? (by('seats') ? 'both' : 'places') : by('seats') ? 'people' : null;
 }
 
