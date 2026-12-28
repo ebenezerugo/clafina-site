@@ -129,9 +129,7 @@ function parseTable(v: unknown): PlanArea[] {
   });
 }
 
-const rank = (p: ListedPlan) => (p.default ? 0 : p.fixed ? 1 : 2);
-
-/** The Console's answer checked field by field: the list, or null when anything in it is not as published. */
+/** The Console's answer checked field by field: the list, or null when anything in it is not as published. The plans stand in the order it gives them. */
 export function parsePriceList(json: unknown): PriceList | null {
   if (!isObject(json) || !isText(json.country, 16) || !isText(json.currency) || !/^[A-Z]{3}$/.test(json.currency)) return null;
   if (!Array.isArray(json.plans) || typeof json.fallback !== 'boolean') return null;
@@ -145,7 +143,6 @@ export function parsePriceList(json: unknown): PriceList | null {
     if (fixed === undefined || !charges) return null;
     plans.push({ code: p.code, name: p.name, description: isText(p.description, 500) ? p.description : '', fixed, charges, ...parseConditions(p) });
   }
-  plans.sort((a, b) => rank(a) - rank(b));
   const version = typeof json.version === 'number' && Number.isSafeInteger(json.version) ? json.version : 0;
   return { country: json.country, currency: json.currency, plans, tax, table: parseTable(json.table), fallback: json.fallback, version };
 }

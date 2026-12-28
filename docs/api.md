@@ -24,8 +24,10 @@ business, and `charges[]`: any number of them, each with its own name, what it c
 (`table[]`: areas of rows, each saying what every plan includes: `no`, `any`, or `some` with an `amount`, how often it starts
 again and what more costs). A list from before there was a `table` shows the limits and its `controls[]`. No plan is named
 in the site's code or words, and there may be any number of them. A row or area shows under its translated name
-(`rows` and `areas` in `pricing.json`, by the Console's key), else under the Console's own. The plan marked `default` is
-shown first and is free with no price; another with `fixed: null` goes to Talk to sales. A card's amount is
+(`rows` and `areas` in `pricing.json`, by the Console's key), else under the Console's own. The plans stand in
+the order the list gives them, which staff set in the Console. The plan marked `default` is free with no price; another with
+`fixed: null` goes to Talk to sales. The size picker suggests the smallest plan that holds the business, priced or not, or one
+with more room when that costs less. A card's amount is
 for the smallest business (1 place, 1 person) and lists every charge under it; the size picker works out the visitor's own
 (`src/lib/plan-charges.ts`). A list from before there were charges sends its one price as `perPlace`, read as `fixed`. **The visitor never chooses a
 country**: `src/lib/visitor-country.ts` asks `/api/where` once per page and the browser reads that country's list, so a change in
