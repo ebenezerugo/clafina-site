@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import type { Locale } from '@/config/locales';
 import { isPlanCode } from '@/config/plans';
 import { campaignFrom } from '@/lib/campaign';
-import { signupUrl } from '@/lib/links';
+import { signupUrl, sizeFrom } from '@/lib/links';
 import { isTerm } from '@/lib/prices';
 
 /**
@@ -21,6 +21,7 @@ export function StartRedirect({ locale, packs }: { locale: Locale; packs: string
       locale,
       plan: isPlanCode(plan) ? plan : undefined,
       term: isTerm(term) ? term : undefined,
+      size: sizeFrom(q),
       pack: pack && packs.includes(pack) ? pack : undefined,
       campaign: campaignFrom(window.location.search),
     }));

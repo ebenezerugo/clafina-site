@@ -7,7 +7,7 @@
   "pages": [
     {
       "page": "/billing",
-      "purpose": "Seu plano no Clafina, quanto este mês custa até agora e deve custar até o fim, o que você deve, o que você usou do que está incluído, seus créditos do Assistente e as suas faturas.",
+      "purpose": "Seu plano no Clafina, quanto este mês custa até agora e deve custar até o fim, o que você deve, o que você usou do que está incluído, e as suas faturas.",
       "covers": [
         "billing/invoices/:id",
         "billing/return",
@@ -38,30 +38,6 @@
         {
           "word": "Reembolso falhou",
           "meaning": "Um reembolso que o Clafina iniciou em uma fatura e que o provedor de pagamento não conseguiu fazer. A equipe do Clafina tenta de novo; você não precisa fazer nada."
-        },
-        {
-          "word": "Créditos do Assistente",
-          "meaning": "A única unidade em que o uso do Assistente é contado, seja qual for o trabalho: uma pergunta, a leitura de um documento ou uma nota de voz. Todo plano inclui alguns por mês, e o Assistente está em todos os planos."
-        },
-        {
-          "word": "Franquia",
-          "meaning": "Os créditos que o seu plano inclui a cada mês do calendário. O que não é usado não passa para o mês seguinte."
-        },
-        {
-          "word": "Pacote",
-          "meaning": "Um número de créditos comprado uma vez, pelo preço mostrado para o seu país, com impostos. Os créditos comprados nunca expiram e são usados depois da franquia do mês."
-        },
-        {
-          "word": "Saldo",
-          "meaning": "Os créditos comprados que ainda não foram usados."
-        },
-        {
-          "word": "Limite de gastos",
-          "meaning": "Em um plano pago, o máximo que o proprietário permite que os créditos extras custem em um mês, além da franquia e do saldo. Começa em 0, então nada além do seu plano é cobrado até o proprietário aumentá-lo."
-        },
-        {
-          "word": "Franquia esgotada",
-          "meaning": "A resposta do Assistente quando os créditos deste mês acabaram: a resposta em andamento termina, e a próxima espera até você comprar créditos, o proprietário aumentar o limite de gastos ou o mês acabar."
         }
       ],
       "numbers": [
@@ -72,14 +48,6 @@
         {
           "name": "Projeção",
           "how": "Os contadores crescem com os dias, no ritmo deles, os níveis como as pessoas que podem entrar continuam como estão, e o IVA é somado de novo."
-        },
-        {
-          "name": "Créditos do Assistente neste mês",
-          "how": "Os créditos usados desde o dia 1 do mês (UTC) em comparação com a franquia, em uma só barra. Quando os números do Assistente não podem ser lidos agora, os números aparecem sem a barra."
-        },
-        {
-          "name": "Restante neste mês",
-          "how": "A franquia, o saldo e o que o limite de gastos permite, menos o que foi usado neste mês."
         }
       ],
       "questions": [
@@ -392,110 +360,25 @@
           ]
         },
         {
-          "key": "billing-assistant-credits",
-          "question": "Ver quanto do Assistente você usou",
-          "answer": "Abra Cobrança e vá a Créditos do Assistente: os créditos deste mês em comparação com a franquia, o seu saldo e, em um plano pago, o limite de gastos. O app do celular também mostra esses números, só para leitura; comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
+          "key": "billing-assistant-included",
+          "question": "O Assistente no seu plano",
+          "answer": "O Assistente vem com todos os planos pagos. Não há nada para comprar nem recarregar. O plano grátis não o inclui: um proprietário passa para um plano pago com Mudar de plano em Cobrança.",
           "words": [
-            "créditos do assistente",
-            "créditos de IA",
-            "uso do assistente",
-            "franquia",
-            "limite do assistente",
-            "créditos restantes",
-            "saldo"
-          ],
-          "steps": [
-            {
-              "lead": "Abra Cobrança",
-              "rest": "e vá a Créditos do Assistente, ou clique em Comprar créditos na mensagem Franquia esgotada do Assistente."
-            },
-            {
-              "lead": "Leia a barra:",
-              "rest": "os créditos deste mês em comparação com a franquia. Pausado aparece quando a próxima pergunta seria recusada."
-            },
-            {
-              "lead": "Leia Saldo e Restante neste mês:",
-              "rest": "os créditos comprados que ainda não foram usados e o que sobra neste mês."
-            }
-          ]
-        },
-        {
-          "key": "billing-buy-credits",
-          "question": "Comprar créditos do Assistente",
-          "answer": "Em Cobrança, em Créditos do Assistente, clique em Comprar créditos, escolha um pacote, leia o total com impostos e clique em Comprar. O proprietário e as pessoas que cuidam da cobrança podem comprar. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
-          "words": [
-            "comprar créditos",
-            "pacote de créditos",
-            "recarregar",
-            "mais assistente",
-            "assistente pausado",
-            "franquia esgotada"
-          ],
-          "steps": [
-            {
-              "lead": "Clique em Comprar créditos",
-              "rest": "em Créditos do Assistente, em Cobrança."
-            },
-            {
-              "lead": "Escolha um pacote",
-              "rest": "e leia o preço com impostos. Se o total mudou desde que você olhou, o novo total aparece; clique em Comprar de novo para aceitá-lo."
-            },
-            {
-              "lead": "Clique em Comprar.",
-              "rest": "Com um cartão salvo, os créditos são adicionados na hora. Caso contrário, a página de pagamento abre em uma nova aba; pague lá e você volta a Cobrança, que mostra o novo saldo."
-            }
-          ]
-        },
-        {
-          "key": "billing-credits-limit",
-          "question": "Definir o limite de gastos do Assistente",
-          "answer": "Só o proprietário define, em um plano pago, e sempre confirma que é ele com uma segunda etapa. Em Cobrança, em Créditos do Assistente, clique em Alterar ao lado de Limite de gastos. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
-          "words": [
-            "limite de gastos",
-            "aumentar o limite",
-            "limite do assistente",
-            "créditos extras",
-            "excedente",
-            "teto"
-          ],
-          "steps": [
-            {
-              "lead": "Clique em Alterar",
-              "rest": "ao lado de Limite de gastos em Créditos do Assistente."
-            },
-            {
-              "lead": "Digite o máximo que os créditos extras podem custar em um mês,",
-              "rest": "de 0 até o máximo que o seu plano permite. 0 para o Assistente na franquia e no seu saldo."
-            },
-            {
-              "lead": "Clique em Salvar e confirme que é você",
-              "rest": "com a sua segunda etapa. O novo limite aparece, e o Assistente continua até ele."
-            }
-          ]
-        },
-        {
-          "key": "billing-credits-notices",
-          "question": "Por que avisaram que 80% ou 100% da franquia do Assistente foi usada",
-          "answer": "O proprietário e as pessoas que cuidam da cobrança são avisados no app e por e-mail quando 80% e 100% da franquia do mês são usados, e quando o limite de gastos é atingido, uma vez cada por mês. O aviso abre Créditos do Assistente em Cobrança. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
-          "words": [
-            "80%",
-            "100%",
-            "aviso de franquia",
-            "aviso do assistente",
-            "e-mail de créditos",
-            "limite atingido"
+            "assistente",
+            "ia",
+            "o assistente está incluído",
+            "preço do assistente"
           ]
         },
         {
           "key": "billing-on-the-web",
           "question": "Onde pagar e mudar o seu plano",
-          "answer": "As mudanças de plano, o pagamento, Pagar agora, a confirmação do seu cartão, a compra de créditos do Assistente e o limite de gastos são feitos no Clafina, na web. O app do celular mostra o seu plano, a franquia do Assistente e quanto você usou, a data de renovação e o status, só para leitura.",
+          "answer": "As mudanças de plano, o pagamento, Pagar agora e a confirmação do seu cartão são feitos no Clafina, na web. O app do celular mostra o seu plano, a data de renovação e o status, só para leitura.",
           "words": [
             "pagar pelo celular",
             "mudar o plano pelo celular",
             "cobrança no app",
-            "só na web",
-            "comprar créditos pelo celular"
+            "só na web"
           ]
         }
       ],
@@ -757,32 +640,23 @@
         },
         {
           "key": "billing-allowance-used",
-          "symptom": "O Assistente diz Franquia esgotada: compre créditos ou aumente o seu limite",
-          "cause": "Os créditos do Assistente deste mês acabaram: a franquia, os créditos comprados e, em um plano pago, o que o limite de gastos permite. A resposta em andamento terminou; a próxima espera. Trata-se da franquia, nunca do plano. Comprar créditos e definir o limite de gastos é feito no Clafina, na web.",
+          "symptom": "O Assistente não responde e diz que vem com todos os planos pagos, ou que parou este mês",
+          "cause": "O plano grátis não inclui o Assistente. Em um plano pago não há uma quantidade que acabe; um limite mensal muito alto protege a sua empresa de uma falha ou de mau uso.",
           "steps": [
             {
-              "lead": "Clique em Comprar créditos",
-              "rest": "na mensagem, ou abra Cobrança e vá a Créditos do Assistente.",
-              "see": "Créditos do Assistente mostra Pausado e os números do mês."
+              "lead": "Se ele diz que vem com todos os planos pagos,",
+              "rest": "um proprietário toca em Mudar de plano em Cobrança e escolhe um plano pago.",
+              "see": "O Assistente responde assim que o plano começa."
             },
             {
-              "lead": "Compre um pacote",
-              "rest": "ou, como proprietário em um plano pago, aumente o limite de gastos.",
-              "see": "Pausado some, e o Assistente volta a responder."
-            },
-            {
-              "lead": "Se você não pode abrir Cobrança,",
-              "rest": "peça ao proprietário ou à pessoa que cuida da cobrança.",
-              "see": "O Assistente volta a responder quando eles tiverem feito isso."
+              "lead": "Se ele diz que parou este mês,",
+              "rest": "fale com o Clafina pela Ajuda.",
+              "see": "O Clafina descobre o motivo e o liga de novo."
             }
           ],
           "words": [
-            "franquia esgotada",
-            "assistente parou",
-            "assistente pausado",
-            "comprar créditos",
-            "aumente o seu limite",
-            "assistente não responde"
+            "assistente parado",
+            "o assistente não responde"
           ]
         }
       ]

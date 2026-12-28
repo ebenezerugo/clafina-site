@@ -71,6 +71,13 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('fits')).toHaveText('Solo fits you. It costs nothing.');
     await expect(page.getByTestId('plan-solo')).toContainText('Fits your business');
   });
+  test('takes the people and places the visitor set into sign-up, and none before they set any', async ({ page }) => {
+    await page.goto('/en/pricing/');
+    const button = page.getByTestId('cta-team-10');
+    await expect(button).toHaveAttribute('href', /plan=team-10&term=month&lang=en/);
+    await page.getByRole('button', { name: 'One person more' }).click();
+    await expect(button).toHaveAttribute('href', /plan=team-10&term=month&people=19&places=3&lang=en/);
+  });
   test('the size box draws the eye until it is used, and never for a visitor who asked for less motion', async ({ page }) => {
     const box = page.locator('.pp-size');
     const moving = (l: typeof box) => l.evaluate((e) => getComputedStyle(e).animationName);
