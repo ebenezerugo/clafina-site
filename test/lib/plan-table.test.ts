@@ -85,11 +85,30 @@ it('is the same on every plan only when all have it on the same terms', () => {
   expect(same(row('books', 'Books', no, no))).toBe(false);
 });
 
-it('finds the first plan that holds a business, whatever the number of plans', () => {
-  const { plans } = listOf([]);
-  expect(fittingPlan(plans, 1, 2)).toBe(0);
-  expect(fittingPlan(plans, 3, 30)).toBe(1);
-  expect(fittingPlan(plans, 3, 31)).toBe(-1);
-  expect(fittingPlan(plans, 1, 11)).toBe(-1);
-  expect(fittingPlan([], 1, 1)).toBe(-1);
+describe('the plan suggested to a business', () => {
+  const listed = (...plans: object[]) => parsePriceList({ ...base, plans })!.plans;
+  const none = { fixed: null };
+  // The list as it stood on 28 December: the default plan first, and the only one with a price.
+  const waiting = listed(plan('standard', { peoplePerPlace: 10, places: 30 }, { default: true }), plan('basic', { peoplePerPlace: 5, places: 3 }, none),
+    plan('enterprise', { peoplePerPlace: 0, places: 0 }, none), plan('professional', { peoplePerPlace: 25, places: 60 }, none), plan('one', { peoplePerPlace: 1, places: 1 }, none));
+  const suggested = (plans: typeof waiting, places: number, people: number) => plans[fittingPlan(plans, places, people)]?.code;
+  it('is the smallest that holds it, wherever it stands and with or without a price', () => {
+    expect([[1, 1], [1, 2], [3, 15], [3, 18], [30, 300], [31, 31], [61, 1]].map(([p, n]) => suggested(waiting, p!, n!)))
+      .toEqual(['one', 'basic', 'basic', 'standard', 'standard', 'professional', 'enterprise']);
+  });
+  it('is one with more room when that costs less', () => {
+    const plans = listed(plan('small', { peoplePerPlace: 1, places: 1 }, { fixed: { month: 500 } }), plan('large', { peoplePerPlace: 9, places: 9 }, { fixed: { month: 300 } }));
+    expect(suggested(plans, 1, 1)).toBe('large');
+  });
+  it('is none when no plan holds it', () => {
+    const { plans } = listOf([]);
+    expect(fittingPlan(plans, 1, 2)).toBe(0);
+    expect(fittingPlan(plans, 3, 30)).toBe(1);
+    expect(fittingPlan(plans, 3, 31)).toBe(-1);
+    expect(fittingPlan([], 1, 1)).toBe(-1);
+  });
+  it('leaves the plans in the order the Console gives them', () => {
+    expect(waiting.map((p) => p.code)).toEqual(['standard', 'basic', 'enterprise', 'professional', 'one']);
+    expect(listed(plan('one', {}, none), plan('standard', {}, { default: true })).map((p) => p.code)).toEqual(['one', 'standard']);
+  });
 });

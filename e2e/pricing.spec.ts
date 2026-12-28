@@ -73,6 +73,19 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('fits')).toHaveText('Solo fits you. It costs nothing.');
     await expect(page.getByTestId('plan-solo')).toContainText('Fits your business');
   });
+  test('suggests the smallest plan that holds the business, before its price is set and wherever it is listed', async ({ page }) => {
+    await page.route('**/api/v1/reference/countries/*/prices', async (r) => {
+      const list = await (await r.fetch()).json();
+      const one = { ...list.plans[1], code: 'made-up-one', name: 'Made up one', fixed: null, charges: [], limits: { peoplePerPlace: 1, places: 1, signIns: 0 } };
+      await r.fulfill({ json: { ...list, plans: [...list.plans.slice(1), one], table: [] } });
+    });
+    await page.goto('/en/pricing/');
+    await expect(page.locator('.pp-card h3')).toHaveText(['Team of ten', 'Group', 'Made up one']);
+    for (const less of ['One place fewer', 'One place fewer']) await page.getByRole('button', { name: less }).click();
+    await page.getByRole('spinbutton', { name: 'People who sign in, in total' }).fill('1');
+    await expect(page.getByTestId('fits')).toHaveText('Made up one fits you. We agree the price with you.');
+    await expect(page.getByTestId('plan-made-up-one')).toContainText('Fits your business');
+  });
   test('stands the plans in the middle, and slides when there are more than fit', async ({ page }) => {
     let many = 1;
     await page.route('**/api/v1/reference/countries/*/prices', async (r) => {

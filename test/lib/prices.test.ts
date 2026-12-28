@@ -108,18 +108,18 @@ describe('the plans as the Console set them up', () => {
       { code: 'solo', name: 'Solo', description: 'To begin', fixed: null, default: true, controls: [] },
     ],
   });
-  it('puts the default plan first and those with no price here last, whatever they are called', () => {
-    expect(custom.plans.map((p) => p.code)).toEqual(['solo', 'team-10', 'group']);
+  it('keeps the order the Console gives, whichever is the default or has a price', () => {
+    expect(custom.plans.map((p) => p.code)).toEqual(['group', 'team-10', 'solo']);
   });
   it('reads the trial, limits (0 is none) and included controls', () => {
     expect(custom.plans[1]!).toMatchObject({ trialDays: 14, limits: { peoplePerPlace: 10, places: null, signIns: 2 }, controls: ['approvals', 'sso'] });
-    expect(custom.plans[0]!.controls).toEqual([]);
+    expect(custom.plans[2]!.controls).toEqual([]);
   });
   it('reads a list from before plans carried conditions as limiting nothing', () => {
     expect(plan('growth')).toMatchObject({ default: false, trialDays: 0, limits: { peoplePerPlace: null, places: null, signIns: null }, controls: ['approvals', 'api', 'sso', 'multi-company'] });
   });
   it('is free on the default plan, through sales on another with no price', () => {
-    expect(custom.plans.map((p) => planPrice(p, 'month').kind)).toEqual(['free', 'priced', 'sales']);
+    expect(custom.plans.map((p) => planPrice(p, 'month').kind)).toEqual(['sales', 'priced', 'free']);
   });
 });
 

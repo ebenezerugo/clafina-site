@@ -3,7 +3,7 @@
  * of each, are the Console's (`table` in its price list); this only puts them into the page's words.
  */
 import type { PricingContent } from '../content/pricing';
-import { formatMoney, type ListedPlan, type PlanArea, type PlanBox, type PlanRow, type PriceList } from './prices';
+import { formatMoney, planPrice, type ListedPlan, type PlanArea, type PlanBox, type PlanRow, type PriceList } from './prices';
 
 export type TableWords = Pick<PricingContent, 'compare' | 'areas' | 'rows' | 'units'>;
 /** How the page writes: its words, its language, and the list's currency. */
@@ -84,6 +84,20 @@ export function cardText(table: PlanArea[], plan: ListedPlan, before: ListedPlan
   return { head: lines.length ? 'adds' : 'moreRoom', lines };
 }
 
-/** The first plan that holds a business of so many places and so many people in all (its places share their room), or -1 when none does. */
-export const fittingPlan = (plans: ListedPlan[], places: number, people: number): number =>
-  plans.findIndex(({ limits: l }) => (l.places === null || l.places >= places) && (l.peoplePerPlace === null || l.peoplePerPlace * places >= people));
+/** The most people a plan has room for, and the most places. */
+const room = ({ limits: l }: ListedPlan) => ({ people: l.places === null || l.peoplePerPlace === null ? Infinity : l.places * l.peoplePerPlace, places: l.places ?? Infinity });
+const roomier = (a: ListedPlan, b: ListedPlan) => { const x = room(a), y = room(b); return x.people === y.people ? x.places > y.places : x.people > y.people; };
+
+/**
+ * The plan to suggest to a business of so many places and so many people in all (its places share their room), or -1 when
+ * none holds it: the smallest that does, wherever it stands in the list and whether or not it shows a price. When a priced
+ * plan with more room costs such a business less a month, it is that one.
+ */
+export function fittingPlan(plans: ListedPlan[], places: number, people: number): number {
+  const holds = plans.filter(({ limits: l }) => (l.places === null || l.places >= places) && (l.peoplePerPlace === null || l.peoplePerPlace * places >= people));
+  const smallest = holds.reduce<ListedPlan | undefined>((best, p) => (best && !roomier(best, p) ? best : p), undefined);
+  if (!smallest) return -1;
+  const cost = (p: ListedPlan) => { const price = planPrice(p, 'month', { places, people }); return price.kind === 'priced' ? price.perMonth : price.kind === 'free' ? 0 : Infinity; };
+  const best = holds.reduce((a, p) => (cost(p) < cost(a) || (cost(p) === cost(a) && roomier(a, p)) ? p : a), smallest);
+  return plans.indexOf(cost(smallest) === Infinity ? smallest : best);
+}
