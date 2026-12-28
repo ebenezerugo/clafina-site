@@ -52,6 +52,9 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   const [chosenTerm, setTerm] = useState<Term>('month');
   const [places, setPlaces] = useState(3);
   const [people, setPeople] = useState(18);
+  // The box asks to be used until it is: then its glow stops, and each new answer moves instead.
+  const [used, setUsed] = useState(false);
+  const use = () => setUsed(true);
 
   const plans = list?.plans ?? [];
   const offered = termsOffered(list);
@@ -118,11 +121,11 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
             <p className="band-muted">{c.hero.lede}</p>
           </div>
           {plans.length > 0 && (
-            <div className="pp-size">
+            <div className={`pp-size ${used ? 'pp-used' : ''}`} onPointerDown={use} onFocus={use}>
               <h2>{c.fit.title}</h2>
               <Stepper label={c.fit.places} value={places} most={MOST_PLACES} fewer={c.fit.fewerPlaces} more={c.fit.morePlaces} onChange={setPlaces} />
               <Stepper label={c.fit.people} value={people} most={MOST_PEOPLE} fewer={c.fit.fewerPeople} more={c.fit.morePeople} onChange={setPeople} />
-              <p aria-live="polite" data-testid="fits">{answer()}</p>
+              <p aria-live="polite" data-testid="fits"><span key={`${places}-${people}`} className="pp-answer">{answer()}</span></p>
             </div>
           )}
         </div>

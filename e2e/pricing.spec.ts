@@ -71,6 +71,19 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('fits')).toHaveText('Solo fits you. It costs nothing.');
     await expect(page.getByTestId('plan-solo')).toContainText('Fits your business');
   });
+  test('the size box draws the eye until it is used, and never for a visitor who asked for less motion', async ({ page }) => {
+    const box = page.locator('.pp-size');
+    const moving = (l: typeof box) => l.evaluate((e) => getComputedStyle(e).animationName);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/en/pricing/');
+    expect(await moving(box)).toBe('pp-glow');
+    await page.getByRole('button', { name: 'One person more' }).click();
+    expect(await moving(box)).toBe('none');
+    expect(await moving(page.locator('.pp-answer'))).toBe('pp-pop');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    expect(await moving(box)).toBe('none');
+  });
   test('the buttons change the number shown, also after one was filled in without leaving the field', async ({ page }) => {
     await page.goto('/en/pricing/');
     const field = page.getByRole('spinbutton', { name: 'People who sign in, in total' });
