@@ -36,7 +36,7 @@ export type Every = 'day' | 'week' | 'month' | 'quarter' | 'year';
 export interface PlanBox {
   included: 'no' | 'any' | 'some'; amount?: number; every?: Every;
   /** Past the amount: a reminder, a charge (`price`, for each `per` more), or adding more waits. */
-  then?: 'remind' | 'charge' | 'stop'; price?: { minor: number; per: number };
+  then?: 'remind' | 'charge' | 'stop'; price?: { minor: number; per: number; /** The term it pays for, where it is a plan's own charge: worked out here, never sent. */ term?: Term };
 }
 /** One row of the comparison. `unit` is the word for many of what it counts; `held` is a thing a business has at once. */
 export interface PlanRow { key: string; name: string; kind: 'limit' | 'feature' | 'credits'; unit?: string; held: boolean; plans: Record<string, PlanBox>; /** Counted for the whole business, not for each place: worked out here, never sent. */ total?: boolean }

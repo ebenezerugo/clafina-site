@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import type { Locale } from '@/config/locales';
 import { signupUrl } from '@/lib/links';
 import { areaName, boxOf, boxText, counted, rowName, sameOnAll, tableOf, type TableWords, type Writing } from '@/lib/plan-table';
-import type { PriceList } from '@/lib/prices';
+import type { PriceList, Term } from '@/lib/prices';
 import { usePriceList, type PriceSource } from './usePriceList';
 import './pricing.css';
 
@@ -14,9 +14,9 @@ const Tick = () => <svg aria-hidden="true" viewBox="0 0 24 24" className="pp-tic
 
 /**
  * Every plan side by side, in areas that open and close: which rows there are and what each plan has of them are the
- * Console's. On a narrow page one plan shows at a time and the visitor picks which. `mark` is the plan that fits.
+ * Console's, and what more people and places cost is for `term`. On a narrow page one plan shows at a time and the visitor picks which. `mark` is the plan that fits.
  */
-export function PlanTable({ list, words, lang, mark }: { list: PriceList; words: TableWords; lang: string; mark: number }) {
+export function PlanTable({ list, term, words, lang, mark }: { list: PriceList; term?: Term; words: TableWords; lang: string; mark: number }) {
   const id = useId();
   const [picked, setPicked] = useState<string | null>(null);
   const { plans } = list;
@@ -30,7 +30,7 @@ export function PlanTable({ list, words, lang, mark }: { list: PriceList; words:
   const table = (
     <div className="pp-table" style={{ '--n': plans.length, '--first': `${Math.round(140 / (1.4 + plans.length))}%` } as React.CSSProperties}>
       <table aria-hidden="true" className="pp-heads">{columns}<thead><tr><td />{heads}</tr></thead></table>
-      {tableOf(list).map((area, k) => {
+      {tableOf(list, term).map((area, k) => {
         const name = areaName(area, w);
         const limits = area.rows.every((r) => r.kind === 'limit');
         return (

@@ -114,9 +114,9 @@ describe('the plan suggested to a business', () => {
 });
 
 describe('people and places as totals, once a plan sells more of them', () => {
-  const each = (per: string, included: number, month: number) => ({ code: per, name: per, per, when: 'term', included, bands: [{ upTo: 0, prices: { month } }] });
+  const each = (per: string, included: number, month: number) => ({ code: per, name: per, per, when: 'term', included, bands: [{ upTo: 0, prices: { month, year: month * 10 } }] });
   const open = { peoplePerPlace: 0, places: 0 };
-  const sells = (code: string, month: number, people: [number, number], places: [number, number]) => plan(code, open, { fixed: { month }, charges: [each('seats', ...people), each('places', ...places)] });
+  const sells = (code: string, month: number, people: [number, number], places: [number, number]) => plan(code, open, { fixed: { month, year: month * 10 }, charges: [each('seats', ...people), each('places', ...places)] });
   const table = [{ key: 'size', name: 'Business size', rows: [
     { key: 'people', name: 'People in each place', kind: 'limit', held: false, plans: { free: some(1), small: any, middle: any, large: any, agreed: any } },
     { key: 'places', name: 'Places', kind: 'limit', held: false, plans: { free: some(1), small: any, middle: any, large: any, agreed: any } },
@@ -129,8 +129,12 @@ describe('people and places as totals, once a plan sells more of them', () => {
     const [people, places] = tableOf(list)[0]!.rows;
     const says = (r: PlanRow, code: string) => boxText(r, r.plans[code]!, en);
     expect([rowName(people!, en), rowName(people!, fr)]).toEqual(['People', fr.words.areas.people]);
-    expect(['free', 'small', 'large', 'agreed'].map((c) => says(people!, c))).toEqual([{ text: '1' }, { text: '2', more: 'then $8 each' }, { text: '25', more: 'then $20 each' }, { text: 'No limit' }]);
-    expect(['free', 'middle'].map((c) => says(places!, c))).toEqual([{ text: '1' }, { text: '3', more: 'then $50 each' }]);
+    expect(['free', 'small', 'large', 'agreed'].map((c) => says(people!, c))).toEqual([{ text: '1' }, { text: '2', more: 'then $8 a month each' }, { text: '25', more: 'then $20 a month each' }, { text: 'No limit' }]);
+    expect(['free', 'middle'].map((c) => says(places!, c))).toEqual([{ text: '1' }, { text: '3', more: 'then $50 a month each' }]);
+  });
+  it('gives the extra price for the chosen term, and a month where the plan is not sold for it', () => {
+    const more = (term: 'quarter' | 'year') => { const r = tableOf(list, term)[0]!.rows[0]!; return boxText(r, r.plans.small!, en).more; };
+    expect([more('year'), more('quarter')]).toEqual(['then $80 a year each', 'then $8 a month each']);
   });
   it('suggests the plan whose people or places the business already fills, not the cheapest that takes a crowd', () => {
     expect([[1, 1], [1, 4], [2, 1], [1, 12], [3, 5], [1, 40], [10, 12]].map(([p, n]) => list.plans[fittingPlan(list.plans, p!, n!)]?.code))

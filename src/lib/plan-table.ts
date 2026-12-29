@@ -3,9 +3,9 @@
  * of each, are the Console's (`table` in its price list); this only puts them into the page's words.
  */
 import type { PricingContent } from '../content/pricing';
-import { formatMoney, planPrice, type ListedPlan, type PlanArea, type PlanBox, type PlanRow, type PriceList } from './prices';
+import { formatMoney, offersTerm, planPrice, type ListedPlan, type PlanArea, type PlanBox, type PlanRow, type PriceList, type Term } from './prices';
 
-export type TableWords = Pick<PricingContent, 'compare' | 'areas' | 'rows' | 'units'>;
+export type TableWords = Pick<PricingContent, 'compare' | 'areas' | 'rows' | 'units' | 'charges'>;
 /** How the page writes: its words, its language, and the list's currency. */
 export interface Writing { words: TableWords; lang: string; currency: string }
 
@@ -19,29 +19,30 @@ const extra = (p: ListedPlan, per: 'seats' | 'places') => p.charges.find((c) => 
 /** How many of it the price covers before more is paid for: every business has one of each. */
 const covered = (c: { included: number }) => Math.max(1, c.included);
 
-/** A box for a plan that sells more: how many are included, then what each extra one costs a month. */
-function soldBox(p: ListedPlan, per: 'seats' | 'places'): PlanBox | undefined {
+/** A box for a plan that sells more: how many are included, then what each extra one costs for the term, or a month when the plan is not sold for it. */
+function soldBox(p: ListedPlan, per: 'seats' | 'places', chosen: Term): PlanBox | undefined {
   const c = extra(p, per);
   if (!c) return undefined;
-  const minor = c.bands[0]?.prices.month;
-  return { included: 'some', amount: covered(c), ...(minor ? { then: 'charge' as const, price: { minor, per: 1 } } : {}) };
+  const term: Term = offersTerm(p, chosen) ? chosen : 'month';
+  const minor = c.bands[0]?.prices[term];
+  return { included: 'some', amount: covered(c), ...(minor ? { then: 'charge' as const, price: { minor, per: 1, term } } : {}) };
 }
 
 /**
  * The rows for people and places as totals for the whole business, once any plan sells more of either: how many each plan
  * includes and what an extra one costs. A person counts once however many places they work in.
  */
-function totals(row: PlanRow, plans: ListedPlan[]): PlanRow {
+function totals(row: PlanRow, plans: ListedPlan[], term: Term): PlanRow {
   if (row.key === 'people' && plans.some((p) => extra(p, 'seats')))
-    return { ...row, total: true, plans: Object.fromEntries(plans.map((p) => { const most = room(p).people; return [p.code, soldBox(p, 'seats') ?? limitBox(most === Infinity ? null : most)]; })) };
+    return { ...row, total: true, plans: Object.fromEntries(plans.map((p) => { const most = room(p).people; return [p.code, soldBox(p, 'seats', term) ?? limitBox(most === Infinity ? null : most)]; })) };
   if (row.key === 'places' && plans.some((p) => extra(p, 'places')))
-    return { ...row, plans: Object.fromEntries(plans.map((p) => [p.code, soldBox(p, 'places') ?? boxOf(row, p.code)])) };
+    return { ...row, plans: Object.fromEntries(plans.map((p) => [p.code, soldBox(p, 'places', term) ?? boxOf(row, p.code)])) };
   return row;
 }
 
-/** The table of a list. One published before lists carried a table says only what its plans do: their limits and controls. */
-export function tableOf(list: PriceList): PlanArea[] {
-  return areasOf(list).map((a) => ({ ...a, rows: a.rows.map((r) => (r.kind === 'limit' ? totals(r, list.plans) : r)) }));
+/** The table of a list, with what more people and places cost for a term. One published before lists carried a table says only what its plans do: their limits and controls. */
+export function tableOf(list: PriceList, term: Term = 'month'): PlanArea[] {
+  return areasOf(list).map((a) => ({ ...a, rows: a.rows.map((r) => (r.kind === 'limit' ? totals(r, list.plans, term) : r)) }));
 }
 
 function areasOf(list: PriceList): PlanArea[] {
@@ -80,8 +81,9 @@ export function boxText(row: PlanRow, box: PlanBox, w: Writing): BoxText {
   const n = withUnit(row, box.amount, w);
   const text = row.kind === 'limit' ? n : box.every ? c.every[box.every].replace('{n}', n) : c.upTo.replace('{n}', n);
   if (box.then !== 'charge' || !box.price) return { text };
-  const { minor, per } = box.price;
-  const amount = formatMoney(minor, w.currency, w.lang);
+  const { minor, per, term } = box.price;
+  const money = formatMoney(minor, w.currency, w.lang);
+  const amount = term ? w.words.charges.each[term].replace('{amount}', money) : money;
   return { text, more: per === 1 ? c.extraEach.replace('{amount}', amount) : c.extraPer.replace('{amount}', amount).replace('{n}', count(per, w.lang)) };
 }
 
