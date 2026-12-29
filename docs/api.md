@@ -27,7 +27,7 @@ in the site's code or words, and there may be any number of them. A row or area 
 (`rows` and `areas` in `pricing.json`, by the Console's key), else under the Console's own. The plans stand in
 the order the list gives them, which staff set in the Console. The plan marked `default` is free with no price; another with
 `fixed: null` goes to Talk to sales. The size picker suggests the smallest plan that holds the business, priced or not, or one
-with more room when that costs less. A card's amount is
+with more room when that costs less. Where plans sell extra people or places, it suggests the largest plan whose included people or places the business already fills, and the comparison shows those as totals with the price of each extra. A card's amount is
 for the smallest business (1 place, 1 person) and lists every charge under it; the size picker works out the visitor's own
 (`src/lib/plan-charges.ts`). A list from before there were charges sends its one price as `perPlace`, read as `fixed`. `full`, on the fee or a charge's price, is what it was before a discount: shown crossed out, never charged, and left out when it is not above the price. **The visitor never chooses a
 country**: `src/lib/visitor-country.ts` asks `/api/where` once per page and the browser reads that country's list, so a change in
