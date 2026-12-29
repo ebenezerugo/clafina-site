@@ -165,7 +165,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
           )}
           <section aria-labelledby="compare-title" className="pp-compare mx-auto max-w-7xl px-4 sm:px-6">
             <h2 id="compare-title">{c.compare.title}</h2>
-            <PlanTable list={list} words={c} lang={lang} mark={Math.max(0, fits)} />
+            <PlanTable list={list} term={term} words={c} lang={lang} mark={Math.max(0, fits)} />
           </section>
         </>
       )}
