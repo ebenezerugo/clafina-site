@@ -134,7 +134,7 @@ export function fittingPlan(plans: ListedPlan[], places: number, people: number)
   const includes = (p: ListedPlan) => { const s = extra(p, 'seats'), l = extra(p, 'places'); return { people: s ? covered(s) : 0, places: l ? covered(l) : 0 }; };
   const filled = holds.filter((p) => { const i = includes(p); return (i.people > 1 && people >= i.people) || (i.places > 1 && places >= i.places); });
   if (filled.length) return plans.indexOf(filled.reduce((a, p) => { const x = includes(a), y = includes(p); return y.people > x.people || (y.people === x.people && y.places > x.places) ? p : a; }));
-  const cost = (p: ListedPlan) => { const price = planPrice(p, 'month', { places, people }); return price.kind === 'priced' ? price.perMonth : price.kind === 'free' ? 0 : Infinity; };
+  const cost = (p: ListedPlan) => { const price = planPrice(p, 'month', { places, people }); return price.kind === 'priced' ? price.total : price.kind === 'free' ? 0 : Infinity; };
   const best = holds.reduce((a, p) => (cost(p) < cost(a) || (cost(p) === cost(a) && roomier(a, p)) ? p : a), smallest);
   return plans.indexOf(cost(smallest) === Infinity ? smallest : best);
 }

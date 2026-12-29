@@ -51,8 +51,11 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('cta-team-10')).toHaveText('Try free for 14 days');
     await expect(page.getByTestId('cta-team-10')).toHaveAttribute('href', /plan=team-10&term=month&lang=en&country=NG/);
     await page.getByTestId('term-year').check();
-    await expect(page.getByTestId('price-team-10')).toHaveText('₦11,000');
-    await expect(page.getByTestId('plan-team-10')).toContainText('₦132,000');
+    await expect(page.getByTestId('price-team-10')).toHaveText('₦132,000');
+    await expect(page.getByTestId('plan-team-10')).toContainText('a year');
+    await expect(page.getByTestId('saving-team-10')).toHaveText('Save ₦26,400 a year');
+    await expect(page.getByTestId('less-year')).toHaveText('-17%');
+    await expect(page.getByTestId('fits')).toContainText('a year.');
   });
   test('crosses out the full price beside a discounted one, for the country that has the discount only', async ({ page }) => {
     await page.route('**/api/where', (r) => r.fulfill({ json: { country: 'NG' } }));

@@ -1,13 +1,13 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Locale } from '@/config/locales';
 import type { PricingContent } from '@/content/pricing';
 import { signupUrl } from '@/lib/links';
 import { cardText, counted, fittingPlan, tableOf } from '@/lib/plan-table';
 import { planButton } from '@/lib/pricing-page';
 import { planSize } from '@/lib/plan-charges';
-import { formatMoney, planPrice, taxLine, termsOffered, type ListedPlan, type Term } from '@/lib/prices';
+import { formatMoney, planPrice, taxLine, termSaving, termsOffered, type ListedPlan, type Term } from '@/lib/prices';
 import { PlanTable } from './CompareTable';
 import { PlanSlider } from './PlanSlider';
 import { usePriceList, type PriceSource } from './usePriceList';
@@ -64,6 +64,12 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   const term: Term = offered.includes(chosenTerm) ? chosenTerm : 'month';
   const money = (minor: number) => <span className="pp-money">{formatMoney(minor, list?.currency ?? 'USD', lang)}</span>;
   const crossed = (amount: ReactNode) => <s className="pp-was"><span className="sr-only">{c.fullPrice} </span>{amount}</s>;
+  /** A term's words around an amount ("… a year"), and those words alone, under a price. */
+  const each = (t: Term, minor: number) => <span className="pp-money">{c.charges.each[t].replace('{amount}', formatMoney(minor, list?.currency ?? 'USD', lang))}</span>;
+  const every = (t: Term) => c.charges.each[t].replace('{amount}', '').trim();
+  const less = (t: Term) => { const share = termSaving(list, t); return share >= .005 ? new Intl.NumberFormat(lang, { style: 'percent', signDisplay: 'negative', maximumFractionDigits: 0 }).format(-share) : null; };
+  // The longest price sets the size of them all, so a year's total fits its card and the row stays even.
+  const longest = Math.max(1, ...plans.map((p) => { const price = planPrice(p, term); return price.kind === 'priced' ? formatMoney(price.total, list!.currency, lang).length : 1; }));
   const tax = taxLine(list?.tax, lang, c.tax);
   const fits = fittingPlan(plans, places, people);
   const described = plans.some((p) => p.description);
@@ -74,7 +80,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
     const plan = plans[fits];
     if (!plan) return c.fit.none;
     const price = planPrice(plan, term, { places, people }), name = <b>{plan.name}</b>;
-    if (price.kind === 'priced') return fill(c.fit.priced, { plan: name, amount: <b>{money(price.perMonth)}</b> });
+    if (price.kind === 'priced') return fill(c.fit.priced, { plan: name, amount: <b>{each(price.term, price.total)}</b> });
     return fill(price.kind === 'free' ? c.fit.free : c.fit.sales, { plan: name });
   };
 
@@ -89,11 +95,10 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
         <h3>{p.name}</h3>
         {described && <p className="pp-about">{p.description}</p>}
         {discounted && <p data-testid={`full-${p.code}`} className="pp-full">{price.kind === 'priced' && price.full !== null && crossed(money(price.full))}</p>}
-        <p data-testid={`price-${p.code}`} className={`pp-price ${price.kind === 'priced' ? '' : 'pp-word'}`}>{price.kind === 'sales' ? c.talkToUs : price.kind === 'free' ? c.free : money(price.perMonth)}</p>
+        <p data-testid={`price-${p.code}`} className={`pp-price ${price.kind === 'priced' ? '' : 'pp-word'}`}>{price.kind === 'sales' ? c.talkToUs : price.kind === 'free' ? c.free : money(price.total)}</p>
         <div className="pp-per">
-          <p>{price.kind === 'sales' ? c.salesNote : price.kind === 'free' ? c.freeNote : c.perMonth}</p>
-          {price.kind === 'priced' && (price.term !== 'month' || price.termMissing) && <p>{fill(c.billed[price.term].replace('{total}', '{amount}'), { amount: money(price.total) })}</p>}
-          {price.kind === 'priced' && price.saving !== null && <p data-testid={`saving-${p.code}`} className="text-good">{fill(c.yearlySaving, { amount: money(price.saving) })}</p>}
+          <p>{price.kind === 'sales' ? c.salesNote : price.kind === 'free' ? c.freeNote : every(price.term)}</p>
+          {price.kind === 'priced' && price.term !== 'month' && price.saving !== null && <p data-testid={`saving-${p.code}`} className="text-good">{fill(c.saving[price.term], { amount: money(price.saving) })}</p>}
         </div>
         {button.href && <a data-testid={`cta-${p.code}`} href={button.href} data-signup={button.signup ? '' : undefined} className="pp-button">{button.label}</a>}
         <p className="pp-head">{c.charges.inPrice}</p>
@@ -120,7 +125,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
   };
 
   return (
-    <div className="pp" data-settled={settled}>
+    <div className="pp" data-settled={settled} style={{ '--pp-digits': longest } as CSSProperties}>
       <section aria-labelledby="pricing-title" className="band">
         <div className={`pp-hero mx-auto max-w-7xl px-4 sm:px-6 ${plans.length ? '' : 'pp-alone'}`}>
           <div>
@@ -152,7 +157,7 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
               {offered.length > 1 && (
                 <fieldset className="pp-terms">
                   <legend className="sr-only">{c.terms.label}</legend>
-                  {offered.map((t) => <label key={t}><input type="radio" name={`${id}-term`} checked={t === term} onChange={() => setTerm(t)} data-testid={`term-${t}`} /><span>{c.terms[t]}</span></label>)}
+                  {offered.map((t) => <label key={t}><input type="radio" name={`${id}-term`} checked={t === term} onChange={() => setTerm(t)} data-testid={`term-${t}`} /><span>{c.terms[t]}{less(t) && <small data-testid={`less-${t}`} className="pp-money">{less(t)}</small>}</span></label>)}
                 </fieldset>
               )}
               {tax && <span data-testid="tax-line" className="pp-money">{tax}</span>}

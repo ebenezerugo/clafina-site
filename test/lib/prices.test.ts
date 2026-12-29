@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  DEFAULT_LIST_ASK, chooseList, formatMoney, offersTerm, parsePriceList, planPrice, priceListAsk, readPriceList, taxLine, termsOffered,
+  DEFAULT_LIST_ASK, chooseList, formatMoney, offersTerm, parsePriceList, planPrice, priceListAsk, readPriceList, taxLine, termSaving, termsOffered,
   type PriceList,
 } from '@/lib/prices';
 
@@ -136,21 +136,32 @@ describe('the terms offered', () => {
     expect(offersTerm({ fixed: { month: 0, year: 0 }, charges: [] }, 'year')).toBe(false);
     expect(offersTerm({ fixed: null, charges: [] }, 'month')).toBe(false);
   });
-  it('shows a plan that lacks the chosen term at its monthly price, and says so', () => {
+  it('shows a plan that lacks the chosen term at its monthly price, as a month', () => {
     const p = planPrice(plan('starter'), 'year');
-    expect(p).toMatchObject({ kind: 'priced', term: 'month', total: 1_000_000, termMissing: true });
+    expect(p).toMatchObject({ kind: 'priced', term: 'month', total: 1_000_000 });
   });
-  it('shows a term price per month, with the term total', () => {
-    expect(planPrice(plan('growth'), 'quarter')).toMatchObject({ kind: 'priced', term: 'quarter', total: 7_000_000, termMissing: false });
-    expect((planPrice(plan('growth'), 'quarter') as { perMonth: number }).perMonth).toBeCloseTo(7_000_000 / 3);
+  it('shows the price of the whole term', () => {
+    expect(planPrice(plan('growth'), 'quarter')).toMatchObject({ kind: 'priced', term: 'quarter', total: 7_000_000 });
   });
 });
 
-describe('the yearly saving', () => {
-  it('shows on the yearly price only', () => {
+describe('the saving for paying longer', () => {
+  it('is what the term costs less than its months one by one, and nothing on a month', () => {
+    expect(planPrice(plan('growth'), 'quarter')).toMatchObject({ saving: 500_000 });
     expect(planPrice(plan('growth'), 'year')).toMatchObject({ saving: 5_000_000 });
     expect(planPrice(plan('growth'), 'month')).toMatchObject({ saving: null });
     expect(planPrice(plan('business'), 'year')).toMatchObject({ saving: null });
+  });
+  it('beside the switch, is only what every plan sold for that term gives', () => {
+    const growth = list({ plans: ng.plans.filter((p) => p.code !== 'business') });
+    expect(termSaving(growth, 'year')).toBeCloseTo(1 / 6);
+    expect(termSaving(list(), 'year')).toBe(0);
+    expect(termSaving(growth, 'month')).toBe(0);
+    expect(termSaving(null, 'year')).toBe(0);
+  });
+  it('crosses out the full price of the same term', () => {
+    const p = { ...plan('growth'), fixed: { month: 2_500_000, year: 25_000_000, full: { month: 7_000_000, year: 84_000_000 } } };
+    expect(planPrice(p, 'year')).toMatchObject({ total: 25_000_000, full: 84_000_000 });
   });
 });
 
