@@ -101,8 +101,10 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
           {price.kind === 'priced' && price.term !== 'month' && price.saving !== null && <p data-testid={`saving-${p.code}`} className="text-good">{fill(c.saving[price.term], { amount: money(price.saving) })}</p>}
         </div>
         {button.href && <a data-testid={`cta-${p.code}`} href={button.href} data-signup={button.signup ? '' : undefined} className="pp-button">{button.label}</a>}
-        <p className="pp-head">{c.charges.inPrice}</p>
-        <ul className="pp-covers" data-testid={`covers-${p.code}`}>{size.included.map((l) => <li key={l.text}>{l.text}</li>)}</ul>
+        <div className="pp-in">
+          <p className="pp-head">{c.charges.inPrice}</p>
+          <ul className="pp-covers" data-testid={`covers-${p.code}`}>{size.included.map((l) => <li key={l.text}>{l.text}</li>)}</ul>
+        </div>
         {size.more.length > 0 && (
           <div className="pp-more" data-testid={`more-${p.code}`}>
             <p className="pp-head">{c.charges.more}</p>
@@ -115,14 +117,22 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
           </ul>
         )}
         {(text.lines.length > 0 || text.head === 'moreRoom') && (
-          <>
+          <div className="pp-gets">
             <p className="pp-head">{c.cards[text.head].replace('{plan}', before?.name ?? '')}</p>
             <ul>{text.lines.map((l) => <li key={l}><svg aria-hidden="true" viewBox="0 0 24 24" className="pp-tick"><path d="M20 6 9 17l-5-5" /></svg>{l}</li>)}</ul>
-          </>
+          </div>
         )}
       </li>
     );
   };
+
+  /** How often to pay, above the cards and again below them: one choice, so either changes both. `where` tells them apart. */
+  const terms = (where: '' | '-below') => (
+    <fieldset className="pp-terms">
+      <legend className="sr-only">{c.terms.label}</legend>
+      {offered.map((t) => <label key={t}><input type="radio" name={`${id}-term${where}`} checked={t === term} onChange={() => setTerm(t)} data-testid={`term-${t}${where}`} /><span>{c.terms[t]}{less(t) && <small data-testid={`less-${t}${where}`} className="pp-money">{less(t)}</small>}</span></label>)}
+    </fieldset>
+  );
 
   return (
     <div className="pp" data-settled={settled} style={{ '--pp-digits': longest } as CSSProperties}>
@@ -149,17 +159,13 @@ export function PlanChooser({ words: c, source, lang, locale, sales }: {
       ) : (
         <>
           <h2 className="sr-only">{c.cards.label}</h2>
+          {offered.length > 1 && <div className="pp-top">{terms('')}</div>}
           <PlanSlider start={Math.max(0, fits)} label={c.cards.label} earlier={c.cards.earlier} more={c.cards.more} names={plans.map((p) => c.cards.show.replace('{plan}', p.name))}>
             {plans.map((p, i) => card(p, plans[i - 1], i === fits && plans.length > 1))}
           </PlanSlider>
           {(offered.length > 1 || tax) && (
             <div className="pp-under mx-auto max-w-7xl px-4 sm:px-6">
-              {offered.length > 1 && (
-                <fieldset className="pp-terms">
-                  <legend className="sr-only">{c.terms.label}</legend>
-                  {offered.map((t) => <label key={t}><input type="radio" name={`${id}-term`} checked={t === term} onChange={() => setTerm(t)} data-testid={`term-${t}`} /><span>{c.terms[t]}{less(t) && <small data-testid={`less-${t}`} className="pp-money">{less(t)}</small>}</span></label>)}
-                </fieldset>
-              )}
+              {offered.length > 1 && terms('-below')}
               {tax && <span data-testid="tax-line" className="pp-money">{tax}</span>}
             </div>
           )}
