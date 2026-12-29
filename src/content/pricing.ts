@@ -17,8 +17,6 @@ export const PricingContent = z.object({
     fewerPlaces: z.string(), morePlaces: z.string(), fewerPeople: z.string(), morePeople: z.string(),
     free: z.string().includes('{plan}'), priced: z.string().includes('{plan}').includes('{amount}'), sales: z.string().includes('{plan}'), none: z.string(),
   }),
-  /** Beside a price: a month, and who the starting price is for when places or people change it. */
-  perMonth: z.string(),
   /** Read out before a price that is shown crossed out, beside a discounted one. */
   fullPrice: z.string(),
   free: z.string(), freeNote: z.string(), talkToUs: z.string(), salesNote: z.string(),
@@ -26,11 +24,10 @@ export const PricingContent = z.object({
   noPrices: z.string(),
   /** A plan's button: one that costs nothing, one with a trial, another, one with no price here. */
   cta: z.object({ free: z.string(), trial: Counted, start: z.string().includes('{plan}'), sales: z.string() }),
-  /** The term switch, and the line under a price billed by quarter or year. `{total}` is the term's price. */
+  /** The term switch. */
   terms: z.object({ label: z.string(), month: z.string(), quarter: z.string(), year: z.string() }),
-  billed: z.object({ month: z.string(), quarter: z.string(), year: z.string() }),
-  /** `{amount}`: the yearly saving against twelve months, only when the prices give one. */
-  yearlySaving: z.string(),
+  /** `{amount}`: what the term costs less than paying for its months one by one, only when the prices give one. */
+  saving: z.object({ quarter: z.string().includes('{amount}'), year: z.string().includes('{amount}') }),
   /** The lines a price is made of. The names of the charges are the Console's; `{amount}` and `{n}` are filled in. */
   charges: z.object({
     label: z.string(),

@@ -183,16 +183,25 @@ export function termsOffered(list: PriceList | null): Term[] {
   return TERMS.filter((t) => list.plans.some((p) => offersTerm(p, t)));
 }
 
+/** How much less a term costs than its months one by one, as a share: the smallest of the plans sold for it, so it holds for each. 0 is no saving. */
+export function termSaving(list: PriceList | null, term: Term): number {
+  const shares = (list?.plans ?? []).filter((p) => offersTerm(p, term)).map((p) => {
+    const price = planPrice(p, term);
+    return price.kind === 'priced' && price.saving !== null ? price.saving / (price.saving + price.total) : 0;
+  });
+  return shares.length ? Math.min(...shares) : 0;
+}
+
 export type PlanPrice =
   | { kind: 'sales' }
   | { kind: 'free' }
-  | { kind: 'priced'; term: Term; perMonth: number; total: number; /** A month before the discount, when there is one. */ full: number | null; saving: number | null; termMissing: boolean };
+  | { kind: 'priced'; term: Term; /** For the whole term. */ total: number; /** The term before the discount, when there is one. */ full: number | null; saving: number | null };
 
 /**
  * What one plan costs a business of a size for the chosen term; the smallest business when none is given. The default plan
  * needs no price: every business starts on it. Another plan with no price here is sold through sales. A plan that does not
- * offer the chosen term shows its monthly price. `saving` is what a year costs less than twelve months, only when it does:
- * never a fixed "two months free".
+ * offer the chosen term shows its monthly price. `saving` is what a quarter or a year costs less than its months
+ * one by one, only when it does: never a fixed "two months free".
  */
 export function planPrice(plan: ListedPlan, term: Term, size: Size = SMALLEST): PlanPrice {
   const month = termCost(plan, 'month', size);
@@ -200,9 +209,9 @@ export function planPrice(plan: ListedPlan, term: Term, size: Size = SMALLEST): 
   const shown: Term = offersTerm(plan, term) ? term : 'month';
   const total = termCost(plan, shown, size)!;
   if (total === 0 && !plan.charges.some((c) => c.when === 'start')) return { kind: 'free' };
-  const saving = shown === 'year' && month * 12 > total ? month * 12 - total : null;
+  const saving = month * TERM_MONTHS[shown] > total ? month * TERM_MONTHS[shown] - total : null;
   const full = termCost(plan, shown, size, true)!;
-  return { kind: 'priced', term: shown, perMonth: total / TERM_MONTHS[shown], total, full: full > total ? full / TERM_MONTHS[shown] : null, saving, termMissing: shown !== term };
+  return { kind: 'priced', term: shown, total, full: full > total ? full : null, saving };
 }
 
 /** The digits a currency's minor unit has (2 for NGN and USD, 0 for JPY). */

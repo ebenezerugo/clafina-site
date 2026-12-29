@@ -33,7 +33,7 @@ export default async function Pricing({ params }: Props) {
   const source = await priceSource();
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   // Offers from the default location's list as read at build, a month for the smallest business; none when there is no list.
-  const monthly = (p: ListedPlan) => { const price = planPrice(p, 'month'); return price.kind === 'priced' ? price.perMonth : 0; };
+  const monthly = (p: ListedPlan) => { const price = planPrice(p, 'month'); return price.kind === 'priced' ? price.total : 0; };
   const offerList = source.built[source.defaultCountry] ?? null;
   const offers = (offerList?.plans ?? []).flatMap((p) => (p.fixed ? [{ '@type': 'Offer', name: p.name, price: monthly(p) / 10 ** minorDigits(offerList!.currency), priceCurrency: offerList!.currency }] : []));
   const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clafina', applicationCategory: 'BusinessApplication', offers };
