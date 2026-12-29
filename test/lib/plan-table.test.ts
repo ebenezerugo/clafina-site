@@ -112,3 +112,28 @@ describe('the plan suggested to a business', () => {
     expect(listed(plan('one', {}, none), plan('standard', {}, { default: true })).map((p) => p.code)).toEqual(['one', 'standard']);
   });
 });
+
+describe('people and places as totals, once a plan sells more of them', () => {
+  const each = (per: string, included: number, month: number) => ({ code: per, name: per, per, when: 'term', included, bands: [{ upTo: 0, prices: { month } }] });
+  const open = { peoplePerPlace: 0, places: 0 };
+  const sells = (code: string, month: number, people: [number, number], places: [number, number]) => plan(code, open, { fixed: { month }, charges: [each('seats', ...people), each('places', ...places)] });
+  const table = [{ key: 'size', name: 'Business size', rows: [
+    { key: 'people', name: 'People in each place', kind: 'limit', held: false, plans: { free: some(1), small: any, middle: any, large: any, agreed: any } },
+    { key: 'places', name: 'Places', kind: 'limit', held: false, plans: { free: some(1), small: any, middle: any, large: any, agreed: any } },
+  ] }];
+  const list = parsePriceList({ ...base, table, plans: [
+    plan('free', { peoplePerPlace: 1, places: 1 }, { fixed: null, default: true }), sells('small', 1500, [2, 800], [1, 1200]), sells('middle', 20000, [10, 1800], [3, 5000]),
+    sells('large', 45000, [25, 2000], [10, 6000]), plan('agreed', open, { fixed: null }),
+  ] })!;
+  it('says how many are included and what an extra one costs, not a limit in each place', () => {
+    const [people, places] = tableOf(list)[0]!.rows;
+    const says = (r: PlanRow, code: string) => boxText(r, r.plans[code]!, en);
+    expect([rowName(people!, en), rowName(people!, fr)]).toEqual(['People', fr.words.areas.people]);
+    expect(['free', 'small', 'large', 'agreed'].map((c) => says(people!, c))).toEqual([{ text: '1' }, { text: '2', more: 'then $8 each' }, { text: '25', more: 'then $20 each' }, { text: 'No limit' }]);
+    expect(['free', 'middle'].map((c) => says(places!, c))).toEqual([{ text: '1' }, { text: '3', more: 'then $50 each' }]);
+  });
+  it('suggests the plan whose people or places the business already fills, not the cheapest that takes a crowd', () => {
+    expect([[1, 1], [1, 4], [2, 1], [1, 12], [3, 5], [1, 40], [10, 12]].map(([p, n]) => list.plans[fittingPlan(list.plans, p!, n!)]?.code))
+      .toEqual(['free', 'small', 'small', 'middle', 'middle', 'large', 'large']);
+  });
+});

@@ -39,7 +39,7 @@ export interface PlanBox {
   then?: 'remind' | 'charge' | 'stop'; price?: { minor: number; per: number };
 }
 /** One row of the comparison. `unit` is the word for many of what it counts; `held` is a thing a business has at once. */
-export interface PlanRow { key: string; name: string; kind: 'limit' | 'feature' | 'credits'; unit?: string; held: boolean; plans: Record<string, PlanBox> }
+export interface PlanRow { key: string; name: string; kind: 'limit' | 'feature' | 'credits'; unit?: string; held: boolean; plans: Record<string, PlanBox>; /** Counted for the whole business, not for each place: worked out here, never sent. */ total?: boolean }
 export interface PlanArea { key: string; name: string; rows: PlanRow[] }
 export interface PriceList {
   country: string;

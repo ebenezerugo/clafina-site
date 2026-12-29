@@ -14,8 +14,37 @@ export const boxOf = (row: PlanRow, plan: string): PlanBox => row.plans[plan] ??
 
 const limitBox = (n: number | null): PlanBox => (n === null ? { included: 'any' } : { included: 'some', amount: n });
 
+/** What a plan charges each term for more of a thing: each person who signs in (`seats`) or each place (`places`). */
+const extra = (p: ListedPlan, per: 'seats' | 'places') => p.charges.find((c) => c.when === 'term' && c.per === per);
+/** How many of it the price covers before more is paid for: every business has one of each. */
+const covered = (c: { included: number }) => Math.max(1, c.included);
+
+/** A box for a plan that sells more: how many are included, then what each extra one costs a month. */
+function soldBox(p: ListedPlan, per: 'seats' | 'places'): PlanBox | undefined {
+  const c = extra(p, per);
+  if (!c) return undefined;
+  const minor = c.bands[0]?.prices.month;
+  return { included: 'some', amount: covered(c), ...(minor ? { then: 'charge' as const, price: { minor, per: 1 } } : {}) };
+}
+
+/**
+ * The rows for people and places as totals for the whole business, once any plan sells more of either: how many each plan
+ * includes and what an extra one costs. A person counts once however many places they work in.
+ */
+function totals(row: PlanRow, plans: ListedPlan[]): PlanRow {
+  if (row.key === 'people' && plans.some((p) => extra(p, 'seats')))
+    return { ...row, total: true, plans: Object.fromEntries(plans.map((p) => { const most = room(p).people; return [p.code, soldBox(p, 'seats') ?? limitBox(most === Infinity ? null : most)]; })) };
+  if (row.key === 'places' && plans.some((p) => extra(p, 'places')))
+    return { ...row, plans: Object.fromEntries(plans.map((p) => [p.code, soldBox(p, 'places') ?? boxOf(row, p.code)])) };
+  return row;
+}
+
 /** The table of a list. One published before lists carried a table says only what its plans do: their limits and controls. */
 export function tableOf(list: PriceList): PlanArea[] {
+  return areasOf(list).map((a) => ({ ...a, rows: a.rows.map((r) => (r.kind === 'limit' ? totals(r, list.plans) : r)) }));
+}
+
+function areasOf(list: PriceList): PlanArea[] {
   if (list.table.length) return list.table;
   const row = (key: string, kind: PlanRow['kind'], of: (p: ListedPlan) => PlanBox): PlanRow => ({ key, name: '', kind, held: false, plans: Object.fromEntries(list.plans.map((p) => [p.code, of(p)])) });
   const control = (key: string, code: ListedPlan['controls'][number]) => row(key, 'feature', (p) => ({ included: p.controls.includes(code) ? 'any' : 'no' }));
@@ -29,7 +58,8 @@ const english = (lang: string) => lang.toLowerCase().startsWith('en');
 /** A name of the Console's in the page's language. In English the Console's own name stands, so renaming there shows here. */
 const named = (own: string, translated: string | undefined, lang: string) => (english(lang) && own ? own : translated ?? own);
 export const areaName = (a: PlanArea, w: Writing) => named(a.name, w.words.areas[a.key], w.lang);
-export const rowName = (r: PlanRow, w: Writing) => named(r.name, w.words.rows[r.key], w.lang);
+/** A row of totals for people is called "People", as the page already says it; the Console's name is for its limit in each place. */
+export const rowName = (r: PlanRow, w: Writing) => (r.total ? w.words.areas[r.key] : undefined) ?? named(r.name, w.words.rows[r.key], w.lang);
 
 const count = (n: number, lang: string) => new Intl.NumberFormat(lang).format(n);
 export const counted = (words: { one: string; other: string }, n: number, lang: string) =>
@@ -92,11 +122,18 @@ const roomier = (a: ListedPlan, b: ListedPlan) => { const x = room(a), y = room(
  * The plan to suggest to a business of so many places and so many people in all (its places share their room), or -1 when
  * none holds it: the smallest that does, wherever it stands in the list and whether or not it shows a price. When a priced
  * plan with more room costs such a business less a month, it is that one.
+ *
+ * A plan that sells more holds any size, so what it includes says whom it is made for: a business that already fills what a
+ * plan includes, in people or in places, is suggested the largest such plan. Being the cheapest for a crowd does not make a
+ * small plan the right one.
  */
 export function fittingPlan(plans: ListedPlan[], places: number, people: number): number {
   const holds = plans.filter(({ limits: l }) => (l.places === null || l.places >= places) && (l.peoplePerPlace === null || l.peoplePerPlace * places >= people));
   const smallest = holds.reduce<ListedPlan | undefined>((best, p) => (best && !roomier(best, p) ? best : p), undefined);
   if (!smallest) return -1;
+  const includes = (p: ListedPlan) => { const s = extra(p, 'seats'), l = extra(p, 'places'); return { people: s ? covered(s) : 0, places: l ? covered(l) : 0 }; };
+  const filled = holds.filter((p) => { const i = includes(p); return (i.people > 1 && people >= i.people) || (i.places > 1 && places >= i.places); });
+  if (filled.length) return plans.indexOf(filled.reduce((a, p) => { const x = includes(a), y = includes(p); return y.people > x.people || (y.people === x.people && y.places > x.places) ? p : a; }));
   const cost = (p: ListedPlan) => { const price = planPrice(p, 'month', { places, people }); return price.kind === 'priced' ? price.perMonth : price.kind === 'free' ? 0 : Infinity; };
   const best = holds.reduce((a, p) => (cost(p) < cost(a) || (cost(p) === cost(a) && roomier(a, p)) ? p : a), smallest);
   return plans.indexOf(cost(smallest) === Infinity ? smallest : best);
