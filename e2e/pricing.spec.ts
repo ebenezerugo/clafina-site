@@ -56,6 +56,13 @@ test.describe('with the Console’s price list', () => {
     await expect(page.getByTestId('saving-team-10')).toHaveText('Save ₦26,400 a year');
     await expect(page.getByTestId('less-year')).toHaveText('-17%');
     await expect(page.getByTestId('fits')).toContainText('a year.');
+    // The switch stands above the cards and below them, and either changes both.
+    const [above, card, below] = await Promise.all(['term-year', 'price-team-10', 'term-year-below'].map(async (t) => (await page.getByTestId(t).boundingBox())!.y));
+    expect(above! < card! && card! < below!).toBe(true);
+    await expect(page.getByTestId('term-year-below')).toBeChecked();
+    await page.getByTestId('term-month-below').check();
+    await expect(page.getByTestId('term-month')).toBeChecked();
+    await expect(page.getByTestId('price-team-10')).toHaveText('₦13,200');
   });
   test('crosses out the full price beside a discounted one, for the country that has the discount only', async ({ page }) => {
     await page.route('**/api/where', (r) => r.fulfill({ json: { country: 'NG' } }));
@@ -170,6 +177,21 @@ test.describe('with the Console’s price list', () => {
       }
     }
   });
+  test('stands each part of a plan level with the same part of the others, however long the words', async ({ page }) => {
+    await page.route('**/api/v1/reference/countries/*/prices', async (r) => {
+      const list = await (await r.fetch()).json();
+      const about = ['Short.', 'For a business that also buys from suppliers, pays its staff every month and runs projects for its own customers.', ''];
+      await r.fulfill({ json: { ...list, plans: list.plans.map((p: object, i: number) => ({ ...p, description: about[i] })) } });
+    });
+    await page.setViewportSize({ width: 1500, height: 1000 });
+    await page.goto('/en/pricing/');
+    await expect(page.getByTestId('plan-team-10')).toContainText('For a business that also buys');
+    for (const part of ['.pp-price', '.pp-per', '.pp-button', '.pp-in', '.pp-gets']) {
+      const tops = await page.locator(`.pp-card ${part}`).evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().top)));
+      expect(tops.length, part).toBeGreaterThan(1);
+      expect(Math.max(...tops) - Math.min(...tops), part).toBeLessThanOrEqual(1);
+    }
+  });
   for (const width of [1024, 1280, 1500, 1720, 1900, 1960]) test(`every arrow and dot moves the plans at ${width}`, async ({ page }) => {
     await page.route('**/api/v1/reference/countries/*/prices', async (r) => {
       const list = await (await r.fetch()).json();
@@ -233,8 +255,8 @@ test.describe('with the Console’s price list', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/en/pricing/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-    const row = page.getByTestId('area-size').getByRole('row', { name: /^People in each place/ });
-    await expect(row.locator('td:visible')).toHaveText(['10']);
+    const row = page.getByTestId('area-size').getByRole('row', { name: /^People/ });
+    await expect(row.locator('td:visible')).toHaveText([/^1then .* a month each$/]);
     await page.getByRole('radio', { name: 'Solo' }).check();
     await expect(row.locator('td:visible')).toHaveText(['2']);
   });

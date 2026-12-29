@@ -36,24 +36,38 @@
 .pp .band :focus-visible { outline-color: #fff; }
 
 .pp-slider { position: relative; margin-top: -236px; }
-.pp-track { --edge: max(24px, calc((100vw - 80rem) / 2 + 24px)); display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 22px var(--edge) 56px; scroll-padding-inline: var(--edge); }
+/* How often to pay stands on the band, over the cards it changes. */
+.pp-top { position: relative; z-index: 1; display: flex; justify-content: center; margin-top: -300px; padding-inline: 16px; }
+.pp-top + .pp-slider { margin-top: 10px; }
+.pp:has(.pp-top) .pp-hero { padding-block-end: 356px; }
+.pp-track { --edge: max(24px, calc((100vw - 80rem) / 2 + 24px)); display: grid; grid-auto-flow: column; grid-auto-columns: 384px; grid-template-rows: repeat(9, auto) 1fr; justify-content: safe center; column-gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 22px var(--edge) 56px; scroll-padding-inline: var(--edge); }
 .pp-track::-webkit-scrollbar { display: none; }
-/* The cards stand in the middle and spread to both sides; more than the page holds slide. */
-.pp-card:first-child { margin-inline-start: auto; }
-.pp-card:last-child { margin-inline-end: auto; }
-.pp-card { position: relative; flex: 0 0 384px; display: flex; flex-direction: column; min-width: 0; scroll-snap-align: center; border-radius: 24px; padding: 36px 34px 34px; background: var(--c-raised); box-shadow: 0 22px 48px -22px rgb(17 21 80 / .34), 0 0 0 1px var(--c-line); }
+/* The cards stand in the middle and spread to both sides; more than the page holds slide. They share their rows, so each
+   part of a plan (its price, its button, what it includes) stands level with the same part of the others, however long
+   the words are. A part a plan does not have leaves its place empty. */
+.pp-card { position: relative; display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); min-width: 0; scroll-snap-align: center; border-radius: 24px; padding: 36px 34px 34px; background: var(--c-raised); box-shadow: 0 22px 48px -22px rgb(17 21 80 / .34), 0 0 0 1px var(--c-line); }
 .pp-fit { box-shadow: 0 26px 56px -20px rgb(17 21 80 / .42), 0 0 0 3px var(--c-primary); }
 .pp-tag { position: absolute; inset-block-start: -15px; inset-inline-start: 34px; border-radius: 99px; padding: 4px 14px; background: #ffd84d; color: #3a2d00; font-size: 14px; font-weight: 650; line-height: 22px; }
 .pp-card h3 { font-size: 25px; font-weight: 750; letter-spacing: -.025em; line-height: 1.2; overflow-wrap: anywhere; }
-.pp-about { min-height: 54px; margin-top: 4px; color: var(--c-muted); font-size: 16.5px; }
-.pp-price { display: flex; align-items: flex-end; min-height: 56px; margin-top: 18px; font-size: min(54px, calc(430px / var(--pp-digits, 1))); font-weight: 800; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.pp-card > h3 { grid-row: 1; }
+.pp-about { grid-row: 2; }
+.pp-full { grid-row: 3; }
+.pp-price { grid-row: 4; }
+.pp-per { grid-row: 5; }
+.pp-button { grid-row: 6; }
+.pp-in { grid-row: 7; }
+.pp-more { grid-row: 8; align-self: start; }
+.pp-costs { grid-row: 9; align-self: start; }
+.pp-gets { grid-row: 10; }
+.pp-about { margin-top: 4px; color: var(--c-muted); font-size: 16.5px; }
+.pp-price { display: flex; align-items: flex-end; margin-top: 18px; font-size: min(54px, calc(430px / var(--pp-digits, 1))); font-weight: 800; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .pp-price.pp-word { font-size: 42px; }
 .pp-full { min-height: 30px; margin-top: 18px; font-size: 22px; line-height: 30px; font-variant-numeric: tabular-nums; }
-.pp-full + .pp-price { min-height: 50px; margin-top: 2px; }
+.pp-full + .pp-price { margin-top: 2px; }
 .pp-was { color: var(--c-muted); font-weight: 500; text-decoration-thickness: 1.5px; }
-.pp-per { min-height: 48px; margin: 10px 0 22px; color: var(--c-muted); font-size: 15px; line-height: 1.6; }
+.pp-per { margin: 10px 0 22px; color: var(--c-muted); font-size: 15px; line-height: 1.6; }
 .pp-per .text-good { color: var(--c-good); font-weight: 600; }
-.pp-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--c-line); border-radius: var(--r-control); padding: 8px 16px; font-weight: 600; font-size: 16px; line-height: 1.3; text-align: center; transition: background-color .2s; }
+.pp-button { align-self: start; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--c-line); border-radius: var(--r-control); padding: 8px 16px; font-weight: 600; font-size: 16px; line-height: 1.3; text-align: center; transition: background-color .2s; }
 .pp-button:hover { background: var(--c-surface); }
 .pp-fit .pp-button { border-color: var(--c-primary); background: var(--c-primary); color: var(--c-on-primary); }
 .pp-fit .pp-button:hover { background: var(--c-primary-hover); }
@@ -126,16 +140,21 @@
 /* A very wide page shows five plans at once: the cards narrow a little before they slide. */
 @media (min-width: 1700px) {
   .pp-track { --edge: 44px; }
-  .pp-card { flex: 0 1 384px; min-width: 320px; padding-inline: 30px; }
+  .pp-track { grid-auto-columns: minmax(320px, 384px); }
+  .pp-card { padding-inline: 30px; }
 }
 @media (max-width: 900px) {
   .pp-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 48px 270px; }
   .pp-hero.pp-alone { padding-block-end: 64px; }
+  .pp:has(.pp-top) .pp-hero { padding-block-end: 336px; }
   .pp-hero h1 + p { margin-top: 18px; font-size: 19px; }
-  .pp-track { --edge: 18px; gap: 14px; }
-  .pp-card { flex-basis: min(84vw, 384px); padding: 30px 24px; }
+  /* One card shows at a time: each keeps its own rows, with no empty places. */
+  .pp-track { --edge: 18px; display: flex; gap: 14px; }
+  .pp-card { flex: 0 0 min(84vw, 384px); display: flex; flex-direction: column; padding: 30px 24px; }
+  .pp-card:first-child { margin-inline-start: auto; }
+  .pp-card:last-child { margin-inline-end: auto; }
+  .pp-card > .pp-button, .pp-card > .pp-more, .pp-card > .pp-costs { align-self: stretch; }
   .pp-tag { inset-inline-start: 24px; }
-  .pp-about, .pp-per { min-height: 0; }
   .pp-arrow { display: none; }
   .pp-compare { padding-block: 72px; }
   .pp-compare > h2 { margin-bottom: 20px; }
